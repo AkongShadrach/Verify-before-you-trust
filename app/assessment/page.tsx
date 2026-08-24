@@ -1,715 +1,547 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Hero, Explain } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/browser-client";
 
-type CategoryKey =
-  | "account"
-  | "communication"
-  | "financial"
-  | "device"
-  | "privacy"
-  | "digital"
-  | "recovery";
+type Answer = boolean | null;
 
-type AssessmentQuestion = {
-  slug: string;
+type Q = {
+  id: number;
+  category: string;
   question: string;
-  category: CategoryKey;
-  explanation: React.ReactNode;
+  why: string;
+  yes: string;
+  no: string;
+  notApplicable?: string;
 };
 
-const selectedQuestionSlugs = [
-  "unique-passwords",
-  "mfa-enabled",
-  "recovery-method",
-  "link-verification",
-  "urgency-pressure",
-  "payment-verification",
-  "pos-verification",
-  "screen-lock",
-  "public-wifi",
-  "social-media-privacy",
-  "crypto-secrets",
-  "incident-plan",
+const qs: Q[] = [
+  {
+    id: 1,
+    category: "Account Security",
+    question: "Do you use a unique, strong password for important accounts?",
+    why: "Password reuse means one compromised service can expose other accounts.",
+    yes: "Good. Keep important passwords unique.",
+    no: "Use unique passwords for email, banking, social and administrator accounts.",
+  },
+  {
+    id: 2,
+    category: "Account Security",
+    question: "Have you enabled multi-factor authentication (MFA) on important accounts?",
+    why: "MFA can reduce the impact of a stolen password.",
+    yes: "Good. Keep your recovery methods secure too.",
+    no: "Enable MFA on email, financial, cloud and other high-value accounts.",
+  },
+  {
+    id: 3,
+    category: "Data & Recovery Security",
+    question: "Have you set up and reviewed a recovery method for important accounts?",
+    why: "A recovery method can help you regain access if you lose a password or an account is compromised.",
+    yes: "Good. Review your recovery options periodically.",
+    no: "Set up legitimate recovery methods such as a recovery email, phone number or backup codes where supported.",
+  },
+  {
+    id: 4,
+    category: "Account Security",
+    question: "Do you use a password manager or another secure method to manage passwords?",
+    why: "Secure password management makes it easier to maintain unique, strong credentials.",
+    yes: "Good. Keep your password manager account protected with strong authentication.",
+    no: "Consider using a reputable password manager or another secure method for managing unique passwords.",
+  },
+  {
+    id: 5,
+    category: "Device & Mobile Security",
+    question: "Do you regularly install security updates for your phone, computer and important apps?",
+    why: "Updates can fix known security weaknesses.",
+    yes: "Good. Keep automatic updates enabled where practical.",
+    no: "Keep your operating system, browser and important applications updated.",
+  },
+  {
+    id: 6,
+    category: "Device & Mobile Security",
+    question: "Do your phones and computers use a secure screen lock?",
+    why: "A secure screen lock can help prevent unauthorized access if a device is lost or stolen.",
+    yes: "Good. Keep the screen lock enabled and avoid sharing your unlock credentials.",
+    no: "Use a strong PIN, password or appropriate biometric lock on important devices.",
+  },
+  {
+    id: 7,
+    category: "Device & Mobile Security",
+    question: "Do you install apps mainly from official or trusted sources?",
+    why: "Untrusted app sources can expose devices to malware or modified applications.",
+    yes: "Good. Continue checking the source and requested permissions.",
+    no: "Prefer official app stores and trusted sources, and avoid suspicious downloads.",
+  },
+  {
+    id: 8,
+    category: "Scam & Social Engineering",
+    question: "Before opening an unexpected link, do you independently verify where it leads?",
+    why: "A familiar logo, name or convincing message does not prove who sent it.",
+    yes: "Good. Keep the verification channel independent.",
+    no: "Do not use the suspicious message itself as proof. Verify through a trusted channel.",
+  },
+  {
+    id: 9,
+    category: "Scam & Social Engineering",
+    question: "When a message creates urgency or fear, do you pause before acting?",
+    why: "Pressure can cause people to bypass normal verification and make unsafe decisions.",
+    yes: "Excellent. Make verification your default response to pressure.",
+    no: "Slow down. Urgency is not proof, and pressure should never replace verification.",
+  },
+  {
+    id: 10,
+    category: "Scam & Social Engineering",
+    question: "If someone claims to be from a bank, company or support team, do you verify them using an official contact route?",
+    why: "Scammers often impersonate trusted organizations and support teams.",
+    yes: "Good. Use contact details you obtained independently.",
+    no: "Find the organization's official contact information yourself instead of relying on the message or caller.",
+  },
+  {
+    id: 11,
+    category: "Financial Security",
+    question: "Before sending money, do you verify the recipient, amount and purpose?",
+    why: "Payment details can be changed, spoofed or impersonated.",
+    yes: "Good. Verify high-value or changed instructions especially carefully.",
+    no: "Confirm the recipient, amount and reason through a known trusted channel.",
+  },
+  {
+    id: 12,
+    category: "Financial Security",
+    question: "When using a POS or payment terminal, do you keep control of the transaction and verify the final amount before authorization?",
+    why: "A small change to an amount can turn a normal transaction into a loss.",
+    yes: "Good. Check the final transaction details before confirming.",
+    no: "Keep control of the transaction and verify the displayed amount before authorizing.",
+  },
+  {
+    id: 13,
+    category: "Account Security",
+    question: "Do you refuse to share OTPs, PINs, passwords or recovery codes with other people?",
+    why: "These credentials can allow someone else to access or control your accounts.",
+    yes: "Good. Keep authentication and recovery secrets private.",
+    no: "Never disclose OTPs, PINs, passwords or recovery codes to another person, even if they claim to be support staff.",
+  },
+  {
+    id: 14,
+    category: "Data & Recovery Security",
+    question: "Do you maintain backups of important files and know how to recover them?",
+    why: "Backups can reduce the impact of device failure, theft, accidental deletion or ransomware.",
+    yes: "Good. Make sure your backups can actually be restored.",
+    no: "Back up important files using a method appropriate for their sensitivity and test restoration.",
+  },
+  {
+    id: 15,
+    category: "Network & Internet Security",
+    question: "When using public Wi-Fi, do you avoid unnecessary sensitive activity and verify the network?",
+    why: "Untrusted networks can increase the risk of interception, fake hotspots and unsafe connections.",
+    yes: "Good. Continue using trusted connections for sensitive activity.",
+    no: "Avoid sensitive transactions on untrusted networks and use a trusted connection when possible.",
+  },
+  {
+    id: 16,
+    category: "Privacy & Personal Data",
+    question: "Do you review privacy and security settings on your social-media accounts?",
+    why: "Public or overly broad settings can expose information that can be used for profiling, impersonation and social engineering.",
+    yes: "Good. Periodically review what is visible and who can contact you.",
+    no: "Review privacy and security settings and reduce unnecessary public exposure.",
+  },
+  {
+    id: 17,
+    category: "Digital Asset Security",
+    question: "If you use crypto wallets, do you keep recovery phrases and private keys completely secret?",
+    why: "Anyone with a recovery phrase or private key may be able to control the wallet.",
+    yes: "Good. Keep recovery secrets offline or otherwise protected and never share them.",
+    no: "Treat recovery phrases and private keys like master credentials. Never share them with another person or website.",
+    notApplicable: "I do not use cryptocurrency or digital assets.",
+  },
+  {
+    id: 18,
+    category: "Digital Asset Security",
+    question: "If you use crypto, do you verify the network, address and amount before signing or sending?",
+    why: "Blockchain transactions can be difficult or impossible to reverse once confirmed.",
+    yes: "Good. Continue checking the network, asset, amount and recipient before confirming.",
+    no: "Carefully verify the network, asset, amount and destination before signing or sending.",
+    notApplicable: "I do not use cryptocurrency or digital assets.",
+  },
+  {
+    id: 19,
+    category: "Device & Mobile Security",
+    question: "Do you avoid installing unexpected APKs, cracked software or files from untrusted sources?",
+    why: "Modified or untrusted software can contain malware or hidden access mechanisms.",
+    yes: "Good. Continue using trusted sources and checking downloads carefully.",
+    no: "Avoid cracked software, unexpected APKs and untrusted downloads.",
+  },
+  {
+    id: 20,
+    category: "Incident Response",
+    question: "Do you know what to do if you suspect an account, device or payment has been compromised?",
+    why: "Preparation reduces panic and delays during an incident.",
+    yes: "Good. Keep your response steps accessible.",
+    no: "Know how to secure the account or device, preserve evidence, contact the right provider and escalate when necessary.",
+  },
+  {
+    id: 21,
+    category: "Privacy & Personal Data",
+    question: "Do you review app and website permissions before allowing access to your personal information?",
+    why: "Unnecessary permissions can expose more personal information than a service actually needs.",
+    yes: "Good. Recheck permissions when apps or services change.",
+    no: "Review permissions and allow access only when it is necessary and appropriate.",
+  },
+  {
+    id: 22,
+    category: "Identity Protection",
+    question: "Do you verify who is requesting sensitive identity information before sending it?",
+    why: "Identity documents and personal identifiers can be abused for impersonation and fraud.",
+    yes: "Good. Verify the requester, purpose and legitimate channel first.",
+    no: "Do not send sensitive identity information until you have verified who is requesting it and why.",
+  },
 ];
 
-const categoryInfo: Record<
-  CategoryKey,
-  { title: string; icon: string }
-> = {
-  account: { title: "Account Security", icon: "🔐" },
-  communication: { title: "Communication Security", icon: "🔎" },
-  financial: { title: "Financial Security", icon: "💳" },
-  device: { title: "Device & Network Security", icon: "📱" },
-  privacy: { title: "Privacy", icon: "🔒" },
-  digital: { title: "Digital Asset Security", icon: "₿" },
-  recovery: { title: "Recovery Readiness", icon: "🚨" },
-};
-
-const categoryForSlug: Record<string, CategoryKey> = {
-  "unique-passwords": "account",
-  "mfa-enabled": "account",
-  "recovery-method": "account",
-  "link-verification": "communication",
-  "urgency-pressure": "communication",
-  "payment-verification": "financial",
-  "pos-verification": "financial",
-  "screen-lock": "device",
-  "public-wifi": "device",
-  "social-media-privacy": "privacy",
-  "crypto-secrets": "digital",
-  "incident-plan": "recovery",
-};
-
-const explanations: Record<string, React.ReactNode> = {
-  "unique-passwords": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        A unique password is used for only one account. Important accounts
-        such as your email, banking, social media and work accounts should not
-        all share the same password.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        If one service is breached and a reused password is exposed, criminals
-        may try that same password on your other accounts.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        Someone obtains your password from an unrelated website and tries it
-        on your email. If it works, they may use your email to reset other
-        accounts.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Use a different password for every important account.</li>
-        <li>Make important passwords long and difficult to guess.</li>
-        <li>Consider using a reputable password manager.</li>
-        <li>Change a password if you believe it has been exposed.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> One password should not be
-        the key to your entire digital life.
-      </p>
-    </div>
-  ),
-
-  "mfa-enabled": (
-    <div className="explain-content">
-      <h4>What is MFA?</h4>
-      <p>
-        MFA means Multi-Factor Authentication. It adds another verification
-        step after your password, such as an authenticator app, passkey,
-        security key or another approved method.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        If someone obtains your password, MFA can provide another barrier
-        against unauthorized access.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        Someone tricks you into entering your email password on a fake
-        website. Your account also requires another verification factor, so
-        the stolen password alone may not be enough.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Enable MFA on your primary email first.</li>
-        <li>Protect banking, social media and other important accounts.</li>
-        <li>Prefer stronger methods where available.</li>
-        <li>Keep recovery methods secure.</li>
-        <li>Never give an unexpected verification code to someone else.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Additional verification can
-        provide another layer of protection.
-      </p>
-    </div>
-  ),
-
-  "recovery-method": (
-    <div className="explain-content">
-      <h4>What are recovery methods?</h4>
-      <p>
-        Recovery methods are the approved ways a service lets you regain
-        access after losing a password, device or authentication method.
-        Examples include a recovery email, recovery phone number and backup
-        codes.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        Good security includes a safe way to recover your own account when
-        something goes wrong.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        You lose your phone while travelling and can no longer use an
-        authentication method. If your recovery options were never checked,
-        regaining access may be difficult.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Review recovery options on important accounts.</li>
-        <li>Remove recovery information you no longer control.</li>
-        <li>Store backup codes somewhere secure.</li>
-        <li>Protect your recovery email itself.</li>
-        <li>Never give recovery codes to unexpected contacts.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Know how you will get back
-        into your account before you actually need recovery.
-      </p>
-    </div>
-  ),
-
-  "link-verification": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        Before opening an unexpected link, verify where it really leads using
-        a trusted route. Do not treat the link supplied in a suspicious
-        message as proof that the message is genuine.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        Attackers can make fake login, payment or verification pages look
-        convincing and use links to direct you to them.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        A message says your account needs urgent verification and provides a
-        link. Instead of clicking it, open the official app yourself and
-        check whether there is actually a problem.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Pause before clicking.</li>
-        <li>Check the destination independently.</li>
-        <li>Open the official app or type a known website yourself.</li>
-        <li>Never enter credentials into a page reached from an unexpected link.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> A link is not evidence that
-        the person who sent it is genuine.
-      </p>
-    </div>
-  ),
-
-  "urgency-pressure": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        Urgency or fear can push you to act before you have enough time to
-        verify what is happening.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        Scammers often use deadlines, threats or emotional pressure to bypass
-        normal decision-making.
-      </p>
-      <h4>Simple Nigerian example</h4>
-      <p>
-        Someone claims to be from your bank and says your account will be
-        blocked unless you act immediately. The safest response is to stop and
-        verify the claim through the bank's official channel.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Pause.</li>
-        <li>Do not let the sender's deadline replace your verification process.</li>
-        <li>Contact the organization through a trusted route.</li>
-        <li>Do not approve payments or disclose secrets while under pressure.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Pressure is not proof.
-      </p>
-    </div>
-  ),
-
-  "payment-verification": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        Before sending money, independently verify the recipient, exact amount
-        and purpose of the transaction.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        Fraudsters can manipulate payment requests, screenshots, invoices,
-        account details and transaction instructions.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        A person sends new bank details and says they are replacing an old
-        account number. Instead of transferring immediately, verify the change
-        with the person or organization using a contact route you already
-        trust.
-      </p>
-      <h4>Before authorizing</h4>
-      <ol>
-        <li>Confirm the recipient.</li>
-        <li>Confirm the exact amount.</li>
-        <li>Confirm the purpose.</li>
-        <li>Review the actual banking or payment interface.</li>
-        <li>Do not treat a screenshot as proof of payment.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Verify the recipient, amount
-        and reason before money leaves your control.
-      </p>
-    </div>
-  ),
-
-  "pos-verification": (
-    <div className="explain-content">
-      <h4>Why is this important?</h4>
-      <p>
-        When using a POS or payment terminal, keep control of the transaction
-        and verify the final amount before authorizing it.
-      </p>
-      <h4>Simple Nigerian example</h4>
-      <p>
-        Someone asks you to process a ₦1,000 POS transaction. You enter ₦1,000,
-        but the terminal is handed back after the amount has been changed.
-        If you authorize without checking the displayed amount again, you
-        could approve a much larger payment.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Keep the terminal in sight.</li>
-        <li>Check the displayed amount before authorization.</li>
-        <li>Confirm the recipient and transaction details.</li>
-        <li>Keep your receipt or transaction record.</li>
-        <li>Do not authorize because someone says they are in a hurry.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Check the actual transaction,
-        not merely what someone tells you the transaction should be.
-      </p>
-    </div>
-  ),
-
-  "screen-lock": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        Your phone and computer should require a secure method such as a
-        strong passcode, PIN or approved biometric protection before someone
-        can use them.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        A lost or stolen unlocked device can expose email, messages, banking
-        sessions, saved information and other accounts.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Use a secure screen lock.</li>
-        <li>Keep your operating system updated.</li>
-        <li>Set a short automatic lock period when appropriate.</li>
-        <li>Know how to remotely secure or erase a lost device.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Physical access to a device
-        can become digital access to your accounts.
-      </p>
-    </div>
-  ),
-
-  "public-wifi": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        Public Wi-Fi can be useful, but you should avoid unnecessary sensitive
-        activity on unfamiliar networks and verify that you are connecting to
-        the legitimate network.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        You are at an airport, hotel or café and see several networks with
-        similar names. Instead of choosing one at random, confirm the correct
-        network with the venue.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Verify the network name when possible.</li>
-        <li>Avoid sensitive transactions on unfamiliar networks when practical.</li>
-        <li>Use HTTPS and keep your device updated.</li>
-        <li>Turn off automatic connection to unknown networks.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Convenience should not remove
-        your normal security checks.
-      </p>
-    </div>
-  ),
-
-  "social-media-privacy": (
-    <div className="explain-content">
-      <h4>What does this measure?</h4>
-      <p>
-        Privacy settings help control who can see your personal information,
-        posts and account details.
-      </p>
-      <h4>Why does it matter?</h4>
-      <p>
-        Attackers can use information about your family, workplace, location,
-        birthday or activities to make impersonation and social-engineering
-        attempts more convincing.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Review who can see your posts and profile information.</li>
-        <li>Remove unnecessary public personal details.</li>
-        <li>Be careful about publishing travel or location information.</li>
-        <li>Review connected apps and account security settings.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Information you publish can
-        help someone make a fraudulent message look believable.
-      </p>
-    </div>
-  ),
-
-  "crypto-secrets": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        A wallet recovery phrase, seed phrase or private key is a secret that
-        can provide control over digital assets. It should never be shared
-        with someone who contacts you asking for it.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        Someone claims to be crypto support and says they need your recovery
-        phrase to restore a wallet. A legitimate support process should never
-        require you to disclose the secret that controls your wallet.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Never send a recovery phrase or private key to another person.</li>
-        <li>Do not store it in ordinary chats or public notes.</li>
-        <li>Keep secure offline backups where appropriate.</li>
-        <li>Verify wallet software and support channels independently.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Anyone asking for your wallet
-        recovery secret deserves extreme suspicion.
-      </p>
-    </div>
-  ),
-
-  "incident-plan": (
-    <div className="explain-content">
-      <h4>What does this mean?</h4>
-      <p>
-        Incident readiness means knowing the first safe steps to take if an
-        account, phone, payment or other digital asset may have been
-        compromised.
-      </p>
-      <h4>Simple example</h4>
-      <p>
-        You click a suspicious banking link and enter information before
-        realizing the page may be fake. A prepared person knows to stop,
-        secure the affected account through the legitimate service, preserve
-        evidence and contact the relevant institution through an official
-        route.
-      </p>
-      <h4>What should you do?</h4>
-      <ol>
-        <li>Stop interacting with the suspicious message or page.</li>
-        <li>Secure affected accounts through legitimate channels.</li>
-        <li>Change compromised credentials where appropriate.</li>
-        <li>Review active sessions and security settings.</li>
-        <li>Contact the bank or service if money or financial information is involved.</li>
-        <li>Preserve useful evidence such as messages and transaction records.</li>
-        <li>Use the Security Emergency guidance when needed.</li>
-      </ol>
-      <p>
-        <strong>VERIFY BEFORE YOU TRUST:</strong> Stop first. Secure second.
-        Verify through an independent official channel.
-      </p>
-    </div>
-  ),
-};
-
-function getSupabaseErrorMessage(error: unknown): string {
-  if (!error) {
-    return "We could not save your assessment.";
-  }
-
-  if (typeof error === "string") {
-    return error;
-  }
-
-  if (typeof error === "object") {
-    const supabaseError = error as {
-      message?: string;
-      details?: string;
-      hint?: string;
-      code?: string;
-    };
-
-    if (supabaseError.message) {
-      let message = supabaseError.message;
-
-      if (supabaseError.code) {
-        message += ` (Code: ${supabaseError.code})`;
-      }
-
-      if (supabaseError.details) {
-        message += ` ${supabaseError.details}`;
-      }
-
-      if (supabaseError.hint) {
-        message += ` Hint: ${supabaseError.hint}`;
-      }
-
-      return message;
-    }
-
-    if (supabaseError.details) return supabaseError.details;
-    if (supabaseError.hint) return supabaseError.hint;
-    if (supabaseError.code) {
-      return `Database error (Code: ${supabaseError.code}).`;
-    }
-  }
-
-  if (error instanceof Error && error.message) {
-    return error.message;
-  }
-
-  return "We could not save your assessment. Please try again.";
-}
-
 export default function Assessment() {
-  const [questions, setQuestions] = useState<AssessmentQuestion[]>([]);
-  const [answers, setAnswers] = useState<Record<string, boolean>>({});
-  const [loadingQuestions, setLoadingQuestions] = useState(true);
-  const [loadingError, setLoadingError] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const router = useRouter();
+
+  const supabase = useMemo(() => createClient(), []);
+
+  const [authChecking, setAuthChecking] = useState(true);
+  const [answers, setAnswers] = useState<Record<number, Answer>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [saved, setSaved] = useState<boolean | null>(null);
   const [saveError, setSaveError] = useState("");
-  const saveStarted = useRef(false);
+
+  const resultRef = useRef<HTMLDivElement | null>(null);
+  const saveStartedRef = useRef(false);
 
   useEffect(() => {
-    async function loadQuestions() {
-      if (!supabase) {
-        setLoadingError("Supabase is not configured.");
-        setLoadingQuestions(false);
-        return;
+    let active = true;
+
+    (async () => {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+
+        if (!active) return;
+
+        if (error || !data.user) {
+          router.replace("/login?next=/assessment");
+          return;
+        }
+
+        setAuthChecking(false);
+      } catch (error) {
+        console.error("Assessment authentication error:", error);
+
+        if (active) {
+          router.replace("/login?next=/assessment");
+        }
       }
+    })();
 
-      const { data, error } = await supabase
-        .from("security_assessment_questions")
-        .select("slug, question, sort_order")
-        .in("slug", selectedQuestionSlugs)
-        .eq("active", true)
-        .order("sort_order", { ascending: true });
+    return () => {
+      active = false;
+    };
+  }, [router, supabase]);
 
-      if (error) {
-        setLoadingError(getSupabaseErrorMessage(error));
-        setLoadingQuestions(false);
-        return;
-      }
+  const answeredCount = Object.keys(answers).length;
 
-      const ordered = selectedQuestionSlugs
-        .map((slug) => data?.find((item) => item.slug === slug))
-        .filter(Boolean)
-        .map((item) => ({
-          slug: item!.slug,
-          question: item!.question,
-          category: categoryForSlug[item!.slug],
-          explanation: explanations[item!.slug],
-        }));
+  function answer(id: number, value: Answer) {
+    const next = {
+      ...answers,
+      [id]: value,
+    };
 
-      if (ordered.length !== selectedQuestionSlugs.length) {
-        setLoadingError(
-          "Some of the selected assessment questions could not be loaded."
-        );
-      } else {
-        setQuestions(ordered);
-      }
-
-      setLoadingQuestions(false);
-    }
-
-    void loadQuestions();
-  }, []);
-
-  const answered = Object.keys(answers).length;
-  const done = questions.length > 0 && answered === questions.length;
-
-  const positiveAnswers = questions.filter((q) => answers[q.slug] === true).length;
-
-  const score =
-    questions.length === 0
-      ? 0
-      : Math.round((positiveAnswers / questions.length) * 100);
-
-  const riskLevel =
-    score >= 80 ? "low" : score >= 50 ? "moderate" : "high";
-
-  const categoryScores = (Object.keys(categoryInfo) as CategoryKey[])
-    .map((category) => {
-      const categoryQuestions = questions.filter(
-        (question) => question.category === category
-      );
-
-      if (categoryQuestions.length === 0) return null;
-
-      const categoryPositive = categoryQuestions.filter(
-        (question) => answers[question.slug] === true
-      ).length;
-
-      return {
-        category,
-        ...categoryInfo[category],
-        score: Math.round(
-          (categoryPositive / categoryQuestions.length) * 100
-        ),
-      };
-    })
-    .filter(Boolean) as Array<{
-    category: CategoryKey;
-    title: string;
-    icon: string;
-    score: number;
-  }>;
-
-  const weakestCategory =
-    done && categoryScores.length > 0
-      ? [...categoryScores].sort((a, b) => a.score - b.score)[0]
-      : null;
-
-  async function saveAssessment() {
-    if (saveStarted.current || !done) return;
-
-    saveStarted.current = true;
-    setSaving(true);
+    setAnswers(next);
+    setSaved(null);
     setSaveError("");
 
-    try {
-      if (!supabase) {
-        throw new Error("Supabase is not configured.");
+    if (Object.keys(next).length === qs.length) {
+      setSubmitted(true);
+    }
+  }
+
+  function resetAssessment() {
+    setAnswers({});
+    setSubmitted(false);
+    setSaved(null);
+    setSaveError("");
+    saveStartedRef.current = false;
+
+    window.setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }, 50);
+  }
+
+  /*
+   * Not-applicable answers are excluded from scoring.
+   * This is especially important for the cryptocurrency question:
+   * someone who does not use crypto must not receive a zero for crypto security.
+   */
+  const applicableQuestions = useMemo(
+    () => qs.filter((q) => answers[q.id] !== null),
+    [answers],
+  );
+
+  const score = useMemo(() => {
+    if (!submitted || applicableQuestions.length === 0) return 0;
+
+    const yesCount = applicableQuestions.filter(
+      (q) => answers[q.id] === true,
+    ).length;
+
+    return Math.round((yesCount / applicableQuestions.length) * 100);
+  }, [answers, applicableQuestions, submitted]);
+
+  const categories = useMemo(() => {
+    const map: Record<
+      string,
+      {
+        total: number;
+        yes: number;
+        notApplicable: number;
+      }
+    > = {};
+
+    qs.forEach((q) => {
+      if (!map[q.category]) {
+        map[q.category] = {
+          total: 0,
+          yes: 0,
+          notApplicable: 0,
+        };
       }
 
+      const value = answers[q.id];
+
+      if (value === null) {
+        map[q.category].notApplicable += 1;
+        return;
+      }
+
+      map[q.category].total += 1;
+
+      if (value === true) {
+        map[q.category].yes += 1;
+      }
+    });
+
+    return Object.entries(map).map(([name, value]) => ({
+      name,
+      score:
+        value.total > 0
+          ? Math.round((value.yes / value.total) * 100)
+          : null,
+      notApplicable: value.total === 0 && value.notApplicable > 0,
+    }));
+  }, [answers]);
+
+  const priorityCategories = useMemo(() => {
+    const applicableCategories = categories.filter(
+      (category) => category.score !== null,
+    );
+
+    if (!applicableCategories.length) return [];
+
+    const lowestScore = Math.min(
+      ...applicableCategories.map((category) => category.score ?? 0),
+    );
+
+    return applicableCategories.filter(
+      (category) => category.score === lowestScore,
+    );
+  }, [categories]);
+
+// REPLACE the current save effect in app/assessment/page.tsx
+  // with the saveAssessment function + effect below.
+  //
+  // This is required because the current 22-question assessment saves the
+  // overall score to security_assessments, but the Security Hub needs the
+  // individual answers in assessment_answers to calculate each area.
+  
+  async function saveAssessment() {
+    if (saveStartedRef.current || !submitted) return;
+  
+    saveStartedRef.current = true;
+    setSaved(null);
+    setSaveError("");
+  
+    try {
       const {
         data: { user },
         error: userError,
       } = await supabase.auth.getUser();
-
-      if (userError) throw userError;
-
-      if (!user) {
+  
+      if (userError || !user) {
         throw new Error(
-          "You must be signed in to save your Security Health assessment."
+          "Your secure session could not be verified. Please sign in again.",
         );
       }
-
-      const { data: databaseQuestions, error: questionsError } = await supabase
-        .from("security_assessment_questions")
-        .select("id, slug")
-        .in("slug", selectedQuestionSlugs)
-        .eq("active", true);
-
-      if (questionsError) throw questionsError;
-
-      if (
-        !databaseQuestions ||
-        databaseQuestions.length !== selectedQuestionSlugs.length
-      ) {
-        throw new Error(
-          "The selected assessment questions in the database do not match the 12-question assessment."
-        );
+  
+      let riskLevel = "high";
+  
+      if (score >= 80) {
+        riskLevel = "low";
+      } else if (score >= 60) {
+        riskLevel = "moderate";
       }
-
-      const questionBySlug = new Map(
-        databaseQuestions.map((question) => [question.slug, question.id])
+  
+      /*
+       * The current assessment is numbered 1–22.
+       * Match those numbers to the database question sort_order so the
+       * answers are stored against the exact questions displayed.
+       */
+      const questionNumbers = qs.map((question) => question.id);
+  
+      const { data: databaseQuestions, error: questionsError } =
+        await supabase
+          .from("security_assessment_questions")
+          .select("id, sort_order")
+          .in("sort_order", questionNumbers)
+          .eq("active", true)
+          .order("sort_order", { ascending: true });
+  
+      if (questionsError) {
+        throw questionsError;
+      }
+  
+      const expectedQuestionNumbers = Array.from(
+        { length: qs.length },
+        (_, index) => index + 1,
       );
 
-      const { data: assessment, error: assessmentError } = await supabase
-        .from("security_assessments")
-        .insert({
-          user_id: user.id,
-          score,
-          risk_level: riskLevel,
-        })
-        .select("id")
-        .single();
+      const actualQuestionNumbers = (databaseQuestions ?? []).map(
+        (question) => question.sort_order,
+      );
 
-      if (assessmentError) throw assessmentError;
+      const questionsMatch =
+        databaseQuestions?.length === qs.length &&
+        actualQuestionNumbers.every(
+          (sortOrder, index) =>
+            sortOrder === expectedQuestionNumbers[index],
+        );
 
-      if (!assessment) {
+      if (!questionsMatch) {
+        throw new Error(
+          "The assessment questions in the database do not match the current 22-question Security Health Check.",
+        );
+      }
+  
+      const { data: savedAssessment, error: assessmentError } =
+        await supabase
+          .from("security_assessments")
+          .insert({
+            user_id: user.id,
+            score,
+            risk_level: riskLevel,
+            completed_at: new Date().toISOString(),
+          })
+          .select("id")
+          .single();
+  
+      if (assessmentError) {
+        throw assessmentError;
+      }
+  
+      if (!savedAssessment) {
         throw new Error("The assessment record could not be created.");
       }
+  
+      /*
+       * Save every answer, including "not_applicable".
+       * The Security Hub excludes "not_applicable" from category scoring.
+       */
+      const answerRows = databaseQuestions.map((databaseQuestion) => {
+        const questionId = databaseQuestion.sort_order;
+        const value = answers[questionId];
 
-      const answerRows = questions.map((question) => ({
-        assessment_id: assessment.id,
-        question_id: questionBySlug.get(question.slug),
-        answer: answers[question.slug] ? "yes" : "no",
-        explanation_viewed: false,
-      }));
+        if (value === undefined) {
+          throw new Error(
+            `Answer ${questionId} is missing. Please complete all assessment questions before submitting.`,
+          );
+        }
 
+        return {
+          assessment_id: savedAssessment.id,
+          question_id: databaseQuestion.id,
+          answer:
+            value === null
+              ? "not_applicable"
+              : value === true
+                ? "yes"
+                : "no",
+          explanation_viewed: false,
+        };
+      });
+  
       const { error: answersError } = await supabase
         .from("assessment_answers")
         .insert(answerRows);
-
-      if (answersError) throw answersError;
-
+  
+      if (answersError) {
+        throw answersError;
+      }
+  
       setSaved(true);
       setSaveError("");
-    } catch (error: unknown) {
-      const detailedMessage = getSupabaseErrorMessage(error);
-
-      console.warn("Assessment save failed:", detailedMessage);
-      setSaveError(detailedMessage);
-      saveStarted.current = false;
-    } finally {
-      setSaving(false);
+    } catch (error) {
+      console.error("Assessment save error:", error);
+  
+      setSaved(false);
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "We could not save your assessment result right now.",
+      );
+  
+      // Allow the user to retry.
+      saveStartedRef.current = false;
     }
   }
+  
+  useEffect(() => {
+    if (!submitted || saveStartedRef.current) return;
+  
+    void saveAssessment();
+  }, [submitted]);
 
   useEffect(() => {
-    if (!done || saveStarted.current || saved) return;
-    void saveAssessment();
-  }, [done, saved]);
+    if (!submitted) return;
 
-  function chooseAnswer(slug: string, value: boolean) {
-    setAnswers((current) => ({
-      ...current,
-      [slug]: value,
-    }));
+    const timer = window.setTimeout(() => {
+      resultRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 80);
 
-    if (saved) {
-      setSaved(false);
-      saveStarted.current = false;
-    }
+    return () => window.clearTimeout(timer);
+  }, [submitted]);
 
-    setSaveError("");
+  let scoreLabel = "Needs attention";
+  let scoreClass = "high";
+
+  if (score >= 80) {
+    scoreLabel = "Strong security habits";
+    scoreClass = "low";
+  } else if (score >= 60) {
+    scoreLabel = "Good foundation";
+    scoreClass = "medium";
   }
 
-  if (loadingQuestions) {
+  if (authChecking) {
     return (
       <main>
         <section className="section narrow">
-          <div className="result">Loading your Security Health Check...</div>
-        </section>
-      </main>
-    );
-  }
+          <div className="form">
+            <div className="eyebrow">SECURITY HUB</div>
 
-  if (loadingError) {
-    return (
-      <main>
-        <section className="section narrow">
-          <div className="result">
-            <h2>We could not load the assessment.</h2>
-            <p>{loadingError}</p>
+            <h1>Checking your secure session…</h1>
+
+            <p>
+              Please wait while we verify your account before opening the
+              assessment.
+            </p>
           </div>
         </section>
       </main>
@@ -718,164 +550,264 @@ export default function Assessment() {
 
   return (
     <main>
-      <Hero eyebrow="PERSONAL SECURITY CHECK" title="How prepared are you?">
-        Answer 12 practical questions about your everyday security habits.
-        The check covers account security, suspicious messages, payments,
-        devices, privacy, digital assets and recovery readiness.
+      <Hero
+        eyebrow="PERSONAL SECURITY CHECK"
+        title="Find your biggest security gaps."
+      >
+        Answer honestly. The goal is not a perfect score—it is knowing what
+        deserves your attention next.
       </Hero>
 
       <section className="section narrow">
-        <div className="callout">
-          <strong>12-question Security Health Check</strong>
-          <p>
-            These questions are designed to reveal practical security habits,
-            not to test how much technical cybersecurity vocabulary you know.
-          </p>
-        </div>
+        {!submitted && (
+          <>
+            <div style={{ marginBottom: "1.5rem" }}>
+              <strong>
+                {answeredCount} of {qs.length} answered
+              </strong>
+            </div>
 
-        <div className="questions">
-          {questions.map((q, i) => {
-            const selected = answers[q.slug];
+            <div className="questions">
+              {qs.map((q) => {
+                const currentAnswer = answers[q.id];
 
-            return (
-              <article className="question" key={q.slug}>
-                <div className="question-head">
-                  <div>
-                    <div className="eyebrow">
-                      {categoryInfo[q.category].icon}{" "}
-                      {categoryInfo[q.category].title}
+                return (
+                  <article className="question" key={q.id}>
+                    <div>
+                      <small>
+                        {q.category} · {q.id}/{qs.length}
+                      </small>
+
+                      <h3>{q.question}</h3>
+
+                      <Explain term="Why does this matter?">
+                        <p>{q.why}</p>
+                      </Explain>
+
+                      {currentAnswer !== undefined && (
+                        <p
+                          style={{
+                            marginTop: "0.8rem",
+                            fontWeight: 700,
+                          }}
+                        >
+                          {currentAnswer === true
+                            ? q.yes
+                            : currentAnswer === false
+                              ? q.no
+                              : q.notApplicable}
+                        </p>
+                      )}
                     </div>
 
-                    <h3>
-                      {i + 1}. {q.question}
-                    </h3>
-                  </div>
-
-                  <div className="choices">
-                    <button
-                      type="button"
-                      className={selected === true ? "selected" : ""}
-                      onClick={() => chooseAnswer(q.slug, true)}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "flex-start",
+                        flexWrap: "wrap",
+                      }}
                     >
-                      Yes
-                    </button>
+                      <button
+                        type="button"
+                        className={currentAnswer === true ? "selected" : ""}
+                        onClick={() => answer(q.id, true)}
+                      >
+                        Yes
+                      </button>
 
-                    <button
-                      type="button"
-                      className={selected === false ? "selected" : ""}
-                      onClick={() => chooseAnswer(q.slug, false)}
-                    >
-                      No / Not sure
-                    </button>
-                  </div>
-                </div>
+                      <button
+                        type="button"
+                        className={currentAnswer === false ? "selected" : ""}
+                        onClick={() => answer(q.id, false)}
+                      >
+                        No / Not sure
+                      </button>
 
-                <Explain term="Why this matters">
-                  {q.explanation}
-                </Explain>
-              </article>
-            );
-          })}
-        </div>
+                      {q.notApplicable && (
+                        <button
+                          type="button"
+                          className={
+                            currentAnswer === null ? "selected" : ""
+                          }
+                          onClick={() => answer(q.id, null)}
+                        >
+                          Not applicable
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
 
-        {done && (
-          <div className="score">
-            <div className="score-number">{score}</div>
+        {submitted && (
+          <div className="assessment-result-section" ref={resultRef}>
+            <div className="score">
+              <div className={`score-number ${scoreClass}`}>{score}</div>
 
-            <div>
-              <h2>Your Security Health snapshot</h2>
+              <div>
+                <small>SECURITY HEALTH SCORE</small>
 
-              <p>
-                <strong>
-                  {score >= 80
-                    ? "Strong baseline"
-                    : score >= 50
-                    ? "Good foundation with areas to improve"
-                    : "Several areas need attention"}
-                </strong>
-              </p>
+                <h2>{scoreLabel}</h2>
 
-              {score >= 80 ? (
                 <p>
-                  Keep practicing verification habits and review your security
-                  settings regularly.
+                  Your score is based only on the security practices that
+                  apply to you across the 22-question assessment. Questions marked "Not applicable" are excluded
+                  from the score.
                 </p>
-              ) : score >= 50 ? (
-                <p>
-                  You have a useful foundation, but several practical changes
-                  can strengthen your protection.
-                </p>
+              </div>
+            </div>
+
+            <div className="callout">
+              <strong>Your priority areas</strong>
+
+              {priorityCategories.length > 0 ? (
+                <>
+                  <p>
+                    These are the areas with your lowest applicable scores.
+                    Start with these rather than trying to fix everything at
+                    once.
+                  </p>
+
+                  <ul
+                    style={{
+                      margin: "0.9rem 0 0",
+                      paddingLeft: "1.25rem",
+                    }}
+                  >
+                    {priorityCategories.map((category) => (
+                      <li key={category.name} style={{ marginBottom: "0.45rem" }}>
+                        <strong>{category.name}</strong> — {category.score}%
+                      </li>
+                    ))}
+                  </ul>
+                </>
               ) : (
                 <p>
-                  Start with the areas below that need the most attention,
-                  especially account protection, payment verification and
-                  recovery readiness.
+                  Review the assessment again and identify the areas where you
+                  answered "No / Not sure."
                 </p>
               )}
+            </div>
+
+            <section style={{ marginTop: "1.5rem" }}>
+              <h2>Your security areas</h2>
+
+              <p>
+                These scores show where your security habits are strongest and
+                where improvement may be most useful.
+              </p>
 
               <div className="grid">
-                {categoryScores.map((item) => (
-                  <div className="card" key={item.category}>
-                    <div style={{ fontSize: "1.75rem" }}>
-                      {item.icon}
-                    </div>
-                    <h3>{item.title}</h3>
-                    <strong>{item.score}/100</strong>
-                    <p>
-                      {item.score >= 80
-                        ? "Strong"
-                        : item.score >= 50
-                        ? "Needs attention"
-                        : "Priority area"}
-                    </p>
-                  </div>
+                {categories.map((category) => (
+                  <article className="card" key={category.name}>
+                    <small>{category.name.toUpperCase()}</small>
+
+                    {category.score === null ? (
+                      <>
+                        <h3>Not applicable</h3>
+
+                        <p>
+                          This area was excluded because it does not apply to
+                          you.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h3>{category.score}%</h3>
+
+                        <p>
+                          {category.score >= 80
+                            ? "Strong"
+                            : category.score >= 60
+                              ? "Good foundation"
+                              : category.score >= 40
+                                ? "Needs attention"
+                                : "Priority area"}
+                        </p>
+                      </>
+                    )}
+                  </article>
                 ))}
               </div>
+            </section>
 
-              {weakestCategory && (
-                <div className="callout">
-                  <strong>Your biggest improvement opportunity</strong>
-                  <p>
-                    {weakestCategory.title} — {weakestCategory.score}/100.
-                    Review the explanations above and focus on strengthening
-                    this area first.
-                  </p>
-                </div>
-              )}
+            <div className="callout">
+              <strong>What should you do next?</strong>
 
-              {saving && (
+              <p>
+                Focus on your weakest applicable category first. Small
+                improvements in accounts, devices, verification, privacy,
+                financial safety, recovery and incident preparation can
+                significantly improve everyday security.
+              </p>
+
+              <p>
+                Remember: the goal is not to score perfectly. The goal is to
+                know what to improve before a real incident happens.
+              </p>
+            </div>
+
+            <Explain term="Why does this assessment matter?">
+              <p>
+                Security is not one setting or one application. It is a
+                collection of habits involving accounts, devices, networks,
+                payments, privacy, identity, recovery and verification.
+              </p>
+
+              <p>
+                A simple assessment helps identify practical weaknesses before
+                they become urgent problems.
+              </p>
+            </Explain>
+
+            {saved === false && (
+              <div className="notice">
+                <strong>Your result is still available here.</strong>
+
                 <p>
-                  <strong>Saving your assessment...</strong>
+                  We could not save this assessment to your Security Hub.
+                  {saveError ? ` ${saveError}` : ""}
                 </p>
-              )}
+              </div>
+            )}
 
-              {saved && (
+            {saved === true && (
+              <div className="notice">
+                <strong>Assessment saved securely.</strong>
+
                 <p>
-                  <strong>
-                    Your assessment has been saved to your Security Hub.
-                  </strong>
+                  Your result has been saved to your Security Hub account.
                 </p>
-              )}
+              </div>
+            )}
 
-              {saveError && (
-                <div className="callout">
-                  <strong>We could not save your assessment.</strong>
-                  <p>{saveError}</p>
+            <div
+              className="result-actions"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.75rem",
+                marginTop: "1.5rem",
+              }}
+            >
+              <button
+                type="button"
+                className="button primary"
+                onClick={() => router.push("/security-hub")}
+              >
+                Proceed to your Security Hub →
+              </button>
 
-                  <button
-                    type="button"
-                    className="button primary"
-                    onClick={() => {
-                      saveStarted.current = false;
-                      setSaveError("");
-                      void saveAssessment();
-                    }}
-                    disabled={saving}
-                  >
-                    {saving ? "Trying again..." : "Try again"}
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                className="button secondary"
+                onClick={resetAssessment}
+              >
+                Retake Assessment
+              </button>
             </div>
           </div>
         )}

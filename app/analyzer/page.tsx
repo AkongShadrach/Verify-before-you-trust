@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-
+import { useEffect, useRef, useState } from "react";
 import { Hero, Explain } from "@/components/ui";
 
 type Signal = {
@@ -193,8 +192,11 @@ export default function Analyzer() {
   const [signals, setSignals] = useState<Signal[]>([]);
   const [analyzed, setAnalyzed] = useState(false);
 
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
   function run() {
     const result = getSignals(text);
+
     setSignals(result);
     setAnalyzed(true);
   }
@@ -204,6 +206,19 @@ export default function Analyzer() {
     setSignals([]);
     setAnalyzed(false);
   }
+
+  useEffect(() => {
+    if (!analyzed) return;
+
+    const timer = window.setTimeout(() => {
+      resultRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 50);
+
+    return () => window.clearTimeout(timer);
+  }, [analyzed]);
 
   const risk = getRiskDetails(signals.length);
 
@@ -217,7 +232,8 @@ export default function Analyzer() {
         why they matter and what you should do next.
       </Hero>
 
-      <section className="section narrow">
+      {/* ANALYZER INPUT */}
+      <section className="section narrow analyzer-input-section">
         <div className="form">
           <label>
             <strong>Suspicious message</strong>
@@ -254,6 +270,7 @@ export default function Analyzer() {
             }}
           >
             <button
+              type="button"
               className="button primary"
               onClick={run}
               disabled={!text.trim()}
@@ -264,6 +281,7 @@ export default function Analyzer() {
             {text && (
               <button
                 type="button"
+                className="button secondary"
                 onClick={clearAnalyzer}
               >
                 Clear
@@ -273,11 +291,13 @@ export default function Analyzer() {
         </div>
       </section>
 
+      {/* RESULT */}
       {analyzed && (
-        <section className="section narrow">
+        <section
+          className="section narrow analyzer-result-section"
+          ref={resultRef}
+        >
           <div className="result">
-
-            {/* RESULT SUMMARY */}
             <div
               style={{
                 textAlign: "center",
@@ -305,7 +325,6 @@ export default function Analyzer() {
               </p>
             </div>
 
-            {/* NO SIGNALS */}
             {signals.length === 0 ? (
               <>
                 <div className="callout">
@@ -370,7 +389,6 @@ export default function Analyzer() {
                   ))}
                 </div>
 
-                {/* IMMEDIATE ACTION */}
                 <div className="callout">
                   <strong>Recommended action</strong>
 
@@ -383,7 +401,6 @@ export default function Analyzer() {
               </>
             )}
 
-            {/* INDEPENDENT VERIFICATION */}
             <Explain term="How do I independently verify?">
               <p>
                 Independently verify means checking the claim using a trusted
@@ -402,13 +419,7 @@ export default function Analyzer() {
               </p>
             </Explain>
 
-            {/* LIMITATION */}
-            <div
-              className="callout"
-              style={{
-                marginTop: "1rem",
-              }}
-            >
+            <div className="callout">
               <strong>Important limitation</strong>
 
               <p>
@@ -419,13 +430,7 @@ export default function Analyzer() {
               </p>
             </div>
 
-            {/* CORE PRINCIPLE */}
-            <div
-              className="callout"
-              style={{
-                marginTop: "1rem",
-              }}
-            >
+            <div className="callout">
               <strong>VERIFY BEFORE YOU TRUST</strong>
 
               <p>
@@ -435,7 +440,6 @@ export default function Analyzer() {
               </p>
             </div>
 
-            {/* ACTION */}
             <div
               style={{
                 display: "flex",
@@ -445,9 +449,10 @@ export default function Analyzer() {
             >
               <button
                 type="button"
+                className="button primary"
                 onClick={clearAnalyzer}
               >
-                Analyze another message
+                Analyze another message →
               </button>
             </div>
           </div>

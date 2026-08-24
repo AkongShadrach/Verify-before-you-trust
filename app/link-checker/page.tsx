@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Hero, Explain } from "@/components/ui";
 
 type CheckResult = {
@@ -13,6 +13,8 @@ export default function LinkChecker() {
   const [results, setResults] = useState<CheckResult[]>([]);
   const [checked, setChecked] = useState(false);
   const [domain, setDomain] = useState("");
+
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
   function check() {
     const input = u.trim();
@@ -84,8 +86,7 @@ export default function LinkChecker() {
       if (x.port && !["80", "443"].includes(x.port)) {
         findings.push({
           type: "warning",
-          message:
-            `The link uses a non-standard port (${x.port}). This is not automatically malicious, but it deserves additional verification.`,
+          message: `The link uses a non-standard port (${x.port}). This is not automatically malicious, but it deserves additional verification.`,
         });
       }
 
@@ -120,6 +121,19 @@ export default function LinkChecker() {
     setChecked(false);
   }
 
+  useEffect(() => {
+    if (!checked) return;
+
+    const timer = window.setTimeout(() => {
+      resultRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 50);
+
+    return () => window.clearTimeout(timer);
+  }, [checked]);
+
   const warningCount = results.filter(
     (result) => result.type === "warning"
   ).length;
@@ -136,7 +150,8 @@ export default function LinkChecker() {
         guarantee that a website is safe or legitimate.
       </Hero>
 
-      <section className="section narrow">
+      {/* INPUT */}
+      <section className="section narrow analyzer-input-section">
         <div className="form">
           <label>
             <strong>Website or link</strong>
@@ -175,6 +190,7 @@ export default function LinkChecker() {
             }}
           >
             <button
+              type="button"
               className="button primary"
               onClick={check}
               disabled={!u.trim()}
@@ -185,6 +201,7 @@ export default function LinkChecker() {
             {u && (
               <button
                 type="button"
+                className="button secondary"
                 onClick={clear}
               >
                 Clear
@@ -194,10 +211,13 @@ export default function LinkChecker() {
         </div>
       </section>
 
+      {/* RESULT */}
       {checked && (
-        <section className="section narrow">
+        <section
+          className="section narrow analyzer-result-section"
+          ref={resultRef}
+        >
           <div className="result">
-
             {/* RESULT HEADER */}
             <div
               style={{
@@ -339,18 +359,13 @@ export default function LinkChecker() {
             </div>
 
             {/* ACTION */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: "1.5rem",
-              }}
-            >
+            <div className="result-actions">
               <button
                 type="button"
+                className="button primary"
                 onClick={clear}
               >
-                Check another link
+                Check another link →
               </button>
             </div>
           </div>
