@@ -16,6 +16,7 @@ import {
   Shield,
   WalletCards,
   BadgeCheck,
+  ChevronDown,
 } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/browser-client";
@@ -86,6 +87,19 @@ const tools = [
     href: "/consultancy",
     label: "Request assistance",
   },
+];
+
+const exploreLinks = [
+  { title: "Learning", href: "/learn" },
+  { title: "Verify This", href: "/verify" },
+  { title: "Scam Analyzer", href: "/analyzer" },
+  { title: "Simulations", href: "/simulations" },
+  { title: "Security Emergency", href: "/emergency" },
+  { title: "Security Health", href: "/assessment" },
+  { title: "Knowledge Center", href: "/knowledge" },
+  { title: "Secure Your Accounts", href: "/secure-accounts" },
+  { title: "Tools", href: "/tools" },
+  { title: "Get Help", href: "/consultancy" },
 ];
 
 const snapshotItems = [
@@ -907,12 +921,132 @@ export default function SecurityHub() {
     .security-priority-card > summary::-webkit-details-marker {
       display: none;
     }
+
+    .security-priority-chevron {
+      color: #0b4f71;
+      transition: transform 160ms ease;
+    }
+
+    .security-priority-card[open] .security-priority-chevron {
+      transform: rotate(180deg);
+    }
+
+    .security-explore {
+      margin-top: 1.25rem;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .security-explore > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      list-style: none;
+      padding: 0.9rem 1.1rem;
+      background: #0b4f71;
+      color: #ffffff;
+      font-weight: 800;
+      border-radius: 0.75rem;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .security-explore > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .security-explore > summary:hover {
+      background: #083d58;
+      box-shadow: 0 6px 18px rgba(11, 79, 113, 0.18);
+    }
+
+    .security-explore > summary:focus-visible {
+      outline: 3px solid rgba(11, 79, 113, 0.25);
+      outline-offset: 3px;
+    }
+
+    .security-explore[open] > summary {
+      border-radius: 0.75rem 0.75rem 0 0;
+    }
+
+    .security-explore-menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      padding: 0.8rem;
+      background: #ffffff;
+      border: 1px solid #d9e2e7;
+      border-top: 0;
+      border-radius: 0 0 0.75rem 0.75rem;
+    }
+
+    .security-explore-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid #d9e2e7;
+      border-radius: 0.55rem;
+      background: #f8fbfc;
+      color: #123247;
+      text-decoration: none;
+      font-weight: 700;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+
+    .security-explore-link:hover {
+      border-color: #0b4f71;
+      background: #eef7fb;
+      transform: translateY(-1px);
+    }
+
+    .security-back-to-top {
+      display: flex;
+      justify-content: center;
+      padding: 0 1rem 2rem;
+    }
+
+    .security-back-to-top a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8rem;
+      padding: 0.65rem 1rem;
+      border: 1px solid #b9dfe3;
+      border-radius: 999px;
+      background: #eef7f8;
+      color: #0b4f71;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .security-back-to-top a:hover {
+      background: #dfeff2;
+    }
+
+    @media (max-width: 700px) {
+      .security-explore-menu {
+        grid-template-columns: 1fr;
+      }
+
+      .security-explore > summary {
+        min-height: 3.25rem;
+        padding: 0.9rem 1rem;
+      }
+
+      .security-explore-link {
+        min-height: 3.15rem;
+      }
+    }
   `;
 
   return (
     <>
       <style>{priorityCardStyles}</style>
-      <main>
+      <main id="security-hub-top">
       {/* HERO */}
       <section
         className="section hero"
@@ -930,6 +1064,32 @@ export default function SecurityHub() {
           health, understand suspicious situations, practice safer
           decisions and get help when you need it.
         </p>
+      </section>
+
+      {/* EXPLORE THE PLATFORM */}
+      <section
+        className="section"
+        style={{ paddingTop: "0.5rem", paddingBottom: "0.5rem" }}
+      >
+        <details className="security-explore">
+          <summary>
+            <span>Explore the Platform</span>
+            <ChevronDown size={20} strokeWidth={2} aria-hidden="true" />
+          </summary>
+
+          <div className="security-explore-menu">
+            {exploreLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="security-explore-link"
+              >
+                <span>{item.title}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </details>
       </section>
 
       {/* SECURITY SNAPSHOT */}
@@ -1323,9 +1483,9 @@ export default function SecurityHub() {
                     <>
                       <p style={{ margin: "0.35rem 0 0" }}>
                         These areas scored below 60/100. Work through them from
-                        the lowest score upward. <strong>Click any area to expand
-                        its action plan</strong> and see why it matters, what to
-                        do now and where to continue.
+                        the lowest score upward. <strong>View any area to see its
+                        action plan</strong> and why it matters, what to do now
+                        and where to continue.
                       </p>
 
                       <div
@@ -1414,19 +1574,35 @@ export default function SecurityHub() {
                                           fontWeight: 700,
                                         }}
                                       >
-                                        Priority area · Click to expand action plan
+                                        Priority area · View action plan
                                       </div>
                                     </div>
                                   </div>
 
-                                  <strong
+                                  <div
                                     style={{
-                                      color: presentation.color,
-                                      whiteSpace: "nowrap",
+                                      display: "inline-flex",
+                                      alignItems: "center",
+                                      gap: "0.5rem",
+                                      flexShrink: 0,
                                     }}
                                   >
-                                    {category.score}/100
-                                  </strong>
+                                    <strong
+                                      style={{
+                                        color: presentation.color,
+                                        whiteSpace: "nowrap",
+                                      }}
+                                    >
+                                      {category.score}/100
+                                    </strong>
+
+                                    <ChevronDown
+                                      className="security-priority-chevron"
+                                      size={20}
+                                      strokeWidth={2}
+                                      aria-hidden="true"
+                                    />
+                                  </div>
                                 </div>
 
                                 <div

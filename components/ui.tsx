@@ -98,7 +98,7 @@ export function Header() {
         {/* DESKTOP NAVIGATION */}
         <nav className="main-nav" aria-label="Main navigation">
           <Link href="/learn" className="nav-link">
-            Learn
+            Learning
           </Link>
 
           <Link href="/verify" className="nav-link">
@@ -247,7 +247,6 @@ export function Footer() {
 
         <div className="footer-links">
           <Link href="/knowledge">Knowledge</Link>
-          <Link href="/book">The Book</Link>
           <Link href="/team">Meet Our Team</Link>
           <Link href="/business">Business</Link>
           <Link href="/privacy">Privacy</Link>

@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Header, Footer } from "@/components/ui";
+import { BackToTop } from "@/components/BackToTopButton";
 
 export const metadata = {
   title: "VERIFY BEFORE YOU TRUST",
@@ -21,6 +22,7 @@ export default function Layout({
       <body>
         <Header />
         {children}
+        <BackToTop />
         <Footer />
       </body>
     </html>
