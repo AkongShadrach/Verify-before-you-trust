@@ -4579,3 +4579,30 @@ a:hover {
     transition: none;
   }
 }
+
+/* =========================================================
+   MOBILE NAVIGATION — FINAL VISIBILITY FIX
+   Overrides the older .header nav { display: none; } rule
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .header .mobile-nav-shell {
+    display: block;
+  }
+
+  .header .mobile-nav {
+    display: grid;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .header .mobile-nav-primary,
+  .header .mobile-nav-account {
+    display: grid;
+  }
+
+  .header .mobile-nav a,
+  .header .mobile-nav button {
+    display: flex;
+  }
+}
