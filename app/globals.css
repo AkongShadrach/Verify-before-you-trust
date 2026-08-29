@@ -74,7 +74,7 @@ button:disabled {
 .header-inner {
   max-width: 1240px;
   margin: auto;
-  padding: 13px 24px;
+  padding: 5px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1642,7 +1642,7 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 11px;
+  padding: 6px 12px;
   border: 1px solid #d5e0e7;
   border-radius: 8px;
   background: #ffffff;
