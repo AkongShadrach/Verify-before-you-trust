@@ -2,11 +2,9 @@ import Link from "next/link";
 import {
   Building2,
   Compass,
-  FlaskConical,
   Link2,
   LockKeyhole,
   MessageCircleWarning,
-  SearchCheck,
   ShieldCheck,
   Siren,
   UserRoundCheck,
@@ -57,36 +55,48 @@ const actions = [
 ];
 
 const features = [
-  [
-    "Verify This",
-    "A guided entry point for any security concern.",
-    "/verify",
-  ],
-  [
-    "Scam Analyzer",
-    "Identify common warning signals before acting.",
-    "/analyzer",
-  ],
-  [
-    "Simulation Lab",
-    "Practice realistic security decisions.",
-    "/simulations",
-  ],
-  [
-    "Security Emergency Center",
-    "STOP → PRESERVE → SECURE → REPORT → VERIFY → RECOVER.",
-    "/emergency",
-  ],
-  [
-    "Security Health",
-    "Find practical gaps and priority actions.",
-    "/assessment",
-  ],
-  [
-    "Knowledge Center",
-    "Connect the 120-chapter book to practical learning.",
-    "/knowledge",
-  ],
+  {
+    title: "Verify This",
+    description:
+      "Have something suspicious in front of you? Get a guided way to assess it before you act.",
+    href: "/verify",
+    action: "Verify something →",
+  },
+  {
+    title: "Scam Analyzer",
+    description:
+      "Examine suspicious messages, offers and situations for common warning signs before acting.",
+    href: "/analyzer",
+    action: "Analyze a scam →",
+  },
+  {
+    title: "Simulation Lab",
+    description:
+      "Practice realistic cybersecurity decisions before you face them in real life.",
+    href: "/simulations",
+    action: "Try a simulation →",
+  },
+  {
+    title: "Security Emergency Center",
+    description:
+      "Find the safest next steps when you think something has already gone wrong.",
+    href: "/emergency",
+    action: "Get emergency guidance →",
+  },
+  {
+    title: "Security Health",
+    description:
+      "Check your security habits and identify the areas that need the most attention.",
+    href: "/assessment",
+    action: "Check my security →",
+  },
+  {
+    title: "Knowledge Center",
+    description:
+      "Learn practical cybersecurity concepts, explained in simple and useful terms.",
+    href: "/knowledge",
+    action: "Start learning →",
+  },
 ];
 
 export default function Home() {
@@ -172,6 +182,7 @@ export default function Home() {
         <div className="section-intro">
           <div>
             <div className="eyebrow">THE PLATFORM</div>
+
             <h2>From uncertainty to a safer next step.</h2>
           </div>
 
@@ -182,21 +193,17 @@ export default function Home() {
         </div>
 
         <div className="grid">
-          {features.map((feature, index) => (
+          {features.map((feature) => (
             <Link
               className="card"
-              href={feature[2]}
-              key={feature[0]}
+              href={feature.href}
+              key={feature.title}
             >
-              <small>
-                {String(index + 1).padStart(2, "0")}
-              </small>
+              <h3>{feature.title}</h3>
 
-              <h3>{feature[0]}</h3>
+              <p>{feature.description}</p>
 
-              <p>{feature[1]}</p>
-
-              <strong>Open →</strong>
+              <strong>{feature.action}</strong>
             </Link>
           ))}
         </div>

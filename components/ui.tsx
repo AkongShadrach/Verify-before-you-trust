@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 
 export function Header() {
   const router = useRouter();
+
   const [email, setEmail] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -35,6 +37,26 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    if (menuOpen) {
+      document.addEventListener("keydown", handleEscape);
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   async function handleSignOut() {
     setSigningOut(true);
 
@@ -44,6 +66,7 @@ export function Header() {
       await supabase.auth.signOut();
 
       setEmail(null);
+      setMenuOpen(false);
 
       router.push("/");
       router.refresh();
@@ -55,28 +78,31 @@ export function Header() {
   return (
     <header className="header">
       <div className="header-inner">
-        <Link href="/" className="brand" aria-label="VERIFY BEFORE YOU TRUST">
-  <Image
-    src="/logo-v3.png"
-    alt="VERIFY BEFORE YOU TRUST"
-    width={220}
-    height={71}
-    priority
-    className="brand-logo"
-  />
-</Link>
+        {/* BRAND */}
+        <Link
+          href="/"
+          className="brand"
+          aria-label="VERIFY BEFORE YOU TRUST"
+          onClick={closeMenu}
+        >
+          <Image
+            src="/logo-v3.png"
+            alt="VERIFY BEFORE YOU TRUST"
+            width={220}
+            height={71}
+            priority
+            className="brand-logo"
+          />
+        </Link>
 
-        <nav className="main-nav">
+        {/* DESKTOP NAVIGATION */}
+        <nav className="main-nav" aria-label="Main navigation">
           <Link href="/learn" className="nav-link">
             Learn
           </Link>
 
           <Link href="/verify" className="nav-link">
             Verify This
-          </Link>
-
-          <Link href="/simulations" className="nav-link">
-            Simulations
           </Link>
 
           <Link href="/tools" className="nav-link">
@@ -117,7 +143,95 @@ export function Header() {
             </Link>
           )}
         </nav>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          className={`mobile-menu-button${menuOpen ? " is-open" : ""}`}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
+
+      {/* MOBILE NAVIGATION */}
+      {menuOpen && (
+        <div className="mobile-nav-shell">
+          <nav
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+          >
+            <div className="mobile-nav-primary">
+              <Link href="/learn" onClick={closeMenu}>
+                Learn
+              </Link>
+
+              <Link href="/verify" onClick={closeMenu}>
+                Verify This
+              </Link>
+
+              <Link href="/tools" onClick={closeMenu}>
+                Tools
+              </Link>
+
+              <Link href="/community" onClick={closeMenu}>
+                Community
+              </Link>
+
+              <Link href="/about" onClick={closeMenu}>
+                About
+              </Link>
+            </div>
+
+            <div className="mobile-nav-divider" />
+
+            <div className="mobile-nav-account">
+              <Link
+                href="/consultancy"
+                className="mobile-nav-help"
+                onClick={closeMenu}
+              >
+                Get Help
+              </Link>
+
+              {email ? (
+                <>
+                  <Link
+                    href="/security-hub"
+                    className="mobile-nav-hub"
+                    onClick={closeMenu}
+                  >
+                    Security Hub
+                  </Link>
+
+                  <button
+                    type="button"
+                    className="mobile-nav-signout"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                  >
+                    {signingOut ? "Signing out…" : "Sign out"}
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className="mobile-nav-signin"
+                  onClick={closeMenu}
+                >
+                  Sign in
+                </Link>
+              )}
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
@@ -156,7 +270,7 @@ export function Hero({
 }: {
   eyebrow: string;
   title: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <section className="page-hero">
@@ -174,7 +288,7 @@ export function Explain({
   children,
 }: {
   term: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <details className="explain">
@@ -189,15 +303,13 @@ export function Steps({
   children,
 }: {
   label?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <details className="steps">
       <summary>{label}</summary>
 
-      <div className="steps-content">
-        {children}
-      </div>
+      <div className="steps-content">{children}</div>
     </details>
   );
 }
@@ -215,8 +327,8 @@ export function Card({
   children,
   href,
 }: {
-  title: React.ReactNode;
-  children: React.ReactNode;
+  title: ReactNode;
+  children: ReactNode;
   href?: string;
 }) {
   return (

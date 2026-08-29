@@ -4168,3 +4168,414 @@ a:hover {
   padding-top: 1px !important;
   padding-bottom: 1px !important;
 }
+/* =========================================================
+   VERIFY BEFORE YOU TRUST
+   FINAL RESPONSIVE HEADER + MOBILE NAVIGATION
+   ========================================================= */
+
+/* -------------------------
+   HEADER FOUNDATION
+------------------------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  min-height: 72px;
+}
+
+.brand {
+  position: relative;
+  z-index: 102;
+}
+
+.brand-logo {
+  width: 195px;
+  height: auto;
+}
+
+/* Keep the primary navigation visually restrained.
+   Account actions remain more prominent. */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Primary navigation buttons */
+
+.main-nav .nav-link {
+  min-height: 38px;
+  padding: 8px 12px;
+}
+
+/* Get Help = primary public CTA */
+
+.main-nav .cta {
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #fff;
+  border: 1px solid var(--blue);
+  font-weight: 850;
+}
+
+.main-nav .cta:hover {
+  background: var(--blue2);
+  border-color: var(--blue2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Security Hub = account destination,
+   deliberately quieter than Get Help */
+
+.main-nav .auth-hub {
+  background: #edf5f8;
+  border-color: #cbdde6;
+  color: var(--blue);
+}
+
+.main-nav .auth-hub:hover {
+  background: #e2f0f5;
+  border-color: #b6ccd8;
+}
+
+/* Sign in = strong account action */
+
+.main-nav .auth-login {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.main-nav .auth-login:hover {
+  background: var(--blue2);
+  border-color: var(--blue2);
+}
+
+/* Sign out = intentionally quieter */
+
+.main-nav .auth-signout {
+  background: #fff;
+  color: var(--blue);
+  border-color: #c8d4db;
+}
+
+.main-nav .auth-signout:hover {
+  background: #f2f7fa;
+  color: var(--blue2);
+}
+
+/* -------------------------
+   MOBILE MENU BUTTON
+------------------------- */
+
+.mobile-menu-button {
+  display: none;
+  position: relative;
+  z-index: 102;
+
+  width: 44px;
+  height: 44px;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 0;
+
+  border: 1px solid #c8d7df;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: var(--blue);
+
+  cursor: pointer;
+}
+
+.mobile-menu-button span {
+  display: block;
+  width: 20px;
+  height: 2px;
+
+  border-radius: 999px;
+  background: currentColor;
+
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.mobile-menu-button:hover {
+  border-color: #a9c0ce;
+  background: #f2f7fa;
+}
+
+.mobile-menu-button:focus-visible {
+  outline: 3px solid rgba(18, 97, 141, 0.18);
+  outline-offset: 2px;
+}
+
+/* Transform hamburger into X */
+
+.mobile-menu-button.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-button.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-button.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* -------------------------
+   MOBILE NAVIGATION PANEL
+------------------------- */
+
+.mobile-nav-shell {
+  display: none;
+}
+
+.mobile-nav {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px 20px;
+}
+
+.mobile-nav-primary,
+.mobile-nav-account {
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-nav a,
+.mobile-nav button {
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 11px 14px;
+
+  border: 1px solid #d5e0e7;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: var(--ink);
+
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+
+  text-align: left;
+  text-decoration: none;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.mobile-nav a:hover,
+.mobile-nav button:hover {
+  background: #f2f7fa;
+  border-color: #b7cbd6;
+  color: var(--blue);
+}
+
+.mobile-nav a:focus-visible,
+.mobile-nav button:focus-visible {
+  outline: 3px solid rgba(18, 97, 141, 0.18);
+  outline-offset: 2px;
+}
+
+.mobile-nav-divider {
+  height: 1px;
+  margin: 14px 0;
+  background: #d9e2e8;
+}
+
+/* Mobile Get Help */
+
+.mobile-nav-help {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #ffffff !important;
+}
+
+.mobile-nav-help:hover {
+  background: var(--blue2) !important;
+  border-color: var(--blue2) !important;
+}
+
+/* Mobile Security Hub */
+
+.mobile-nav-hub {
+  background: #edf5f8 !important;
+  border-color: #cbdde6 !important;
+  color: var(--blue) !important;
+}
+
+/* Mobile Sign in */
+
+.mobile-nav-signin {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #ffffff !important;
+}
+
+/* Mobile Sign out */
+
+.mobile-nav-signout {
+  appearance: none;
+  cursor: pointer;
+  background: #ffffff !important;
+  color: var(--blue) !important;
+}
+
+.mobile-nav-signout:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* -------------------------
+   TABLET
+------------------------- */
+
+@media (max-width: 1050px) {
+  .header-inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .brand-logo {
+    width: 175px;
+  }
+
+  .main-nav {
+    gap: 5px;
+  }
+
+  .main-nav .nav-link {
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 0.77rem;
+  }
+
+  .main-nav .cta,
+  .main-nav .auth-login,
+  .main-nav .auth-hub,
+  .main-nav .auth-signout {
+    font-size: 0.77rem;
+  }
+}
+
+/* -------------------------
+   MOBILE
+------------------------- */
+
+@media (max-width: 900px) {
+  .header-inner {
+    min-height: 68px;
+    padding: 7px 18px;
+  }
+
+  .brand-logo {
+    width: 178px;
+  }
+
+  /* Hide desktop navigation */
+  .main-nav {
+    display: none;
+  }
+
+  /* Show mobile control */
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  /* Show opened mobile panel */
+  .mobile-nav-shell {
+    display: block;
+    border-top: 1px solid var(--line);
+    background: rgba(245, 247, 250, 0.99);
+    box-shadow: 0 18px 30px rgba(11, 61, 92, 0.08);
+  }
+}
+
+/* -------------------------
+   SMALL PHONES
+------------------------- */
+
+@media (max-width: 560px) {
+  .header-inner {
+    min-height: 64px;
+    padding: 6px 14px;
+  }
+
+  .brand-logo {
+    width: 158px;
+  }
+
+  .mobile-menu-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-nav {
+    padding: 10px 14px 18px;
+  }
+
+  .mobile-nav a,
+  .mobile-nav button {
+    min-height: 45px;
+    font-size: 0.88rem;
+  }
+}
+
+/* -------------------------
+   VERY SMALL PHONES
+------------------------- */
+
+@media (max-width: 380px) {
+  .brand-logo {
+    width: 145px;
+  }
+
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobile-nav {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* -------------------------
+   REDUCE MOTION
+------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-button span,
+  .mobile-nav a,
+  .mobile-nav button,
+  .main-nav a,
+  .main-nav button {
+    transition: none;
+  }
+}
