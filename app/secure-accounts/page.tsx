@@ -192,6 +192,11 @@ const accountCategories: AccountCategory[] = [
         icon: Landmark,
       },
       {
+        name: "Palmpay",
+        href: "/secure-accounts/palmpay",
+        icon: Landmark,
+      },
+      {
         name: "Kuda",
         href: "/secure-accounts/kuda",
         icon: Landmark,

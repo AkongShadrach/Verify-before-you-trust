@@ -1,12 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ElementType } from "react";
+import {
+  ShieldCheck,
+  SearchCheck,
+  FlaskConical,
+  Siren,
+  Bot,
+  MessageCircle,
+  LockKeyhole,
+  FolderLock,
+  Smartphone,
+  CreditCard,
+  GlobeLock,
+  Shield,
+  WalletCards,
+  BadgeCheck,
+} from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/browser-client";
 
 const tools = [
   {
-    icon: "🛡️",
+    icon: LockKeyhole,
+    title: "Secure Your Accounts",
+    description:
+      "Protect your banking, crypto, social media, email, password managers, cloud storage and other important accounts.",
+    href: "/secure-accounts",
+    label: "Secure my accounts",
+    featured: true,
+  },
+  {
+    icon: ShieldCheck,
+    title: "Knowledge",
+    description:
+      "Build your understanding of cybersecurity through practical, easy-to-follow guidance.",
+    href: "/knowledge",
+    label: "Explore knowledge",
+  },
+  {
+    icon: ShieldCheck,
     title: "Security Health Check",
     description:
       "Review your security habits and get a practical snapshot of areas that may need attention.",
@@ -14,7 +47,7 @@ const tools = [
     label: "Check my security",
   },
   {
-    icon: "🔎",
+    icon: SearchCheck,
     title: "Analyze a Suspicious Message",
     description:
       "Paste a suspicious message and check for pressure, credential requests, impersonation and other warning signs.",
@@ -22,7 +55,7 @@ const tools = [
     label: "Analyze message",
   },
   {
-    icon: "🧪",
+    icon: FlaskConical,
     title: "Practice Security Simulations",
     description:
       "Train with realistic situations involving payments, fake bank representatives, screenshots and crypto requests.",
@@ -30,7 +63,7 @@ const tools = [
     label: "Start simulation",
   },
   {
-    icon: "🚨",
+    icon: Siren,
     title: "Security Emergency",
     description:
       "Something already happened? Follow a structured response path to preserve evidence, secure accounts and recover safely.",
@@ -38,7 +71,7 @@ const tools = [
     label: "Get emergency guidance",
   },
   {
-    icon: "🤖",
+    icon: Bot,
     title: "Verify Security Assistant",
     description:
       "Not sure which tool to use? Start here and follow a structured path based on what happened.",
@@ -46,7 +79,7 @@ const tools = [
     label: "Open assistant",
   },
   {
-    icon: "💬",
+    icon: MessageCircle,
     title: "Get Human Assistance",
     description:
       "For situations that need context, review or professional assistance, send a consultation request.",
@@ -57,31 +90,13 @@ const tools = [
 
 const snapshotItems = [
   {
-    icon: "🧪",
-    title: "Simulations",
-    status: "Ready to practice",
-    description:
-      "Build safer decision-making skills with realistic security scenarios.",
-    href: "/simulations",
-    label: "Start practicing",
-  },
-  {
-    icon: "🚨",
+    icon: Siren,
     title: "Incidents",
     status: "No saved incidents yet",
     description:
-      "Incident records will appear here when the incident-tracking system is connected.",
+      "Your security incident records will appear here when the incident-tracking system is connected.",
     href: "/emergency",
     label: "Emergency guidance",
-  },
-  {
-    icon: "📚",
-    title: "Knowledge",
-    status: "Continue learning",
-    description:
-      "Build your understanding of cybersecurity through practical guidance.",
-    href: "/knowledge",
-    label: "Explore knowledge",
   },
 ];
 
@@ -101,7 +116,7 @@ type AssessmentAnswer = {
 };
 
 type SecurityCategory = {
-  icon: string;
+  icon: ElementType;
   title: string;
   slugs: string[];
   sortOrders: number[];
@@ -132,7 +147,7 @@ type SecurityCategory = {
  */
 const securityCategories: SecurityCategory[] = [
   {
-    icon: "🔐",
+    icon: LockKeyhole,
     title: "Account Security",
     slugs: ["unique-passwords", "mfa-enabled", "password-manager", "otp-protection"],
     sortOrders: [1, 2, 4, 13],
@@ -148,7 +163,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/assessment",
   },
   {
-    icon: "🗂️",
+    icon: FolderLock,
     title: "Data & Recovery Security",
     slugs: ["recovery-method", "backup-awareness", "account-recovery"],
     sortOrders: [3, 14],
@@ -164,7 +179,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/emergency",
   },
   {
-    icon: "📱",
+    icon: Smartphone,
     title: "Device & Mobile Security",
     slugs: ["software-updates", "screen-lock", "official-apps", "suspicious-downloads"],
     sortOrders: [5, 6, 7, 19],
@@ -180,7 +195,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/knowledge",
   },
   {
-    icon: "💬",
+    icon: MessageCircle,
     title: "Scam & Social Engineering",
     slugs: ["link-verification", "urgency-pressure", "independent-contact"],
     sortOrders: [8, 9, 10],
@@ -196,7 +211,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/simulations",
   },
   {
-    icon: "💳",
+    icon: CreditCard,
     title: "Financial Security",
     slugs: ["payment-verification", "pos-verification", "transfer-verification"],
     sortOrders: [11, 12],
@@ -212,7 +227,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/simulations",
   },
   {
-    icon: "🌐",
+    icon: GlobeLock,
     title: "Network & Internet Security",
     slugs: ["public-wifi", "network-security", "secure-browsing"],
     sortOrders: [15],
@@ -228,7 +243,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/knowledge",
   },
   {
-    icon: "🔒",
+    icon: Shield,
     title: "Privacy & Personal Data",
     slugs: ["social-media-privacy", "data-sharing", "permission-review"],
     sortOrders: [16, 21],
@@ -244,7 +259,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/knowledge",
   },
   {
-    icon: "₿",
+    icon: WalletCards,
     title: "Digital Asset Security",
     slugs: ["crypto-secrets", "crypto-transaction-check"],
     sortOrders: [17, 18],
@@ -260,7 +275,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/crypto",
   },
   {
-    icon: "🚨",
+    icon: Siren,
     title: "Incident Response & Readiness",
     slugs: ["incident-plan", "incident-response"],
     sortOrders: [20],
@@ -276,7 +291,7 @@ const securityCategories: SecurityCategory[] = [
     nextHref: "/emergency",
   },
   {
-    icon: "🪪",
+    icon: BadgeCheck,
     title: "Identity Protection",
     slugs: ["identity-verification", "identity-information"],
     sortOrders: [22],
@@ -401,27 +416,42 @@ export default function SecurityHub() {
       setLoading(true);
       setAssessmentLoading(true);
 
-      const {
-        data: { user: currentUser },
-        error,
-      } = await supabase.auth.getUser();
+      /*
+       * getUser() can throw AuthSessionMissingError when there is no
+       * authenticated session. That is a normal signed-out state, not
+       * a page-breaking error, so handle it explicitly.
+       */
+      let currentUser: any = null;
+
+      try {
+        const {
+          data: { user: fetchedUser },
+          error,
+        } = await supabase.auth.getUser();
+
+        if (error) {
+          console.warn("Security Hub auth check:", error.message);
+        } else {
+          currentUser = fetchedUser ?? null;
+        }
+      } catch (authError: any) {
+        /*
+         * No active session is expected when a visitor opens the Hub
+         * while signed out. Treat it as signed out instead of allowing
+         * Supabase's AuthSessionMissingError to crash the page.
+         */
+        if (
+          authError?.name !== "AuthSessionMissingError" &&
+          authError?.message !== "Auth session missing!"
+        ) {
+          console.error("Security Hub auth error:", authError);
+        }
+        currentUser = null;
+      }
 
       if (!mounted) return;
 
-      if (error) {
-        console.error("Security Hub auth error:", error);
-
-        setUser(null);
-        setAssessment(null);
-        setAssessmentHistory([]);
-        setAssessmentAnswers([]);
-        setLoading(false);
-        setAssessmentLoading(false);
-
-        return;
-      }
-
-      setUser(currentUser ?? null);
+      setUser(currentUser);
       setLoading(false);
 
       if (!currentUser) {
@@ -629,7 +659,7 @@ export default function SecurityHub() {
       setAssessmentLoading(false);
     }
 
-    initialize();
+    void initialize();
 
     const {
       data: { subscription },
@@ -642,7 +672,7 @@ export default function SecurityHub() {
          * updating its auth state before we query user-specific data.
          */
         setTimeout(() => {
-          handleAuthChange(currentUser);
+          void handleAuthChange(currentUser);
         }, 0);
       },
     );
@@ -1189,7 +1219,17 @@ export default function SecurityHub() {
                             }}
                           >
                             <span style={{ fontSize: "1.35rem" }}>
-                              {category.icon}
+                              {(() => {
+  const Icon = category.icon;
+
+  return (
+    <Icon
+      size={17}
+      strokeWidth={1.9}
+      aria-hidden="true"
+    />
+  );
+})()}
                             </span>
                             <div>
                               <strong>{category.title}</strong>
@@ -1296,6 +1336,7 @@ export default function SecurityHub() {
                         }}
                       >
                         {priorityCategories.map((category, index) => {
+                          const CategoryIcon = category.icon;
                           const presentation = getScorePresentation(category.score);
                           const progress = Math.max(0, Math.min(100, category.score));
 
@@ -1344,8 +1385,24 @@ export default function SecurityHub() {
                                     >
                                       {index + 1}.
                                     </span>
-                                    <span style={{ fontSize: "1.1rem" }}>
-                                      {category.icon}
+                                    <span
+                                      style={{
+                                        width: "2rem",
+                                        height: "2rem",
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        borderRadius: "0.45rem",
+                                        background: presentation.background,
+                                        color: presentation.color,
+                                        flexShrink: 0,
+                                      }}
+                                    >
+                                      <CategoryIcon
+                                        size={17}
+                                        strokeWidth={1.9}
+                                        aria-hidden="true"
+                                      />
                                     </span>
                                     <div style={{ minWidth: 0 }}>
                                       <strong>{category.title}</strong>
@@ -1786,6 +1843,7 @@ export default function SecurityHub() {
 
             <div className="grid">
               {categoryResults.map((category) => {
+                const CategoryIcon = category.icon;
                 const presentation = getScorePresentation(category.score);
 
                 return (
@@ -1798,11 +1856,22 @@ export default function SecurityHub() {
                   >
                     <div
                       style={{
-                        fontSize: "2rem",
-                        marginBottom: "0.75rem",
+                        width: "3rem",
+                        height: "3rem",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "0.7rem",
+                        background: presentation.background,
+                        color: presentation.color,
+                        marginBottom: "1rem",
                       }}
                     >
-                      {category.icon}
+                      <CategoryIcon
+                        size={25}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <h3>{category.title}</h3>
@@ -1864,41 +1933,142 @@ export default function SecurityHub() {
             </div>
           )}
 
-        {/* OTHER SNAPSHOT ITEMS */}
+        {/* INCIDENT TRACKING */}
+        <div
+          style={{
+            marginTop: "2.25rem",
+            marginBottom: "0.9rem",
+          }}
+        >
+          <div className="eyebrow">INCIDENT TRACKING</div>
+
+          <h2 style={{ marginTop: "0.35rem" }}>
+            Track your security incidents below.
+          </h2>
+
+          <p style={{ marginTop: "0.45rem" }}>
+            Your incident records will appear here as the incident-tracking
+            system is finalized and connected to your Security Hub.
+          </p>
+        </div>
+
         <div className="grid">
-          {snapshotItems.map((item) => (
-            <Link
-              className="card"
-              href={item.href}
-              key={item.title}
+          {snapshotItems.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Link
+                className="card"
+                href={item.href}
+                key={item.title}
+                style={{
+                  borderTop: "4px solid #0b4f71",
+                }}
+              >
+                <div
+                  style={{
+                    width: "3rem",
+                    height: "3rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "0.7rem",
+                    background: "#eef7f8",
+                    color: "#0b4f71",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  <Icon
+                    size={25}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <h3>{item.title}</h3>
+
+                <strong
+                  style={{
+                    display: "block",
+                    marginBottom: "0.75rem",
+                    color: "#0b4f71",
+                  }}
+                >
+                  {item.status}
+                </strong>
+
+                <p>{item.description}</p>
+
+                <span className="button">
+                  {item.label} →
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* SECURE YOUR ACCOUNTS */}
+      <section className="section">
+        <div
+          className="card"
+          style={{
+            borderTop: "4px solid #0b4f71",
+            background: "#f8fbfc",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "1rem",
+              flexWrap: "wrap",
+            }}
+          >
+            <div
+              style={{
+                width: "3.5rem",
+                height: "3.5rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "0.8rem",
+                background: "#eef7f8",
+                color: "#0b4f71",
+                flexShrink: 0,
+              }}
             >
-              <div
-                style={{
-                  fontSize: "2rem",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                {item.icon}
+              <LockKeyhole
+                size={29}
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </div>
+
+            <div style={{ flex: 1, minWidth: "240px" }}>
+              <div className="eyebrow">PROTECT WHAT MATTERS</div>
+
+              <h2 style={{ marginTop: "0.35rem" }}>
+                Secure Your Accounts
+              </h2>
+
+              <p>
+                Work through practical, step-by-step security guidance for
+                the accounts and services you use every day — including
+                banking, crypto and Web3, password managers and cloud storage.
+              </p>
+
+              <div className="actions">
+                <Link
+                  className="button primary"
+                  href="/secure-accounts"
+                >
+                  Secure my accounts
+                  <span aria-hidden="true"> →</span>
+                </Link>
               </div>
-
-              <h3>{item.title}</h3>
-
-              <strong
-                style={{
-                  display: "block",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                {item.status}
-              </strong>
-
-              <p>{item.description}</p>
-
-              <span className="button">
-                {item.label} →
-              </span>
-            </Link>
-          ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1918,30 +2088,74 @@ export default function SecurityHub() {
         </div>
 
         <div className="grid">
-          {tools.map((tool) => (
-            <Link
-              className="card"
-              href={tool.href}
-              key={tool.href}
-            >
-              <div
+          {tools.map((tool) => {
+            const Icon = tool.icon;
+
+            return (
+              <Link
+                className="card"
+                href={tool.href}
+                key={tool.href}
                 style={{
-                  fontSize: "2rem",
-                  marginBottom: "0.75rem",
+                  position: "relative",
+                  borderTop: tool.featured
+                    ? "4px solid #0b4f71"
+                    : undefined,
                 }}
               >
-                {tool.icon}
-              </div>
+                {tool.featured && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "0.9rem",
+                      right: "0.9rem",
+                      padding: "0.3rem 0.55rem",
+                      borderRadius: "999px",
+                      background: "#eef7f8",
+                      color: "#0b4f71",
+                      border: "1px solid #b9dfe3",
+                      fontSize: "0.72rem",
+                      fontWeight: 800,
+                      letterSpacing: "0.04em",
+                    }}
+                  >
+                    START HERE
+                  </div>
+                )}
 
-              <h3>{tool.title}</h3>
+                <div
+                  style={{
+                    width: "3rem",
+                    height: "3rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "0.7rem",
+                    background: tool.featured
+                      ? "#eef7f8"
+                      : "#f4f7f8",
+                    color: "#0b4f71",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  <Icon
+                    size={25}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </div>
 
-              <p>{tool.description}</p>
+                <h3>{tool.title}</h3>
 
-              <span className="button">
-                {tool.label} →
-              </span>
-            </Link>
-          ))}
+                <p>{tool.description}</p>
+
+                <span className="button">
+                  {tool.label}
+                  <span aria-hidden="true"> →</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

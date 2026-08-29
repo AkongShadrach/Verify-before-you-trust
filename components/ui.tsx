@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -54,10 +55,16 @@ export function Header() {
   return (
     <header className="header">
       <div className="header-inner">
-        <Link href="/" className="brand">
-          <span className="mark">V</span>
-          <span>VERIFY BEFORE YOU TRUST</span>
-        </Link>
+        <Link href="/" className="brand" aria-label="VERIFY BEFORE YOU TRUST">
+  <Image
+    src="/logo-v3.png"
+    alt="VERIFY BEFORE YOU TRUST"
+    width={220}
+    height={71}
+    priority
+    className="brand-logo"
+  />
+</Link>
 
         <nav className="main-nav">
           <Link href="/learn" className="nav-link">
