@@ -1,124 +1,84 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Hero, Explain } from "@/components/ui";
-
-type CheckResult = {
-  type: "warning" | "info";
-  message: string;
-};
+import type {
+  VerificationFinding,
+  VerificationResult,
+} from "@/lib/verification/types";
 
 export default function LinkChecker() {
   const [u, setU] = useState("");
-  const [results, setResults] = useState<CheckResult[]>([]);
+  const [result, setResult] = useState<VerificationResult | null>(null);
   const [checked, setChecked] = useState(false);
-  const [domain, setDomain] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const resultRef = useRef<HTMLDivElement | null>(null);
 
-  function check() {
+  async function check() {
     const input = u.trim();
 
     if (!input) {
-      setResults([
-        {
-          type: "warning",
-          message: "Enter a URL or domain before checking.",
-        },
-      ]);
-      setDomain("");
+      setResult(null);
+      setError("Enter a website address or link to continue.");
       setChecked(true);
       return;
     }
 
+    setLoading(true);
+    setError("");
+    setResult(null);
+    setChecked(false);
+
     try {
-      const value = /^https?:\/\//i.test(input)
-        ? input
-        : `https://${input}`;
-
-      const x = new URL(value);
-      const hostname = x.hostname.toLowerCase();
-
-      const findings: CheckResult[] = [];
-
-      if (x.protocol !== "https:") {
-        findings.push({
-          type: "warning",
-          message: "This link is not using HTTPS.",
-        });
-      }
-
-      if (hostname.includes("--")) {
-        findings.push({
-          type: "warning",
-          message:
-            "The domain contains a double hyphen. Inspect the domain carefully.",
-        });
-      }
-
-      if (hostname.split(".").length > 3) {
-        findings.push({
-          type: "warning",
-          message:
-            "The domain uses multiple subdomain levels. This is not automatically malicious, but it deserves closer inspection.",
-        });
-      }
-
-      if (
-        hostname.includes("xn--") ||
-        /[^\x00-\x7F]/.test(hostname)
-      ) {
-        findings.push({
-          type: "warning",
-          message:
-            "The domain contains internationalized or encoded characters. Check carefully for look-alike characters.",
-        });
-      }
-
-      if (x.username || x.password) {
-        findings.push({
-          type: "warning",
-          message:
-            "The URL contains embedded username or password information. Do not enter sensitive credentials through a suspicious link.",
-        });
-      }
-
-      if (x.port && !["80", "443"].includes(x.port)) {
-        findings.push({
-          type: "warning",
-          message: `The link uses a non-standard port (${x.port}). This is not automatically malicious, but it deserves additional verification.`,
-        });
-      }
-
-      if (findings.length === 0) {
-        findings.push({
-          type: "info",
-          message:
-            "No obvious structural warning signs were detected in this URL.",
-        });
-      }
-
-      setDomain(hostname);
-      setResults(findings);
-      setChecked(true);
-    } catch {
-      setDomain("");
-      setResults([
-        {
-          type: "warning",
-          message:
-            "Enter a valid URL or domain, such as example.com or https://example.com.",
+      const response = await fetch("/api/verify/url", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      ]);
+        body: JSON.stringify({
+          url: input,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+  if (response.status === 429) {
+    throw new Error(
+      "Too many verification requests. Please wait a moment and try again."
+    );
+  }
+
+  throw new Error(
+    typeof data?.error === "string"
+      ? data.error
+      : "The URL could not be analyzed."
+  );
+}
+
+      setResult(data as VerificationResult);
       setChecked(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while checking the link."
+      );
+      setChecked(true);
+    } finally {
+      setLoading(false);
     }
   }
 
   function clear() {
     setU("");
-    setResults([]);
-    setDomain("");
+    setResult(null);
     setChecked(false);
+    setLoading(false);
+    setError("");
   }
 
   useEffect(() => {
@@ -134,23 +94,58 @@ export default function LinkChecker() {
     return () => window.clearTimeout(timer);
   }, [checked]);
 
-  const warningCount = results.filter(
-    (result) => result.type === "warning"
-  ).length;
+  const riskClass =
+    result?.overallRisk === "high"
+      ? "high"
+      : result?.overallRisk === "medium"
+        ? "medium"
+        : "low";
 
-  const hasWarnings = warningCount > 0;
+  const riskLabel =
+    result?.overallRisk === "high"
+      ? "HIGH RISK"
+      : result?.overallRisk === "medium"
+        ? "NEEDS VERIFICATION"
+        : "NO OBVIOUS WARNING SIGNS";
 
   return (
     <main>
       <Hero
-        eyebrow="WEBSITE / LINK CHECKER"
-        title="Know where a link is taking you."
+        eyebrow="VERIFY • WEBSITE / LINK"
+        title="Know what you can verify about a link before you trust it."
       >
-        Automated checks can reveal useful warning signs. They cannot
-        guarantee that a website is safe or legitimate.
+        Paste a website address or link and we&apos;ll examine its structure
+        for useful warning signs. A clean result is not a guarantee that a
+        website is legitimate.
       </Hero>
 
-      {/* INPUT */}
+      <section className="section narrow">
+        <div className="result">
+          <strong>Do not open a suspicious link just to test it.</strong>
+
+          <p>
+            You can paste the address here without visiting it first. If the
+            link came from a message, email or social-media post, do not use
+            the supplied link as your only source of verification.
+          </p>
+
+          <Explain term="What does this checker actually examine?">
+            The current verification engine examines URL and domain-structure
+            characteristics such as the protocol, hostname construction,
+            internationalized characters, embedded credentials, subdomain
+            structure and non-standard ports.
+          </Explain>
+
+          <Explain term="What does it not know yet?">
+            This first verification layer does not independently establish
+            domain ownership, registration history, reputation, malware
+            status, phishing reports or whether the organisation represented
+            by the website is genuine. Those deeper checks will be added
+            through trusted external intelligence layers.
+          </Explain>
+        </div>
+      </section>
+
       <section className="section narrow analyzer-input-section">
         <div className="form">
           <label>
@@ -161,6 +156,8 @@ export default function LinkChecker() {
               onChange={(e) => {
                 setU(e.target.value);
                 setChecked(false);
+                setError("");
+                setResult(null);
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -169,6 +166,7 @@ export default function LinkChecker() {
               }}
               placeholder="https://example.com"
               autoComplete="off"
+              spellCheck={false}
             />
           </label>
 
@@ -178,7 +176,8 @@ export default function LinkChecker() {
               marginTop: "0.4rem",
             }}
           >
-            You can enter a full URL or just a domain name.
+            Enter a full URL or just a domain, for example:
+            <strong> example.com</strong>
           </small>
 
           <div
@@ -193,9 +192,9 @@ export default function LinkChecker() {
               type="button"
               className="button primary"
               onClick={check}
-              disabled={!u.trim()}
+              disabled={!u.trim() || loading}
             >
-              Check link
+              {loading ? "Checking link..." : "Check link"}
             </button>
 
             {u && (
@@ -203,6 +202,7 @@ export default function LinkChecker() {
                 type="button"
                 className="button secondary"
                 onClick={clear}
+                disabled={loading}
               >
                 Clear
               </button>
@@ -211,163 +211,430 @@ export default function LinkChecker() {
         </div>
       </section>
 
-      {/* RESULT */}
       {checked && (
         <section
           className="section narrow analyzer-result-section"
           ref={resultRef}
         >
           <div className="result">
-            {/* RESULT HEADER */}
-            <div
-              style={{
-                textAlign: "center",
-                marginBottom: "1.5rem",
-              }}
-            >
-              <span
-                className={`risk ${
-                  hasWarnings ? "medium" : "low"
-                }`}
-              >
-                {hasWarnings
-                  ? "NEEDS VERIFICATION"
-                  : "NO OBVIOUS WARNING SIGNS"}
-              </span>
-
-              <h2 style={{ marginTop: "1rem" }}>
-                {hasWarnings
-                  ? "Review this link carefully."
-                  : "No obvious structural warning signs found."}
-              </h2>
-
-              {domain && (
-                <p>
-                  <strong>{domain}</strong>
-                </p>
-              )}
-            </div>
-
-            {/* FINDINGS */}
-            <div className="callout">
-              <strong>
-                {hasWarnings
-                  ? `${warningCount} warning sign${
-                      warningCount === 1 ? "" : "s"
-                    } detected`
-                  : "Basic URL checks completed"}
-              </strong>
-
-              <p>
-                {hasWarnings
-                  ? "These findings do not prove that the website is malicious. They tell you where to slow down and verify."
-                  : "The checker did not find the structural warning patterns it is designed to identify."}
-              </p>
-            </div>
-
-            <div className="grid">
-              {results.map((result, index) => (
-                <article
-                  className="card"
-                  key={`${result.message}-${index}`}
+            {error ? (
+              <>
+                <div
+                  style={{
+                    textAlign: "center",
+                    marginBottom: "1.5rem",
+                  }}
                 >
-                  <small>
-                    {result.type === "warning"
-                      ? `WARNING ${index + 1}`
-                      : "CHECK COMPLETE"}
-                  </small>
+                  <span className="risk medium">CHECK NEEDS ATTENTION</span>
 
-                  <h3>
-                    {result.type === "warning"
-                      ? "Review this finding"
-                      : "No obvious issue detected"}
-                  </h3>
+                  <h2 style={{ marginTop: "1rem" }}>
+                    We could not complete the verification.
+                  </h2>
 
-                  <p>{result.message}</p>
-                </article>
-              ))}
-            </div>
+                  <p>{error}</p>
+                </div>
 
-            {/* IMPORTANT VERIFICATION GUIDANCE */}
-            <div className="callout">
-              <strong>Do not trust HTTPS alone.</strong>
+                <div className="callout">
+  {error?.toLowerCase().includes("too many verification requests") ? (
+    <>
+      <strong>Please wait</strong>
 
-              <p>
-                HTTPS protects the connection between your browser and the
-                website. It does not prove that the website itself is
-                legitimate.
-              </p>
+      <p>
+        You've made several verification requests in a short period.
+        Please wait a moment and try again.
+      </p>
+    </>
+  ) : (
+    <>
+      <strong>Try again</strong>
 
-              <p>
-                A scam website can also use HTTPS.
-              </p>
-            </div>
+      <p>
+        Check that the address is complete and then submit it
+        again. You can enter a domain such as{" "}
+        <strong>example.com</strong> or a full address such as{" "}
+        <strong>https://example.com</strong>.
+      </p>
+    </>
+  )}
+</div>
+              </>
+            ) : result ? (
+              <>
+                {/* VERIFICATION RESULT */}
+                <div
+                  style={{
+                    textAlign: "center",
+                    marginBottom: "1.75rem",
+                  }}
+                >
+                  <small>VERIFICATION RESULT</small>
 
-            <Explain term="What should I verify?">
-              <p>
-                Look carefully at the actual domain name, not just the logo,
-                page design or words displayed on the website.
-              </p>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      gap: "1rem",
+                      flexWrap: "wrap",
+                      margin: "1rem 0",
+                    }}
+                  >
+                    <span className={`risk ${riskClass}`}>
+                      {riskLabel}
+                    </span>
 
-              <p>
-                Check whether the domain matches the organisation you intended
-                to visit. Watch for misspellings, extra words, unusual
-                endings, look-alike characters and unexpected subdomains.
-              </p>
+                    <strong style={{ fontSize: "1.25rem" }}>
+  Verification Risk Score: {result.overallScore}/100
+</strong>
 
-              <p>
-                If the link came through a suspicious message, do not use that
-                message as your source of verification. Open the official
-                website or app yourself instead.
-              </p>
-            </Explain>
+<p
+  style={{
+    margin: "0.5rem 0 0",
+    fontSize: "0.9rem",
+    lineHeight: 1.5,
+  }}
+>
+  This score reflects the warning signs and verification
+  evidence available for this check. It is not a guarantee
+  that a website is safe or malicious.
+</p>
+                  </div>
 
-            <Explain term="What is a look-alike domain?">
-              <p>
-                A look-alike domain is designed to resemble a legitimate
-                website using misspellings, extra words, different endings or
-                similar-looking characters.
-              </p>
+                  <h2>
+                    {result.overallRisk === "high"
+                      ? "Multiple structural warning signs require immediate caution."
+                      : result.overallRisk === "medium"
+                        ? "Something deserves a closer look."
+                        : "No obvious structural warning signs were detected."}
+                  </h2>
 
-              <p>
-                For example, a fraudulent website may use a domain that looks
-                similar to the organisation you intended to visit while being
-                controlled by someone else.
-              </p>
-            </Explain>
+                  <p>
+                    <strong>{result.domain}</strong>
+                  </p>
 
-            {/* LIMITATION */}
-            <div className="callout">
-              <strong>Important limitation</strong>
+                  <p>
+                    {result.overallRisk === "high"
+                      ? "The URL contains several characteristics that deserve serious scrutiny before you open it, sign in, send information or make a payment."
+                      : result.overallRisk === "medium"
+                        ? "The verification engine found one or more structural warning signs. These findings do not prove that the website is malicious, but you should independently verify it before trusting it."
+                        : "The URL passed the structural checks currently available in this verification layer. This does not prove that the website is safe or legitimate."}
+                  </p>
 
-              <p>
-                This checker performs basic URL and domain-structure checks.
-                It does not confirm website ownership, reputation, malware
-                status, or whether a particular page is safe.
-              </p>
-            </div>
+                  <div
+                    style={{
+                      marginTop: "1rem",
+                      padding: "0.9rem",
+                      borderRadius: "0.75rem",
+                      background: "rgba(15, 23, 42, 0.04)",
+                    }}
+                  >
+                    <strong>
+                      Verification confidence: {result.confidence}%
+                    </strong>
 
-            {/* CORE PRINCIPLE */}
-            <div className="callout">
-              <strong>VERIFY BEFORE YOU TRUST</strong>
+                    <p style={{ marginBottom: 0 }}>
+                      This describes how complete and reliable the available verification signals were for this check. It is not a probability that the website is fraudulent.
+                    </p>
+                  </div>
+                </div>
 
-              <p>
-                Before entering a password, OTP, card details, recovery
-                information or payment information, independently verify that
-                you are on the genuine website.
-              </p>
-            </div>
+                {/* WHY WE THINK THIS */}
+                <section>
+                  <div className="section-heading">
+                    <small>WHY WE THINK THIS</small>
 
-            {/* ACTION */}
-            <div className="result-actions">
-              <button
-                type="button"
-                className="button primary"
-                onClick={clear}
-              >
-                Check another link →
-              </button>
-            </div>
+                    <h2>
+                      {result.findings.length > 0
+                        ? "Structural warning signs detected"
+                        : "No obvious structural warning signs detected"}
+                    </h2>
+                  </div>
+
+                  {result.findings.length > 0 ? (
+                    <div className="grid">
+                      {result.findings.map(
+                        (finding: VerificationFinding, index) => (
+                          <article
+                            className="card"
+                            key={finding.id}
+                          >
+                            <small>
+                              WARNING {index + 1}
+                            </small>
+
+                            <h3>{finding.title}</h3>
+
+                            <p>{finding.explanation}</p>
+
+                            <Explain term="Why does this matter?">
+                              <p>{finding.explanation}</p>
+
+                              <strong>
+                                Recommended action
+                              </strong>
+
+                              <p>{finding.recommendation}</p>
+                            </Explain>
+                          </article>
+                        )
+                      )}
+                    </div>
+                  ) : (
+                    <div className="callout">
+                      <strong>
+                        No obvious warning signs were found.
+                      </strong>
+
+                      <p>
+                        The current structural checks did not detect the
+                        patterns they are designed to identify. That does not
+                        establish that the website is trustworthy.
+                      </p>
+                    </div>
+                  )}
+                </section>
+
+                {/* EVIDENCE */}
+                <section style={{ marginTop: "2rem" }}>
+                  <div className="section-heading">
+                    <small>EVIDENCE</small>
+
+                    <h2>What we checked</h2>
+                  </div>
+
+                  <div className="grid">
+                    {result.evidence.map((item) => (
+                      <article
+                        className="card"
+                        key={`${item.category}-${item.label}`}
+                      >
+                        <small>{item.category}</small>
+
+                        <h3>{item.label}</h3>
+
+                        <p>{item.detail}</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+
+                {/* VERIFICATION LIMITS */}
+                <section style={{ marginTop: "2rem" }}>
+                  <div className="section-heading">
+                    <small>VERIFICATION LIMITS</small>
+
+                    <h2>What we checked</h2>
+                  </div>
+
+                  <div className="callout">
+                    <strong>Checks completed</strong>
+
+                    <ul>
+                      {result.couldVerify.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Explain term="Checks not completed">
+                    <ul>
+                      {result.couldNotVerify.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </Explain>
+
+                  <Explain term="Why does a clean result not mean 'safe'?">
+                    <p>
+                      A malicious website can use HTTPS, have a
+                      normal-looking domain structure and avoid all of the
+                      patterns checked by this first layer.
+                    </p>
+
+                    <p>
+                      Conversely, legitimate websites can sometimes trigger
+                      structural warnings.
+                    </p>
+                  </Explain>
+                </section>
+
+                {/* NEXT ACTIONS */}
+                <section style={{ marginTop: "2rem" }}>
+                  <div className="section-heading">
+                    <small>WHAT YOU SHOULD DO NEXT</small>
+
+                    <h2>Verify before you trust the destination.</h2>
+                  </div>
+
+                  <div className="callout">
+                    <strong>Recommended next steps</strong>
+
+                    <ul>
+                      {result.nextActions.map((action) => (
+                        <li key={action}>{action}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="grid">
+                    <article className="card">
+                      <h3>Check the actual domain</h3>
+
+                      <p>
+                        Compare the domain character-by-character with the
+                        organisation&apos;s known genuine domain.
+                      </p>
+                    </article>
+
+                    <article className="card">
+                      <h3>Use an independent source</h3>
+
+                      <p>
+                        Open the official app or type a trusted website
+                        address yourself instead of relying on the supplied
+                        link.
+                      </p>
+                    </article>
+
+                    <article className="card">
+                      <h3>Do not provide secrets</h3>
+
+                      <p>
+                        Never enter passwords, OTPs, PINs, recovery phrases
+                        or private keys simply because a link asks for them.
+                      </p>
+                    </article>
+                  </div>
+                </section>
+
+                {/* CONTINUE */}
+                <section style={{ marginTop: "2rem" }}>
+                  <div className="section-heading">
+                    <small>WHAT CAN YOU DO NEXT?</small>
+
+                    <h2>Continue with the right security workflow.</h2>
+                  </div>
+
+                  <div className="grid">
+                    <article className="card">
+                      <h3>Check a suspicious message</h3>
+
+                      <p>
+                        If the link came through WhatsApp, SMS, email or
+                        social media, analyze the message context too.
+                      </p>
+
+                      <Link
+                        href="/analyzer"
+                        className="button secondary"
+                      >
+                        Analyze message →
+                      </Link>
+                    </article>
+
+                    <article className="card">
+                      <h3>Check your security</h3>
+
+                      <p>
+                        Measure your overall digital safety and identify
+                        areas that need improvement.
+                      </p>
+
+                      <Link
+                        href="/assessment"
+                        className="button secondary"
+                      >
+                        Take assessment →
+                      </Link>
+                    </article>
+
+                    <article className="card">
+                      <h3>Something already went wrong?</h3>
+
+                      <p>
+                        If you clicked the link, entered information or lost
+                        money, move to first-response guidance.
+                      </p>
+
+                      <Link
+                        href="/emergency"
+                        className="button secondary"
+                      >
+                        Get recovery help →
+                      </Link>
+                    </article>
+                  </div>
+                </section>
+
+                {/* EDUCATION */}
+                <Explain term="What is a look-alike domain?">
+                  <p>
+                    A look-alike domain is designed to resemble a legitimate
+                    website using misspellings, extra words, different domain
+                    endings or similar-looking characters.
+                  </p>
+
+                  <p>
+                    Always identify the actual registered domain rather than
+                    relying on the logo, page design or the first words in
+                    the address bar.
+                  </p>
+                </Explain>
+
+                <Explain term="What does HTTPS actually mean?">
+                  <p>
+                    HTTPS helps encrypt the connection between your browser
+                    and the website. It does not certify the identity or
+                    trustworthiness of the website.
+                  </p>
+
+                  <p>
+                    A fraudulent website can also use HTTPS.
+                  </p>
+                </Explain>
+
+                {/* ARCHITECTURE LIMITATION */}
+                <div className="callout">
+                  <strong>Important limitation</strong>
+
+                  <p>
+                    This is the first structural verification layer. It is
+                    not yet a domain-reputation, malware, ownership or
+                    threat-intelligence service.
+                  </p>
+
+                  <p>
+                    Future verification layers can add trusted external
+                    intelligence and AI-assisted analysis without changing
+                    this result architecture.
+                  </p>
+                </div>
+
+                <div className="callout">
+                  <strong>VERIFY BEFORE YOU TRUST.</strong>
+
+                  <p>
+                    A familiar name, professional-looking website, convincing
+                    logo or HTTPS connection is not proof that a destination
+                    is legitimate. When something important is at stake, slow
+                    down and verify independently.
+                  </p>
+                </div>
+
+                <div
+                  className="result-actions"
+                  style={{ marginTop: "1.5rem" }}
+                >
+                  <button
+                    type="button"
+                    className="button primary"
+                    onClick={clear}
+                  >
+                    Check another link →
+                  </button>
+                </div>
+              </>
+            ) : null}
           </div>
         </section>
       )}

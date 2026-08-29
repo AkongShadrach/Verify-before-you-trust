@@ -2,52 +2,70 @@ import { Hero, Card, Explain } from "@/components/ui";
 
 const items = [
   {
-    title: "Suspicious message",
+    title: "Suspicious link",
     description:
-      "SMS, WhatsApp, email or social request that feels unusual, urgent or suspicious.",
-    href: "/analyzer",
-  },
-  {
-    title: "Website or link",
-    description:
-      "A URL, website or link you are unsure about.",
+      "A website address, URL, QR code or link you are unsure about before opening, signing in, downloading or making a payment.",
     href: "/link-checker",
   },
   {
-    title: "Payment",
+    title: "Phone or SMS",
     description:
-      "POS, transfer, payment screenshot, recipient or unusual payment request.",
-    href: "/learn",
+      "A suspicious phone call, SMS or message involving urgency, identity, money, account access or an unusual request.",
+    href: "/analyzer",
   },
   {
-    title: "Account",
+    title: "WhatsApp message",
     description:
-      "Password, MFA, recovery method, unexpected login or possible takeover.",
-    href: "/assessment",
+      "A WhatsApp message, profile or request that may involve impersonation, urgency, money, account access or suspicious links.",
+    href: "/verify/whatsapp",
   },
   {
-    title: "Crypto",
+    title: "Email",
     description:
-      "Wallet, address, token, network or transaction concern.",
+      "An email that appears unusual, urgent, threatening, rewarding or suspicious, especially when it asks you to click, pay or provide information.",
+    href: "/verify/email",
+  },
+  {
+    title: "Payment request",
+    description:
+      "A request to pay money, send a payment screenshot, approve a transaction or respond to an unusual payment instruction.",
+    href: "/verify/payment",
+  },
+  {
+    title: "Bank or transfer request",
+    description:
+      "A bank-transfer instruction, recipient account, account-number change, payment request or other request involving money movement.",
+    href: "/verify/bank-transfer",
+  },
+  {
+    title: "Job offer",
+    description:
+      "A job, recruitment or work-from-home opportunity that asks for money, personal information, documents or unusual actions.",
+    href: "/verify/job-offer",
+  },
+  {
+    title: "Investment opportunity",
+    description:
+      "An investment, trading or money-making opportunity that promises returns, urgency, guaranteed profit or unusual payment instructions.",
+    href: "/verify/investment",
+  },
+  {
+    title: "Online seller",
+    description:
+      "A seller, marketplace listing, social-media shop or online vendor you are unsure about before paying or sharing information.",
+    href: "/verify/online-seller",
+  },
+  {
+    title: "Crypto transaction",
+    description:
+      "A cryptocurrency transaction, wallet address, token, network or digital-asset request you are unsure about.",
     href: "/crypto",
   },
   {
-    title: "Phone/device",
+    title: "Social-media account",
     description:
-      "Lost, stolen, compromised or suspiciously behaving phone or device.",
-    href: "/emergency",
-  },
-  {
-    title: "Business",
-    description:
-      "Payment, supplier, staff access, account or business incident concern.",
-    href: "/business",
-  },
-  {
-    title: "Something else",
-    description:
-      "Not sure where your situation fits? Start with the guided assistant.",
-    href: "/assistant",
+      "A social-media profile, account or message that may be impersonating someone or requesting money, information or account access.",
+    href: "/verify/social-media",
   },
 ];
 
@@ -55,27 +73,45 @@ export default function Verify() {
   return (
     <main>
       <Hero
-        eyebrow="VERIFY THIS"
-        title="Start with the problem—not the cybersecurity jargon."
+        eyebrow="VERIFY"
+        title="Before you click. Before you pay. Before you trust."
       >
-        Choose the situation closest to yours and we will route you to the
-        most useful next step.
+        Something suspicious happened and you are not sure what to do? Start
+        here. You do not need to know the cybersecurity term for what you are
+        seeing. Tell us what happened and we will help you find the safest
+        next step.
       </Hero>
 
       <section className="section narrow">
         <div className="result">
-          <strong>You don't need to know what the threat is called.</strong>
+          <strong>Start with the situation—not the cybersecurity jargon.</strong>
 
           <p>
-            Describe the situation in ordinary language and start with the
-            option that feels closest. The platform will guide you toward the
-            appropriate tool, lesson or response workflow.
+            Suspicious messages, fake websites, payment requests, account
+            alerts and impersonation attempts do not always look dangerous.
+            They may use familiar names, convincing logos, urgent language or
+            professional-looking documents.
           </p>
 
-          <Explain term="A simple rule">
-            When money, credentials, identity, sensitive information or an
-            irreversible action is involved, slow down and verify before
-            acting.
+          <p>
+            Choose the situation that comes closest to what you are dealing
+            with. The platform will guide you toward the most appropriate
+            verification, learning or response workflow.
+          </p>
+
+          <Explain term="What happens after I choose?">
+            Depending on the situation, you may be asked for additional
+            information such as a message, link, description or other relevant
+            details. The goal is not simply to label something safe or
+            dangerous. A useful verification result should explain the risk,
+            show why the result was reached, identify what could not be
+            verified, and tell you what to do next.
+          </Explain>
+
+          <Explain term="What should I never share?">
+            Never submit passwords, one-time passwords, recovery phrases,
+            private keys, PINs, full bank-card details or other secrets that
+            could give someone access to your accounts or money.
           </Explain>
         </div>
       </section>
@@ -87,7 +123,9 @@ export default function Verify() {
           <h2>What are you trying to verify?</h2>
 
           <p>
-            Start with the situation that most closely matches what happened.
+            Select the situation that most closely matches what happened.
+            If you are unsure, choose “Something else” and use the guided
+            assistant.
           </p>
         </div>
 
@@ -105,13 +143,46 @@ export default function Verify() {
       </section>
 
       <section className="section narrow">
+        <div className="result">
+          <strong>What a verification result should help you understand.</strong>
+
+          <p>
+            VERIFY BEFORE YOU TRUST is designed to help you move from
+            uncertainty to a safer decision.
+          </p>
+
+          <Explain term="Why we think this">
+            The result should explain the signals, behaviours or evidence that
+            contributed to the assessment instead of simply giving you a
+            warning without context.
+          </Explain>
+
+          <Explain term="Evidence and confidence">
+            Where appropriate, the platform should distinguish between what it
+            could verify, what it could not verify and how confident the
+            assessment is. Automated guidance should never pretend to know
+            something it cannot establish.
+          </Explain>
+
+          <Explain term="What you should do next">
+            The most important part of a security warning is the action that
+            follows it. Guidance should help you avoid unnecessary loss,
+            protect your accounts or information, preserve useful evidence and
+            choose an appropriate next step.
+          </Explain>
+        </div>
+      </section>
+
+      <section className="section narrow">
         <div className="callout">
           <strong>VERIFY BEFORE YOU TRUST.</strong>
 
           <p>
             A familiar name, professional-looking message, convincing
-            screenshot or urgent request is not proof that something is
-            legitimate.
+            screenshot, urgent request or attractive offer is not proof that
+            something is legitimate. When money, credentials, identity,
+            sensitive information or an irreversible action is involved, slow
+            down and verify before acting.
           </p>
         </div>
       </section>

@@ -171,9 +171,35 @@ export function Explain({
 }) {
   return (
     <details className="explain">
-      <summary>What does “{term}” mean?</summary>
+      <summary>{term}</summary>
       <div>{children}</div>
     </details>
+  );
+}
+
+export function Steps({
+  label = "Click to see protection steps",
+  children,
+}: {
+  label?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="steps">
+      <summary>{label}</summary>
+
+      <div className="steps-content">
+        {children}
+      </div>
+    </details>
+  );
+}
+
+export function BackToSecureAccounts() {
+  return (
+    <Link className="button secondary" href="/secure-accounts">
+      ← Back to Secure Your Accounts
+    </Link>
   );
 }
 
@@ -182,7 +208,7 @@ export function Card({
   children,
   href,
 }: {
-  title: string;
+  title: React.ReactNode;
   children: React.ReactNode;
   href?: string;
 }) {

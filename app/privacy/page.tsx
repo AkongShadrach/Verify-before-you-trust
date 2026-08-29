@@ -12,6 +12,11 @@ const principles = [
       "Minimize personal and incident information collected through forms, tools, assessments and consultations.",
   },
   {
+    title: "Link Checker privacy",
+    text:
+      "The Link Checker does not currently save submitted URLs to the application's Supabase database. Verification results are returned to the user as part of the check rather than being added to a user-accessible history.",
+  },
+  {
     title: "Define retention and deletion",
     text:
       "Production systems should have clear rules for how long personal or incident-related information is retained and when it is deleted.",
