@@ -891,7 +891,6 @@ footer {
 .footer-bottom {
   max-width: 1240px;
   margin: auto;
-  border-top: 1px solid #284252;
   padding: 17px 24px;
   display: flex;
   justify-content: space-between;
