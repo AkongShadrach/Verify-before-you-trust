@@ -42,11 +42,7 @@ export function BackToTop() {
         ↑
       </span>
 
-      <span className="back-to-top-divider" aria-hidden="true" />
-
-      <span className="back-to-top-label">
-        Back to top
-      </span>
+      <span className="back-to-top-label">TOP</span>
     </button>
   );
 }
