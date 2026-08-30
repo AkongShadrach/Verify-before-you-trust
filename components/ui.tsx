@@ -255,8 +255,14 @@ export function Footer() {
       </div>
 
       <div className="footer-bottom">
-  <div>
-    STOP. <span className="footer-verify">VERIFY</span>. THEN TRUST.
+  <div className="footer-divider" aria-hidden="true">
+    <span />
+    <b>◆</b>
+    <span />
+  </div>
+
+  <div className="footer-rule">
+    STOP. <strong>VERIFY.</strong> THEN TRUST.
   </div>
 
   <span>© 2026 VERIFY BEFORE YOU TRUST</span>
