@@ -255,9 +255,12 @@ export function Footer() {
       </div>
 
       <div className="footer-bottom">
-        STOP. VERIFY. THEN TRUST.
-        <span>© 2026 VERIFY BEFORE YOU TRUST</span>
-      </div>
+  <div>
+    STOP. <span className="footer-verify">VERIFY</span>. THEN TRUST.
+  </div>
+
+  <span>© 2026 VERIFY BEFORE YOU TRUST</span>
+</div>
     </footer>
   );
 }

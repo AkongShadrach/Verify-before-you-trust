@@ -875,6 +875,19 @@ footer {
   font-weight: 700;
 }
 
+.footer-links a {
+  color: #dce8ee;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--gold);
+}
+
 .footer-bottom {
   max-width: 1240px;
   margin: auto;
@@ -882,14 +895,89 @@ footer {
   padding: 17px 24px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 20px;
   font-size: 0.67rem;
   letter-spacing: 0.1em;
 }
 
-.footer-bottom:first-letter {
+.footer-bottom .footer-verify {
   color: var(--gold);
 }
 
+.footer-bottom span {
+  color: #9fb4c0;
+  letter-spacing: 0.06em;
+}
+
+/* =========================
+   FOOTER — MOBILE
+========================= */
+
+@media (max-width: 900px) {
+  footer {
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    padding: 38px 24px 30px;
+    display: block;
+    text-align: center;
+  }
+
+  .footer-inner > div:first-child {
+    max-width: 360px;
+    margin: 0 auto 30px;
+  }
+
+  .footer-inner b {
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-inner p {
+    margin: 10px auto 0;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    font-size: 0.78rem;
+  }
+
+  .footer-links a {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+  }
+
+  .footer-bottom {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 9px;
+    line-height: 1.5;
+  }
+
+  .footer-bottom .footer-verify {
+    color: var(--gold);
+  }
+
+  .footer-bottom span {
+    font-size: 0.62rem;
+  }
+}
 /* =========================
    RESPONSIVE
 ========================= */
@@ -4810,4 +4898,71 @@ a:hover {
   .back-to-top span:last-child {
     display: none;
   }
+}
+
+/* =========================================================
+   VERIFY BEFORE YOU TRUST — BRAND GOLD ACCENTS
+   ========================================================= */
+
+:root {
+  --brand-gold: #d99a00;
+}
+
+/* ---------------------------------------------------------
+   MOBILE MENU BUTTON
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .mobile-menu-button {
+    color: var(--brand-gold);
+    border-color: rgba(217, 154, 0, 0.45);
+  }
+
+  .mobile-menu-button span {
+    background: var(--brand-gold);
+  }
+
+  .mobile-menu-button:hover,
+  .mobile-menu-button:focus-visible {
+    color: var(--brand-gold);
+    border-color: var(--brand-gold);
+  }
+
+  .mobile-menu-button.is-open {
+    color: var(--brand-gold);
+    border-color: var(--brand-gold);
+  }
+
+  .mobile-menu-button.is-open span {
+    background: var(--brand-gold);
+  }
+}
+
+/* ---------------------------------------------------------
+   GOLD VERIFICATION ACCENTS
+   --------------------------------------------------------- */
+
+.verify-accent {
+  color: var(--brand-gold);
+}
+
+.gold-emphasis {
+  color: var(--brand-gold);
+}
+
+.security-accent {
+  border-top: 3px solid var(--brand-gold);
+}
+
+/* ---------------------------------------------------------
+   SUBTLE CARD INTERACTION
+   --------------------------------------------------------- */
+
+.card:hover {
+  border-color: rgba(217, 154, 0, 0.45);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 3px;
 }
