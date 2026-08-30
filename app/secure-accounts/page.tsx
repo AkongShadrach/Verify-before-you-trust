@@ -377,7 +377,10 @@ const universalChecks = [
       "Using one password for email, banking and social media means one compromised password can create several account problems.",
     action:
       "Create a unique password for important accounts and store it securely.",
+    learnMoreHref: "/knowledge/password-security-explained",
+    learnMoreLabel: "Learn more about password security",
   },
+
   {
     number: "02",
     title: "Multi-factor authentication",
@@ -389,7 +392,10 @@ const universalChecks = [
       "If someone obtains your password, an additional authentication factor can provide another barrier to account access.",
     action:
       "Open the account's security settings and confirm that MFA is enabled and working.",
+    learnMoreHref: "/knowledge/mfa-explained",
+    learnMoreLabel: "Learn more about MFA",
   },
+
   {
     number: "03",
     title: "Recovery methods",
@@ -401,7 +407,10 @@ const universalChecks = [
       "An old phone number or recovery email that you no longer control can create problems when you need to recover the account.",
     action:
       "Review every recovery method and remove or replace information you no longer control.",
+    learnMoreHref: "/knowledge/account-recovery-explained",
+    learnMoreLabel: "Learn more about recovery methods",
   },
+
   {
     number: "04",
     title: "Devices and active sessions",
@@ -413,7 +422,10 @@ const universalChecks = [
       "An unfamiliar browser session, phone or computer may indicate that someone else has accessed the account.",
     action:
       "Review active sessions regularly and sign out of devices or sessions you no longer trust.",
+    learnMoreHref: "/knowledge/active-sessions-explained",
+    learnMoreLabel: "Learn more about active sessions",
   },
+
   {
     number: "05",
     title: "Connected applications",
@@ -425,7 +437,10 @@ const universalChecks = [
       "An old application may still have permission to read information or perform actions on your behalf.",
     action:
       "Review connected applications and revoke access that is unnecessary or unfamiliar.",
+    learnMoreHref: "/knowledge/connected-apps-explained",
+    learnMoreLabel: "Learn more about connected apps",
   },
+
   {
     number: "06",
     title: "Security alerts",
@@ -437,6 +452,8 @@ const universalChecks = [
       "A notification about a new login from an unfamiliar device may be the first indication that something needs investigation.",
     action:
       "Turn on relevant security alerts and pay attention to unexpected notifications.",
+    learnMoreHref: "/knowledge/security-notifications-explained",
+    learnMoreLabel: "Learn more about security notifications",
   },
 ];
 
@@ -668,7 +685,15 @@ export default function SecureAccounts() {
 
       <section className="section">
         <div className="section-heading">
-          <small>02 · CORE SECURITY LAYERS</small>
+          <small
+            style={{
+              display: "inline-block",
+              fontWeight: 800,
+              letterSpacing: "0.08em",
+            }}
+          >
+            02 · CORE SECURITY LAYERS
+          </small>
 
           <h2>Six protections worth checking.</h2>
 
@@ -706,6 +731,20 @@ export default function SecureAccounts() {
                 <span className="lesson-action-label">WHAT TO DO</span>
 
                 <p>{check.action}</p>
+
+                <Link
+                  href={check.learnMoreHref}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.3rem",
+                    marginTop: "0.65rem",
+                    fontWeight: 800,
+                    textDecoration: "none",
+                  }}
+                >
+                  {check.learnMoreLabel} →
+                </Link>
               </div>
 
               <Explain term="Why this matters">
