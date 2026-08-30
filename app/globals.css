@@ -4966,3 +4966,62 @@ a:hover {
   outline: 2px solid var(--brand-gold);
   outline-offset: 3px;
 }
+
+/* =========================================================
+   MOBILE FOOTER — PROFESSIONAL LAYOUT
+   ========================================================= */
+
+@media (max-width: 900px) {
+  footer {
+    text-align: center;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-inner > div:first-child {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-inner > div:first-child b {
+    color: #ffffff;
+  }
+
+  .footer-inner > div:first-child p {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 360px;
+  }
+
+  .footer-links {
+    width: 100%;
+    max-width: 430px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.5rem;
+    justify-items: center;
+    align-items: center;
+  }
+
+  .footer-links a {
+    display: block !important;
+    width: auto;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    align-items: center;
+  }
+
+  .footer-bottom span {
+    display: block;
+    margin-top: 0.75rem;
+  }
+}
