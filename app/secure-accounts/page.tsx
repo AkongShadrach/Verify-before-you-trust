@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero, Card, Explain } from "@/components/ui";
 import type { LucideIcon } from "lucide-react";
 
@@ -23,6 +24,8 @@ import {
   LockKeyhole,
   HardDrive,
   Database,
+  AlertTriangle,
+  CheckCircle2,
 } from "lucide-react";
 
 type AccountItem = {
@@ -362,56 +365,100 @@ const accountCategories: AccountCategory[] = [
   },
 ];
 
-const cryptoExchanges = accountCategories.find(
-  (category) => category.title === "Crypto accounts & wallets"
-)?.items.slice(0, 7) ?? [];
-
-const cryptoWallets = accountCategories.find(
-  (category) => category.title === "Crypto accounts & wallets"
-)?.items.slice(7) ?? [];
-
 const universalChecks = [
   {
-    title: "Strong, unique password",
+    number: "01",
+    title: "Strong, unique passwords",
+    keyIdea:
+      "A password should protect one important account rather than several accounts at once.",
     text:
-      "Important accounts should not share the same password. A password manager can make unique passwords easier to manage.",
+      "Important accounts should not share the same password. A password manager can make unique passwords easier to create and manage.",
+    example:
+      "Using one password for email, banking and social media means one compromised password can create several account problems.",
+    action:
+      "Create a unique password for important accounts and store it securely.",
   },
   {
+    number: "02",
     title: "Multi-factor authentication",
+    keyIdea:
+      "A password is not the only layer that can protect an account.",
     text:
-      "Enable MFA where available and use a stronger method where the service supports one.",
+      "Enable MFA where available and use a stronger authentication method where the service supports one.",
+    example:
+      "If someone obtains your password, an additional authentication factor can provide another barrier to account access.",
+    action:
+      "Open the account's security settings and confirm that MFA is enabled and working.",
   },
   {
+    number: "03",
     title: "Recovery methods",
+    keyIdea:
+      "Account recovery can become another route into the account.",
     text:
-      "Check that your recovery email, phone number, backup codes or other recovery methods are current and under your control.",
+      "Check that recovery email addresses, phone numbers, backup codes and other recovery methods are current and under your control.",
+    example:
+      "An old phone number or recovery email that you no longer control can create problems when you need to recover the account.",
+    action:
+      "Review every recovery method and remove or replace information you no longer control.",
   },
   {
+    number: "04",
     title: "Devices and active sessions",
+    keyIdea:
+      "Your account should not remain accessible from devices or sessions you do not recognize.",
     text:
-      "Review the devices and sessions connected to the account and investigate anything you do not recognize.",
+      "Review the devices and sessions connected to the account and investigate anything unfamiliar.",
+    example:
+      "An unfamiliar browser session, phone or computer may indicate that someone else has accessed the account.",
+    action:
+      "Review active sessions regularly and sign out of devices or sessions you no longer trust.",
   },
   {
+    number: "05",
     title: "Connected applications",
+    keyIdea:
+      "Third-party access can remain active even when you are no longer using the service.",
     text:
-      "Review third-party applications and services that have access to the account and remove access you no longer need.",
+      "Review applications and services that have access to the account and remove permissions you no longer need.",
+    example:
+      "An old application may still have permission to read information or perform actions on your behalf.",
+    action:
+      "Review connected applications and revoke access that is unnecessary or unfamiliar.",
   },
   {
+    number: "06",
     title: "Security alerts",
+    keyIdea:
+      "Early notification can give you an opportunity to respond before a problem becomes worse.",
     text:
-      "Enable appropriate login or security notifications so unusual activity is easier to notice.",
+      "Enable appropriate login and security notifications so unusual activity is easier to notice.",
+    example:
+      "A notification about a new login from an unfamiliar device may be the first indication that something needs investigation.",
+    action:
+      "Turn on relevant security alerts and pay attention to unexpected notifications.",
   },
 ];
 
 function AccountItemList({ items }: { items: AccountItem[] }) {
   return (
-    <ul>
+    <ul
+      style={{
+        marginTop: "0.8rem",
+        paddingLeft: "1.1rem",
+      }}
+    >
       {items.map((item) => {
         const ItemIcon = item.icon;
 
         return (
-          <li key={item.name}>
-            <a
+          <li
+            key={item.name}
+            style={{
+              marginBottom: "0.6rem",
+            }}
+          >
+            <Link
               href={item.href}
               style={{
                 display: "inline-flex",
@@ -428,7 +475,7 @@ function AccountItemList({ items }: { items: AccountItem[] }) {
               <strong>{item.name}</strong>
 
               <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </li>
         );
       })}
@@ -436,7 +483,46 @@ function AccountItemList({ items }: { items: AccountItem[] }) {
   );
 }
 
+function EducationalNumber({
+  number,
+  children,
+}: {
+  number: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "baseline",
+        gap: "0.7rem",
+        marginBottom: "0.5rem",
+      }}
+    >
+      <span
+        style={{
+          color: "#d99a00",
+          fontSize: "0.85rem",
+          fontWeight: 800,
+          letterSpacing: "0.08em",
+        }}
+      >
+        {number}
+      </span>
+
+      <h3 style={{ margin: 0 }}>{children}</h3>
+    </div>
+  );
+}
+
 export default function SecureAccounts() {
+  const cryptoCategory = accountCategories.find(
+    (category) => category.title === "Crypto accounts & wallets",
+  );
+
+  const cryptoExchanges = cryptoCategory?.items.slice(0, 7) ?? [];
+  const cryptoWallets = cryptoCategory?.items.slice(7) ?? [];
+
   return (
     <main>
       <Hero
@@ -448,23 +534,61 @@ export default function SecureAccounts() {
         instructions.
       </Hero>
 
+      {/* =====================================================
+          BEFORE YOU BEGIN
+          ===================================================== */}
+
       <section className="section narrow">
         <div className="result">
-          <strong>
-            Start with the accounts that protect your other accounts.
-          </strong>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.8rem",
+            }}
+          >
+            <ShieldCheck
+              size={25}
+              strokeWidth={1.9}
+              aria-hidden="true"
+              style={{
+                flexShrink: 0,
+                marginTop: "0.15rem",
+              }}
+            />
 
-          <p>
-            Your email, phone and recovery accounts can sometimes be used to
-            regain access to other services. Protect the accounts with the
-            greatest impact first.
-          </p>
+            <div>
+              <span
+                style={{
+                  display: "block",
+                  marginBottom: "0.55rem",
+                  fontSize: "0.72rem",
+                  fontWeight: 800,
+                  letterSpacing: "0.08em",
+                  color: "#d99a00",
+                }}
+              >
+                BEFORE YOU BEGIN
+              </span>
 
-          <p>
-            Each guide is designed to help you understand what to check, change
-            the appropriate setting and then verify that the protection is
-            actually active.
-          </p>
+              <strong>
+                Secure the accounts that protect everything else.
+              </strong>
+
+              <p>
+                Your email, phone and recovery accounts can sometimes be used
+                to regain access to other services. Protect the accounts with
+                the greatest impact first.
+              </p>
+
+              <p>
+                The goal is not simply to turn on security settings. The goal
+                is to understand what protects the account, make the
+                appropriate changes and then verify that the protection is
+                actually active.
+              </p>
+            </div>
+          </div>
 
           <Explain term="What should I never share?">
             Never give anyone your password, OTP, PIN, recovery code, recovery
@@ -472,17 +596,260 @@ export default function SecureAccounts() {
             secrets.
           </Explain>
 
-          <Explain term="Why do the instructions use step-by-step guidance?">
-            Security settings can be confusing when you are told only what to
-            enable. These guides are designed to show you where to look, what
-            to change and what you should see after the change.
+          <Explain term="Why verify after changing a setting?">
+            A setting can appear to have been changed without giving you the
+            protection you expected. Return to the account's security area and
+            confirm that the feature is active.
           </Explain>
         </div>
       </section>
 
+      {/* =====================================================
+          01 — UNDERSTANDING ACCOUNT SECURITY
+          ===================================================== */}
+
+      <section className="section narrow">
+        <div className="knowledge-section-heading">
+          <small>01 · ACCOUNT SECURITY</small>
+
+          <h2>What actually makes an account secure?</h2>
+
+          <p>
+            Account security is not one setting. It is a collection of
+            protections that work together to reduce the chance of
+            unauthorized access and limit the damage when something goes
+            wrong.
+          </p>
+        </div>
+
+        <article className="knowledge-lesson">
+          <div className="lesson-principle">
+            <span>SECURITY PRINCIPLE</span>
+
+            <strong>
+              Protect access, recovery, connected devices and permissions.
+            </strong>
+
+            <p>
+              An account can have a strong password and still be exposed
+              through weak recovery methods, an unfamiliar active session or
+              unnecessary third-party access.
+            </p>
+          </div>
+
+          <div className="lesson-example">
+            <span className="lesson-example-label">EXAMPLE</span>
+
+            <p>
+              Your email account may not contain money directly, but if it can
+              be used to reset your banking, social-media or other important
+              accounts, protecting that email account becomes especially
+              important.
+            </p>
+          </div>
+
+          <div className="lesson-action">
+            <span className="lesson-action-label">WHAT TO DO</span>
+
+            <strong>Start with your highest-impact accounts.</strong>
+
+            <p>
+              Identify the accounts that control money, identity,
+              communication, recovery or access to other services. Secure
+              those first.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      {/* =====================================================
+          02 — CORE SECURITY LAYERS
+          ===================================================== */}
+
       <section className="section">
         <div className="section-heading">
-          <small>ACCOUNT SECURITY LIBRARY</small>
+          <small>02 · CORE SECURITY LAYERS</small>
+
+          <h2>Six protections worth checking.</h2>
+
+          <p>
+            Work through these one at a time. Understand the purpose of each
+            protection, make the change and then verify the result.
+          </p>
+        </div>
+
+        <div className="grid">
+          {universalChecks.map((check) => (
+            <article className="card" key={check.number}>
+              <EducationalNumber number={check.number}>
+                {check.title}
+              </EducationalNumber>
+
+              <div
+                className="lesson-principle"
+                style={{ marginTop: "1rem" }}
+              >
+                <span>KEY IDEA</span>
+
+                <strong>{check.keyIdea}</strong>
+              </div>
+
+              <p>{check.text}</p>
+
+              <div className="lesson-example">
+                <span className="lesson-example-label">EXAMPLE</span>
+
+                <p>{check.example}</p>
+              </div>
+
+              <div className="lesson-action">
+                <span className="lesson-action-label">WHAT TO DO</span>
+
+                <p>{check.action}</p>
+              </div>
+
+              <Explain term="Why this matters">
+                These protections address different ways an account can be
+                accessed, recovered, monitored or misused. Together they
+                create a stronger security posture than relying on one setting
+                alone.
+              </Explain>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* =====================================================
+          03 — NEVER SHARE SECRETS
+          ===================================================== */}
+
+      <section className="section narrow">
+        <div className="knowledge-section-heading">
+          <small>03 · SECURITY SECRETS</small>
+
+          <h2>Some information should stay under your control.</h2>
+
+          <p>
+            Account security also depends on knowing what information should
+            never be handed to another person, even when the person claims to
+            be helping you.
+          </p>
+        </div>
+
+        <div className="lesson-alert lesson-alert-warning">
+          <span className="lesson-alert-label">
+            SECURITY WARNING
+          </span>
+
+          <strong>
+            Never share passwords, OTPs, PINs, recovery codes, recovery
+            phrases or private keys.
+          </strong>
+
+          <p>
+            Someone who has one of these secrets may be able to access an
+            account, approve an action or take control of assets.
+          </p>
+
+          <p>
+            If someone asks you to reveal a security secret so they can
+            “verify,” “unlock,” “restore” or “protect” your account, stop and
+            verify the request through an independent official channel.
+          </p>
+        </div>
+
+        <Explain term="What about customer support?">
+          Legitimate support processes may ask you to confirm information
+          through approved procedures, but your password, OTP, PIN, recovery
+          phrase and private key should remain under your control.
+        </Explain>
+      </section>
+
+      {/* =====================================================
+          04 — COMPARISON
+          ===================================================== */}
+
+      <section className="section narrow">
+        <div className="knowledge-section-heading">
+          <small>04 · SEE THE DIFFERENCE</small>
+
+          <h2>One account. Two very different security approaches.</h2>
+
+          <p>
+            Good security is easier to understand when you compare what
+            happens when important protections are missing with what happens
+            when they are properly maintained.
+          </p>
+        </div>
+
+        <div className="lesson-comparison">
+          <div className="lesson-comparison-card">
+            <div className="lesson-comparison-label">
+              WITHOUT PROTECTION
+            </div>
+
+            <div className="lesson-comparison-value">
+              Reused password
+            </div>
+
+            <div className="lesson-comparison-value">
+              Recovery information is outdated
+            </div>
+
+            <div className="lesson-comparison-value">
+              Unknown sessions remain active
+            </div>
+
+            <div className="lesson-comparison-value">
+              Unnecessary applications retain access
+            </div>
+
+            <div className="lesson-comparison-value">
+              Security alerts are ignored
+            </div>
+          </div>
+
+          <div className="lesson-comparison-card">
+            <div className="lesson-comparison-label">
+              WITH PROTECTION
+            </div>
+
+            <div className="lesson-comparison-value">
+              Unique password
+            </div>
+
+            <div className="lesson-comparison-value">
+              Recovery methods are current
+            </div>
+
+            <div className="lesson-comparison-value">
+              Active sessions are reviewed
+            </div>
+
+            <div className="lesson-comparison-value">
+              Unnecessary access is removed
+            </div>
+
+            <div className="lesson-comparison-value">
+              Important security alerts are noticed
+            </div>
+          </div>
+        </div>
+
+        <div className="lesson-flow">
+          <div className="lesson-flow-line">
+            Understand → Change → Verify → Maintain
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          05 — ACCOUNT LIBRARY
+          ===================================================== */}
+
+      <section className="section">
+        <div className="section-heading">
+          <small>05 · ACCOUNT SECURITY LIBRARY</small>
 
           <h2>What do you want to secure?</h2>
 
@@ -509,45 +876,34 @@ export default function SecureAccounts() {
                   >
                     <CategoryIcon
                       size={24}
-                      strokeWidth={2}
+                      strokeWidth={1.9}
                       aria-hidden="true"
                     />
 
-                    <strong>{category.title}</strong>
+                    <span>{category.title}</span>
                   </span>
                 }
               >
                 <p>{category.summary}</p>
 
-                <Explain term="See accounts in this category">
+                <Explain term="View available guides">
                   {category.title === "Crypto accounts & wallets" ? (
                     <>
-                      <div style={{ marginBottom: "1rem" }}>
-                        <strong
-                          style={{
-                            display: "block",
-                            marginBottom: "0.55rem",
-                          }}
-                        >
-                          Crypto Exchanges
-                        </strong>
+                      <div>
+                        <strong>Crypto Exchanges</strong>
 
                         <AccountItemList items={cryptoExchanges} />
                       </div>
 
                       <div
                         style={{
-                          borderTop: "1px solid rgba(15, 23, 42, 0.12)",
-                          paddingTop: "0.9rem",
-                          marginTop: "0.5rem",
+                          borderTop:
+                            "1px solid rgba(15, 23, 42, 0.12)",
+                          paddingTop: "1rem",
+                          marginTop: "1rem",
                         }}
                       >
-                        <strong
-                          style={{
-                            display: "block",
-                            marginBottom: "0.55rem",
-                          }}
-                        >
+                        <strong>
                           Crypto Wallets (Self-Custody)
                         </strong>
 
@@ -558,11 +914,24 @@ export default function SecureAccounts() {
                     <AccountItemList items={category.items} />
                   )}
 
-                  <p>
-                    <strong>VERIFY:</strong> Use the guide for the specific
-                    service rather than assuming that security settings are
-                    identical across platforms.
-                  </p>
+                  <div
+                    className="lesson-principle"
+                    style={{
+                      marginTop: "1rem",
+                    }}
+                  >
+                    <span>VERIFY</span>
+
+                    <strong>
+                      Use the guide for the specific service.
+                    </strong>
+
+                    <p>
+                      Security settings are not identical across platforms.
+                      Follow the instructions for the service you are
+                      actually using.
+                    </p>
+                  </div>
                 </Explain>
               </Card>
             );
@@ -570,58 +939,216 @@ export default function SecureAccounts() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-heading">
-          <small>START WITH THESE CHECKS</small>
+      {/* =====================================================
+          06 — VERIFY THE RESULT
+          ===================================================== */}
 
-          <h2>Six things worth checking on important accounts.</h2>
+      <section className="section narrow">
+        <div className="knowledge-section-heading">
+          <small>06 · VERIFY THE RESULT</small>
+
+          <h2>Don't stop after changing the setting.</h2>
 
           <p>
-            These are general security checks. The detailed service guides
-            explain how to find and change the relevant settings.
+            A security change is only useful if the protection is actually
+            active and the account remains under your control.
           </p>
         </div>
 
-        <div className="grid">
-          {universalChecks.map((check) => (
-            <Card title={check.title} key={check.title}>
-              {check.text}
-            </Card>
-          ))}
+        <article className="knowledge-lesson">
+          <div className="lesson-simple">
+            <span className="lesson-simple-label">
+              IN SIMPLE TERMS
+            </span>
+
+            <p>
+              Don't assume that because you clicked a button, your account is
+              now protected exactly as expected.
+            </p>
+          </div>
+
+          <div className="lesson-action">
+            <span className="lesson-action-label">WHAT TO DO</span>
+
+            <strong>Verify the protection.</strong>
+
+            <p>
+              Return to the account's security settings. Confirm MFA, recovery
+              information, active sessions, connected applications and
+              security notifications where applicable.
+            </p>
+          </div>
+
+          <div className="lesson-principle">
+            <span>SECURITY PRINCIPLE</span>
+
+            <strong>
+              Don't trust the appearance of security. Verify the protection.
+            </strong>
+
+            <p>
+              This is the same principle that guides everything on VERIFY
+              BEFORE YOU TRUST.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      {/* =====================================================
+          ACCOUNT COMPROMISE
+          ===================================================== */}
+
+      <section className="section narrow">
+        <div
+          className="callout"
+          style={{
+            borderLeft: "4px solid #d99a00",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.8rem",
+            }}
+          >
+            <AlertTriangle
+              size={25}
+              strokeWidth={1.9}
+              aria-hidden="true"
+              style={{
+                flexShrink: 0,
+                marginTop: "0.15rem",
+              }}
+            />
+
+            <div>
+              <span
+                style={{
+                  display: "block",
+                  marginBottom: "0.45rem",
+                  color: "#d99a00",
+                  fontSize: "0.72rem",
+                  fontWeight: 800,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                SECURITY WARNING
+              </span>
+
+              <strong>Something already looks wrong?</strong>
+
+              <p>
+                If you discover an unfamiliar device, unexpected login,
+                changed recovery information or another sign of possible
+                compromise, do not treat it as an ordinary security check.
+              </p>
+
+              <Link
+                className="button primary"
+                href="/emergency"
+              >
+                I think my account is compromised →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section narrow compact-section">
-        <div className="callout">
-          <strong>Something already looks wrong?</strong>
+      {/* =====================================================
+          APPLY WHAT YOU LEARNED
+          ===================================================== */}
+
+      <section className="section narrow">
+        <div className="knowledge-application-heading">
+          <small>APPLY WHAT YOU LEARNED</small>
+
+          <h2>
+            Turn account security into a repeatable habit.
+          </h2>
 
           <p>
-            If you discover an unfamiliar device, unexpected login, changed
-            recovery information or other sign of possible compromise, do not
-            treat it as an ordinary security check.
+            Security is not a one-time activity. Accounts change, devices
+            change, applications are connected and recovery information can
+            become outdated.
           </p>
+        </div>
 
-          <a className="button primary" href="/emergency">
-            I think my account is compromised →
-          </a>
+        <Explain term="How often should I review my accounts?">
+          Review important accounts whenever something significant changes,
+          such as getting a new phone, changing a recovery method, connecting a
+          new application or noticing an unexpected security alert. Periodic
+          reviews are also useful for high-impact accounts.
+        </Explain>
+
+        <Explain term="What if I am not sure what needs attention first?">
+          Start with the accounts that could cause the greatest harm if
+          compromised: accounts connected to money, identity, communication,
+          recovery or other important services.
+        </Explain>
+
+        <div className="knowledge-final-rule">
+          <span>THE VERIFY BEFORE YOU TRUST PRINCIPLE</span>
+
+          <strong>VERIFY BEFORE YOU TRUST.</strong>
+
+          <p>
+            A familiar service, professional-looking security page or
+            reassuring message is not proof that an account or request is
+            safe. Understand what you are being asked to do, verify the
+            important details and then act.
+          </p>
         </div>
       </section>
 
-      <section className="section narrow compact-section">
+      {/* =====================================================
+          ASSESSMENT
+          ===================================================== */}
+
+      <section className="section narrow">
         <div className="result">
-          <strong>Keep your security journey connected.</strong>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.8rem",
+            }}
+          >
+            <CheckCircle2
+              size={25}
+              strokeWidth={1.9}
+              aria-hidden="true"
+              style={{
+                flexShrink: 0,
+                marginTop: "0.15rem",
+              }}
+            />
 
-          <p>
-            Want to find out which areas need the most attention? Run the
-            Security Assessment and use your results to decide what to secure
-            first.
-          </p>
+            <div>
+              <strong>
+                Not sure what needs attention first?
+              </strong>
 
-          <a className="button secondary" href="/assessment">
-            Run my Security Assessment →
-          </a>
+              <p>
+                Use the Security Assessment to identify practical weaknesses
+                and decide which areas of your digital security deserve
+                priority.
+              </p>
+
+              <Link
+                className="button secondary"
+                href="/assessment"
+              >
+                Run my Security Assessment →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* =====================================================
+          PROFESSIONAL HELP
+          ===================================================== */}
 
       <section className="section narrow compact-section">
         <div className="callout">
@@ -630,13 +1157,20 @@ export default function SecureAccounts() {
           <p>
             If you cannot safely resolve an account-security problem yourself,
             use the appropriate official support channel or request
-            professional assistance. Never give your security secrets to
-            someone offering to help.
+            professional assistance.
           </p>
 
-          <a className="button secondary" href="/consultancy">
+          <p>
+            Never give your passwords, OTPs, PINs, recovery phrases or private
+            keys to someone simply because they claim they can help.
+          </p>
+
+          <Link
+            className="button secondary"
+            href="/consultancy"
+          >
             Request Professional Help →
-          </a>
+          </Link>
 
           <p>
             <strong>VERIFY BEFORE YOU TRUST.</strong>
