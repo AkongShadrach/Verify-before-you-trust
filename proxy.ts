@@ -1,7 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const protectedRoutes = [
+  "/security-hub",
+  "/assessment",
+];
+
 export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  const requiresAuthentication = protectedRoutes.some(
+    (route) =>
+      pathname === route || pathname.startsWith(`${route}/`),
+  );
+
   let response = NextResponse.next({
     request,
   });
@@ -29,10 +41,39 @@ export async function proxy(request: NextRequest) {
           });
         },
       },
-    }
+    },
   );
 
-  await supabase.auth.getUser();
+  /*
+   * Keep Supabase session cookies refreshed on requests.
+   */
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  /*
+   * Public routes:
+   * continue normally whether signed in or signed out.
+   */
+  if (!requiresAuthentication) {
+    return response;
+  }
+
+  /*
+   * Protected routes:
+   * redirect unauthenticated visitors to login.
+   */
+  if (error || !user) {
+    const loginUrl = new URL("/login", request.url);
+
+    loginUrl.searchParams.set(
+      "next",
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+    );
+
+    return NextResponse.redirect(loginUrl);
+  }
 
   return response;
 }

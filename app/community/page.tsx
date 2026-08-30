@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Hero, Explain } from "@/components/ui";
+import { createClient } from "@/lib/browser-client";
 
 const categories = [
   {
@@ -47,7 +49,52 @@ const categories = [
 ];
 
 export default function Community() {
+  const router = useRouter();
   const [show, setShow] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    async function checkAuth() {
+      try {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+
+        setIsLoggedIn(Boolean(user));
+      } catch (error) {
+        console.error("Community authentication check:", error);
+        setIsLoggedIn(false);
+      } finally {
+        setCheckingAuth(false);
+      }
+    }
+
+    checkAuth();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(Boolean(session?.user));
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  function handleStartDiscussion() {
+    if (checkingAuth) return;
+
+    if (!isLoggedIn) {
+      router.push("/login?next=/community");
+      return;
+    }
+
+    setShow(true);
+  }
 
   return (
     <main>
@@ -98,9 +145,14 @@ export default function Community() {
 
           <button
             className="button primary"
-            onClick={() => setShow(true)}
+            onClick={handleStartDiscussion}
+            disabled={checkingAuth}
           >
-            Start a discussion
+            {checkingAuth
+              ? "Checking..."
+              : isLoggedIn
+                ? "Start a discussion"
+                : "Join the discussion"}
           </button>
         </div>
 
@@ -124,13 +176,13 @@ export default function Community() {
             <h3>Community discussions are coming next.</h3>
 
             <p>
-              The community architecture reserves topics, posts, replies,
-              reports, user roles and moderation for the next implementation
-              stage.
+              Your account is ready for participation. The next community
+              implementation stage will connect topics, posts, replies,
+              reports, user roles and moderation.
             </p>
 
             <p>
-              Until that functionality is connected, this page acts as the
+              Until those features are connected, this page acts as the
               community structure and topic directory.
             </p>
 

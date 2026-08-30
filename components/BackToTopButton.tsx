@@ -38,8 +38,15 @@ export function BackToTop() {
       aria-label="Back to top"
       title="Back to top"
     >
-      <span aria-hidden="true">↑</span>
-      <span>Back to top</span>
+      <span className="back-to-top-icon" aria-hidden="true">
+        ↑
+      </span>
+
+      <span className="back-to-top-divider" aria-hidden="true" />
+
+      <span className="back-to-top-label">
+        Back to top
+      </span>
     </button>
   );
 }

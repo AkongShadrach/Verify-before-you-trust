@@ -2,20 +2,66 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Hero, Explain } from "@/components/ui";
+import { createClient } from "@/lib/browser-client";
 import type {
   VerificationFinding,
   VerificationResult,
 } from "@/lib/verification/types";
 
 export default function LinkChecker() {
+  const router = useRouter();
+
   const [u, setU] = useState("");
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [checked, setChecked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [hasUsedFreeCheck, setHasUsedFreeCheck] = useState(false);
+  const [showAccountGate, setShowAccountGate] = useState(false);
+
   const resultRef = useRef<HTMLDivElement | null>(null);
+
+  /*
+   * Check whether the visitor is authenticated.
+   *
+   * The Link Checker remains publicly accessible, but authenticated
+   * users can continue using it without the first-check restriction.
+   */
+  useEffect(() => {
+    const supabase = createClient();
+
+    async function checkAuth() {
+      try {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+
+        setIsLoggedIn(Boolean(user));
+      } catch (err) {
+        console.error("Link Checker authentication check:", err);
+        setIsLoggedIn(false);
+      } finally {
+        setCheckingAuth(false);
+      }
+    }
+
+    checkAuth();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(Boolean(session?.user));
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   async function check() {
     const input = u.trim();
@@ -27,10 +73,22 @@ export default function LinkChecker() {
       return;
     }
 
+    /*
+     * First check is available to everyone.
+     *
+     * Once an unauthenticated visitor has completed a check,
+     * another check requires a free account.
+     */
+    if (!isLoggedIn && hasUsedFreeCheck) {
+      setShowAccountGate(true);
+      return;
+    }
+
     setLoading(true);
     setError("");
     setResult(null);
     setChecked(false);
+    setShowAccountGate(false);
 
     try {
       const response = await fetch("/api/verify/url", {
@@ -46,21 +104,28 @@ export default function LinkChecker() {
       const data = await response.json();
 
       if (!response.ok) {
-  if (response.status === 429) {
-    throw new Error(
-      "Too many verification requests. Please wait a moment and try again."
-    );
-  }
+        if (response.status === 429) {
+          throw new Error(
+            "Too many verification requests. Please wait a moment and try again."
+          );
+        }
 
-  throw new Error(
-    typeof data?.error === "string"
-      ? data.error
-      : "The URL could not be analyzed."
-  );
-}
+        throw new Error(
+          typeof data?.error === "string"
+            ? data.error
+            : "The URL could not be analyzed."
+        );
+      }
 
       setResult(data as VerificationResult);
       setChecked(true);
+
+      /*
+       * A successful first check becomes the visitor's free preview.
+       */
+      if (!isLoggedIn) {
+        setHasUsedFreeCheck(true);
+      }
     } catch (err) {
       setError(
         err instanceof Error
@@ -74,11 +139,29 @@ export default function LinkChecker() {
   }
 
   function clear() {
+    /*
+     * Keep hasUsedFreeCheck intact.
+     *
+     * Clearing the form must not reset the visitor's free-check allowance.
+     */
     setU("");
     setResult(null);
     setChecked(false);
     setLoading(false);
     setError("");
+    setShowAccountGate(false);
+  }
+
+  function openAccountGate() {
+    setShowAccountGate(true);
+  }
+
+  function continueToLogin() {
+    router.push("/login?next=/link-checker");
+  }
+
+  function continueToSignup() {
+    router.push("/login?mode=signup&next=/link-checker");
   }
 
   useEffect(() => {
@@ -158,6 +241,7 @@ export default function LinkChecker() {
                 setChecked(false);
                 setError("");
                 setResult(null);
+                setShowAccountGate(false);
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -192,7 +276,7 @@ export default function LinkChecker() {
               type="button"
               className="button primary"
               onClick={check}
-              disabled={!u.trim() || loading}
+              disabled={!u.trim() || loading || checkingAuth}
             >
               {loading ? "Checking link..." : "Check link"}
             </button>
@@ -208,8 +292,88 @@ export default function LinkChecker() {
               </button>
             )}
           </div>
+
+          {!isLoggedIn && hasUsedFreeCheck && !showAccountGate && (
+            <div
+              className="callout"
+              style={{ marginTop: "1.25rem" }}
+            >
+              <strong>Your free link check is complete.</strong>
+
+              <p>
+                Create a free account to continue checking links and build
+                your personal security activity.
+              </p>
+
+              <button
+                type="button"
+                className="button primary"
+                onClick={openAccountGate}
+              >
+                Continue with a free account →
+              </button>
+            </div>
+          )}
         </div>
       </section>
+
+      {showAccountGate && !isLoggedIn && (
+        <section className="section narrow">
+          <div className="callout">
+            <strong>Continue with VERIFY BEFORE YOU TRUST</strong>
+
+            <h2 style={{ marginTop: "0.5rem" }}>
+              You've completed your free link check.
+            </h2>
+
+            <p>
+              Create a free account to continue checking links, keep your
+              security activity together and access more personalized
+              security features as the platform grows.
+            </p>
+
+            <p>
+              Your account also gives you a secure path into your Security
+              Hub, where your personal security activity can be connected
+              over time.
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "0.75rem",
+                flexWrap: "wrap",
+                marginTop: "1rem",
+              }}
+            >
+              <button
+                type="button"
+                className="button primary"
+                onClick={continueToSignup}
+              >
+                Create free account →
+              </button>
+
+              <button
+                type="button"
+                className="button secondary"
+                onClick={continueToLogin}
+              >
+                Sign in
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="button secondary"
+              onClick={() => setShowAccountGate(false)}
+              style={{ marginTop: "0.75rem" }}
+            >
+              Continue viewing result
+            </button>
+          </div>
+        </section>
+      )}
 
       {checked && (
         <section
@@ -225,7 +389,9 @@ export default function LinkChecker() {
                     marginBottom: "1.5rem",
                   }}
                 >
-                  <span className="risk medium">CHECK NEEDS ATTENTION</span>
+                  <span className="risk medium">
+                    CHECK NEEDS ATTENTION
+                  </span>
 
                   <h2 style={{ marginTop: "1rem" }}>
                     We could not complete the verification.
@@ -235,28 +401,30 @@ export default function LinkChecker() {
                 </div>
 
                 <div className="callout">
-  {error?.toLowerCase().includes("too many verification requests") ? (
-    <>
-      <strong>Please wait</strong>
+                  {error
+                    ?.toLowerCase()
+                    .includes("too many verification requests") ? (
+                    <>
+                      <strong>Please wait</strong>
 
-      <p>
-        You've made several verification requests in a short period.
-        Please wait a moment and try again.
-      </p>
-    </>
-  ) : (
-    <>
-      <strong>Try again</strong>
+                      <p>
+                        You've made several verification requests in a short
+                        period. Please wait a moment and try again.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <strong>Try again</strong>
 
-      <p>
-        Check that the address is complete and then submit it
-        again. You can enter a domain such as{" "}
-        <strong>example.com</strong> or a full address such as{" "}
-        <strong>https://example.com</strong>.
-      </p>
-    </>
-  )}
-</div>
+                      <p>
+                        Check that the address is complete and then submit it
+                        again. You can enter a domain such as{" "}
+                        <strong>example.com</strong> or a full address such as{" "}
+                        <strong>https://example.com</strong>.
+                      </p>
+                    </>
+                  )}
+                </div>
               </>
             ) : result ? (
               <>
@@ -284,20 +452,20 @@ export default function LinkChecker() {
                     </span>
 
                     <strong style={{ fontSize: "1.25rem" }}>
-  Verification Risk Score: {result.overallScore}/100
-</strong>
+                      Verification Risk Score: {result.overallScore}/100
+                    </strong>
 
-<p
-  style={{
-    margin: "0.5rem 0 0",
-    fontSize: "0.9rem",
-    lineHeight: 1.5,
-  }}
->
-  This score reflects the warning signs and verification
-  evidence available for this check. It is not a guarantee
-  that a website is safe or malicious.
-</p>
+                    <p
+                      style={{
+                        margin: "0.5rem 0 0",
+                        fontSize: "0.9rem",
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      This score reflects the warning signs and verification
+                      evidence available for this check. It is not a guarantee
+                      that a website is safe or malicious.
+                    </p>
                   </div>
 
                   <h2>
@@ -333,10 +501,56 @@ export default function LinkChecker() {
                     </strong>
 
                     <p style={{ marginBottom: 0 }}>
-                      This describes how complete and reliable the available verification signals were for this check. It is not a probability that the website is fraudulent.
+                      This describes how complete and reliable the available
+                      verification signals were for this check. It is not a
+                      probability that the website is fraudulent.
                     </p>
                   </div>
                 </div>
+
+                {/* ACCOUNT PROMPT AFTER FIRST FREE CHECK */}
+                {!isLoggedIn && hasUsedFreeCheck && (
+                  <div
+                    className="callout"
+                    style={{
+                      marginBottom: "2rem",
+                      borderLeft: "4px solid #d99a00",
+                    }}
+                  >
+                    <strong>Want to continue checking links?</strong>
+
+                    <p>
+                      Your first link verification was free. Create a free
+                      account to continue using the Link Checker and build
+                      your personal security activity.
+                    </p>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "0.75rem",
+                        flexWrap: "wrap",
+                        marginTop: "0.75rem",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className="button primary"
+                        onClick={continueToSignup}
+                      >
+                        Create free account →
+                      </button>
+
+                      <button
+                        type="button"
+                        className="button secondary"
+                        onClick={continueToLogin}
+                      >
+                        Sign in
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* WHY WE THINK THIS */}
                 <section>
@@ -446,9 +660,9 @@ export default function LinkChecker() {
 
                   <Explain term="Why does a clean result not mean 'safe'?">
                     <p>
-                      A malicious website can use HTTPS, have a
-                      normal-looking domain structure and avoid all of the
-                      patterns checked by this first layer.
+                      A malicious website can use HTTPS, have a normal-looking
+                      domain structure and avoid all of the patterns checked
+                      by this first layer.
                     </p>
 
                     <p>
@@ -500,8 +714,8 @@ export default function LinkChecker() {
                       <h3>Do not provide secrets</h3>
 
                       <p>
-                        Never enter passwords, OTPs, PINs, recovery phrases
-                        or private keys simply because a link asks for them.
+                        Never enter passwords, OTPs, PINs, recovery phrases or
+                        private keys simply because a link asks for them.
                       </p>
                     </article>
                   </div>
@@ -512,7 +726,9 @@ export default function LinkChecker() {
                   <div className="section-heading">
                     <small>WHAT CAN YOU DO NEXT?</small>
 
-                    <h2>Continue with the right security workflow.</h2>
+                    <h2>
+                      Continue with the right security workflow.
+                    </h2>
                   </div>
 
                   <div className="grid">
@@ -536,8 +752,8 @@ export default function LinkChecker() {
                       <h3>Check your security</h3>
 
                       <p>
-                        Measure your overall digital safety and identify
-                        areas that need improvement.
+                        Measure your overall digital safety and identify areas
+                        that need improvement.
                       </p>
 
                       <Link
@@ -576,8 +792,8 @@ export default function LinkChecker() {
 
                   <p>
                     Always identify the actual registered domain rather than
-                    relying on the logo, page design or the first words in
-                    the address bar.
+                    relying on the logo, page design or the first words in the
+                    address bar.
                   </p>
                 </Explain>
 
@@ -628,9 +844,18 @@ export default function LinkChecker() {
                   <button
                     type="button"
                     className="button primary"
-                    onClick={clear}
+                    onClick={() => {
+                      if (!isLoggedIn && hasUsedFreeCheck) {
+                        setShowAccountGate(true);
+                        return;
+                      }
+
+                      clear();
+                    }}
                   >
-                    Check another link →
+                    {isLoggedIn
+                      ? "Check another link →"
+                      : "Check another link →"}
                   </button>
                 </div>
               </>

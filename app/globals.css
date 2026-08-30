@@ -5095,3 +5095,392 @@ a:hover {
     font-size: 0.82rem;
   }
 }
+
+/* =========================================================
+   PRIVACY POLICY — PROFESSIONAL CARD SYSTEM
+   ========================================================= */
+
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.privacy-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 25px 24px 27px;
+
+  background: #ffffff;
+  border: 1px solid #d5e0e6;
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 18px rgba(11, 61, 92, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.privacy-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(217, 154, 0, 0.48);
+
+  box-shadow:
+    0 16px 35px rgba(11, 61, 92, 0.075),
+    0 3px 8px rgba(11, 61, 92, 0.035);
+}
+
+.privacy-card:focus-within {
+  border-color: var(--brand-gold);
+  box-shadow:
+    0 0 0 3px rgba(217, 154, 0, 0.10),
+    0 12px 30px rgba(11, 61, 92, 0.06);
+}
+
+/* Section number */
+
+.privacy-section-number {
+  display: block;
+  margin-bottom: 10px;
+
+  color: var(--brand-gold);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+/* Card heading */
+
+.privacy-card h3 {
+  margin: 0 0 13px;
+
+  color: var(--blue);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 850;
+}
+
+/* Card body */
+
+.privacy-card p {
+  margin: 0 0 13px;
+
+  color: #52636e;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.privacy-card p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-card ul,
+.privacy-card ol {
+  margin: 8px 0 14px;
+  padding-left: 1.25rem;
+}
+
+.privacy-card li {
+  margin: 6px 0;
+  color: #52636e;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* Important privacy warning inside a card */
+
+.privacy-card-important {
+  margin-top: 12px;
+  padding: 15px 16px;
+
+  background: #fff9e5;
+  border: 1px solid #efd36a;
+  border-left: 5px solid var(--brand-gold);
+  border-radius: 12px;
+}
+
+.privacy-card-important strong {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #5f4900;
+  font-size: 0.9rem;
+}
+
+.privacy-card-important p {
+  margin: 0;
+  color: #665a32;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+/* Privacy introduction */
+
+.privacy-intro-card {
+  background: #ffffff;
+  border: 1px solid #d5e0e6;
+  border-top: 4px solid var(--brand-gold);
+  border-radius: 17px;
+  padding: 25px 27px;
+
+  box-shadow:
+    0 8px 24px rgba(11, 61, 92, 0.05);
+}
+
+.privacy-intro-card strong:first-child {
+  color: var(--blue);
+  font-size: 1rem;
+}
+
+.privacy-intro-card p {
+  color: #52636e;
+  line-height: 1.78;
+}
+
+/* Final privacy callout */
+
+.privacy-final-callout {
+  margin-top: 20px;
+  padding: 24px 26px;
+
+  background: #fff9e5;
+  border: 1px solid #efd36a;
+  border-left: 6px solid var(--brand-gold);
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 24px rgba(121, 89, 0, 0.045);
+}
+
+.privacy-final-callout strong {
+  color: #5f4900;
+}
+
+.privacy-final-callout p {
+  color: #665a32;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   BACK TO TOP — VERIFY BEFORE YOU TRUST
+   Transparent • Gold • Responsive
+   ========================================================= */
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+  padding: 6px 18px 6px 7px;
+
+  background: transparent;
+  color: #d99a00;
+
+  border: 2px solid #d99a00;
+  border-radius: 999px;
+
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(11, 61, 92, 0.10);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+/* Arrow circle */
+.back-to-top > span:first-child {
+  width: 40px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 40px;
+
+  border: 2px solid #d99a00;
+  border-radius: 50%;
+
+  color: #d99a00;
+
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Text */
+.back-to-top > span:last-child {
+  color: #d99a00;
+  white-space: nowrap;
+}
+
+/* Subtle divider between arrow and text */
+.back-to-top > span:first-child::after {
+  content: "";
+  display: block;
+}
+
+/* Hover */
+.back-to-top:hover {
+  background: rgba(217, 154, 0, 0.06);
+  color: #d99a00;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 18px rgba(11, 61, 92, 0.14);
+}
+
+.back-to-top:hover > span:first-child {
+  background: rgba(217, 154, 0, 0.06);
+}
+
+/* Keyboard accessibility */
+.back-to-top:focus-visible {
+  outline: 3px solid rgba(217, 154, 0, 0.25);
+  outline-offset: 4px;
+}
+
+/* Pressed state */
+.back-to-top:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(11, 61, 92, 0.10);
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 18px;
+
+    min-height: 46px;
+    padding: 5px 14px 5px 6px;
+
+    gap: 9px;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.035em;
+
+    border-width: 1.5px;
+  }
+
+  .back-to-top > span:first-child {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+
+    border-width: 1.5px;
+
+    font-size: 1.2rem;
+  }
+}
+
+.back-to-top-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(217, 154, 0, 0.55);
+  flex: 0 0 1px;
+}
+
+.back-to-top-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+
+  border: 2px solid #d99a00;
+  border-radius: 50%;
+
+  color: #d99a00;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.back-to-top-label {
+  color: #d99a00;
+  white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .back-to-top-divider {
+    height: 20px;
+  }
+
+  .back-to-top-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+
+    border-width: 1.5px;
+    font-size: 1.2rem;
+  }
+}
+/* =========================================================
+   PRIVACY — MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .privacy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .privacy-card {
+    padding: 22px 20px 24px;
+    border-radius: 15px;
+  }
+
+  .privacy-card h3 {
+    font-size: 1.08rem;
+  }
+
+  .privacy-card p {
+    font-size: 0.9rem;
+  }
+
+  .privacy-intro-card {
+    padding: 22px 20px;
+  }
+
+  .privacy-final-callout {
+    padding: 21px 20px;
+  }
+}
