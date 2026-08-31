@@ -1,51 +1,41 @@
 import Link from "next/link";
-import { supabase } from "@/lib/supabase";
 import { Hero, Card } from "@/components/ui";
 
-type Article = {
-  slug: string;
-  title: string;
-  category: string | null;
-  content: string | null;
-  locale: string | null;
-};
+const knowledgePaths = [
+  {
+    number: "01",
+    title: "Individual & Personal Security",
+    description:
+      "Practical cybersecurity knowledge for protecting your accounts, devices, identity, money, privacy and everyday digital life.",
+    href: "/knowledge/individual-security",
+    action: "Explore Individual & Personal Security →",
+  },
+  {
+    number: "02",
+    title: "Business & Organization",
+    description:
+      "Professional cybersecurity awareness for businesses, teams and organizations—from account protection and payment verification to access control, recovery and incident response.",
+    href: "/business",
+    action: "Explore Business & Organization →",
+  },
+];
 
-export default async function Knowledge() {
-  let articles: Article[] = [];
-
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("knowledge_articles")
-      .select("slug,title,category,content,locale")
-      .eq("published", true)
-      .order("created_at", { ascending: false })
-      .limit(30);
-
-    if (error) {
-      console.error("Knowledge articles error:", {
-        message: error.message,
-        details: error.details,
-        hint: error.hint,
-        code: error.code,
-      });
-    } else {
-      articles = data ?? [];
-    }
-  }
-
+export default function Knowledge() {
   return (
     <main>
       <Hero
         eyebrow="KNOWLEDGE CENTER"
-        title="Understand the why—not just the warning."
+        title="Understand the Why. Not just the Warning."
       >
-        Explore practical cybersecurity lessons designed to turn the principles of
-  VERIFY BEFORE YOU TRUST into safer everyday decisions.
+        Explore practical cybersecurity lessons designed to turn the
+        principles of VERIFY BEFORE YOU TRUST into safer everyday decisions.
       </Hero>
 
       <section className="section narrow">
         <div className="result">
-          <strong>Learn the principle. Understand the risk. Apply the habit.</strong>
+          <strong>
+            Learn the principle. Understand the risk. Apply the habit.
+          </strong>
 
           <p>
             The Knowledge Center turns cybersecurity concepts into
@@ -53,80 +43,97 @@ export default async function Knowledge() {
           </p>
 
           <p>
-            Use these articles together with the Assessment, Simulations and
-            Security Tools to move from learning to practical action.
+            Choose the security area that best matches what you need to
+            protect. Each center organizes practical lessons into clear,
+            focused learning paths.
           </p>
         </div>
       </section>
+
+      {/* =========================================================
+          KNOWLEDGE PATHS
+          ========================================================= */}
 
       <section className="section">
         <div className="section-heading">
-          <small>KNOWLEDGE LIBRARY</small>
+          <small>KNOWLEDGE PATHS</small>
 
-          <h2>Explore the lessons</h2>
+          <h2>Choose what you need to protect.</h2>
 
           <p>
-            Browse published articles covering practical security concepts and
-            situations.
+            Start with your personal digital security or explore practical
+            cybersecurity guidance for businesses and organizations.
           </p>
         </div>
 
-        {articles.length > 0 ? (
-          <div className="grid">
-            {articles.map((article) => (
-              <Card
-                title={article.title}
-                href={`/knowledge/${article.slug}`}
-                key={article.slug}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "0.5rem",
-                    flexWrap: "wrap",
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  {article.category && (
-                    <small>{article.category}</small>
-                  )}
+        <div className="grid">
+          {knowledgePaths.map((path) => (
+            <Card
+              key={path.number}
+              title={path.title}
+              href={path.href}
+            >
+              <div className="knowledge-path-number">
+                {path.number}
+              </div>
 
-                  {article.locale && (
-                    <small>{article.locale}</small>
-                  )}
-                </div>
+              <p>{path.description}</p>
 
-                <p>
-                  {String(article.content || "").slice(0, 300)}
-                  {String(article.content || "").length > 300 ? "…" : ""}
-                </p>
-
-                <small>
-                  Read the full lesson →
-                </small>
-              </Card>
-            ))}
-          </div>
-        ) : (
-          <div className="result">
-            <h2>Knowledge library is growing.</h2>
-
-            <p>
-              Published Supabase articles will appear here as the knowledge
-              library grows.
-            </p>
-
-            <p>
-              The library is designed to eventually support the broader
-              learning system behind the VERIFY BEFORE YOU TRUST platform.
-            </p>
-
-            <Link href="/learn">
-              Explore learning topics →
-            </Link>
-          </div>
-        )}
+              <small>{path.action}</small>
+            </Card>
+          ))}
+        </div>
       </section>
+
+      {/* =========================================================
+          HOW THE KNOWLEDGE CENTER WORKS
+          ========================================================= */}
+
+      <section className="section narrow">
+        <div className="result">
+          <small>HOW TO USE THE KNOWLEDGE CENTER</small>
+
+          <h2>Learn. Verify. Apply.</h2>
+
+          <p>
+            Start with the center that matches your situation. Explore the
+            relevant topic, open the full lesson and apply the recommended
+            security habit.
+          </p>
+
+          <p>
+            Important security decisions should never be based solely on a
+            single article, message or person's advice. Use the lessons to
+            understand what to verify and where appropriate seek independent,
+            trusted information.
+          </p>
+        </div>
+      </section>
+
+      {/* =========================================================
+          DIRECT BUSINESS PATH
+          ========================================================= */}
+
+      <section className="section">
+        <div className="callout">
+          <strong>Business & Organization</strong>
+
+          <p>
+            If you are responsible for a business, team or organization,
+            explore practical guidance covering accounts and MFA, payment
+            verification, least privilege, onboarding and offboarding,
+            backups and recovery, and incident response.
+          </p>
+
+          <Link href="/business" className="button primary">
+            Explore Business & Organization →
+          </Link>
+        </div>
+      </section>
+
+      {/* =========================================================
+          FINAL CALLOUT
+          ========================================================= */}
 
       <section className="section narrow">
         <div className="callout">

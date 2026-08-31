@@ -5424,3 +5424,435 @@ a:hover {
     padding: 21px 20px;
   }
 }
+
+/* =========================================================
+   BUSINESS SECURITY CENTER
+   Professional Educational System
+   Scoped to Business page only
+   ========================================================= */
+
+.business-topic-card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid #d5e0e6;
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 16px rgba(11, 61, 92, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.business-topic-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #b8ccd7;
+
+  box-shadow:
+    0 16px 35px rgba(11, 61, 92, 0.075),
+    0 3px 8px rgba(11, 61, 92, 0.035);
+}
+
+
+/* =========================================================
+   TOPIC HEADING
+   ========================================================= */
+
+.business-topic-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-bottom: 10px;
+}
+
+.business-topic-heading h3 {
+  margin: 2px 0 0;
+
+  color: var(--blue);
+
+  font-size: 1.22rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   GOLD NUMBER
+   ========================================================= */
+
+.business-topic-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  min-width: 38px;
+  height: 38px;
+
+  padding: 0 8px;
+
+  border: 1px solid #efd36a;
+  border-radius: 10px;
+
+  background: #fff9e5;
+
+  color: #9a7100;
+
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================================================
+   TOPIC SUMMARY
+   ========================================================= */
+
+.business-topic-card > p {
+  margin: 0 0 18px;
+
+  color: #425563;
+
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   KEY IDEA PANEL
+   ========================================================= */
+
+.business-topic-panel {
+  margin: 0 0 18px;
+
+  padding: 17px 18px;
+
+  border: 1px solid #cbdde6;
+  border-left: 5px solid var(--blue2);
+  border-radius: 12px;
+
+  background: #f7fafc;
+}
+
+.business-topic-panel small {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--blue2);
+
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.business-topic-panel p {
+  margin: 0;
+
+  color: #304957;
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   BUSINESS EXPLANATION AREA
+   ========================================================= */
+
+.business-topic-card .explain {
+  margin-top: auto;
+  padding-top: 14px;
+
+  border-top: 1px solid #e1e8ec;
+}
+
+.business-topic-card .explain summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--blue2);
+
+  font-size: 0.86rem;
+  font-weight: 850;
+}
+
+.business-topic-card .explain summary::before {
+  content: "▸";
+
+  color: var(--gold);
+
+  font-size: 0.85rem;
+  font-weight: 900;
+
+  transition: transform 0.18s ease;
+}
+
+.business-topic-card .explain[open] summary::before {
+  content: "▾";
+}
+
+.business-topic-card .explain div {
+  padding-top: 10px;
+
+  color: #465b67;
+
+  font-size: 0.91rem;
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   EXAMPLE / ACTION / WHY THIS MATTERS
+   ========================================================= */
+
+.business-topic-card .explain strong {
+  display: block;
+
+  margin-top: 15px;
+  margin-bottom: 5px;
+
+  color: var(--blue);
+
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.business-topic-card .explain strong:first-child {
+  margin-top: 0;
+}
+
+.business-topic-card .explain p {
+  margin: 0 0 10px;
+
+  color: #465b67;
+
+  line-height: 1.75;
+}
+
+.business-topic-card .explain ul {
+  margin: 7px 0 14px;
+  padding-left: 1.25rem;
+
+  color: #465b67;
+}
+
+.business-topic-card .explain li {
+  margin: 7px 0;
+  padding-left: 2px;
+}
+
+
+/* =========================================================
+   SECTION HEADING ENHANCEMENT
+   ========================================================= */
+
+
+/* =========================================================
+   BUSINESS SECURITY SECTION SPACING
+   ========================================================= */
+
+.business-security-section {
+  padding-top: 48px;
+}
+
+.business-security-heading {
+  max-width: 820px;
+  margin-bottom: 28px;
+}
+
+.business-security-heading small {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--blue2);
+
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.business-security-heading h2 {
+  margin: 0 0 10px;
+
+  color: var(--ink);
+
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.business-security-heading p {
+  max-width: 760px;
+  margin: 0;
+
+  color: #536571;
+
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   MOBILE BUSINESS EXPERIENCE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .business-topic-card {
+    padding: 21px 19px;
+    border-radius: 15px;
+  }
+
+  .business-topic-heading {
+    gap: 11px;
+  }
+
+  .business-topic-number {
+    min-width: 34px;
+    height: 34px;
+
+    padding: 0 7px;
+
+    border-radius: 9px;
+
+    font-size: 0.67rem;
+  }
+
+  .business-topic-heading h3 {
+    font-size: 1.12rem;
+  }
+
+  .business-topic-card > p {
+    font-size: 0.94rem;
+    line-height: 1.72;
+  }
+
+  .business-topic-panel {
+    padding: 15px 16px;
+  }
+
+  .business-topic-panel p {
+    font-size: 0.88rem;
+  }
+
+  .business-topic-card .explain div {
+    font-size: 0.9rem;
+  }
+
+  .business-topic-card .explain li {
+    margin: 8px 0;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .business-topic-heading {
+    align-items: center;
+  }
+
+  .business-topic-number {
+    min-width: 32px;
+    height: 32px;
+  }
+
+  .business-topic-heading h3 {
+    font-size: 1.06rem;
+  }
+
+  .business-topic-panel {
+    margin-top: 2px;
+  }
+}
+
+.knowledge-path-number {
+  margin-bottom: 0.75rem;
+
+  color: #d99a00;
+
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.knowledge-path-number {
+  margin-bottom: 0.75rem;
+  color: #d99a00;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.lesson-list-item {
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(11, 61, 92, 0.10);
+}
+
+.lesson-list-item a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lesson-list-item a:hover {
+  color: #d99a00;
+}
+
+.business-topic-learn-more {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(217, 154, 0, 0.25);
+}
+
+.business-topic-learn-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  color: #b87900;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.business-topic-learn-more a:hover {
+  color: #d99a00;
+  transform: translateX(2px);
+}
+
+.business-topic-learn-more a:focus-visible {
+  outline: 3px solid rgba(217, 154, 0, 0.25);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
