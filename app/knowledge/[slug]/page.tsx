@@ -374,6 +374,191 @@ function renderLessonContent(content: string): ReactNode[] {
     }
 
     /* =====================================================
+       BULLET LISTS
+       Examples:
+       • First point
+       • Second point
+       • Third point
+
+       Also supports:
+       - First point
+       - Second point
+       * Third point
+       ===================================================== */
+
+    const bulletLines = lines.filter((line) =>
+      /^[•●▪◦*-]\s+/.test(line)
+    );
+
+    if (
+      bulletLines.length === lines.length &&
+      bulletLines.length > 0
+    ) {
+      output.push(
+        <ul
+          className="lesson-list"
+          key={`bullets-${index}`}
+        >
+          {lines.map((line, lineIndex) => (
+            <li key={lineIndex}>
+              {line.replace(/^[•●▪◦*-]\s+/, "").trim()}
+            </li>
+          ))}
+        </ul>
+      );
+
+      index++;
+      continue;
+    }
+
+    /* =====================================================
+       NUMBERED LISTS
+       Examples:
+       1. First point
+       2. Second point
+       3. Third point
+
+       Also supports:
+       1) First point
+       2) Second point
+       ===================================================== */
+
+    const numberedLines = lines.filter((line) =>
+      /^\d+[.)]\s+/.test(line)
+    );
+
+    if (
+      numberedLines.length === lines.length &&
+      numberedLines.length > 0
+    ) {
+      output.push(
+        <ol
+          className="lesson-list"
+          key={`numbered-list-${index}`}
+        >
+          {lines.map((line, lineIndex) => (
+            <li key={lineIndex}>
+              {line.replace(/^\d+[.)]\s+/, "").trim()}
+            </li>
+          ))}
+        </ol>
+      );
+
+      index++;
+      continue;
+    }
+
+    /* =====================================================
+       MIXED CONTENT BLOCKS
+       Handles a paragraph followed by bullets or numbers
+       without collapsing the list into the paragraph.
+       ===================================================== */
+
+    const hasBullet = lines.some((line) =>
+      /^[•●▪◦*-]\s+/.test(line)
+    );
+
+    const hasNumbered = lines.some((line) =>
+      /^\d+[.)]\s+/.test(line)
+    );
+
+    if (hasBullet || hasNumbered) {
+      let currentParagraph: string[] = [];
+      let currentListType: "bullet" | "numbered" | null = null;
+      let currentList: string[] = [];
+
+      const flushParagraph = () => {
+        if (currentParagraph.length === 0) return;
+
+        output.push(
+          <p
+            className="lesson-paragraph"
+            key={`mixed-p-${index}-${output.length}`}
+          >
+            {currentParagraph.join(" ")}
+          </p>
+        );
+
+        currentParagraph = [];
+      };
+
+      const flushList = () => {
+        if (currentList.length === 0 || !currentListType) return;
+
+        if (currentListType === "bullet") {
+          output.push(
+            <ul
+              className="lesson-list"
+              key={`mixed-ul-${index}-${output.length}`}
+            >
+              {currentList.map((item, itemIndex) => (
+                <li key={itemIndex}>{item}</li>
+              ))}
+            </ul>
+          );
+        } else {
+          output.push(
+            <ol
+              className="lesson-list"
+              key={`mixed-ol-${index}-${output.length}`}
+            >
+              {currentList.map((item, itemIndex) => (
+                <li key={itemIndex}>{item}</li>
+              ))}
+            </ol>
+          );
+        }
+
+        currentList = [];
+        currentListType = null;
+      };
+
+      for (const line of lines) {
+        const isBullet = /^[•●▪◦*-]\s+/.test(line);
+        const isNumbered = /^\d+[.)]\s+/.test(line);
+
+        if (isBullet) {
+          flushParagraph();
+
+          if (currentListType !== "bullet") {
+            flushList();
+            currentListType = "bullet";
+          }
+
+          currentList.push(
+            line.replace(/^[•●▪◦*-]\s+/, "").trim()
+          );
+
+          continue;
+        }
+
+        if (isNumbered) {
+          flushParagraph();
+
+          if (currentListType !== "numbered") {
+            flushList();
+            currentListType = "numbered";
+          }
+
+          currentList.push(
+            line.replace(/^\d+[.)]\s+/, "").trim()
+          );
+
+          continue;
+        }
+
+        flushList();
+        currentParagraph.push(line);
+      }
+
+      flushParagraph();
+      flushList();
+
+      index++;
+      continue;
+    }
+
+    /* =====================================================
        SHORT SUBHEADINGS
        ===================================================== */
 

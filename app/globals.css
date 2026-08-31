@@ -848,133 +848,84 @@ button:disabled {
    FOOTER
 ========================= */
 
-footer {
-  margin-top: 60px;
-  background: #081f2f;
-  color: #dce8ee;
-}
-
-.footer-inner {
-  max-width: 1240px;
-  margin: auto;
-  padding: 45px 24px;
-  display: flex;
-  justify-content: space-between;
-  gap: 40px;
-}
-
-.footer-inner p {
-  color: #9fb4c0;
-}
+/* =========================================================
+   FOOTER NAVIGATION
+   ========================================================= */
 
 .footer-links {
   display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 0.82rem;
-  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
 }
 
 .footer-links a {
-  color: #dce8ee;
+  color: inherit;
   text-decoration: none;
+  white-space: nowrap;
+  font-weight: 600;
   transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
+    color 180ms ease,
+    opacity 180ms ease;
 }
 
-.footer-links a:hover,
-.footer-links a:focus-visible {
-  color: var(--gold);
+.footer-links a:hover {
+  color: #d99a00;
+  opacity: 1;
 }
+
+/* Compact separators between footer links */
+.footer-links a:not(:last-child)::after {
+  content: "·";
+  margin-left: 1rem;
+  color: #d99a00;
+  font-weight: 700;
+}
+
+/* =========================================================
+   FOOTER BOTTOM
+   ========================================================= */
 
 .footer-bottom {
-  max-width: 1240px;
-  margin: auto;
-  padding: 17px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  font-size: 0.67rem;
-  letter-spacing: 0.1em;
+  text-align: center;
 }
 
-.footer-bottom .footer-verify {
-  color: var(--gold);
+.footer-bottom > span {
+  display: block;
+  margin-top: 0.75rem;
 }
 
-.footer-bottom span {
-  color: #9fb4c0;
-  letter-spacing: 0.06em;
-}
+/* =========================================================
+   MOBILE FOOTER
+   ========================================================= */
 
-/* =========================
-   FOOTER — MOBILE
-========================= */
-
-@media (max-width: 900px) {
-  footer {
-    margin-top: 40px;
-  }
-
-  .footer-inner {
-    padding: 38px 24px 30px;
-    display: block;
-    text-align: center;
-  }
-
-  .footer-inner > div:first-child {
-    max-width: 360px;
-    margin: 0 auto 30px;
-  }
-
-  .footer-inner b {
-    display: block;
-    font-size: 0.9rem;
-    letter-spacing: 0.04em;
-  }
-
-  .footer-inner p {
-    margin: 10px auto 0;
-    max-width: 320px;
-    line-height: 1.6;
-  }
-
+@media (max-width: 760px) {
   .footer-links {
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    font-size: 0.78rem;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    margin-top: 1.15rem;
+    overflow-x: auto;
+    justify-content: center;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .footer-links::-webkit-scrollbar {
+    display: none;
   }
 
   .footer-links a {
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 6px;
+    font-size: 0.78rem;
   }
 
-  .footer-bottom {
-    padding: 20px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 9px;
-    line-height: 1.5;
+  .footer-links a:not(:last-child)::after {
+    margin-left: 0.45rem;
   }
 
-  .footer-bottom .footer-verify {
-    color: var(--gold);
-  }
-
-  .footer-bottom span {
-    font-size: 0.62rem;
+  .footer-bottom > span {
+    font-size: 0.78rem;
   }
 }
 /* =========================
@@ -4702,7 +4653,7 @@ a:hover {
 /* THE RULE — ensure strong contrast on dark background */
 
 .dark h2,
-.dark .rule {
+.dark {
   color: #ffffff;
 }
 
@@ -5855,4 +5806,271 @@ a:hover {
   outline: 3px solid rgba(217, 154, 0, 0.25);
   outline-offset: 4px;
   border-radius: 4px;
+}
+
+.lesson-list {
+  margin: 0.75rem 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.lesson-list li {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+}
+
+.lesson-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   TEAM / ABOUT PROFILE
+   ========================================================= */
+
+.team-profile {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.team-profile-image {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(217, 154, 0, 0.28);
+  background: #f4f7f8;
+  box-shadow: 0 18px 45px rgba(8, 48, 70, 0.08);
+}
+
+.team-profile-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.team-profile-content h2 {
+  margin-top: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.team-role {
+  margin-top: 0;
+  color: #b87900;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.gold-label {
+  color: #b87900;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.team-profile-highlight {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border-left: 4px solid #d99a00;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(244, 216, 142, 0.28),
+    rgba(244, 216, 142, 0.08)
+  );
+}
+
+.team-profile-highlight p {
+  margin-bottom: 0;
+  margin-top: 0.45rem;
+  color: #b87900;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.team-mission {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-mission::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  background: #d99a00;
+}
+
+.team-mission h2 {
+  margin-top: 0.5rem;
+}
+
+.team-principle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+.team-principle span {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(217, 154, 0, 0.35);
+  border-radius: 999px;
+  background: rgba(244, 216, 142, 0.18);
+  color: #b87900;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.team-next {
+  text-align: center;
+}
+
+.team-next h2 {
+  margin-top: 0.5rem;
+}
+
+.team-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .team-profile {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .team-profile-image {
+    max-width: 360px;
+  }
+
+  .team-profile-content {
+    text-align: left;
+  }
+
+  .team-principle {
+    gap: 0.5rem;
+  }
+
+  .team-principle span {
+    font-size: 0.75rem;
+  }
+
+  .team-actions {
+    flex-direction: column;
+  }
+
+  .team-actions .button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   FOOTER FINAL LAYOUT OVERRIDE
+   VERIFY BEFORE YOU TRUST
+   ========================================================= */
+
+footer {
+  background: #062536;
+  color: #dbe7ed;
+}
+
+.footer-inner {
+  background: transparent;
+}
+
+/* Compact single-line footer navigation */
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.65rem;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.footer-links a {
+  color: #dbe7ed;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.footer-links a:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.65rem;
+  color: #d99a00;
+  font-weight: 700;
+}
+
+.footer-links a:hover {
+  color: #d99a00;
+}
+
+.footer-bottom {
+  color: #aebfc9;
+}
+
+.footer-rule {
+  color: #dbe7ed;
+}
+
+.footer-rule strong {
+  color: #d99a00;
+}
+
+.footer-bottom > span {
+  color: #aebfc9;
+}
+
+/* Keep footer navigation on one line on phones */
+@media (max-width: 900px) {
+  .footer-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .footer-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .footer-links a {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .footer-links a:not(:last-child)::after {
+    margin-left: 0.4rem;
+  }
+}
+.footer-divider {
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
 }

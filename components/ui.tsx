@@ -237,7 +237,10 @@ export function Header() {
 }
 
 export function Footer() {
-  return (
+ return (
+  <>
+    <div className="footer-divider" />
+
     <footer>
       <div className="footer-inner">
         <div>
@@ -245,30 +248,26 @@ export function Footer() {
           <p>Practical cybersecurity awareness, guidance and response.</p>
         </div>
 
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Footer navigation">
           <Link href="/knowledge">Knowledge</Link>
-          <Link href="/team">Meet Our Team</Link>
           <Link href="/business">Business</Link>
-          <Link href="/privacy">Privacy</Link>
           <Link href="/safety">Safety</Link>
-        </div>
+          <Link href="/team">Meet Our Team</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/consultancy">Contact Us</Link>
+        </nav>
       </div>
 
       <div className="footer-bottom">
-  <div className="footer-divider" aria-hidden="true">
-    <span />
-    <b>◆</b>
-    <span />
-  </div>
-
   <div className="footer-rule">
-    STOP. <strong>VERIFY.</strong> THEN TRUST.
+    STOP. <strong>VERIFY</strong> THEN TRUST.
   </div>
 
-  <span>© 2026 VERIFY BEFORE YOU TRUST</span>
+  <span>© 2026 VERIFY BEFORE YOU TRUST. All rights reserved.</span>
 </div>
     </footer>
-  );
+    </>
+);
 }
 
 export function Hero({
