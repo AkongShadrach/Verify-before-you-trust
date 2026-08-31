@@ -237,37 +237,52 @@ export function Header() {
 }
 
 export function Footer() {
- return (
-  <>
-    <div className="footer-divider" />
+  return (
+    <>
+      <div className="footer-divider" />
 
-    <footer>
-      <div className="footer-inner">
-        <div>
-          <b>VERIFY BEFORE YOU TRUST</b>
-          <p>Practical cybersecurity awareness, guidance and response.</p>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <b>VERIFY BEFORE YOU TRUST</b>
+
+            <p>
+              Practical cybersecurity awareness, guidance and response.
+            </p>
+          </div>
+
+          <nav
+            className="footer-links"
+            aria-label="Footer navigation"
+          >
+            <Link href="/knowledge">Knowledge</Link>
+            <Link href="/business">Business</Link>
+            <Link href="/safety">Safety</Link>
+            <Link href="/team">Meet Our Team</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/consultancy">Contact Us</Link>
+          </nav>
+
+          {/* FOOTER CLOSING DIVIDER */}
+          <div className="footer-closing-divider" aria-hidden="true">
+            <span />
+            <b>◆</b>
+            <span />
+          </div>
+
+          <div className="footer-bottom">
+            <div className="footer-rule-text">
+              STOP. <strong>VERIFY</strong> THEN TRUST.
+            </div>
+
+            <span>
+              © 2026 VERIFY BEFORE YOU TRUST. All rights reserved.
+            </span>
+          </div>
         </div>
-
-        <nav className="footer-links" aria-label="Footer navigation">
-          <Link href="/knowledge">Knowledge</Link>
-          <Link href="/business">Business</Link>
-          <Link href="/safety">Safety</Link>
-          <Link href="/team">Meet Our Team</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/consultancy">Contact Us</Link>
-        </nav>
-      </div>
-
-      <div className="footer-bottom">
-  <div className="footer-rule">
-    STOP. <strong>VERIFY</strong> THEN TRUST.
-  </div>
-
-  <span>© 2026 VERIFY BEFORE YOU TRUST. All rights reserved.</span>
-</div>
-    </footer>
+      </footer>
     </>
-);
+  );
 }
 
 export function Hero({
