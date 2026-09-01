@@ -98,12 +98,16 @@ export function Header() {
         {/* DESKTOP NAVIGATION */}
         <nav className="main-nav" aria-label="Main navigation">
           <Link href="/learn" className="nav-link">
-            Learning
-          </Link>
+  Learning
+</Link>
 
-          <Link href="/verify" className="nav-link">
-            Verify This
-          </Link>
+<Link href="/search" className="nav-link">
+  Search
+</Link>
+
+<Link href="/verify" className="nav-link">
+  Verify This
+</Link>
 
           <Link href="/tools" className="nav-link">
             Tools
@@ -144,19 +148,32 @@ export function Header() {
           )}
         </nav>
 
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          className={`mobile-menu-button${menuOpen ? " is-open" : ""}`}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+      {/* MOBILE ACTIONS */}
+<div className="mobile-header-actions">
+  <Link
+    href="/search"
+    className="mobile-search-button"
+    aria-label="Search"
+    title="Search"
+  >
+    <span aria-hidden="true">⌕</span>
+  </Link>
+
+  <button
+    type="button"
+    className={`mobile-menu-button${menuOpen ? " is-open" : ""}`}
+    aria-expanded={menuOpen}
+    aria-controls="mobile-navigation"
+    aria-label={
+      menuOpen ? "Close navigation menu" : "Open navigation menu"
+    }
+    onClick={() => setMenuOpen((open) => !open)}
+  >
+    <span />
+    <span />
+    <span />
+  </button>
+</div>
       </div>
 
       {/* MOBILE NAVIGATION */}
@@ -168,13 +185,17 @@ export function Header() {
             aria-label="Mobile navigation"
           >
             <div className="mobile-nav-primary">
-              <Link href="/learn" onClick={closeMenu}>
-                Learn
-              </Link>
+              <Link href="/learn" className="nav-link">
+  Learning
+</Link>
 
-              <Link href="/verify" onClick={closeMenu}>
-                Verify This
-              </Link>
+<Link href="/search" className="nav-link">
+  Search
+</Link>
+
+<Link href="/verify" className="nav-link">
+  Verify This
+</Link>
 
               <Link href="/tools" onClick={closeMenu}>
                 Tools

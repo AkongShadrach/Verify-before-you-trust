@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero, Card } from "@/components/ui";
+import SiteSearch from "@/components/SiteSearch";
 
 const knowledgePaths = [
   {
@@ -49,6 +50,11 @@ export default function Knowledge() {
           </p>
         </div>
       </section>
+
+      <SiteSearch
+  label="SEARCH THE KNOWLEDGE CENTER"
+  placeholder="Search lessons, security topics and guidance..."
+/>
 
       {/* =========================================================
           KNOWLEDGE PATHS

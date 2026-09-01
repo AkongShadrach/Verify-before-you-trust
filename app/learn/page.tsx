@@ -1,4 +1,6 @@
 import { Hero, Card, Explain } from "@/components/ui";
+import SiteSearch from "@/components/SiteSearch";
+
 
 const topics = [
   {
@@ -361,6 +363,11 @@ export default function Learn() {
           </p>
         </div>
       </section>
+
+            <SiteSearch
+        label="SEARCH THE LEARNING CENTER"
+        placeholder="Search lessons, topics and guidance..."
+      />
 
       <section className="section">
         <div className="section-heading">

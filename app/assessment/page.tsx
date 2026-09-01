@@ -208,6 +208,7 @@ export default function Assessment() {
   const [submitted, setSubmitted] = useState(false);
   const [saved, setSaved] = useState<boolean | null>(null);
   const [saveError, setSaveError] = useState("");
+  const [shareMessage, setShareMessage] = useState("");
 
   const resultRef = useRef<HTMLDivElement | null>(null);
   const saveStartedRef = useRef(false);
@@ -273,6 +274,55 @@ export default function Assessment() {
     }, 50);
   }
 
+  async function challengeFriend() {
+  const challengeUrl = `${window.location.origin}/assessment`;
+
+  const shareTitle = "VERIFY BEFORE YOU TRUST — Security Health Check";
+
+  const shareText =
+    "I just completed the VERIFY BEFORE YOU TRUST Security Health Check. Take yours and see how strong your security habits are.";
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: shareTitle,
+        text: shareText,
+        url: challengeUrl,
+      });
+
+      setShareMessage("Challenge shared successfully.");
+      return;
+    }
+
+    await navigator.clipboard.writeText(
+      `${shareText}\n\nTake the Security Health Check:\n${challengeUrl}`,
+    );
+
+    setShareMessage("Challenge link copied. You can now send it to a friend.");
+  } catch (error) {
+    /*
+     * Closing the native share sheet is not an error that needs to be shown
+     * to the user.
+     */
+    if (error instanceof DOMException && error.name === "AbortError") {
+      return;
+    }
+
+    console.error("Challenge sharing failed:", error);
+
+    try {
+      await navigator.clipboard.writeText(
+        `${shareText}\n\nTake the Security Health Check:\n${challengeUrl}`,
+      );
+
+      setShareMessage("Challenge link copied. You can now send it to a friend.");
+    } catch {
+      setShareMessage(
+        "We could not open sharing on this device. Please copy the assessment page address manually.",
+      );
+    }
+  }
+}
   /*
    * Not-applicable answers are excluded from scoring.
    * This is especially important for the cryptocurrency question:
@@ -802,6 +852,35 @@ export default function Assessment() {
               </button>
 
               <button
+  type="button"
+  className="button primary"
+  onClick={challengeFriend}
+>
+  <span className="challenge-share-icon" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="18" cy="5" r="2.5" stroke="currentColor" strokeWidth="2" />
+    <circle cx="6" cy="12" r="2.5" stroke="currentColor" strokeWidth="2" />
+    <circle cx="18" cy="19" r="2.5" stroke="currentColor" strokeWidth="2" />
+
+    <path
+      d="M8.2 10.8L15.8 6.2M8.2 13.2L15.8 17.8"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+</span>
+
+<span>Challenge a Friend</span>
+</button>
+
+              <button
                 type="button"
                 className="button secondary"
                 onClick={resetAssessment}
@@ -809,6 +888,20 @@ export default function Assessment() {
                 Retake Assessment
               </button>
             </div>
+
+            {shareMessage && (
+  <p
+    style={{
+      marginTop: "0.75rem",
+      color: "#b8860b",
+      fontWeight: 700,
+    }}
+    role="status"
+  >
+    {shareMessage}
+  </p>
+)}
+
           </div>
         )}
       </section>

@@ -4489,6 +4489,57 @@ a:hover {
   cursor: wait;
 }
 
+/* =========================================================
+   MOBILE HEADER SEARCH
+   ========================================================= */
+
+.mobile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mobile-search-button {
+  width: 48px;
+  height: 48px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #d99a00;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #c98a00;
+
+  text-decoration: none;
+
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.mobile-search-button:hover {
+  background: rgba(217, 154, 0, 0.06);
+  border-color: #c98a00;
+}
+
+.mobile-search-button:active {
+  transform: scale(0.96);
+}
+
+@media (min-width: 769px) {
+  .mobile-header-actions {
+    display: none;
+  }
+}
+
 /* -------------------------
    TABLET
 ------------------------- */
@@ -6194,14 +6245,323 @@ a:hover {
   text-align: center;
 }
 
-/* Compact vertical spacing */
+/* Compact vertical footer navigation on mobile */
 @media (max-width: 640px) {
   .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     gap: 0.36rem;
+    text-align: center;
   }
 
   .footer-links a {
-    width: 100%;
+    display: block;
+    width: auto;
     text-align: center;
   }
 }
+
+/* =========================================================
+   SITE SEARCH — VERIFY BEFORE YOU TRUST
+   ========================================================= */
+
+.site-search {
+  width: 100%;
+}
+
+.site-search-inner {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.site-search-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #c98a00;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.site-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  /* GOLD BRAND BORDER */
+  border: 2px solid #d99a00;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 6px 20px rgba(8, 48, 70, 0.06),
+    0 0 0 1px rgba(217, 154, 0, 0.08);
+}
+
+.site-search-box:focus-within {
+  border-color: #c98a00;
+
+  box-shadow:
+    0 0 0 3px rgba(217, 154, 0, 0.14),
+    0 8px 24px rgba(8, 48, 70, 0.08);
+}
+
+.site-search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-left: 1rem;
+
+  color: #d99a00;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.site-search-box input {
+  width: 100%;
+
+  border: 0;
+  outline: 0;
+
+  padding: 1rem 1rem 1rem 0.7rem;
+
+  background: transparent;
+
+  color: #082f46;
+  font: inherit;
+}
+
+.site-search-box input::placeholder {
+  color: rgba(8, 48, 70, 0.52);
+}
+
+.site-search-status {
+  padding-right: 1rem;
+
+  color: #c98a00;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* SEARCH RESULTS */
+
+.site-search-results {
+  margin-top: 1.25rem;
+}
+
+.site-search-results-heading {
+  margin-bottom: 0.75rem;
+
+  color: #c98a00;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.site-search-result-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.site-search-result {
+  display: block;
+
+  padding: 1.15rem 1.25rem;
+
+  border: 1px solid rgba(217, 154, 0, 0.28);
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: inherit;
+  text-decoration: none;
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.site-search-result:hover {
+  transform: translateY(-1px);
+
+  border-color: #d99a00;
+
+  box-shadow:
+    0 8px 24px rgba(8, 48, 70, 0.08),
+    0 0 0 1px rgba(217, 154, 0, 0.08);
+}
+
+.site-search-result-title {
+  color: #082f46;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.site-search-result-meta {
+  margin-top: 0.35rem;
+
+  color: #c98a00;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.site-search-result p {
+  margin: 0.6rem 0;
+
+  color: rgba(8, 48, 70, 0.78);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.site-search-result-link {
+  color: #c98a00;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.site-search-empty {
+  padding: 1.5rem;
+
+  border-left: 4px solid #d99a00;
+  border-radius: 0 14px 14px 0;
+
+  background: rgba(244, 216, 142, 0.14);
+}
+
+.site-search-empty strong {
+  color: #082f46;
+}
+
+.site-search-empty p {
+  margin-bottom: 0;
+
+  color: rgba(8, 48, 70, 0.78);
+}
+
+@media (max-width: 640px) {
+  .site-search-inner {
+    width: calc(100% - 32px);
+    padding: 1.5rem 0;
+  }
+
+  .site-search-box input {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .site-search-status {
+    font-size: 0.68rem;
+  }
+
+  .site-search-result {
+    padding: 1rem;
+  }
+}
+
+/* =========================================================
+   SITE SEARCH FORM
+   ========================================================= */
+
+.site-search-form {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.site-search-submit {
+  flex: 0 0 auto;
+
+  min-width: 92px;
+
+  border: 1.5px solid #d99a00;
+  border-radius: 12px;
+
+  padding: 0 1.15rem;
+
+  background: #d99a00;
+  color: #ffffff;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.site-search-submit:hover:not(:disabled) {
+  background: #c98a00;
+  border-color: #c98a00;
+}
+
+.site-search-submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.site-search-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.site-search-clear {
+  position: absolute;
+  right: 0.75rem;
+
+  width: 26px;
+  height: 26px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  background: transparent;
+
+  color: #083046;
+  font-size: 1.2rem;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .site-search-form {
+    gap: 0.5rem;
+  }
+
+  .site-search-submit {
+    min-width: 78px;
+    padding: 0 0.8rem;
+  }
+}
+
+.challenge-friend-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.challenge-share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
