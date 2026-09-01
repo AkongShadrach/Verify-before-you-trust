@@ -80,6 +80,48 @@ function Section({
   );
 }
 
+function percentage(value: number, total: number) {
+  if (!total) return 0;
+  return Math.round((value / total) * 100);
+}
+
+function RiskBar({
+  label,
+  value,
+  total,
+}: {
+  label: string;
+  value: number;
+  total: number;
+}) {
+  const percent = percentage(value, total);
+
+  return (
+    <div className="admin-risk-row">
+      <div className="admin-risk-label">
+        <span>{label}</span>
+        <strong>
+          {value} <small>({percent}%)</small>
+        </strong>
+      </div>
+
+      <div
+        className="admin-risk-track"
+        role="progressbar"
+        aria-label={`${label} assessments`}
+        aria-valuenow={percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <span
+          className="admin-risk-fill"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function AdminStatisticsPage() {
   const [statistics, setStatistics] = useState<Statistics | null>(null);
   const [loading, setLoading] = useState(true);
@@ -161,6 +203,48 @@ export default function AdminStatisticsPage() {
   const averageSimulationScore =
     statistics.simulations.average_score ?? "—";
 
+  const totalRiskAssessments =
+    statistics.assessments.low +
+    statistics.assessments.moderate +
+    statistics.assessments.high +
+    statistics.assessments.critical;
+
+  const highRiskPercentage = percentage(
+    statistics.assessments.high,
+    totalRiskAssessments
+  );
+
+  const criticalRiskPercentage = percentage(
+    statistics.assessments.critical,
+    totalRiskAssessments
+  );
+
+  const elevatedRiskPercentage = percentage(
+    statistics.assessments.high +
+      statistics.assessments.critical,
+    totalRiskAssessments
+  );
+
+  let securityHealth = "No assessment data yet.";
+  let securityHealthDetail =
+    "Complete assessments will establish the initial security picture.";
+
+  if (totalRiskAssessments > 0) {
+    if (elevatedRiskPercentage >= 50) {
+      securityHealth = "Needs attention";
+      securityHealthDetail =
+        "A significant proportion of completed assessments are currently in the high or critical risk categories.";
+    } else if (elevatedRiskPercentage >= 25) {
+      securityHealth = "Mixed";
+      securityHealthDetail =
+        "The assessment results show a combination of lower and elevated security risks.";
+    } else {
+      securityHealth = "Generally healthy";
+      securityHealthDetail =
+        "Most completed assessments are currently outside the high and critical risk categories.";
+    }
+  }
+
   return (
     <main className="admin-statistics-page">
       <section className="admin-statistics-shell">
@@ -184,6 +268,133 @@ export default function AdminStatisticsPage() {
             are not displayed here.
           </span>
         </div>
+
+        {/* PLATFORM OVERVIEW */}
+
+        <section className="admin-overview">
+          <div className="admin-section-heading">
+            <span>PLATFORM OVERVIEW</span>
+            <h2>At a glance</h2>
+          </div>
+
+          <div className="admin-overview-grid">
+            <div className="admin-overview-card">
+              <span>Assessments</span>
+              <strong>{statistics.assessments.completed}</strong>
+              <small>completed</small>
+            </div>
+
+            <div className="admin-overview-card">
+              <span>Learning resources</span>
+              <strong>
+                {statistics.knowledge.published_articles}
+              </strong>
+              <small>published lessons</small>
+            </div>
+
+            <div className="admin-overview-card">
+              <span>Simulations</span>
+              <strong>{statistics.simulations.attempts}</strong>
+              <small>attempts</small>
+            </div>
+
+            <div className="admin-overview-card">
+              <span>Consultations</span>
+              <strong>{statistics.consultations.requests}</strong>
+              <small>requests received</small>
+            </div>
+          </div>
+        </section>
+
+        {/* SECURITY HEALTH */}
+
+        <section className="admin-health-panel">
+          <div className="admin-health-copy">
+            <span className="admin-panel-eyebrow">
+              SECURITY HEALTH
+            </span>
+
+            <h2>{securityHealth}</h2>
+
+            <p>{securityHealthDetail}</p>
+          </div>
+
+          <div className="admin-health-metrics">
+            <div>
+              <span>Average score</span>
+              <strong>
+                {averageAssessmentScore === "—"
+                  ? "—"
+                  : `${averageAssessmentScore}%`}
+              </strong>
+            </div>
+
+            <div>
+              <span>Elevated risk</span>
+              <strong>{elevatedRiskPercentage}%</strong>
+            </div>
+
+            <div>
+              <span>Critical</span>
+              <strong>{criticalRiskPercentage}%</strong>
+            </div>
+          </div>
+        </section>
+
+        {/* RISK DISTRIBUTION */}
+
+        <section className="admin-risk-panel">
+          <div className="admin-section-heading">
+            <span>ASSESSMENT RISK DISTRIBUTION</span>
+            <h2>Current security-risk picture</h2>
+          </div>
+
+          <div className="admin-risk-content">
+            <div className="admin-risk-total">
+              <strong>{totalRiskAssessments}</strong>
+              <span>assessments classified</span>
+            </div>
+
+            <div className="admin-risk-bars">
+              <RiskBar
+                label="Low risk"
+                value={statistics.assessments.low}
+                total={totalRiskAssessments}
+              />
+
+              <RiskBar
+                label="Moderate risk"
+                value={statistics.assessments.moderate}
+                total={totalRiskAssessments}
+              />
+
+              <RiskBar
+                label="High risk"
+                value={statistics.assessments.high}
+                total={totalRiskAssessments}
+              />
+
+              <RiskBar
+                label="Critical risk"
+                value={statistics.assessments.critical}
+                total={totalRiskAssessments}
+              />
+            </div>
+          </div>
+
+          {statistics.assessments.high > 0 && (
+            <div className="admin-risk-note">
+              <strong>What this means</strong>
+              <p>
+                High-risk assessments currently represent{" "}
+                <b>{highRiskPercentage}%</b> of classified
+                assessments. This should be treated as an internal
+                indicator for prioritising education and follow-up,
+                not as a diagnosis or measure of individual users.
+              </p>
+            </div>
+          )}
+        </section>
 
         <Section
           eyebrow="01 — SECURITY ASSESSMENT"
@@ -344,9 +555,7 @@ export default function AdminStatisticsPage() {
         </Section>
 
         <footer className="admin-statistics-footer">
-          <span>
-            VERIFY BEFORE YOU TRUST
-          </span>
+          <span>VERIFY BEFORE YOU TRUST</span>
 
           <button
             type="button"
