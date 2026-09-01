@@ -97,9 +97,14 @@ export function Header() {
 
         {/* DESKTOP NAVIGATION */}
         <nav className="main-nav" aria-label="Main navigation">
-          <Link href="/learn" className="nav-link">
-  Learning
-</Link>
+          <nav className="main-nav" aria-label="Main navigation">
+  <Link href="/" className="nav-link">
+    Home
+  </Link>
+
+  <Link href="/learn" className="nav-link">
+    Learning
+  </Link>
 
 <Link href="/search" className="nav-link">
   Search
@@ -147,6 +152,7 @@ export function Header() {
             </Link>
           )}
         </nav>
+        </nav>
 
       {/* MOBILE ACTIONS */}
 <div className="mobile-header-actions">
@@ -184,10 +190,15 @@ export function Header() {
             className="mobile-nav"
             aria-label="Mobile navigation"
           >
-            <div className="mobile-nav-primary">
-              <Link href="/learn" className="nav-link">
-  Learning
-</Link>
+            
+              <div className="mobile-nav-primary">
+  <Link href="/" className="nav-link" onClick={closeMenu}>
+    Home
+  </Link>
+
+  <Link href="/learn" className="nav-link" onClick={closeMenu}>
+    Learning
+  </Link>
 
 <Link href="/search" className="nav-link">
   Search
