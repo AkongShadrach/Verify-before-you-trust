@@ -55,6 +55,12 @@
   border-radius: inherit;
 }
 
+/* A full score is a strong result and must always be visually green,
+   regardless of the user's selected Security Hub accent colour. */
+:global(.simulation-progress span[style*="width: 100%"]) {
+  background: #2eae63 !important;
+}
+
 :global(.simulation-result-message) {
   margin-top: 14px;
   border: 1px solid #f1d36a;
