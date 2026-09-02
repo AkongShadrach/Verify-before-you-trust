@@ -6,6 +6,7 @@ import SecurityHubViewSelector from "@/components/SecurityHubViewSelector";
 import DashboardCardVisibilitySettings from "@/components/DashboardCardVisibilitySettings";
 import SecurityHubMfaCard from "@/components/SecurityHubMfaCard";
 import SecurityHubActivityCard from "@/components/SecurityHubActivityCard";
+import SecurityActivityTimeline from "@/components/SecurityActivityTimeline";
 import SecurityHubSettingsNav from "@/components/SecurityHubSettingsNav";
 
 export default function SecurityHubLayout({ children }: { children: ReactNode }) {
@@ -26,6 +27,7 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
           <DashboardCardVisibilitySettings />
           <SecurityHubMfaCard />
           <SecurityHubActivityCard />
+          <SecurityActivityTimeline />
         </>
       )}
 
