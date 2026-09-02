@@ -14,6 +14,8 @@ type Scenario = {
   slug: string;
   title: string;
   category: string;
+  practical_category: string;
+  skills: string[];
   region: string;
   difficulty: string;
   scenario_text: string;
@@ -23,6 +25,13 @@ type Scenario = {
   learning_objective: string;
   warning_signs: string[];
   sort_order: number;
+};
+
+type AnswerResult = {
+  scenarioId: string;
+  correct: boolean;
+  practicalCategory: string;
+  skills: string[];
 };
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -80,6 +89,13 @@ function scoreMessage(score: number, total: number) {
   };
 }
 
+function healthLabel(score: number) {
+  if (score >= 80) return "Strong";
+  if (score >= 60) return "Good";
+  if (score >= 31) return "Needs attention";
+  return "Priority area";
+}
+
 export default function Simulations() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [loading, setLoading] = useState(true);
@@ -90,15 +106,13 @@ export default function Simulations() {
 
   const [score, setScore] = useState(0);
   const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [answerResults, setAnswerResults] = useState<AnswerResult[]>([]);
 
   const [savingAnswer, setSavingAnswer] = useState(false);
   const [completed, setCompleted] = useState(false);
 
   const [userId, setUserId] = useState<string | null>(null);
 
-  /*
-   * Load active simulation scenarios from Supabase.
-   */
   useEffect(() => {
     async function loadScenarios() {
       setLoading(true);
@@ -116,7 +130,7 @@ export default function Simulations() {
         const { data: scenarioData, error: scenarioError } = await supabase
           .from("simulation_scenarios")
           .select(
-            "id, slug, title, category, region, difficulty, scenario_text, choices, best_choice_index, explanation, learning_objective, warning_signs, sort_order, active"
+            "id, slug, title, category, practical_category, skills, region, difficulty, scenario_text, choices, best_choice_index, explanation, learning_objective, warning_signs, sort_order, active"
           )
           .eq("active", true)
           .order("sort_order", { ascending: true });
@@ -173,11 +187,22 @@ export default function Simulations() {
                 )
               : [];
 
+            const skills = Array.isArray(row.skills)
+              ? row.skills.filter(
+                  (skill): skill is string => typeof skill === "string"
+                )
+              : [];
+
             return {
               id: row.id,
               slug: row.slug,
               title: row.title,
               category: row.category,
+              practical_category:
+                typeof row.practical_category === "string"
+                  ? row.practical_category
+                  : row.category,
+              skills,
               region: row.region,
               difficulty: row.difficulty,
               scenario_text: row.scenario_text,
@@ -232,6 +257,63 @@ export default function Simulations() {
 
     return Math.round((score / scenarios.length) * 100);
   }, [score, scenarios.length]);
+
+  const practicalCategories = useMemo(() => {
+    const grouped = new Map<
+      string,
+      { answered: number; correct: number }
+    >();
+
+    answerResults.forEach((answer) => {
+      const existing = grouped.get(answer.practicalCategory) ?? {
+        answered: 0,
+        correct: 0,
+      };
+
+      existing.answered += 1;
+      if (answer.correct) existing.correct += 1;
+      grouped.set(answer.practicalCategory, existing);
+    });
+
+    return Array.from(grouped.entries())
+      .map(([name, value]) => ({
+        name,
+        answered: value.answered,
+        correct: value.correct,
+        score: value.answered
+          ? Math.round((value.correct / value.answered) * 100)
+          : 0,
+      }))
+      .sort((a, b) => a.score - b.score);
+  }, [answerResults]);
+
+  const practicalSkills = useMemo(() => {
+    const grouped = new Map<string, { answered: number; correct: number }>();
+
+    answerResults.forEach((answer) => {
+      answer.skills.forEach((skill) => {
+        const existing = grouped.get(skill) ?? {
+          answered: 0,
+          correct: 0,
+        };
+
+        existing.answered += 1;
+        if (answer.correct) existing.correct += 1;
+        grouped.set(skill, existing);
+      });
+    });
+
+    return Array.from(grouped.entries())
+      .map(([skill, value]) => ({
+        skill,
+        answered: value.answered,
+        correct: value.correct,
+        score: value.answered
+          ? Math.round((value.correct / value.answered) * 100)
+          : 0,
+      }))
+      .sort((a, b) => a.score - b.score);
+  }, [answerResults]);
 
   async function createAttemptIfNeeded() {
     if (!supabase || !userId) return null;
@@ -300,10 +382,18 @@ export default function Simulations() {
     setSavingAnswer(true);
     setSelectedIndex(choiceIndex);
 
-    const isCorrect =
-      choiceIndex === currentScenario.best_choice_index;
-
+    const isCorrect = choiceIndex === currentScenario.best_choice_index;
     const newScore = isCorrect ? score + 1 : score;
+
+    setAnswerResults((previous) => [
+      ...previous,
+      {
+        scenarioId: currentScenario.id,
+        correct: isCorrect,
+        practicalCategory: currentScenario.practical_category,
+        skills: currentScenario.skills,
+      },
+    ]);
 
     if (isCorrect) {
       setScore(newScore);
@@ -358,10 +448,6 @@ export default function Simulations() {
   }
 
   function previousScenario() {
-    /*
-     * Do not allow going backwards after answering.
-     * This prevents duplicate answers and accidental score changes.
-     */
     if (currentIndex === 0 || selectedIndex !== null) return;
 
     setCurrentIndex((value) => value - 1);
@@ -373,6 +459,7 @@ export default function Simulations() {
     setSelectedIndex(null);
     setScore(0);
     setAttemptId(null);
+    setAnswerResults([]);
     setCompleted(false);
   }
 
@@ -440,7 +527,6 @@ export default function Simulations() {
         <section className="section narrow">
           <div className="sim">
             <h2>No simulations available</h2>
-
             <p>
               There are currently no active simulation scenarios available.
             </p>
@@ -450,27 +536,27 @@ export default function Simulations() {
     );
   }
 
-  /*
-   * FINAL RESULTS
-   */
   if (completed) {
     const result = scoreMessage(score, scenarios.length);
-
     const missed = scenarios.length - score;
+    const strongestCategories = [...practicalCategories]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 2);
+    const practiceCategories = practicalCategories.slice(0, 3);
+    const practiceSkills = practicalSkills.slice(0, 4);
 
     return (
       <main>
         <Hero
           eyebrow="SIMULATION RESULTS"
-          title="Your security practice result."
+          title="Your practical security health."
         >
-          Review your performance and identify where you can improve.
+          This result reflects how you responded to realistic security
+          situations — not just what you know in theory.
         </Hero>
 
         <section className="section narrow">
           <div className="sim">
-
-            {/* SCORE */}
             <div
               style={{
                 textAlign: "center",
@@ -484,7 +570,7 @@ export default function Simulations() {
                   fontWeight: 700,
                 }}
               >
-                YOUR SECURITY SCORE
+                🎯 PRACTICAL SECURITY HEALTH
               </small>
 
               <div
@@ -498,126 +584,152 @@ export default function Simulations() {
                 {percentage}%
               </div>
 
-              <p
-                style={{
-                  marginTop: "0.75rem",
-                  fontWeight: 700,
-                }}
-              >
-                {score}/{scenarios.length} scenarios answered correctly
+              <p style={{ marginTop: "0.75rem", fontWeight: 700 }}>
+                {score}/{scenarios.length} scenarios answered correctly · {result.level}
               </p>
             </div>
 
-            {/* PERFORMANCE LEVEL */}
             <div
               className="feedback"
-              style={{
-                marginBottom: "1.5rem",
-                textAlign: "center",
-              }}
+              style={{ marginBottom: "1.5rem", textAlign: "center" }}
             >
-              <strong>{result.level}</strong>
-
-              <h2
-                style={{
-                  marginTop: "0.5rem",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                {result.title}
+              <strong>{result.title}</strong>
+              <h2 style={{ marginTop: "0.5rem", marginBottom: "0.75rem" }}>
+                {healthLabel(percentage)} practical health
               </h2>
-
               <p>{result.text}</p>
             </div>
 
-            {/* QUICK BREAKDOWN */}
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(140px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
                 gap: "0.75rem",
                 marginBottom: "1.5rem",
               }}
             >
-              <div
-                style={{
-                  padding: "1rem",
-                  border: "1px solid rgba(0, 0, 0, 0.1)",
-                  borderRadius: "12px",
-                }}
-              >
+              <div style={{ padding: "1rem", border: "1px solid rgba(0, 0, 0, 0.1)", borderRadius: "12px" }}>
                 <small>Correct</small>
-
-                <div
-                  style={{
-                    fontSize: "1.75rem",
-                    fontWeight: 800,
-                    marginTop: "0.25rem",
-                  }}
-                >
-                  {score}
-                </div>
+                <div style={{ fontSize: "1.75rem", fontWeight: 800, marginTop: "0.25rem" }}>{score}</div>
               </div>
-
-              <div
-                style={{
-                  padding: "1rem",
-                  border: "1px solid rgba(0, 0, 0, 0.1)",
-                  borderRadius: "12px",
-                }}
-              >
+              <div style={{ padding: "1rem", border: "1px solid rgba(0, 0, 0, 0.1)", borderRadius: "12px" }}>
                 <small>Needs practice</small>
-
-                <div
-                  style={{
-                    fontSize: "1.75rem",
-                    fontWeight: 800,
-                    marginTop: "0.25rem",
-                  }}
-                >
-                  {missed}
-                </div>
+                <div style={{ fontSize: "1.75rem", fontWeight: 800, marginTop: "0.25rem" }}>{missed}</div>
               </div>
-
-              <div
-                style={{
-                  padding: "1rem",
-                  border: "1px solid rgba(0, 0, 0, 0.1)",
-                  borderRadius: "12px",
-                }}
-              >
+              <div style={{ padding: "1rem", border: "1px solid rgba(0, 0, 0, 0.1)", borderRadius: "12px" }}>
                 <small>Total</small>
-
-                <div
-                  style={{
-                    fontSize: "1.75rem",
-                    fontWeight: 800,
-                    marginTop: "0.25rem",
-                  }}
-                >
-                  {scenarios.length}
-                </div>
+                <div style={{ fontSize: "1.75rem", fontWeight: 800, marginTop: "0.25rem" }}>{scenarios.length}</div>
               </div>
             </div>
 
-            {/* SECURITY PRINCIPLE */}
+            {practicalCategories.length > 0 && (
+              <div style={{ marginBottom: "1.5rem" }}>
+                <h3>Practical skill areas</h3>
+                <p style={{ marginTop: "0.35rem" }}>
+                  These scores show where your real-world decision-making was strongest and where more practice may help.
+                </p>
+
+                <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>
+                  {practicalCategories.map((item) => (
+                    <div
+                      key={item.name}
+                      style={{
+                        padding: "1rem",
+                        border: "1px solid rgba(0, 0, 0, 0.1)",
+                        borderRadius: "12px",
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}>
+                        <strong>{item.name}</strong>
+                        <strong>{item.score}%</strong>
+                      </div>
+                      <small>
+                        {item.correct}/{item.answered} scenario{item.answered === 1 ? "" : "s"} correct · {healthLabel(item.score)}
+                      </small>
+                      <div style={{ marginTop: "0.6rem", height: "7px", borderRadius: "999px", background: "rgba(0,0,0,0.08)", overflow: "hidden" }}>
+                        <div style={{ width: `${item.score}%`, height: "100%", borderRadius: "999px", background: "currentColor" }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div
-              className="feedback"
               style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gap: "1rem",
                 marginBottom: "1.5rem",
               }}
             >
-              <strong>Security principle to remember</strong>
+              <div
+                style={{
+                  padding: "1rem",
+                  borderRadius: "12px",
+                  border: "1px solid rgba(0, 0, 0, 0.1)",
+                }}
+              >
+                <strong>💪 Strongest areas</strong>
+                {strongestCategories.length ? (
+                  <ul style={{ marginTop: "0.65rem" }}>
+                    {strongestCategories.map((item) => (
+                      <li key={item.name}>{item.name} — {item.score}%</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p style={{ marginTop: "0.65rem" }}>Complete more scenarios to identify your strengths.</p>
+                )}
+              </div>
 
+              <div
+                style={{
+                  padding: "1rem",
+                  borderRadius: "12px",
+                  border: "1px solid rgba(0, 0, 0, 0.1)",
+                }}
+              >
+                <strong>🎯 Practice next</strong>
+                {practiceCategories.length ? (
+                  <ul style={{ marginTop: "0.65rem" }}>
+                    {practiceCategories.map((item) => (
+                      <li key={item.name}>{item.name} — {item.score}%</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p style={{ marginTop: "0.65rem" }}>Complete more scenarios to build your practice plan.</p>
+                )}
+              </div>
+            </div>
+
+            {practiceSkills.length > 0 && (
+              <div
+                style={{
+                  padding: "1rem",
+                  borderRadius: "12px",
+                  border: "1px solid rgba(0, 91, 130, 0.15)",
+                  background: "rgba(0, 91, 130, 0.04)",
+                  marginBottom: "1.5rem",
+                }}
+              >
+                <strong>Specific skills to strengthen</strong>
+                <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
+                  {practiceSkills.map((item) => (
+                    <span className="tag" key={item.skill}>
+                      {item.skill.replaceAll("_", " ")} · {item.score}%
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="feedback" style={{ marginBottom: "1.5rem" }}>
+              <strong>Security principle to remember</strong>
               <p>
-                When a situation involves urgency, money, credentials,
-                verification codes or recovery information, pause and
-                verify before you act.
+                When a situation involves urgency, money, credentials, verification codes or recovery information, pause and verify before you act.
               </p>
             </div>
 
-            {/* NEXT STEP */}
             <div
               style={{
                 padding: "1rem",
@@ -628,36 +740,19 @@ export default function Simulations() {
               }}
             >
               <strong>Recommended next step</strong>
-
               <p style={{ marginTop: "0.5rem" }}>
                 {percentage >= 75
                   ? "Keep practicing unfamiliar scenarios and continue applying verification habits in real situations."
-                  : "Practice the simulations again and pay particular attention to urgency, identity, payment requests, links, codes and recovery information."}
+                  : "Practice again, focusing first on the lowest-scoring practical areas and the warning signs you missed."}
               </p>
             </div>
 
-            <p
-              style={{
-                textAlign: "center",
-                fontWeight: 800,
-                marginBottom: "1.25rem",
-              }}
-            >
+            <p style={{ textAlign: "center", fontWeight: 800, marginBottom: "1.25rem" }}>
               VERIFY BEFORE YOU TRUST.
             </p>
 
-            {/* ACTIONS */}
-            <div
-              style={{
-                display: "flex",
-                gap: "0.75rem",
-                flexWrap: "wrap",
-              }}
-            >
-              <button onClick={restartSimulation}>
-                Practice again
-              </button>
-
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <button onClick={restartSimulation}>Practice again</button>
               <Link
                 href="/security-hub"
                 style={{
@@ -689,56 +784,30 @@ export default function Simulations() {
         eyebrow="SIMULATION & LEARNING CENTER"
         title="Practice before the real threat arrives."
       >
-        Test your instincts against realistic security situations before you
-        face them in real life.
+        Test your instincts against realistic security situations before you face them in real life.
       </Hero>
 
       <section className="section narrow">
         <div className="sim">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "1rem",
-              flexWrap: "wrap",
-              marginBottom: "1rem",
-            }}
-          >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}>
             <small>
-              {currentScenario.region} · Scenario {currentIndex + 1} of{" "}
-              {scenarios.length}
+              {currentScenario.region} · Scenario {currentIndex + 1} of {scenarios.length}
             </small>
-
-            <small>
-              Score: {score}/{scenarios.length}
-            </small>
+            <small>Score: {score}/{scenarios.length}</small>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              gap: "0.5rem",
-              flexWrap: "wrap",
-              marginBottom: "1rem",
-            }}
-          >
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
             <span className="tag">{currentScenario.category}</span>
-
-            <span className="tag">
-              {difficultyLabel(currentScenario.difficulty)}
-            </span>
+            <span className="tag">{difficultyLabel(currentScenario.difficulty)}</span>
           </div>
 
           <h2>{currentScenario.title}</h2>
-
           <p>{currentScenario.scenario_text}</p>
 
           <div className="choices">
             {currentScenario.choices.map((choice, index) => {
               const selected = selectedIndex === index;
-              const correct =
-                index === currentScenario.best_choice_index;
+              const correct = index === currentScenario.best_choice_index;
 
               return (
                 <button
@@ -746,17 +815,8 @@ export default function Simulations() {
                   disabled={selectedIndex !== null}
                   onClick={() => handleChoice(index)}
                   style={{
-                    fontWeight:
-                      selected || (selectedIndex !== null && correct)
-                        ? 700
-                        : undefined,
-
-                    opacity:
-                      selectedIndex !== null &&
-                      !selected &&
-                      !correct
-                        ? 0.75
-                        : 1,
+                    fontWeight: selected || (selectedIndex !== null && correct) ? 700 : undefined,
+                    opacity: selectedIndex !== null && !selected && !correct ? 0.75 : 1,
                   }}
                 >
                   {choice.text}
@@ -768,14 +828,21 @@ export default function Simulations() {
           {selectedIndex !== null && (
             <div
               className="feedback"
-              style={{ marginTop: "1rem" }}
+              style={{
+                marginTop: "1rem",
+                border: isCorrect
+                  ? "1px solid rgba(22, 101, 52, 0.2)"
+                  : "1px solid rgba(185, 28, 28, 0.2)",
+                background: isCorrect
+                  ? "rgba(22, 101, 52, 0.05)"
+                  : "rgba(185, 28, 28, 0.05)",
+              }}
             >
               <strong>
                 {isCorrect
-                  ? "Correct."
-                  : "Not the safest choice."}
+                  ? "✅ Correct — this is the safest response."
+                  : "❌ Not the safest choice."}
               </strong>
-
               <p>{currentScenario.explanation}</p>
             </div>
           )}
@@ -784,56 +851,36 @@ export default function Simulations() {
             {currentScenario.learning_objective}
           </Explain>
 
-          {selectedIndex !== null &&
-            currentScenario.warning_signs?.length > 0 && (
-              <div
-                style={{
-                  marginTop: "1rem",
-                  padding: "1rem",
-                  borderRadius: "12px",
-                  border: "1px solid rgba(0, 91, 130, 0.15)",
-                  background: "rgba(0, 91, 130, 0.04)",
-                }}
-              >
-                <strong>Warning signs to notice</strong>
-
-                <ul style={{ marginTop: "0.75rem" }}>
-                  {currentScenario.warning_signs.map(
-                    (warning, index) => (
-                      <li key={index}>{warning}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-            )}
+          {selectedIndex !== null && currentScenario.warning_signs?.length > 0 && (
+            <div
+              style={{
+                marginTop: "1rem",
+                padding: "1rem",
+                borderRadius: "12px",
+                border: "1px solid rgba(0, 91, 130, 0.12)",
+                background: "rgba(0, 91, 130, 0.035)",
+              }}
+            >
+              <strong>⚠️ Warning signs to notice</strong>
+              <ul style={{ marginTop: "0.75rem" }}>
+                {currentScenario.warning_signs.map((warning, index) => (
+                  <li key={index}>{warning}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="pager">
-            <button
-              disabled={
-                currentIndex === 0 || selectedIndex !== null
-              }
-              onClick={previousScenario}
-            >
+            <button disabled={currentIndex === 0 || selectedIndex !== null} onClick={previousScenario}>
               ← Previous
             </button>
-
-            <button
-              disabled={selectedIndex === null || savingAnswer}
-              onClick={nextScenario}
-            >
-              {currentIndex === scenarios.length - 1
-                ? "View results →"
-                : "Next →"}
+            <button disabled={selectedIndex === null || savingAnswer} onClick={nextScenario}>
+              {currentIndex === scenarios.length - 1 ? "View results →" : "Next →"}
             </button>
           </div>
 
           {savingAnswer && (
-            <small
-              style={{
-                display: "block",
-                marginTop: "0.75rem",
-              }}
-            >
+            <small style={{ display: "block", marginTop: "0.75rem" }}>
               Saving your response...
             </small>
           )}
