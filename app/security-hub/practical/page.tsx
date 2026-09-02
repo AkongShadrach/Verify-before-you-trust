@@ -142,6 +142,11 @@ export default function PracticalSecurityHealth() {
     [skills],
   );
 
+  const sortedCategories = useMemo(
+    () => [...categories].sort((a, b) => a.score - b.score),
+    [categories],
+  );
+
   if (loading) {
     return (
       <main>
@@ -228,12 +233,12 @@ export default function PracticalSecurityHealth() {
           <p style={{ marginTop: "0.8rem", color: "#5f6f78" }}>Latest completed simulation: {formatDate(attempt.completed_at)}</p>
         </div>
 
-        {categories.length > 0 && (
+        {sortedCategories.length > 0 && (
           <section style={{ marginTop: "1rem" }}>
             <div className="eyebrow">PRACTICAL SKILL AREAS</div>
             <h2>How you performed</h2>
             <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>
-              {categories.sort((a, b) => a.score - b.score).map((item) => (
+              {sortedCategories.map((item) => (
                 <div key={item.practical_category} className="card" style={{ padding: "1rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
                     <strong>{item.practical_category}</strong>
