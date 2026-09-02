@@ -16,12 +16,6 @@ export async function GET() {
       );
     }
 
-    /*
-     * ---------------------------------------------------------
-     * 1. Get platform statistics from Supabase
-     * ---------------------------------------------------------
-     */
-
     const supabase = await createSupabaseServerClient();
 
     const { data: platformStats, error: platformError } =
@@ -35,12 +29,6 @@ export async function GET() {
         { status: 500 }
       );
     }
-
-    /*
-     * ---------------------------------------------------------
-     * 2. Get real visitor/page-view statistics from Vercel
-     * ---------------------------------------------------------
-     */
 
     const analyticsUrl = new URL(
       "https://api.vercel.com/v1/query/web-analytics/visits/count"
@@ -74,19 +62,11 @@ export async function GET() {
 
     const analyticsData = await analyticsResponse.json();
 
-    /*
-     * ---------------------------------------------------------
-     * 3. Return a clean public response
-     * ---------------------------------------------------------
-     */
-
     return NextResponse.json(
       {
         success: true,
-
         visitors: analyticsData?.data?.visitors ?? 0,
         pageviews: analyticsData?.data?.pageviews ?? 0,
-
         platform: platformStats ?? {
           lessons: 0,
           assessments: 0,
@@ -98,8 +78,7 @@ export async function GET() {
       },
       {
         headers: {
-          "Cache-Control":
-            "public, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control": "private, no-store, max-age=0",
         },
       }
     );
