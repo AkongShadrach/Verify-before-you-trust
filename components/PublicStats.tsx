@@ -35,9 +35,13 @@ export function PublicStats() {
   useEffect(() => {
     let mounted = true;
 
-    async function loadStats() {
+    async function loadStats(showLoading = false) {
       try {
-        const response = await fetch("/api/public/statistics");
+        if (showLoading && mounted) setLoading(true);
+
+        const response = await fetch(`/api/public/statistics?ts=${Date.now()}`, {
+          cache: "no-store",
+        });
 
         if (!response.ok) {
           throw new Error("Unable to load statistics.");
@@ -57,45 +61,58 @@ export function PublicStats() {
       }
     }
 
-    loadStats();
+    void loadStats(true);
+
+    const refresh = () => {
+      if (document.visibilityState === "visible") {
+        void loadStats();
+      }
+    };
+
+    const interval = window.setInterval(refresh, 30_000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
 
     return () => {
       mounted = false;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
     };
   }, []);
 
- const impactStats = [
-  {
-    number: stats.lessons,
-    label: "Security Lessons",
-    description: "Practical guidance for safer digital decisions.",
-  },
-  {
-    number: stats.assessments,
-    label: "Assessments Completed",
-    description: "Completed security awareness assessments.",
-  },
-  {
-    number: stats.simulations,
-    label: "Security Simulations",
-    description: "Interactive scenarios that test security decisions.",
-  },
-  {
-    number: stats.consultations,
-    label: "Consultation Requests",
-    description: "Requests for practical security guidance.",
-  },
-  {
-    number: stats.scam_analyses,
-    label: "Scam Analyses",
-    description: "Messages and situations reviewed for warning signs.",
-  },
-  {
-    number: stats.incidents,
-    label: "Incident Cases",
-    description: "Security incidents recorded through the platform.",
-  },
-];
+  const impactStats = [
+    {
+      number: stats.lessons,
+      label: "Security Lessons",
+      description: "Practical guidance for safer digital decisions.",
+    },
+    {
+      number: stats.assessments,
+      label: "Assessments Completed",
+      description: "Completed security awareness assessments.",
+    },
+    {
+      number: stats.simulations,
+      label: "Security Simulations",
+      description: "Interactive scenarios that test security decisions.",
+    },
+    {
+      number: stats.consultations,
+      label: "Consultation Requests",
+      description: "Requests for practical security guidance.",
+    },
+    {
+      number: stats.scam_analyses,
+      label: "Scam Analyses",
+      description: "Messages and situations reviewed for warning signs.",
+    },
+    {
+      number: stats.incidents,
+      label: "Incident Cases",
+      description: "Security incidents recorded through the platform.",
+    },
+  ];
 
   return (
     <section className="public-stats section" aria-labelledby="impact-heading">
