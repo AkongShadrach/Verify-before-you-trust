@@ -67,18 +67,10 @@ export async function proxy(request: NextRequest) {
   }
 
   /*
-   * Public routes:
-   * continue normally whether signed in or signed out.
-   */
-  if (!requiresAuthentication) {
-    return response;
-  }
-
-  /*
    * Protected routes:
    * redirect unauthenticated visitors to login.
    */
-  if (error || !user) {
+  if (requiresAuthentication && (error || !user)) {
     const loginUrl = new URL("/login", request.url);
 
     loginUrl.searchParams.set(
@@ -87,6 +79,22 @@ export async function proxy(request: NextRequest) {
     );
 
     return NextResponse.redirect(loginUrl);
+  }
+
+  /*
+   * Security Hub is now a landing dashboard. Keep the public URL stable
+   * while rendering the new landing view internally.
+   */
+  if (pathname === "/security-hub" && user && !error) {
+    return NextResponse.rewrite(new URL("/security-hub/home", request.url));
+  }
+
+  /*
+   * Public routes:
+   * continue normally whether signed in or signed out.
+   */
+  if (!requiresAuthentication) {
+    return response;
   }
 
   return response;
