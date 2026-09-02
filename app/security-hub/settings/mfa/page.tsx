@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 
 export default function MfaSettingsPage() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [loading, setLoading] = useState(true);
   const [enabled, setEnabled] = useState(false);
   const [factorId, setFactorId] = useState("");
@@ -25,14 +25,14 @@ export default function MfaSettingsPage() {
       setLoading(false);
     }
     void load();
-  }, [supabase.auth.mfa]);
+  }, [supabase]);
 
   async function startEnrollment() {
     setBusy(true); setError(""); setMessage("");
     try {
       const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "Verify Before You Trust Authenticator" });
       if (enrollError) throw enrollError;
-      setFactorId(data.id); setQrCode(data.totp?.qr_code ?? ""); setSecret(data.totp?.secret ?? ""); setMessage("Scan the QR code with an authenticator app, then enter the 6-digit code it generates.");
+      setFactorId(data.id); setQrCode(data.totp?.qr_code ?? ""); setSecret(data.totp?.secret ?? "); setMessage("Scan the QR code with an authenticator app, then enter the 6-digit code it generates.");
     } catch (e) { setError(e instanceof Error ? e.message : "Could not start MFA enrollment."); }
     finally { setBusy(false); }
   }
