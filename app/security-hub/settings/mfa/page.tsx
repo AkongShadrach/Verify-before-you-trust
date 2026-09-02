@@ -32,7 +32,10 @@ export default function MfaSettingsPage() {
     try {
       const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "Verify Before You Trust Authenticator" });
       if (enrollError) throw enrollError;
-      setFactorId(data.id); setQrCode(data.totp?.qr_code ?? ""); setSecret(data.totp?.secret ?? "); setMessage("Scan the QR code with an authenticator app, then enter the 6-digit code it generates.");
+      setFactorId(data.id);
+      setQrCode(data.totp?.qr_code ?? "");
+      setSecret(data.totp?.secret ?? "");
+      setMessage("Scan the QR code with an authenticator app, then enter the 6-digit code it generates.");
     } catch (e) { setError(e instanceof Error ? e.message : "Could not start MFA enrollment."); }
     finally { setBusy(false); }
   }
