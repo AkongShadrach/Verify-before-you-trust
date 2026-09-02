@@ -53,6 +53,20 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   /*
+   * Already authenticated users should not be shown the sign-in page.
+   * Preserve a safe `next` destination when one was supplied.
+   */
+  if (pathname === "/login" && !error && user) {
+    const next = request.nextUrl.searchParams.get("next");
+    const destination =
+      next && next.startsWith("/") && !next.startsWith("//")
+        ? next
+        : "/security-hub";
+
+    return NextResponse.redirect(new URL(destination, request.url));
+  }
+
+  /*
    * Public routes:
    * continue normally whether signed in or signed out.
    */
