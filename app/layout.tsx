@@ -2,6 +2,7 @@ import "./globals.css";
 import { Header, Footer } from "@/components/ui";
 import { BackToTop } from "@/components/BackToTopButton";
 import { Analytics } from "@vercel/analytics/next";
+import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync";
 
 export const metadata = {
   title: "VERIFY BEFORE YOU TRUST",
@@ -21,6 +22,7 @@ export default function Layout({
   return (
     <html lang="en">
       <body>
+        <SecurityHubPreferencesSync />
         <Header />
         {children}
         <BackToTop />
