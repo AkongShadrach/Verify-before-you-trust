@@ -7,6 +7,7 @@ import DashboardCardVisibilitySettings from "@/components/DashboardCardVisibilit
 import SecurityHubMfaCard from "@/components/SecurityHubMfaCard";
 import SecurityHubActivityCard from "@/components/SecurityHubActivityCard";
 import SecurityActivityTimeline from "@/components/SecurityActivityTimeline";
+import SecurityAuthActivityTracker from "@/components/SecurityAuthActivityTracker";
 import SecurityHubSettingsNav from "@/components/SecurityHubSettingsNav";
 
 export default function SecurityHubLayout({ children }: { children: ReactNode }) {
@@ -23,6 +24,7 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
 
       {isSettings && (
         <>
+          <SecurityAuthActivityTracker />
           <SecurityHubSettingsNav />
           <DashboardCardVisibilitySettings />
           <SecurityHubMfaCard />
