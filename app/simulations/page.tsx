@@ -2,8 +2,19 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Lightbulb,
+  ListChecks,
+  ShieldCheck,
+  Target,
+} from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
+import "./simulation-results.module.css";
 
 type Choice = { text: string };
 
@@ -114,24 +125,25 @@ export default function Simulations() {
       <Hero eyebrow="SIMULATION RESULTS" title="Your practical security health.">This result reflects how you responded to realistic security situations — not just what you know in theory.</Hero>
       <section className="section narrow"><div className="sim simulation-result">
         <div className="simulation-result-score">
-          <small>🎯 PRACTICAL SECURITY HEALTH</small>
+          <small><Target size={16} strokeWidth={2.3} aria-hidden="true" />PRACTICAL SECURITY HEALTH</small>
           <div className="simulation-result-percentage">{percentage}%</div>
           <p>{score}/{scenarios.length} scenarios answered correctly <span aria-hidden="true">·</span> {result.level}</p>
+          <div className="simulation-progress simulation-overall-progress" role="progressbar" aria-label="Overall practical security health" aria-valuenow={percentage} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${percentage}%` }} /></div>
         </div>
         <div className="feedback simulation-result-message"><strong>{result.title}</strong><h2>{healthLabel(percentage)} practical health</h2><p>{result.text}</p></div>
         <div className="simulation-stat-grid">
-          <div className="simulation-stat"><small>Correct</small><strong>{score}</strong></div>
-          <div className="simulation-stat"><small>Needs practice</small><strong>{missed}</strong></div>
-          <div className="simulation-stat"><small>Total</small><strong>{scenarios.length}</strong></div>
+          <div className="simulation-stat"><small><CheckCircle2 size={16} aria-hidden="true" />Correct</small><strong>{score}</strong></div>
+          <div className="simulation-stat"><small><Lightbulb size={16} aria-hidden="true" />Needs practice</small><strong>{missed}</strong></div>
+          <div className="simulation-stat"><small><ListChecks size={16} aria-hidden="true" />Total</small><strong>{scenarios.length}</strong></div>
         </div>
-        {practicalCategories.length > 0 && <div className="simulation-section"><h3>Practical skill areas</h3><p>These scores show where your real-world decision-making was strongest and where more practice may help.</p><div className="simulation-category-list">{practicalCategories.map((item) => <div className="simulation-category" key={item.name}><div className="simulation-category-head"><strong>{item.name}</strong><strong>{item.score}%</strong></div><small>{item.correct}/{item.answered} scenario{item.answered === 1 ? "" : "s"} correct · {healthLabel(item.score)}</small><div className="simulation-progress"><span style={{ width: `${item.score}%` }} /></div></div>)}</div></div>}
+        {practicalCategories.length > 0 && <div className="simulation-section"><h3>Practical skill areas</h3><p>These scores show where your real-world decision-making was strongest and where more practice may help.</p><div className="simulation-category-list">{practicalCategories.map((item) => <div className="simulation-category" key={item.name}><div className="simulation-category-head"><strong>{item.name}</strong><strong>{item.score}%</strong></div><small>{item.correct}/{item.answered} scenario{item.answered === 1 ? "" : "s"} correct · {healthLabel(item.score)}</small><div className="simulation-progress" role="progressbar" aria-label={`${item.name} score`} aria-valuenow={item.score} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${item.score}%` }} /></div></div>)}</div></div>}
         <div className="simulation-dual-grid">
-          <div className="simulation-card"><strong>💪 Strongest areas</strong>{strongestCategories.length ? <ul>{strongestCategories.map((item) => <li key={item.name}>{item.name} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strengths.</p>}</div>
-          <div className="simulation-card"><strong>🎯 Practice next</strong>{practiceCategories.length ? <ul>{practiceCategories.map((item) => <li key={item.name}>{item.name} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to build your practice plan.</p>}</div>
+          <div className="simulation-card"><strong><Award size={18} strokeWidth={2.2} aria-hidden="true" />Strongest areas</strong>{strongestCategories.length ? <ul>{strongestCategories.map((item) => <li key={item.name}>{item.name} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strengths.</p>}</div>
+          <div className="simulation-card"><strong><Target size={18} strokeWidth={2.2} aria-hidden="true" />Practice next</strong>{practiceCategories.length ? <ul>{practiceCategories.map((item) => <li key={item.name}>{item.name} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to build your practice plan.</p>}</div>
         </div>
-        {practiceSkills.length > 0 && <div className="simulation-skills"><strong>Specific skills to strengthen</strong><div>{practiceSkills.map((item) => <span className="tag" key={item.skill}>{item.skill.replaceAll("_", " ")} · {item.score}%</span>)}</div></div>}
-        <div className="feedback simulation-principle"><strong>Security principle to remember</strong><p>When a situation involves urgency, money, credentials, verification codes or recovery information, pause and verify before you act.</p></div>
-        <div className="simulation-next-step"><strong>Recommended next step</strong><p>{percentage >= 75 ? "Keep practicing unfamiliar scenarios and continue applying verification habits in real situations." : "Practice again, focusing first on the lowest-scoring practical areas and the warning signs you missed."}</p></div>
+        {practiceSkills.length > 0 && <div className="simulation-skills"><strong><Lightbulb size={18} strokeWidth={2.2} aria-hidden="true" />Specific skills to strengthen</strong><div>{practiceSkills.map((item) => <span className="tag" key={item.skill}>{item.skill.replaceAll("_", " ")} · {item.score}%</span>)}</div></div>}
+        <div className="feedback simulation-principle"><strong><ShieldCheck size={18} strokeWidth={2.2} aria-hidden="true" />Security principle to remember</strong><p>When a situation involves urgency, money, credentials, verification codes or recovery information, pause and verify before you act.</p></div>
+        <div className="simulation-next-step"><strong><ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />Recommended next step</strong><p>{percentage >= 75 ? "Keep practicing unfamiliar scenarios and continue applying verification habits in real situations." : "Practice again, focusing first on the lowest-scoring practical areas and the warning signs you missed."}</p></div>
         <p className="simulation-signature">VERIFY BEFORE YOU TRUST.</p>
         <div className="simulation-result-actions"><button className="button primary" onClick={restartSimulation}>Practice again</button><Link className="button secondary" href="/security-hub">Return to Security Hub</Link></div>
       </div></section>
@@ -146,7 +158,7 @@ export default function Simulations() {
     <div className="choices">{currentScenario.choices.map((choice, index) => { const selected = selectedIndex === index; const correct = index === currentScenario.best_choice_index; return <button key={index} disabled={selectedIndex !== null} onClick={() => handleChoice(index)} style={{ fontWeight: selected || (selectedIndex !== null && correct) ? 700 : undefined, opacity: selectedIndex !== null && !selected && !correct ? 0.75 : 1 }}>{choice.text}</button>; })}</div>
     {selectedIndex !== null && <div className="feedback" style={{ marginTop: "1rem", border: isCorrect ? "1px solid rgba(22, 101, 52, 0.2)" : "1px solid rgba(185, 28, 28, 0.2)", background: isCorrect ? "rgba(22, 101, 52, 0.05)" : "rgba(185, 28, 28, 0.05)" }}><strong>{isCorrect ? "✅ Correct — this is the safest response." : "❌ Not the safest choice."}</strong><p>{currentScenario.explanation}</p></div>}
     <Explain term="Why this matters">{currentScenario.learning_objective}</Explain>
-    {selectedIndex !== null && currentScenario.warning_signs?.length > 0 && <div style={{ marginTop: "1rem", padding: "1rem", borderRadius: "12px", border: "1px solid rgba(0, 91, 130, 0.12)", background: "rgba(0, 91, 130, 0.035)" }}><strong>⚠️ Warning signs to notice</strong><ul style={{ marginTop: "0.75rem" }}>{currentScenario.warning_signs.map((warning, index) => <li key={index}>{warning}</li>)}</ul></div>}
+    {selectedIndex !== null && currentScenario.warning_signs?.length > 0 && <div style={{ marginTop: "1rem", padding: "1rem", borderRadius: "12px", border: "1px solid rgba(0, 91, 130, 0.12)", background: "rgba(0, 91, 130, 0.035)" }}><strong><AlertTriangle size={16} aria-hidden="true" />Warning signs to notice</strong><ul style={{ marginTop: "0.75rem" }}>{currentScenario.warning_signs.map((warning, index) => <li key={index}>{warning}</li>)}</ul></div>}
     <div className="pager"><button disabled={currentIndex === 0 || selectedIndex !== null} onClick={previousScenario}>← Previous</button><button disabled={selectedIndex === null || savingAnswer} onClick={nextScenario}>{currentIndex === scenarios.length - 1 ? "View results →" : "Next →"}</button></div>
     {savingAnswer && <small style={{ display: "block", marginTop: "0.75rem" }}>Saving your response...</small>}
   </div></section></main>;
