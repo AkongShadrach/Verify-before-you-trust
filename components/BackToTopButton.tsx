@@ -11,24 +11,15 @@ export function BackToTop() {
     }
 
     handleScroll();
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  if (!visible) {
-    return null;
-  }
+  if (!visible) return null;
 
   return (
     <button
@@ -37,11 +28,9 @@ export function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top"
       title="Back to top"
+      style={{ zIndex: 10 }}
     >
-      <span className="back-to-top-icon" aria-hidden="true">
-        ↑
-      </span>
-
+      <span className="back-to-top-icon" aria-hidden="true">↑</span>
       <span className="back-to-top-label">TOP</span>
     </button>
   );
