@@ -3,24 +3,20 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import SecurityHubViewSelector from "@/components/SecurityHubViewSelector";
+import DashboardCardVisibilitySettings from "@/components/DashboardCardVisibilitySettings";
 
-export default function SecurityHubLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function SecurityHubLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isSettings = pathname === "/security-hub/settings" || pathname === "/security-hub/settings/account";
 
   return (
     <>
       {pathname === "/security-hub/practical" && (
-        <section
-          className="section"
-          style={{ paddingTop: "1.25rem", paddingBottom: 0 }}
-        >
+        <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
           <SecurityHubViewSelector active="practical" />
         </section>
       )}
+      {isSettings && <DashboardCardVisibilitySettings />}
       {children}
     </>
   );
