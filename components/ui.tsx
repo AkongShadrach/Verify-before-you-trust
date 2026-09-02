@@ -4,14 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown, LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 
 export function Header() {
   const router = useRouter();
 
   const [email, setEmail] = useState<string | null>(null);
+  const [displayName, setDisplayName] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -21,15 +24,34 @@ export function Header() {
         data: { user },
       } = await supabase.auth.getUser();
 
-      setEmail(user?.email ?? null);
+      if (!user) {
+        setEmail(null);
+        setDisplayName(null);
+        return;
+      }
+
+      setEmail(user.email ?? null);
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("display_name, username")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      setDisplayName(profile?.display_name || profile?.username || null);
     }
 
-    loadUser();
+    void loadUser();
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setEmail(session?.user?.email ?? null);
+      if (!session?.user) {
+        setDisplayName(null);
+        return;
+      }
+      void loadUser();
     });
 
     return () => {
@@ -41,20 +63,29 @@ export function Header() {
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        setAccountOpen(false);
       }
     }
 
-    if (menuOpen) {
-      document.addEventListener("keydown", handleEscape);
+    function handlePointerDown(event: MouseEvent) {
+      const target = event.target as HTMLElement;
+      if (!target.closest(".header-account-menu")) {
+        setAccountOpen(false);
+      }
     }
+
+    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("mousedown", handlePointerDown);
 
     return () => {
       document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("mousedown", handlePointerDown);
     };
-  }, [menuOpen]);
+  }, []);
 
   function closeMenu() {
     setMenuOpen(false);
+    setAccountOpen(false);
   }
 
   async function handleSignOut() {
@@ -62,11 +93,12 @@ export function Header() {
 
     try {
       const supabase = createClient();
-
       await supabase.auth.signOut();
 
       setEmail(null);
+      setDisplayName(null);
       setMenuOpen(false);
+      setAccountOpen(false);
 
       router.push("/");
       router.refresh();
@@ -75,196 +107,172 @@ export function Header() {
     }
   }
 
+  const accountLabel = displayName || email?.split("@")[0] || "Account";
+  const accountInitial = accountLabel.trim().charAt(0).toUpperCase() || "A";
+
   return (
-    <header className="header">
-      <div className="header-inner">
-        {/* BRAND */}
-        <Link
-          href="/"
-          className="brand"
-          aria-label="VERIFY BEFORE YOU TRUST"
-          onClick={closeMenu}
-        >
-          <Image
-            src="/logo-v3.png"
-            alt="VERIFY BEFORE YOU TRUST"
-            width={220}
-            height={71}
-            priority
-            className="brand-logo"
-          />
-        </Link>
+    <>
+      <style>{`
+        .header-account-menu { position: relative; }
+        .header-account-trigger { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:var(--white); color:var(--ink); border-radius:999px; padding:5px 10px 5px 6px; font-size:.78rem; font-weight:800; }
+        .header-account-trigger:hover { border-color:var(--blue2); color:var(--blue2); }
+        .header-account-avatar { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--blue); color:#fff; font-size:.72rem; font-weight:900; }
+        .header-account-chevron { transition:transform .18s ease; }
+        .header-account-chevron.open { transform:rotate(180deg); }
+        .header-account-panel { position:absolute; right:0; top:calc(100% + 10px); width:255px; padding:8px; background:var(--white); color:var(--ink); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow-md); z-index:50; }
+        .header-account-summary { padding:10px 11px 12px; border-bottom:1px solid var(--line); margin-bottom:5px; overflow:hidden; }
+        .header-account-summary strong { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .header-account-summary span { display:block; color:var(--muted); font-size:.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .header-account-link, .header-account-signout { width:100%; display:flex; align-items:center; gap:10px; padding:10px 11px; border:0; background:transparent; color:inherit; border-radius:10px; font-size:.78rem; font-weight:750; text-align:left; }
+        .header-account-link:hover, .header-account-signout:hover { background:rgba(18,97,141,.08); color:var(--blue2); }
+        .header-account-signout { cursor:pointer; }
+        .mobile-account-block { margin-top:2px; }
+        .mobile-account-heading { display:flex; align-items:center; gap:10px; padding:10px 0; }
+        .mobile-account-avatar { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--blue); color:#fff; font-size:.75rem; font-weight:900; flex:0 0 auto; }
+        .mobile-account-heading div { min-width:0; }
+        .mobile-account-heading strong, .mobile-account-heading span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .mobile-account-heading span { color:var(--muted); font-size:.72rem; }
+        .mobile-account-links { display:grid; gap:6px; }
+        .mobile-account-link { display:flex; align-items:center; gap:9px; padding:10px 0; font-weight:800; }
+        .mobile-account-link:hover { color:var(--blue2); }
+        [data-theme="dark"] .header-account-trigger { background:#18242c; color:#edf2f4; border-color:#40545f; }
+        [data-theme="dark"] .header-account-panel { background:#18242c; color:#edf2f4; border-color:#30424c; }
+      `}</style>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav className="main-nav" aria-label="Main navigation">
-          <nav className="main-nav" aria-label="Main navigation">
-  <Link href="/" className="nav-link">
-    Home
-  </Link>
-
-  <Link href="/learn" className="nav-link">
-    Learning
-  </Link>
-
-<Link href="/search" className="nav-link">
-  Search
-</Link>
-
-<Link href="/verify" className="nav-link">
-  Verify This
-</Link>
-
-          <Link href="/tools" className="nav-link">
-            Tools
-          </Link>
-
-          <Link href="/community" className="nav-link">
-            Community
-          </Link>
-
-          <Link href="/about" className="nav-link">
-            About
-          </Link>
-
-          <Link href="/consultancy" className="cta">
-            Get Help
-          </Link>
-
-          {email ? (
-            <>
-              <Link href="/security-hub" className="auth-hub">
-                Security Hub
-              </Link>
-
-              <button
-                type="button"
-                className="auth-signout"
-                onClick={handleSignOut}
-                disabled={signingOut}
-                title={email}
-              >
-                {signingOut ? "Signing out…" : "Sign out"}
-              </button>
-            </>
-          ) : (
-            <Link href="/login" className="auth-login">
-              Sign in
-            </Link>
-          )}
-        </nav>
-        </nav>
-
-      {/* MOBILE ACTIONS */}
-<div className="mobile-header-actions">
-  <Link
-    href="/search"
-    className="mobile-search-button"
-    aria-label="Search"
-    title="Search"
-  >
-    <span aria-hidden="true">⌕</span>
-  </Link>
-
-  <button
-    type="button"
-    className={`mobile-menu-button${menuOpen ? " is-open" : ""}`}
-    aria-expanded={menuOpen}
-    aria-controls="mobile-navigation"
-    aria-label={
-      menuOpen ? "Close navigation menu" : "Open navigation menu"
-    }
-    onClick={() => setMenuOpen((open) => !open)}
-  >
-    <span />
-    <span />
-    <span />
-  </button>
-</div>
-      </div>
-
-      {/* MOBILE NAVIGATION */}
-      {menuOpen && (
-        <div className="mobile-nav-shell">
-          <nav
-            id="mobile-navigation"
-            className="mobile-nav"
-            aria-label="Mobile navigation"
+      <header className="header">
+        <div className="header-inner">
+          <Link
+            href="/"
+            className="brand"
+            aria-label="VERIFY BEFORE YOU TRUST"
+            onClick={closeMenu}
           >
-            
-              <div className="mobile-nav-primary">
-  <Link href="/" className="nav-link" onClick={closeMenu}>
-    Home
-  </Link>
+            <Image
+              src="/logo-v3.png"
+              alt="VERIFY BEFORE YOU TRUST"
+              width={220}
+              height={71}
+              priority
+              className="brand-logo"
+            />
+          </Link>
 
-  <Link href="/learn" className="nav-link" onClick={closeMenu}>
-    Learning
-  </Link>
+          <nav className="main-nav" aria-label="Main navigation">
+            <Link href="/" className="nav-link">Home</Link>
+            <Link href="/learn" className="nav-link">Learning</Link>
+            <Link href="/search" className="nav-link">Search</Link>
+            <Link href="/verify" className="nav-link">Verify This</Link>
+            <Link href="/tools" className="nav-link">Tools</Link>
+            <Link href="/community" className="nav-link">Community</Link>
+            <Link href="/about" className="nav-link">About</Link>
+            <Link href="/consultancy" className="cta">Get Help</Link>
 
-<Link href="/search" className="nav-link">
-  Search
-</Link>
-
-<Link href="/verify" className="nav-link">
-  Verify This
-</Link>
-
-              <Link href="/tools" onClick={closeMenu}>
-                Tools
-              </Link>
-
-              <Link href="/community" onClick={closeMenu}>
-                Community
-              </Link>
-
-              <Link href="/about" onClick={closeMenu}>
-                About
-              </Link>
-            </div>
-
-            <div className="mobile-nav-divider" />
-
-            <div className="mobile-nav-account">
-              <Link
-                href="/consultancy"
-                className="mobile-nav-help"
-                onClick={closeMenu}
-              >
-                Get Help
-              </Link>
-
-              {email ? (
-                <>
-                  <Link
-                    href="/security-hub"
-                    className="mobile-nav-hub"
-                    onClick={closeMenu}
-                  >
-                    Security Hub
-                  </Link>
-
-                  <button
-                    type="button"
-                    className="mobile-nav-signout"
-                    onClick={handleSignOut}
-                    disabled={signingOut}
-                  >
-                    {signingOut ? "Signing out…" : "Sign out"}
-                  </button>
-                </>
-              ) : (
-                <Link
-                  href="/login"
-                  className="mobile-nav-signin"
-                  onClick={closeMenu}
+            {email ? (
+              <div className="header-account-menu">
+                <button
+                  type="button"
+                  className="header-account-trigger"
+                  aria-expanded={accountOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setAccountOpen((open) => !open)}
+                  title={email}
                 >
-                  Sign in
-                </Link>
-              )}
-            </div>
+                  <span className="header-account-avatar" aria-hidden="true">{accountInitial}</span>
+                  <span>{accountLabel}</span>
+                  <ChevronDown className={`header-account-chevron${accountOpen ? " open" : ""}`} size={15} aria-hidden="true" />
+                </button>
+
+                {accountOpen && (
+                  <div className="header-account-panel" role="menu">
+                    <div className="header-account-summary">
+                      <strong>{displayName || "Your account"}</strong>
+                      <span>{email}</span>
+                    </div>
+                    <Link href="/security-hub" className="header-account-link" role="menuitem" onClick={closeMenu}>
+                      <LayoutDashboard size={17} /> Security Hub
+                    </Link>
+                    <Link href="/security-hub/settings/account#profile" className="header-account-link" role="menuitem" onClick={closeMenu}>
+                      <UserRound size={17} /> Profile
+                    </Link>
+                    <Link href="/security-hub/settings/account#appearance" className="header-account-link" role="menuitem" onClick={closeMenu}>
+                      <Settings size={17} /> Settings
+                    </Link>
+                    <button type="button" className="header-account-signout" role="menuitem" onClick={handleSignOut} disabled={signingOut}>
+                      <LogOut size={17} /> {signingOut ? "Signing out…" : "Sign out"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link href="/login" className="auth-login">Sign in</Link>
+            )}
           </nav>
+
+          <div className="mobile-header-actions">
+            <Link href="/search" className="mobile-search-button" aria-label="Search" title="Search">
+              <span aria-hidden="true">⌕</span>
+            </Link>
+
+            <button
+              type="button"
+              className={`mobile-menu-button${menuOpen ? " is-open" : ""}`}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {menuOpen && (
+          <div className="mobile-nav-shell">
+            <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
+              <div className="mobile-nav-primary">
+                <Link href="/" className="nav-link" onClick={closeMenu}>Home</Link>
+                <Link href="/learn" className="nav-link" onClick={closeMenu}>Learning</Link>
+                <Link href="/search" className="nav-link" onClick={closeMenu}>Search</Link>
+                <Link href="/verify" className="nav-link" onClick={closeMenu}>Verify This</Link>
+                <Link href="/tools" onClick={closeMenu}>Tools</Link>
+                <Link href="/community" onClick={closeMenu}>Community</Link>
+                <Link href="/about" onClick={closeMenu}>About</Link>
+              </div>
+
+              <div className="mobile-nav-divider" />
+
+              <div className="mobile-nav-account">
+                <Link href="/consultancy" className="mobile-nav-help" onClick={closeMenu}>Get Help</Link>
+
+                {email ? (
+                  <div className="mobile-account-block">
+                    <div className="mobile-account-heading">
+                      <span className="mobile-account-avatar" aria-hidden="true">{accountInitial}</span>
+                      <div>
+                        <strong>{displayName || "Your account"}</strong>
+                        <span>{email}</span>
+                      </div>
+                    </div>
+                    <div className="mobile-account-links">
+                      <Link href="/security-hub" className="mobile-account-link" onClick={closeMenu}><LayoutDashboard size={17} /> Security Hub</Link>
+                      <Link href="/security-hub/settings/account#profile" className="mobile-account-link" onClick={closeMenu}><UserRound size={17} /> Profile</Link>
+                      <Link href="/security-hub/settings/account#appearance" className="mobile-account-link" onClick={closeMenu}><Settings size={17} /> Settings</Link>
+                      <button type="button" className="mobile-nav-signout" onClick={handleSignOut} disabled={signingOut}>
+                        <LogOut size={17} /> {signingOut ? "Signing out…" : "Sign out"}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <Link href="/login" className="mobile-nav-signin" onClick={closeMenu}>Sign in</Link>
+                )}
+              </div>
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
   );
 }
 
@@ -277,16 +285,10 @@ export function Footer() {
         <div className="footer-inner">
           <div className="footer-brand">
             <b>VERIFY BEFORE YOU TRUST</b>
-
-            <p>
-              Practical cybersecurity awareness, guidance and response.
-            </p>
+            <p>Practical cybersecurity awareness, guidance and response.</p>
           </div>
 
-          <nav
-            className="footer-links"
-            aria-label="Footer navigation"
-          >
+          <nav className="footer-links" aria-label="Footer navigation">
             <Link href="/knowledge">Knowledge</Link>
             <Link href="/business">Business</Link>
             <Link href="/safety">Safety</Link>
@@ -295,7 +297,6 @@ export function Footer() {
             <Link href="/consultancy">Contact Us</Link>
           </nav>
 
-          {/* FOOTER CLOSING DIVIDER */}
           <div className="footer-closing-divider" aria-hidden="true">
             <span />
             <b>◆</b>
@@ -303,13 +304,8 @@ export function Footer() {
           </div>
 
           <div className="footer-bottom">
-            <div className="footer-rule-text">
-              STOP. <strong>VERIFY</strong> THEN TRUST.
-            </div>
-
-            <span>
-              © 2026 VERIFY BEFORE YOU TRUST. All rights reserved.
-            </span>
+            <div className="footer-rule-text">STOP. <strong>VERIFY</strong> THEN TRUST.</div>
+            <span>© 2026 VERIFY BEFORE YOU TRUST. All rights reserved.</span>
           </div>
         </div>
       </footer>
@@ -329,9 +325,7 @@ export function Hero({
   return (
     <section className="page-hero">
       <div className="eyebrow">{eyebrow}</div>
-
       <h1>{title}</h1>
-
       {children && <p>{children}</p>}
     </section>
   );
@@ -362,7 +356,6 @@ export function Steps({
   return (
     <details className="steps">
       <summary>{label}</summary>
-
       <div className="steps-content">{children}</div>
     </details>
   );
@@ -388,9 +381,7 @@ export function Card({
   return (
     <article className="card">
       <h3>{title}</h3>
-
       <div>{children}</div>
-
       {href && (
         <Link className="card-link" href={href}>
           Open →
