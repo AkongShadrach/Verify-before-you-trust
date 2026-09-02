@@ -17,7 +17,10 @@ function apply(theme: string, accent: string, layout: string) {
   const dark = theme === "dark" || (theme === "system" && systemDark);
   root.dataset.theme = dark ? "dark" : "light";
   root.dataset.layout = layout || "comfortable";
-  root.style.setProperty("--user-accent", accents[accent] ?? accents.blue);
+  const value = accents[accent] ?? accents.blue;
+  root.style.setProperty("--user-accent", value);
+  root.style.setProperty("--blue2", value);
+  localStorage.setItem("vbt-appearance", JSON.stringify({ theme, accent_color: accent, layout }));
 }
 
 export default function SecurityHubPreferencesSync() {
@@ -39,20 +42,36 @@ export default function SecurityHubPreferencesSync() {
       const { data } = await supabase.auth.getUser();
       if (!mounted || !data.user) return;
 
-      const { data: preferences } = await supabase
-        .from("user_preferences")
-        .select("theme, accent_color, layout")
-        .eq("user_id", data.user.id)
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("preferences")
+        .eq("id", data.user.id)
         .maybeSingle();
 
-      if (!mounted || !preferences) return;
-      apply(preferences.theme, preferences.accent_color, preferences.layout);
-      localStorage.setItem("vbt-appearance", JSON.stringify(preferences));
+      if (!mounted || !profile) return;
+      const preferences = (profile.preferences ?? {}) as Record<string, unknown>;
+      apply(
+        typeof preferences.theme === "string" ? preferences.theme : "system",
+        typeof preferences.accent_color === "string" ? preferences.accent_color : "blue",
+        typeof preferences.layout === "string" ? preferences.layout : "comfortable",
+      );
     }
 
     void load();
     return () => { mounted = false; };
   }, []);
 
-  return null;
+  return (
+    <style>{`
+      [data-theme="dark"] body { background:#111a20; color:#edf2f4; }
+      [data-theme="dark"] .header { background:rgba(17,26,32,.96); border-color:#30424c; }
+      [data-theme="dark"] .card { background:#18242c; color:#edf2f4; border-color:#30424c; }
+      [data-theme="dark"] .button:not(.primary) { background:#18242c; color:#edf2f4; border-color:#40545f; }
+      [data-theme="dark"] .security-explore-menu { background:#18242c; border-color:#30424c; }
+      [data-theme="dark"] .security-explore-link { background:#1b2a32; color:#edf2f4; border-color:#30424c; }
+      [data-theme="dark"] .muted, [data-theme="dark"] small { color:#aebdc5; }
+      [data-layout="compact"] .card { padding:1rem; }
+      [data-layout="compact"] .section { padding-top:1.25rem; padding-bottom:1.25rem; }
+    `}</style>
+  );
 }
