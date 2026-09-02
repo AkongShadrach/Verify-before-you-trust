@@ -1,12 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function SecurityHubLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const pathname = usePathname();
   const practical = pathname === "/security-hub/practical";
@@ -15,7 +16,7 @@ export default function SecurityHubLayout({
     <>
       <div
         style={{
-          width: "min(100% - 2rem, 760px)",
+          width: "min(calc(100% - 2rem), 760px)",
           margin: "1rem auto 0",
           padding: "0.3rem",
           display: "grid",
