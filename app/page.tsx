@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PublicStats } from "@/components/PublicStats";
 import {
   Building2,
   Compass,
@@ -267,6 +268,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PublicStats />
 
       <section className="dark">
         <div>
