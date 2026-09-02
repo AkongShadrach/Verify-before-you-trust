@@ -44,18 +44,11 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  /*
-   * Keep Supabase session cookies refreshed on requests.
-   */
   const {
     data: { user },
     error,
   } = await supabase.auth.getUser();
 
-  /*
-   * Already authenticated users should not be shown the sign-in page.
-   * Preserve a safe `next` destination when one was supplied.
-   */
   if (pathname === "/login" && !error && user) {
     const next = request.nextUrl.searchParams.get("next");
     const destination =
@@ -66,10 +59,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(destination, request.url));
   }
 
-  /*
-   * Protected routes:
-   * redirect unauthenticated visitors to login.
-   */
   if (requiresAuthentication && (error || !user)) {
     const loginUrl = new URL("/login", request.url);
 
@@ -79,22 +68,6 @@ export async function proxy(request: NextRequest) {
     );
 
     return NextResponse.redirect(loginUrl);
-  }
-
-  /*
-   * Security Hub is now a landing dashboard. Keep the public URL stable
-   * while rendering the new landing view internally.
-   */
-  if (pathname === "/security-hub" && user && !error) {
-    return NextResponse.rewrite(new URL("/security-hub/home", request.url));
-  }
-
-  /*
-   * Public routes:
-   * continue normally whether signed in or signed out.
-   */
-  if (!requiresAuthentication) {
-    return response;
   }
 
   return response;
