@@ -3,6 +3,7 @@ import { Header, Footer } from "@/components/ui";
 import { BackToTop } from "@/components/BackToTopButton";
 import { Analytics } from "@vercel/analytics/next";
 import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync";
+import SecurityAuthActivityTracker from "@/components/SecurityAuthActivityTracker";
 
 export const metadata = {
   title: "VERIFY BEFORE YOU TRUST",
@@ -23,6 +24,7 @@ export default function Layout({
     <html lang="en">
       <body>
         <SecurityHubPreferencesSync />
+        <SecurityAuthActivityTracker />
         <Header />
         {children}
         <BackToTop />
