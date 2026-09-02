@@ -25,10 +25,13 @@ export default function SecurityHubPreferencesSync() {
   useEffect(() => {
     let mounted = true;
     const supabase = createClient();
-    const cached = localStorage.getItem("vbt-appearance");
-    if (cached) {
+
+    function applyCached() {
+      const cached = localStorage.getItem("vbt-appearance");
+      if (!cached) return;
       try { const value = JSON.parse(cached); apply(value.theme ?? "system", value.accent_color ?? "blue", value.layout ?? "comfortable"); } catch { /* ignore malformed cache */ }
     }
+
     async function load() {
       const { data } = await supabase.auth.getUser();
       if (!mounted || !data.user) return;
@@ -37,8 +40,12 @@ export default function SecurityHubPreferencesSync() {
       const preferences = (profile.preferences ?? {}) as Record<string, unknown>;
       apply(typeof preferences.theme === "string" ? preferences.theme : "system", typeof preferences.accent_color === "string" ? preferences.accent_color : "blue", typeof preferences.layout === "string" ? preferences.layout : "comfortable", (preferences.card_visibility ?? {}) as Record<string, boolean>);
     }
+
+    function handleChanged() { void load(); }
+    applyCached();
     void load();
-    return () => { mounted = false; };
+    window.addEventListener("vbt-preferences-changed", handleChanged);
+    return () => { mounted = false; window.removeEventListener("vbt-preferences-changed", handleChanged); };
   }, []);
 
   return <style>{`
