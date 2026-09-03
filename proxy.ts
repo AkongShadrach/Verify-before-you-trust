@@ -6,6 +6,7 @@ const protectedRoutes = ["/security-hub", "/assessment", "/admin"];
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const requiresAuthentication = protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+  const requiresRootAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
@@ -49,6 +50,16 @@ export async function proxy(request: NextRequest) {
       const mfaUrl = new URL("/mfa", request.url);
       mfaUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
       return NextResponse.redirect(mfaUrl);
+    }
+  }
+
+  // Root Admin is a separate authorization boundary from ordinary sign-in.
+  // The check runs before any /admin route is served, so knowing the URL is
+  // never enough to enter the admin control centre.
+  if (requiresRootAdmin && user) {
+    const { data: isRoot, error: rootError } = await supabase.rpc("is_root_admin");
+    if (rootError || isRoot !== true) {
+      return NextResponse.redirect(new URL("/security-hub", request.url));
     }
   }
 
