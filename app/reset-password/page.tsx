@@ -15,7 +15,7 @@ export default function ResetPassword() {
   const [error, setError] = useState("");
 
   const passwordRequirements = {
-    length: password.length >= 6,
+    length: password.length >= 8,
     uppercase: /[A-Z]/.test(password),
     lowercase: /[a-z]/.test(password),
     number: /[0-9]/.test(password),
@@ -100,23 +100,23 @@ export default function ResetPassword() {
         router.refresh();
       }, 1800);
     } catch (err) {
-  console.error(err);
+      console.error(err);
 
-  const message =
-    err instanceof Error
-      ? err.message
-      : "Something went wrong. Please try again.";
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
 
-  if (
-    message.toLowerCase().includes("new password should be different")
-  ) {
-    setError(
-      "Your new password must be different from your previous password. Please choose another strong password.",
-    );
-  } else {
-    setError(message);
-  }
-} finally {
+      if (
+        message.toLowerCase().includes("new password should be different")
+      ) {
+        setError(
+          "Your new password must be different from your previous password. Please choose another strong password.",
+        );
+      } else {
+        setError(message);
+      }
+    } finally {
       setBusy(false);
     }
   }
@@ -167,6 +167,7 @@ export default function ResetPassword() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
+              minLength={8}
               required
             />
           </label>
@@ -187,7 +188,7 @@ export default function ResetPassword() {
                 <span className="requirement-icon">
                   {passwordRequirements.length ? "✓" : "○"}
                 </span>
-                At least 6 characters
+                At least 8 characters
               </li>
 
               <li className={passwordRequirements.uppercase ? "valid" : ""}>
@@ -234,6 +235,7 @@ export default function ResetPassword() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"
+              minLength={8}
               required
             />
           </label>
