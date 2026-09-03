@@ -16,6 +16,10 @@ const contentStatuses = ["published", "hidden", "removed", "locked"] as const;
 function formatDate(value: string) { return new Intl.DateTimeFormat("en-NG", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)); }
 function labelFor(value: string) { return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase()); }
 
+function topicAction(status: string) { return status === "locked" ? "lock" : status === "removed" ? "remove" : status === "hidden" ? "hide" : "publish"; }
+function replyAction(status: string) { return status === "removed" ? "remove" : status === "hidden" ? "hide" : "publish"; }
+function reportAction(status: string) { return status === "dismissed" ? "dismiss_report" : status === "actioned" ? "action_report" : "review_report"; }
+
 export default function CommunityModerationPage() {
   const supabase = useMemo(() => createClient(), []);
   const [allowed, setAllowed] = useState<boolean | null>(null);
@@ -65,45 +69,39 @@ export default function CommunityModerationPage() {
 
   useEffect(() => { void load(); const { data: { subscription } } = supabase.auth.onAuthStateChange(() => void load()); return () => subscription.unsubscribe(); }, [supabase]);
 
-  async function recordAction(target: { topic_id?: string; reply_id?: string; report_id?: string }, action: string, previousStatus: string | null, newStatus: string | null) {
-    const { error } = await supabase.rpc("record_forum_moderation_action", {
+  async function applyAction(target: { topic_id?: string; reply_id?: string; report_id?: string }, action: string, newStatus: string) {
+    const { error } = await supabase.rpc("apply_forum_moderation_action", {
       p_topic_id: target.topic_id ?? null,
       p_reply_id: target.reply_id ?? null,
       p_report_id: target.report_id ?? null,
       p_action: action,
-      p_previous_status: previousStatus,
       p_new_status: newStatus,
       p_reason: null,
     });
-    if (error) setMessage("The moderation change was saved, but its audit entry could not be recorded.");
+    if (error) { setMessage(error.message || "Could not apply the moderation action."); return false; }
+    return true;
   }
 
   async function updateReport(id: string, status: string) {
     const previous = reports.find((report) => report.id === id)?.status ?? null;
     if (previous === status) return;
-    const { error } = await supabase.from("forum_reports").update({ status }).eq("id", id);
-    if (error) { setMessage("Could not update the report."); return; }
-    const action = status === "dismissed" ? "dismiss_report" : status === "actioned" ? "action_report" : "review_report";
-    await recordAction({ report_id: id }, action, previous, status);
+    if (!(await applyAction({ report_id: id }, reportAction(status), status))) return;
     setReports((current) => current.map((report) => report.id === id ? { ...report, status } : report));
+    setMessage("Report status and audit record updated.");
   }
   async function updateTopic(id: string, status: string) {
     const previous = topics.find((topic) => topic.id === id)?.status ?? null;
     if (previous === status) return;
-    const { error } = await supabase.from("forum_topics").update({ status }).eq("id", id);
-    if (error) { setMessage("Could not update the discussion."); return; }
-    const action = status === "locked" ? "lock" : status === "removed" ? "remove" : status === "hidden" ? "hide" : "publish";
-    await recordAction({ topic_id: id }, action, previous, status);
+    if (!(await applyAction({ topic_id: id }, topicAction(status), status))) return;
     setTopics((current) => current.map((topic) => topic.id === id ? { ...topic, status } : topic));
+    setMessage("Discussion status and audit record updated.");
   }
   async function updateReply(id: string, status: string) {
     const previous = replies.find((reply) => reply.id === id)?.status ?? null;
     if (previous === status) return;
-    const { error } = await supabase.from("forum_replies").update({ status }).eq("id", id);
-    if (error) { setMessage("Could not update the reply."); return; }
-    const action = status === "removed" ? "remove" : status === "hidden" ? "hide" : "publish";
-    await recordAction({ reply_id: id }, action, previous, status);
+    if (!(await applyAction({ reply_id: id }, replyAction(status), status))) return;
     setReplies((current) => current.map((reply) => reply.id === id ? { ...reply, status } : reply));
+    setMessage("Reply status and audit record updated.");
   }
 
   const profileMap = new Map(profiles.map((profile) => [profile.id, profile]));
@@ -115,7 +113,7 @@ export default function CommunityModerationPage() {
 
   return <main className="admin-statistics-page"><section className="admin-statistics-shell">
     <header className="admin-statistics-hero"><div className="admin-eyebrow">VERIFY BEFORE YOU TRUST</div><h1>Community Moderation</h1><p>Review reports and keep discussions useful, respectful and safe.</p></header>
-    <div className="admin-statistics-notice"><strong>{root ? "ROOT ADMIN VIEW" : "MODERATOR VIEW"}</strong><span>Use moderation actions carefully. Removing or hiding content should be based on the community rules and the reported issue.</span></div>
+    <div className="admin-statistics-notice"><strong>{root ? "ROOT ADMIN VIEW" : "MODERATOR VIEW"}</strong><span>Use moderation actions carefully. Every status change is now committed together with its audit record.</span></div>
     {message && <div className="admin-error" style={{ marginBottom: "1.5rem" }}>{message}</div>}
 
     <section className="admin-stat-section"><div className="admin-section-heading"><span>01 — REPORTS</span><h2>Reported content</h2></div>
