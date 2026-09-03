@@ -7,7 +7,12 @@ type Article = {
   category: string | null;
   content: string | null;
   locale: string | null;
+  created_at?: string;
 };
+
+const RATE_LIMIT = 30;
+const RATE_WINDOW_MS = 60 * 1000;
+const requestLog = new Map<string, number[]>();
 
 function normalize(value: string | null | undefined) {
   return String(value || "")
@@ -18,137 +23,125 @@ function normalize(value: string | null | undefined) {
 
 function scoreArticle(article: Article, query: string) {
   const q = normalize(query);
-
   const title = normalize(article.title);
   const category = normalize(article.category);
   const content = normalize(article.content);
 
   let score = 0;
 
-  /*
-   * TITLE MATCHES
-   * These receive the strongest weighting because
-   * the article is specifically about the searched topic.
-   */
-
-  if (title === q) {
-    score += 1000;
-  }
-
-  if (title.startsWith(q)) {
-    score += 500;
-  }
-
-  if (title.includes(q)) {
-    score += 300;
-  }
-
-  /*
-   * CATEGORY MATCH
-   */
-
-  if (category === q) {
-    score += 250;
-  }
-
-  if (category.includes(q)) {
-    score += 150;
-  }
-
-  /*
-   * EXACT PHRASE IN CONTENT
-   */
-
-  if (content.includes(q)) {
-    score += 50;
-  }
-
-  /*
-   * Count repeated mentions in the content.
-   * This helps distinguish articles that genuinely
-   * discuss the topic from articles that mention it once.
-   */
+  if (title === q) score += 1000;
+  if (title.startsWith(q)) score += 500;
+  if (title.includes(q)) score += 300;
+  if (category === q) score += 250;
+  if (category.includes(q)) score += 150;
+  if (content.includes(q)) score += 50;
 
   if (q.length >= 3 && content) {
     const occurrences = content.split(q).length - 1;
-
     score += Math.min(occurrences * 5, 50);
   }
 
   return score;
 }
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
+function getClientKey(request: Request) {
+  return (
+    request.headers.get("x-real-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "unknown-client"
+  );
+}
 
-  const query = searchParams.get("q")?.trim() || "";
+function isRateLimited(clientKey: string) {
+  const now = Date.now();
+  const windowStart = now - RATE_WINDOW_MS;
+  const recent = (requestLog.get(clientKey) || []).filter((time) => time > windowStart);
 
-  if (!query) {
-    return NextResponse.json({
-      results: [],
-    });
+  if (recent.length >= RATE_LIMIT) {
+    requestLog.set(clientKey, recent);
+    return true;
   }
 
-  if (query.length < 2) {
-    return NextResponse.json({
-      results: [],
-    });
+  recent.push(now);
+  requestLog.set(clientKey, recent);
+  return false;
+}
+
+export async function GET(request: Request) {
+  if (isRateLimited(getClientKey(request))) {
+    return NextResponse.json(
+      { results: [], error: "Too many search requests. Please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": "60" } }
+    );
+  }
+
+  const { searchParams } = new URL(request.url);
+  const query = searchParams.get("q")?.trim() || "";
+
+  if (!query || query.length < 2) {
+    return NextResponse.json({ results: [] });
+  }
+
+  if (query.length > 100) {
+    return NextResponse.json({ results: [], error: "Search query is too long." }, { status: 400 });
   }
 
   if (!supabase) {
     return NextResponse.json(
-      {
-        results: [],
-        error: "Search service unavailable.",
-      },
+      { results: [], error: "Search service unavailable." },
       { status: 503 }
     );
   }
 
   const pattern = `%${query}%`;
 
-  const { data, error } = await supabase
-    .from("knowledge_articles")
-    .select("slug,title,category,content,locale,created_at")
-    .eq("published", true)
-    .or(
-      `title.ilike.${pattern},category.ilike.${pattern},content.ilike.${pattern}`
-    )
-    .limit(50);
+  // Keep user input in a typed ilike parameter rather than interpolating it
+  // into PostgREST's .or() filter expression. This avoids treating filter
+  // grammar characters supplied by a caller as query syntax.
+  const [titleResult, categoryResult, contentResult] = await Promise.all([
+    supabase
+      .from("knowledge_articles")
+      .select("slug,title,category,content,locale,created_at")
+      .eq("published", true)
+      .ilike("title", pattern)
+      .limit(50),
+    supabase
+      .from("knowledge_articles")
+      .select("slug,title,category,content,locale,created_at")
+      .eq("published", true)
+      .ilike("category", pattern)
+      .limit(50),
+    supabase
+      .from("knowledge_articles")
+      .select("slug,title,category,content,locale,created_at")
+      .eq("published", true)
+      .ilike("content", pattern)
+      .limit(50),
+  ]);
 
-  if (error) {
-    console.error("Site search error:", error);
-
+  const firstError = titleResult.error || categoryResult.error || contentResult.error;
+  if (firstError) {
+    console.error("Site search error:", firstError);
     return NextResponse.json(
-      {
-        results: [],
-        error: "Unable to complete search.",
-      },
+      { results: [], error: "Unable to complete search." },
       { status: 500 }
     );
   }
 
-  const articles = (data ?? []) as Article[];
+  const bySlug = new Map<string, Article>();
+  for (const article of [
+    ...(titleResult.data || []),
+    ...(categoryResult.data || []),
+    ...(contentResult.data || []),
+  ] as Article[]) {
+    bySlug.set(article.slug, article);
+  }
 
-  /*
-   * Rank the results before sending them to the browser.
-   */
-
-  const rankedResults = articles
-    .map((article) => ({
-      article,
-      score: scoreArticle(article, query),
-    }))
+  const rankedResults = Array.from(bySlug.values())
+    .map((article) => ({ article, score: scoreArticle(article, query) }))
     .sort((a, b) => {
-      if (b.score !== a.score) {
-        return b.score - a.score;
-      }
-
-      /*
-       * If two articles have the same relevance,
-       * keep newer content first where possible.
-       */
-      return 0;
+      if (b.score !== a.score) return b.score - a.score;
+      return String(b.article.created_at || "").localeCompare(String(a.article.created_at || ""));
     })
     .slice(0, 20)
     .map(({ article }) => ({
@@ -156,12 +149,8 @@ export async function GET(request: Request) {
       title: article.title,
       category: article.category,
       locale: article.locale,
-      excerpt: String(article.content || "")
-        .replace(/\s+/g, " ")
-        .slice(0, 220),
+      excerpt: String(article.content || "").replace(/\s+/g, " ").slice(0, 220),
     }));
 
-  return NextResponse.json({
-    results: rankedResults,
-  });
+  return NextResponse.json({ results: rankedResults });
 }
