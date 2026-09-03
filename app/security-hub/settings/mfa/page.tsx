@@ -14,6 +14,54 @@ type Factor = {
   phone?: string | null;
 };
 
+type Country = { code: string; name: string; dial: string; flag: string };
+
+const countries: Country[] = [
+  { code: "NG", name: "Nigeria", dial: "+234", flag: "🇳🇬" },
+  { code: "GH", name: "Ghana", dial: "+233", flag: "🇬🇭" },
+  { code: "KE", name: "Kenya", dial: "+254", flag: "🇰🇪" },
+  { code: "ZA", name: "South Africa", dial: "+27", flag: "🇿🇦" },
+  { code: "UG", name: "Uganda", dial: "+256", flag: "🇺🇬" },
+  { code: "TZ", name: "Tanzania", dial: "+255", flag: "🇹🇿" },
+  { code: "ZM", name: "Zambia", dial: "+260", flag: "🇿🇲" },
+  { code: "ZW", name: "Zimbabwe", dial: "+263", flag: "🇿🇼" },
+  { code: "ET", name: "Ethiopia", dial: "+251", flag: "🇪🇹" },
+  { code: "RW", name: "Rwanda", dial: "+250", flag: "🇷🇼" },
+  { code: "CM", name: "Cameroon", dial: "+237", flag: "🇨🇲" },
+  { code: "CI", name: "Côte d’Ivoire", dial: "+225", flag: "🇨🇮" },
+  { code: "SN", name: "Senegal", dial: "+221", flag: "🇸🇳" },
+  { code: "EG", name: "Egypt", dial: "+20", flag: "🇪🇬" },
+  { code: "MA", name: "Morocco", dial: "+212", flag: "🇲🇦" },
+  { code: "GB", name: "United Kingdom", dial: "+44", flag: "🇬🇧" },
+  { code: "US", name: "United States", dial: "+1", flag: "🇺🇸" },
+  { code: "CA", name: "Canada", dial: "+1", flag: "🇨🇦" },
+  { code: "AU", name: "Australia", dial: "+61", flag: "🇦🇺" },
+  { code: "NZ", name: "New Zealand", dial: "+64", flag: "🇳🇿" },
+  { code: "IE", name: "Ireland", dial: "+353", flag: "🇮🇪" },
+  { code: "DE", name: "Germany", dial: "+49", flag: "🇩🇪" },
+  { code: "FR", name: "France", dial: "+33", flag: "🇫🇷" },
+  { code: "IT", name: "Italy", dial: "+39", flag: "🇮🇹" },
+  { code: "ES", name: "Spain", dial: "+34", flag: "🇪🇸" },
+  { code: "NL", name: "Netherlands", dial: "+31", flag: "🇳🇱" },
+  { code: "BE", name: "Belgium", dial: "+32", flag: "🇧🇪" },
+  { code: "CH", name: "Switzerland", dial: "+41", flag: "🇨🇭" },
+  { code: "SE", name: "Sweden", dial: "+46", flag: "🇸🇪" },
+  { code: "NO", name: "Norway", dial: "+47", flag: "🇳🇴" },
+  { code: "DK", name: "Denmark", dial: "+45", flag: "🇩🇰" },
+  { code: "IN", name: "India", dial: "+91", flag: "🇮🇳" },
+  { code: "PK", name: "Pakistan", dial: "+92", flag: "🇵🇰" },
+  { code: "BD", name: "Bangladesh", dial: "+880", flag: "🇧🇩" },
+  { code: "AE", name: "United Arab Emirates", dial: "+971", flag: "🇦🇪" },
+  { code: "SA", name: "Saudi Arabia", dial: "+966", flag: "🇸🇦" },
+  { code: "IL", name: "Israel", dial: "+972", flag: "🇮🇱" },
+  { code: "SG", name: "Singapore", dial: "+65", flag: "🇸🇬" },
+  { code: "MY", name: "Malaysia", dial: "+60", flag: "🇲🇾" },
+  { code: "JP", name: "Japan", dial: "+81", flag: "🇯🇵" },
+  { code: "KR", name: "South Korea", dial: "+82", flag: "🇰🇷" },
+  { code: "BR", name: "Brazil", dial: "+55", flag: "🇧🇷" },
+  { code: "MX", name: "Mexico", dial: "+52", flag: "🇲🇽" },
+];
+
 export default function MfaSettingsPage() {
   const supabase = useMemo(() => createClient(), []);
   const [loading, setLoading] = useState(true);
@@ -23,6 +71,7 @@ export default function MfaSettingsPage() {
   const [factorId, setFactorId] = useState("");
   const [qrCode, setQrCode] = useState("");
   const [secret, setSecret] = useState("");
+  const [countryCode, setCountryCode] = useState("+234");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [loadingChallenge, setLoadingChallenge] = useState(false);
@@ -90,9 +139,14 @@ export default function MfaSettingsPage() {
   }
 
   async function startPhoneEnrollment() {
-    const normalized = phone.trim();
-    if (!/^\+[1-9]\d{7,14}$/.test(normalized)) {
-      setError("Enter your phone number in international format, for example +2348012345678.");
+    const raw = phone.trim();
+    const digits = raw.replace(/\D/g, "");
+    const dialDigits = countryCode.replace(/\D/g, "");
+    const localDigits = digits.startsWith(dialDigits) ? digits.slice(dialDigits.length) : digits.replace(/^0+/, "");
+    const normalized = `+${dialDigits}${localDigits}`;
+
+    if (!/^\+[1-9]\d{7,14}$/.test(normalized) || localDigits.length < 6) {
+      setError("Enter a valid phone number. Select your country code, then enter your phone number without the country code.");
       return;
     }
     setBusy(true);
@@ -137,8 +191,9 @@ export default function MfaSettingsPage() {
         setupType === "phone" ? "mfa_phone_enabled" : "mfa_enabled",
         setupType === "phone" ? "Phone OTP multi-factor authentication enabled" : "Authenticator multi-factor authentication enabled",
       );
+      const completedType = setupType;
       resetSetup();
-      setMessage(setupType === "phone" ? "Phone OTP MFA is now enabled." : "Authenticator MFA is now enabled.");
+      setMessage(completedType === "phone" ? "Phone OTP MFA is now enabled." : "Authenticator MFA is now enabled.");
       await loadFactors();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not verify the MFA code.");
@@ -212,12 +267,19 @@ export default function MfaSettingsPage() {
 
               <div className="card">
                 <h2><Smartphone size={22} style={{ verticalAlign: "middle", marginRight: ".4rem" }} />Phone OTP</h2>
-                <p>Receive a one-time 6-digit verification code by SMS on your phone. Use your number in international format.</p>
+                <p>Receive a one-time 6-digit verification code by SMS on your phone.</p>
                 {verifiedPhone.length > 0 ? (
                   <div className="actions"><span className="button">✓ Phone OTP enabled{verifiedPhone[0].phone ? ` · ${verifiedPhone[0].phone}` : ""}</span>{verifiedPhone.map((factor) => <button key={factor.id} className="button" onClick={() => void disableFactor(factor.id)} disabled={busy}>Disable phone OTP</button>)}</div>
                 ) : (
                   <div>
-                    <label>Phone number<input type="tel" inputMode="tel" autoComplete="tel" placeholder="+2348012345678" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
+                    <label>Phone number</label>
+                    <div style={{ display: "grid", gridTemplateColumns: "minmax(155px, 0.8fr) minmax(0, 1.5fr)", gap: ".6rem", marginBottom: ".75rem" }}>
+                      <select aria-label="Country code" value={countryCode} onChange={(e) => setCountryCode(e.target.value)} style={{ width: "100%" }}>
+                        {countries.map((country) => <option key={`${country.code}-${country.dial}`} value={country.dial}>{country.flag} {country.name} ({country.dial})</option>)}
+                      </select>
+                      <input type="tel" inputMode="tel" autoComplete="tel-national" placeholder="8012345678" value={phone} onChange={(e) => setPhone(e.target.value)} aria-label="Phone number without country code" />
+                    </div>
+                    <p style={{ fontSize: ".9rem", marginTop: 0 }}>Select your country first. The country code is added automatically.</p>
                     <button className="button primary" onClick={() => void startPhoneEnrollment()} disabled={busy || !phone.trim()}>{busy ? "Sending..." : "Send OTP to my phone"}</button>
                   </div>
                 )}
