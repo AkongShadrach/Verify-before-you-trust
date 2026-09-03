@@ -30,8 +30,8 @@ export default function Layout({
         <SecurityAuthActivityTracker />
         <SecurityHubProfileAvatarSync />
         <ScamAnalysisUsageTracker />
-        <AdminTrafficStats />
         <Header />
+        <AdminTrafficStats />
         {children}
         <BackToTop />
         <Footer />
