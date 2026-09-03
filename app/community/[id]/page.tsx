@@ -32,6 +32,8 @@ type Reply = {
   created_at: string;
 };
 
+type Reaction = "helpful" | "insightful";
+
 function initials(profile: Profile | null) {
   return (profile?.display_name || profile?.username || "U").trim().slice(0, 1).toUpperCase();
 }
@@ -46,12 +48,17 @@ export default function CommunityDiscussion() {
   const supabase = useMemo(() => createClient(), []);
   const [topic, setTopic] = useState<Topic | null>(null);
   const [author, setAuthor] = useState<Profile | null>(null);
-  const [replies, setReplies] = useState<Array<Reply & { author: Profile | null }>>([]);
+  const [replies, setReplies] = useState<Array<Reply & { author: Profile | null; helpful: number; insightful: number; mine: Reaction[] }>>([]);
+  const [topicReactions, setTopicReactions] = useState({ helpful: 0, insightful: 0, mine: [] as Reaction[] });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [replyText, setReplyText] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [reporting, setReporting] = useState(false);
+  const [reportReason, setReportReason] = useState("spam");
+  const [reportDetails, setReportDetails] = useState("");
+  const [reportSaving, setReportSaving] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -70,9 +77,10 @@ export default function CommunityDiscussion() {
     const currentTopic = topicData as Topic;
     setTopic(currentTopic);
 
-    const [{ data: profile }, { data: replyData }] = await Promise.all([
+    const [{ data: profile }, { data: replyData }, { data: topicReactionData }] = await Promise.all([
       supabase.from("community_public_profiles").select("id,username,display_name,avatar_url").eq("id", currentTopic.author_id).maybeSingle(),
       supabase.from("forum_replies").select("id,topic_id,author_id,content,created_at").eq("topic_id", currentTopic.id).eq("status", "published").order("created_at", { ascending: true }),
+      supabase.from("forum_topic_reactions").select("user_id,reaction").eq("topic_id", currentTopic.id),
     ]);
 
     setAuthor((profile as Profile | null) || null);
@@ -82,7 +90,33 @@ export default function CommunityDiscussion() {
       ? await supabase.from("community_public_profiles").select("id,username,display_name,avatar_url").in("id", ids)
       : { data: [] as Profile[] };
     const map = new Map((profiles || []).map((item) => [item.id, item as Profile]));
-    setReplies(rows.map((reply) => ({ ...reply, author: map.get(reply.author_id) || null })));
+
+    const replyIds = rows.map((reply) => reply.id);
+    const { data: replyReactionData } = replyIds.length
+      ? await supabase.from("forum_reply_reactions").select("reply_id,user_id,reaction").in("reply_id", replyIds)
+      : { data: [] as { reply_id: string; user_id: string; reaction: Reaction }[] };
+
+    const { data: { user } } = await supabase.auth.getUser();
+    const currentUserId = user?.id || "";
+
+    const topicReactionRows = (topicReactionData || []) as Array<{ user_id: string; reaction: Reaction }>;
+    setTopicReactions({
+      helpful: topicReactionRows.filter((item) => item.reaction === "helpful").length,
+      insightful: topicReactionRows.filter((item) => item.reaction === "insightful").length,
+      mine: topicReactionRows.filter((item) => item.user_id === currentUserId).map((item) => item.reaction),
+    });
+
+    const replyReactionRows = (replyReactionData || []) as Array<{ reply_id: string; user_id: string; reaction: Reaction }>;
+    setReplies(rows.map((reply) => {
+      const reactions = replyReactionRows.filter((item) => item.reply_id === reply.id);
+      return {
+        ...reply,
+        author: map.get(reply.author_id) || null,
+        helpful: reactions.filter((item) => item.reaction === "helpful").length,
+        insightful: reactions.filter((item) => item.reaction === "insightful").length,
+        mine: reactions.filter((item) => item.user_id === currentUserId).map((item) => item.reaction),
+      };
+    }));
     setLoading(false);
   }
 
@@ -92,6 +126,78 @@ export default function CommunityDiscussion() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setIsLoggedIn(Boolean(session?.user)));
     return () => subscription.unsubscribe();
   }, [params.id, supabase]);
+
+  async function toggleTopicReaction(reaction: Reaction) {
+    if (!isLoggedIn) {
+      router.push(`/login?next=/community/${params.id}`);
+      return;
+    }
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    setMessage("");
+
+    if (topicReactions.mine.includes(reaction)) {
+      const { error } = await supabase.from("forum_topic_reactions").delete().eq("topic_id", params.id).eq("user_id", user.id).eq("reaction", reaction);
+      if (error) setMessage("Could not update your reaction.");
+    } else {
+      const { error } = await supabase.from("forum_topic_reactions").insert({ topic_id: params.id, user_id: user.id, reaction });
+      if (error) setMessage("Could not update your reaction.");
+    }
+    await load();
+  }
+
+  async function toggleReplyReaction(replyId: string, reaction: Reaction) {
+    if (!isLoggedIn) {
+      router.push(`/login?next=/community/${params.id}`);
+      return;
+    }
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    setMessage("");
+    const current = replies.find((reply) => reply.id === replyId);
+    if (!current) return;
+
+    if (current.mine.includes(reaction)) {
+      const { error } = await supabase.from("forum_reply_reactions").delete().eq("reply_id", replyId).eq("user_id", user.id).eq("reaction", reaction);
+      if (error) setMessage("Could not update your reaction.");
+    } else {
+      const { error } = await supabase.from("forum_reply_reactions").insert({ reply_id: replyId, user_id: user.id, reaction });
+      if (error) setMessage("Could not update your reaction.");
+    }
+    await load();
+  }
+
+  async function submitReport(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!isLoggedIn) {
+      router.push(`/login?next=/community/${params.id}`);
+      return;
+    }
+    setReportSaving(true);
+    setMessage("");
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      setReportSaving(false);
+      router.push(`/login?next=/community/${params.id}`);
+      return;
+    }
+
+    const { error } = await supabase.from("forum_reports").insert({
+      reporter_id: user.id,
+      topic_id: params.id,
+      reason: reportReason,
+      details: reportDetails.trim() || null,
+      status: "open",
+    });
+    setReportSaving(false);
+    if (error) {
+      setMessage("We could not submit that report. Please try again.");
+      return;
+    }
+    setReportDetails("");
+    setReporting(false);
+    setMessage("Report submitted. Thank you for helping keep the community safe.");
+  }
 
   async function submitReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -155,6 +261,41 @@ export default function CommunityDiscussion() {
             <span>{formatDate(topic.created_at)}</span>
           </div>
           <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.8 }}>{topic.content}</div>
+          <div style={{ display: "flex", gap: ".55rem", flexWrap: "wrap", marginTop: "1.25rem", paddingTop: "1rem", borderTop: "1px solid rgba(0,0,0,.08)" }}>
+            <button type="button" className={topicReactions.mine.includes("helpful") ? "button primary" : "button secondary"} onClick={() => void toggleTopicReaction("helpful")}>
+              Helpful · {topicReactions.helpful}
+            </button>
+            <button type="button" className={topicReactions.mine.includes("insightful") ? "button primary" : "button secondary"} onClick={() => void toggleTopicReaction("insightful")}>
+              Insightful · {topicReactions.insightful}
+            </button>
+            {isLoggedIn && <button type="button" className="button secondary" onClick={() => setReporting((value) => !value)}>Report</button>}
+          </div>
+
+          {reporting && (
+            <form onSubmit={submitReport} className="result" style={{ marginTop: "1rem" }}>
+              <strong>Report this discussion</strong>
+              <p>Use reports for spam, scams, harassment, privacy concerns or unsafe advice.</p>
+              <label style={{ display: "grid", gap: ".4rem", marginTop: ".8rem" }}>
+                <strong>Reason</strong>
+                <select value={reportReason} onChange={(event) => setReportReason(event.target.value)}>
+                  <option value="spam">Spam</option>
+                  <option value="scam">Scam or suspicious activity</option>
+                  <option value="harassment">Harassment</option>
+                  <option value="privacy">Privacy concern</option>
+                  <option value="unsafe_advice">Unsafe advice</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label style={{ display: "grid", gap: ".4rem", marginTop: ".8rem" }}>
+                <strong>Details (optional)</strong>
+                <textarea value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} maxLength={2000} rows={4} placeholder="Tell the moderation team what needs attention..." />
+              </label>
+              <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: ".8rem" }}>
+                <button className="button primary" disabled={reportSaving}>{reportSaving ? "Submitting..." : "Submit report"}</button>
+                <button className="button secondary" type="button" onClick={() => setReporting(false)}>Cancel</button>
+              </div>
+            </form>
+          )}
         </article>
 
         <div className="result" style={{ marginTop: "1rem" }}>
@@ -181,6 +322,14 @@ export default function CommunityDiscussion() {
                   <span>{formatDate(reply.created_at)}</span>
                 </div>
                 <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75, margin: 0 }}>{reply.content}</p>
+                <div style={{ display: "flex", gap: ".55rem", flexWrap: "wrap", marginTop: "1rem" }}>
+                  <button type="button" className={reply.mine.includes("helpful") ? "button primary" : "button secondary"} style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => void toggleReplyReaction(reply.id, "helpful")}>
+                    Helpful · {reply.helpful}
+                  </button>
+                  <button type="button" className={reply.mine.includes("insightful") ? "button primary" : "button secondary"} style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => void toggleReplyReaction(reply.id, "insightful")}>
+                    Insightful · {reply.insightful}
+                  </button>
+                </div>
               </article>
             ))}
           </div>
