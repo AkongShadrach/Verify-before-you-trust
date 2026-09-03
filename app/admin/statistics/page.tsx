@@ -39,6 +39,11 @@ type Statistics = {
     contacted: number;
     closed: number;
   };
+  traffic: {
+    visitors: number;
+    pageviews: number;
+    registered_members: number;
+  };
 };
 
 function StatCard({
@@ -268,6 +273,42 @@ export default function AdminStatisticsPage() {
             are not displayed here.
           </span>
         </div>
+
+        {/* WEBSITE TRAFFIC */}
+
+        <section className="admin-overview">
+          <div className="admin-section-heading">
+            <span>WEBSITE TRAFFIC</span>
+            <h2>Visitors, users &amp; membership</h2>
+          </div>
+
+          <div className="admin-overview-grid">
+            <div className="admin-overview-card">
+              <span>Total website visitors</span>
+              <strong>{statistics.traffic.visitors.toLocaleString()}</strong>
+              <small>unique visitors recorded by Vercel Web Analytics</small>
+            </div>
+
+            <div className="admin-overview-card">
+              <span>Registered users</span>
+              <strong>{statistics.traffic.registered_members.toLocaleString()}</strong>
+              <small>accounts currently registered on the platform</small>
+            </div>
+
+            <div className="admin-overview-card">
+              <span>Total page views</span>
+              <strong>{statistics.traffic.pageviews.toLocaleString()}</strong>
+              <small>pages viewed across the website</small>
+            </div>
+          </div>
+
+          <div className="admin-statistics-notice" style={{ marginTop: "1rem" }}>
+            <strong>HOW TO READ THIS</strong>
+            <span>
+              Visitors are people recorded by website analytics, including people who do not have accounts. Registered users are accounts created on the platform. These are different metrics and should not be added together.
+            </span>
+          </div>
+        </section>
 
         {/* PLATFORM OVERVIEW */}
 
