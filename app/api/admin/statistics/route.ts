@@ -49,19 +49,14 @@ export async function GET() {
       );
     }
 
-    const [{ count: registeredMembers }, analyticsResponse] = await Promise.all([
-      supabase
-        .from("profiles")
-        .select("id", { count: "exact", head: true }),
-      fetch(
-        `https://api.vercel.com/v1/query/web-analytics/visits/count?projectId=${encodeURIComponent(projectId)}&teamId=${encodeURIComponent(teamId)}`,
-        {
-          method: "GET",
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }
-      ),
-    ]);
+    const analyticsResponse = await fetch(
+      `https://api.vercel.com/v1/query/web-analytics/visits/count?projectId=${encodeURIComponent(projectId)}&teamId=${encodeURIComponent(teamId)}`,
+      {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+      }
+    );
 
     if (!analyticsResponse.ok) {
       const errorText = await analyticsResponse.text();
@@ -82,7 +77,7 @@ export async function GET() {
           traffic: {
             visitors: analyticsData?.data?.visitors ?? 0,
             pageviews: analyticsData?.data?.pageviews ?? 0,
-            registered_members: registeredMembers ?? 0,
+            registered_members: data?.registered_members ?? 0,
           },
         },
       },
