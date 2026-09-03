@@ -17,35 +17,11 @@ const categories = [
   { title: "Book Discussions", description: "Lessons and practical ideas from VERIFY BEFORE YOU TRUST." },
 ] as const;
 
-type Topic = {
-  id: string;
-  author_id: string;
-  category: string;
-  title: string;
-  excerpt: string | null;
-  content: string;
-  status: string;
-  is_pinned: boolean;
-  created_at: string;
-};
-
-type PublicProfile = {
-  id: string;
-  username: string | null;
-  display_name: string | null;
-  avatar_url: string | null;
-};
-
+type Topic = { id: string; author_id: string; category: string; title: string; excerpt: string | null; content: string; status: string; is_pinned: boolean; created_at: string };
+type PublicProfile = { id: string; username: string | null; display_name: string | null; avatar_url: string | null };
 type TopicWithAuthor = Topic & { author: PublicProfile | null; replies: number };
-
-function initials(profile: PublicProfile | null) {
-  const source = profile?.display_name || profile?.username || "User";
-  return source.trim().slice(0, 1).toUpperCase();
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(value));
-}
+function initials(profile: PublicProfile | null) { return (profile?.display_name || profile?.username || "User").trim().slice(0, 1).toUpperCase(); }
+function formatDate(value: string) { return new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(value)); }
 
 export default function Community() {
   const router = useRouter();
@@ -63,252 +39,50 @@ export default function Community() {
   const [errorMessage, setErrorMessage] = useState("");
 
   async function loadTopics() {
-    const { data, error } = await supabase
-      .from("forum_topics")
-      .select("id,author_id,category,title,excerpt,content,status,is_pinned,created_at")
-      .in("status", ["published", "locked"])
-      .order("is_pinned", { ascending: false })
-      .order("created_at", { ascending: false })
-      .limit(30);
-
-    if (error || !data) {
-      setErrorMessage("We could not load community discussions right now.");
-      return;
-    }
-
+    const { data, error } = await supabase.from("forum_topics").select("id,author_id,category,title,excerpt,content,status,is_pinned,created_at").in("status", ["published", "locked"]).order("is_pinned", { ascending: false }).order("created_at", { ascending: false }).limit(30);
+    if (error || !data) { setErrorMessage("We could not load community discussions right now."); return; }
     const rows = data as Topic[];
     const authorIds = [...new Set(rows.map((row) => row.author_id))];
-    const { data: profiles } = authorIds.length
-      ? await supabase.from("community_public_profiles").select("id,username,display_name,avatar_url").in("id", authorIds)
-      : { data: [] as PublicProfile[] };
+    const { data: profiles } = authorIds.length ? await supabase.from("community_public_profiles").select("id,username,display_name,avatar_url").in("id", authorIds) : { data: [] as PublicProfile[] };
     const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile as PublicProfile]));
-
-    const { data: replies } = rows.length
-      ? await supabase.from("forum_replies").select("topic_id").eq("status", "published").in("topic_id", rows.map((row) => row.id))
-      : { data: [] as { topic_id: string }[] };
+    const { data: replies } = rows.length ? await supabase.from("forum_replies").select("topic_id").eq("status", "published").in("topic_id", rows.map((row) => row.id)) : { data: [] as { topic_id: string }[] };
     const replyCounts = new Map<string, number>();
     (replies || []).forEach((reply) => replyCounts.set(reply.topic_id, (replyCounts.get(reply.topic_id) || 0) + 1));
-
     setTopics(rows.map((row) => ({ ...row, author: profileMap.get(row.author_id) || null, replies: replyCounts.get(row.id) || 0 })));
   }
 
   useEffect(() => {
     let mounted = true;
-    async function start() {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!mounted) return;
-      setIsLoggedIn(Boolean(user));
-      setCheckingAuth(false);
-      await loadTopics();
-    }
+    async function start() { const { data: { user } } = await supabase.auth.getUser(); if (!mounted) return; setIsLoggedIn(Boolean(user)); setCheckingAuth(false); await loadTopics(); }
     void start();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsLoggedIn(Boolean(session?.user));
-    });
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setIsLoggedIn(Boolean(session?.user)));
+    return () => { mounted = false; subscription.unsubscribe(); };
   }, [supabase]);
 
-  function openComposer() {
-    setErrorMessage("");
-    if (checkingAuth) return;
-    if (!isLoggedIn) {
-      router.push("/login?next=/community");
-      return;
-    }
-    setShowComposer(true);
-  }
-
+  function openComposer() { setErrorMessage(""); if (checkingAuth) return; if (!isLoggedIn) { router.push("/login?next=/community"); return; } setShowComposer(true); }
   async function submitTopic(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setErrorMessage("");
-    if (!title.trim() || content.trim().length < 10) {
-      setErrorMessage("Add a clear title and at least 10 characters of useful discussion content.");
-      return;
-    }
-
-    setSaving(true);
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      setSaving(false);
-      router.push("/login?next=/community");
-      return;
-    }
-
-    const cleanTitle = title.trim();
-    const cleanContent = content.trim();
-    const { data, error } = await supabase
-      .from("forum_topics")
-      .insert({
-        author_id: user.id,
-        category,
-        title: cleanTitle,
-        excerpt: cleanContent.slice(0, 220),
-        content: cleanContent,
-        status: "published",
-        is_pinned: false,
-        view_count: 0,
-      })
-      .select("id")
-      .single();
-
-    setSaving(false);
-    if (error || !data) {
-      setErrorMessage(error?.message || "Could not publish your discussion.");
-      return;
-    }
-
-    setTitle("");
-    setContent("");
-    setShowComposer(false);
-    router.push(`/community/${data.id}`);
+    event.preventDefault(); setErrorMessage(""); const cleanTitle = title.trim(); const cleanContent = content.trim();
+    if (cleanTitle.length < 5 || cleanContent.length < 10) { setErrorMessage("Add a clear title and at least 10 characters of useful discussion content."); return; }
+    setSaving(true); const { data: { user } } = await supabase.auth.getUser();
+    if (!user) { setSaving(false); router.push("/login?next=/community"); return; }
+    const { data, error } = await supabase.from("forum_topics").insert({ author_id: user.id, category, title: cleanTitle, excerpt: cleanContent.slice(0, 220), content: cleanContent, status: "published", is_pinned: false, view_count: 0 }).select("id").single();
+    setSaving(false); if (error || !data) { setErrorMessage(error?.message || "Could not publish your discussion."); return; }
+    setTitle(""); setContent(""); setShowComposer(false); router.push(`/community/${data.id}`);
   }
+  const filteredTopics = topics.filter((topic) => { const matchesCategory = selectedCategory === "All" || topic.category === selectedCategory; const query = search.trim().toLowerCase(); const matchesSearch = !query || `${topic.title} ${topic.excerpt || ""} ${topic.category}`.toLowerCase().includes(query); return matchesCategory && matchesSearch; });
 
-  const filteredTopics = topics.filter((topic) => {
-    const matchesCategory = selectedCategory === "All" || topic.category === selectedCategory;
-    const query = search.trim().toLowerCase();
-    const matchesSearch = !query || `${topic.title} ${topic.excerpt || ""} ${topic.category}`.toLowerCase().includes(query);
-    return matchesCategory && matchesSearch;
-  });
-
-  return (
-    <main>
-      <Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">
-        A moderated discussion space for cybersecurity experiences, questions and scam alerts.
-      </Hero>
-
-      <section className="section narrow">
-        <div className="result">
-          <strong>Community is for learning—not blind trust.</strong>
-          <p>People can share experiences, warnings and questions here, but user-generated information should never automatically be treated as fact.</p>
-          <p>Never post passwords, OTPs, PINs, recovery phrases, private keys or unnecessary sensitive personal information.</p>
-          <Explain term="Community safety">
-            If a discussion involves money, account access, identity, cryptocurrency, private information or another high-impact decision, verify the important claim through an independent and trusted source.
-          </Explain>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="community-head">
-          <div>
-            <small>COMMUNITY FORUM</small>
-            <h2>Discuss. Learn. Verify.</h2>
-            <p>Ask questions, share experiences and help others recognise warning signs.</p>
-          </div>
-          <button className="button primary" onClick={openComposer} disabled={checkingAuth}>
-            {checkingAuth ? "Checking..." : isLoggedIn ? "Start a discussion" : "Join the discussion"}
-          </button>
-        </div>
-
-        <div className="card" style={{ marginBottom: "1rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".75rem", alignItems: "center" }}>
-            <input
-              aria-label="Search community discussions"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search discussions..."
-              style={{ width: "100%" }}
-            />
-            <button className="button secondary" type="button" onClick={() => { setSearch(""); setSelectedCategory("All"); }}>
-              Clear
-            </button>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem", marginTop: ".8rem" }}>
-            {(["All", ...categories.map((item) => item.title)] as string[]).map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={selectedCategory === item ? "button primary" : "button secondary"}
-                style={{ padding: ".55rem .8rem", fontSize: ".85rem" }}
-                onClick={() => setSelectedCategory(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {errorMessage && <div className="notice" role="alert" style={{ marginBottom: "1rem" }}>{errorMessage}</div>}
-
-        {showComposer && (
-          <form className="card" onSubmit={submitTopic} style={{ marginBottom: "1.5rem" }}>
-            <small>NEW DISCUSSION</small>
-            <h3>Start a useful conversation</h3>
-            <p style={{ color: "#60707a" }}>Share what you know without exposing private or sensitive information.</p>
-            <label style={{ display: "grid", gap: ".4rem", marginTop: "1rem" }}>
-              <strong>Category</strong>
-              <select value={category} onChange={(event) => setCategory(event.target.value as typeof category)}>
-                {categories.map((item) => <option key={item.title}>{item.title}</option>)}
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}>
-              <strong>Title</strong>
-              <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={180} placeholder="What would you like to discuss?" />
-            </label>
-            <label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}>
-              <strong>Your discussion</strong>
-              <textarea value={content} onChange={(event) => setContent(event.target.value)} maxLength={10000} rows={7} placeholder="Explain the situation, question or lesson..." />
-            </label>
-            <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: "1rem" }}>
-              <button className="button primary" disabled={saving}>{saving ? "Publishing..." : "Publish discussion"}</button>
-              <button className="button secondary" type="button" onClick={() => setShowComposer(false)}>Cancel</button>
-            </div>
-          </form>
-        )}
-
-        <div className="section-heading">
-          <small>RECENT DISCUSSIONS</small>
-          <h2>{filteredTopics.length ? "What people are discussing." : "No discussions found."}</h2>
-          <p>{filteredTopics.length ? "Open a discussion to read the full post and join the conversation." : "Try another search or category, or start the first discussion."}</p>
-        </div>
-
-        <div className="grid">
-          {filteredTopics.map((topic) => (
-            <article className="card" key={topic.id}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "flex-start" }}>
-                <small>{topic.category}</small>
-                {topic.is_pinned && <strong style={{ color: "var(--brand-gold)" }}>PINNED</strong>}
-              </div>
-              <h3 style={{ marginTop: ".55rem" }}><Link href={`/community/${topic.id}`}>{topic.title}</Link></h3>
-              <p>{topic.excerpt || topic.content.slice(0, 220)}</p>
-              <div style={{ display: "flex", alignItems: "center", gap: ".6rem", marginTop: "1rem", color: "#64737c", fontSize: ".88rem" }}>
-                {topic.author?.avatar_url ? <img src={topic.author.avatar_url} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover" }} /> : <span style={{ width: 34, height: 34, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--blue)", color: "white", fontWeight: 800 }}>{initials(topic.author)}</span>}
-                <span>{topic.author?.display_name || topic.author?.username || "Community member"}</span>
-                <span>·</span>
-                <span>{formatDate(topic.created_at)}</span>
-                <span>·</span>
-                <span>{topic.replies} {topic.replies === 1 ? "reply" : "replies"}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-heading">
-          <small>COMMUNITY CATEGORIES</small>
-          <h2>Choose a conversation.</h2>
-          <p>Explore security topics and learn from other people's experiences.</p>
-        </div>
-        <div className="grid">
-          {categories.map((item) => (
-            <button key={item.title} type="button" className="card" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => { setSelectedCategory(item.title); window.scrollTo({ top: 700, behavior: "smooth" }); }}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="section narrow">
-        <div className="callout">
-          <strong>Community rule</strong>
-          <p>A claim can be confidently stated, widely shared or posted by someone who appears trustworthy and still require independent verification.</p>
-          <p><strong>VERIFY BEFORE YOU TRUST.</strong></p>
-        </div>
-      </section>
-    </main>
-  );
+  return <main>
+    <Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
+    <section className="section narrow"><div className="result"><strong>Community is for learning—not blind trust.</strong><p>People can share experiences, warnings and questions here, but user-generated information should never automatically be treated as fact.</p><p>Never post passwords, OTPs, PINs, recovery phrases, private keys or unnecessary sensitive personal information.</p><Explain term="Community safety">If a discussion involves money, account access, identity, cryptocurrency, private information or another high-impact decision, verify the important claim through an independent and trusted source.</Explain></div></section>
+    <section className="section">
+      <div className="community-head"><div><small>COMMUNITY FORUM</small><h2>Discuss. Learn. Verify.</h2><p>Ask questions, share experiences and help others recognise warning signs.</p></div><button className="button primary" onClick={openComposer} disabled={checkingAuth}>{checkingAuth ? "Checking..." : isLoggedIn ? "Start a discussion" : "Join the discussion"}</button></div>
+      <div className="card" style={{ marginBottom: "1rem" }}><div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".75rem", alignItems: "center" }}><input aria-label="Search community discussions" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search discussions..." style={{ width: "100%" }} /><button className="button secondary" type="button" onClick={() => { setSearch(""); setSelectedCategory("All"); }}>Clear</button></div><div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem", marginTop: ".8rem" }}>{(["All", ...categories.map((item) => item.title)] as string[]).map((item) => <button key={item} type="button" className={selectedCategory === item ? "button primary" : "button secondary"} style={{ padding: ".55rem .8rem", fontSize: ".85rem" }} onClick={() => setSelectedCategory(item)}>{item}</button>)}</div></div>
+      {errorMessage && <div className="notice" role="alert" style={{ marginBottom: "1rem" }}>{errorMessage}</div>}
+      {showComposer && <form className="card" onSubmit={submitTopic} style={{ marginBottom: "1.5rem" }}><small>NEW DISCUSSION</small><h3>Start a useful conversation</h3><p style={{ color: "#60707a" }}>Share what you know without exposing private or sensitive information.</p><label style={{ display: "grid", gap: ".4rem", marginTop: "1rem" }}><strong>Category</strong><select value={category} onChange={(event) => setCategory(event.target.value as typeof category)}>{categories.map((item) => <option key={item.title}>{item.title}</option>)}</select></label><label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}><strong>Title</strong><input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={180} placeholder="What would you like to discuss?" /></label><label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}><strong>Your discussion</strong><textarea value={content} onChange={(event) => setContent(event.target.value)} maxLength={10000} rows={7} placeholder="Explain the situation, question or lesson..." /></label><div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: "1rem" }}><button className="button primary" disabled={saving}>{saving ? "Publishing..." : "Publish discussion"}</button><button className="button secondary" type="button" onClick={() => setShowComposer(false)}>Cancel</button></div></form>}
+      <div className="section-heading"><small>RECENT DISCUSSIONS</small><h2>{filteredTopics.length ? "What people are discussing." : "No discussions found."}</h2><p>{filteredTopics.length ? "Open a discussion to read the full post and join the conversation." : "Try another search or category, or start the first discussion."}</p></div>
+      <div className="grid">{filteredTopics.map((topic) => <article className="card" key={topic.id}><div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "flex-start" }}><small>{topic.category}</small>{topic.is_pinned && <strong style={{ color: "var(--brand-gold)" }}>PINNED</strong>}</div><h3 style={{ marginTop: ".55rem" }}><Link href={`/community/${topic.id}`}>{topic.title}</Link></h3><p>{topic.excerpt || topic.content.slice(0, 220)}</p><div style={{ display: "flex", alignItems: "center", gap: ".6rem", marginTop: "1rem", color: "#64737c", fontSize: ".88rem" }}><Link href={`/community/profile/${topic.author_id}`} aria-label={`View ${topic.author?.display_name || topic.author?.username || "community member"}'s profile`}>{topic.author?.avatar_url ? <img src={topic.author.avatar_url} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover" }} /> : <span style={{ width: 34, height: 34, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--blue)", color: "white", fontWeight: 800 }}>{initials(topic.author)}</span>}</Link><Link href={`/community/profile/${topic.author_id}`}>{topic.author?.display_name || topic.author?.username || "Community member"}</Link><span>·</span><span>{formatDate(topic.created_at)}</span><span>·</span><span>{topic.replies} {topic.replies === 1 ? "reply" : "replies"}</span></div></article>)}</div>
+    </section>
+    <section className="section"><div className="section-heading"><small>COMMUNITY CATEGORIES</small><h2>Choose a conversation.</h2><p>Explore security topics and learn from other people's experiences.</p></div><div className="grid">{categories.map((item) => <button key={item.title} type="button" className="card" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => { setSelectedCategory(item.title); window.scrollTo({ top: 700, behavior: "smooth" }); }}><h3>{item.title}</h3><p>{item.description}</p></button>)}</div></section>
+    <section className="section narrow"><div className="callout"><strong>Community rule</strong><p>A claim can be confidently stated, widely shared or posted by someone who appears trustworthy and still require independent verification.</p><p><strong>VERIFY BEFORE YOU TRUST.</strong></p></div></section>
+  </main>;
 }
