@@ -2,6 +2,7 @@ import type { IntelligenceProvider } from "./provider";
 
 const WEB_RISK_API_URL =
   "https://webrisk.googleapis.com/v1/uris:search";
+const REQUEST_TIMEOUT_MS = 5000;
 
 type WebRiskThreatType =
   | "MALWARE"
@@ -31,9 +32,9 @@ export async function checkGoogleWebRisk(
   const apiKey = process.env.GOOGLE_WEB_RISK_API_KEY;
 
   console.log(
-  "Google Web Risk API key loaded:",
-  Boolean(apiKey)
-);
+    "Google Web Risk API key loaded:",
+    Boolean(apiKey)
+  );
 
   if (!apiKey) {
     return {
@@ -49,7 +50,6 @@ export async function checkGoogleWebRisk(
 
   params.append("uri", url);
   params.append("key", apiKey);
-
   params.append("threatTypes", "MALWARE");
   params.append("threatTypes", "SOCIAL_ENGINEERING");
   params.append("threatTypes", "UNWANTED_SOFTWARE");
@@ -58,39 +58,46 @@ export async function checkGoogleWebRisk(
     "SOCIAL_ENGINEERING_EXTENDED_COVERAGE"
   );
 
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    REQUEST_TIMEOUT_MS
+  );
+
   try {
     const response = await fetch(
       `${WEB_RISK_API_URL}?${params.toString()}`,
       {
         method: "GET",
         cache: "no-store",
+        signal: controller.signal,
       }
     );
 
     if (!response.ok) {
-  const message = await response.text();
+      const message = await response.text();
 
-  console.error("Google Web Risk request failed:", {
-    status: response.status,
-    message,
-  });
+      console.error("Google Web Risk request failed:", {
+        status: response.status,
+        message,
+      });
 
-  const billingRequired =
-    response.status === 403 &&
-    /billing|enable billing/i.test(message);
+      const billingRequired =
+        response.status === 403 &&
+        /billing|enable billing/i.test(message);
 
-  return {
-    checked: false,
-    matched: false,
-    threatTypes: [],
-    status: billingRequired
-      ? "billing-required"
-      : "unavailable",
-    detail: billingRequired
-      ? "This threat-intelligence check could not be completed at this time."
-      : "Google Web Risk could not complete the threat-intelligence check.",
-  };
-}
+      return {
+        checked: false,
+        matched: false,
+        threatTypes: [],
+        status: billingRequired
+          ? "billing-required"
+          : "unavailable",
+        detail: billingRequired
+          ? "This threat-intelligence check could not be completed at this time."
+          : "Google Web Risk could not complete the threat-intelligence check.",
+      };
+    }
 
     const data =
       (await response.json()) as WebRiskResponse;
@@ -126,6 +133,8 @@ export async function checkGoogleWebRisk(
       detail:
         "Google Web Risk could not be reached. The URL was not treated as safe because of this failure.",
     };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -156,28 +165,23 @@ export const googleWebRiskProvider: IntelligenceProvider = {
 
     return {
       provider: "Google Web Risk",
-
       status: result.checked
         ? ("checked" as const)
         : ("unavailable" as const),
-
       matched: result.matched,
-
       threatTypes: result.threatTypes,
-
       evidence: [
-  {
-    category: "Threat intelligence",
-    label: "Google Web Risk",
-    status: result.checked
-      ? ("checked" as const)
-      : ("unavailable" as const),
-    result: result.matched ? "negative" : "positive",
-    detail: result.detail,
-    source: "Google Web Risk",
-  },
-],
-
+        {
+          category: "Threat intelligence",
+          label: "Google Web Risk",
+          status: result.checked
+            ? ("checked" as const)
+            : ("unavailable" as const),
+          result: result.matched ? "negative" : "positive",
+          detail: result.detail,
+          source: "Google Web Risk",
+        },
+      ],
       findings,
     };
   },
