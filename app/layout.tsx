@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./admin-polish.css";
 import { Header, Footer } from "@/components/ui";
 import { BackToTop } from "@/components/BackToTopButton";
 import { Analytics } from "@vercel/analytics/next";
