@@ -1,7 +1,53 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 
-export async function GET() {
+const RATE_LIMIT = 30;
+const RATE_WINDOW_MS = 60 * 1000;
+const MAX_TRACKED_CLIENTS = 5000;
+const requestLog = new Map<string, number[]>();
+
+function getClientKey(request: Request) {
+  return (
+    request.headers.get("x-real-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "unknown-client"
+  );
+}
+
+function isRateLimited(clientKey: string) {
+  const now = Date.now();
+  const windowStart = now - RATE_WINDOW_MS;
+  const recent = (requestLog.get(clientKey) || []).filter(
+    (time) => time > windowStart
+  );
+
+  if (recent.length >= RATE_LIMIT) {
+    requestLog.set(clientKey, recent);
+    return true;
+  }
+
+  recent.push(now);
+  requestLog.set(clientKey, recent);
+
+  if (requestLog.size > MAX_TRACKED_CLIENTS) {
+    for (const [key, times] of requestLog) {
+      if (times.every((time) => time <= windowStart)) {
+        requestLog.delete(key);
+      }
+    }
+  }
+
+  return false;
+}
+
+export async function GET(request: Request) {
+  if (isRateLimited(getClientKey(request))) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": "60" } }
+    );
+  }
+
   try {
     const projectId = process.env.VERCEL_ANALYTICS_PROJECT_ID;
     const teamId = process.env.VERCEL_ANALYTICS_TEAM_ID;
@@ -43,6 +89,7 @@ export async function GET() {
         Authorization: `Bearer ${token}`,
       },
       cache: "no-store",
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!analyticsResponse.ok) {
