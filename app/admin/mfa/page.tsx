@@ -56,12 +56,20 @@ export default function RootAdminMfaPage() {
       return;
     }
 
-    const verified = factors.totp.find((factor) => factor.status === "verified");
+    const verified = factors.totp.find((factor) => {
+      const status = factor.status as string;
+      return status === "verified";
+    });
+
     if (verified) {
       setFactorId(verified.id);
       setSetup(false);
     } else {
-      const existingUnverified = factors.totp.find((factor) => factor.status === "unverified");
+      const existingUnverified = factors.totp.find((factor) => {
+        const status = factor.status as string;
+        return status === "unverified";
+      });
+
       if (existingUnverified) {
         setFactorId(existingUnverified.id);
         setSetup(true);
