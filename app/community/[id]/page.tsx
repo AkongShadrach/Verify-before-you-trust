@@ -24,15 +24,9 @@ type Profile = {
   avatar_url: string | null;
 };
 
-type Reply = {
-  id: string;
-  topic_id: string;
-  author_id: string;
-  content: string;
-  created_at: string;
-};
-
 type Reaction = "helpful" | "insightful";
+type Reply = { id: string; topic_id: string; author_id: string; content: string; created_at: string };
+type ReplyView = Reply & { author: Profile | null; helpful: number; insightful: number; mine: Reaction[] };
 
 function initials(profile: Profile | null) {
   return (profile?.display_name || profile?.username || "U").trim().slice(0, 1).toUpperCase();
@@ -48,7 +42,8 @@ export default function CommunityDiscussion() {
   const supabase = useMemo(() => createClient(), []);
   const [topic, setTopic] = useState<Topic | null>(null);
   const [author, setAuthor] = useState<Profile | null>(null);
-  const [replies, setReplies] = useState<Array<Reply & { author: Profile | null; helpful: number; insightful: number; mine: Reaction[] }>>([]);
+  const [replies, setReplies] = useState<ReplyView[]>([]);
+  const [currentUserId, setCurrentUserId] = useState("");
   const [topicReactions, setTopicReactions] = useState({ helpful: 0, insightful: 0, mine: [] as Reaction[] });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [replyText, setReplyText] = useState("");
@@ -59,14 +54,25 @@ export default function CommunityDiscussion() {
   const [reportReason, setReportReason] = useState("spam");
   const [reportDetails, setReportDetails] = useState("");
   const [reportSaving, setReportSaving] = useState(false);
+  const [editingTopic, setEditingTopic] = useState(false);
+  const [editTitle, setEditTitle] = useState("");
+  const [editContent, setEditContent] = useState("");
+  const [editSaving, setEditSaving] = useState(false);
+  const [editingReplyId, setEditingReplyId] = useState("");
+  const [editReplyText, setEditReplyText] = useState("");
+  const [replyEditSaving, setReplyEditSaving] = useState(false);
+  const [deleteSaving, setDeleteSaving] = useState("");
 
   async function load() {
     setLoading(true);
-    const { data: topicData, error } = await supabase
-      .from("forum_topics")
+    const { data: { user } } = await supabase.auth.getUser();
+    const userId = user?.id || "";
+    setCurrentUserId(userId);
+    setIsLoggedIn(Boolean(user));
+
+    const { data: topicData, error } = await supabase.from("forum_topics")
       .select("id,author_id,category,title,content,status,is_pinned,created_at")
-      .eq("id", params.id)
-      .maybeSingle();
+      .eq("id", params.id).maybeSingle();
 
     if (error || !topicData) {
       setMessage("This discussion could not be found.");
@@ -89,21 +95,18 @@ export default function CommunityDiscussion() {
     const { data: profiles } = ids.length
       ? await supabase.from("community_public_profiles").select("id,username,display_name,avatar_url").in("id", ids)
       : { data: [] as Profile[] };
-    const map = new Map((profiles || []).map((item) => [item.id, item as Profile]));
+    const profileMap = new Map((profiles || []).map((item) => [item.id, item as Profile]));
 
     const replyIds = rows.map((reply) => reply.id);
     const { data: replyReactionData } = replyIds.length
       ? await supabase.from("forum_reply_reactions").select("reply_id,user_id,reaction").in("reply_id", replyIds)
       : { data: [] as { reply_id: string; user_id: string; reaction: Reaction }[] };
 
-    const { data: { user } } = await supabase.auth.getUser();
-    const currentUserId = user?.id || "";
-
     const topicReactionRows = (topicReactionData || []) as Array<{ user_id: string; reaction: Reaction }>;
     setTopicReactions({
       helpful: topicReactionRows.filter((item) => item.reaction === "helpful").length,
       insightful: topicReactionRows.filter((item) => item.reaction === "insightful").length,
-      mine: topicReactionRows.filter((item) => item.user_id === currentUserId).map((item) => item.reaction),
+      mine: topicReactionRows.filter((item) => item.user_id === userId).map((item) => item.reaction),
     });
 
     const replyReactionRows = (replyReactionData || []) as Array<{ reply_id: string; user_id: string; reaction: Reaction }>;
@@ -111,10 +114,10 @@ export default function CommunityDiscussion() {
       const reactions = replyReactionRows.filter((item) => item.reply_id === reply.id);
       return {
         ...reply,
-        author: map.get(reply.author_id) || null,
+        author: profileMap.get(reply.author_id) || null,
         helpful: reactions.filter((item) => item.reaction === "helpful").length,
         insightful: reactions.filter((item) => item.reaction === "insightful").length,
-        mine: reactions.filter((item) => item.user_id === currentUserId).map((item) => item.reaction),
+        mine: reactions.filter((item) => item.user_id === userId).map((item) => item.reaction),
       };
     }));
     setLoading(false);
@@ -122,20 +125,108 @@ export default function CommunityDiscussion() {
 
   useEffect(() => {
     void load();
-    supabase.auth.getUser().then(({ data: { user } }) => setIsLoggedIn(Boolean(user)));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setIsLoggedIn(Boolean(session?.user)));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(Boolean(session?.user));
+      setCurrentUserId(session?.user?.id || "");
+    });
     return () => subscription.unsubscribe();
   }, [params.id, supabase]);
 
-  async function toggleTopicReaction(reaction: Reaction) {
-    if (!isLoggedIn) {
-      router.push(`/login?next=/community/${params.id}`);
+  function beginTopicEdit() {
+    if (!topic) return;
+    setEditTitle(topic.title);
+    setEditContent(topic.content);
+    setMessage("");
+    setEditingTopic(true);
+  }
+
+  async function saveTopicEdit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!topic || topic.author_id !== currentUserId || topic.status !== "published") return;
+    const cleanTitle = editTitle.trim();
+    const cleanContent = editContent.trim();
+    if (cleanTitle.length < 5 || cleanContent.length < 10) {
+      setMessage("Use a title of at least 5 characters and discussion content of at least 10 characters.");
       return;
     }
+    setEditSaving(true);
+    setMessage("");
+    const { error } = await supabase.from("forum_topics").update({
+      title: cleanTitle,
+      excerpt: cleanContent.slice(0, 220),
+      content: cleanContent,
+    }).eq("id", topic.id).eq("author_id", currentUserId);
+    setEditSaving(false);
+    if (error) {
+      setMessage("Could not update your discussion. Please try again.");
+      return;
+    }
+    setEditingTopic(false);
+    await load();
+    setMessage("Discussion updated.");
+  }
+
+  async function removeTopic() {
+    if (!topic || topic.author_id !== currentUserId || topic.status !== "published") return;
+    if (!window.confirm("Remove this discussion from the community? It will no longer be publicly visible.")) return;
+    setDeleteSaving("topic");
+    setMessage("");
+    const { error } = await supabase.from("forum_topics").update({ status: "removed" }).eq("id", topic.id).eq("author_id", currentUserId).eq("status", "published");
+    setDeleteSaving("");
+    if (error) {
+      setMessage("Could not remove your discussion. Please try again.");
+      return;
+    }
+    router.push("/community");
+  }
+
+  function beginReplyEdit(reply: ReplyView) {
+    setEditingReplyId(reply.id);
+    setEditReplyText(reply.content);
+    setMessage("");
+  }
+
+  async function saveReplyEdit(event: FormEvent<HTMLFormElement>, replyId: string) {
+    event.preventDefault();
+    const cleanContent = editReplyText.trim();
+    if (!cleanContent || cleanContent.length > 5000) {
+      setMessage("Reply content must contain between 1 and 5,000 characters.");
+      return;
+    }
+    setReplyEditSaving(true);
+    setMessage("");
+    const { error } = await supabase.from("forum_replies").update({ content: cleanContent }).eq("id", replyId).eq("author_id", currentUserId).eq("status", "published");
+    setReplyEditSaving(false);
+    if (error) {
+      setMessage("Could not update your reply. Please try again.");
+      return;
+    }
+    setEditingReplyId("");
+    await load();
+    setMessage("Reply updated.");
+  }
+
+  async function removeReply(replyId: string) {
+    const reply = replies.find((item) => item.id === replyId);
+    if (!reply || reply.author_id !== currentUserId) return;
+    if (!window.confirm("Remove this reply from the community?")) return;
+    setDeleteSaving(replyId);
+    setMessage("");
+    const { error } = await supabase.from("forum_replies").update({ status: "removed" }).eq("id", replyId).eq("author_id", currentUserId).eq("status", "published");
+    setDeleteSaving("");
+    if (error) {
+      setMessage("Could not remove your reply. Please try again.");
+      return;
+    }
+    await load();
+    setMessage("Reply removed.");
+  }
+
+  async function toggleTopicReaction(reaction: Reaction) {
+    if (!isLoggedIn) { router.push(`/login?next=/community/${params.id}`); return; }
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
     setMessage("");
-
     if (topicReactions.mine.includes(reaction)) {
       const { error } = await supabase.from("forum_topic_reactions").delete().eq("topic_id", params.id).eq("user_id", user.id).eq("reaction", reaction);
       if (error) setMessage("Could not update your reaction.");
@@ -147,16 +238,12 @@ export default function CommunityDiscussion() {
   }
 
   async function toggleReplyReaction(replyId: string, reaction: Reaction) {
-    if (!isLoggedIn) {
-      router.push(`/login?next=/community/${params.id}`);
-      return;
-    }
+    if (!isLoggedIn) { router.push(`/login?next=/community/${params.id}`); return; }
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
-    setMessage("");
     const current = replies.find((reply) => reply.id === replyId);
     if (!current) return;
-
+    setMessage("");
     if (current.mine.includes(reaction)) {
       const { error } = await supabase.from("forum_reply_reactions").delete().eq("reply_id", replyId).eq("user_id", user.id).eq("reaction", reaction);
       if (error) setMessage("Could not update your reaction.");
@@ -169,19 +256,11 @@ export default function CommunityDiscussion() {
 
   async function submitReport(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!isLoggedIn) {
-      router.push(`/login?next=/community/${params.id}`);
-      return;
-    }
+    if (!isLoggedIn) { router.push(`/login?next=/community/${params.id}`); return; }
     setReportSaving(true);
     setMessage("");
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      setReportSaving(false);
-      router.push(`/login?next=/community/${params.id}`);
-      return;
-    }
-
+    if (!user) { setReportSaving(false); router.push(`/login?next=/community/${params.id}`); return; }
     const { error } = await supabase.from("forum_reports").insert({
       reporter_id: user.id,
       topic_id: params.id,
@@ -190,10 +269,7 @@ export default function CommunityDiscussion() {
       status: "open",
     });
     setReportSaving(false);
-    if (error) {
-      setMessage("We could not submit that report. Please try again.");
-      return;
-    }
+    if (error) { setMessage("We could not submit that report. Please try again."); return; }
     setReportDetails("");
     setReporting(false);
     setMessage("Report submitted. Thank you for helping keep the community safe.");
@@ -202,46 +278,25 @@ export default function CommunityDiscussion() {
   async function submitReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
-    if (!replyText.trim()) return;
-    if (!isLoggedIn) {
-      router.push(`/login?next=/community/${params.id}`);
-      return;
-    }
-    if (topic?.status === "locked") {
-      setMessage("This discussion is locked and no longer accepts replies.");
-      return;
-    }
-
+    const cleanReply = replyText.trim();
+    if (!cleanReply) return;
+    if (!isLoggedIn) { router.push(`/login?next=/community/${params.id}`); return; }
+    if (topic?.status === "locked") { setMessage("This discussion is locked and no longer accepts replies."); return; }
     setSaving(true);
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      setSaving(false);
-      router.push(`/login?next=/community/${params.id}`);
-      return;
-    }
-
-    const { error } = await supabase.from("forum_replies").insert({
-      topic_id: params.id,
-      author_id: user.id,
-      content: replyText.trim(),
-      status: "published",
-    });
+    if (!user) { setSaving(false); router.push(`/login?next=/community/${params.id}`); return; }
+    const { error } = await supabase.from("forum_replies").insert({ topic_id: params.id, author_id: user.id, content: cleanReply, status: "published" });
     setSaving(false);
-    if (error) {
-      setMessage(error.message || "Could not publish your reply.");
-      return;
-    }
+    if (error) { setMessage(error.message || "Could not publish your reply."); return; }
     setReplyText("");
     await load();
   }
 
-  if (loading) {
-    return <main><section className="section narrow"><div className="card"><p>Loading discussion...</p></div></section></main>;
-  }
+  if (loading) return <main><section className="section narrow"><div className="card"><p>Loading discussion...</p></div></section></main>;
 
-  if (!topic) {
-    return <main><section className="section narrow"><div className="card"><h2>Discussion unavailable</h2><p>{message}</p><Link className="button primary" href="/community">Back to Community</Link></div></section></main>;
-  }
+  if (!topic) return <main><section className="section narrow"><div className="card"><h2>Discussion unavailable</h2><p>{message}</p><Link className="button primary" href="/community">Back to Community</Link></div></section></main>;
+
+  const ownsTopic = topic.author_id === currentUserId && topic.status === "published" && !topic.is_pinned;
 
   return (
     <main>
@@ -253,103 +308,74 @@ export default function CommunityDiscussion() {
             <small>{topic.category}</small>
             {topic.is_pinned && <strong style={{ color: "var(--brand-gold)" }}>PINNED</strong>}
           </div>
-          <h1 style={{ marginTop: ".7rem" }}>{topic.title}</h1>
-          <div style={{ display: "flex", alignItems: "center", gap: ".65rem", color: "#64737c", fontSize: ".9rem", marginBottom: "1.2rem" }}>
-            {author?.avatar_url ? <img src={author.avatar_url} alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} /> : <span style={{ width: 38, height: 38, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--blue)", color: "white", fontWeight: 800 }}>{initials(author)}</span>}
-            <span>{author?.display_name || author?.username || "Community member"}</span>
-            <span>·</span>
-            <span>{formatDate(topic.created_at)}</span>
-          </div>
-          <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.8 }}>{topic.content}</div>
+
+          {editingTopic ? (
+            <form onSubmit={saveTopicEdit} style={{ marginTop: "1rem" }}>
+              <label style={{ display: "grid", gap: ".4rem" }}><strong>Title</strong><input value={editTitle} onChange={(event) => setEditTitle(event.target.value)} maxLength={180} /></label>
+              <label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}><strong>Discussion</strong><textarea value={editContent} onChange={(event) => setEditContent(event.target.value)} maxLength={10000} rows={8} /></label>
+              <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: ".9rem" }}>
+                <button className="button primary" disabled={editSaving}>{editSaving ? "Saving..." : "Save changes"}</button>
+                <button className="button secondary" type="button" onClick={() => setEditingTopic(false)}>Cancel</button>
+              </div>
+            </form>
+          ) : (
+            <>
+              <h1 style={{ marginTop: ".7rem" }}>{topic.title}</h1>
+              <div style={{ display: "flex", alignItems: "center", gap: ".65rem", color: "#64737c", fontSize: ".9rem", marginBottom: "1.2rem" }}>
+                {author?.avatar_url ? <img src={author.avatar_url} alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} /> : <span style={{ width: 38, height: 38, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--blue)", color: "white", fontWeight: 800 }}>{initials(author)}</span>}
+                <span>{author?.display_name || author?.username || "Community member"}</span><span>·</span><span>{formatDate(topic.created_at)}</span>
+              </div>
+              <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.8 }}>{topic.content}</div>
+            </>
+          )}
+
           <div style={{ display: "flex", gap: ".55rem", flexWrap: "wrap", marginTop: "1.25rem", paddingTop: "1rem", borderTop: "1px solid rgba(0,0,0,.08)" }}>
-            <button type="button" className={topicReactions.mine.includes("helpful") ? "button primary" : "button secondary"} onClick={() => void toggleTopicReaction("helpful")}>
-              Helpful · {topicReactions.helpful}
-            </button>
-            <button type="button" className={topicReactions.mine.includes("insightful") ? "button primary" : "button secondary"} onClick={() => void toggleTopicReaction("insightful")}>
-              Insightful · {topicReactions.insightful}
-            </button>
-            {isLoggedIn && <button type="button" className="button secondary" onClick={() => setReporting((value) => !value)}>Report</button>}
+            <button type="button" className={topicReactions.mine.includes("helpful") ? "button primary" : "button secondary"} onClick={() => void toggleTopicReaction("helpful")}>Helpful · {topicReactions.helpful}</button>
+            <button type="button" className={topicReactions.mine.includes("insightful") ? "button primary" : "button secondary"} onClick={() => void toggleTopicReaction("insightful")}>Insightful · {topicReactions.insightful}</button>
+            {ownsTopic && !editingTopic && <button type="button" className="button secondary" onClick={beginTopicEdit}>Edit</button>}
+            {ownsTopic && !editingTopic && <button type="button" className="button secondary" disabled={deleteSaving === "topic"} onClick={() => void removeTopic()}>{deleteSaving === "topic" ? "Removing..." : "Remove"}</button>}
+            {isLoggedIn && !ownsTopic && <button type="button" className="button secondary" onClick={() => setReporting((value) => !value)}>Report</button>}
           </div>
 
           {reporting && (
             <form onSubmit={submitReport} className="result" style={{ marginTop: "1rem" }}>
-              <strong>Report this discussion</strong>
-              <p>Use reports for spam, scams, harassment, privacy concerns or unsafe advice.</p>
-              <label style={{ display: "grid", gap: ".4rem", marginTop: ".8rem" }}>
-                <strong>Reason</strong>
-                <select value={reportReason} onChange={(event) => setReportReason(event.target.value)}>
-                  <option value="spam">Spam</option>
-                  <option value="scam">Scam or suspicious activity</option>
-                  <option value="harassment">Harassment</option>
-                  <option value="privacy">Privacy concern</option>
-                  <option value="unsafe_advice">Unsafe advice</option>
-                  <option value="other">Other</option>
-                </select>
-              </label>
-              <label style={{ display: "grid", gap: ".4rem", marginTop: ".8rem" }}>
-                <strong>Details (optional)</strong>
-                <textarea value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} maxLength={2000} rows={4} placeholder="Tell the moderation team what needs attention..." />
-              </label>
-              <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: ".8rem" }}>
-                <button className="button primary" disabled={reportSaving}>{reportSaving ? "Submitting..." : "Submit report"}</button>
-                <button className="button secondary" type="button" onClick={() => setReporting(false)}>Cancel</button>
-              </div>
+              <strong>Report this discussion</strong><p>Use reports for spam, scams, harassment, privacy concerns or unsafe advice.</p>
+              <label style={{ display: "grid", gap: ".4rem", marginTop: ".8rem" }}><strong>Reason</strong><select value={reportReason} onChange={(event) => setReportReason(event.target.value)}><option value="spam">Spam</option><option value="scam">Scam or suspicious activity</option><option value="harassment">Harassment</option><option value="privacy">Privacy concern</option><option value="unsafe_advice">Unsafe advice</option><option value="other">Other</option></select></label>
+              <label style={{ display: "grid", gap: ".4rem", marginTop: ".8rem" }}><strong>Details (optional)</strong><textarea value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} maxLength={2000} rows={4} placeholder="Tell the moderation team what needs attention..." /></label>
+              <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: ".8rem" }}><button className="button primary" disabled={reportSaving}>{reportSaving ? "Submitting..." : "Submit report"}</button><button className="button secondary" type="button" onClick={() => setReporting(false)}>Cancel</button></div>
             </form>
           )}
         </article>
 
-        <div className="result" style={{ marginTop: "1rem" }}>
-          <strong>VERIFY BEFORE YOU TRUST.</strong>
-          <p>Community discussions are useful starting points, not automatic proof. Verify important claims independently.</p>
-          <Explain term="Stay safe">
-            Never share passwords, OTPs, PINs, recovery phrases, private keys or other secrets in a discussion.
-          </Explain>
-        </div>
+        <div className="result" style={{ marginTop: "1rem" }}><strong>VERIFY BEFORE YOU TRUST.</strong><p>Community discussions are useful starting points, not automatic proof. Verify important claims independently.</p><Explain term="Stay safe">Never share passwords, OTPs, PINs, recovery phrases, private keys or other secrets in a discussion.</Explain></div>
 
         <section style={{ marginTop: "2rem" }}>
-          <div className="section-heading">
-            <small>REPLIES</small>
-            <h2>{replies.length} {replies.length === 1 ? "reply" : "replies"}</h2>
-          </div>
-
+          <div className="section-heading"><small>REPLIES</small><h2>{replies.length} {replies.length === 1 ? "reply" : "replies"}</h2></div>
           <div style={{ display: "grid", gap: "1rem" }}>
-            {replies.map((reply) => (
-              <article className="card" key={reply.id}>
+            {replies.map((reply) => {
+              const ownsReply = reply.author_id === currentUserId;
+              return <article className="card" key={reply.id}>
                 <div style={{ display: "flex", alignItems: "center", gap: ".65rem", color: "#64737c", fontSize: ".88rem", marginBottom: ".8rem" }}>
                   {reply.author?.avatar_url ? <img src={reply.author.avatar_url} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover" }} /> : <span style={{ width: 34, height: 34, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--blue)", color: "white", fontWeight: 800 }}>{initials(reply.author)}</span>}
-                  <strong style={{ color: "var(--blue)" }}>{reply.author?.display_name || reply.author?.username || "Community member"}</strong>
-                  <span>·</span>
-                  <span>{formatDate(reply.created_at)}</span>
+                  <strong style={{ color: "var(--blue)" }}>{reply.author?.display_name || reply.author?.username || "Community member"}</strong><span>·</span><span>{formatDate(reply.created_at)}</span>
                 </div>
-                <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75, margin: 0 }}>{reply.content}</p>
+
+                {editingReplyId === reply.id ? <form onSubmit={(event) => void saveReplyEdit(event, reply.id)}><textarea value={editReplyText} onChange={(event) => setEditReplyText(event.target.value)} rows={6} maxLength={5000} /><div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: ".7rem" }}><button className="button primary" disabled={replyEditSaving}>{replyEditSaving ? "Saving..." : "Save changes"}</button><button className="button secondary" type="button" onClick={() => setEditingReplyId("")}>Cancel</button></div></form> : <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75, margin: 0 }}>{reply.content}</p>}
+
                 <div style={{ display: "flex", gap: ".55rem", flexWrap: "wrap", marginTop: "1rem" }}>
-                  <button type="button" className={reply.mine.includes("helpful") ? "button primary" : "button secondary"} style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => void toggleReplyReaction(reply.id, "helpful")}>
-                    Helpful · {reply.helpful}
-                  </button>
-                  <button type="button" className={reply.mine.includes("insightful") ? "button primary" : "button secondary"} style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => void toggleReplyReaction(reply.id, "insightful")}>
-                    Insightful · {reply.insightful}
-                  </button>
+                  <button type="button" className={reply.mine.includes("helpful") ? "button primary" : "button secondary"} style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => void toggleReplyReaction(reply.id, "helpful")}>Helpful · {reply.helpful}</button>
+                  <button type="button" className={reply.mine.includes("insightful") ? "button primary" : "button secondary"} style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => void toggleReplyReaction(reply.id, "insightful")}>Insightful · {reply.insightful}</button>
+                  {ownsReply && editingReplyId !== reply.id && <button type="button" className="button secondary" style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} onClick={() => beginReplyEdit(reply)}>Edit</button>}
+                  {ownsReply && editingReplyId !== reply.id && <button type="button" className="button secondary" style={{ padding: ".45rem .7rem", fontSize: ".82rem" }} disabled={deleteSaving === reply.id} onClick={() => void removeReply(reply.id)}>{deleteSaving === reply.id ? "Removing..." : "Remove"}</button>}
                 </div>
-              </article>
-            ))}
+              </article>;
+            })}
           </div>
         </section>
 
         <section style={{ marginTop: "2rem" }}>
           {message && <div className="notice" role="alert" style={{ marginBottom: "1rem" }}>{message}</div>}
-          {topic.status === "locked" ? (
-            <div className="notice"><strong>Discussion locked</strong><p>This discussion is no longer accepting new replies.</p></div>
-          ) : (
-            <form className="card" onSubmit={submitReply}>
-              <small>JOIN THE CONVERSATION</small>
-              <h3>{isLoggedIn ? "Add a reply" : "Sign in to reply"}</h3>
-              <textarea value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={6} maxLength={5000} placeholder="Share a useful, respectful response..." disabled={!isLoggedIn || saving} />
-              <div style={{ marginTop: ".8rem", display: "flex", gap: ".7rem", flexWrap: "wrap" }}>
-                <button className="button primary" type="submit" disabled={saving}>{saving ? "Publishing..." : isLoggedIn ? "Post reply" : "Sign in to reply"}</button>
-                {!isLoggedIn && <Link className="button secondary" href={`/login?next=/community/${params.id}`}>Sign in</Link>}
-              </div>
-            </form>
-          )}
+          {topic.status === "locked" ? <div className="notice"><strong>Discussion locked</strong><p>This discussion is no longer accepting new replies.</p></div> : <form className="card" onSubmit={submitReply}><small>JOIN THE CONVERSATION</small><h3>{isLoggedIn ? "Add a reply" : "Sign in to reply"}</h3><textarea value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={6} maxLength={5000} placeholder="Share a useful, respectful response..." disabled={!isLoggedIn || saving} /><div style={{ marginTop: ".8rem", display: "flex", gap: ".7rem", flexWrap: "wrap" }}><button className="button primary" type="submit" disabled={saving}>{saving ? "Publishing..." : isLoggedIn ? "Post reply" : "Sign in to reply"}</button>{!isLoggedIn && <Link className="button secondary" href={`/login?next=/community/${params.id}`}>Sign in</Link>}</div></form>}
         </section>
       </section>
     </main>
