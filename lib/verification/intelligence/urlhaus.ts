@@ -2,6 +2,7 @@ import type { IntelligenceProvider } from "./provider";
 
 const URLHAUS_API_URL =
   "https://urlhaus-api.abuse.ch/v1/url/";
+const REQUEST_TIMEOUT_MS = 5000;
 
 type UrlhausPayload = {
   firstseen?: string;
@@ -53,9 +54,14 @@ export async function checkUrlhaus(
     };
   }
 
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    REQUEST_TIMEOUT_MS
+  );
+
   try {
     const body = new URLSearchParams();
-
     body.append("url", url);
 
     const response = await fetch(
@@ -69,6 +75,7 @@ export async function checkUrlhaus(
         },
         body: body.toString(),
         cache: "no-store",
+        signal: controller.signal,
       }
     );
 
@@ -95,11 +102,6 @@ export async function checkUrlhaus(
     const data =
       (await response.json()) as UrlhausResponse;
 
-    /*
-     * URLhaus explicitly reports that the URL was
-     * not found in its database.
-     */
-
     if (data.query_status === "no_results") {
       return {
         checked: true,
@@ -109,11 +111,6 @@ export async function checkUrlhaus(
           "URLhaus did not identify the supplied URL in its malware-URL database.",
       };
     }
-
-    /*
-     * A successful result containing an ID represents
-     * a URLhaus database record.
-     */
 
     if (
       data.query_status === "ok" &&
@@ -138,11 +135,6 @@ export async function checkUrlhaus(
       };
     }
 
-    /*
-     * The API responded, but the response was not
-     * sufficiently clear for us to classify it.
-     */
-
     return {
       checked: false,
       matched: false,
@@ -163,6 +155,8 @@ export async function checkUrlhaus(
       detail:
         "URLhaus could not be reached. The URL was not treated as safe because of this failure.",
     };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
