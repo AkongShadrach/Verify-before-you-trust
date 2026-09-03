@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Hero, Explain } from "@/components/ui";
@@ -24,7 +24,7 @@ type TopicWithAuthor = Topic & { author: PublicProfile | null; replies: number }
 function initials(profile: PublicProfile | null) { return (profile?.display_name || profile?.username || "User").trim().slice(0, 1).toUpperCase(); }
 function formatDate(value: string) { return new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(value)); }
 
-export default function Community() {
+function CommunityContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -122,4 +122,12 @@ export default function Community() {
     <section className="section"><div className="section-heading"><small>COMMUNITY CATEGORIES</small><h2>Choose a conversation.</h2><p>Explore security topics and learn from other people's experiences.</p></div><div className="grid">{categories.map((item) => <button key={item.title} type="button" className="card" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => { updateFilters({ category: item.title, page: "1" }); window.scrollTo({ top: 700, behavior: "smooth" }); }}><h3>{item.title}</h3><p>{item.description}</p></button>)}</div></section>
     <section className="section narrow"><div className="callout"><strong>Community rule</strong><p>A claim can be confidently stated, widely shared or posted by someone who appears trustworthy and still require independent verification.</p><p><strong>VERIFY BEFORE YOU TRUST.</strong></p></div></section>
   </main>;
+}
+
+export default function Community() {
+  return (
+    <Suspense fallback={<main><section className="section narrow"><div className="card"><p>Loading community...</p></div></section></main>}>
+      <CommunityContent />
+    </Suspense>
+  );
 }
