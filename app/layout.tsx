@@ -10,13 +10,6 @@ import SecurityHubProfileAvatarSync from "@/components/SecurityHubProfileAvatarS
 export const metadata = {
   title: "VERIFY BEFORE YOU TRUST",
   description: "Cybersecurity Awareness, Guidance & Response",
-  icons: {
-    // Use the real PNG logo directly. The previous SVG favicon wrapped
-    // an external PNG, which can be ignored by some mobile browsers.
-    icon: "/logo-icon.png?v=20260904",
-    shortcut: "/logo-icon.png?v=20260904",
-    apple: "/logo-icon.png?v=20260904",
-  },
 };
 
 export default function Layout({
