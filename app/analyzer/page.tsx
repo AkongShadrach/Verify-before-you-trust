@@ -262,10 +262,48 @@ export default function Analyzer() {
 
   const resultRef = useRef<HTMLDivElement | null>(null);
 
-  function run() {
+  async function run() {
     const result = getSignals(text);
     setSignals(result);
     setAnalyzed(true);
+
+    const riskScore = getRiskScore(result);
+    const riskLevel =
+      riskScore >= 70 ? "high" : riskScore >= 35 ? "moderate" : "low";
+    const confidence = getConfidence(result);
+    const nextSteps = getNextSteps(result);
+    const indicators = result.map((signal) => signal.key);
+    const redFlags = result.map((signal) => ({
+      key: signal.key,
+      title: signal.title,
+    }));
+    const recommendedActions = result.map((signal) => signal.action);
+    const recommendations = nextSteps.map((step) => ({
+      title: step.title,
+      description: step.description,
+    }));
+
+    try {
+      const { createClient } = await import("@/lib/browser-client");
+      const supabase = createClient();
+
+      const { error } = await supabase.rpc("record_scam_analysis", {
+        p_risk_level: riskLevel,
+        p_red_flags: redFlags,
+        p_recommendations: recommendations,
+        p_input_type: "message",
+        p_normalized_indicators: indicators,
+        p_confidence: `${confidence}%`,
+        p_recommended_actions: recommendedActions,
+        p_channel: "web",
+      });
+
+      if (error) {
+        console.error("Unable to record scam analyzer usage:", error);
+      }
+    } catch (error) {
+      console.error("Unable to record scam analyzer usage:", error);
+    }
   }
 
   function clearAnalyzer() {
@@ -340,15 +378,15 @@ export default function Analyzer() {
             }}
           >
             <button
-  type="button"
-  className="button primary"
-  onClick={() => {
-    if (!text.trim()) return;
-    run();
-  }}
->
-  Analyze message
-</button>
+              type="button"
+              className="button primary"
+              onClick={() => {
+                if (!text.trim()) return;
+                void run();
+              }}
+            >
+              Analyze message
+            </button>
 
             {text && (
               <button
