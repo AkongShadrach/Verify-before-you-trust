@@ -6,7 +6,6 @@ import { Analytics } from "@vercel/analytics/next";
 import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync";
 import SecurityAuthActivityTracker from "@/components/SecurityAuthActivityTracker";
 import SecurityHubProfileAvatarSync from "@/components/SecurityHubProfileAvatarSync";
-import ScamAnalysisUsageTracker from "@/components/ScamAnalysisUsageTracker";
 
 export const metadata = {
   title: "VERIFY BEFORE YOU TRUST",
@@ -29,7 +28,6 @@ export default function Layout({
         <SecurityHubPreferencesSync />
         <SecurityAuthActivityTracker />
         <SecurityHubProfileAvatarSync />
-        <ScamAnalysisUsageTracker />
         <Header />
         {children}
         <BackToTop />
