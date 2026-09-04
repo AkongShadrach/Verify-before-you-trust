@@ -25,41 +25,55 @@ export default function Team() {
         </div>
 
         <div className="grid">
-          <Card title="Shadrach Akong">
-            <div className="team-profile-image">
-              <img src="/team/shadrach-akong.jpg" alt="Shadrach Akong" />
+          <Card title="">
+            <div className="team-card-centered">
+              <div className="team-profile-image">
+                <img src="/team/shadrach-akong.jpg" alt="Shadrach Akong" />
+              </div>
+
+              <h3>Shadrach Akong</h3>
+
+              <p className="team-role">Cybersecurity Awareness Advocate</p>
+              <p className="team-role">Founder &amp; CEO</p>
+
+              <small className="gold-label">PROFILE</small>
+
+              <p>
+                Founder of VERIFY BEFORE YOU TRUST, focused on making practical
+                cybersecurity knowledge easier to understand and apply.
+              </p>
+
+              <Link href="/team/shadrach-akong" className="button primary">
+                Explore Profile →
+              </Link>
             </div>
-
-            <small className="gold-label">FOUNDER</small>
-
-            <p className="team-role">Cybersecurity Awareness Advocate</p>
-
-            <p>
-              Founder of VERIFY BEFORE YOU TRUST, focused on making practical
-              cybersecurity knowledge easier to understand and apply.
-            </p>
-
-            <Link href="/team/shadrach-akong" className="button primary">
-              Explore Profile →
-            </Link>
           </Card>
 
-          <Card title="Analyst Zolar Daniel">
-            <div className="team-profile-image">
-              <img
-                src="/team/Zolar-daniel.jpg"
-                alt="Analyst Zolar Daniel"
-              />
+          <Card title="">
+            <div className="team-card-centered">
+              <div className="team-profile-image">
+                <img
+                  src="/team/Zolar-daniel.jpg"
+                  alt="Analyst Zolar Daniel"
+                />
+              </div>
+
+              <h3>Analyst Zolar Daniel</h3>
+
+              <p className="team-role">Software &amp; Web Developer</p>
+              <p className="team-role">Tech Lead</p>
+
+              <small className="gold-label">PROFILE</small>
+
+              <p>
+                Contributing to the development of the platform's software,
+                web experience and practical digital security tools.
+              </p>
+
+              <span className="button" aria-disabled="true">
+                Profile Coming Soon
+              </span>
             </div>
-
-            <small className="gold-label">TECHNICAL TEAM</small>
-
-            <p className="team-role">Software &amp; Web Developer</p>
-
-            <p>
-              Contributing to the development of the platform's software,
-              web experience and practical digital security tools.
-            </p>
           </Card>
         </div>
       </section>
