@@ -84,7 +84,7 @@ function LoginForm() {
   }
 
   const passwordRequirements = {
-    length: password.length >= 6,
+    length: password.length >= 8,
     uppercase: /[A-Z]/.test(password),
     lowercase: /[a-z]/.test(password),
     number: /[0-9]/.test(password),
@@ -97,9 +97,9 @@ function LoginForm() {
 
   let strengthScore = 0;
 
-  if (password.length >= 6) strengthScore++;
   if (password.length >= 8) strengthScore++;
   if (password.length >= 12) strengthScore++;
+  if (password.length >= 16) strengthScore++;
   if (passwordRequirements.uppercase) strengthScore++;
   if (passwordRequirements.lowercase) strengthScore++;
   if (passwordRequirements.number) strengthScore++;
@@ -336,7 +336,7 @@ function LoginForm() {
               autoComplete={
                 mode === "signin" ? "current-password" : "new-password"
               }
-              minLength={mode === "signup" ? 6 : undefined}
+              minLength={mode === "signup" ? 8 : undefined}
               required
             />
 
@@ -402,7 +402,7 @@ function LoginForm() {
                   <span className="requirement-icon">
                     {passwordRequirements.length ? "✓" : "○"}
                   </span>
-                  At least 6 characters
+                  At least 8 characters
                 </li>
 
                 <li className={passwordRequirements.uppercase ? "valid" : ""}>
@@ -454,7 +454,7 @@ function LoginForm() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 autoComplete="new-password"
-                minLength={6}
+                minLength={8}
                 required
               />
 

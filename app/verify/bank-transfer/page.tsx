@@ -25,9 +25,9 @@ const checks = [
   {
     title: "Was the request independently confirmed?",
     description:
-      "Verify unusual payment instructions using a trusted contact method you already know.",
+      "Verify unusual payment instructions using a contact method you already trust.",
     guidance:
-      "Do not use only the phone number, email address or contact details contained in the new payment request. Use an independently known contact channel.",
+      "If the request comes from a person, call a phone number you already have for them or use another established contact method. If it comes from an organisation, find its official website or app yourself and use the contact details published there. Do not use only a new number, email address or contact detail supplied by the payment request.",
   },
   {
     title: "Is someone creating pressure?",
@@ -79,6 +79,15 @@ export default function BankTransferVerification() {
             Confirm the beneficiary, account details, amount and reason for the
             payment. If anything has unexpectedly changed, independently verify
             the change before approving the transaction.
+          </Explain>
+
+          <Explain term="What does “verify through another channel” mean?">
+            Use a contact method you already trust instead of relying only on
+            the new payment message. If a person says their bank details have
+            changed, call the phone number you already have for them. If it is
+            an organisation, find its official website or app yourself and use
+            the contact details published there. Do not use only the new contact
+            details supplied in the request.
           </Explain>
 
           <Explain term="What if someone says the account has changed?">
@@ -145,7 +154,7 @@ export default function BankTransferVerification() {
 
           <p>
             <strong>Confirmation:</strong> Was any unusual change verified
-            independently?
+            independently using a contact method you already trust?
           </p>
         </div>
       </section>
@@ -157,8 +166,10 @@ export default function BankTransferVerification() {
           <p>
             If a supplier, employee, customer or other contact suddenly asks
             you to send money to a different account, do not rely solely on the
-            new message. Confirm the change through a trusted channel before
-            acting.
+            new message. Call a phone number you already have for the person,
+            or find the organisation's official website or app yourself and use
+            its published contact information. Do not use only the contact
+            details contained in the suspicious request.
           </p>
 
           <p>

@@ -41,7 +41,7 @@ const checks = [
     description:
       "Verify payment instructions, beneficiary changes, invoices and login requests independently.",
     guidance:
-      "An email should not be the only evidence supporting a high-impact financial or account decision. Use a trusted contact method that you already know.",
+      "An email should not be the only evidence supporting a high-impact financial or account decision. If it is a person you know, call a phone number you already have for them. If it is an organisation, find its official website or app yourself and use the contact details published there.",
   },
 ];
 
@@ -73,6 +73,16 @@ export default function EmailVerification() {
             request independently before acting.
           </p>
 
+          <Explain term="What does “verify through another channel” mean?">
+            Do not simply reply to the email to verify it. Use a contact method
+            you already trust. If it is a person you know, call the phone
+            number you already have for them or use another established contact
+            method. If it is an organisation, find its official website or app
+            yourself and use the contact information published there. Do not
+            rely only on a new number, link or contact detail supplied by the
+            email.
+          </Explain>
+
           <Explain term="What should I never send by email?">
             Never send passwords, one-time passwords, PINs, recovery phrases,
             private keys or other authentication secrets in response to an
@@ -82,14 +92,18 @@ export default function EmailVerification() {
           <Explain term="What if the sender looks familiar?">
             Check the actual sender address rather than relying only on the
             display name. For important requests, contact the person or
-            organization through a trusted method you already know.
+            organization through a trusted method you already know, such as a
+            phone number you already have. For an organisation, you can also
+            find its official website yourself and use the published contact
+            information.
           </Explain>
 
           <Explain term="What if the email contains a link?">
             Do not rush to click it. If the link asks you to sign in, pay,
             download something or provide sensitive information, independently
             locate the legitimate website or contact the organization through
-            a trusted channel.
+            a trusted channel. Do not use the link in the suspicious email as
+            your verification method.
           </Explain>
         </div>
       </section>
@@ -136,6 +150,13 @@ export default function EmailVerification() {
           </p>
 
           <p>
+            <strong>Verification:</strong> If it is important, use a trusted
+            phone number or other contact method you already know for the
+            person. For an organisation, locate its official website or app
+            yourself and use its published contact information.
+          </p>
+
+          <p>
             <strong>Consequence:</strong> What could happen if the request is
             fraudulent?
           </p>
@@ -148,8 +169,9 @@ export default function EmailVerification() {
 
           <p>
             If money, credentials, identity, sensitive information or an
-            irreversible action is involved, pause and verify through a trusted
-            channel before acting.
+            irreversible action is involved, pause and verify using a trusted
+            contact method you already know. Do not use only the contact details
+            supplied by the email.
           </p>
 
           <p>
