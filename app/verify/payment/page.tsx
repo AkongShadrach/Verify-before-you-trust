@@ -19,7 +19,7 @@ const checks = [
   {
     title: "Independent confirmation",
     text:
-      "Verify unusual payment instructions through a trusted contact method that you already know, rather than using the contact details supplied in the new request.",
+      "Verify unusual payment instructions through a trusted contact method that you already know. If it is a person, call a phone number you already have for them. If it is an organisation, find its official website or app yourself and use the contact details published there.",
   },
   {
     title: "Payment evidence",
@@ -53,6 +53,15 @@ export default function PaymentVerification() {
             The most important question is whether the beneficiary, amount and
             reason for the payment have been independently confirmed.
           </p>
+
+          <Explain term="What does “verify through another channel” mean?">
+            It means using a contact method you already trust instead of relying
+            only on the new payment request. If the request comes from a person,
+            call the phone number you already have for them. If it comes from a
+            company or organisation, find its official website or app yourself
+            and use the contact information published there. Do not use only a
+            new number, link or contact detail supplied by the requester.
+          </Explain>
 
           <Explain term="What should I never rely on?">
             Do not rely solely on a new email, WhatsApp message, invoice,
@@ -103,8 +112,11 @@ export default function PaymentVerification() {
 
           <p>
             Contact the person or organisation using a trusted phone number,
-            existing conversation or other independent channel. Do not use
-            only the contact information contained in the suspicious request.
+            existing conversation or other independent contact method. For a
+            person, use a phone number you already have. For an organisation,
+            find its official website or app yourself and use the contact
+            information published there. Do not use only the contact details
+            contained in the suspicious request.
           </p>
 
           <p>
