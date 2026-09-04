@@ -36,10 +36,8 @@ export default function Team() {
               <p className="team-role">Cybersecurity Awareness Advocate</p>
               <p className="team-role">Founder &amp; CEO</p>
 
-              <small className="gold-label">PROFILE</small>
-
               <Link href="/team/shadrach-akong" className="button primary">
-                Explore Profile →
+                Profile
               </Link>
             </div>
           </Card>
@@ -58,10 +56,8 @@ export default function Team() {
               <p className="team-role">Software &amp; Web Developer</p>
               <p className="team-role">Tech Lead</p>
 
-              <small className="gold-label">PROFILE</small>
-
               <span className="button" aria-disabled="true">
-                Profile Coming Soon
+                Profile
               </span>
             </div>
           </Card>
