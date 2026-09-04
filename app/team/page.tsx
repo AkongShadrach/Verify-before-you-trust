@@ -33,8 +33,8 @@ export default function Team() {
 
               <h3>Shadrach Akong</h3>
 
-              <p className="team-role">Cybersecurity Awareness Advocate</p>
-              <p className="team-role">Founder &amp; CEO</p>
+              <p className="team-profession">Cybersecurity Awareness Advocate</p>
+              <p className="team-title">Founder &amp; CEO</p>
 
               <Link href="/team/shadrach-akong" className="button primary">
                 Profile
@@ -53,8 +53,8 @@ export default function Team() {
 
               <h3>Analyst Zolar Daniel</h3>
 
-              <p className="team-role">Software &amp; Web Developer</p>
-              <p className="team-role">Tech Lead</p>
+              <p className="team-profession">Software &amp; Web Developer</p>
+              <p className="team-title">Tech Lead</p>
 
               <span className="button" aria-disabled="true">
                 Profile
