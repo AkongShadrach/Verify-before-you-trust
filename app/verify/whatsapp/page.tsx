@@ -20,7 +20,7 @@ const checks = [
     description:
       "Be cautious when the message tells you to act immediately or threatens a negative consequence if you wait.",
     guidance:
-      "Pressure can make people skip normal verification steps. Slow down and confirm the situation through a trusted channel.",
+      "Pressure can make people skip normal verification steps. Slow down and confirm the situation through a trusted contact method.",
   },
   {
     title: "Does it contain a link?",
@@ -34,7 +34,7 @@ const checks = [
     description:
       "Verify payment requests, account details, transfers and beneficiary information before sending money.",
     guidance:
-      "Do not rely only on the WhatsApp conversation to confirm where money should go. Use a trusted, independent contact method when necessary.",
+      "Do not rely only on the WhatsApp conversation to confirm where money should go. If it is someone you know, call the phone number you already have for them or use another contact method you already trust. Do not use a new number or contact detail supplied only by the message as your proof.",
   },
   {
     title: "Are they asking for a secret?",
@@ -74,6 +74,15 @@ export default function WhatsAppVerification() {
             acting.
           </p>
 
+          <Explain term="What does “verify through another channel” mean?">
+            It means using a contact method you already trust instead of relying
+            only on the message you received. For example, if someone messages
+            you on WhatsApp asking for money, call the phone number you already
+            have for that person. You can also use another contact method you
+            already know belongs to them. Do not use a new phone number, link or
+            contact detail supplied only by the suspicious message as your proof.
+          </Explain>
+
           <Explain term="What should I never send through WhatsApp?">
             Never send passwords, one-time passwords, PINs, recovery phrases,
             private keys or other authentication secrets. These should remain
@@ -82,9 +91,9 @@ export default function WhatsAppVerification() {
 
           <Explain term="What if the message appears to come from someone I know?">
             Do not rely only on the WhatsApp account or conversation. If the
-            request is unusual or high-impact, contact the person using a
-            trusted method you already know rather than relying solely on the
-            details contained in the message.
+            request is unusual or high-impact, call the person's phone number
+            that you already have or use another contact method you already
+            trust. Ask whether they actually made the request.
           </Explain>
         </div>
       </section>
@@ -118,7 +127,7 @@ export default function WhatsAppVerification() {
 
       <section className="section narrow">
         <div className="result">
-          <strong>Before you act, ask three questions.</strong>
+          <strong>Before you act, ask four questions.</strong>
 
           <p>
             <strong>Who is asking?</strong> Confirm the identity independently.
@@ -127,6 +136,14 @@ export default function WhatsAppVerification() {
           <p>
             <strong>What are they asking me to do?</strong> Understand exactly
             what action is being requested.
+          </p>
+
+          <p>
+            <strong>How can I verify it?</strong> If it is a person you know,
+            call the phone number you already have for them or use another
+            contact method you already trust. If it is an organisation, find
+            its official website or app yourself and use the contact details
+            published there.
           </p>
 
           <p>
@@ -141,9 +158,11 @@ export default function WhatsAppVerification() {
           <strong>Never let WhatsApp urgency replace verification.</strong>
 
           <p>
-            If money, credentials, identity, sensitive information or an
-            irreversible action is involved, pause and verify through a trusted
-            channel before acting.
+            If someone asks for money or sensitive information, do not rely
+            only on the WhatsApp conversation. Call a phone number you already
+            know belongs to the person, or use another trusted contact method.
+            For an organisation, locate its official website or app yourself
+            and use the contact information published there.
           </p>
 
           <p>
