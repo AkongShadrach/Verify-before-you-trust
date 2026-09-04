@@ -1,0 +1,153 @@
+/* VERIFY BEFORE YOU TRUST — Scam Analyzer warning theme */
+
+.analyzer-result-section .result > .section-heading + .grid > .card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fffdf7 0%, #fff8df 100%);
+  border: 1px solid #ead8a0;
+  border-left: 6px solid #f4b400;
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+  box-shadow: 0 10px 28px rgba(95, 73, 0, 0.07);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card::before {
+  content: "!";
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4b400;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(244, 180, 0, .2);
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card:hover {
+  transform: translateY(-2px);
+  border-color: #dfbd4e;
+  box-shadow: 0 15px 34px rgba(95, 73, 0, 0.11);
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card > small {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  margin-bottom: 9px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fff0b8;
+  color: #725500;
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card h3 {
+  max-width: calc(100% - 42px);
+  margin-bottom: 11px;
+  color: #17212b;
+  font-size: 1.22rem;
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card > p:nth-of-type(2) {
+  margin-top: 17px;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, .76);
+  border: 1px solid #eedcaa;
+  border-radius: 12px;
+  color: #4f5961;
+  font-size: .92rem;
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card > p:nth-of-type(2) strong {
+  display: inline;
+  margin: 0 7px 0 0;
+  color: #946c00;
+  font-weight: 900;
+}
+
+.analyzer-result-section .result > .section-heading + .grid > .card .explain {
+  margin-top: 14px;
+  border-top: 1px solid #eadfbe;
+}
+
+/* Make the overall result communicate its risk level without changing the site's brand language. */
+.analyzer-result-section .result:has(.risk.high) {
+  border-top: 5px solid #b93636;
+}
+
+.analyzer-result-section .result:has(.risk.high) > div:first-child {
+  background: linear-gradient(180deg, #fff8f8 0%, #fff 100%);
+  border: 1px solid #f0d1d1;
+  border-radius: 16px;
+  padding: 22px 16px;
+}
+
+.analyzer-result-section .result:has(.risk.medium) {
+  border-top: 5px solid #d39b00;
+}
+
+.analyzer-result-section .result:has(.risk.low) {
+  border-top: 5px solid #27704b;
+}
+
+.analyzer-result-section .risk {
+  padding: 8px 13px;
+  letter-spacing: .04em;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+
+.analyzer-result-section .result > .section-heading {
+  margin-top: 30px;
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+.analyzer-result-section .result > .section-heading small {
+  color: #946c00;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.analyzer-result-section .result > .section-heading h2 {
+  margin-top: 7px;
+}
+
+@media (max-width: 700px) {
+  .analyzer-result-section .result {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .analyzer-result-section .result > .section-heading + .grid {
+    gap: 12px;
+  }
+
+  .analyzer-result-section .result > .section-heading + .grid > .card {
+    padding: 21px 17px 18px;
+    border-left-width: 5px;
+  }
+
+  .analyzer-result-section .result > .section-heading + .grid > .card::before {
+    top: 17px;
+    right: 16px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .analyzer-result-section .result > .section-heading + .grid > .card h3 {
+    font-size: 1.08rem;
+  }
+
+  .analyzer-result-section .result > .section-heading + .grid > .card > p:nth-of-type(2) {
+    padding: 11px 12px;
+    font-size: .86rem;
+  }
+}
