@@ -98,8 +98,8 @@ function LoginForm() {
   let strengthScore = 0;
 
   if (password.length >= 8) strengthScore++;
-  if (password.length >= 8) strengthScore++;
   if (password.length >= 12) strengthScore++;
+  if (password.length >= 16) strengthScore++;
   if (passwordRequirements.uppercase) strengthScore++;
   if (passwordRequirements.lowercase) strengthScore++;
   if (passwordRequirements.number) strengthScore++;
