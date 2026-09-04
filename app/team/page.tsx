@@ -38,11 +38,6 @@ export default function Team() {
 
               <small className="gold-label">PROFILE</small>
 
-              <p>
-                Founder of VERIFY BEFORE YOU TRUST, focused on making practical
-                cybersecurity knowledge easier to understand and apply.
-              </p>
-
               <Link href="/team/shadrach-akong" className="button primary">
                 Explore Profile →
               </Link>
@@ -64,11 +59,6 @@ export default function Team() {
               <p className="team-role">Tech Lead</p>
 
               <small className="gold-label">PROFILE</small>
-
-              <p>
-                Contributing to the development of the platform's software,
-                web experience and practical digital security tools.
-              </p>
 
               <span className="button" aria-disabled="true">
                 Profile Coming Soon
