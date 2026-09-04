@@ -11,12 +11,11 @@ export const metadata = {
   title: "VERIFY BEFORE YOU TRUST",
   description: "Cybersecurity Awareness, Guidance & Response",
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/logo-icon.png", type: "image/png" },
-    ],
-    shortcut: "/favicon.svg",
-    apple: "/logo-icon.png",
+    // Use the real PNG logo directly. The previous SVG favicon wrapped
+    // an external PNG, which can be ignored by some mobile browsers.
+    icon: "/logo-icon.png?v=20260904",
+    shortcut: "/logo-icon.png?v=20260904",
+    apple: "/logo-icon.png?v=20260904",
   },
 };
 
