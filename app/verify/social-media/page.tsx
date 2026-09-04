@@ -60,9 +60,9 @@ const checks = [
   {
     title: "Can you verify them another way?",
     description:
-      "For important requests, contact the person or organisation through a trusted channel that you already know rather than using the contact details supplied by the suspicious account.",
+      "For important requests, use a contact method you already trust rather than using contact details supplied by the suspicious account.",
     explanation:
-      "Independent confirmation helps distinguish a genuine account from an impersonator controlling a copied or compromised profile.",
+      "If it is someone you know, call the phone number you already have for them or use another established contact method. If it is an organisation, find its official website or app yourself and use the contact details published there. Do not treat a new number, link or contact detail supplied by the suspicious account as independent proof.",
   },
   {
     title: "What evidence should you preserve?",
@@ -100,6 +100,16 @@ export default function SocialMediaVerification() {
             automatically prove who is behind the account.
           </p>
 
+          <Explain term="What does “verify through another channel” mean?">
+            It means using a contact method you already trust instead of relying
+            only on the social-media account. If it is someone you know, call the
+            phone number you already have for them or use another established
+            contact method. If it is an organisation, find its official website
+            or app yourself and use the contact information published there.
+            Do not use a new number, link or contact detail supplied only by the
+            suspicious account as your proof.
+          </Explain>
+
           <Explain term="What should I never share?">
             Never provide passwords, OTPs, PINs, recovery phrases, private
             keys, full bank-card details or other secrets that could give
@@ -107,10 +117,10 @@ export default function SocialMediaVerification() {
           </Explain>
 
           <Explain term="What if the account belongs to someone I know?">
-            Verify important or unusual requests through another trusted
-            channel. For example, contact the person using a phone number or
-            other contact method you already know rather than replying only
-            through the suspicious account.
+            Verify important or unusual requests outside the suspicious account.
+            Call the person's phone number that you already have or use another
+            contact method you already trust, and ask whether they actually
+            made the request.
           </Explain>
         </div>
       </section>
@@ -155,8 +165,10 @@ export default function SocialMediaVerification() {
           </Explain>
 
           <Explain term="3. Verify independently">
-            Use a trusted contact method that you already know, especially
-            when money, credentials or sensitive information is involved.
+            If it is a person you know, call the phone number you already have
+            for them or use another established contact method. If it is an
+            organisation, find its official website or app yourself and use
+            the contact details published there.
           </Explain>
 
           <Explain term="4. Protect your secrets">
@@ -179,8 +191,9 @@ export default function SocialMediaVerification() {
           <p>
             Social-media accounts can be copied, impersonated or compromised.
             When money, credentials, identity or sensitive information is
-            involved, verify the request through a trusted independent channel
-            before acting.
+            involved, verify the request using a contact method you already
+            trust. For a person, this could be a phone number you already have;
+            for an organisation, locate its official website or app yourself.
           </p>
 
           <p>
