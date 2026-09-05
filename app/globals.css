@@ -7369,3 +7369,20 @@ a:hover {
     align-self: center;
   }
 }
+
+/* =========================
+   TEAM CARD TEXT COLORS
+========================= */
+
+.team-card-centered .team-role {
+  text-align: center;
+  font-weight: 800;
+}
+
+.team-card-centered .team-role:first-of-type {
+  color: var(--blue);
+}
+
+.team-card-centered .team-role:last-of-type {
+  color: var(--gold);
+}
