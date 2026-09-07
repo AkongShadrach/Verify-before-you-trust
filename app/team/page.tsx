@@ -34,7 +34,7 @@ export default function Team() {
               <h3>Shadrach Akong</h3>
 
               <p className="team-role">Cybersecurity Awareness Advocate</p>
-              <p className="team-role">Founder &amp; CEO</p>
+              <p className="team-role">Founder &amp; Project Lead</p>
 
               <Link href="/team/shadrach-akong" className="button primary">
                 Profile
