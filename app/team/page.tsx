@@ -61,6 +61,66 @@ export default function Team() {
               </span>
             </div>
           </Card>
+
+          <Card title="">
+            <div className="team-card-centered">
+              <div className="team-profile-image">
+                <img
+                  src="/team/jesse-mathias.png"
+                  alt="Jesse Mathias"
+                />
+              </div>
+
+              <h3>Jesse Mathias</h3>
+
+              <p className="team-role">Growth, Marketing &amp; Communication Strategist</p>
+              <p className="team-role">Growth, Marketing &amp; Communications Lead</p>
+
+              <Link href="/team/jesse-mathias" className="button primary">
+                Profile
+              </Link>
+            </div>
+          </Card>
+
+          <Card title="">
+            <div className="team-card-centered">
+              <div className="team-profile-image">
+                <img
+                  src="/team/andrew-arikpo.png"
+                  alt="Andrew Arikpo"
+                />
+              </div>
+
+              <h3>Andrew Arikpo</h3>
+
+              <p className="team-role">Technology &amp; Degital Solution Professional</p>
+              <p className="team-role">Partnership Lead</p>
+
+              <Link href="/team/andrew-arikpo" className="button primary">
+                Profile
+              </Link>
+            </div>
+          </Card>
+
+          <Card title="">
+            <div className="team-card-centered">
+              <div className="team-profile-image">
+                <img
+                  src="/team/rachel-akong.png"
+                  alt="Rachel Shadrach"
+                />
+              </div>
+
+              <h3>Rachel Shadrach</h3>
+
+              <p className="team-role">Business &amp; Operations Professional</p>
+              <p className="team-role">Head of Business Operations</p>
+
+              <Link href="/team/rachel-akong" className="button primary">
+                Profile
+              </Link>
+            </div>
+          </Card>
         </div>
       </section>
 
