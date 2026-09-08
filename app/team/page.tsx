@@ -73,7 +73,7 @@ export default function Team() {
 
               <h3>Jesse Mathias</h3>
 
-              <p className="team-role">Growth, Marketing &amp; Communication Strategist</p>
+              <p className="team-role">Growth &amp; Marketing Strategist</p>
               <p className="team-role">Growth, Marketing &amp; Communications Lead</p>
 
               <Link href="/team/jesse-mathias" className="button primary">
