@@ -7386,3 +7386,211 @@ a:hover {
 .team-card-centered .team-role:last-of-type {
   color: var(--gold);
 }
+
+/* =========================================================
+   VERIFY BEFORE YOU TRUST
+   GLOBAL APPEARANCE THEME SYSTEM
+   ========================================================= */
+
+:root {
+  --theme-background: #f5f7fa;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #f8fafc;
+  --theme-text: #17212b;
+  --theme-muted: #64727d;
+  --theme-border: #d9e2e8;
+  --theme-input: #ffffff;
+  --theme-hover: #f1f6f9;
+  --theme-shadow: 0 12px 30px rgba(11, 61, 92, 0.07);
+}
+
+/* ---------- GLOBAL ---------- */
+
+html,
+body {
+  background: var(--theme-background) !important;
+  color: var(--theme-text) !important;
+}
+
+/* ---------- HEADER ---------- */
+
+.header {
+  background: var(--theme-background) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* ---------- TEXT ---------- */
+
+p,
+li {
+  color: var(--theme-text);
+}
+
+small {
+  color: var(--theme-muted);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  color: var(--theme-text);
+}
+
+/* ---------- CARDS / PANELS ---------- */
+
+.card,
+.panel,
+.result,
+.score,
+.feedback,
+.sim,
+.notice,
+.form,
+.question {
+  background: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+  box-shadow: var(--theme-shadow);
+}
+
+/* ---------- SECONDARY SURFACES ---------- */
+
+.action,
+.choices button,
+.pager button,
+.flow span,
+.password-strength,
+.password-requirements {
+  background: var(--theme-surface-alt) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* ---------- INPUTS ---------- */
+
+input,
+textarea,
+select,
+.large,
+.row input,
+.form input,
+.form textarea,
+.form select {
+  background: var(--theme-input) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.button.secondary,
+.auth-nav-signout,
+.auth-signout,
+.auth-switch-button {
+  background: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+.button.secondary:hover,
+.auth-nav-signout:hover,
+.auth-signout:hover,
+.auth-switch-button:hover {
+  background: var(--theme-hover) !important;
+}
+
+/* ---------- NAVIGATION ---------- */
+
+.main-nav .nav-link,
+.main-nav .auth-hub {
+  background: var(--theme-surface) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-border) !important;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .auth-hub:hover {
+  background: var(--theme-hover) !important;
+}
+
+/* ---------- EXPLANATIONS ---------- */
+
+.explain,
+.steps {
+  border-color: var(--theme-border);
+}
+
+.explain div,
+.knowledge-article-content {
+  color: var(--theme-text);
+}
+
+/* ---------- KNOWLEDGE ---------- */
+
+.knowledge-page {
+  background: var(--theme-background) !important;
+}
+
+.knowledge-intro p,
+.knowledge-article-content p,
+.knowledge-article-content li {
+  color: var(--theme-text);
+}
+
+/* ---------- THEME-SPECIFIC BODY ---------- */
+
+[data-resolved-theme="dark"] body,
+[data-resolved-theme="midnight"] body,
+[data-resolved-theme="slate"] body {
+  color: var(--theme-text) !important;
+}
+
+[data-resolved-theme="dark"] .dark,
+[data-resolved-theme="midnight"] .dark,
+[data-resolved-theme="slate"] .dark {
+  background: var(--theme-surface) !important;
+}
+
+/* ---------- DARK / MIDNIGHT / SLATE LINKS ---------- */
+
+[data-resolved-theme="dark"] a,
+[data-resolved-theme="midnight"] a,
+[data-resolved-theme="slate"] a {
+  color: inherit;
+}
+
+/* ---------- HIGH CONTRAST ---------- */
+
+[data-resolved-theme="high-contrast"] {
+  --user-accent: #000000 !important;
+  --blue2: #000000 !important;
+}
+
+[data-resolved-theme="high-contrast"] .button.primary,
+[data-resolved-theme="high-contrast"] .auth-login,
+[data-resolved-theme="high-contrast"] .main-nav .auth-login {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+[data-resolved-theme="high-contrast"] .gold,
+[data-resolved-theme="high-contrast"] .team-card-centered .team-title {
+  color: #000000 !important;
+}
+
+/* ---------- LAYOUT ---------- */
+
+[data-layout="compact"] .card {
+  padding: 1rem;
+}
+
+[data-layout="compact"] .section {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
