@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { PublicStats } from "@/components/PublicStats";
 import { Building2, Compass, Link2, LockKeyhole, MessageCircleWarning, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
@@ -29,25 +28,6 @@ const roadmap = [
   { year: "2029", title: "Build Digital Confidence", description: "Move beyond awareness and help people develop the practical skills to identify, question, verify and respond to digital threats.", goals: ["Expand scenario-based cybersecurity education.", "Introduce more interactive learning and simulations.", "Help young people develop safer digital habits.", "Support organisations in strengthening cybersecurity awareness."], outcome: "Move people from knowing about cyber threats to knowing how to respond to them." },
   { year: "2030", title: "Scale the Mission", description: "Build a growing ecosystem for practical cybersecurity education and awareness, extending the mission from Nigeria toward a wider African reach.", goals: ["Expand our reach across Africa.", "Strengthen educational and community partnerships.", "Scale practical cybersecurity education and accessible resources.", "Use real-world experience and data to continuously improve our programmes."], outcome: "Help build a safer, more digitally confident Africa." },
 ];
-
-const roadmapStyle: Record<string, CSSProperties> = {
-  section: { background: "#0b3d5c", color: "#fff", padding: "72px 24px" },
-  inner: { maxWidth: "1180px", margin: "0 auto" },
-  header: { display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: "60px", alignItems: "end", marginBottom: "42px" },
-  period: { fontSize: "clamp(3rem, 7vw, 6.5rem)", lineHeight: .9, letterSpacing: "-.07em", fontWeight: 900, margin: "0 0 18px" },
-  title: { fontSize: "clamp(2.2rem, 4vw, 4rem)", lineHeight: 1, letterSpacing: "-.055em", margin: 0 },
-  muted: { color: "#c7dbe6" },
-  progress: { display: "flex", gap: "18px", alignItems: "center", flexWrap: "wrap", padding: "16px 0 28px", borderBottom: "1px solid rgba(255,255,255,.18)", color: "#f4b400", fontSize: ".68rem", letterSpacing: ".13em", fontWeight: 900 },
-  item: { display: "grid", gridTemplateColumns: "110px 1fr", gap: "24px" },
-  year: { color: "#f4b400", fontWeight: 900, fontSize: "1.1rem", paddingTop: "28px" },
-  card: { padding: "28px 0 38px", borderBottom: "1px solid rgba(255,255,255,.14)" },
-  h3: { margin: 0, fontSize: "clamp(1.4rem, 2.4vw, 2.2rem)", textTransform: "uppercase", letterSpacing: "-.035em" },
-  outcome: { marginTop: "20px", padding: "15px 17px", borderLeft: "3px solid #f4b400", background: "rgba(255,255,255,.06)", display: "grid", gap: "5px" },
-  small: { color: "#f4b400", fontSize: ".63rem", letterSpacing: ".14em", fontWeight: 900 },
-  vision: { marginTop: "55px", textAlign: "center", paddingTop: "25px" },
-  visionTitle: { fontSize: "clamp(2rem, 4vw, 3.7rem)", lineHeight: 1.04, letterSpacing: "-.055em", maxWidth: "900px", margin: "0 auto 14px" },
-  visionRule: { color: "#f4b400", fontSize: "clamp(2rem, 5vw, 4.5rem)", fontWeight: 900, letterSpacing: "-.06em", lineHeight: 1 },
-};
 
 export default function Home() {
   return (
@@ -81,19 +61,55 @@ export default function Home() {
       </section>
       <PublicStats />
 
-      <section style={roadmapStyle.section} aria-labelledby="roadmap-heading">
-        <div style={roadmapStyle.inner}>
-          <div style={roadmapStyle.header}>
-            <div><div className="eyebrow" style={{color:"#8fc4d8"}}>OUR ROADMAP</div><div style={roadmapStyle.period}>2027—2030</div><h2 id="roadmap-heading" style={roadmapStyle.title}>Building a safer, more digitally confident Africa.</h2></div>
-            <p style={roadmapStyle.muted}>Our journey is bigger than telling people that cyber threats exist. We aim to give people the knowledge, practical skills and confidence to recognize risks, make safer decisions and respond when things go wrong.</p>
-          </div>
-          <div style={roadmapStyle.progress}><span>FOUNDATION</span><span>→</span><span>EXPANSION</span><span>→</span><span>CAPABILITY</span><span>→</span><span>SCALE</span></div>
-          <div>{roadmap.map((item) => <article key={item.year} style={roadmapStyle.item}><div style={roadmapStyle.year}>{item.year}</div><div style={roadmapStyle.card}><h3 style={roadmapStyle.h3}>{item.title}</h3><p style={roadmapStyle.muted}>{item.description}</p><ul style={{paddingLeft:"1.1rem",color:"#e8f2f6",display:"grid",gap:"7px"}}>{item.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul><div style={roadmapStyle.outcome}><small style={roadmapStyle.small}>OUR GOAL</small><strong>{item.outcome}</strong></div></div></article>)}</div>
-          <div style={roadmapStyle.vision}><div className="eyebrow gold">THE FUTURE WE ARE BUILDING</div><h3 style={roadmapStyle.visionTitle}>Cybersecurity education should not be a privilege reserved for experts.</h3><p style={roadmapStyle.muted}>It should be understandable, practical and accessible to everyone.</p><div style={roadmapStyle.visionRule}>VERIFY BEFORE YOU TRUST</div><span style={{display:"block",color:"#9fbfcd",fontSize:".8rem",marginTop:"12px"}}>Building the knowledge to stay safer in a connected world.</span></div>
+      <section aria-labelledby="roadmap-heading" style={{background:"#080b09",color:"#f5f3ed",padding:"64px 20px",borderTop:"1px solid #1c211e",borderBottom:"1px solid #1c211e"}}>
+        <div style={{maxWidth:"980px",margin:"0 auto"}}>
+          <details>
+            <summary style={{listStyle:"none",cursor:"pointer",display:"grid",gridTemplateColumns:"1fr auto",gap:"24px",alignItems:"center",padding:"8px 0"}}>
+              <div>
+                <div className="eyebrow" style={{color:"#f4b400",marginBottom:"12px"}}>OUR ROADMAP</div>
+                <div style={{fontSize:"clamp(3.1rem,12vw,7rem)",fontWeight:900,lineHeight:.82,letterSpacing:"-.075em",color:"#f5f3ed"}}>2027—2030</div>
+                <h2 id="roadmap-heading" style={{fontSize:"clamp(1.55rem,4vw,2.8rem)",lineHeight:1.05,letterSpacing:"-.045em",margin:"24px 0 0",color:"#f5f3ed"}}>Building a safer, more digitally confident Africa.</h2>
+              </div>
+              <div style={{border:"1px solid #f4b400",borderRadius:"999px",padding:"13px 20px",color:"#f4b400",fontSize:".72rem",fontWeight:900,letterSpacing:".12em",whiteSpace:"nowrap"}}>VIEW ROADMAP ↓</div>
+            </summary>
+
+            <div style={{marginTop:"48px",paddingTop:"38px",borderTop:"1px solid #292f2b"}}>
+              <p style={{maxWidth:"760px",fontSize:"clamp(1rem,2.4vw,1.25rem)",lineHeight:1.7,color:"#c9d0cc",margin:"0 0 42px"}}>Our journey is bigger than telling people that cyber threats exist. We aim to give people the knowledge, practical skills and confidence to recognize risks, make safer decisions and respond when things go wrong.</p>
+
+              <div style={{display:"flex",flexWrap:"wrap",gap:"10px",marginBottom:"20px",color:"#f4b400",fontSize:".7rem",letterSpacing:".12em",fontWeight:900}}>
+                <span>FOUNDATION</span><span aria-hidden="true">→</span><span>EXPANSION</span><span aria-hidden="true">→</span><span>CAPABILITY</span><span aria-hidden="true">→</span><span>SCALE</span>
+              </div>
+
+              <div style={{display:"grid",gap:"0"}}>
+                {roadmap.map((item) => (
+                  <article key={item.year} style={{display:"grid",gridTemplateColumns:"minmax(72px,120px) 1fr",gap:"24px",padding:"34px 0",borderTop:"1px solid #292f2b"}}>
+                    <div style={{color:"#f4b400",fontSize:"1.15rem",fontWeight:900,paddingTop:"3px"}}>{item.year}</div>
+                    <div>
+                      <h3 style={{margin:"0 0 14px",fontSize:"clamp(1.35rem,3.2vw,2.2rem)",lineHeight:1.05,letterSpacing:"-.04em",textTransform:"uppercase",color:"#f5f3ed"}}>{item.title}</h3>
+                      <p style={{margin:"0 0 18px",fontSize:"1rem",lineHeight:1.7,color:"#c9d0cc"}}>{item.description}</p>
+                      <ul style={{margin:"0",paddingLeft:"1.1rem",display:"grid",gap:"8px",fontSize:".95rem",lineHeight:1.55,color:"#e2e6e3"}}>{item.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul>
+                      <div style={{marginTop:"22px",padding:"16px 18px",borderLeft:"3px solid #f4b400",background:"#101512"}}>
+                        <div style={{color:"#f4b400",fontSize:".65rem",letterSpacing:".14em",fontWeight:900,marginBottom:"7px"}}>OUR GOAL</div>
+                        <strong style={{display:"block",fontSize:"1rem",lineHeight:1.5,color:"#f5f3ed"}}>{item.outcome}</strong>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div style={{textAlign:"center",padding:"54px 0 18px",borderTop:"1px solid #292f2b",marginTop:"8px"}}>
+                <div className="eyebrow" style={{color:"#f4b400"}}>THE FUTURE WE ARE BUILDING</div>
+                <h3 style={{maxWidth:"760px",margin:"18px auto 14px",fontSize:"clamp(1.8rem,4.5vw,3.4rem)",lineHeight:1.05,letterSpacing:"-.055em",color:"#f5f3ed"}}>Cybersecurity education should not be a privilege reserved for experts.</h3>
+                <p style={{color:"#c9d0cc",fontSize:"1rem",lineHeight:1.6}}>It should be understandable, practical and accessible to everyone.</p>
+                <div style={{marginTop:"28px",fontSize:"clamp(1.55rem,5vw,3.6rem)",fontWeight:900,lineHeight:1,letterSpacing:"-.06em",color:"#f4b400"}}>VERIFY BEFORE YOU TRUST</div>
+                <p style={{color:"#8f9b94",fontSize:".82rem",marginTop:"12px"}}>Building the knowledge to stay safer in a connected world.</p>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
-      <section className="dark"><div><div className="eyebrow gold">THE RULE</div><h2>Urgency is not proof.</h2><p>When money, passwords, codes, recovery phrases or access are involved, slow down and verify through a trusted channel.</p></div><div className="rule">VERIFY<br />BEFORE<br />YOU TRUST.</div></section>
+      <section className="dark" style={{borderTop:"6px solid #080b09",background:"#101311"}}><div><div className="eyebrow gold">THE RULE</div><h2>Urgency is not proof.</h2><p>When money, passwords, codes, recovery phrases or access are involved, slow down and verify through a trusted channel.</p></div><div className="rule">VERIFY<br />BEFORE<br />YOU TRUST.</div></section>
     </main>
   );
 }
