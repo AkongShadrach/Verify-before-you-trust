@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { PublicStats } from "@/components/PublicStats";
 import { Building2, Compass, Link2, LockKeyhole, MessageCircleWarning, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
@@ -29,7 +30,7 @@ const roadmap = [
   { year: "2030", title: "Scale the Mission", description: "Build a growing ecosystem for practical cybersecurity education and awareness, extending the mission from Nigeria toward a wider African reach.", goals: ["Expand our reach across Africa.", "Strengthen educational and community partnerships.", "Scale practical cybersecurity education and accessible resources.", "Use real-world experience and data to continuously improve our programmes."], outcome: "Help build a safer, more digitally confident Africa." },
 ];
 
-const roadmapStyle = {
+const roadmapStyle: Record<string, CSSProperties> = {
   section: { background: "#0b3d5c", color: "#fff", padding: "72px 24px" },
   inner: { maxWidth: "1180px", margin: "0 auto" },
   header: { display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: "60px", alignItems: "end", marginBottom: "42px" },
