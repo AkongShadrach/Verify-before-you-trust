@@ -87,7 +87,7 @@ export default function Home() {
                     <div>
                       <h3 style={{margin:"0 0 14px",fontSize:"clamp(1.35rem,3.2vw,2.2rem)",lineHeight:1.05,letterSpacing:"-.04em",textTransform:"uppercase",color:"#f5f3ed"}}>{item.title}</h3>
                       <p style={{margin:"0 0 18px",fontSize:"1rem",lineHeight:1.7,color:"#c9d0cc"}}>{item.description}</p>
-                      <ul style={{margin:"0",paddingLeft:"1.1rem",display:"grid",gap:"8px",fontSize:".95rem",lineHeight:1.55,color:"#e2e6e3"}}>{item.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul>
+                      <ul style={{margin:"0",paddingLeft:"1.25rem",display:"grid",gap:"8px",fontSize:".95rem",lineHeight:1.55,fontWeight:500,color:"#ffffff"}}>{item.goals.map((goal) => <li key={goal} style={{color:"#ffffff"}}><span style={{color:"#ffffff"}}>{goal}</span></li>)}</ul>
                       <div style={{marginTop:"22px",padding:"16px 18px",borderLeft:"3px solid #f4b400",background:"#101512"}}>
                         <div style={{color:"#f4b400",fontSize:".65rem",letterSpacing:".14em",fontWeight:900,marginBottom:"7px"}}>OUR GOAL</div>
                         <strong style={{display:"block",fontSize:"1rem",lineHeight:1.5,color:"#f5f3ed"}}>{item.outcome}</strong>
