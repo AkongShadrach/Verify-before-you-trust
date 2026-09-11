@@ -10,6 +10,11 @@ import SecurityHubProfileAvatarSync from "@/components/SecurityHubProfileAvatarS
 export const metadata = {
   title: "Verify Before You Trust",
   description: "Cybersecurity Awareness, Guidance & Response",
+  icons: {
+    icon: "/logo-icon.png",
+    shortcut: "/logo-icon.png",
+    apple: "/logo-icon.png",
+  },
 };
 
 export default function Layout({
