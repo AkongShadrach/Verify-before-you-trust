@@ -70,12 +70,33 @@ export default function PracticalSkillLessonLinks() {
       targetCard.innerHTML = "";
 
       const heading = document.createElement("strong");
-      heading.textContent = "Skills to strengthen";
       heading.style.display = "flex";
       heading.style.alignItems = "center";
       heading.style.gap = "0.5rem";
       heading.style.color = "var(--blue2)";
       heading.style.fontSize = "1.35rem";
+
+      // Restore the Lucide-style ShieldCheck icon that was used on the original card.
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("width", "28");
+      icon.setAttribute("height", "28");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("fill", "none");
+      icon.setAttribute("stroke", "currentColor");
+      icon.setAttribute("stroke-width", "2");
+      icon.setAttribute("stroke-linecap", "round");
+      icon.setAttribute("stroke-linejoin", "round");
+      icon.setAttribute("aria-hidden", "true");
+      icon.style.flexShrink = "0";
+
+      const shieldPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      shieldPath.setAttribute("d", "M20 13c0 5-3.5 7.5-8 8.5C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 7-3 2.5 1.8 5 3 7 3a1 1 0 0 1 1 1z");
+      const checkPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      checkPath.setAttribute("d", "m9 12 2 2 4-4");
+      icon.append(shieldPath, checkPath);
+
+      heading.append(icon);
+      heading.append(document.createTextNode("Skills to strengthen"));
       targetCard.appendChild(heading);
 
       const intro = document.createElement("p");
