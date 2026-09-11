@@ -26,6 +26,10 @@ export default function Layout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="64x64" />
+        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
+      </head>
       <body>
         <SecurityHubPreferencesSync />
         <SecurityAuthActivityTracker />
