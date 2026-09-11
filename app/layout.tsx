@@ -11,8 +11,11 @@ export const metadata = {
   title: "Verify Before You Trust",
   description: "Cybersecurity Awareness, Guidance & Response",
   icons: {
-    icon: "/logo-icon.png",
-    shortcut: "/logo-icon.png",
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/logo-icon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/logo-icon.png",
   },
 };
