@@ -48,7 +48,10 @@ export default function PracticalSkillLessonLinks() {
 
     const enhance = () => {
       const cards = Array.from(document.querySelectorAll<HTMLElement>(".card"));
-      const practiceCard = cards.find((card) => card.textContent?.includes("Practice next"));
+      const practiceCard = cards.find((card) => {
+        const text = card.textContent ?? "";
+        return text.includes("Practice next") || text.includes("Areas to strengthen");
+      });
       if (!practiceCard) return;
 
       const priorityItems = Array.from(practiceCard.querySelectorAll<HTMLLIElement>("li"))
@@ -56,8 +59,7 @@ export default function PracticalSkillLessonLinks() {
         .filter(Boolean);
       if (!priorityItems.length) return;
 
-      // Reuse the existing final skills card. It now mirrors the exact
-      // category results above instead of using a separate skill taxonomy.
+      // Reuse the existing final skills card so the visual position stays the same.
       const existingSkillsCard = cards.find((card) => card.textContent?.includes("Skills to strengthen"));
       const targetCard = existingSkillsCard ?? practiceCard;
 
@@ -65,7 +67,6 @@ export default function PracticalSkillLessonLinks() {
       targetCard.dataset.practicalStrengthsReady = "true";
       targetCard.style.display = "block";
       targetCard.style.padding = "1.5rem";
-
       targetCard.innerHTML = "";
 
       const heading = document.createElement("strong");
@@ -91,7 +92,6 @@ export default function PracticalSkillLessonLinks() {
 
       priorityItems.forEach((title) => {
         const item = document.createElement("div");
-
         const name = document.createElement("strong");
         name.textContent = title;
         name.style.display = "block";
@@ -123,7 +123,6 @@ export default function PracticalSkillLessonLinks() {
         } else {
           item.append(name, note);
         }
-
         list.appendChild(item);
       });
 
