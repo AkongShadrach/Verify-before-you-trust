@@ -6,10 +6,14 @@ import { Analytics } from "@vercel/analytics/next";
 import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync";
 import SecurityAuthActivityTracker from "@/components/SecurityAuthActivityTracker";
 import SecurityHubProfileAvatarSync from "@/components/SecurityHubProfileAvatarSync";
+import icon from "./icon.png";
 
 export const metadata = {
-  title: "VERIFY BEFORE YOU TRUST",
+  title: "Verify Before You Trust",
   description: "Cybersecurity Awareness, Guidance & Response",
+  icons: {
+    icon: icon.src,
+  },
 };
 
 export default function Layout({
