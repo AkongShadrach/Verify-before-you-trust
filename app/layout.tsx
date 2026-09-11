@@ -12,8 +12,7 @@ export const metadata = {
   description: "Cybersecurity Awareness, Guidance & Response",
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/logo-icon.png", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "64x64" },
     ],
     shortcut: "/favicon.svg",
     apple: "/logo-icon.png",
