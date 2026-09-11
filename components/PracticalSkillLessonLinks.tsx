@@ -3,57 +3,57 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const skillLessons: Record<string, string> = {
-  "Personal Data Protection": "/knowledge/privacy-settings-explained",
-  "Credential Protection": "/knowledge/password-security-explained",
-  "Safe Recovery": "/knowledge/account-recovery-explained",
-  "Crypto Wallet Safety": "/knowledge/crypto-recovery-phrase",
-  "Transaction Verification": "/knowledge/verify-before-paying",
-};
-
 export default function PracticalSkillLessonLinks() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (pathname !== "/security-hub/practical") return;
 
-    const enhance = () => {
-      const headings = Array.from(document.querySelectorAll<HTMLElement>("strong, h2, h3, p"));
+    const reconcilePracticeAreas = () => {
+      const cards = Array.from(document.querySelectorAll<HTMLElement>(".card"));
 
-      headings.forEach((heading) => {
-        const title = heading.textContent?.trim();
-        if (!title || !skillLessons[title]) return;
+      // The detailed skill scores use a different taxonomy from the practical
+      // category scores above. To avoid showing two competing definitions of
+      // "what to strengthen", keep the category-based result as the single
+      // source of truth for the user's next focus areas.
+      const skillCard = cards.find((card) =>
+        card.textContent?.includes("Skills to strengthen")
+      );
+      if (skillCard) {
+        skillCard.style.display = "none";
+      }
 
-        const progressContainer = heading.closest(".card") || heading.parentElement?.parentElement;
-        if (!progressContainer || progressContainer.querySelector(`[data-practical-lesson-link="${title}"]`)) return;
+      const practiceCard = cards.find((card) =>
+        card.textContent?.includes("Practice next")
+      );
+      if (!practiceCard) return;
 
-        const href = skillLessons[title];
-        const link = document.createElement("a");
-        link.href = href;
-        link.textContent = `Learn more about ${title} →`;
-        link.setAttribute("aria-label", `Learn more about ${title}`);
-        link.dataset.practicalLessonLink = title;
-        link.style.display = "inline-flex";
-        link.style.marginTop = "0.55rem";
-        link.style.fontSize = "0.92rem";
-        link.style.fontWeight = "800";
-        link.style.color = "#b8860b";
-        link.style.textDecoration = "none";
-        link.style.lineHeight = "1.35";
+      const heading = practiceCard.querySelector("strong");
+      if (heading) {
+        const textNode = Array.from(heading.childNodes).find(
+          (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
+        );
+        if (textNode) {
+          textNode.textContent = " Areas to strengthen";
+        }
+      }
 
-        link.addEventListener("mouseenter", () => {
-          link.style.textDecoration = "underline";
-        });
-        link.addEventListener("mouseleave", () => {
-          link.style.textDecoration = "none";
-        });
-
-        progressContainer.appendChild(link);
-      });
+      if (!practiceCard.querySelector("[data-practical-focus-note]")) {
+        const note = document.createElement("p");
+        note.dataset.practicalFocusNote = "true";
+        note.textContent =
+          "These are the same practical security areas identified above as needing the most attention.";
+        note.style.margin = "0.65rem 0 0";
+        note.style.color = "#5f6f78";
+        note.style.fontSize = "0.92rem";
+        note.style.lineHeight = "1.5";
+        const list = practiceCard.querySelector("ul");
+        practiceCard.insertBefore(note, list || null);
+      }
     };
 
-    enhance();
-    const observer = new MutationObserver(enhance);
+    reconcilePracticeAreas();
+    const observer = new MutationObserver(reconcilePracticeAreas);
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => observer.disconnect();
