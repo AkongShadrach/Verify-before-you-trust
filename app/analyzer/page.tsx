@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Hero, Explain } from "@/components/ui";
 
-type SignalKey = "urgency" | "credential" | "sensitive_info" | "link" | "financial" | "impersonation" | "account_threat" | "payment_pretext" | "emergency_money_request" | "suspicious_offer" | "secrecy";
+type SignalKey = "urgency" | "credential" | "sensitive_info" | "link" | "financial" | "impersonation" | "account_threat" | "payment_pretext" | "emergency_money_request" | "suspicious_offer" | "secrecy" | "third_party_recipient" | "repayment_promise" | "network_limit_excuse" | "bank_transfer_details";
 type Signal = { key: SignalKey; title: string; explanation: string; example: string; action: string; weight: number; evidence: string[] };
 
 const signalInfo: Record<SignalKey, Omit<Signal, "evidence">> = {
@@ -12,16 +12,20 @@ const signalInfo: Record<SignalKey, Omit<Signal, "evidence">> = {
   credential: { key: "credential", title: "Request for authentication secrets", explanation: "The message asks for an OTP, PIN, password, recovery phrase, private key or another secret used to access an account.", example: "A supposed bank agent asks for the OTP sent to your phone.", action: "Never disclose authentication secrets because a message asks for them. Use the organisation's official channel instead.", weight: 40 },
   sensitive_info: { key: "sensitive_info", title: "Request for sensitive personal or financial information", explanation: "The message asks you to send payment-card, BVN, NIN, account or other sensitive information.", example: "A sender asks for your card number to process a refund.", action: "Do not send sensitive financial or identity information through an unsolicited message. Verify independently.", weight: 35 },
   link: { key: "link", title: "Link or external-action request", explanation: "The message directs you to use a link, website or other external action as part of the request.", example: "Your account will be blocked unless you verify through this link.", action: "Do not use the supplied link as your proof of legitimacy. Open the official app or known website yourself.", weight: 15 },
-  financial: { key: "financial", title: "Financial request", explanation: "The message asks you to send money, transfer funds, pay a fee, invest, or provide financial account information.", example: "Please transfer ₦20,000 to this account.", action: "Verify the recipient, amount and reason through an independent trusted channel before paying.", weight: 20 },
+  financial: { key: "financial", title: "Financial request", explanation: "The message asks you to send money, transfer funds, pay a fee, invest, lend money, or provide financial account information.", example: "Please transfer ₦20,000 to this account.", action: "Verify the recipient, amount and reason through an independent trusted channel before paying or lending.", weight: 20 },
   impersonation: { key: "impersonation", title: "Possible impersonation", explanation: "The message invokes a bank, government agency, company, support team, official or trusted person in a way that should be independently verified.", example: "A message claims to be from your bank's security department.", action: "Do not rely on the identity presented in the message. Contact the organisation or person using trusted contact information.", weight: 15 },
   account_threat: { key: "account_threat", title: "Account access threat", explanation: "The message threatens suspension, blocking, closure or loss of access to pressure you into acting.", example: "Your account will be blocked unless you verify immediately.", action: "Check the account directly through the official app or website instead of following the message's instructions.", weight: 25 },
   payment_pretext: { key: "payment_pretext", title: "Refund, prize, delivery or release pretext", explanation: "The message uses a refund, prize, parcel, grant, job or similar story to justify a payment or disclosure of sensitive information.", example: "A sender claims a refund requires your card details or a verification fee.", action: "Verify the underlying transaction independently. A convincing story does not make an information or payment request safe.", weight: 25 },
   emergency_money_request: { key: "emergency_money_request", title: "Personal emergency money request", explanation: "The message directly asks another person for money using an urgent personal problem, medical expense, hospital bill or similar emergency as the reason.", example: "Please help me with ₦120,000 for my hospital bill. I need your help right now.", action: "Do not treat the emergency story as proof of identity. Verify the person's identity and the situation using a trusted channel before sending money.", weight: 25 },
   suspicious_offer: { key: "suspicious_offer", title: "Unusually attractive offer", explanation: "The message promises unusually large financial rewards, guaranteed returns or benefits with little effort or risk.", example: "Invest ₦50,000 and receive ₦250,000 in seven days.", action: "Do not send money based on guaranteed-return promises. Independently verify the organisation and offer.", weight: 25 },
   secrecy: { key: "secrecy", title: "Pressure to keep the request secret", explanation: "The message discourages you from checking with other people or asks you to keep the transaction hidden.", example: "Don't tell anyone until the transfer is complete.", action: "Treat secrecy as a warning sign. A legitimate request should withstand independent verification.", weight: 12 },
+  third_party_recipient: { key: "third_party_recipient", title: "Money requested for a third-party account", explanation: "The message asks you to send money to an account belonging to someone else, another person, or an account that is not clearly controlled by the person making the request. This can be legitimate in some situations, but it is a significant identity and payment-verification warning when combined with an unsolicited request.", example: "Please send the money to this other person's account; I will refund you tomorrow.", action: "Do not send money until you independently confirm both the sender's identity and why the named recipient is different. Use a trusted contact method, not the message itself.", weight: 30 },
+  repayment_promise: { key: "repayment_promise", title: "Promise to refund or pay back later", explanation: "The message asks you to provide money now and promises repayment later, often tomorrow, after a network problem, limit reset, or other temporary obstacle is resolved.", example: "Send it now and I will refund you first thing tomorrow morning.", action: "Treat repayment promises as unverified claims. Do not lend or transfer money solely because the sender promises to return it later.", weight: 20 },
+  network_limit_excuse: { key: "network_limit_excuse", title: "Network or transaction-limit excuse", explanation: "The message gives a network failure, exhausted transaction limit, daily limit, or similar temporary banking obstacle as the reason someone else should send the money for them.", example: "My network is down; send it for me and I will refund you when it comes back.", action: "Verify the person through an independent channel. Do not become the intermediary for a transaction just because the sender claims their network or limit is unavailable.", weight: 20 },
+  bank_transfer_details: { key: "bank_transfer_details", title: "Bank transfer details supplied for payment", explanation: "The message contains a bank account number or banking details in connection with a money request. Account details alone are not proof of a scam, but they become more important evidence when paired with an unusual recipient, repayment promise, urgency, or other financial warning sign.", example: "Send the money to this account number and I will pay you back tomorrow.", action: "Verify the recipient name, account and reason for payment independently before transferring funds.", weight: 8 },
 };
 
-const requestWords = "send|share|provide|give|tell|enter|submit|forward|reply with|text|reveal|disclose|type|input|supply|confirm|verify|validate|update|pay|click|open|visit|use|follow";
+const requestWords = "send|share|provide|give|tell|enter|submit|forward|reply with|text|reveal|disclose|type|input|supply|confirm|verify|validate|update|pay|click|open|visit|use|follow|lend|borrow|refund|return|repay|pay back|send back";
 const secretWords = "otp|one[- ]time password|pin|password|passphrase|recovery phrase|secret key|private key|verification code|security code|authentication code|cvv|cvc";
 const sensitiveWords = "card details?|card number|debit card|credit card|atm card|bvn|nin|account number|bank details?|date of birth|identity number";
 
@@ -45,7 +49,7 @@ function getSignals(text: string): Signal[] {
   const found: Signal[] = [];
   const add = (key: SignalKey, evidence: string[]) => found.push({ ...signalInfo[key], evidence });
 
-  const urgency = matchedEvidence(text, ["\\b(act now|act immediately|respond now|send immediately|send now|urgent|urgently|immediately|hurry|act fast|don't delay|do not delay|right now|as soon as possible|within \\d+\\s*(minute|minutes|hour|hours)|today|within \\d+ days?|final warning|last chance)\\b"]);
+  const urgency = matchedEvidence(text, ["\\b(act now|act immediately|respond now|send immediately|send now|urgent|urgently|immediately|hurry|act fast|don't delay|do not delay|right now|as soon as possible|within \\d+\\s*(minute|minutes|hour|hours)|today|tomorrow(?: morning)?|first thing tomorrow|within \\d+ days?|final warning|last chance)\\b"]);
   if (urgency.length) add("urgency", urgency);
 
   const credential = matchedEvidence(text, ["\\b(otp|one[- ]time password|pin|password|passphrase|recovery phrase|secret key|private key|verification code|security code|authentication code|cvv|cvc)\\b"]);
@@ -57,7 +61,12 @@ function getSignals(text: string): Signal[] {
   const link = matchedEvidence(text, ["https?://[^\\s<>\"']+", "www\\.[^\\s<>\"']+", "\\b(use|click|tap|open|visit|follow|go to|verify|confirm|check|apply|register)\\b.{0,80}\\b(the )?link\\b", "\\blink\\b.{0,80}\\b(verify|confirm|login|log in|sign in|restore|access|update)\\b"]);
   if (link.length) add("link", link);
 
-  const financial = matchedEvidence(text, ["\\b(send|transfer|pay|deposit|wire|forward|invest|fund|top up|top-up|make a payment|make payment|refund)\\b.{0,100}\\b(money|cash|funds|payment|fee|amount|naira|dollar|usd|account|account number|wallet|crypto|cryptocurrency|asset|bitcoin|usdt|eth|btc)\\b", "\\b(payment|transfer|deposit|fee|refund|invoice|bank account|account number|wallet address)\\b.{0,100}\\b(send|pay|transfer|deposit|provide|share|confirm|enter|use|forward|help me with)\\b"]);
+  const financial = matchedEvidence(text, [
+    "\\b(send|transfer|pay|deposit|wire|forward|lend|borrow|give|help me with|help me pay|refund|return|repay|pay back|send back)\\b.{0,100}\\b(?:₦|ngn|naira|\\$|usd|dollar)\\s?[0-9][0-9,]*(?:\\.[0-9]+)?\\b",
+    "\\b(send|transfer|pay|deposit|lend|borrow|give|help me with|help me pay)\\b.{0,100}\\b[0-9]{1,3}(?:,[0-9]{3})+(?:\\.[0-9]+)?\\b",
+    "\\b(send|transfer|pay|deposit|lend|borrow|give|help me with|help me pay|refund|return|repay|pay back|send back)\\b.{0,120}\\b(money|cash|funds|amount|naira|dollar|account|account number|bank|payment|wallet|wallet address|crypto|cryptocurrency|asset|bitcoin|usdt|eth|btc)\\b",
+    "\\b(payment|transfer|deposit|fee|refund|invoice|bank account|account number|wallet address)\\b.{0,100}\\b(send|pay|transfer|deposit|provide|share|confirm|enter|use|forward|help me with|help me pay|lend|borrow)\\b"
+  ]);
   if (financial.length) add("financial", financial);
 
   const emergencyMoney = matchedEvidence(text, ["\\b(help me with|help me pay|please help me|i need your help|can you help me|could you help me|send me|lend me|borrow|i need)\\b.{0,120}(?:₦|ngn|naira|\\$|dollar|money|cash|funds|hospital|medical|surgery|treatment|bill|rent|school fees?|fees?)", "(?:₦|ngn|naira|\\$|dollar)\\s?[0-9][0-9,]*(?:\\.[0-9]+)?\\b.{0,100}\\b(hospital|medical|surgery|treatment|bill|rent|school|fees?|money|help)\\b", "\\b(hospital bill|medical bill|school fees?|rent|medical emergency|emergency)\\b.{0,100}\\b(help|send|pay|money|cash|naira|₦)\\b"]);
@@ -77,6 +86,34 @@ function getSignals(text: string): Signal[] {
 
   const secrecy = matchedEvidence(text, ["\\bdon't tell anyone\\b", "\\bdo not tell anyone\\b", "\\bkeep this secret\\b", "\\bkeep it between us\\b", "\\bdon't call\\b", "\\bdon't contact anyone\\b"]);
   if (secrecy.length) add("secrecy", secrecy);
+
+  const thirdPartyRecipient = matchedEvidence(text, [
+    "\\b(?:to|into|for)\\b.{0,80}\\b(?:someone|some one|somebody|another person|another account|someone else's|somebody else's|third[- ]party)\\b",
+    "\\b(?:someone|some one|somebody|another person|another account|third[- ]party)\\b.{0,80}\\b(?:account|account number|bank)\\b",
+    "\\b(?:this|the)\\s+(?:person's|other person's|another person's)\\s+(?:account|bank account)\\b",
+    "\\b(?:send|transfer|pay)\\b.{0,100}\\b(?:to|into)\\b.{0,80}\\b(?:someone|some one|somebody|another person|another account)\\b"
+  ]);
+  if (thirdPartyRecipient.length && financial.length) add("third_party_recipient", thirdPartyRecipient);
+
+  const repaymentPromise = matchedEvidence(text, [
+    "\\b(?:send|pay|refund|return|repay|pay back|send back|give back)\\b.{0,120}\\b(?:back|tomorrow|morning|later|when my network|once my network|network is back|first thing)\\b",
+    "\\b(?:refund|repay|pay back|send it back|send back|return it|pay you back)\\b",
+    "\\b(?:promise|promising)\\b.{0,100}\\b(?:refund|repay|pay back|send back|return|tomorrow|morning)\\b",
+    "\\b(?:i will|i'll)\\b.{0,80}\\b(?:refund|repay|pay you back|send it back|return it|pay back)\\b"
+  ]);
+  if (repaymentPromise.length && financial.length) add("repayment_promise", repaymentPromise);
+
+  const networkLimitExcuse = matchedEvidence(text, [
+    "\\b(?:my|the)\\s+(?:network|internet|connection)\\b.{0,80}\\b(?:back|returns|comes back|is restored)\\b",
+    "\\b(?:daily|transaction|transfer|account)\\s+limit\\b.{0,80}\\b(?:exhausted|reached|used up|reset|resets|tomorrow|24 hours)\\b",
+    "\\b(?:exhausted|reached|used up)\\b.{0,60}\\b(?:limit|daily limit|transaction limit|transfer limit)\\b",
+    "\\b(?:limit|daily limit|transaction limit|transfer limit)\\b.{0,60}\\b(?:reset|resets|24 hours|tomorrow)\\b",
+    "\\b(?:when|once|after)\\b.{0,40}\\b(?:my network|the network|my limit|the limit)\\b.{0,60}\\b(?:back|reset|resets|tomorrow)\\b"
+  ]);
+  if (networkLimitExcuse.length && financial.length) add("network_limit_excuse", networkLimitExcuse);
+
+  const bankTransferDetails = matchedEvidence(text, ["\\b\\d{10}\\b", "\\b(?:account number|bank account|bank details?)\\b", "\\b(?:bank|account)\\b"]);
+  if (bankTransferDetails.length && financial.length) add("bank_transfer_details", bankTransferDetails);
 
   return found;
 }
@@ -99,10 +136,24 @@ function getRiskScore(signals: Signal[]): number {
   if (keys.has("emergency_money_request") && keys.has("urgency")) score += 10;
   if (keys.has("emergency_money_request") && keys.has("financial")) score += 10;
 
+  // New Nigerian/African social-engineering combinations.
+  if (keys.has("third_party_recipient") && keys.has("financial")) score += 20;
+  if (keys.has("third_party_recipient") && keys.has("repayment_promise")) score += 15;
+  if (keys.has("third_party_recipient") && keys.has("network_limit_excuse")) score += 15;
+  if (keys.has("repayment_promise") && keys.has("network_limit_excuse")) score += 15;
+  if (keys.has("bank_transfer_details") && keys.has("third_party_recipient")) score += 10;
+  if (keys.has("bank_transfer_details") && keys.has("repayment_promise")) score += 8;
+  if (keys.has("urgency") && keys.has("repayment_promise")) score += 8;
+
   if (keys.has("credential") && (keys.has("financial") || keys.has("link") || keys.has("impersonation"))) score = Math.max(score, 80);
   if (keys.has("sensitive_info") && (keys.has("financial") || keys.has("payment_pretext") || keys.has("link"))) score = Math.max(score, 80);
   if (keys.has("account_threat") && keys.has("link") && keys.has("urgency")) score = Math.max(score, 75);
   if (keys.has("payment_pretext") && keys.has("financial") && keys.has("impersonation")) score = Math.max(score, 75);
+
+  // A third-party recipient + repayment promise + temporary obstacle is a strong
+  // money-transfer social-engineering pattern, even when no impersonation word is present.
+  if (keys.has("third_party_recipient") && keys.has("repayment_promise") && keys.has("network_limit_excuse")) score = Math.max(score, 82);
+  if (keys.has("third_party_recipient") && keys.has("repayment_promise") && keys.has("financial")) score = Math.max(score, 78);
 
   return Math.min(98, score);
 }
@@ -115,18 +166,20 @@ function getRiskDetails(score: number) {
 
 function getConfidence(signals: Signal[], score: number): number {
   if (!signals.length) return 35;
-  const strong = signals.filter((s) => ["credential", "sensitive_info", "account_threat", "payment_pretext", "emergency_money_request"].includes(s.key)).length;
+  const strong = signals.filter((s) => ["credential", "sensitive_info", "account_threat", "payment_pretext", "emergency_money_request", "third_party_recipient", "repayment_promise", "network_limit_excuse"].includes(s.key)).length;
   return Math.min(97, Math.max(55, 52 + signals.length * 6 + strong * 8 + (score >= 70 ? 8 : 0)));
 }
 
 function getNextSteps(signals: Signal[]) {
-  const hasFinancial = signals.some((s) => ["financial", "sensitive_info", "payment_pretext", "emergency_money_request"].includes(s.key));
+  const hasFinancial = signals.some((s) => ["financial", "sensitive_info", "payment_pretext", "emergency_money_request", "third_party_recipient", "repayment_promise", "network_limit_excuse"].includes(s.key));
   const hasCredential = signals.some((s) => s.key === "credential");
   const hasLink = signals.some((s) => s.key === "link");
+  const hasThirdParty = signals.some((s) => s.key === "third_party_recipient");
   const steps = [{ title: "Do not act yet", description: "Pause before clicking, replying, paying, downloading or providing information.", href: "#recommended-action" }];
+  if (hasThirdParty) steps.push({ title: "Verify the recipient independently", description: "Do not send money to a different person's account simply because the sender supplied the account details. Confirm the sender and the recipient relationship through a trusted channel.", href: "#recommended-action" });
   if (hasLink) steps.push({ title: "Check the link separately", description: "Use the dedicated link checker rather than trusting the link supplied in the message.", href: "/link-checker" });
   if (hasCredential) steps.push({ title: "Protect your account", description: "If you already disclosed a credential or code, move to the recovery guidance immediately.", href: "/emergency" });
-  if (hasFinancial) steps.push({ title: "Verify the person and request", description: "Confirm the sender's identity and the reason for the payment using a trusted channel before sending money.", href: "/emergency" });
+  if (hasFinancial) steps.push({ title: "Verify the person and request", description: "Confirm the sender's identity, recipient, amount and reason for the payment using a trusted channel before sending money.", href: "/emergency" });
   steps.push({ title: "Check your security", description: "Use the Security Health Check to identify weaknesses that may make future scams more damaging.", href: "/assessment" });
   return steps.slice(0, 4);
 }
@@ -178,9 +231,9 @@ export default function Analyzer() {
         <div style={{ textAlign: "center", marginBottom: "1.75rem" }}><small>VERIFICATION RESULT</small><div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1rem", flexWrap: "wrap", margin: "1rem 0" }}><span className={`risk ${risk.className}`}>{risk.label}</span><strong style={{ fontSize: "1.25rem" }}>Risk Score: {riskScore}/100</strong></div><h2>{risk.title}</h2><p>{risk.description}</p><div style={{ marginTop: "1rem", padding: "0.9rem", borderRadius: "0.75rem", background: "rgba(15, 23, 42, 0.04)" }}><strong>Verification confidence: {confidence}%</strong><p style={{ marginBottom: 0 }}>This confidence describes how strongly the supplied text matched the analyzer's warning patterns. It is not a guarantee that the sender is genuine or fraudulent.</p></div></div>
         <div className="section-heading"><small>WHY WE THINK THIS</small><h2>Warning signs detected</h2></div>
         {signals.length === 0 ? <div className="callout"><strong>No obvious warning signs were detected.</strong><p>This does not prove that the message is safe. The analyzer uses a defined set of warning-pattern checks and cannot determine the identity or intentions of the sender with certainty.</p></div> : <div className="grid">{signals.map((signal, index) => <article className="card" key={signal.key}><small>WARNING SIGN {index + 1}</small><h3>{signal.title}</h3><p>{signal.explanation}</p><p><strong>Detected evidence:</strong> {signal.evidence.length ? signal.evidence.map((item, i) => <span key={i}>{i > 0 ? "; " : ""}{item}</span>) : "Pattern matched"}</p><Explain term="Why does this matter?"><p>Attackers can combine familiar stories, urgency, money requests and other pressure tactics to make a person act before verifying. Recognising the pattern gives you an opportunity to stop and check independently.</p><strong>Simple example</strong><p>{signal.example}</p><strong>What should you do?</strong><p>{signal.action}</p></Explain></article>)}</div>}
-        <section style={{ marginTop: "2rem" }}><div className="section-heading"><small>EVIDENCE & LIMITATIONS</small><h2>What we could and could not verify</h2></div><div className="callout"><strong>What we detected</strong><p>{signals.length > 0 ? `The text matched ${signals.length} warning-pattern ${signals.length === 1 ? "category" : "categories"}: ${signals.map((s) => s.title).join(", ")}.` : "The text did not match the warning-pattern categories currently checked by this analyzer."}</p></div><Explain term="What could not be verified?"><p>This analyzer cannot establish who actually sent the message, whether the sender controls the claimed identity, whether an emergency is genuine, or whether a payment recipient is the intended person.</p><p>It cannot guarantee that a message is safe simply because it contains few or no obvious warning signs.</p></Explain><Explain term="Why does this matter?"><p>A legitimate person can ask for emergency help. A scammer can use the same story. The analyzer therefore identifies risk patterns and recommends verification rather than declaring every emergency request fraudulent.</p></Explain></section>
+        <section style={{ marginTop: "2rem" }}><div className="section-heading"><small>EVIDENCE & LIMITATIONS</small><h2>What we could and could not verify</h2></div><div className="callout"><strong>What we detected</strong><p>{signals.length > 0 ? `The text matched ${signals.length} warning-pattern ${signals.length === 1 ? "category" : "categories"}: ${signals.map((s) => s.title).join(", ")}.` : "The text did not match the warning-pattern categories currently checked by this analyzer."}</p></div><Explain term="What could not be verified?"><p>This analyzer cannot establish who actually sent the message, whether the sender controls the claimed identity, whether an emergency is genuine, or whether a payment recipient is the intended person.</p><p>It cannot guarantee that a message is safe simply because it contains few or no obvious warning signs.</p></Explain><Explain term="Why does this matter?"><p>A legitimate person can ask for emergency help or ask you to pay a third party. A scammer can use the same story. The analyzer therefore identifies risk patterns and recommends independent verification rather than declaring every such request fraudulent.</p></Explain></section>
         <section id="recommended-action" style={{ marginTop: "2rem" }}><div className="section-heading"><small>WHAT YOU SHOULD DO NEXT</small><h2>Do not let the message make the decision for you.</h2></div><div className="callout"><strong>Recommended immediate action</strong><p>Do not click, reply, send money, provide credentials, download files or follow instructions from the message until you have independently verified the request.</p></div><div className="grid">{nextSteps.map((step) => <article className="card" key={step.title}><h3>{step.title}</h3><p>{step.description}</p><Link href={step.href} className="button secondary">Continue →</Link></article>)}</div></section>
-        <Explain term="How do I independently verify?"><p>Independently verify means checking the claim using a trusted source that you did not receive from the suspicious message.</p><p>For an emergency money request, call the person on a number you already trust or verify them through another trusted contact. Do not rely only on the number or account details supplied in the message.</p></Explain>
+        <Explain term="How do I independently verify?"><p>Independently verify means checking the claim using a trusted source that you did not receive from the suspicious message.</p><p>For a money request, call the person on a number you already trust or verify them through another trusted contact. If the message gives a different person's bank account, independently confirm why that recipient is being used and confirm the recipient details before transferring any money.</p></Explain>
         <div className="callout"><strong>Important limitation</strong><p>This analyzer is a decision-support tool, not a guarantee that a message is safe or fraudulent. A sophisticated scam may contain few obvious warning signs, while a legitimate message may contain language that looks suspicious.</p></div>
         <div className="callout"><strong>VERIFY BEFORE YOU TRUST.</strong><p>A familiar name, emotional story, convincing screenshot or urgent request is not proof that something is legitimate. When money, credentials, identity, sensitive information or an irreversible action is involved, slow down and verify before acting.</p></div>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1.5rem" }}><button type="button" className="button primary" onClick={clearAnalyzer}>Analyze another message →</button></div>
