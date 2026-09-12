@@ -11,9 +11,6 @@ export const metadata = {
   metadataBase: new URL("https://verifybeforeyoutrust.com"),
   title: "Verify Before You Trust",
   description: "Cybersecurity Awareness, Guidance & Response",
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
