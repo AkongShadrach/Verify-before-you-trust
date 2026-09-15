@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-type JsonItem = string | Record<string, unknown>;
+type JsonItem = string | Record<string, any>;
 type Incident = {
   id: string; slug: string; title: string; summary: string; subtitle: string | null; country: string; category: string;
   severity: string; status: string; date_reported: string | null; incident_date_label: string | null; case_intro: string | null;
@@ -17,7 +17,7 @@ type Incident = {
 };
 
 const strings = (items: JsonItem[] = []) => items.filter((x): x is string => typeof x === "string");
-const objects = (items: JsonItem[] = []) => items.filter((x): x is Record<string, unknown> => typeof x === "object" && x !== null);
+const objects = (items: JsonItem[] = []) => items.filter((x): x is Record<string, any> => typeof x === "object" && x !== null);
 const label = (x: JsonItem) => typeof x === "string" ? x : String(x.label ?? "");
 
 export default async function IncidentDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -32,7 +32,7 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
   const learning = objects(incident.related_learning);
   const victims = objects(incident.victim_actions);
   const unknowns = objects(incident.unknowns);
-  const emergency = typeof incident.emergency_steps === "object" && !Array.isArray(incident.emergency_steps) ? incident.emergency_steps as Record<string, unknown> : {};
+  const emergency = typeof incident.emergency_steps === "object" && !Array.isArray(incident.emergency_steps) ? incident.emergency_steps as Record<string, any> : {};
   const chain = incident.attack_chain.map(label);
   const incidentDate = incident.incident_date_label || "Date not available";
   const emergencyLabels = ["stop", "secure", "verify", "report"];
