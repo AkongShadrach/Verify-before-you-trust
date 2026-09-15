@@ -99,20 +99,30 @@ export default function IncidentsPage() {
       </section>
 
       <section className="section" style={{ paddingTop: "10px" }}>
-        <div className="card" style={{ background: "#080b09", color: "#ffffff", border: "1px solid #292f2b", borderTop: "4px solid #f4b400" }}>
+        <div
+          className="incident-facts-banner"
+          style={{
+            background: "#080b09",
+            color: "#f5f3ed",
+            border: "1px solid #292f2b",
+            borderTop: "4px solid #f4b400",
+            borderRadius: "16px",
+            padding: "30px",
+            boxSizing: "border-box",
+          }}
+        >
           <div className="eyebrow" style={{ color: "#f4b400" }}>READ INCIDENTS DIFFERENTLY</div>
-          <h2 style={{ color: "#ffffff", marginTop: "10px", fontSize: "clamp(2rem, 5vw, 3.2rem)", lineHeight: 1.02 }}>
-            <span style={{ color: "#f4b400" }}>Facts first.</span> Hypotheses second.
+          <h2 style={{ marginTop: "10px", color: "#f4b400", fontSize: "clamp(2rem, 5vw, 3.2rem)", lineHeight: 1.02 }}>
+            Facts first. <span style={{ color: "#ffffff" }}>Hypotheses second.</span>
           </h2>
-          <p style={{ color: "#ffffff", maxWidth: "760px", lineHeight: 1.7 }}>
+          <p style={{ color: "#f5f3ed", maxWidth: "760px", lineHeight: 1.7 }}>
             A good incident report tells you what is known, what was reported, what is suspected and what remains unknown.
             That is how we turn real events into reliable cybersecurity education.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "20px" }}>
-            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>CONFIRMED</span>
-            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>REPORTED</span>
-            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>HYPOTHESIS</span>
-            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>UNKNOWN</span>
+            {['CONFIRMED', 'REPORTED', 'HYPOTHESIS', 'UNKNOWN'].map((label) => (
+              <span key={label} style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>{label}</span>
+            ))}
           </div>
         </div>
       </section>
