@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync";
 import SecurityAuthActivityTracker from "@/components/SecurityAuthActivityTracker";
 import SecurityHubProfileAvatarSync from "@/components/SecurityHubProfileAvatarSync";
+import IncidentNavStyles from "@/components/IncidentNavStyles";
 
 export const metadata = {
   metadataBase: new URL("https://verifybeforeyoutrust.com"),
@@ -33,6 +34,7 @@ export default function Layout({
         <SecurityAuthActivityTracker />
         <SecurityHubProfileAvatarSync />
         <Header />
+        <IncidentNavStyles />
         {children}
         <BackToTop />
         <Footer />

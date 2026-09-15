@@ -1,0 +1,153 @@
+import Link from "next/link";
+import { ArrowLeft, CheckCircle2, CircleHelp, TriangleAlert } from "lucide-react";
+
+const timeline = [
+  ["~4:10 PM", "Legitimate transaction", "The victim initiated a transfer of approximately ₦6,000 from First Save to the main FairMoney balance. The transaction reportedly completed successfully.", "Reported by victim"],
+  ["Immediately after", "Device becomes inaccessible", "The victim reports that an Android logo/reboot-type screen appeared and that he could not normally use the phone or access his applications.", "Reported by victim"],
+  ["4:13 PM", "Unauthorized balance movement", "More than ₦250,000 was moved from First Save to the main FairMoney balance. The victim says he did not initiate this transaction.", "Transaction evidence"],
+  ["4:20 PM", "External transfer", "The funds were then moved from the main FairMoney balance to an external bank account.", "Transaction evidence"],
+  ["After recovery", "Unauthorized activity discovered", "After regaining access to the phone, the victim reviewed the FairMoney account and discovered the transactions.", "Account evidence / victim report"],
+  ["After recovery", "Loan attempt discovered", "An attempt to initiate a FairMoney loan exceeding ₦5 million was reportedly found. The loan had not been approved when the victim regained access.", "Victim report; provider records should be preserved"],
+];
+
+const facts = [
+  "The victim was following a Facebook movie/entertainment prompt.",
+  "The link did not take him to Google Play; he was redirected to another website.",
+  "Two APKs were reportedly downloaded/installed, one presented as a TV application and another called Bado TV.",
+  "The victim reports granting VPN permission to the application.",
+  "OPay repeatedly closed when he attempted an airtime transaction before the FairMoney incident.",
+  "A suspicious FirstBank message asked him to enter his PIN to reverse an unfamiliar transaction; he did not enter the PIN.",
+  "The FairMoney records show the separate 4:13 PM and 4:20 PM transactions described above.",
+  "The phone was later factory-reset, so the original APKs and local device evidence are no longer available.",
+];
+
+const hypotheses = [
+  "The malicious application may have interfered with the device or financial activity.",
+  "The Android/reboot screen may have created a period in which the victim could not observe or respond to activity.",
+  "The compromise could have involved remote control, accessibility abuse, credential/session compromise, VPN-related behavior, or another mechanism.",
+  "Phone cloning is one possible hypothesis, but the surviving evidence does not establish that the phone was cloned.",
+];
+
+const redFlags = [
+  "A movie/entertainment link redirected the user away from the official app store.",
+  "An APK was downloaded directly from a website.",
+  "Two applications appeared to install together.",
+  "The application requested a sensitive VPN permission that required careful verification.",
+  "A financial application behaved abnormally.",
+  "A message requested a banking PIN to reverse a transaction the victim did not initiate.",
+  "The phone displayed unexpected system behavior immediately after a financial action.",
+];
+
+export default function ApkTrapPage() {
+  return (
+    <main>
+      <section className="page-hero">
+        <div className="eyebrow">CASE 001 • MOBILE MALWARE • FINANCIAL FRAUD</div>
+        <h1>The APK Trap</h1>
+        <p style={{ color: "#0b4f71", fontWeight: 900, fontSize: "clamp(1.05rem, 2.2vw, 1.35rem)", lineHeight: 1.4 }}>
+          How a movie download became a financial attack
+        </p>
+        <div style={{ marginTop: "14px", display: "inline-flex", flexWrap: "wrap", gap: "8px", color: "#8a5a00", fontSize: ".78rem", fontWeight: 900, letterSpacing: ".025em" }}>
+          Mobile Malware • Financial Fraud • Social Engineering
+        </div>
+        <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", padding: "9px 13px", border: "1px solid var(--line)", borderRadius: "999px", background: "var(--white)", color: "var(--muted)", fontSize: ".78rem", fontWeight: 850 }}>
+          INCIDENT DATE: MONTH / YEAR TO BE CONFIRMED
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: "24px" }}>
+        <div className="card" style={{ borderTop: "4px solid #f4b400", padding: "30px" }}>
+          <div className="eyebrow">CASE STATUS</div>
+          <h2 style={{ marginTop: "10px" }}>Preliminary post-incident reconstruction</h2>
+          <p style={{ maxWidth: "820px", lineHeight: 1.75 }}>
+            This case is based on the victim's account and surviving financial transaction evidence. The device was factory-reset after the incident, so the original APKs and local forensic evidence are unavailable. Technical explanations below are therefore presented as hypotheses unless supported by surviving records.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-intro">
+          <div><div className="eyebrow">THE ATTACK CHAIN</div><h2>From entertainment to financial compromise.</h2></div>
+          <p>Each step shows where trust was introduced and where control may have shifted.</p>
+        </div>
+        <div className="grid">
+          {["Facebook movie", "Malicious website", "Two APKs", "VPN permission", "Device anomaly", "Financial activity", "External transfer", "Loan attempt"].map((step, index) => (
+            <div className="card" key={step} style={{ position: "relative" }}>
+              <div className="eyebrow">STEP {String(index + 1).padStart(2, "0")}</div>
+              <h3>{step}</h3>
+              {index < 7 && <span aria-hidden="true" style={{ position: "absolute", right: "18px", top: "18px", color: "#b87a00", fontWeight: 900 }}>→</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-intro"><div><div className="eyebrow">TIMELINE</div><h2>What the surviving evidence tells us.</h2></div><p>The financial timestamps are the strongest surviving evidence.</p></div>
+        <div style={{ display: "grid", gap: "0" }}>
+          {timeline.map(([time, title, description, evidence]) => (
+            <article key={`${time}-${title}`} style={{ display: "grid", gridTemplateColumns: "100px 1fr", gap: "22px", padding: "24px 0", borderTop: "1px solid var(--line)" }}>
+              <strong style={{ color: "#b87a00", paddingTop: "3px" }}>{time}</strong>
+              <div><h3 style={{ margin: "0 0 8px" }}>{title}</h3><p style={{ margin: "0 0 9px", lineHeight: 1.7 }}>{description}</p><span style={{ fontSize: ".72rem", fontWeight: 900, color: "var(--muted)", letterSpacing: ".06em", textTransform: "uppercase" }}>{evidence}</span></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-intro"><div><div className="eyebrow">RED FLAGS</div><h2>Signals worth stopping for.</h2></div><p>The victim did not need to know the malware's technical name to recognize several warning signs.</p></div>
+        <div className="grid">
+          {redFlags.map((item) => <div className="card" key={item}><TriangleAlert size={21} style={{ color: "#b87a00", marginBottom: "12px" }} /><p style={{ margin: 0, lineHeight: 1.65 }}>{item}</p></div>)}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="grid">
+          <div className="card" style={{ borderTop: "3px solid #2f8f62" }}>
+            <CheckCircle2 size={23} style={{ marginBottom: "12px" }} />
+            <div className="eyebrow">WHAT THE VICTIM DID RIGHT</div>
+            <h3>He refused to enter the PIN.</h3>
+            <p>When a message claimed an unfamiliar transaction had occurred and asked for his banking PIN, he questioned the request instead of supplying the credential.</p>
+          </div>
+          <div className="card" style={{ borderTop: "3px solid #b87a00" }}>
+            <CircleHelp size={23} style={{ marginBottom: "12px" }} />
+            <div className="eyebrow">WHAT REMAINS UNKNOWN</div>
+            <h3>The exact technical mechanism.</h3>
+            <p>The surviving evidence does not establish whether the phone was remotely controlled, cloned, manipulated through accessibility or another mechanism, or compromised in a different way.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-intro"><div><div className="eyebrow">CONFIRMED / REPORTED / HYPOTHESIS</div><h2>Facts first. Hypotheses second.</h2></div><p>Keeping these categories separate is part of the lesson.</p></div>
+        <div className="grid">
+          <div className="card"><div className="eyebrow" style={{ color: "#2f8f62" }}>CONFIRMED / EVIDENCE-BACKED</div><ul style={{ lineHeight: 1.8 }}>{facts.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          <div className="card"><div className="eyebrow" style={{ color: "#b87a00" }}>TECHNICAL HYPOTHESES</div><ul style={{ lineHeight: 1.8 }}>{hypotheses.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="card" style={{ background: "#080b09", color: "#f5f3ed", border: "1px solid #292f2b" }}>
+          <div className="eyebrow" style={{ color: "#f4b400" }}>IF THIS HAPPENS TO YOU</div>
+          <h2 style={{ color: "#f5f3ed", marginTop: "10px" }}>STOP. SECURE. VERIFY. REPORT.</h2>
+          <ol style={{ lineHeight: 1.8, color: "#f5f3ed" }}>
+            <li>Stop using the potentially compromised device for banking or other critical accounts.</li>
+            <li>Use a known-clean device to contact affected financial providers immediately.</li>
+            <li>Secure email and other critical accounts from the clean device and review active sessions.</li>
+            <li>Preserve transaction records, timestamps, references and destination-account information.</li>
+            <li>Do not reinstall or re-run the suspicious APK just to test it.</li>
+            <li>Follow the provider's incident and recovery process and report the matter through appropriate channels.</li>
+          </ol>
+          <div style={{ marginTop: "24px", borderLeft: "3px solid #f4b400", padding: "14px 18px", background: "#111612" }}>
+            <strong style={{ color: "#f5f3ed" }}>The attack may begin before the money disappears.</strong>
+            <p style={{ color: "#c9d0cc", marginBottom: 0 }}>An unverified download can become a security problem for everything the device is trusted to access.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingBottom: "80px" }}>
+        <Link className="button secondary" href="/incidents"><ArrowLeft size={17} /> Back to Incident Library</Link>
+        <div style={{ marginTop: "24px", fontSize: "clamp(1.5rem,4vw,2.8rem)", fontWeight: 900, letterSpacing: "-.05em" }}>VERIFY BEFORE YOU TRUST.</div>
+      </section>
+    </main>
+  );
+}
