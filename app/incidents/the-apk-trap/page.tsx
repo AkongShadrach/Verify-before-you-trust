@@ -44,7 +44,12 @@ export default function ApkTrapPage() {
       <section className="page-hero">
         <div className="eyebrow">CASE 001 • MOBILE MALWARE • FINANCIAL FRAUD</div>
         <h1>The APK Trap</h1>
-        <p>How a movie download became a financial attack.</p>
+        <p style={{ color: "#0b4f71", fontWeight: 900, fontSize: "clamp(1.05rem, 2.2vw, 1.35rem)", lineHeight: 1.4 }}>
+          How a movie download became a financial attack
+        </p>
+        <div style={{ marginTop: "14px", display: "inline-flex", flexWrap: "wrap", gap: "8px", color: "#8a5a00", fontSize: ".78rem", fontWeight: 900, letterSpacing: ".025em" }}>
+          Mobile Malware • Financial Fraud • Social Engineering
+        </div>
       </section>
 
       <section className="section" style={{ paddingTop: "24px" }}>
