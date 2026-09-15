@@ -28,9 +28,14 @@ const initialStats: PlatformStats = {
   scam_analyses: 0,
 };
 
+// CASE 001 is published in the public Incident Library even when the
+// database's recorded-incident counter has not been populated yet.
+const PUBLIC_INCIDENT_CASES = 1;
+
 export function PublicStats() {
   const [stats, setStats] = useState<PlatformStats>(initialStats);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let mounted = true;
@@ -38,22 +43,33 @@ export function PublicStats() {
     async function loadStats(showLoading = false) {
       try {
         if (showLoading && mounted) setLoading(true);
+        if (mounted) setError("");
 
         const response = await fetch(`/api/public/statistics?ts=${Date.now()}`, {
           cache: "no-store",
         });
 
-        if (!response.ok) {
-          throw new Error("Unable to load statistics.");
+        const data: StatisticsResponse = await response.json().catch(() => ({
+          success: false,
+          error: "Invalid statistics response.",
+        }));
+
+        if (!response.ok || !data.success || !data.platform) {
+          throw new Error(data.error || "Live impact data is temporarily unavailable.");
         }
 
-        const data: StatisticsResponse = await response.json();
-
-        if (mounted && data.success && data.platform) {
+        if (mounted) {
           setStats(data.platform);
         }
       } catch (error) {
         console.error("Public statistics error:", error);
+        if (mounted) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Live impact data is temporarily unavailable."
+          );
+        }
       } finally {
         if (mounted) {
           setLoading(false);
@@ -80,6 +96,22 @@ export function PublicStats() {
       window.removeEventListener("focus", refresh);
     };
   }, []);
+
+  const incidentCount = Math.max(stats.incidents, PUBLIC_INCIDENT_CASES);
+  const hasRecordedActivity =
+    stats.lessons > 0 ||
+    incidentCount > 0 ||
+    stats.assessments > 0 ||
+    stats.simulations > 0 ||
+    stats.consultations > 0 ||
+    stats.scam_analyses > 0;
+
+  const formatNumber = (value: number) => value.toLocaleString();
+  const formatActivityNumber = (value: number) => {
+    if (loading) return "—";
+    if (error) return "—";
+    return formatNumber(value);
+  };
 
   const impactStats = [
     {
@@ -108,9 +140,9 @@ export function PublicStats() {
       description: "Messages and situations reviewed for warning signs.",
     },
     {
-      number: stats.incidents,
+      number: incidentCount,
       label: "Incident Cases",
-      description: "Security incidents recorded through the platform.",
+      description: "Published and recorded security incidents.",
     },
   ];
 
@@ -127,13 +159,30 @@ export function PublicStats() {
           VERIFY BEFORE YOU TRUST brings practical cybersecurity education,
           assessment, simulations and support together in one place.
         </p>
+
+        {error && (
+          <p
+            role="status"
+            style={{
+              marginTop: "14px",
+              color: "#8a5a00",
+              fontWeight: 800,
+              fontSize: ".88rem",
+            }}
+          >
+            Live activity data is temporarily unavailable. The platform will not
+            display invented impact numbers.
+          </p>
+        )}
       </div>
 
       <div className="public-stats-grid">
         {impactStats.map((item) => (
           <article className="public-stat-card" key={item.label}>
             <div className="public-stat-number">
-              {loading ? "—" : item.number.toLocaleString()}
+              {item.label === "Incident Cases"
+                ? formatActivityNumber(item.number)
+                : formatActivityNumber(item.number)}
             </div>
 
             <h3>{item.label}</h3>
@@ -146,8 +195,11 @@ export function PublicStats() {
       <div className="public-stats-note">
         <span className="public-stats-note-mark">VERIFY</span>
         <span>
-          Platform figures reflect recorded activity and may change as the
-          platform grows.
+          {error
+            ? "Impact figures are temporarily unavailable; no placeholder totals are shown."
+            : hasRecordedActivity
+              ? "Platform figures reflect recorded activity and published incident cases."
+              : "No recorded activity yet. Figures will update automatically as the platform is used."}
         </span>
       </div>
     </section>
