@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, CircleHelp, ShieldAlert, TriangleAlert } from "lucide-react";
+import { ArrowLeft, CheckCircle2, CircleHelp, TriangleAlert } from "lucide-react";
 
 const timeline = [
   ["~4:10 PM", "Legitimate transaction", "The victim initiated a transfer of approximately ₦6,000 from First Save to the main FairMoney balance. The transaction reportedly completed successfully.", "Reported by victim"],
@@ -49,6 +49,9 @@ export default function ApkTrapPage() {
         </p>
         <div style={{ marginTop: "14px", display: "inline-flex", flexWrap: "wrap", gap: "8px", color: "#8a5a00", fontSize: ".78rem", fontWeight: 900, letterSpacing: ".025em" }}>
           Mobile Malware • Financial Fraud • Social Engineering
+        </div>
+        <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", padding: "9px 13px", border: "1px solid var(--line)", borderRadius: "999px", background: "var(--white)", color: "var(--muted)", fontSize: ".78rem", fontWeight: 850 }}>
+          INCIDENT DATE: MONTH / YEAR TO BE CONFIRMED
         </div>
       </section>
 
