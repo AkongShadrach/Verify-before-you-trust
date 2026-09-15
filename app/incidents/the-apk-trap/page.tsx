@@ -29,13 +29,41 @@ const hypotheses = [
 ];
 
 const redFlags = [
-  "A movie/entertainment link redirected the user away from the official app store.",
-  "An APK was downloaded directly from a website.",
-  "Two applications appeared to install together.",
-  "The application requested a sensitive VPN permission that required careful verification.",
-  "A financial application behaved abnormally.",
-  "A message requested a banking PIN to reverse a transaction the victim did not initiate.",
-  "The phone displayed unexpected system behavior immediately after a financial action.",
+  {
+    signal: "A movie/entertainment link redirected the user away from the official app store.",
+    lesson: "Do not follow an external download link simply because it promises a movie, app or free service. Open the official app store or official website yourself instead.",
+    action: "He should have stopped before clicking the external download path.",
+  },
+  {
+    signal: "An APK was downloaded directly from a website.",
+    lesson: "Do not download an unsecured APK from an unknown website. Treat a direct APK download as a warning signal until the source and app are independently verified.",
+    action: "He should not have downloaded or installed the APK.",
+  },
+  {
+    signal: "Two applications appeared to install together.",
+    lesson: "An unexpected second app is a major reason to stop. Do not open unfamiliar apps just to see what they do.",
+    action: "If already installed, he should have stopped using the apps and removed them through a safe recovery process rather than continuing to test them.",
+  },
+  {
+    signal: "The application requested a sensitive VPN permission that required careful verification.",
+    lesson: "Sensitive permissions can give an app significant visibility or control over network activity. Never grant one just to make an app work.",
+    action: "He should not have granted the VPN permission until the app and the reason for the permission were independently verified.",
+  },
+  {
+    signal: "A financial application behaved abnormally.",
+    lesson: "Unexpected crashes, forced closures or unusual behavior around banking or payment apps should be treated as a security warning, not ignored.",
+    action: "He should have stopped financial activity on the device and switched to a known-clean device for account security checks.",
+  },
+  {
+    signal: "A message requested a banking PIN to reverse a transaction the victim did not initiate.",
+    lesson: "Banks and legitimate support channels should not require you to disclose your PIN through an unsolicited message or suspicious prompt.",
+    action: "He did the right thing by refusing to enter the PIN and should verify the message through an official bank channel.",
+  },
+  {
+    signal: "The phone displayed unexpected system behavior immediately after a financial action.",
+    lesson: "When a device suddenly becomes inaccessible or behaves strangely during a financial event, stop and treat the device as potentially compromised.",
+    action: "He should have moved account recovery and financial checks to a known-clean device as soon as possible.",
+  },
 ];
 
 export default function ApkTrapPage() {
@@ -74,6 +102,29 @@ export default function ApkTrapPage() {
           color: #f5f3ed !important;
           font-weight: 900;
           letter-spacing: .04em;
+        }
+        .incident-warning-card {
+          border-left: 5px solid #d97706 !important;
+          background: #fffaf0 !important;
+        }
+        .incident-warning-icon {
+          color: #c2410c !important;
+          margin-bottom: 12px;
+        }
+        .incident-warning-label {
+          color: #a13a0a !important;
+          font-size: .76rem;
+          font-weight: 900;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          margin-bottom: 7px;
+        }
+        .incident-warning-action {
+          margin-top: 14px !important;
+          padding-top: 14px;
+          border-top: 1px solid rgba(194, 65, 12, .18);
+          color: #7c2d12 !important;
+          font-weight: 800;
         }
         @media (max-width: 700px) {
           .incident-emergency-card .emergency-steps {
@@ -135,9 +186,20 @@ export default function ApkTrapPage() {
       </section>
 
       <section className="section">
-        <div className="section-intro"><div><div className="eyebrow">RED FLAGS</div><h2>Signals worth stopping for.</h2></div><p>The victim did not need to know the malware's technical name to recognize several warning signs.</p></div>
+        <div className="section-intro"><div><div className="eyebrow">RED FLAGS</div><h2>Signals worth stopping for.</h2></div><p>Each warning sign is paired with the safer action that could have interrupted the attack chain.</p></div>
         <div className="grid">
-          {redFlags.map((item) => <div className="card" key={item}><TriangleAlert size={21} style={{ color: "#b87a00", marginBottom: "12px" }} /><p style={{ margin: 0, lineHeight: 1.65 }}>{item}</p></div>)}
+          {redFlags.map(({ signal, lesson, action }) => (
+            <div className="card incident-warning-card" key={signal}>
+              <TriangleAlert size={24} className="incident-warning-icon" />
+              <div className="incident-warning-label">WARNING SIGNAL</div>
+              <p style={{ margin: 0, lineHeight: 1.65, fontWeight: 800 }}>{signal}</p>
+              <div style={{ marginTop: "16px" }}>
+                <div className="incident-warning-label">WHAT TO DO INSTEAD</div>
+                <p style={{ margin: 0, lineHeight: 1.65 }}>{lesson}</p>
+              </div>
+              <p className="incident-warning-action">{action}</p>
+            </div>
+          ))}
         </div>
       </section>
 
