@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock3, FileWarning, ShieldAlert, Smartphone, TriangleAlert } from "lucide-react";
+import IncidentNavStyles from "@/components/IncidentNavStyles";
 
 const incidents = [
   {
@@ -25,6 +26,7 @@ const emerging = [
 export default function IncidentsPage() {
   return (
     <main>
+      <IncidentNavStyles />
       <section className="page-hero">
         <div className="eyebrow">REAL-WORLD CYBERSECURITY • NIGERIA + AFRICA</div>
         <h1>Incident Library</h1>
