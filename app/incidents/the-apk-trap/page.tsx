@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, CircleHelp, TriangleAlert } from "lucide-react";
-import IncidentNavStyles from "@/components/IncidentNavStyles";
 
 const timeline = [
   ["~4:10 PM", "Legitimate transaction", "The victim initiated a transfer of approximately ₦6,000 from First Save to the main FairMoney balance. The transaction reportedly completed successfully.", "Reported by victim"],
@@ -42,7 +41,6 @@ const redFlags = [
 export default function ApkTrapPage() {
   return (
     <main>
-      <IncidentNavStyles />
       <section className="page-hero">
         <div className="eyebrow">CASE 001 • MOBILE MALWARE • FINANCIAL FRAUD</div>
         <h1>The APK Trap</h1>
