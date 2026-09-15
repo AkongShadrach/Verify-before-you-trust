@@ -29,36 +29,51 @@ const hypotheses = [
 ];
 
 const redFlags = [
-  "A movie/entertainment link redirected the user away from the official app store.",
-  "An APK was downloaded directly from a website.",
-  "Two applications appeared to install together.",
-  "The application requested a sensitive VPN permission that required careful verification.",
-  "A financial application behaved abnormally.",
-  "A message requested a banking PIN to reverse a transaction the victim did not initiate.",
-  "The phone displayed unexpected system behavior immediately after a financial action.",
-];
-
-const emergencySteps = [
-  "Stop using the potentially compromised device for banking or other critical accounts.",
-  "Use a known-clean device to contact affected financial providers immediately.",
-  "Secure email and other critical accounts from the clean device and review active sessions.",
-  "Preserve transaction records, timestamps, references and destination-account information.",
-  "Do not reinstall or re-run the suspicious APK just to test it.",
-  "Follow the provider's incident and recovery process and report the matter through appropriate channels.",
+  {
+    signal: "A movie/entertainment link redirected the user away from the official app store.",
+    action: "Do not continue through an external download path. Open the official app store or the service's official website yourself instead.",
+    caseAction: "He should have stopped before clicking the external download path.",
+  },
+  {
+    signal: "An APK was downloaded directly from a website.",
+    action: "Do not download an unsecured APK from an unknown website. Treat unexpected APK files as untrusted until independently verified.",
+    caseAction: "He should have verified the application source before installing it.",
+  },
+  {
+    signal: "Two applications appeared to install together.",
+    action: "Stop and review every application that was installed. An unexpected second app is a reason to cancel the process and investigate.",
+    caseAction: "The second installation should have triggered a stop-and-verify check.",
+  },
+  {
+    signal: "The application requested a sensitive VPN permission.",
+    action: "Do not grant device-wide network permissions unless you understand why the app needs them and have verified the developer and source.",
+    caseAction: "He should have stopped and verified the VPN request before granting permission.",
+  },
+  {
+    signal: "A financial application behaved abnormally.",
+    action: "Stop financial activity on the device. Use a known-clean device to contact the financial provider and review account activity.",
+    caseAction: "The abnormal behavior should have been treated as a possible security incident immediately.",
+  },
+  {
+    signal: "A message requested a banking PIN to reverse a transaction the victim did not initiate.",
+    action: "Never enter a banking PIN from a message or link. Contact the bank through an official channel instead.",
+    caseAction: "He did the right thing by refusing to enter the PIN.",
+  },
+  {
+    signal: "The phone displayed unexpected system behavior immediately after a financial action.",
+    action: "Treat unexpected reboot, lockout or device behavior as a warning. Stop using the device for critical accounts until it has been checked.",
+    caseAction: "The device anomaly should have triggered immediate account-protection steps.",
+  },
 ];
 
 export default function ApkTrapPage() {
   return (
     <main>
       <style>{`
-        .incident-emergency-card{background:#080b09!important;color:#f5f3ed!important;border:1px solid #292f2b!important}
-        .incident-emergency-card h2,.incident-emergency-card li,.incident-emergency-card strong{color:#f5f3ed!important}
-        .incident-emergency-card p{color:#c9d0cc!important}
-        .incident-emergency-card .emergency-title{color:#f4b400!important;font-weight:900}
-        .emergency-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 24px}
-        .emergency-step{border:1px solid rgba(244,180,0,.35);background:#111612;border-radius:12px;padding:14px 12px;text-align:center;color:#f5f3ed!important;font-weight:900;letter-spacing:.04em}
-        .emergency-list{line-height:1.8;margin:0;padding-left:24px}
-        @media(max-width:700px){.emergency-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .apk-warning-card{border-left:5px solid #d66a00!important;background:#fffaf0!important}
+        .apk-warning-icon{color:#c84b1b!important}
+        .apk-warning-label{color:#8e351d!important}
+        .apk-case-action{border-top:1px solid #ead9c5;margin-top:16px;padding-top:14px;color:#6f2b18!important;font-weight:850}
       `}</style>
 
       <section className="page-hero">
@@ -89,32 +104,25 @@ export default function ApkTrapPage() {
 
       <section className="section">
         <div className="section-intro"><div><div className="eyebrow">RED FLAGS</div><h2>Signals worth stopping for.</h2></div><p>The victim did not need to know the malware's technical name to recognize several warning signs.</p></div>
-        <div className="grid">{redFlags.map((item) => <article className="card" key={item}><TriangleAlert size={21} style={{ color: "#b87a00", marginBottom: "12px" }} /><p style={{ margin: 0, lineHeight: 1.65 }}>{item}</p></article>)}</div>
+        <div className="grid">
+          {redFlags.map((item) => (
+            <article className="card apk-warning-card" key={item.signal}>
+              <TriangleAlert size={22} className="apk-warning-icon" style={{ marginBottom: "12px" }} />
+              <div className="eyebrow apk-warning-label">WARNING SIGNAL</div>
+              <p style={{ margin: "8px 0 0", fontWeight: 850, lineHeight: 1.65 }}>{item.signal}</p>
+              <div className="eyebrow apk-warning-label" style={{ marginTop: "18px" }}>WHAT TO DO INSTEAD</div>
+              <p style={{ margin: "8px 0 0", lineHeight: 1.65 }}>{item.action}</p>
+              <div className="apk-case-action">{item.caseAction}</div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="section"><div className="grid"><div className="card" style={{ borderTop: "3px solid #2f8f62" }}><CheckCircle2 size={23} style={{ marginBottom: "12px" }} /><div className="eyebrow">WHAT THE VICTIM DID RIGHT</div><h3>He refused to enter the PIN.</h3><p>When a message claimed an unfamiliar transaction had occurred and asked for his banking PIN, he questioned the request instead of supplying the credential.</p></div><div className="card" style={{ borderTop: "3px solid #b87a00" }}><CircleHelp size={23} style={{ marginBottom: "12px" }} /><div className="eyebrow">WHAT REMAINS UNKNOWN</div><h3>The exact technical mechanism.</h3><p>The surviving evidence does not establish whether the phone was remotely controlled, cloned, manipulated through accessibility or another mechanism, or compromised in a different way.</p></div></div></section>
 
       <section className="section"><div className="section-intro"><div><div className="eyebrow">FACTS / HYPOTHESES</div><h2>Facts first. Hypotheses second.</h2></div><p>Keeping these categories separate is part of the lesson.</p></div><div className="grid"><div className="card"><div className="eyebrow" style={{ color: "#2f8f62" }}>DOCUMENTED / REPORTED FACTS</div><ul style={{ lineHeight: 1.8 }}>{facts.map((x) => <li key={x}>{x}</li>)}</ul></div><div className="card"><div className="eyebrow" style={{ color: "#b87a00" }}>TECHNICAL HYPOTHESES</div><ul style={{ lineHeight: 1.8 }}>{hypotheses.map((x) => <li key={x}>{x}</li>)}</ul></div></div></section>
 
-      <section className="section">
-        <div className="card incident-emergency-card" style={{ padding: "30px" }}>
-          <div className="eyebrow emergency-title">IF THIS HAPPENS TO YOU</div>
-          <h2 style={{ marginTop: "10px" }}>STOP. SECURE. VERIFY. REPORT.</h2>
-          <div className="emergency-steps">
-            <div className="emergency-step">1. STOP</div>
-            <div className="emergency-step">2. SECURE</div>
-            <div className="emergency-step">3. VERIFY</div>
-            <div className="emergency-step">4. REPORT</div>
-          </div>
-          <ol className="emergency-list">
-            {emergencySteps.map((step) => <li key={step}>{step}</li>)}
-          </ol>
-          <div style={{ marginTop: "24px", borderLeft: "3px solid #f4b400", padding: "14px 18px", background: "#111612" }}>
-            <strong>The attack may begin before the money disappears.</strong>
-            <p style={{ marginBottom: 0 }}>An unverified download can become a security problem for everything the device is trusted to access.</p>
-          </div>
-        </div>
-      </section>
+      <section className="section"><div className="card" style={{ background: "#080b09", color: "#f5f3ed", border: "1px solid #292f2b" }}><div className="eyebrow" style={{ color: "#f4b400" }}>IF THIS HAPPENS TO YOU</div><h2 style={{ color: "#f5f3ed", marginTop: "10px" }}>STOP. SECURE. VERIFY. REPORT.</h2><div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px", margin: "20px 0 24px" }}><div style={{ border: "1px solid rgba(244,180,0,.35)", background: "#111612", borderRadius: "12px", padding: "14px 12px", textAlign: "center", color: "#f5f3ed", fontWeight: 900 }}>1. STOP</div><div style={{ border: "1px solid rgba(244,180,0,.35)", background: "#111612", borderRadius: "12px", padding: "14px 12px", textAlign: "center", color: "#f5f3ed", fontWeight: 900 }}>2. SECURE</div><div style={{ border: "1px solid rgba(244,180,0,.35)", background: "#111612", borderRadius: "12px", padding: "14px 12px", textAlign: "center", color: "#f5f3ed", fontWeight: 900 }}>3. VERIFY</div><div style={{ border: "1px solid rgba(244,180,0,.35)", background: "#111612", borderRadius: "12px", padding: "14px 12px", textAlign: "center", color: "#f5f3ed", fontWeight: 900 }}>4. REPORT</div></div><ol style={{ lineHeight: 1.8, color: "#f5f3ed" }}><li>Stop using the potentially compromised device for banking or other critical accounts.</li><li>Use a known-clean device to contact affected financial providers immediately.</li><li>Secure email and other critical accounts from the clean device and review active sessions.</li><li>Preserve transaction records, timestamps, references and destination-account information.</li><li>Do not reinstall or re-run the suspicious APK just to test it.</li><li>Follow the provider's incident and recovery process and report the matter through appropriate channels.</li></ol></div></section>
 
       <section className="section" style={{ paddingBottom: "80px" }}><Link className="button secondary" href="/incidents"><ArrowLeft size={17} /> Back to Incident Library</Link><div style={{ marginTop: "24px", fontSize: "clamp(1.5rem,4vw,2.8rem)", fontWeight: 900, letterSpacing: "-.05em" }}>VERIFY BEFORE YOU TRUST.</div></section>
     </main>
