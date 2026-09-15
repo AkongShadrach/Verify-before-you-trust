@@ -3,6 +3,8 @@ import { ArrowLeft, CheckCircle2, CircleHelp, TriangleAlert } from "lucide-react
 import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
+export const dynamic = "force-dynamic";
+
 type JsonItem = string | Record<string, string | number>;
 type Incident = {
   id: string; slug: string; title: string; summary: string; country: string; category: string;
