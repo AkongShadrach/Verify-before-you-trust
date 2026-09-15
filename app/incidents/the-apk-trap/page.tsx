@@ -2,12 +2,12 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, CircleHelp, TriangleAlert } from "lucide-react";
 
 const timeline = [
-  ["~4:10 PM", "Legitimate transaction", "The victim initiated a transfer of approximately ₦6,000 from First Save to the main FairMoney balance. The transaction reportedly completed successfully.", "Reported by victim"],
-  ["Immediately after", "Device becomes inaccessible", "The victim reports that an Android logo/reboot-type screen appeared and that he could not normally use the phone or access his applications.", "Reported by victim"],
-  ["4:13 PM", "Unauthorized balance movement", "More than ₦250,000 was moved from First Save to the main FairMoney balance. The victim says he did not initiate this transaction.", "Transaction evidence"],
-  ["4:20 PM", "External transfer", "The funds were then moved from the main FairMoney balance to an external bank account.", "Transaction evidence"],
-  ["After recovery", "Unauthorized activity discovered", "After regaining access to the phone, the victim reviewed the FairMoney account and discovered the transactions.", "Account evidence / victim report"],
-  ["After recovery", "Loan attempt discovered", "An attempt to initiate a FairMoney loan exceeding ₦5 million was reportedly found. The loan had not been approved when the victim regained access.", "Victim report; provider records should be preserved"],
+  ["~4:10 PM", "Legitimate transaction", "The victim initiated a transfer of approximately ₦6,000 from First Save to the main FairMoney balance. The transaction reportedly completed successfully."],
+  ["Immediately after", "Device becomes inaccessible", "The victim reports that an Android logo/reboot-type screen appeared and that he could not normally use the phone or access his applications."],
+  ["4:13 PM", "Unauthorized balance movement", "More than ₦250,000 was moved from First Save to the main FairMoney balance. The victim says he did not initiate this transaction."],
+  ["4:20 PM", "External transfer", "The funds were then moved from the main FairMoney balance to an external bank account."],
+  ["After recovery", "Unauthorized activity discovered", "After regaining access to the phone, the victim reviewed the FairMoney account and discovered the transactions."],
+  ["After recovery", "Loan attempt discovered", "An attempt to initiate a FairMoney loan exceeding ₦5 million was reportedly found. The loan had not been approved when the victim regained access."],
 ];
 
 const facts = [
@@ -41,6 +41,47 @@ const redFlags = [
 export default function ApkTrapPage() {
   return (
     <main>
+      <style>{`
+        .incident-emergency-card {
+          background: #080b09 !important;
+          color: #f5f3ed !important;
+          border: 1px solid #292f2b !important;
+        }
+        .incident-emergency-card h2,
+        .incident-emergency-card li,
+        .incident-emergency-card strong {
+          color: #f5f3ed !important;
+        }
+        .incident-emergency-card p {
+          color: #c9d0cc !important;
+        }
+        .incident-emergency-card .emergency-title {
+          color: #f4b400 !important;
+          font-weight: 900;
+        }
+        .incident-emergency-card .emergency-steps {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 10px;
+          margin: 20px 0 24px;
+        }
+        .incident-emergency-card .emergency-step {
+          border: 1px solid rgba(244, 180, 0, .35);
+          background: #111612;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-align: center;
+          color: #f5f3ed !important;
+          font-weight: 900;
+          letter-spacing: .04em;
+        }
+        @media (max-width: 700px) {
+          .incident-emergency-card .emergency-steps {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+      `}</style>
+
       <section className="page-hero">
         <div className="eyebrow">CASE 001 • MOBILE MALWARE • FINANCIAL FRAUD</div>
         <h1>The APK Trap</h1>
@@ -51,7 +92,7 @@ export default function ApkTrapPage() {
           Mobile Malware • Financial Fraud • Social Engineering
         </div>
         <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", padding: "9px 13px", border: "1px solid var(--line)", borderRadius: "999px", background: "var(--white)", color: "var(--muted)", fontSize: ".78rem", fontWeight: 850 }}>
-          INCIDENT DATE: MONTH / YEAR TO BE CONFIRMED
+          INCIDENT DATE: JULY 2026
         </div>
       </section>
 
@@ -60,7 +101,7 @@ export default function ApkTrapPage() {
           <div className="eyebrow">CASE STATUS</div>
           <h2 style={{ marginTop: "10px" }}>Preliminary post-incident reconstruction</h2>
           <p style={{ maxWidth: "820px", lineHeight: 1.75 }}>
-            This case is based on the victim's account and surviving financial transaction evidence. The device was factory-reset after the incident, so the original APKs and local forensic evidence are unavailable. Technical explanations below are therefore presented as hypotheses unless supported by surviving records.
+            This case is based on the victim's account and surviving financial records. The device was factory-reset after the incident, so the original APKs and local forensic evidence are unavailable. Technical explanations below are therefore presented as hypotheses unless supported by surviving records.
           </p>
         </div>
       </section>
@@ -82,12 +123,12 @@ export default function ApkTrapPage() {
       </section>
 
       <section className="section">
-        <div className="section-intro"><div><div className="eyebrow">TIMELINE</div><h2>What the surviving evidence tells us.</h2></div><p>The financial timestamps are the strongest surviving evidence.</p></div>
+        <div className="section-intro"><div><div className="eyebrow">TIMELINE</div><h2>What happened during the incident.</h2></div><p>The timeline separates the reported sequence from later technical interpretation.</p></div>
         <div style={{ display: "grid", gap: "0" }}>
-          {timeline.map(([time, title, description, evidence]) => (
+          {timeline.map(([time, title, description]) => (
             <article key={`${time}-${title}`} style={{ display: "grid", gridTemplateColumns: "100px 1fr", gap: "22px", padding: "24px 0", borderTop: "1px solid var(--line)" }}>
               <strong style={{ color: "#b87a00", paddingTop: "3px" }}>{time}</strong>
-              <div><h3 style={{ margin: "0 0 8px" }}>{title}</h3><p style={{ margin: "0 0 9px", lineHeight: 1.7 }}>{description}</p><span style={{ fontSize: ".72rem", fontWeight: 900, color: "var(--muted)", letterSpacing: ".06em", textTransform: "uppercase" }}>{evidence}</span></div>
+              <div><h3 style={{ margin: "0 0 8px" }}>{title}</h3><p style={{ margin: 0, lineHeight: 1.7 }}>{description}</p></div>
             </article>
           ))}
         </div>
@@ -112,7 +153,7 @@ export default function ApkTrapPage() {
             <CircleHelp size={23} style={{ marginBottom: "12px" }} />
             <div className="eyebrow">WHAT REMAINS UNKNOWN</div>
             <h3>The exact technical mechanism.</h3>
-            <p>The surviving evidence does not establish whether the phone was remotely controlled, cloned, manipulated through accessibility or another mechanism, or compromised in a different way.</p>
+            <p>The surviving information does not establish whether the phone was remotely controlled, cloned, manipulated through accessibility or another mechanism, or compromised in a different way.</p>
           </div>
         </div>
       </section>
@@ -120,16 +161,22 @@ export default function ApkTrapPage() {
       <section className="section">
         <div className="section-intro"><div><div className="eyebrow">CONFIRMED / REPORTED / HYPOTHESIS</div><h2>Facts first. Hypotheses second.</h2></div><p>Keeping these categories separate is part of the lesson.</p></div>
         <div className="grid">
-          <div className="card"><div className="eyebrow" style={{ color: "#2f8f62" }}>CONFIRMED / EVIDENCE-BACKED</div><ul style={{ lineHeight: 1.8 }}>{facts.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          <div className="card"><div className="eyebrow" style={{ color: "#2f8f62" }}>DOCUMENTED / REPORTED FACTS</div><ul style={{ lineHeight: 1.8 }}>{facts.map((x) => <li key={x}>{x}</li>)}</ul></div>
           <div className="card"><div className="eyebrow" style={{ color: "#b87a00" }}>TECHNICAL HYPOTHESES</div><ul style={{ lineHeight: 1.8 }}>{hypotheses.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
       </section>
 
       <section className="section">
-        <div className="card" style={{ background: "#080b09", color: "#f5f3ed", border: "1px solid #292f2b" }}>
-          <div className="eyebrow" style={{ color: "#f4b400" }}>IF THIS HAPPENS TO YOU</div>
-          <h2 style={{ color: "#f5f3ed", marginTop: "10px" }}>STOP. SECURE. VERIFY. REPORT.</h2>
-          <ol style={{ lineHeight: 1.8, color: "#f5f3ed" }}>
+        <div className="card incident-emergency-card" style={{ padding: "30px" }}>
+          <div className="eyebrow emergency-title">IF THIS HAPPENS TO YOU</div>
+          <h2 style={{ marginTop: "10px" }}>STOP. SECURE. VERIFY. REPORT.</h2>
+          <div className="emergency-steps" aria-label="Emergency response steps">
+            <div className="emergency-step">1. STOP</div>
+            <div className="emergency-step">2. SECURE</div>
+            <div className="emergency-step">3. VERIFY</div>
+            <div className="emergency-step">4. REPORT</div>
+          </div>
+          <ol style={{ lineHeight: 1.8 }}>
             <li>Stop using the potentially compromised device for banking or other critical accounts.</li>
             <li>Use a known-clean device to contact affected financial providers immediately.</li>
             <li>Secure email and other critical accounts from the clean device and review active sessions.</li>
@@ -138,8 +185,8 @@ export default function ApkTrapPage() {
             <li>Follow the provider's incident and recovery process and report the matter through appropriate channels.</li>
           </ol>
           <div style={{ marginTop: "24px", borderLeft: "3px solid #f4b400", padding: "14px 18px", background: "#111612" }}>
-            <strong style={{ color: "#f5f3ed" }}>The attack may begin before the money disappears.</strong>
-            <p style={{ color: "#c9d0cc", marginBottom: 0 }}>An unverified download can become a security problem for everything the device is trusted to access.</p>
+            <strong>The attack may begin before the money disappears.</strong>
+            <p style={{ marginBottom: 0 }}>An unverified download can become a security problem for everything the device is trusted to access.</p>
           </div>
         </div>
       </section>
