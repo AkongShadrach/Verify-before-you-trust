@@ -52,8 +52,8 @@ export default function IncidentsPage() {
                 <span style={{ fontSize: ".72rem", fontWeight: 800, color: "var(--muted)" }}>• {incident.status}</span>
               </div>
               <h2 style={{ margin: "0 0 8px", fontSize: "clamp(2rem, 5vw, 3.5rem)", letterSpacing: "-.055em" }}>{incident.title}</h2>
-              <p style={{ margin: "0 0 12px", fontSize: "1.15rem", fontWeight: 800 }}>{incident.subtitle}</p>
-              <p style={{ margin: "0 0 18px", color: "var(--muted)", fontSize: ".82rem", fontWeight: 800 }}>{incident.category}</p>
+              <p style={{ margin: "0 0 12px", fontSize: "1.18rem", fontWeight: 900, color: "#0b4f71", lineHeight: 1.35 }}>{incident.subtitle}</p>
+              <p style={{ margin: "0 0 18px", color: "#8a5a00", fontSize: ".82rem", fontWeight: 900, letterSpacing: ".025em" }}>{incident.category}</p>
               <p style={{ maxWidth: "820px", fontSize: "1.03rem", lineHeight: 1.7 }}>{incident.summary}</p>
 
               <div style={{ marginTop: "22px", padding: "16px 18px", background: "#f8fbfc", border: "1px solid var(--line)", borderRadius: "12px" }}>
@@ -99,18 +99,20 @@ export default function IncidentsPage() {
       </section>
 
       <section className="section" style={{ paddingTop: "10px" }}>
-        <div className="card" style={{ background: "#080b09", color: "#f5f3ed", border: "1px solid #292f2b" }}>
+        <div className="card" style={{ background: "#080b09", color: "#ffffff", border: "1px solid #292f2b", borderTop: "4px solid #f4b400" }}>
           <div className="eyebrow" style={{ color: "#f4b400" }}>READ INCIDENTS DIFFERENTLY</div>
-          <h2 style={{ color: "#f5f3ed", marginTop: "10px" }}>Facts first. Hypotheses second.</h2>
-          <p style={{ color: "#c9d0cc", maxWidth: "760px", lineHeight: 1.7 }}>
+          <h2 style={{ color: "#ffffff", marginTop: "10px", fontSize: "clamp(2rem, 5vw, 3.2rem)", lineHeight: 1.02 }}>
+            <span style={{ color: "#f4b400" }}>Facts first.</span> Hypotheses second.
+          </h2>
+          <p style={{ color: "#ffffff", maxWidth: "760px", lineHeight: 1.7 }}>
             A good incident report tells you what is known, what was reported, what is suspected and what remains unknown.
             That is how we turn real events into reliable cybersecurity education.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "20px" }}>
-            <span style={{ border: "1px solid #48504b", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>CONFIRMED</span>
-            <span style={{ border: "1px solid #48504b", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>REPORTED</span>
-            <span style={{ border: "1px solid #48504b", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>HYPOTHESIS</span>
-            <span style={{ border: "1px solid #48504b", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>UNKNOWN</span>
+            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>CONFIRMED</span>
+            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>REPORTED</span>
+            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>HYPOTHESIS</span>
+            <span style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>UNKNOWN</span>
           </div>
         </div>
       </section>
