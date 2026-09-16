@@ -60,7 +60,7 @@ export default function IncidentsPage() {
                   background: "#0d110f",
                 }}
               >
-                <div style={{ color: "#ffffff", fontSize: ".78rem", fontWeight: 900, letterSpacing: ".04em" }}>{label}</div>
+                <div style={{ color: "#f4b400", fontSize: ".78rem", fontWeight: 900, letterSpacing: ".04em" }}>{label}</div>
                 <p style={{ color: "#d9dfdc", margin: "7px 0 0", fontSize: ".88rem", lineHeight: 1.5 }}>{explanation}</p>
               </div>
             ))}
