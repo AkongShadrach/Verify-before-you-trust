@@ -1,0 +1,1 @@
+Integration note: import IncidentSubmissionCta from '@/components/IncidentSubmissionCta' in app/incidents/page.tsx and render <IncidentSubmissionCta /> below the Facts first. Hypotheses second. explainer and before the incident list.
