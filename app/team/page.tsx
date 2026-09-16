@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero, Card } from "@/components/ui";
+import TeamScrollReveal from "@/components/TeamScrollReveal";
 
 export default function Team() {
   return (
@@ -24,104 +25,114 @@ export default function Team() {
           </p>
         </div>
 
-        <div className="grid">
-          <Card title="">
-            <div className="team-card-centered">
-              <div className="team-profile-image">
-                <img src="/team/shadrach-akong.jpg" alt="Shadrach Akong" />
+        <TeamScrollReveal>
+          <div className="team-reveal-card">
+            <Card title="">
+              <div className="team-card-centered">
+                <div className="team-profile-image">
+                  <img src="/team/shadrach-akong.jpg" alt="Shadrach Akong" />
+                </div>
+
+                <h3>Shadrach Akong</h3>
+
+                <p className="team-role">Cybersecurity Awareness Advocate</p>
+                <p className="team-role">Founder &amp; Project Lead</p>
+
+                <Link href="/team/shadrach-akong" className="button primary">
+                  Profile
+                </Link>
               </div>
+            </Card>
+          </div>
 
-              <h3>Shadrach Akong</h3>
+          <div className="team-reveal-card">
+            <Card title="">
+              <div className="team-card-centered">
+                <div className="team-profile-image">
+                  <img
+                    src="/team/Zolar-daniel.jpg"
+                    alt="Analyst Zolar Daniel"
+                  />
+                </div>
 
-              <p className="team-role">Cybersecurity Awareness Advocate</p>
-              <p className="team-role">Founder &amp; Project Lead</p>
+                <h3>Analyst Zolar Daniel</h3>
 
-              <Link href="/team/shadrach-akong" className="button primary">
-                Profile
-              </Link>
-            </div>
-          </Card>
+                <p className="team-role">Software &amp; Web Developer</p>
+                <p className="team-role">Tech Lead</p>
 
-          <Card title="">
-            <div className="team-card-centered">
-              <div className="team-profile-image">
-                <img
-                  src="/team/Zolar-daniel.jpg"
-                  alt="Analyst Zolar Daniel"
-                />
+                <span className="button" aria-disabled="true">
+                  Profile
+                </span>
               </div>
+            </Card>
+          </div>
 
-              <h3>Analyst Zolar Daniel</h3>
+          <div className="team-reveal-card">
+            <Card title="">
+              <div className="team-card-centered">
+                <div className="team-profile-image">
+                  <img
+                    src="/team/jesse-mathias.png"
+                    alt="Jesse Mathias"
+                  />
+                </div>
 
-              <p className="team-role">Software &amp; Web Developer</p>
-              <p className="team-role">Tech Lead</p>
+                <h3>Jesse Mathias</h3>
 
-              <span className="button" aria-disabled="true">
-                Profile
-              </span>
-            </div>
-          </Card>
+                <p className="team-role">Growth &amp; Marketing Strategist</p>
+                <p className="team-role">Growth, Marketing &amp; Communications Lead</p>
 
-          <Card title="">
-            <div className="team-card-centered">
-              <div className="team-profile-image">
-                <img
-                  src="/team/jesse-mathias.png"
-                  alt="Jesse Mathias"
-                />
+                <Link href="/team/jesse-mathias" className="button primary">
+                  Profile
+                </Link>
               </div>
+            </Card>
+          </div>
 
-              <h3>Jesse Mathias</h3>
+          <div className="team-reveal-card">
+            <Card title="">
+              <div className="team-card-centered">
+                <div className="team-profile-image">
+                  <img
+                    src="/team/andrew-arikpo.png"
+                    alt="Andrew Arikpo"
+                  />
+                </div>
 
-              <p className="team-role">Growth &amp; Marketing Strategist</p>
-              <p className="team-role">Growth, Marketing &amp; Communications Lead</p>
+                <h3>Andrew Arikpo</h3>
 
-              <Link href="/team/jesse-mathias" className="button primary">
-                Profile
-              </Link>
-            </div>
-          </Card>
+                <p className="team-role">Technology &amp; Degital Solution Professional</p>
+                <p className="team-role">Partnership Lead</p>
 
-          <Card title="">
-            <div className="team-card-centered">
-              <div className="team-profile-image">
-                <img
-                  src="/team/andrew-arikpo.png"
-                  alt="Andrew Arikpo"
-                />
+                <Link href="/team/andrew-arikpo" className="button primary">
+                  Profile
+                </Link>
               </div>
+            </Card>
+          </div>
 
-              <h3>Andrew Arikpo</h3>
+          <div className="team-reveal-card">
+            <Card title="">
+              <div className="team-card-centered">
+                <div className="team-profile-image">
+                  <img
+                    src="/team/rachel-akong.png"
+                    alt="Rachel Shadrach"
+                  />
+                </div>
 
-              <p className="team-role">Technology &amp; Degital Solution Professional</p>
-              <p className="team-role">Partnership Lead</p>
+                <h3>Rachel Shadrach</h3>
 
-              <Link href="/team/andrew-arikpo" className="button primary">
-                Profile
-              </Link>
-            </div>
-          </Card>
+                <p className="team-role">Business &amp; Operations Professional</p>
+                <p className="team-role">Head of Business Operations</p>
 
-          <Card title="">
-            <div className="team-card-centered">
-              <div className="team-profile-image">
-                <img
-                  src="/team/rachel-akong.png"
-                  alt="Rachel Shadrach"
-                />
+                <Link href="/team/rachel-akong" className="button primary">
+                  Profile
+                </Link>
               </div>
-
-              <h3>Rachel Shadrach</h3>
-
-              <p className="team-role">Business &amp; Operations Professional</p>
-              <p className="team-role">Head of Business Operations</p>
-
-              <Link href="/team/rachel-akong" className="button primary">
-                Profile
-              </Link>
-            </div>
-          </Card>
-        </div>
+            </Card>
+          </div>
+        </TeamScrollReveal>
       </section>
 
       <section className="section">
