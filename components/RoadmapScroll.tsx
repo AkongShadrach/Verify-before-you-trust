@@ -42,12 +42,7 @@ export default function RoadmapScroll() {
 
         <div className="roadmap-track">
           {roadmap.map((item, index) => (
-            <article
-              key={item.year}
-              data-index={index}
-              ref={el => { refs.current[index] = el; }}
-              className={`roadmap-item ${visible.includes(index) ? "is-visible" : ""}`}
-            >
+            <article key={item.year} data-index={index} ref={el => { refs.current[index] = el; }} className={`roadmap-item ${visible.includes(index) ? "is-visible" : ""}`}>
               <div className="roadmap-year"><span>{item.year}</span><small>{item.phase}</small></div>
               <div className="roadmap-content">
                 <div className="roadmap-phase">{item.phase}</div>
@@ -69,6 +64,55 @@ export default function RoadmapScroll() {
           <small>Building the knowledge to stay safer in a connected world.</small>
         </div>
       </div>
+
+      <style jsx>{`
+        .roadmap-scroll { background:#080b09; color:#f5f3ed; padding:72px 20px; border-top:1px solid #1c211e; border-bottom:1px solid #1c211e; overflow:hidden; }
+        .roadmap-inner { max-width:980px; margin:0 auto; }
+        .roadmap-intro { padding-bottom:54px; }
+        .roadmap-gold { color:#f4b400; }
+        .roadmap-years { font-size:clamp(3.1rem,12vw,7rem); font-weight:900; line-height:.82; letter-spacing:-.075em; color:#f5f3ed; }
+        .roadmap-intro h2 { font-size:clamp(1.55rem,4vw,2.8rem); line-height:1.05; letter-spacing:-.045em; margin:24px 0 0; max-width:780px; color:#f5f3ed; }
+        .roadmap-intro > p { max-width:760px; font-size:clamp(1rem,2.4vw,1.25rem); line-height:1.7; color:#c9d0cc; margin:38px 0 42px; padding-top:38px; border-top:1px solid #292f2b; }
+        .roadmap-phases { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#f4b400; font-size:.7rem; letter-spacing:.12em; font-weight:900; }
+        .roadmap-phases b { font-weight:900; }
+        .roadmap-track { border-top:1px solid #292f2b; }
+        .roadmap-item { display:grid; grid-template-columns:minmax(92px,150px) 1fr; gap:28px; padding:76px 0; border-bottom:1px solid #292f2b; opacity:0; transform:translateY(70px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+        .roadmap-item.is-visible { opacity:1; transform:translateY(0); }
+        .roadmap-year span { display:block; color:#f4b400; font-size:clamp(1.35rem,2.7vw,1.8rem); font-weight:900; letter-spacing:-.02em; position:sticky; top:96px; }
+        .roadmap-year small { display:block; margin-top:10px; color:#6f7a73; font-size:.6rem; font-weight:900; letter-spacing:.12em; }
+        .roadmap-phase { color:#f4b400; font-size:.68rem; letter-spacing:.15em; font-weight:900; margin-bottom:10px; }
+        .roadmap-content h3 { margin:0 0 16px; font-size:clamp(1.65rem,4vw,2.8rem); line-height:1.02; letter-spacing:-.045em; text-transform:uppercase; color:#f5f3ed; }
+        .roadmap-description { margin:0 0 22px; font-size:clamp(1rem,2.2vw,1.12rem); line-height:1.75; color:#c9d0cc; max-width:720px; }
+        .roadmap-content ul { margin:0; padding-left:1.25rem; display:grid; gap:10px; font-size:.98rem; line-height:1.6; font-weight:500; color:#fff; }
+        .roadmap-content li { color:#fff; }
+        .roadmap-target { margin-top:28px; padding:20px 22px; background:#121713; border:1px solid #2a302c; }
+        .roadmap-label { color:#f4b400; font-size:.65rem; letter-spacing:.14em; font-weight:900; margin-bottom:8px; }
+        .roadmap-target strong { display:block; font-size:clamp(1.8rem,5vw,3.2rem); font-weight:900; line-height:1; letter-spacing:-.055em; color:#f5f3ed; }
+        .roadmap-target p { margin:9px 0 0; font-size:.9rem; line-height:1.5; color:#c9d0cc; }
+        .roadmap-outcome { margin-top:24px; padding:17px 19px; border-left:3px solid #f4b400; background:#101512; }
+        .roadmap-outcome strong { display:block; font-size:1rem; line-height:1.5; color:#f5f3ed; }
+        .roadmap-future { text-align:center; padding:58px 0 18px; }
+        .roadmap-future h3 { max-width:760px; margin:18px auto 14px; font-size:clamp(1.8rem,4.5vw,3.4rem); line-height:1.05; letter-spacing:-.055em; color:#f5f3ed; }
+        .roadmap-future p { color:#c9d0cc; font-size:1rem; line-height:1.6; }
+        .roadmap-signature { margin-top:28px; font-size:clamp(1.55rem,5vw,3.6rem); font-weight:900; line-height:1; letter-spacing:-.06em; color:#f4b400; }
+        .roadmap-future small { display:block; color:#8f9b94; font-size:.82rem; margin-top:12px; }
+        @media (max-width:700px) {
+          .roadmap-scroll { padding:56px 20px; }
+          .roadmap-intro { padding-bottom:42px; }
+          .roadmap-years { font-size:clamp(3rem,18vw,5rem); }
+          .roadmap-phases { gap:8px; line-height:1.8; }
+          .roadmap-item { grid-template-columns:1fr; gap:14px; padding:64px 0; }
+          .roadmap-year { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+          .roadmap-year span { position:static; font-size:2rem; }
+          .roadmap-year small { margin-top:0; }
+          .roadmap-content h3 { font-size:clamp(1.7rem,9vw,2.35rem); }
+          .roadmap-description { font-size:1.05rem; line-height:1.72; }
+          .roadmap-content ul { font-size:1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .roadmap-item { opacity:1; transform:none; transition:none; }
+        }
+      `}</style>
     </section>
   );
 }
