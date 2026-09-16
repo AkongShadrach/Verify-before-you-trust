@@ -3,6 +3,13 @@ import { BookOpen, Clock3, FileWarning } from "lucide-react";
 import IncidentLibraryClient from "@/components/IncidentLibraryClient";
 
 export default function IncidentsPage() {
+  const evidenceCategories = [
+    ["CONFIRMED", "Information supported by the available evidence."],
+    ["REPORTED", "What the source or people involved said happened."],
+    ["HYPOTHESIS", "A possible explanation that has not been established as fact."],
+    ["UNKNOWN", "What the available evidence does not tell us yet."],
+  ];
+
   return (
     <main>
       <section className="page-hero">
@@ -34,9 +41,27 @@ export default function IncidentsPage() {
             A good incident report tells you what is known, what was reported, what is suspected and what remains unknown.
             That is how we turn real events into reliable cybersecurity education.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "20px" }}>
-            {['CONFIRMED', 'REPORTED', 'HYPOTHESIS', 'UNKNOWN'].map((label) => (
-              <span key={label} style={{ border: "1px solid #65706a", color: "#ffffff", padding: "10px 13px", borderRadius: "999px", fontSize: ".78rem", fontWeight: 900 }}>{label}</span>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
+              gap: "12px",
+              marginTop: "20px",
+            }}
+          >
+            {evidenceCategories.map(([label, explanation]) => (
+              <div
+                key={label}
+                style={{
+                  border: "1px solid #65706a",
+                  borderRadius: "14px",
+                  padding: "14px 15px",
+                  background: "#0d110f",
+                }}
+              >
+                <div style={{ color: "#ffffff", fontSize: ".78rem", fontWeight: 900, letterSpacing: ".04em" }}>{label}</div>
+                <p style={{ color: "#d9dfdc", margin: "7px 0 0", fontSize: ".88rem", lineHeight: 1.5 }}>{explanation}</p>
+              </div>
             ))}
           </div>
         </div>
