@@ -10,10 +10,16 @@ const roadmap = [
 ];
 
 export default function RoadmapScroll() {
+  const [expanded, setExpanded] = useState(false);
   const refs = useRef<(HTMLElement | null)[]>([]);
   const [visible, setVisible] = useState<number[]>([]);
 
   useEffect(() => {
+    if (!expanded) {
+      setVisible([]);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
@@ -23,11 +29,16 @@ export default function RoadmapScroll() {
           }
         });
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0, rootMargin: "0px 0px 18% 0px" }
     );
+
     refs.current.forEach(el => el && observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [expanded]);
+
+  const toggleRoadmap = () => {
+    setExpanded(current => !current);
+  };
 
   return (
     <section aria-labelledby="roadmap-heading" className="roadmap-scroll">
@@ -38,31 +49,45 @@ export default function RoadmapScroll() {
           <h2 id="roadmap-heading">Building a safer, more digitally confident Africa.</h2>
           <p>Our journey is bigger than telling people that cyber threats exist. We aim to give people the knowledge, practical skills and confidence to recognize risks, make safer decisions and respond when things go wrong.</p>
           <div className="roadmap-phases"><span>FOUNDATION</span><b>→</b><span>EXPANSION</span><b>→</b><span>CAPABILITY</span><b>→</b><span>SCALE</span></div>
+          <button
+            type="button"
+            className="roadmap-toggle"
+            onClick={toggleRoadmap}
+            aria-expanded={expanded}
+            aria-controls="roadmap-details"
+          >
+            <span>{expanded ? "HIDE ROADMAP" : "VIEW ROADMAP"}</span>
+            <span className="roadmap-toggle-icon" aria-hidden="true">{expanded ? "↑" : "↓"}</span>
+          </button>
         </div>
 
-        <div className="roadmap-track">
-          {roadmap.map((item, index) => (
-            <article key={item.year} data-index={index} ref={el => { refs.current[index] = el; }} className={`roadmap-item ${visible.includes(index) ? "is-visible" : ""}`}>
-              <div className="roadmap-year"><span>{item.year}</span><small>{item.phase}</small></div>
-              <div className="roadmap-content">
-                <div className="roadmap-phase">{item.phase}</div>
-                <h3>{item.title}</h3>
-                <p className="roadmap-description">{item.description}</p>
-                <ul>{item.goals.map(goal => <li key={goal}>{goal}</li>)}</ul>
-                {item.target && <div className="roadmap-target"><div className="roadmap-label">TARGET</div><strong>{item.target}</strong><p>{item.targetDescription}</p></div>}
-                <div className="roadmap-outcome"><div className="roadmap-label">OUR GOAL</div><strong>{item.outcome}</strong></div>
-              </div>
-            </article>
-          ))}
-        </div>
+        {expanded && (
+          <div id="roadmap-details" className="roadmap-details">
+            <div className="roadmap-track">
+              {roadmap.map((item, index) => (
+                <article key={item.year} data-index={index} ref={el => { refs.current[index] = el; }} className={`roadmap-item ${visible.includes(index) ? "is-visible" : ""}`}>
+                  <div className="roadmap-year"><span>{item.year}</span><small>{item.phase}</small></div>
+                  <div className="roadmap-content">
+                    <div className="roadmap-phase">{item.phase}</div>
+                    <h3>{item.title}</h3>
+                    <p className="roadmap-description">{item.description}</p>
+                    <ul>{item.goals.map(goal => <li key={goal}>{goal}</li>)}</ul>
+                    {item.target && <div className="roadmap-target"><div className="roadmap-label">TARGET</div><strong>{item.target}</strong><p>{item.targetDescription}</p></div>}
+                    <div className="roadmap-outcome"><div className="roadmap-label">OUR GOAL</div><strong>{item.outcome}</strong></div>
+                  </div>
+                </article>
+              ))}
+            </div>
 
-        <div className="roadmap-future">
-          <div className="eyebrow roadmap-gold">THE FUTURE WE ARE BUILDING</div>
-          <h3>Cybersecurity education should not be a privilege reserved for experts.</h3>
-          <p>It should be understandable, practical and accessible to everyone.</p>
-          <div className="roadmap-signature">VERIFY BEFORE YOU TRUST</div>
-          <small>Building the knowledge to stay safer in a connected world.</small>
-        </div>
+            <div className="roadmap-future">
+              <div className="eyebrow roadmap-gold">THE FUTURE WE ARE BUILDING</div>
+              <h3>Cybersecurity education should not be a privilege reserved for experts.</h3>
+              <p>It should be understandable, practical and accessible to everyone.</p>
+              <div className="roadmap-signature">VERIFY BEFORE YOU TRUST</div>
+              <small>Building the knowledge to stay safer in a connected world.</small>
+            </div>
+          </div>
+        )}
       </div>
 
       <style jsx>{`
@@ -75,6 +100,13 @@ export default function RoadmapScroll() {
         .roadmap-intro > p { max-width:760px; font-size:clamp(1rem,2.4vw,1.25rem); line-height:1.7; color:#c9d0cc; margin:38px 0 42px; padding-top:38px; border-top:1px solid #292f2b; }
         .roadmap-phases { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#f4b400; font-size:.7rem; letter-spacing:.12em; font-weight:900; }
         .roadmap-phases b { font-weight:900; }
+        .roadmap-toggle { margin-top:30px; min-height:48px; padding:13px 18px; border:1px solid #f4b400; border-radius:999px; background:transparent; color:#f4b400; display:inline-flex; align-items:center; gap:12px; font:inherit; font-size:.72rem; font-weight:900; letter-spacing:.12em; cursor:pointer; transition:background .2s ease, color .2s ease, transform .2s ease; }
+        .roadmap-toggle:hover { background:#f4b400; color:#080b09; }
+        .roadmap-toggle:focus-visible { outline:2px solid #f5f3ed; outline-offset:4px; }
+        .roadmap-toggle:active { transform:translateY(1px); }
+        .roadmap-toggle-icon { font-size:1rem; line-height:1; }
+        .roadmap-details { animation:roadmap-open .45s ease both; }
+        @keyframes roadmap-open { from { opacity:.45; } to { opacity:1; } }
         .roadmap-track { border-top:1px solid #292f2b; }
         .roadmap-item { display:grid; grid-template-columns:minmax(92px,150px) 1fr; gap:28px; padding:76px 0; border-bottom:1px solid #292f2b; opacity:0; transform:translateY(70px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
         .roadmap-item.is-visible { opacity:1; transform:translateY(0); }
@@ -101,6 +133,7 @@ export default function RoadmapScroll() {
           .roadmap-intro { padding-bottom:42px; }
           .roadmap-years { font-size:clamp(3rem,18vw,5rem); }
           .roadmap-phases { gap:8px; line-height:1.8; }
+          .roadmap-toggle { width:100%; justify-content:center; }
           .roadmap-item { grid-template-columns:1fr; gap:14px; padding:64px 0; }
           .roadmap-year { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
           .roadmap-year span { position:static; font-size:2rem; }
@@ -110,6 +143,7 @@ export default function RoadmapScroll() {
           .roadmap-content ul { font-size:1rem; }
         }
         @media (prefers-reduced-motion: reduce) {
+          .roadmap-details { animation:none; }
           .roadmap-item { opacity:1; transform:none; transition:none; }
         }
       `}</style>
