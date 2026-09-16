@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BookOpen, Clock3, FileWarning } from "lucide-react";
 import IncidentLibraryClient from "@/components/IncidentLibraryClient";
+import IncidentSubmissionCta from "@/components/IncidentSubmissionCta";
 
 export default function IncidentsPage() {
   const evidenceCategories = [
@@ -65,6 +66,10 @@ export default function IncidentsPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: "10px", paddingBottom: "10px" }}>
+        <IncidentSubmissionCta />
       </section>
 
       <section className="section" style={{ paddingTop: "10px", paddingBottom: "80px" }}>
