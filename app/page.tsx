@@ -10,6 +10,7 @@ const actions = [
   { icon: ShieldCheck, title: "Test my security", href: "/simulations" },
   { icon: WalletCards, title: "Crypto problem", href: "/crypto/troubleshooting" },
   { icon: Building2, title: "Protect my business", href: "/business" },
+  { icon: LockKeyhole, title: "Protect my accounts", href: "/secure-accounts" },
   { icon: Compass, title: "I don't know where to start", href: "/verify" },
   { icon: UserRoundCheck, title: "Need professional help", href: "/consultancy" },
   { icon: FileWarning, title: "Report an incident", href: "/incidents/submit", danger: true },
