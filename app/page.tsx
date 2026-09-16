@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PublicStats } from "@/components/PublicStats";
 import RoadmapScroll from "@/components/RoadmapScroll";
+import ScrollReveal from "@/components/ScrollReveal";
 import { Building2, Compass, FileWarning, Link2, LockKeyhole, MessageCircleWarning, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
@@ -56,9 +57,11 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <PublicStats />
-      <RoadmapScroll />
-      <section className="dark" style={{borderTop:"5px solid #f4b400",background:"#171b18",paddingTop:"72px"}}><div><div className="eyebrow gold">THE RULE</div><h2>Urgency is not proof.</h2><p>When money, passwords, codes, recovery phrases or access are involved, slow down and verify through a trusted channel.</p></div><div className="rule">VERIFY<br />BEFORE<br />YOU TRUST.</div></section>
+      <ScrollReveal><PublicStats /></ScrollReveal>
+      <ScrollReveal><RoadmapScroll /></ScrollReveal>
+      <ScrollReveal>
+        <section className="dark" style={{borderTop:"5px solid #f4b400",background:"#171b18",paddingTop:"72px"}}><div><div className="eyebrow gold">THE RULE</div><h2>Urgency is not proof.</h2><p>When money, passwords, codes, recovery phrases or access are involved, slow down and verify through a trusted channel.</p></div><div className="rule">VERIFY<br />BEFORE<br />YOU TRUST.</div></section>
+      </ScrollReveal>
     </main>
   );
 }
