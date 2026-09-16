@@ -43,11 +43,19 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
         .incident-warning-card{border-left:5px solid #d66a00!important;background:#fffaf0!important}
         .incident-warning-icon{color:#c84b1b!important}.incident-warning-label{color:#8e351d!important}
         .incident-case-action{border-top:1px solid #ead9c5;margin-top:16px;padding-top:14px;color:#6f2b18!important;font-weight:850}
-        .incident-emergency-card{background:#080b09!important;color:#f5f3ed!important;border:1px solid #292f2b!important}
-        .incident-emergency-card h2,.incident-emergency-card li,.incident-emergency-card strong{color:#f5f3ed!important}
-        .incident-emergency-card p{color:#c9d0cc!important}.incident-emergency-card .emergency-title{color:#f4b400!important;font-weight:900}
+        .incident-emergency-card{background:#080b09!important;color:#f5f3ed!important;border:1px solid #292f2b!important;opacity:1!important}
+        .incident-emergency-card h2,.incident-emergency-card li,.incident-emergency-card strong{color:#f5f3ed!important;opacity:1!important}
+        .incident-emergency-card p{color:#f0f3f1!important;opacity:1!important}
+        .incident-emergency-card .emergency-title{color:#f4b400!important;font-weight:900;opacity:1!important}
+        .incident-emergency-card .card{background:#111612!important;color:#f5f3ed!important;opacity:1!important}
+        .incident-emergency-card .card p{color:#f0f3f1!important;opacity:1!important}
+        .incident-emergency-card .card div{color:#f4b400!important;opacity:1!important}
         .emergency-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 24px}
-        .emergency-step{border:1px solid rgba(244,180,0,.35);background:#111612;border-radius:12px;padding:14px 12px;text-align:center;color:#f5f3ed!important;font-weight:900;letter-spacing:.04em}
+        .emergency-step{border:1px solid rgba(244,180,0,.35);background:#111612;border-radius:12px;padding:14px 12px;text-align:center;color:#f5f3ed!important;font-weight:900;letter-spacing:.04em;opacity:1!important}
+        .incident-closing-card{background:#080b09!important;color:#f5f3ed!important;border:1px solid #292f2b!important;opacity:1!important}
+        .incident-closing-card h2{color:#f5f3ed!important;opacity:1!important}
+        .incident-closing-card p{color:#f0f3f1!important;opacity:1!important}
+        .incident-closing-card .eyebrow{color:#f4b400!important;opacity:1!important}
         @media(max-width:700px){.emergency-steps{grid-template-columns:repeat(2,1fr)}}
       `}</style>
 
@@ -75,9 +83,9 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
 
       {(tools.length>0 || learning.length>0) && <section className="section"><div className="grid">{tools.length>0&&<div className="card" style={{borderTop:"4px solid #0b4f71"}}><div className="eyebrow">VERIFY TOOLS</div><h2>Use the right tool for the warning.</h2>{tools.map((x,i)=><div key={i} style={{marginTop:16,paddingTop:16,borderTop:i?"1px solid var(--line)":"0"}}><Link href={String(x.href||"#")} style={{fontWeight:900,color:"#0b4f71"}}>{String(x.label||"")} →</Link><p style={{margin:"6px 0 0",lineHeight:1.55}}>{String(x.reason||"")}</p></div>)}</div>}{learning.length>0&&<div className="card" style={{borderTop:"4px solid #f4b400"}}><div className="eyebrow">KEEP LEARNING</div><h2>Turn the incident into a security habit.</h2>{learning.map((x,i)=><div key={i} style={{marginTop:16,paddingTop:16,borderTop:i?"1px solid var(--line)":"0"}}><Link href={String(x.href||"/learn")} style={{fontWeight:900,color:"#8a5a00"}}>{String(x.label||"")} →</Link><p style={{margin:"6px 0 0",lineHeight:1.55}}>{String(x.reason||"")}</p></div>)}</div>}</div></section>}
 
-      <section className="section"><div className="card incident-emergency-card" style={{padding:30}}><div className="eyebrow emergency-title">IF THIS HAPPENS TO YOU</div><h2 style={{marginTop:10}}>STOP. SECURE. VERIFY. REPORT.</h2><div className="emergency-steps">{emergencyLabels.map((key,i)=><div className="emergency-step" key={key}>{i+1}. {key.toUpperCase()}</div>)}</div><div className="grid" style={{marginTop:10}}>{emergencyLabels.map((key,i)=>emergency[key]&&<div className="card" key={key} style={{background:"#111612",border:"1px solid rgba(244,180,0,.25)",color:"#f5f3ed"}}><div style={{color:"#f4b400",fontWeight:900,letterSpacing:".05em",fontSize:".75rem"}}>{i+1}. {key.toUpperCase()}</div><p style={{color:"#d8dedb",lineHeight:1.7,marginBottom:0}}>{String(emergency[key])}</p></div>)}</div></div></section>
+      <section className="section"><div className="card incident-emergency-card" style={{padding:30}}><div className="eyebrow emergency-title">IF THIS HAPPENS TO YOU</div><h2 style={{marginTop:10}}>STOP. SECURE. VERIFY. REPORT.</h2><div className="emergency-steps">{emergencyLabels.map((key,i)=><div className="emergency-step" key={key}>{i+1}. {key.toUpperCase()}</div>)}</div><div className="grid" style={{marginTop:10}}>{emergencyLabels.map((key,i)=>emergency[key]&&<div className="card" key={key} style={{background:"#111612",border:"1px solid rgba(244,180,0,.25)",color:"#f5f3ed"}}><div style={{color:"#f4b400",fontWeight:900,letterSpacing:".05em",fontSize:".75rem"}}>{i+1}. {key.toUpperCase()}</div><p style={{color:"#f0f3f1",lineHeight:1.7,marginBottom:0}}> {String(emergency[key])}</p></div>)}</div></div></section>
 
-      {incident.closing_title && <section className="section"><div className="card" style={{background:"#080b09",color:"#f5f3ed",border:"1px solid #292f2b"}}><div className="eyebrow" style={{color:"#f4b400"}}>VERIFY BEFORE YOU TRUST</div><h2 style={{color:"#f5f3ed",marginTop:10}}>{incident.closing_title}</h2><p style={{color:"#d8dedb",lineHeight:1.75}}>{incident.closing_message}</p></div></section>}
+      {incident.closing_title && <section className="section"><div className="card incident-closing-card" style={{padding:30}}><div className="eyebrow">VERIFY BEFORE YOU TRUST</div><h2 style={{marginTop:10}}>{incident.closing_title}</h2><p style={{lineHeight:1.75}}>{incident.closing_message}</p></div></section>}
 
       {strings(incident.source_notes).length>0 && <section className="section"><div style={{fontSize:".82rem",color:"var(--muted)"}}>{strings(incident.source_notes).map((x,i)=><p key={i}>{x}</p>)}</div></section>}
 
