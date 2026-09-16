@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type PlatformStats = {
   lessons: number;
@@ -36,6 +36,8 @@ export function PublicStats() {
   const [stats, setStats] = useState<PlatformStats>(initialStats);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     let mounted = true;
@@ -95,6 +97,24 @@ export function PublicStats() {
       document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("focus", refresh);
     };
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const index = Number((entry.target as HTMLElement).dataset.index);
+          setVisibleCards(current =>
+            current.includes(index) ? current : [...current, index]
+          );
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px 16% 0px" }
+    );
+
+    cardRefs.current.forEach(card => card && observer.observe(card));
+    return () => observer.disconnect();
   }, []);
 
   const incidentCount = Math.max(stats.incidents, PUBLIC_INCIDENT_CASES);
@@ -177,12 +197,17 @@ export function PublicStats() {
       </div>
 
       <div className="public-stats-grid">
-        {impactStats.map((item) => (
-          <article className="public-stat-card" key={item.label}>
+        {impactStats.map((item, index) => (
+          <article
+            className={`public-stat-card ${visibleCards.includes(index) ? "is-visible" : ""}`}
+            data-index={index}
+            key={item.label}
+            ref={element => {
+              cardRefs.current[index] = element;
+            }}
+          >
             <div className="public-stat-number">
-              {item.label === "Incident Cases"
-                ? formatActivityNumber(item.number)
-                : formatActivityNumber(item.number)}
+              {formatActivityNumber(item.number)}
             </div>
 
             <h3>{item.label}</h3>
@@ -202,6 +227,35 @@ export function PublicStats() {
               : "No recorded activity yet. Figures will update automatically as the platform is used."}
         </span>
       </div>
+
+      <style jsx>{`
+        .public-stat-card {
+          opacity: 0;
+          transform: translateY(45px);
+          transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+          will-change: opacity, transform;
+        }
+
+        .public-stat-card.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .public-stat-card:nth-child(2) { transition-delay: .08s; }
+        .public-stat-card:nth-child(3) { transition-delay: .16s; }
+        .public-stat-card:nth-child(4) { transition-delay: .24s; }
+        .public-stat-card:nth-child(5) { transition-delay: .32s; }
+        .public-stat-card:nth-child(6) { transition-delay: .40s; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .public-stat-card,
+          .public-stat-card.is-visible {
+            opacity: 1;
+            transform: none;
+            transition: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }
