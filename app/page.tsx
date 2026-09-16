@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { PublicStats } from "@/components/PublicStats";
-import { Building2, Compass, Link2, LockKeyhole, MessageCircleWarning, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
+import { Building2, Compass, FileWarning, Link2, LockKeyhole, MessageCircleWarning, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
   { icon: MessageCircleWarning, title: "Suspicious message", href: "/analyzer" },
   { icon: Siren, title: "Something happened", href: "/emergency" },
   { icon: Link2, title: "Verify a link", href: "/link-checker" },
   { icon: ShieldCheck, title: "Check my security", href: "/assessment" },
+  { icon: ShieldCheck, title: "Test my security", href: "/simulations" },
   { icon: WalletCards, title: "Crypto problem", href: "/crypto/troubleshooting" },
   { icon: Building2, title: "Protect my business", href: "/business" },
-  { icon: UserRoundCheck, title: "Need professional help", href: "/consultancy" },
   { icon: Compass, title: "I don't know where to start", href: "/verify" },
+  { icon: UserRoundCheck, title: "Need professional help", href: "/consultancy" },
+  { icon: FileWarning, title: "Report an incident", href: "/incidents/submit" },
 ];
 
 const features = [
