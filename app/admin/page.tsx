@@ -182,7 +182,8 @@ export default function RootAdminDashboard() {
             <ControlCard href="/admin/users" number="01A" title="Users & Access" description="Manage roles, account restrictions and protected administrator access." detail="Open Root Administration" />
             <ControlCard href="/admin/community" number="01B" title="Community Moderation" description="Review reports and moderate discussions and replies." detail="Open Moderation" />
             <ControlCard href="/admin/statistics" number="01C" title="Platform Statistics" description="Review aggregate security, learning, simulation and consultation activity." detail="Open Statistics" />
-            <ControlCard href="/security-hub" number="01D" title="Security Hub" description="Enter the user-facing security environment and its operational tools." detail="Open Security Hub" />
+            <ControlCard href="/admin/incident-submissions" number="01D" title="Incident Reports" description="Review submitted scam and cyber-incident reports before publication." detail="Open Incident Review" />
+            <ControlCard href="/security-hub" number="01E" title="Security Hub" description="Enter the user-facing security environment and its operational tools." detail="Open Security Hub" />
           </div>
         </section>
 
@@ -214,6 +215,7 @@ export default function RootAdminDashboard() {
           <Link href="/admin/users">Root Administration</Link>
           <Link href="/admin/community">Community Moderation</Link>
           <Link href="/admin/statistics">Platform Statistics</Link>
+          <Link href="/admin/incident-submissions">Incident Review</Link>
           <Link href="/security-hub">Security Hub</Link>
           <button type="button" onClick={() => void load()} className="admin-refresh-button">Refresh dashboard</button>
         </footer>
