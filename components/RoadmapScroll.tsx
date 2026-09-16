@@ -29,7 +29,7 @@ export default function RoadmapScroll() {
           }
         });
       },
-      { threshold: 0, rootMargin: "0px 0px 18% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -12% 0px" }
     );
 
     refs.current.forEach(el => el && observer.observe(el));
@@ -49,13 +49,7 @@ export default function RoadmapScroll() {
           <h2 id="roadmap-heading">Building a safer, more digitally confident Africa.</h2>
           <p>Our journey is bigger than telling people that cyber threats exist. We aim to give people the knowledge, practical skills and confidence to recognize risks, make safer decisions and respond when things go wrong.</p>
           <div className="roadmap-phases"><span>FOUNDATION</span><b>→</b><span>EXPANSION</span><b>→</b><span>CAPABILITY</span><b>→</b><span>SCALE</span></div>
-          <button
-            type="button"
-            className="roadmap-toggle"
-            onClick={toggleRoadmap}
-            aria-expanded={expanded}
-            aria-controls="roadmap-details"
-          >
+          <button type="button" className="roadmap-toggle" onClick={toggleRoadmap} aria-expanded={expanded} aria-controls="roadmap-details">
             <span>{expanded ? "HIDE ROADMAP" : "VIEW ROADMAP"}</span>
             <span className="roadmap-toggle-icon" aria-hidden="true">{expanded ? "↑" : "↓"}</span>
           </button>
@@ -108,7 +102,7 @@ export default function RoadmapScroll() {
         .roadmap-details { animation:roadmap-open .45s ease both; }
         @keyframes roadmap-open { from { opacity:.45; } to { opacity:1; } }
         .roadmap-track { border-top:1px solid #292f2b; }
-        .roadmap-item { display:grid; grid-template-columns:minmax(92px,150px) 1fr; gap:28px; padding:76px 0; border-bottom:1px solid #292f2b; opacity:0; transform:translateY(70px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+        .roadmap-item { display:grid; grid-template-columns:minmax(92px,150px) 1fr; gap:28px; padding:76px 0; border-bottom:1px solid #292f2b; opacity:0; transform:translateY(70px); transition:opacity 1.25s ease, transform 1.25s cubic-bezier(.2,.7,.2,1); }
         .roadmap-item.is-visible { opacity:1; transform:translateY(0); }
         .roadmap-year span { display:block; color:#f4b400; font-size:clamp(1.35rem,2.7vw,1.8rem); font-weight:900; letter-spacing:-.02em; position:sticky; top:96px; }
         .roadmap-year small { display:block; margin-top:10px; color:#6f7a73; font-size:.6rem; font-weight:900; letter-spacing:.12em; }
