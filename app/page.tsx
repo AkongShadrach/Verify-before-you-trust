@@ -12,7 +12,7 @@ const actions = [
   { icon: Building2, title: "Protect my business", href: "/business" },
   { icon: Compass, title: "I don't know where to start", href: "/verify" },
   { icon: UserRoundCheck, title: "Need professional help", href: "/consultancy" },
-  { icon: FileWarning, title: "Report an incident", href: "/incidents/submit" },
+  { icon: FileWarning, title: "Report an incident", href: "/incidents/submit", danger: true },
 ];
 
 const features = [
@@ -45,7 +45,7 @@ export default function Home() {
         <div className="panel">
           <small>START HERE</small><h2>What happened?</h2>
           <p>Choose the situation closest to yours. You do not need to know the cybersecurity term first.</p>
-          <div className="action-grid">{actions.map((action) => { const Icon = action.icon; return <Link className="action" href={action.href} key={action.title}><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center"}}><Icon size={20} strokeWidth={1.9}/></span><b>{action.title}</b><em aria-hidden="true">→</em></Link>; })}</div>
+          <div className="action-grid">{actions.map((action) => { const Icon = action.icon; const dangerStyle = action.danger ? { background: "#a93535", borderColor: "#a93535", color: "#fff" } : undefined; return <Link className="action" href={action.href} key={action.title} style={dangerStyle}><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",color:action.danger ? "#fff" : undefined}}><Icon size={20} strokeWidth={1.9}/></span><b style={action.danger ? {color:"#fff"} : undefined}>{action.title}</b><em aria-hidden="true" style={action.danger ? {color:"#fff"} : undefined}>→</em></Link>; })}</div>
         </div>
       </section>
       <div className="trust">Practical · Beginner-friendly · Nigeria + Africa aware · Safety-first · Human escalation</div>
