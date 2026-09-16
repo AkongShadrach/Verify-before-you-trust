@@ -43,6 +43,17 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
         .incident-warning-card{border-left:5px solid #d66a00!important;background:#fffaf0!important}
         .incident-warning-icon{color:#c84b1b!important}.incident-warning-label{color:#8e351d!important}
         .incident-case-action{border-top:1px solid #ead9c5;margin-top:16px;padding-top:14px;color:#6f2b18!important;font-weight:850}
+        .incident-evidence-card{background:#080b09!important;color:#f5f3ed!important;border:1px solid #292f2b!important;border-top:4px solid #f4b400!important;opacity:1!important}
+        .incident-evidence-card h2,.incident-evidence-card h3,.incident-evidence-card li,.incident-evidence-card strong{color:#f5f3ed!important;opacity:1!important}
+        .incident-evidence-card p{color:#f0f3f1!important;opacity:1!important}
+        .incident-evidence-card .evidence-title{color:#f4b400!important;font-weight:900;opacity:1!important}
+        .evidence-intro{max-width:850px;color:#f0f3f1!important;line-height:1.75}
+        .evidence-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+        .evidence-panel{background:#111612!important;border:1px solid #4b554f;border-radius:14px;padding:22px;color:#f5f3ed!important;opacity:1!important}
+        .evidence-panel .evidence-label{color:#f4b400!important;font-size:.72rem;font-weight:900;letter-spacing:.12em;opacity:1!important}
+        .evidence-panel p,.evidence-panel li{color:#f0f3f1!important;line-height:1.7;opacity:1!important}
+        .evidence-panel ul{margin:12px 0 0;padding-left:22px}
+        .evidence-empty{color:#cbd2ce!important;font-style:italic;line-height:1.7}
         .incident-emergency-card{background:#080b09!important;color:#f5f3ed!important;border:1px solid #292f2b!important;opacity:1!important}
         .incident-emergency-card h2,.incident-emergency-card li,.incident-emergency-card strong{color:#f5f3ed!important;opacity:1!important}
         .incident-emergency-card p{color:#f0f3f1!important;opacity:1!important}
@@ -56,7 +67,7 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
         .incident-closing-card h2{color:#f5f3ed!important;opacity:1!important}
         .incident-closing-card p{color:#f0f3f1!important;opacity:1!important}
         .incident-closing-card .eyebrow{color:#f4b400!important;opacity:1!important}
-        @media(max-width:700px){.emergency-steps{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:700px){.emergency-steps{grid-template-columns:repeat(2,1fr)}.evidence-grid{grid-template-columns:1fr}}
       `}</style>
 
       <section className="page-hero">
@@ -77,7 +88,12 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
 
       {(victims.length>0 || unknowns.length>0) && <section className="section"><div className="grid">{victims.length>0&&<div className="card" style={{borderTop:"3px solid #2f8f62"}}><CheckCircle2 size={23} style={{marginBottom:12}}/><div className="eyebrow">WHAT THE VICTIM DID RIGHT</div>{victims.map((x,i)=><div key={i}><h3>{String(x.title??"")}</h3><p>{String(x.description??"")}</p></div>)}</div>}{unknowns.length>0&&<div className="card" style={{borderTop:"3px solid #b87a00"}}><CircleHelp size={23} style={{marginBottom:12}}/><div className="eyebrow">WHAT REMAINS UNKNOWN</div>{unknowns.map((x,i)=><div key={i}><h3>{String(x.title??"")}</h3><p>{String(x.description??"")}</p></div>)}</div>}</div></section>}
 
-      {(incident.confirmed_facts.length>0 || incident.hypotheses.length>0) && <section className="section"><div className="section-intro"><div><div className="eyebrow">FACTS / HYPOTHESES</div><h2>Facts first. Hypotheses second.</h2></div><p>Keeping these categories separate is part of the lesson.</p></div><div className="grid">{incident.confirmed_facts.length>0&&<div className="card"><div className="eyebrow" style={{color:"#2f8f62"}}>DOCUMENTED / REPORTED FACTS</div><ul style={{lineHeight:1.8}}>{strings(incident.confirmed_facts).map(x=><li key={x}>{x}</li>)}</ul></div>}{incident.hypotheses.length>0&&<div className="card"><div className="eyebrow" style={{color:"#b87a00"}}>TECHNICAL HYPOTHESES</div><ul style={{lineHeight:1.8}}>{strings(incident.hypotheses).map(x=><li key={x}>{x}</li>)}</ul></div>}</div></section>}
+      <section className="section"><div className="card incident-evidence-card" style={{padding:30}}><div className="eyebrow evidence-title">READ INCIDENTS DIFFERENTLY</div><h2 style={{marginTop:10}}>Facts first. Hypotheses second.</h2><p className="evidence-intro">A good incident report tells you what is confirmed, what was reported, what is technically suspected and what remains unknown. We keep those categories separate so readers can learn from real events without turning assumptions into facts.</p><div className="evidence-grid">
+        <div className="evidence-panel"><div className="evidence-label">CONFIRMED</div><p>These are facts directly documented in the source material or otherwise established for this case.</p>{strings(incident.confirmed_facts).length>0?<ul>{strings(incident.confirmed_facts).map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className="evidence-empty">No confirmed facts are published here beyond the case description.</p>}</div>
+        <div className="evidence-panel"><div className="evidence-label">REPORTED</div><p>This is what the available report says happened. It is presented as reported information rather than expanded into details the source did not establish.</p><p>{incident.case_intro || incident.summary}</p></div>
+        <div className="evidence-panel"><div className="evidence-label">HYPOTHESIS</div><p>Technical explanations belong here only when they are actually supported or explicitly identified as possibilities.</p>{strings(incident.hypotheses).length>0?<ul>{strings(incident.hypotheses).map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className="evidence-empty">No additional technical hypothesis is being asserted for this case.</p>}</div>
+        <div className="evidence-panel"><div className="evidence-label">UNKNOWN</div><p>These are important details that the available reporting does not establish. We do not fill the gaps by guessing.</p>{strings(incident.unknowns).length>0?<ul>{strings(incident.unknowns).map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className="evidence-empty">The available public material does not establish additional details in this category.</p>}</div>
+      </div></div></section>
 
       {(incident.lessons.length>0 || incident.response_steps.length>0) && <section className="section"><div className="grid">{incident.lessons.length>0&&<div className="card"><div className="eyebrow" style={{color:"#0b4f71"}}>LESSONS FROM THIS CASE</div><ul style={{lineHeight:1.8}}>{strings(incident.lessons).map(x=><li key={x}>{x}</li>)}</ul></div>}{incident.response_steps.length>0&&<div className="card"><div className="eyebrow" style={{color:"#8a5a00"}}>WHAT TO DO NOW</div><ol style={{lineHeight:1.8}}>{strings(incident.response_steps).map(x=><li key={x}>{x}</li>)}</ol></div>}</div></section>}
 
