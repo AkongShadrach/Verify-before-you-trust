@@ -102,13 +102,16 @@ export default function IncidentSubmissionReviewPage() {
       .incident-review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.25rem;align-items:start;width:100%;min-width:0}
       .incident-review-layout>section{min-width:0;width:100%}
       .incident-review-list{display:grid;gap:.7rem;min-width:0}
-      .incident-review-item{width:100%;min-width:0;overflow:hidden}
-      .incident-review-item strong,.incident-review-item small{display:block;margin-top:.35rem;overflow-wrap:anywhere}
-      .incident-detail-card{display:grid;gap:.75rem;min-width:0;overflow-wrap:anywhere}
-      .incident-detail-card p{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
-      .incident-detail-card small{display:block;margin-top:.25rem;overflow-wrap:anywhere}
-      .incident-review-controls{margin-top:1rem;min-width:0}
-      .incident-review-controls label{display:grid;gap:.4rem;margin-top:1rem;font-weight:800;color:#39352f;min-width:0}
+      .incident-review-item{width:100%;min-width:0;overflow:hidden;color:#f5f3ed!important}
+      .incident-review-item span{color:#d9aa20!important;font-weight:800}
+      .incident-review-item strong{display:block;color:#f5f3ed!important;margin-top:.35rem}
+      .incident-review-item small{display:block;color:#c9d0cc!important;margin-top:.35rem;overflow-wrap:anywhere}
+      .incident-detail-card{display:grid;gap:.75rem;min-width:0;overflow-wrap:anywhere;color:#f5f3ed!important}
+      .incident-detail-card strong{display:block;color:#d9aa20!important;font-size:1.12rem}
+      .incident-detail-card small{display:block;color:#f5f3ed!important;margin-top:.25rem;overflow-wrap:anywhere}
+      .incident-detail-card p{color:#f5f3ed!important;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;margin:.25rem 0 0}
+      .incident-review-controls{margin-top:1rem;min-width:0;color:#f5f3ed!important}
+      .incident-review-controls label{display:grid;gap:.4rem;margin-top:1rem;font-weight:800;color:#f5f3ed!important;min-width:0}
       .incident-review-controls label:first-child{margin-top:0}
       .incident-review-controls select,.incident-review-controls input,.incident-review-controls textarea{width:100%;min-width:0;max-width:100%;font:inherit;border:1px solid #cbc5b9;border-radius:10px;padding:11px;background:#fffdf8;color:#27241f;box-sizing:border-box}
       .incident-review-controls textarea{resize:vertical}
