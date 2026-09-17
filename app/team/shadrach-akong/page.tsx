@@ -24,7 +24,7 @@ export default function ShadrachAkongProfile() {
 
             <h2>Shadrach Akong</h2>
 
-            <p className="team-role">Cybersecurity Awareness Advocate</p>
+            <p className="team-role">Founder &amp; Technical Lead</p>
 
             <p>
               Shadrach Akong is a Computer Science graduate and cybersecurity
