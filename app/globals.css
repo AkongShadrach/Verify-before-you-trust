@@ -8082,16 +8082,18 @@ select,
 
 
 .partnership-button {
-  background: var(--gold) !important;
-  border-color: var(--gold) !important;
-  color: #171b18 !important;
+  background: #b77900 !important;
+  border-color: #b77900 !important;
+  color: #fff !important;
   font-weight: 900;
 }
 
-.partnership-button:hover {
-  background: #ffd04a !important;
-  border-color: #ffd04a !important;
-  color: #171b18 !important;
+.partnership-button:hover,
+.partnership-button:focus-visible,
+.partnership-button:active {
+  background: #b77900 !important;
+  border-color: #b77900 !important;
+  color: #fff !important;
 }
 
 .scroll-reveal-delayed {
