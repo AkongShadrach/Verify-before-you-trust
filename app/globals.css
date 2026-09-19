@@ -8560,3 +8560,65 @@ select,
     padding-top: 22px;
   }
 }
+
+
+/* =========================
+   HOMEPAGE CLOSING / IMPACT ZONE
+========================= */
+.homepage-closing-zone {
+  position: relative;
+  padding: 10px 0 42px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(244,180,0,.05), transparent 22%),
+    linear-gradient(180deg, #e8eef1 0%, #dfe8ec 100%);
+}
+
+.homepage-closing-zone > .scroll-reveal {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage-closing-zone > .scroll-reveal + .scroll-reveal {
+  margin-top: 34px;
+}
+
+.homepage-closing-zone .public-stats.section {
+  margin-top: 54px;
+}
+
+@media (max-width: 560px) {
+  .homepage-closing-zone {
+    padding-bottom: 30px;
+  }
+
+  .homepage-closing-zone > .scroll-reveal + .scroll-reveal {
+    margin-top: 26px;
+  }
+
+  .homepage-closing-zone .public-stats.section {
+    margin: 46px 20px 0;
+    padding: 74px 18px 34px;
+    border-radius: 32px;
+  }
+
+  .public-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .public-stats-heading h2 {
+    font-size: clamp(2.55rem, 12vw, 4rem) !important;
+  }
+
+  .public-stats-heading > p:not(.eyebrow) {
+    font-size: 1.03rem !important;
+    line-height: 1.75 !important;
+  }
+
+  .impact-float {
+    font-size: 2.7rem !important;
+  }
+
+  .impact-trophy-3 {
+    font-size: 2.8rem !important;
+  }
+}
