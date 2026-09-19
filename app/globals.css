@@ -8527,3 +8527,36 @@ select,
     animation-duration: 2.4s !important;
   }
 }
+
+
+/* =========================
+   HOMEPAGE CLOSING ZONE
+   Impact → Roadmap → Partnership → Contact → Rule
+========================= */
+
+.homepage-closing-zone {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(244,180,0,.055), transparent 25%),
+    linear-gradient(180deg, #e8eff2 0%, #e6eef1 100%);
+  padding: 30px 0 0;
+}
+
+.homepage-closing-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(11,61,92,.025), transparent 28%, transparent 72%, rgba(11,61,92,.025));
+}
+
+.homepage-closing-zone > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .homepage-closing-zone {
+    padding-top: 22px;
+  }
+}
