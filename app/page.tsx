@@ -141,8 +141,8 @@ export default function Home() {
       </ScrollReveal>
       <ScrollReveal>
         <section className="dark" style={{borderTop:"5px solid #f4b400",background:"#171b18",paddingTop:"72px"}}><div><div className="eyebrow gold">THE RULE</div><h2>Urgency is not proof.</h2><p>When money, passwords, codes, recovery phrases or access are involved, slow down and verify through a trusted channel.</p></div><div className="rule">VERIFY<br />BEFORE<br />YOU TRUST.</div></section>
-      </div>
       </ScrollReveal>
+      </div>
     </main>
   );
 }
