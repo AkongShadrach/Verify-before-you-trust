@@ -60,30 +60,39 @@ export default function Home() {
       <ScrollReveal><PublicStats /></ScrollReveal>
       <ScrollReveal><RoadmapScroll /></ScrollReveal>
       <ScrollReveal>
-        <section className="section">
-          <div className="card" style={{borderTop:"4px solid #f4b400",background:"#f8fbfc"}}>
-            <div className="section-intro" style={{marginBottom:"2rem"}}>
+        <section className="section contact-section">
+          <div className="contact-shell">
+            <div className="contact-heading">
               <div>
-                <div className="eyebrow">GET IN TOUCH</div>
+                <div className="eyebrow contact-eyebrow">GET IN TOUCH</div>
                 <h2>Talk to VERIFY BEFORE YOU TRUST.</h2>
               </div>
-              <p>For cybersecurity awareness, education, partnerships and professional support, you can reach us through the details below.</p>
+              <p>For cybersecurity awareness, education, partnerships and professional support, reach us through the details below.</p>
             </div>
-            <div className="grid">
-              <div className="card" style={{margin:0}}>
-                <MapPin size={25} strokeWidth={1.8} aria-hidden="true" />
-                <h3>Our Office</h3>
-                <p>No. 4 Ikom–Calabar Road, Ntamkpo, Ugep, Cross River State, Nigeria</p>
+            <div className="contact-grid">
+              <div className="contact-card">
+                <div className="contact-icon"><MapPin size={24} strokeWidth={1.8} aria-hidden="true" /></div>
+                <div className="contact-card-copy">
+                  <span>OUR OFFICE</span>
+                  <h3>Visit us</h3>
+                  <p>No. 4 Ikom–Calabar Road, Ntamkpo, Ugep, Cross River State, Nigeria</p>
+                </div>
               </div>
-              <a className="card" href="tel:+2348021453679" style={{margin:0}}>
-                <Phone size={25} strokeWidth={1.8} aria-hidden="true" />
-                <h3>Phone</h3>
-                <p>+234 802 145 3679</p>
+              <a className="contact-card" href="tel:+2348021453679">
+                <div className="contact-icon"><Phone size={24} strokeWidth={1.8} aria-hidden="true" /></div>
+                <div className="contact-card-copy">
+                  <span>PHONE</span>
+                  <h3>Call us</h3>
+                  <p>+234 802 145 3679</p>
+                </div>
               </a>
-              <a className="card" href="mailto:consultant@verifybeforeyoutrust.com" style={{margin:0}}>
-                <Mail size={25} strokeWidth={1.8} aria-hidden="true" />
-                <h3>Email</h3>
-                <p>consultant@verifybeforeyoutrust.com</p>
+              <a className="contact-card" href="mailto:consultant@verifybeforeyoutrust.com">
+                <div className="contact-icon"><Mail size={24} strokeWidth={1.8} aria-hidden="true" /></div>
+                <div className="contact-card-copy">
+                  <span>EMAIL</span>
+                  <h3>Email us</h3>
+                  <p>consultant@verifybeforeyoutrust.com</p>
+                </div>
               </a>
             </div>
           </div>
