@@ -99,7 +99,7 @@ export default function Home() {
           </div>
         </section>
       </ScrollReveal>
-      <ScrollReveal>
+      <ScrollReveal className="scroll-reveal-delayed">
         <section className="section contact-section">
           <div className="contact-shell">
             <div className="contact-heading">
