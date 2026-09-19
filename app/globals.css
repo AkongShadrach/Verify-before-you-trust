@@ -8100,3 +8100,189 @@ select,
   transition-duration: 1.25s !important;
   transition-delay: .18s !important;
 }
+
+
+/* =========================
+   IMPACT / ACHIEVEMENT SECTION
+========================= */
+
+.public-stats {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 1px solid rgba(244,180,0,.22);
+  border-bottom: 1px solid rgba(244,180,0,.22);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(244,180,0,.07), transparent 30%),
+    radial-gradient(circle at 8% 80%, rgba(11,61,92,.08), transparent 28%);
+}
+
+.public-stats::before {
+  content: "";
+  position: absolute;
+  inset: 24px 0;
+  border: 1px solid rgba(244,180,0,.12);
+  border-radius: 32px;
+  pointer-events: none;
+}
+
+.public-stats-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.public-stats-heading .eyebrow {
+  color: #a97800;
+}
+
+.public-stats-heading h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+
+.public-stats-heading > p:not(.eyebrow) {
+  margin: 0 auto;
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 1.03rem;
+}
+
+.public-stats-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.public-stat-card {
+  background: rgba(255,255,255,.72) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(167,120,0,.25) !important;
+  box-shadow: 0 16px 38px rgba(11,61,92,.07);
+}
+
+.public-stat-card:hover {
+  border-color: rgba(167,120,0,.55) !important;
+  box-shadow: 0 20px 45px rgba(11,61,92,.11);
+}
+
+.public-stat-number {
+  color: #a97800 !important;
+}
+
+.public-stats-note {
+  position: relative;
+  z-index: 2;
+  border-color: rgba(167,120,0,.3) !important;
+  background: rgba(255,248,223,.78) !important;
+}
+
+.public-stats-note-mark {
+  color: #a97800 !important;
+}
+
+.public-stats-celebration {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.impact-float {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #c08a00;
+  opacity: .23;
+  text-shadow: 0 4px 20px rgba(244,180,0,.28);
+  animation: impactFloat 6s ease-in-out infinite;
+}
+
+.impact-crown { left: 5%; top: 18%; font-size: 4.5rem; animation-delay: -.8s; }
+.impact-trophy { right: 5%; top: 22%; font-size: 4rem; animation-delay: -2.4s; }
+.impact-star { left: 13%; bottom: 20%; font-size: 2.8rem; animation-delay: -1.7s; }
+.impact-award { right: 15%; bottom: 17%; font-size: 3.4rem; animation-delay: -3.2s; }
+.impact-shield { left: 3%; top: 57%; font-size: 2.8rem; animation-delay: -4.1s; }
+.impact-spark { right: 7%; top: 60%; font-size: 2.3rem; animation-delay: -5s; }
+
+@keyframes impactFloat {
+  0%,100% { transform: translate3d(0,0,0) rotate(-4deg); }
+  50% { transform: translate3d(0,-16px,0) rotate(5deg); }
+}
+
+.public-stats-join {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.public-stats-join .button {
+  background: #b77900 !important;
+  border-color: #b77900 !important;
+  color: #fff !important;
+  font-weight: 900;
+}
+
+.public-stats-join .button:hover {
+  background: #b77900 !important;
+  border-color: #b77900 !important;
+  color: #fff !important;
+}
+
+.public-stats-join span {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .public-stats {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .public-stats::before {
+    inset: 18px 6px;
+    border-radius: 24px;
+  }
+
+  .impact-crown { left: 1%; top: 14%; font-size: 2.8rem; }
+  .impact-trophy { right: 0; top: 25%; font-size: 2.7rem; }
+  .impact-star { left: 4%; bottom: 25%; font-size: 2rem; }
+  .impact-award { right: 4%; bottom: 21%; font-size: 2.2rem; }
+  .impact-shield { left: 0; top: 53%; font-size: 1.9rem; }
+  .impact-spark { right: 1%; top: 58%; font-size: 1.7rem; }
+
+  .public-stats-heading {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .public-stats-heading h2 {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+
+  .public-stats-join {
+    display: grid;
+    gap: 9px;
+  }
+
+  .public-stats-join .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-float {
+    animation: none;
+  }
+}
