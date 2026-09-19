@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PublicStats } from "@/components/PublicStats";
 import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
-import { Building2, Compass, FileWarning, Link2, LockKeyhole, MessageCircleWarning, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
+import { Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
   { icon: MessageCircleWarning, title: "Suspicious message", href: "/analyzer" },
@@ -59,6 +59,36 @@ export default function Home() {
       </section>
       <ScrollReveal><PublicStats /></ScrollReveal>
       <ScrollReveal><RoadmapScroll /></ScrollReveal>
+      <ScrollReveal>
+        <section className="section">
+          <div className="card" style={{borderTop:"4px solid #f4b400",background:"#f8fbfc"}}>
+            <div className="section-intro" style={{marginBottom:"2rem"}}>
+              <div>
+                <div className="eyebrow">GET IN TOUCH</div>
+                <h2>Talk to VERIFY BEFORE YOU TRUST.</h2>
+              </div>
+              <p>For cybersecurity awareness, education, partnerships and professional support, you can reach us through the details below.</p>
+            </div>
+            <div className="grid" style={{gridTemplateColumns:"repeat(3,1fr)"}}>
+              <div className="card" style={{margin:0}}>
+                <MapPin size={25} strokeWidth={1.8} aria-hidden="true" />
+                <h3>Our Office</h3>
+                <p>No. 4 Ikom–Calabar Road, Ntamkpo, Ugep, Cross River State, Nigeria</p>
+              </div>
+              <a className="card" href="tel:+2348021453679" style={{margin:0}}>
+                <Phone size={25} strokeWidth={1.8} aria-hidden="true" />
+                <h3>Phone</h3>
+                <p>+234 802 145 3679</p>
+              </a>
+              <a className="card" href="mailto:consultant@verifybeforeyoutrust.com" style={{margin:0}}>
+                <Mail size={25} strokeWidth={1.8} aria-hidden="true" />
+                <h3>Email</h3>
+                <p>consultant@verifybeforeyoutrust.com</p>
+              </a>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
       <ScrollReveal>
         <section className="dark" style={{borderTop:"5px solid #f4b400",background:"#171b18",paddingTop:"72px"}}><div><div className="eyebrow gold">THE RULE</div><h2>Urgency is not proof.</h2><p>When money, passwords, codes, recovery phrases or access are involved, slow down and verify through a trusted channel.</p></div><div className="rule">VERIFY<br />BEFORE<br />YOU TRUST.</div></section>
       </ScrollReveal>
