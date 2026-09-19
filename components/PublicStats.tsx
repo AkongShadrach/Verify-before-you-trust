@@ -170,11 +170,24 @@ export function PublicStats() {
     <section className="public-stats section" aria-labelledby="impact-heading">
       <div className="public-stats-celebration" aria-hidden="true">
         <span className="impact-float impact-crown">♛</span>
+        <span className="impact-float impact-crown-2">♛</span>
+        <span className="impact-float impact-crown-3">♛</span>
+        <span className="impact-float impact-crown-4">♛</span>
         <span className="impact-float impact-trophy">🏆</span>
+        <span className="impact-float impact-trophy-2">🏆</span>
         <span className="impact-float impact-star">✦</span>
+        <span className="impact-float impact-star-2">✦</span>
+        <span className="impact-float impact-star-3">✦</span>
         <span className="impact-float impact-award">★</span>
         <span className="impact-float impact-shield">◈</span>
+        <span className="impact-float impact-shield-2">◈</span>
         <span className="impact-float impact-spark">✦</span>
+        <span className="impact-float impact-spark-2">✦</span>
+        {Array.from({ length: 12 }, (_, index) => (
+          <span className="impact-confetti" key={index}>
+            {index % 3 === 0 ? "✦" : index % 3 === 1 ? "◆" : "•"}
+          </span>
+        ))}
       </div>
 
       <div className="public-stats-heading">
