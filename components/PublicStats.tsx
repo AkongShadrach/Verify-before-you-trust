@@ -168,16 +168,25 @@ export function PublicStats() {
 
   return (
     <section className="public-stats section" aria-labelledby="impact-heading">
+      <div className="public-stats-celebration" aria-hidden="true">
+        <span className="impact-float impact-crown">♛</span>
+        <span className="impact-float impact-trophy">🏆</span>
+        <span className="impact-float impact-star">✦</span>
+        <span className="impact-float impact-award">★</span>
+        <span className="impact-float impact-shield">◈</span>
+        <span className="impact-float impact-spark">✦</span>
+      </div>
+
       <div className="public-stats-heading">
         <p className="eyebrow">OUR IMPACT</p>
 
         <h2 id="impact-heading">
-          Security awareness built around real action.
+          Creating real change in the digital world.
         </h2>
 
         <p>
-          VERIFY BEFORE YOU TRUST brings practical cybersecurity education,
-          assessment, simulations and support together in one place.
+          Every lesson, assessment, simulation, incident report and conversation
+          helps people build safer digital habits and make better security decisions.
         </p>
 
         {error && (
@@ -218,7 +227,7 @@ export function PublicStats() {
       </div>
 
       <div className="public-stats-note">
-        <span className="public-stats-note-mark">VERIFY</span>
+        <span className="public-stats-note-mark">OUR PROGRESS</span>
         <span>
           {error
             ? "Impact figures are temporarily unavailable; no placeholder totals are shown."
@@ -226,6 +235,11 @@ export function PublicStats() {
               ? "Platform figures reflect recorded activity and published incident cases."
               : "No recorded activity yet. Figures will update automatically as the platform is used."}
         </span>
+      </div>
+
+      <div className="public-stats-join">
+        <a href="/team" className="button primary">JOIN OUR TEAM →</a>
+        <span>Be part of the people building a safer digital culture.</span>
       </div>
 
       <style jsx>{`
