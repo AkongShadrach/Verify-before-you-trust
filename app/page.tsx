@@ -69,7 +69,7 @@ export default function Home() {
               </div>
               <p>For cybersecurity awareness, education, partnerships and professional support, you can reach us through the details below.</p>
             </div>
-            <div className="grid" style={{gridTemplateColumns:"repeat(3,1fr)"}}>
+            <div className="grid">
               <div className="card" style={{margin:0}}>
                 <MapPin size={25} strokeWidth={1.8} aria-hidden="true" />
                 <h3>Our Office</h3>
