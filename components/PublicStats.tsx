@@ -418,10 +418,10 @@ export function PublicStats() {
           opacity: .44;
           animation: impactFloat 6.5s ease-in-out infinite;
         }
-        .impact-crown-1 { left: 5%; top: 16%; }
-        .impact-crown-2 { right: 6%; top: 29%; animation-delay: -2s; }
-        .impact-crown-3 { left: 8%; bottom: 25%; animation-delay: -4s; }
-        .impact-crown-4 { right: 8%; bottom: 18%; animation-delay: -1s; }
+        .impact-crown-1 { left: 5%; top: 13%; animation-delay: -.6s; }
+        .impact-crown-2 { right: 6%; top: 34%; animation-delay: -2.8s; }
+        .impact-crown-3 { left: 8%; bottom: 22%; animation-delay: -4.4s; }
+        .impact-crown-4 { right: 9%; bottom: 8%; animation-delay: -1.6s; }
 
         .impact-star {
           color: #f4b400;
