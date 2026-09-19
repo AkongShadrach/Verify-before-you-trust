@@ -8197,6 +8197,7 @@ select,
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -8205,21 +8206,52 @@ select,
   display: grid;
   place-items: center;
   color: #c08a00;
-  opacity: .23;
+  opacity: .30;
   text-shadow: 0 4px 20px rgba(244,180,0,.28);
-  animation: impactFloat 6s ease-in-out infinite;
+  animation: impactFloat 2.8s ease-in-out infinite;
 }
 
-.impact-crown { left: 5%; top: 18%; font-size: 4.5rem; animation-delay: -.8s; }
-.impact-trophy { right: 5%; top: 22%; font-size: 4rem; animation-delay: -2.4s; }
-.impact-star { left: 13%; bottom: 20%; font-size: 2.8rem; animation-delay: -1.7s; }
-.impact-award { right: 15%; bottom: 17%; font-size: 3.4rem; animation-delay: -3.2s; }
-.impact-shield { left: 3%; top: 57%; font-size: 2.8rem; animation-delay: -4.1s; }
-.impact-spark { right: 7%; top: 60%; font-size: 2.3rem; animation-delay: -5s; }
+.impact-crown { left: 4%; top: 8%; font-size: 4.8rem; animation-delay: -.4s; }
+.impact-crown-2 { left: 84%; top: 7%; font-size: 3.7rem; animation-delay: -1.1s; }
+.impact-crown-3 { left: 7%; top: 43%; font-size: 2.8rem; animation-delay: -1.8s; }
+.impact-crown-4 { right: 8%; top: 48%; font-size: 3rem; animation-delay: -.7s; }
+.impact-trophy { right: 4%; top: 18%; font-size: 4.2rem; animation-delay: -1.4s; }
+.impact-trophy-2 { left: 88%; bottom: 18%; font-size: 3.2rem; animation-delay: -2.2s; }
+.impact-star { left: 14%; bottom: 21%; font-size: 2.8rem; animation-delay: -1.7s; }
+.impact-star-2 { right: 10%; top: 34%; font-size: 2.4rem; animation-delay: -.9s; }
+.impact-star-3 { left: 5%; bottom: 10%; font-size: 2rem; animation-delay: -2.4s; }
+.impact-award { right: 15%; bottom: 17%; font-size: 3.4rem; animation-delay: -2.1s; }
+.impact-shield { left: 3%; top: 60%; font-size: 2.8rem; animation-delay: -1.5s; }
+.impact-shield-2 { right: 4%; top: 65%; font-size: 2.2rem; animation-delay: -2.7s; }
+.impact-spark { right: 7%; top: 57%; font-size: 2.3rem; animation-delay: -2.5s; }
+.impact-spark-2 { left: 20%; top: 28%; font-size: 1.8rem; animation-delay: -1.2s; }
+
+.impact-confetti {
+  position: absolute;
+  top: -8%;
+  color: #d49a00;
+  opacity: .28;
+  font-size: 1.35rem;
+  animation: impactConfettiFall 5.5s linear infinite;
+}
+
+.impact-confetti:nth-child(15n+1) { left: 12%; animation-delay: -1.2s; }
+.impact-confetti:nth-child(15n+2) { left: 27%; animation-delay: -3.4s; }
+.impact-confetti:nth-child(15n+3) { left: 43%; animation-delay: -2.1s; }
+.impact-confetti:nth-child(15n+4) { left: 59%; animation-delay: -4.2s; }
+.impact-confetti:nth-child(15n+5) { left: 74%; animation-delay: -.8s; }
+.impact-confetti:nth-child(15n+6) { left: 88%; animation-delay: -2.8s; }
 
 @keyframes impactFloat {
-  0%,100% { transform: translate3d(0,0,0) rotate(-4deg); }
-  50% { transform: translate3d(0,-16px,0) rotate(5deg); }
+  0%,100% { transform: translate3d(0,0,0) rotate(-7deg) scale(.96); }
+  50% { transform: translate3d(0,-22px,0) rotate(8deg) scale(1.04); }
+}
+
+@keyframes impactConfettiFall {
+  0% { transform: translate3d(0,-20px,0) rotate(0deg); opacity: 0; }
+  10% { opacity: .28; }
+  50% { transform: translate3d(12px,45vh,0) rotate(160deg); opacity: .30; }
+  100% { transform: translate3d(-10px,105vh,0) rotate(340deg); opacity: 0; }
 }
 
 .public-stats-join {
