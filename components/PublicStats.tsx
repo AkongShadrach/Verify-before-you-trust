@@ -180,6 +180,7 @@ export function PublicStats() {
         <span className="impact-crown impact-crown-2">♛</span>
         <span className="impact-crown impact-crown-3">♛</span>
         <span className="impact-crown impact-crown-4">♛</span>
+        <span className="impact-trophy impact-trophy-center">🏆</span>
         <span className="impact-star impact-star-1">✦</span>
         <span className="impact-star impact-star-2">✦</span>
         <span className="impact-star impact-star-3">✦</span>
@@ -298,6 +299,7 @@ export function PublicStats() {
         .public-stats-heading {
           position: relative;
           z-index: 3;
+          isolation: isolate;
           max-width: 900px;
           margin: 0 auto 42px;
           text-align: center;
@@ -305,6 +307,7 @@ export function PublicStats() {
 
         .public-stats-heading .eyebrow { color: var(--gold); }
         .public-stats-heading h2 {
+          position: relative;
           color: #fff;
           font-size: clamp(2.65rem, 6vw, 5.6rem);
           line-height: .96;
@@ -383,20 +386,42 @@ export function PublicStats() {
         .impact-ring-2 { right: 10%; top: 41%; animation-delay: -4.5s; }
         .impact-ring-3 { right: 16%; bottom: 12%; width: 20px; height: 20px; animation-delay: -1s; }
 
+        .impact-trophy {
+          position: absolute;
+          color: #f4b400;
+          font-size: clamp(2.8rem, 9vw, 5.8rem);
+          line-height: 1;
+          text-shadow: 0 0 22px rgba(244,180,0,.42);
+          filter: drop-shadow(0 8px 12px rgba(0,0,0,.28));
+          opacity: .58;
+          animation: impactFloat 7s ease-in-out infinite;
+        }
+        .impact-trophy-center {
+          left: 50%;
+          top: 18%;
+          transform: translateX(-50%);
+          font-size: clamp(8rem, 28vw, 15rem);
+          opacity: .13;
+          filter: blur(.2px) drop-shadow(0 12px 20px rgba(0,0,0,.34));
+          z-index: 0;
+          animation-duration: 9s;
+          animation-delay: -2s;
+        }
+
         .impact-crown {
           color: #f4b400;
-          font-size: clamp(2.1rem, 6vw, 4.5rem);
+          font-size: clamp(2rem, 6vw, 4.2rem);
           line-height: 1;
           font-family: Georgia, "Times New Roman", serif;
           font-weight: 700;
           text-shadow: 0 0 18px rgba(244,180,0,.35);
-          opacity: .42;
+          opacity: .44;
           animation: impactFloat 6.5s ease-in-out infinite;
         }
-        .impact-crown-1 { left: 4%; top: 5%; }
-        .impact-crown-2 { right: 4%; top: 6%; animation-delay: -2s; }
-        .impact-crown-3 { left: 3%; bottom: 16%; animation-delay: -4s; }
-        .impact-crown-4 { right: 5%; bottom: 14%; animation-delay: -1s; }
+        .impact-crown-1 { left: 5%; top: 16%; }
+        .impact-crown-2 { right: 6%; top: 29%; animation-delay: -2s; }
+        .impact-crown-3 { left: 8%; bottom: 25%; animation-delay: -4s; }
+        .impact-crown-4 { right: 8%; bottom: 18%; animation-delay: -1s; }
 
         .impact-star {
           color: #f4b400;
