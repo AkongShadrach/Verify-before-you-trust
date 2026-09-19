@@ -8079,3 +8079,22 @@ select,
     text-align: center;
   }
 }
+
+
+.partnership-button {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #171b18 !important;
+  font-weight: 900;
+}
+
+.partnership-button:hover {
+  background: #ffd04a !important;
+  border-color: #ffd04a !important;
+  color: #171b18 !important;
+}
+
+.scroll-reveal-delayed {
+  transition-duration: 1.25s !important;
+  transition-delay: .18s !important;
+}
