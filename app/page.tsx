@@ -60,6 +60,46 @@ export default function Home() {
       <ScrollReveal><PublicStats /></ScrollReveal>
       <ScrollReveal><RoadmapScroll /></ScrollReveal>
       <ScrollReveal>
+        <section className="section partnership-section">
+          <div className="partnership-shell">
+            <div className="partnership-orbit" aria-hidden="true"><span>PARTNER</span><span>COLLABORATE</span><span>IMPACT</span></div>
+            <div className="partnership-content">
+              <div className="eyebrow partnership-eyebrow">PARTNER WITH US</div>
+              <h2>Help us build a safer digital culture.</h2>
+              <p className="partnership-lead">
+                VERIFY BEFORE YOU TRUST is open to meaningful partnerships with schools,
+                businesses, community organizations, NGOs, technology companies,
+                financial institutions and other groups working to improve digital safety.
+              </p>
+              <div className="partnership-grid">
+                <div className="partnership-item">
+                  <span className="partnership-number">01</span>
+                  <div><h3>Schools &amp; Communities</h3><p>Cybersecurity education, workshops and awareness programmes.</p></div>
+                </div>
+                <div className="partnership-item">
+                  <span className="partnership-number">02</span>
+                  <div><h3>Businesses &amp; Organizations</h3><p>Staff awareness, digital safety education and practical security guidance.</p></div>
+                </div>
+                <div className="partnership-item">
+                  <span className="partnership-number">03</span>
+                  <div><h3>NGOs &amp; Funders</h3><p>Support scalable cybersecurity awareness and community impact programmes.</p></div>
+                </div>
+                <div className="partnership-item">
+                  <span className="partnership-number">04</span>
+                  <div><h3>Technology &amp; Professional Partners</h3><p>Collaborate on tools, research, education and digital safety initiatives.</p></div>
+                </div>
+              </div>
+              <div className="partnership-action">
+                <a className="button primary partnership-button" href="mailto:consultant@verifybeforeyoutrust.com?subject=Partnership%20with%20VERIFY%20BEFORE%20YOU%20TRUST">
+                  START A PARTNERSHIP CONVERSATION →
+                </a>
+                <span>Let&apos;s explore what we can build together.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+      <ScrollReveal>
         <section className="section contact-section">
           <div className="contact-shell">
             <div className="contact-heading">
