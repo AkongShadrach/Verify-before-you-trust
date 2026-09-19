@@ -7783,3 +7783,60 @@ select,
     font-size: .88rem;
   }
 }
+
+
+/* =========================
+   TEAM LINKEDIN ACTION
+========================= */
+
+.team-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.team-card-actions .button {
+  margin: 0;
+}
+
+.team-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid #cbd8df;
+  border-radius: 10px;
+  background: #fff;
+  color: #0a66c2;
+  font-weight: 850;
+  line-height: 1.2;
+  transition: .18s ease;
+}
+
+.team-linkedin:hover {
+  transform: translateY(-1px);
+  border-color: #0a66c2;
+  background: #f3f8fc;
+}
+
+.team-linkedin:focus-visible {
+  outline: 3px solid rgba(10,102,194,.18);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .team-card-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .team-card-actions .button,
+  .team-linkedin {
+    min-height: 44px;
+  }
+}
