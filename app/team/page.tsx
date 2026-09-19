@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Hero, Card } from "@/components/ui";
 import TeamScrollReveal from "@/components/TeamScrollReveal";
-import { Linkedin } from "lucide-react";
 
 export default function Team() {
   return (
@@ -51,7 +50,7 @@ export default function Team() {
                     aria-label="View Shadrach Akong on LinkedIn"
                     title="View LinkedIn profile"
                   >
-                    <Linkedin size={20} strokeWidth={2} aria-hidden="true" />
+                    <span className="linkedin-mark" aria-hidden="true">in</span>
                     <span>LinkedIn</span>
                   </a>
                 </div>
