@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero, Card } from "@/components/ui";
 import TeamScrollReveal from "@/components/TeamScrollReveal";
+import { Linkedin } from "lucide-react";
 
 export default function Team() {
   return (
@@ -38,9 +39,22 @@ export default function Team() {
                 <p className="team-role">Founder &amp; Technical Lead</p>
                 <p className="team-role">Cybersecurity Awareness Advocate</p>
 
-                <Link href="/team/shadrach-akong" className="button primary">
-                  Profile
-                </Link>
+                <div className="team-card-actions">
+                  <Link href="/team/shadrach-akong" className="button primary">
+                    Profile
+                  </Link>
+                  <a
+                    href="https://linkedin.com/in/shadrachakong"
+                    className="team-linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View Shadrach Akong on LinkedIn"
+                    title="View LinkedIn profile"
+                  >
+                    <Linkedin size={20} strokeWidth={2} aria-hidden="true" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
               </div>
             </Card>
           </div>
