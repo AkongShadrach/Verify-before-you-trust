@@ -352,8 +352,7 @@ export default function TeamApplicationReviewPage() {
                       disabled={saving || archiving}
                       className="admin-refresh-button"
                     >
-                    {saving ? "Saving…" : "Save Application Review"}
-                    {saving ? "Saving…" : "Save Application Review"}
+                      {saving ? "Saving…" : "Save Application Review"}
                     </button>
                     <button type="button" onClick={() => void archiveSelected()} disabled={saving || archiving} className="admin-archive-button">
                       {archiving ? "Archiving…" : "Archive Application"}
