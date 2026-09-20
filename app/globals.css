@@ -9013,3 +9013,191 @@ select,
 @media (prefers-reduced-motion: reduce) {
   .closing-glow, .closing-particle { animation: none !important; }
 }
+
+
+/* =========================================
+   CLOSING ZONE — GOLD ORBITAL ATMOSPHERE
+   Stronger visual continuity: Impact → Rule
+========================================= */
+
+.homepage-closing-zone {
+  background:
+    radial-gradient(ellipse at 12% 16%, rgba(244,180,0,.20), transparent 24%),
+    radial-gradient(ellipse at 88% 31%, rgba(244,180,0,.16), transparent 25%),
+    radial-gradient(ellipse at 50% 58%, rgba(23,132,145,.22), transparent 34%),
+    radial-gradient(ellipse at 35% 86%, rgba(244,180,0,.11), transparent 28%),
+    linear-gradient(180deg, #061a23 0%, #08313d 34%, #074553 66%, #061e29 100%) !important;
+}
+
+.homepage-closing-zone::before {
+  background:
+    radial-gradient(circle at 18% 26%, rgba(244,180,0,.14) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 40%, rgba(244,180,0,.12) 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 73%, rgba(244,180,0,.10) 0 2px, transparent 3px),
+    linear-gradient(115deg, transparent 0 18%, rgba(244,180,0,.10) 18.1%, transparent 18.35% 100%),
+    linear-gradient(66deg, transparent 0 74%, rgba(244,180,0,.08) 74.1%, transparent 74.35% 100%);
+  opacity: 1;
+}
+
+.closing-ambient::before,
+.closing-ambient::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid rgba(244,180,0,.34);
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px rgba(244,180,0,.10),
+    0 0 70px rgba(244,180,0,.05);
+}
+
+.closing-ambient::before {
+  width: 1050px;
+  height: 520px;
+  left: -290px;
+  top: 21%;
+  transform: rotate(-14deg);
+}
+
+.closing-ambient::after {
+  width: 1180px;
+  height: 610px;
+  right: -430px;
+  top: 47%;
+  transform: rotate(18deg);
+  border-color: rgba(244,180,0,.25);
+}
+
+.closing-orbit {
+  border-width: 2px;
+  border-color: rgba(244,180,0,.30);
+  box-shadow:
+    0 0 22px rgba(244,180,0,.08),
+    inset 0 0 22px rgba(244,180,0,.025);
+}
+
+.closing-orbit-1 {
+  width: 760px;
+  height: 760px;
+  left: -390px;
+  top: 8%;
+}
+
+.closing-orbit-2 {
+  width: 920px;
+  height: 920px;
+  right: -470px;
+  top: 29%;
+}
+
+.closing-orbit-3 {
+  width: 1120px;
+  height: 1120px;
+  left: 10%;
+  bottom: -820px;
+  opacity: .58;
+}
+
+.closing-glow {
+  width: 320px;
+  height: 320px;
+  filter: blur(22px);
+  background:
+    radial-gradient(circle,
+      rgba(244,180,0,.26) 0%,
+      rgba(244,180,0,.11) 32%,
+      transparent 70%);
+}
+
+.closing-glow-1 {
+  left: -40px;
+  top: 23%;
+}
+
+.closing-glow-2 {
+  right: -35px;
+  top: 55%;
+}
+
+.closing-particle {
+  width: 6px;
+  height: 6px;
+  opacity: .52;
+  box-shadow:
+    0 0 9px rgba(244,180,0,.75),
+    0 0 22px rgba(244,180,0,.35);
+}
+
+@media (max-width: 600px) {
+  .homepage-closing-zone {
+    padding-top: 28px !important;
+    padding-bottom: 46px !important;
+    background:
+      radial-gradient(ellipse at 10% 17%, rgba(244,180,0,.22), transparent 27%),
+      radial-gradient(ellipse at 92% 42%, rgba(244,180,0,.18), transparent 28%),
+      radial-gradient(ellipse at 48% 72%, rgba(24,145,157,.22), transparent 38%),
+      linear-gradient(180deg, #061a23 0%, #08333f 42%, #074957 72%, #061e29 100%) !important;
+  }
+
+  .closing-ambient::before {
+    width: 760px;
+    height: 390px;
+    left: -410px;
+    top: 20%;
+    border-width: 2px;
+    border-color: rgba(244,180,0,.42);
+    transform: rotate(-12deg);
+  }
+
+  .closing-ambient::after {
+    width: 820px;
+    height: 430px;
+    right: -520px;
+    top: 47%;
+    border-width: 2px;
+    border-color: rgba(244,180,0,.34);
+    transform: rotate(16deg);
+  }
+
+  .closing-orbit-1 {
+    width: 560px;
+    height: 560px;
+    left: -390px;
+    top: 9%;
+  }
+
+  .closing-orbit-2 {
+    width: 660px;
+    height: 660px;
+    right: -470px;
+    top: 32%;
+  }
+
+  .closing-orbit-3 {
+    width: 760px;
+    height: 760px;
+    left: -250px;
+    bottom: -560px;
+  }
+
+  .closing-glow {
+    width: 210px;
+    height: 210px;
+    filter: blur(20px);
+  }
+
+  .closing-glow-1 {
+    left: -70px;
+    top: 24%;
+  }
+
+  .closing-glow-2 {
+    right: -70px;
+    top: 54%;
+  }
+
+  .closing-particle {
+    width: 4px;
+    height: 4px;
+  }
+}
