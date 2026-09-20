@@ -29,7 +29,7 @@ type Incident = {
 const emptyIncident: Incident = {
   id: "", slug: "", title: "", summary: "", country: "Nigeria", category: "", severity: "Medium", status: "Preliminary",
   date_reported: null, incident_date_label: null, incident_date: null, case_intro: null, attack_chain_intro: null,
-  timeline_intro: null, red_flags_intro: null, closing_title: null, closing_message: null, published: true,
+  timeline_intro: null, red_flags_intro: null, closing_title: null, closing_message: null, published: true, archived_at: null,
 };
 
 function formatDate(value: string | null) {
