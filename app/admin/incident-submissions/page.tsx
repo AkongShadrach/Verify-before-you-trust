@@ -12,7 +12,7 @@ type Submission = {
   warning_signs: string | null; what_happened_after: string | null; actions_taken: string | null;
   evidence_available: boolean; evidence_description: string | null;
   consent_to_follow_up: boolean; consent_to_anonymized_publication: boolean;
-  reviewer_notes: string | null; reviewed_at: string | null; published_incident_id: string | null; updated_at: string;
+  reviewer_notes: string | null; reviewed_at: string | null; published_incident_id: string | null; updated_at: string; archived_at: string | null;
 };
 
 const statuses = ["Submitted", "Under Review", "Needs More Information", "Verified", "Published", "Rejected", "Private/Restricted"];
@@ -41,7 +41,7 @@ export default function IncidentSubmissionReviewPage() {
     if (!user) { setAllowed(false); setLoading(false); return; }
     const { data: isRoot, error: rootError } = await supabase.rpc("is_root_admin");
     if (rootError || isRoot !== true) { setAllowed(false); setLoading(false); return; }
-    const { data, error } = await supabase.from("incident_submissions").select("*").order("submitted_at", { ascending: false });
+    const { data, error } = await supabase.from("incident_submissions").select("*").is("archived_at", null).order("submitted_at", { ascending: false });
     if (error) { setMessage(error.message || "Could not load incident submissions."); setLoading(false); return; }
     const rows = (data || []) as Submission[];
     setSubmissions(rows); setAllowed(true);
@@ -63,6 +63,17 @@ export default function IncidentSubmissionReviewPage() {
     setSaving(false);
     if (error) { setMessage(error.message || "Could not save the review."); return; }
     setMessage("Review status and notes saved."); await load();
+  }
+
+  async function archiveSelected(){
+    if(!selected)return;
+    const confirmed=window.confirm("Archive this incident submission? It will leave the active review queue but remain stored for record-keeping.");
+    if(!confirmed)return;
+    setArchiving(true);setMessage("");
+    const {error}=await supabase.from("incident_submissions").update({archived_at:new Date().toISOString()}).eq("id",selected.id);
+    setArchiving(false);
+    if(error){setMessage("Could not archive the incident submission.");return;}
+    setSelectedId(null);setMessage("Incident submission archived.");await load();
   }
 
   async function publishAsNewIncident() {
@@ -110,8 +121,9 @@ export default function IncidentSubmissionReviewPage() {
           <label>Linked published incident ID<input value={publishedIncidentId} onChange={(event) => setPublishedIncidentId(event.target.value)} placeholder="e.g. 012" /></label>
           <label>Reviewer notes<textarea rows={6} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Record what was checked, what remains uncertain, and what should happen next." /></label>
           <div className="review-action-row">
-            <button type="button" onClick={() => void saveReview()} disabled={saving} className="admin-refresh-button">{saving ? "Saving…" : "Save Review"}</button>
-            {selected.status !== "Published" && <button type="button" onClick={() => void publishAsNewIncident()} disabled={saving} className="admin-publish-button">{saving ? "Publishing…" : "Publish as New Incident"}</button>}
+            <button type="button" onClick={() => void saveReview()} disabled={saving||archiving} className="admin-refresh-button">{saving ? "Saving…" : "Save Review"}</button>
+            {selected.status !== "Published" && <button type="button" onClick={() => void publishAsNewIncident()} disabled={saving||archiving} className="admin-publish-button">{saving ? "Publishing…" : "Publish as New Incident"}</button>}
+            <button type="button" onClick={() => void archiveSelected()} disabled={saving||archiving} className="admin-archive-button">{archiving ? "Archiving…" : "Archive Submission"}</button>
           </div>
         </div>
       </>}</section>
@@ -122,8 +134,8 @@ export default function IncidentSubmissionReviewPage() {
       .incident-review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.25rem;align-items:start;width:100%;min-width:0}.incident-review-layout>section{min-width:0;width:100%}
       .incident-review-list{display:grid;gap:.7rem;min-width:0}.incident-review-item{width:100%;min-width:0;overflow:hidden;color:#f5f3ed!important}.incident-review-item span{color:#d9aa20!important;font-weight:800}.incident-review-item strong{display:block;color:#f5f3ed!important;margin-top:.35rem}.incident-review-item small{display:block;color:#c9d0cc!important;margin-top:.35rem;overflow-wrap:anywhere}
       .incident-detail-card{display:grid;gap:.75rem;min-width:0;overflow-wrap:anywhere;color:#f5f3ed!important}.incident-detail-card strong{display:block;color:#d9aa20!important;font-size:1.12rem}.incident-detail-card small{display:block;color:#f5f3ed!important;margin-top:.25rem;overflow-wrap:anywhere}.incident-detail-card p{color:#f5f3ed!important;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;margin:.25rem 0 0}
-      .incident-review-controls{margin-top:1rem;min-width:0;color:#f5f3ed!important}.incident-review-controls label{display:grid;gap:.4rem;margin-top:1rem;font-weight:800;color:#f5f3ed!important;min-width:0}.incident-review-controls label:first-child{margin-top:0}.incident-review-controls select,.incident-review-controls input,.incident-review-controls textarea{width:100%;min-width:0;max-width:100%;font:inherit;border:1px solid #cbc5b9;border-radius:10px;padding:11px;background:#fffdf8;color:#27241f;box-sizing:border-box}.incident-review-controls textarea{resize:vertical}.review-action-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.admin-publish-button{font:inherit;font-weight:900;border:1px solid #d9aa20;border-radius:10px;padding:11px;background:#d9aa20;color:#111;cursor:pointer}.admin-publish-button:disabled,.admin-refresh-button:disabled{opacity:.55;cursor:not-allowed}
-      @media(max-width:800px){.incident-review-layout{grid-template-columns:minmax(0,1fr)!important;gap:1rem}.incident-review-layout>section{width:100%;max-width:100%;min-width:0}.incident-review-shell{padding-left:15px!important;padding-right:15px!important}.review-action-row{grid-template-columns:1fr!important}.incident-review-detail{overflow:visible}}
+      .incident-review-controls{margin-top:1rem;min-width:0;color:#f5f3ed!important}.incident-review-controls label{display:grid;gap:.4rem;margin-top:1rem;font-weight:800;color:#f5f3ed!important;min-width:0}.incident-review-controls label:first-child{margin-top:0}.incident-review-controls select,.incident-review-controls input,.incident-review-controls textarea{width:100%;min-width:0;max-width:100%;font:inherit;border:1px solid #cbc5b9;border-radius:10px;padding:11px;background:#fffdf8;color:#27241f;box-sizing:border-box}.incident-review-controls textarea{resize:vertical}.review-action-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.admin-archive-button{font:inherit;font-weight:900;border:1px solid #7b2f36;border-radius:10px;padding:11px;background:#17202d;color:#f5f3ed;cursor:pointer}.admin-archive-button:disabled{opacity:.55;cursor:not-allowed}.admin-publish-button{font:inherit;font-weight:900;border:1px solid #d9aa20;border-radius:10px;padding:11px;background:#d9aa20;color:#111;cursor:pointer}.admin-publish-button:disabled,.admin-refresh-button:disabled{opacity:.55;cursor:not-allowed}
+      @media(max-width:800px){.review-action-row{grid-template-columns:1fr!important}.incident-review-layout{grid-template-columns:minmax(0,1fr)!important;gap:1rem}.incident-review-layout>section{width:100%;max-width:100%;min-width:0}.incident-review-shell{padding-left:15px!important;padding-right:15px!important}.review-action-row{grid-template-columns:1fr!important}.incident-review-detail{overflow:visible}}
     `}</style>
   </section></main>;
 }
