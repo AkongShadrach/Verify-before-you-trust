@@ -256,7 +256,7 @@ export function PublicStats() {
       </div>
 
       <div className="public-stats-join">
-        <a href="/team" className="button primary">JOIN OUR TEAM →</a>
+        <a href="/join-our-team" className="button primary">JOIN OUR TEAM →</a>
         <span>Be part of the people building a safer digital culture.</span>
       </div>
 
