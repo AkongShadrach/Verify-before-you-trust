@@ -9128,6 +9128,32 @@ select,
     0 0 22px rgba(244,180,0,.35);
 }
 
+/* MOBILE CLOSING SPACING — keep the approved visual design continuous */
+@media (max-width: 600px) {
+  .homepage-closing-zone .partnership-section {
+    padding-top: 18px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .homepage-closing-zone .sponsor-home-section {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .homepage-closing-zone .contact-section {
+    padding-top: 10px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .homepage-closing-zone > .scroll-reveal + .scroll-reveal {
+    margin-top: 0 !important;
+  }
+
+  .homepage-closing-zone .closing-atmosphere {
+    z-index: 3 !important;
+  }
+}
+
 @media (max-width: 600px) {
   .homepage-closing-zone {
     padding-top: 28px !important;
