@@ -58,8 +58,14 @@ export default function JoinOurTeam() {
       );
     } catch (error) {
       console.error("Team application error:", error);
+      const details =
+        error && typeof error === "object" && "message" in error
+          ? String((error as { message?: unknown }).message || "")
+          : "";
       setStatus(
-        "We could not submit your application right now. Please try again shortly."
+        details
+          ? `We could not submit your application: ${details}`
+          : "We could not submit your application right now. Please try again shortly."
       );
     } finally {
       setBusy(false);
@@ -226,11 +232,24 @@ export default function JoinOurTeam() {
           </button>
 
           {status && (
-            <div className="notice" role="status">
+            <div className="team-application-notice" role="status">
               {status}
             </div>
           )}
         </form>
+        <style jsx>{`
+          .team-application-notice {
+            margin-top: 4px;
+            padding: 16px 18px;
+            border: 1px solid #a9c8af;
+            border-radius: 14px;
+            background: #edf7ef;
+            color: #234f2a;
+            font-weight: 800;
+            line-height: 1.55;
+            box-shadow: 0 8px 20px rgba(35,79,42,.06);
+          }
+        `}</style>
       </section>
 
       <section className="section narrow">
