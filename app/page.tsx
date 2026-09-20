@@ -40,7 +40,8 @@ const organizationSchema = {
       "description": "Practical cybersecurity awareness, guidance and response.",
       "email": "consultant@verifybeforeyoutrust.com",
       "sameAs": [
-        "https://www.facebook.com/verifybeforeyoutrustofficial"
+        "https://www.facebook.com/verifybeforeyoutrustofficial",
+        "https://www.linkedin.com/company/verifybeforeyoutrust/"
       ]
     },
     {
