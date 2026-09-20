@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PublicStats } from "@/components/PublicStats";
 import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
+import ClosingAtmosphere from "@/components/ClosingAtmosphere";
 import { Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
@@ -58,6 +59,7 @@ export default function Home() {
         </div>
       </section>
       <div className="homepage-closing-zone">
+        <ClosingAtmosphere />
         <div className="closing-ambient" aria-hidden="true">
           <span className="closing-orbit closing-orbit-1" />
           <span className="closing-orbit closing-orbit-2" />
