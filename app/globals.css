@@ -9149,8 +9149,19 @@ select,
     margin-top: 0 !important;
   }
 
+  /* Ambient curves are a watermark layer: always behind section content. */
   .homepage-closing-zone .closing-atmosphere {
-    z-index: 3 !important;
+    z-index: 0 !important;
+  }
+
+  .homepage-closing-zone .closing-ambient {
+    z-index: 0 !important;
+  }
+
+  .homepage-closing-zone > .scroll-reveal,
+  .homepage-closing-zone > .scroll-reveal > * {
+    position: relative;
+    z-index: 2 !important;
   }
 }
 
