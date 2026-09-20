@@ -7,6 +7,7 @@ export default function ClosingAtmosphere() {
       <span className="atmosphere-curve atmosphere-curve-center" />
       <span className="atmosphere-curve atmosphere-curve-right" />
       <span className="atmosphere-curve atmosphere-curve-bottom" />
+      <span className="atmosphere-curve atmosphere-curve-bridge" />
 
       <span className="atmosphere-glow atmosphere-glow-left" />
       <span className="atmosphere-glow atmosphere-glow-right" />
@@ -70,6 +71,21 @@ export default function ClosingAtmosphere() {
           bottom: -540px;
           transform: rotate(-10deg);
           opacity: .65;
+        }
+
+        /* Signature bridge curve: keeps the gold orbital sweep visible between the
+           partnership and sponsor panels, matching the approved mobile reference. */
+        .atmosphere-curve-bridge {
+          width: 1220px;
+          height: 520px;
+          left: -360px;
+          top: 42%;
+          transform: rotate(-11deg);
+          border-width: 3px;
+          border-color: rgba(244,180,0,.92);
+          box-shadow:
+            0 0 14px rgba(244,180,0,.30),
+            0 0 42px rgba(244,180,0,.12);
         }
 
         .atmosphere-glow {
@@ -186,6 +202,21 @@ export default function ClosingAtmosphere() {
             height: 500px;
             left: -160px;
             bottom: -400px;
+          }
+
+          /* Mobile reference: a clearly visible sweeping orbital line crossing
+             the open space between the partnership and sponsor cards. */
+          .atmosphere-curve-bridge {
+            width: 1180px;
+            height: 500px;
+            left: -470px;
+            top: 40%;
+            border-width: 3px;
+            border-color: rgba(244,180,0,.96);
+            box-shadow:
+              0 0 16px rgba(244,180,0,.34),
+              0 0 52px rgba(244,180,0,.14);
+            transform: rotate(-10deg);
           }
 
           .atmosphere-glow {
