@@ -32,6 +32,7 @@ export default function IncidentSubmissionReviewPage() {
   const [publishedIncidentId, setPublishedIncidentId] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [archiving, setArchiving] = useState(false);
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [message, setMessage] = useState("");
 
