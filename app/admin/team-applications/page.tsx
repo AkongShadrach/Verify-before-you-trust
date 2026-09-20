@@ -21,6 +21,7 @@ type Application = {
   reviewer_notes: string | null;
   created_at: string;
   updated_at: string;
+  archived_at: string | null;
 };
 
 const statuses = [
@@ -51,6 +52,7 @@ export default function TeamApplicationReviewPage() {
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("All");
+  const [archiving, setArchiving] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -75,6 +77,7 @@ export default function TeamApplicationReviewPage() {
     const { data, error } = await supabase
       .from("team_applications")
       .select("*")
+      .is("archived_at", null)
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -103,6 +106,26 @@ export default function TeamApplicationReviewPage() {
     setStatus(selected.status);
     setNotes(selected.reviewer_notes || "");
   }, [selectedId, selected]);
+
+  async function archiveSelected() {
+    if (!selected) return;
+    const confirmed = window.confirm("Archive this application? It will leave the active queue but remain stored for record-keeping.");
+    if (!confirmed) return;
+    setArchiving(true);
+    setMessage("");
+    const { error } = await supabase
+      .from("team_applications")
+      .update({ archived_at: new Date().toISOString() })
+      .eq("id", selected.id);
+    setArchiving(false);
+    if (error) {
+      setMessage("Could not archive the application.");
+      return;
+    }
+    setSelectedId(null);
+    setMessage("Application archived.");
+    await load();
+  }
 
   async function saveReview() {
     if (!selected) return;
@@ -322,14 +345,20 @@ export default function TeamApplicationReviewPage() {
                     />
                   </label>
 
-                  <button
-                    type="button"
-                    onClick={() => void saveReview()}
-                    disabled={saving}
-                    className="admin-publish-button"
-                  >
+                  <div className="review-action-row">
+                    <button
+                      type="button"
+                      onClick={() => void saveReview()}
+                      disabled={saving || archiving}
+                      className="admin-refresh-button"
+                    >
                     {saving ? "Saving…" : "Save Application Review"}
-                  </button>
+                    {saving ? "Saving…" : "Save Application Review"}
+                    </button>
+                    <button type="button" onClick={() => void archiveSelected()} disabled={saving || archiving} className="admin-archive-button">
+                      {archiving ? "Archiving…" : "Archive Application"}
+                    </button>
+                  </div>
                 </div>
               </>
             )}
@@ -359,6 +388,11 @@ export default function TeamApplicationReviewPage() {
           .team-review-controls{margin-top:1rem;color:#f5f3ed!important}.team-review-controls label{display:grid;gap:.4rem;margin-top:1rem;font-weight:800}.team-review-controls label:first-child{margin-top:0}
           .team-review-controls select,.team-review-controls textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid #cbc5b9;border-radius:10px;padding:11px;background:#fffdf8;color:#27241f}
           .team-review-controls textarea{resize:vertical}.team-review-controls button{width:100%;margin-top:1rem}
+          .review-action-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
+          .review-action-row .admin-refresh-button{margin-top:0}
+          .admin-archive-button{appearance:none;border:1px solid #7b2f36;border-radius:10px;padding:11px;background:#17202d;color:#f5f3ed;font:inherit;font-weight:900;cursor:pointer}
+          .admin-archive-button:disabled{opacity:.55;cursor:not-allowed}
+          @media(max-width:600px){.review-action-row{grid-template-columns:1fr}}
           @media(max-width:800px){.team-review-layout{grid-template-columns:1fr}.team-review-shell{padding-left:15px!important;padding-right:15px!important}.team-review-toolbar select{min-width:180px}}
         `}
         </style>
