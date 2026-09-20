@@ -182,6 +182,8 @@ export function PublicStats() {
         <span className="impact-crown impact-crown-4">♛</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-1">🏆</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-2">🏆</span>
+        <span className="impact-trophy impact-trophy-small impact-trophy-3">🏆</span>
+        <span className="impact-trophy impact-trophy-small impact-trophy-4">🏆</span>
         <span className="impact-trophy impact-trophy-center">🏆</span>
         <span className="impact-star impact-star-1">✦</span>
         <span className="impact-star impact-star-2">✦</span>
@@ -398,18 +400,21 @@ export function PublicStats() {
           opacity: .58;
           animation: impactFloat 7s ease-in-out infinite;
         }
+        /* Small supporting trophy cups: decorative only, never competing with the hero trophy. */
         .impact-trophy-small {
-          font-size: clamp(3rem, 9vw, 5.2rem);
-          opacity: .72;
+          font-size: clamp(2rem, 6vw, 3.2rem);
+          opacity: .68;
           z-index: 2;
         }
-        /* Match the reference: one cup high on the right and one mid-left. */
         .impact-trophy-1 { right: 7%; top: 8%; animation-delay: -.8s; }
-        .impact-trophy-2 { left: 4%; top: 29%; animation-delay: -3.1s; }
+        .impact-trophy-2 { left: 4%; top: 31%; animation-delay: -3.1s; }
+        .impact-trophy-3 { right: 8%; bottom: 31%; animation-delay: -1.7s; }
+        .impact-trophy-4 { left: 7%; bottom: 12%; animation-delay: -4.1s; }
 
+        /* Exactly one large trophy: centered behind the headline. */
         .impact-trophy-center {
           left: 50%;
-          top: 29%;
+          top: 15%;
           transform: translateX(-50%);
           display: block;
           font-size: clamp(9rem, 30vw, 16rem);
