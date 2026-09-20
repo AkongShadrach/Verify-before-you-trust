@@ -54,19 +54,11 @@ export default function JoinOurTeam() {
 
       form.reset();
       setStatus(
-        "Application received. Thank you for your interest in helping us build a safer digital culture."
+        "Application received. Thank you for your interest in helping us build a safer digital culture. Our team will review your application and reach out to you if there is a suitable opportunity or if we need more information."
       );
     } catch (error) {
       console.error("Team application error:", error);
-      const details =
-        error && typeof error === "object" && "message" in error
-          ? String((error as { message?: unknown }).message || "")
-          : "";
-      setStatus(
-        details
-          ? `We could not submit your application: ${details}`
-          : "We could not submit your application right now. Please try again shortly."
-      );
+      setStatus("We could not submit your application right now. Please try again shortly.");
     } finally {
       setBusy(false);
     }
