@@ -178,17 +178,12 @@ export function PublicStats() {
         <span className="impact-ring impact-ring-3" />
         <span className="impact-crown impact-crown-1">♛</span>
         <span className="impact-crown impact-crown-2">♛</span>
-        <span className="impact-crown impact-crown-3">♛</span>
-        <span className="impact-crown impact-crown-4">♛</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-1">🏆</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-2">🏆</span>
-        <span className="impact-trophy impact-trophy-small impact-trophy-3">🏆</span>
-        <span className="impact-trophy impact-trophy-small impact-trophy-4">🏆</span>
         <span className="impact-trophy impact-trophy-center">🏆</span>
-        <span className="impact-star impact-star-1">✦</span>
-        <span className="impact-star impact-star-2">✦</span>
-        <span className="impact-star impact-star-3">✦</span>
-        <span className="impact-star impact-star-4">✦</span>
+        {Array.from({ length: 22 }, (_, index) => (
+          <span className={`impact-star impact-star-field impact-star-field-${index + 1}`} key={index}>✦</span>
+        ))}
         {Array.from({ length: 34 }, (_, index) => (
           <span className="impact-confetti" key={index} />
         ))}
@@ -407,9 +402,7 @@ export function PublicStats() {
           z-index: 2;
         }
         .impact-trophy-1 { right: 7%; top: 8%; animation-delay: -.8s; }
-        .impact-trophy-2 { left: 4%; top: 31%; animation-delay: -3.1s; }
-        .impact-trophy-3 { right: 8%; bottom: 31%; animation-delay: -1.7s; }
-        .impact-trophy-4 { left: 7%; bottom: 12%; animation-delay: -4.1s; }
+        .impact-trophy-2 { left: 5%; bottom: 24%; animation-delay: -3.1s; }
 
         /* Exactly one large trophy: centered behind the headline. */
         .impact-trophy-center {
@@ -422,7 +415,7 @@ export function PublicStats() {
           opacity: .20;
           filter: blur(.2px) drop-shadow(0 14px 22px rgba(0,0,0,.38));
           z-index: 0;
-          animation-duration: 9s;
+          animation: impactCenterFloat 9s ease-in-out infinite;
           animation-delay: -2s;
         }
 
@@ -436,25 +429,41 @@ export function PublicStats() {
           opacity: .44;
           animation: impactFloat 6.5s ease-in-out infinite;
         }
-        /* Three crowns, intentionally separated like the reference image. */
+        /* Exactly two crowns, intentionally separated across the section. */
         .impact-crown-1 { left: 17%; top: 6%; animation-delay: -.6s; }
-        .impact-crown-2 { right: 8%; top: 34%; animation-delay: -2.8s; }
-        .impact-crown-3 { left: 8%; bottom: 24%; animation-delay: -4.4s; }
-        .impact-crown-4 { right: 22%; top: 88%; display: none; animation-delay: -1.6s; }
+        .impact-crown-2 { right: 9%; bottom: 28%; animation-delay: -2.8s; }
 
         .impact-star {
           color: #f4b400;
-          font-size: 2rem;
+          font-size: 1.65rem;
           line-height: 1;
           font-weight: 900;
           text-shadow: 0 0 16px rgba(244,180,0,.45);
           opacity: .62;
-          animation: impactSparkle 3.8s ease-in-out infinite;
+          animation: impactStarFall 5.8s ease-in-out infinite;
         }
-        .impact-star-1 { left: 15%; top: 7%; }
-        .impact-star-2 { right: 16%; top: 10%; animation-delay: -1.4s; }
-        .impact-star-3 { left: 31%; top: 17%; animation-delay: -2.3s; }
-        .impact-star-4 { right: 29%; top: 20%; animation-delay: -.7s; }
+        .impact-star-field-1 { left: 9%; top: 12%; animation-delay: -.8s; }
+        .impact-star-field-2 { left: 24%; top: 21%; animation-delay: -3.1s; }
+        .impact-star-field-3 { left: 42%; top: 8%; animation-delay: -1.7s; }
+        .impact-star-field-4 { left: 63%; top: 15%; animation-delay: -4.2s; }
+        .impact-star-field-5 { right: 10%; top: 11%; animation-delay: -2.4s; }
+        .impact-star-field-6 { right: 21%; top: 29%; animation-delay: -.4s; }
+        .impact-star-field-7 { left: 6%; top: 38%; animation-delay: -3.7s; }
+        .impact-star-field-8 { left: 18%; top: 47%; animation-delay: -1.3s; }
+        .impact-star-field-9 { left: 36%; top: 42%; animation-delay: -4.7s; }
+        .impact-star-field-10 { left: 57%; top: 36%; animation-delay: -2.1s; }
+        .impact-star-field-11 { right: 7%; top: 43%; animation-delay: -5s; }
+        .impact-star-field-12 { left: 11%; top: 59%; animation-delay: -2.8s; }
+        .impact-star-field-13 { left: 28%; top: 65%; animation-delay: -.9s; }
+        .impact-star-field-14 { left: 48%; top: 57%; animation-delay: -3.8s; }
+        .impact-star-field-15 { right: 20%; top: 62%; animation-delay: -1.8s; }
+        .impact-star-field-16 { right: 8%; top: 72%; animation-delay: -4.4s; }
+        .impact-star-field-17 { left: 7%; top: 79%; animation-delay: -2.6s; }
+        .impact-star-field-18 { left: 25%; top: 84%; animation-delay: -.6s; }
+        .impact-star-field-19 { left: 52%; top: 77%; animation-delay: -3.4s; }
+        .impact-star-field-20 { right: 27%; top: 87%; animation-delay: -1.2s; }
+        .impact-star-field-21 { right: 11%; top: 91%; animation-delay: -4.8s; }
+        .impact-star-field-22 { left: 73%; top: 82%; animation-delay: -2.2s; }
 
         .impact-confetti {
           width: 7px;
@@ -540,6 +549,15 @@ export function PublicStats() {
         .public-stats-join .button.primary:hover { background:#d99a00; border-color:#d99a00; }
         .public-stats-join span { color:#cbdde2; font-weight:700; }
 
+        @keyframes impactCenterFloat {
+          0%,100% { transform: translate3d(-50%,0,0) rotate(-2deg) scale(1); }
+          50% { transform: translate3d(-50%,-10px,0) rotate(2deg) scale(1.025); }
+        }
+        @keyframes impactStarFall {
+          0%,100% { transform: translate3d(0,-8px,0) scale(.72) rotate(-8deg); opacity:.22; }
+          45% { transform: translate3d(7px,12px,0) scale(1.12) rotate(8deg); opacity:.92; }
+          75% { transform: translate3d(-5px,28px,0) scale(.9) rotate(-3deg); opacity:.55; }
+        }
         @keyframes impactFloat {
           0%,100% { transform: translate3d(0,0,0) rotate(-4deg) scale(1); }
           35% { transform: translate3d(8px,-18px,0) rotate(4deg) scale(1.06); }
@@ -586,9 +604,35 @@ export function PublicStats() {
         .public-stat-card:nth-child(5) { transition-delay: .32s; }
         .public-stat-card:nth-child(6) { transition-delay: .40s; }
 
+        @media (max-width: 560px) {
+          .impact-trophy-center {
+            left: 50%;
+            top: 15%;
+            margin: 0;
+            font-size: 10.5rem;
+            opacity: .20;
+            z-index: 0;
+            animation: impactCenterFloat 9s ease-in-out infinite;
+            animation-delay: -2s;
+          }
+          .impact-trophy-small {
+            font-size: 2.15rem;
+            opacity: .68;
+          }
+          .impact-trophy-1 { right: 6%; top: 23%; }
+          .impact-trophy-2 { left: 5%; bottom: 23%; }
+          .impact-crown {
+            font-size: 2.35rem;
+          }
+          .impact-crown-1 { left: 12%; top: 7%; }
+          .impact-crown-2 { right: 10%; bottom: 29%; }
+          .impact-star { font-size: 1.45rem; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .impact-crown,
           .impact-star,
+          .impact-trophy-center,
           .impact-orb,
           .impact-ring,
           .impact-confetti {
