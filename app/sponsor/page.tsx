@@ -45,7 +45,15 @@ export default function SponsorPage() {
       setMessage("Thank you. Your sponsorship enquiry has been received. Our team will review it and contact you.");
     } catch (error) {
       console.error("Sponsor enquiry error:", error);
-      setMessage("We could not submit your enquiry right now. Please try again shortly.");
+      const details =
+        error && typeof error === "object" && "message" in error
+          ? String((error as { message?: unknown }).message || "")
+          : "";
+      setMessage(
+        details
+          ? `We could not submit your enquiry: ${details}`
+          : "We could not submit your enquiry right now. Please try again shortly."
+      );
     } finally {
       setBusy(false);
     }
