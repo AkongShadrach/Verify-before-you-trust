@@ -38,7 +38,10 @@ const organizationSchema = {
       "url": "https://verifybeforeyoutrust.com/",
       "logo": "https://verifybeforeyoutrust.com/logo-icon.png",
       "description": "Practical cybersecurity awareness, guidance and response.",
-      "email": "consultant@verifybeforeyoutrust.com"
+      "email": "consultant@verifybeforeyoutrust.com",
+      "sameAs": [
+        "https://www.facebook.com/verifybeforeyoutrustofficial"
+      ]
     },
     {
       "@type": "WebSite",
