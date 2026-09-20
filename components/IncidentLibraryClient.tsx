@@ -57,6 +57,7 @@ export default function IncidentLibraryClient() {
         .from("incidents")
         .select("id, slug, title, summary, country, category, severity, status, date_reported")
         .eq("published", true)
+        .is("archived_at", null)
         .order("date_reported", { ascending: false });
 
       if (!active) return;
