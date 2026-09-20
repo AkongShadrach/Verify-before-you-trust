@@ -23,6 +23,7 @@ type Incident = {
   closing_title: string | null;
   closing_message: string | null;
   published: boolean;
+  archived_at: string | null;
 };
 
 const emptyIncident: Incident = {
@@ -52,7 +53,7 @@ export default function IncidentManagementPage() {
     if (!user) { setAllowed(false); setLoading(false); return; }
     const { data: isRoot, error: rootError } = await supabase.rpc("is_root_admin");
     if (rootError || isRoot !== true) { setAllowed(false); setLoading(false); return; }
-    const { data, error } = await supabase.from("incidents").select("id,slug,title,summary,country,category,severity,status,date_reported,incident_date_label,incident_date,case_intro,attack_chain_intro,timeline_intro,red_flags_intro,closing_title,closing_message,published").order("incident_date", { ascending: false, nullsFirst: false }).order("id", { ascending: false });
+    const { data, error } = await supabase.from("incidents").select("id,slug,title,summary,country,category,severity,status,date_reported,incident_date_label,incident_date,case_intro,attack_chain_intro,timeline_intro,red_flags_intro,closing_title,closing_message,published,archived_at").order("incident_date", { ascending: false, nullsFirst: false }).order("id", { ascending: false });
     if (error) { setMessage(error.message || "Could not load incidents."); setAllowed(true); setLoading(false); return; }
     const rows = (data || []) as Incident[];
     setIncidents(rows); setAllowed(true);
@@ -86,6 +87,26 @@ export default function IncidentManagementPage() {
     setMessage("Incident updated successfully."); await load();
   }
 
+  async function archive() {
+    if (!selected) return;
+    const isArchived = Boolean(selected.archived_at);
+    const confirmed = window.confirm(
+      isArchived
+        ? `Restore CASE ${selected.id} to the active incident list?`
+        : `Archive CASE ${selected.id} — ${selected.title}? It will be hidden from the public library and kept for record-keeping.`
+    );
+    if (!confirmed) return;
+    setSaving(true); setMessage("");
+    const { error } = await supabase
+      .from("incidents")
+      .update({ archived_at: isArchived ? null : new Date().toISOString() })
+      .eq("id", selected.id);
+    setSaving(false);
+    if (error) { setMessage(error.message || "Could not update the archive status."); return; }
+    setMessage(isArchived ? `CASE ${selected.id} restored to the active list.` : `CASE ${selected.id} archived.`);
+    await load();
+  }
+
   async function remove() {
     if (!selected) return;
     const confirmed = window.confirm(`Delete CASE ${selected.id} — ${selected.title}? This permanently removes the incident from the Incident Library.`);
@@ -106,7 +127,7 @@ export default function IncidentManagementPage() {
     {message && <div className="admin-error" style={{ marginBottom: "1.5rem" }}>{message}</div>}
     <div className="incident-management-layout">
       <section className="admin-stat-section incident-management-list"><div className="admin-section-heading"><span>01 — INCIDENTS</span><h2>All cases</h2></div>
-        <div className="incident-list">{incidents.map((item) => <button key={item.id} type="button" className="admin-overview-card incident-list-item" onClick={() => choose(item)} style={{ textAlign: "left", border: selected?.id === item.id ? "2px solid #b4232d" : undefined }}><span>CASE {item.id} · {item.published ? "PUBLISHED" : "UNPUBLISHED"}</span><strong>{item.title}</strong><small>{item.category} · {item.severity}</small><small>{item.incident_date_label || formatDate(item.incident_date)} · {item.country}</small></button>)}</div>
+        <div className="incident-list">{incidents.map((item) => <button key={item.id} type="button" className="admin-overview-card incident-list-item" onClick={() => choose(item)} style={{ textAlign: "left", border: selected?.id === item.id ? "2px solid #b4232d" : undefined }}><span>CASE {item.id} · {item.archived_at ? "ARCHIVED" : item.published ? "PUBLISHED" : "UNPUBLISHED"}</span><strong>{item.title}</strong><small>{item.category} · {item.severity}</small><small>{item.incident_date_label || formatDate(item.incident_date)} · {item.country}</small></button>)}</div>
       </section>
       <section className="admin-stat-section incident-management-editor"><div className="admin-section-heading"><span>02 — EDITOR</span><h2>{selected ? `CASE ${selected.id}` : "Select an incident"}</h2></div>
         {!selected ? <div className="admin-overview-card"><strong>Select a case from the list.</strong><small>Edit its public content or manage publication.</small></div> : <div className="admin-overview-card incident-editor-card">
@@ -122,7 +143,7 @@ export default function IncidentManagementPage() {
           <label>Closing title<input value={draft.closing_title || ""} onChange={(e) => setField("closing_title", e.target.value || null)} /></label>
           <label>Closing message<textarea rows={4} value={draft.closing_message || ""} onChange={(e) => setField("closing_message", e.target.value || null)} /></label>
           <label className="publish-toggle"><input type="checkbox" checked={draft.published} onChange={(e) => setField("published", e.target.checked)} /><span>Published — visible in the public Incident Library</span></label>
-          <div className="editor-actions"><button type="button" className="admin-refresh-button" disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save Changes"}</button><Link className="admin-refresh-button" href={`/incidents/${selected.slug}`}>View Public Case →</Link><button type="button" className="admin-danger-button" disabled={saving} onClick={() => void remove()}>Delete Incident</button></div>
+          <div className="editor-actions"><button type="button" className="admin-refresh-button" disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save Changes"}</button><Link className="admin-refresh-button" href={`/incidents/${selected.slug}`}>View Public Case →</Link><button type="button" className="admin-archive-button" disabled={saving} onClick={() => void archive()}>{draft.archived_at ? "Restore Incident" : "Archive Incident"}</button><button type="button" className="admin-danger-button" disabled={saving} onClick={() => void remove()}>Delete Incident</button></div>
           <p className="admin-editor-note">Delete is permanent. Use <strong>Published off</strong> when you only want to temporarily remove a case from the public library.</p>
         </div>}
       </section>
@@ -131,7 +152,7 @@ export default function IncidentManagementPage() {
     <style jsx>{`
       .incident-management-page,.incident-management-shell{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
       .incident-management-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.25rem;align-items:start;width:100%;min-width:0}
-      .incident-management-layout>section{min-width:0;width:100%}.incident-list{display:grid;gap:.7rem}.incident-list-item{width:100%;min-width:0;overflow:hidden}.incident-list-item span,.incident-list-item strong,.incident-list-item small{display:block;overflow-wrap:anywhere}.incident-list-item strong{margin-top:.4rem}.incident-list-item small{margin-top:.3rem}.incident-editor-card{display:grid;gap:.9rem;min-width:0}.incident-editor-card label{display:grid;gap:.4rem;font-weight:800;color:#f5f3ed;min-width:0}.incident-editor-card input,.incident-editor-card textarea,.incident-editor-card select{width:100%;box-sizing:border-box;min-width:0;max-width:100%;font:inherit;border:1px solid #56605b;border-radius:10px;padding:11px;background:#fffdf8;color:#27241f;-webkit-text-fill-color:#27241f}.incident-editor-card textarea{resize:vertical}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.publish-toggle{display:flex!important;grid-template-columns:none!important;align-items:center;gap:.6rem}.publish-toggle input{width:18px;height:18px}.editor-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-top:.4rem}.admin-danger-button{font:inherit;font-weight:900;border:1px solid #b4232d;border-radius:10px;padding:11px;background:#b4232d;color:#fff;cursor:pointer}.admin-danger-button:disabled,.admin-refresh-button:disabled{opacity:.55;cursor:not-allowed}.admin-editor-note{color:#c9d0cc!important;font-size:.9rem;line-height:1.5}.incident-management-page a.admin-refresh-button{text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+      .incident-management-layout>section{min-width:0;width:100%}.incident-list{display:grid;gap:.7rem}.incident-list-item{width:100%;min-width:0;overflow:hidden}.incident-list-item span,.incident-list-item strong,.incident-list-item small{display:block;overflow-wrap:anywhere}.incident-list-item strong{margin-top:.4rem}.incident-list-item small{margin-top:.3rem}.incident-editor-card{display:grid;gap:.9rem;min-width:0}.incident-editor-card label{display:grid;gap:.4rem;font-weight:800;color:#f5f3ed;min-width:0}.incident-editor-card input,.incident-editor-card textarea,.incident-editor-card select{width:100%;box-sizing:border-box;min-width:0;max-width:100%;font:inherit;border:1px solid #56605b;border-radius:10px;padding:11px;background:#fffdf8;color:#27241f;-webkit-text-fill-color:#27241f}.incident-editor-card textarea{resize:vertical}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.publish-toggle{display:flex!important;grid-template-columns:none!important;align-items:center;gap:.6rem}.publish-toggle input{width:18px;height:18px}.editor-actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.7rem;margin-top:.4rem}.admin-archive-button{font:inherit;font-weight:900;border:1px solid #d9aa20;border-radius:10px;padding:11px;background:#17202d;color:#f5f3ed;cursor:pointer}.admin-archive-button:disabled{opacity:.55;cursor:not-allowed}.admin-danger-button{font:inherit;font-weight:900;border:1px solid #b4232d;border-radius:10px;padding:11px;background:#b4232d;color:#fff;cursor:pointer}.admin-danger-button:disabled,.admin-refresh-button:disabled{opacity:.55;cursor:not-allowed}.admin-editor-note{color:#c9d0cc!important;font-size:.9rem;line-height:1.5}.incident-management-page a.admin-refresh-button{text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
       @media(max-width:800px){.incident-management-layout{grid-template-columns:minmax(0,1fr)!important}.incident-management-shell{padding-left:15px!important;padding-right:15px!important}.editor-grid,.editor-actions{grid-template-columns:1fr!important}}
     `}</style>
   </section></main>;
