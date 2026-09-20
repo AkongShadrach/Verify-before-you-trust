@@ -54,7 +54,8 @@ const organizationSchema = {
 
 export default function Home() {
   return (
-    <main>\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <section className="hero">
         <div>
           <div className="eyebrow">CYBERSECURITY AWARENESS • GUIDANCE • RESPONSE</div>
