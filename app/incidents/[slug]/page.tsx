@@ -23,7 +23,7 @@ const label = (x: JsonItem) => typeof x === "string" ? x : String(x.label ?? "")
 export default async function IncidentDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!supabase) notFound();
-  const { data } = await supabase.from("incidents").select("*").eq("slug", slug).eq("published", true).maybeSingle();
+  const { data } = await supabase.from("incidents").select("*").eq("slug", slug).eq("published", true).is("archived_at", null).maybeSingle();
   if (!data) notFound();
   const incident = data as Incident;
   const timeline = objects(incident.timeline);
