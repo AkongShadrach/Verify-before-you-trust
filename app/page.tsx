@@ -120,13 +120,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <style jsx>{`
-            .sponsor-home-shell{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:1120px;margin:0 auto;padding:34px;border:1px solid rgba(244,180,0,.58);border-radius:28px;background:radial-gradient(circle at 88% 20%,rgba(244,180,0,.13),transparent 25%),linear-gradient(145deg,#0b2924,#0b4a60);box-shadow:0 22px 55px rgba(7,30,28,.13)}
-            .sponsor-home-shell:before{content:"";position:absolute;inset:10px;border:1px solid rgba(244,180,0,.18);border-radius:20px;pointer-events:none}
-            .sponsor-home-mark{position:relative;z-index:1;width:78px;height:78px;border-radius:22px;display:grid;place-items:center;background:rgba(244,180,0,.1);border:1px solid rgba(244,180,0,.45);color:#f4b400;font-size:2rem;box-shadow:0 0 35px rgba(244,180,0,.1)}
-            .sponsor-home-copy{position:relative;z-index:1}.sponsor-home-copy .eyebrow{color:#f4b400}.sponsor-home-copy h2{color:#fff;font-size:clamp(2.5rem,6vw,4.8rem);line-height:.95;letter-spacing:-.05em;margin:.25rem 0 .8rem}.sponsor-home-copy p{color:#d4e4e8;max-width:780px;line-height:1.75;margin:0}.sponsor-home-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}.sponsor-home-actions .button{background:#c98700;border-color:#c98700;color:#fff}.sponsor-home-actions span{color:#cbdde2;font-weight:700}
-            @media(max-width:600px){.sponsor-home-shell{grid-template-columns:1fr;padding:24px}.sponsor-home-mark{width:64px;height:64px}.sponsor-home-copy h2{font-size:3rem}.sponsor-home-actions{align-items:flex-start;flex-direction:column}.sponsor-home-actions .button{width:100%;text-align:center}}
-          `}</style>
+
         </section>
       </ScrollReveal>
       <ScrollReveal className="scroll-reveal-delayed">
