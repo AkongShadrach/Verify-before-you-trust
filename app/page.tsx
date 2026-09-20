@@ -28,9 +28,33 @@ const features = [
   { title: "Knowledge Center", description: "Learn practical cybersecurity concepts, explained in simple and useful terms.", href: "/knowledge", action: "Start learning →" },
 ];
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://verifybeforeyoutrust.com/#organization",
+      "name": "VERIFY BEFORE YOU TRUST",
+      "url": "https://verifybeforeyoutrust.com/",
+      "logo": "https://verifybeforeyoutrust.com/logo-icon.png",
+      "description": "Practical cybersecurity awareness, guidance and response.",
+      "email": "consultant@verifybeforeyoutrust.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://verifybeforeyoutrust.com/#website",
+      "url": "https://verifybeforeyoutrust.com/",
+      "name": "VERIFY BEFORE YOU TRUST",
+      "publisher": {
+        "@id": "https://verifybeforeyoutrust.com/#organization"
+      }
+    }
+  ]
+};
+
 export default function Home() {
   return (
-    <main>
+    <main>\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <section className="hero">
         <div>
           <div className="eyebrow">CYBERSECURITY AWARENESS • GUIDANCE • RESPONSE</div>
