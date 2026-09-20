@@ -176,8 +176,8 @@ export function PublicStats() {
         <span className="impact-ring impact-ring-1" />
         <span className="impact-ring impact-ring-2" />
         <span className="impact-ring impact-ring-3" />
-        <span className="impact-crown impact-crown-1">♛</span>
-        <span className="impact-crown impact-crown-2">♛</span>
+        <span className="impact-crown impact-crown-1"><img src="/crown-real.svg" alt="" /></span>
+        <span className="impact-crown impact-crown-2"><img src="/crown-real.svg" alt="" /></span>
         <span className="impact-trophy impact-trophy-small impact-trophy-1">🏆</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-2">🏆</span>
         <span className="impact-trophy impact-trophy-center">🏆</span>
@@ -420,18 +420,23 @@ export function PublicStats() {
         }
 
         .impact-crown {
-          color: #f4b400;
-          font-size: clamp(2rem, 6vw, 4.2rem);
+          position: absolute;
+          display: block;
+          width: clamp(68px, 12vw, 112px);
+          height: auto;
           line-height: 1;
-          font-family: Georgia, "Times New Roman", serif;
-          font-weight: 700;
-          text-shadow: 0 0 18px rgba(244,180,0,.35);
-          opacity: .44;
+          opacity: .78;
+          filter: drop-shadow(0 7px 10px rgba(0,0,0,.34)) drop-shadow(0 0 14px rgba(244,180,0,.20));
           animation: impactFloat 6.5s ease-in-out infinite;
         }
-        /* Exactly two crowns, intentionally separated across the section. */
-        .impact-crown-1 { left: 17%; top: 6%; animation-delay: -.6s; }
-        .impact-crown-2 { right: 9%; bottom: 28%; animation-delay: -2.8s; }
+        .impact-crown img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        /* Exactly two realistic crowns, intentionally separated across the section. */
+        .impact-crown-1 { left: 9%; top: 7%; animation-delay: -.6s; }
+        .impact-crown-2 { right: 8%; bottom: 28%; animation-delay: -2.8s; }
 
         .impact-star {
           color: #f4b400;
@@ -622,10 +627,10 @@ export function PublicStats() {
           .impact-trophy-1 { right: 6%; top: 23%; }
           .impact-trophy-2 { left: 5%; bottom: 23%; }
           .impact-crown {
-            font-size: 2.35rem;
+            width: 62px;
           }
-          .impact-crown-1 { left: 12%; top: 7%; }
-          .impact-crown-2 { right: 10%; bottom: 29%; }
+          .impact-crown-1 { left: 7%; top: 8%; }
+          .impact-crown-2 { right: 6%; bottom: 29%; }
           .impact-star { font-size: 1.45rem; }
         }
 
