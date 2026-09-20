@@ -182,9 +182,6 @@ export function PublicStats() {
         <span className="impact-crown impact-crown-4">♛</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-1">🏆</span>
         <span className="impact-trophy impact-trophy-small impact-trophy-2">🏆</span>
-        <span className="impact-trophy impact-trophy-small impact-trophy-3">🏆</span>
-        <span className="impact-trophy impact-trophy-small impact-trophy-4">🏆</span>
-        <span className="impact-trophy impact-trophy-small impact-trophy-5">🏆</span>
         <span className="impact-trophy impact-trophy-center">🏆</span>
         <span className="impact-star impact-star-1">✦</span>
         <span className="impact-star impact-star-2">✦</span>
@@ -387,9 +384,9 @@ export function PublicStats() {
           opacity: .65;
           animation: impactRing 7s ease-in-out infinite;
         }
-        .impact-ring-1 { left: 10%; top: 39%; animation-delay: -2s; }
-        .impact-ring-2 { right: 10%; top: 41%; animation-delay: -4.5s; }
-        .impact-ring-3 { right: 16%; bottom: 12%; width: 20px; height: 20px; animation-delay: -1s; }
+        .impact-ring-1 { left: 10%; top: 8%; animation-delay: -2s; }
+        .impact-ring-2 { right: 8%; top: 31%; animation-delay: -4.5s; }
+        .impact-ring-3 { right: 10%; bottom: 25%; width: 28px; height: 28px; animation-delay: -1s; }
 
         .impact-trophy {
           position: absolute;
@@ -402,23 +399,23 @@ export function PublicStats() {
           animation: impactFloat 7s ease-in-out infinite;
         }
         .impact-trophy-small {
-          font-size: clamp(2.5rem, 8vw, 5rem);
-          opacity: .58;
+          font-size: clamp(3rem, 9vw, 5.2rem);
+          opacity: .72;
           z-index: 2;
         }
-        .impact-trophy-1 { left: 4%; top: 8%; animation-delay: -.8s; }
-        .impact-trophy-2 { right: 5%; top: 25%; animation-delay: -3.1s; }
-        .impact-trophy-3 { left: 5%; top: 56%; animation-delay: -1.9s; }
-        .impact-trophy-4 { right: 5%; top: 70%; animation-delay: -4.2s; }
-        .impact-trophy-5 { left: 43%; top: 82%; font-size: clamp(2rem, 6vw, 3.5rem); animation-delay: -2.6s; }
+        /* Match the reference: one cup high on the right and one mid-left. */
+        .impact-trophy-1 { right: 7%; top: 8%; animation-delay: -.8s; }
+        .impact-trophy-2 { left: 4%; top: 29%; animation-delay: -3.1s; }
 
         .impact-trophy-center {
           left: 50%;
-          top: 17%;
+          top: 12%;
           transform: translateX(-50%);
-          font-size: clamp(8rem, 28vw, 15rem);
-          opacity: .14;
-          filter: blur(.2px) drop-shadow(0 12px 20px rgba(0,0,0,.34));
+          display: block;
+          font-size: clamp(9rem, 30vw, 16rem);
+          line-height: .78;
+          opacity: .20;
+          filter: blur(.2px) drop-shadow(0 14px 22px rgba(0,0,0,.38));
           z-index: 0;
           animation-duration: 9s;
           animation-delay: -2s;
@@ -434,10 +431,11 @@ export function PublicStats() {
           opacity: .44;
           animation: impactFloat 6.5s ease-in-out infinite;
         }
-        .impact-crown-1 { left: 18%; top: 5%; animation-delay: -.6s; }
-        .impact-crown-2 { right: 9%; top: 42%; animation-delay: -2.8s; }
-        .impact-crown-3 { left: 7%; top: 76%; animation-delay: -4.4s; }
-        .impact-crown-4 { right: 22%; top: 88%; animation-delay: -1.6s; }
+        /* Three crowns, intentionally separated like the reference image. */
+        .impact-crown-1 { left: 17%; top: 6%; animation-delay: -.6s; }
+        .impact-crown-2 { right: 8%; top: 34%; animation-delay: -2.8s; }
+        .impact-crown-3 { left: 8%; bottom: 24%; animation-delay: -4.4s; }
+        .impact-crown-4 { right: 22%; top: 88%; display: none; animation-delay: -1.6s; }
 
         .impact-star {
           color: #f4b400;
@@ -448,10 +446,10 @@ export function PublicStats() {
           opacity: .62;
           animation: impactSparkle 3.8s ease-in-out infinite;
         }
-        .impact-star-1 { left: 18%; top: 12%; }
-        .impact-star-2 { right: 18%; top: 30%; animation-delay: -1.4s; }
-        .impact-star-3 { left: 17%; bottom: 27%; animation-delay: -2.3s; }
-        .impact-star-4 { right: 19%; bottom: 20%; animation-delay: -.7s; }
+        .impact-star-1 { left: 72%; top: 13%; }
+        .impact-star-2 { right: 17%; top: 47%; animation-delay: -1.4s; }
+        .impact-star-3 { left: 7%; bottom: 33%; animation-delay: -2.3s; }
+        .impact-star-4 { right: 21%; bottom: 20%; animation-delay: -.7s; }
 
         .impact-confetti {
           width: 7px;
