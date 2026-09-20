@@ -409,7 +409,7 @@ export function PublicStats() {
 
         .impact-trophy-center {
           left: 50%;
-          top: 12%;
+          top: 29%;
           transform: translateX(-50%);
           display: block;
           font-size: clamp(9rem, 30vw, 16rem);
@@ -446,10 +446,10 @@ export function PublicStats() {
           opacity: .62;
           animation: impactSparkle 3.8s ease-in-out infinite;
         }
-        .impact-star-1 { left: 72%; top: 13%; }
-        .impact-star-2 { right: 17%; top: 47%; animation-delay: -1.4s; }
-        .impact-star-3 { left: 7%; bottom: 33%; animation-delay: -2.3s; }
-        .impact-star-4 { right: 21%; bottom: 20%; animation-delay: -.7s; }
+        .impact-star-1 { left: 15%; top: 7%; }
+        .impact-star-2 { right: 16%; top: 10%; animation-delay: -1.4s; }
+        .impact-star-3 { left: 31%; top: 17%; animation-delay: -2.3s; }
+        .impact-star-4 { right: 29%; top: 20%; animation-delay: -.7s; }
 
         .impact-confetti {
           width: 7px;
