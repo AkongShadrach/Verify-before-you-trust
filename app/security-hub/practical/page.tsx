@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   Award,
@@ -123,6 +124,7 @@ function getCategoryIcon(category: string) {
 }
 
 export default function PracticalSecurityHealth() {
+  const pathname = usePathname();
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -434,7 +436,7 @@ export default function PracticalSecurityHealth() {
           <Link
             href="/security-hub/assessment"
             className="button"
-            aria-current={location.pathname === "/security-hub/assessment" ? "page" : undefined}
+            aria-current={pathname === "/security-hub/assessment" ? "page" : undefined}
             style={{
               justifyContent: "center",
               background: location.pathname === "/security-hub/assessment" ? "#fff" : "transparent",
@@ -448,7 +450,7 @@ export default function PracticalSecurityHealth() {
           <Link
             href="/security-hub/practical"
             className="button"
-            aria-current={location.pathname === "/security-hub/practical" ? "page" : undefined}
+            aria-current={pathname === "/security-hub/practical" ? "page" : undefined}
             style={{
               justifyContent: "center",
               background: location.pathname === "/security-hub/practical" ? "#fff" : "transparent",
