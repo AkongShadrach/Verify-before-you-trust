@@ -83,7 +83,7 @@ export default function Assessment() {
 
         setAuthChecking(false);
 
-        const [{ data: areaData, error: areaError }, { data: questionData, error: questionError }] =
+        const [{ data: areaData, error: areaError }, questionResult] =
           await Promise.all([
             supabase
               .from("security_areas")
@@ -100,6 +100,35 @@ export default function Assessment() {
           ]);
 
         if (areaError) throw areaError;
+
+        let questionData = questionResult.data;
+        let questionError = questionResult.error;
+
+        // Keep the assessment resilient if PostgREST is briefly serving a
+        // stale schema cache after the applicability column was added.
+        // The follow-up migration explicitly reloads the schema, but this
+        // fallback prevents the whole assessment from becoming unavailable.
+        if (questionError) {
+          console.warn(
+            "Assessment question query with applicability flag failed; retrying without the optional column.",
+            questionError,
+          );
+
+          const fallback = await supabase
+            .from("security_assessment_questions")
+            .select(
+              "id, slug, question, help_text, category, sort_order, security_area_id, security_topic_id",
+            )
+            .eq("active", true)
+            .order("sort_order", { ascending: true });
+
+          questionData = (fallback.data ?? []).map((row) => ({
+            ...row,
+            not_applicable_allowed: false,
+          }));
+          questionError = fallback.error;
+        }
+
         if (questionError) throw questionError;
 
         const loadedAreas = (areaData ?? []) as Area[];
