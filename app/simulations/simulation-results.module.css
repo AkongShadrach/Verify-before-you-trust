@@ -295,3 +295,79 @@
     width: 100%;
   }
 }
+
+
+/* Simulation answer feedback states */
+:global(.assessment-answer-button) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+:global(.assessment-answer-button .simulation-answer-text) {
+  flex: 1;
+}
+
+:global(.assessment-answer-button .simulation-answer-icon) {
+  flex: 0 0 auto;
+}
+
+:global(.assessment-answer-button.simulation-answer-wrong) {
+  border-color: #d64545 !important;
+  box-shadow: inset 0 0 0 1px #d64545;
+}
+
+:global(.assessment-answer-button.simulation-answer-wrong .simulation-answer-icon-wrong) {
+  color: #c62828;
+}
+
+:global(.assessment-answer-button.simulation-answer-correct) {
+  background: #ecf9f0 !important;
+  border-color: #b9e4c7 !important;
+  color: #164c2a !important;
+  box-shadow: inset 0 0 0 1px #d5f0dc;
+}
+
+:global(.assessment-answer-button.simulation-answer-correct .simulation-answer-icon-correct) {
+  color: #2eae63;
+}
+
+:global(.simulation-answer-feedback) {
+  margin-top: 1rem;
+  padding: 16px 18px;
+  border-radius: 13px;
+  border: 1px solid;
+}
+
+:global(.simulation-answer-feedback-title) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+:global(.simulation-answer-feedback p) {
+  margin: 7px 0 0;
+}
+
+:global(.simulation-answer-feedback-wrong) {
+  border-color: #f0b6b6;
+  background: #fff4f4;
+  color: #5f2020;
+}
+
+:global(.simulation-answer-feedback-wrong .simulation-answer-feedback-title) {
+  color: #b42318;
+}
+
+:global(.simulation-answer-feedback-correct) {
+  border-color: #b9e4c7;
+  background: #eefaf2;
+  color: #184d2b;
+}
+
+:global(.simulation-answer-feedback-correct .simulation-answer-feedback-title) {
+  color: #22864a;
+}
