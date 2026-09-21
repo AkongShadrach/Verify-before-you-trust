@@ -420,6 +420,35 @@ export default function AssessmentSecurityHealth() {
     .filter((item) => item.score !== null && item.score < 80)
     .sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
 
+  // Give every improvement area a direct entry point into a relevant
+  // Knowledge Center lesson. The assessment identifies the weak area;
+  // this link takes the user directly to a lesson that can help them act.
+  const knowledgeLessonByArea: Record<string, string> = {
+    "Account Security": "mfa-explained",
+    "Device & Mobile Security": "device-security-explained",
+    "Scam, Phishing & Social Engineering": "phishing-messages-explained",
+    "Financial & Payment Security": "verify-before-you-pay",
+    "Privacy & Personal Data": "data-exposure",
+    "Network & Internet Security": "website-verification",
+    "Crypto & Digital Asset Security": "crypto-recovery-phrase",
+    "Identity Protection": "identity-information",
+    "Incident Response & Recovery": "incident-first-response",
+    "Business & Organization Security": "business-account-security-explained",
+  };
+
+  const knowledgeLessonTitleByArea: Record<string, string> = {
+    "Account Security": "MFA: What Does It Mean?",
+    "Device & Mobile Security": "Device Security: Protect the Devices That Connect You to Your Digital Life",
+    "Scam, Phishing & Social Engineering": "Phishing Messages: How to Recognize a Message Designed to Trick You",
+    "Financial & Payment Security": "Verify Before You Pay: A Personal Payment Safety Habit",
+    "Privacy & Personal Data": "Data Exposure: Find Information You No Longer Need to Publish",
+    "Network & Internet Security": "Website Verification: Check the Destination",
+    "Crypto & Digital Asset Security": "Crypto Wallet Recovery Phrases",
+    "Identity Protection": "Identity Information: Share Only What Is Needed",
+    "Incident Response & Recovery": "What To Do When Something Goes Wrong",
+    "Business & Organization Security": "Business Account Security: Protect the Accounts That Run Your Organization",
+  };
+
   return (
     <main>
       <section className="section hero">
@@ -699,10 +728,24 @@ export default function AssessmentSecurityHealth() {
             <h2>What to work on next</h2>
             <ol>
               {improvementAreas.slice(0, 5).map((item) => (
-                <li key={item.title} style={{ marginBottom: "0.55rem" }}>
+                <li key={item.title} style={{ marginBottom: "0.75rem" }}>
                   <strong>{item.title}:</strong> Use the Knowledge Center and
                   practical simulations for this area, then retake the
                   assessment.
+                  {knowledgeLessonByArea[item.title] && (
+                    <div style={{ marginTop: "0.3rem" }}>
+                      <Link
+                        href={`/knowledge/${knowledgeLessonByArea[item.title]}`}
+                        style={{
+                          color: "#c88400",
+                          fontWeight: 800,
+                          textDecoration: "none",
+                        }}
+                      >
+                        Learn more about {knowledgeLessonTitleByArea[item.title] ?? item.title} →
+                      </Link>
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>
