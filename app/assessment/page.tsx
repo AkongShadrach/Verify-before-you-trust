@@ -6,7 +6,7 @@ import { Share2 } from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
 
-type Answer = "yes" | "no" | "not_applicable";
+type Answer = "yes" | "no" | "not_sure" | "not_applicable";
 
 type Area = {
   id: string;
@@ -39,6 +39,7 @@ type CategoryResult = {
 function scoreAnswer(answer: Answer | undefined): number | null {
   if (answer === "yes") return 100;
   if (answer === "no") return 0;
+  if (answer === "not_sure") return 0;
   return null;
 }
 
@@ -594,7 +595,9 @@ export default function Assessment() {
                             ? "Good — keep this security practice in place."
                             : currentAnswer === "no"
                               ? "This is a security gap worth addressing."
-                              : "This question is excluded from your score because you marked it not applicable."}
+                              : currentAnswer === "not_sure"
+                                ? "You are not certain this protection is in place. Verify it before treating it as protected."
+                                : "This question is excluded from your score because you marked it not applicable."}
                         </p>
                       )}
                     </div>
@@ -617,7 +620,17 @@ export default function Assessment() {
                         }`}
                         onClick={() => answer(q.id, "no")}
                       >
-                        No / Not sure
+                        No
+                      </button>
+
+                      <button
+                        type="button"
+                        className={`button assessment-answer-button ${
+                          currentAnswer === "not_sure" ? "primary" : "secondary"
+                        }`}
+                        onClick={() => answer(q.id, "not_sure")}
+                      >
+                        Not sure
                       </button>
 
                       {q.not_applicable_allowed && (
