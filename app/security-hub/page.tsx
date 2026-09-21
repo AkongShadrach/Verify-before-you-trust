@@ -365,7 +365,9 @@ export default function SecurityHub() {
                 textDecoration: "none",
                 fontWeight: 800,
                 color: "#0b4f71",
-                background: "transparent",
+                background: "#ffffff",
+                boxShadow: "0 2px 8px rgba(11, 79, 113, 0.08)",
+                borderRadius: "0.55rem",
                 whiteSpace: "nowrap",
               }}
             >
