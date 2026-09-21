@@ -82,20 +82,16 @@ function humanizeSkill(value: string) {
 }
 
 const categoryIcons = {
-  "Account & Credential Protection": LockKeyhole,
   "Account Security": LockKeyhole,
-  "Data & Recovery Security": FolderLock,
-  "Malware & Device Safety": Smartphone,
-  "Mobile & Device Safety": Smartphone,
-  "Social Engineering & Impersonation": MessageCircle,
-  "Phishing & Impersonation": MessageCircle,
-  "Financial & Payment Safety": CreditCard,
-  "Network & Browsing Safety": GlobeLock,
+  "Device & Mobile Security": Smartphone,
+  "Scam, Phishing & Social Engineering": MessageCircle,
+  "Financial & Payment Security": CreditCard,
   "Privacy & Personal Data": Shield,
-  "Crypto & Digital Asset Safety": WalletCards,
-  "Digital Asset Security": WalletCards,
-  "Incident Response & Readiness": Siren,
+  "Network & Internet Security": GlobeLock,
+  "Crypto & Digital Asset Security": WalletCards,
   "Identity Protection": BadgeCheck,
+  "Incident Response & Recovery": Siren,
+  "Business & Organization Security": FolderLock,
 } as const;
 
 function getCategoryIcon(category: string) {
