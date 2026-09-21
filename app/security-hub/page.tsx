@@ -346,9 +346,6 @@ export default function SecurityHub() {
           </div>       </>}
       </section>
 
-      <section className="section" style={{ paddingTop: "0.35rem", paddingBottom: "0.5rem" }}>
-  
-
       <section className="section">
         <div className="card">
           <div className="eyebrow">A SIMPLE RULE</div>
