@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Share2 } from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
 
@@ -104,10 +105,6 @@ export default function Assessment() {
         let questionData = questionResult.data;
         let questionError = questionResult.error;
 
-        // Keep the assessment resilient if PostgREST is briefly serving a
-        // stale schema cache after the applicability column was added.
-        // The follow-up migration explicitly reloads the schema, but this
-        // fallback prevents the whole assessment from becoming unavailable.
         if (questionError) {
           console.warn(
             "Assessment question query with applicability flag failed; retrying without the optional column.",
@@ -641,9 +638,9 @@ export default function Assessment() {
             <section style={{ marginTop: "1.5rem" }}>
               <h2>Your security areas</h2>
               <p>
-                Each area is calculated from the questions mapped to its
-                security topics. This is why the assessment is now broader
-                than the original 22-question version.
+                Here are your results across key areas of cybersecurity. Each
+                area is based on the questions in this assessment and shows how
+                well you’re currently protected.
               </p>
 
               <div className="grid">
@@ -742,8 +739,10 @@ export default function Assessment() {
                 type="button"
                 className="button primary"
                 onClick={challengeFriend}
+                aria-label="Challenge a friend to take the Security Health Check"
               >
-                Challenge a Friend
+                <Share2 size={17} strokeWidth={2.25} aria-hidden="true" />
+                <span>Challenge a Friend</span>
               </button>
 
               <button
