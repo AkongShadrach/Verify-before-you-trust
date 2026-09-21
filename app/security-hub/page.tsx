@@ -167,6 +167,7 @@ export default function SecurityHub() {
         const orderedAreas = (areas ?? [])
           .filter((area) => MASTER_AREA_NAMES.includes(area.name))
           .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)) as Area[];
+        const latestAttemptId = attempts?.[0]?.id ?? null;
 
         /*
          * Build the current assessment picture from every saved assessment.
