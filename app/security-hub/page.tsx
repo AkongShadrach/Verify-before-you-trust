@@ -169,86 +169,98 @@ export default function SecurityHub() {
           .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)) as Area[];
 
         /*
-         * Assessment results are cumulative by security area.
-         *
-         * A full assessment creates a baseline for all ten areas. A focused
-         * assessment updates only its selected area. Therefore a newer
-         * focused assessment must not erase the results for the other areas.
-         * For each area we use whichever relevant assessment is newest:
-         *   - a focused assessment for that area, or
-         *   - the newest full assessment.
+         * Build the current assessment picture from every saved assessment.
+         * Each assessment contributes only to the security areas represented
+         * by its own answers. We then keep the newest calculated result for
+         * each area. This makes focused assessments additive rather than
+         * replacing the rest of the user's security profile.
          */
         const assessmentScores = new Map<string, number>();
         const areaAssessmentDates = new Map<string, string>();
-        const fullAssessments = (assessments ?? []).filter(
-          (assessment) => assessment.assessment_scope === "all",
-        );
-        const latestFullAssessment = fullAssessments[0] ?? null;
 
-        if (latestFullAssessment) {
+        const assessmentRows = (assessments ?? []) as Array<{
+          id: string;
+          score: number | null;
+          created_at: string;
+          assessment_scope: string | null;
+          security_area_id: string | null;
+        }>;
+
+        const assessmentIds = assessmentRows.map((assessment) => assessment.id);
+
+        if (assessmentIds.length) {
           const { data: answers, error: answerError } = await supabase
             .from("assessment_answers")
-            .select("question_id, answer")
-            .eq("assessment_id", latestFullAssessment.id);
+            .select("assessment_id, question_id, answer")
+            .in("assessment_id", assessmentIds);
           if (answerError) throw answerError;
 
-          const ids = ((answers ?? []) as AssessmentAnswer[])
+          const questionIds = ((answers ?? []) as Array<{
+            question_id: string;
+          }>)
             .map((row) => row.question_id)
             .filter(Boolean);
 
-          if (ids.length) {
+          if (questionIds.length) {
             const { data: questions, error: questionError } = await supabase
               .from("security_assessment_questions")
               .select("id, security_area_id")
-              .in("id", ids);
+              .in("id", questionIds);
             if (questionError) throw questionError;
 
-            const scoresByArea = new Map<string, number[]>();
             const questionMap = new Map(
-              ((questions ?? []) as AssessmentQuestion[]).map((q) => [
-                q.id,
-                q.security_area_id,
+              ((questions ?? []) as AssessmentQuestion[]).map((question) => [
+                question.id,
+                question.security_area_id,
               ]),
             );
 
-            for (const row of (answers ?? []) as AssessmentAnswer[]) {
-              const areaId = questionMap.get(row.question_id);
-              const score = scoreAnswer(String(row.answer ?? ""));
-              if (!areaId || score === null) continue;
-              const values = scoresByArea.get(areaId) ?? [];
-              values.push(score);
-              scoresByArea.set(areaId, values);
+            const answersByAssessment = new Map<
+              string,
+              Array<{ question_id: string; answer: string }>
+            >();
+
+            for (const row of (answers ?? []) as Array<{
+              assessment_id: string;
+              question_id: string;
+              answer: string;
+            }>) {
+              const rows = answersByAssessment.get(row.assessment_id) ?? [];
+              rows.push({
+                question_id: row.question_id,
+                answer: row.answer,
+              });
+              answersByAssessment.set(row.assessment_id, rows);
             }
 
-            for (const [areaId, values] of scoresByArea) {
-              assessmentScores.set(
-                areaId,
-                Math.round(
+            for (const assessment of assessmentRows) {
+              const rows = answersByAssessment.get(assessment.id) ?? [];
+              const scoresByArea = new Map<string, number[]>();
+
+              for (const row of rows) {
+                const areaId = questionMap.get(row.question_id);
+                const score = scoreAnswer(String(row.answer ?? ""));
+                if (!areaId || score === null) continue;
+
+                const values = scoresByArea.get(areaId) ?? [];
+                values.push(score);
+                scoresByArea.set(areaId, values);
+              }
+
+              for (const [areaId, values] of scoresByArea) {
+                if (!values.length) continue;
+
+                const calculatedScore = Math.round(
                   values.reduce((sum, value) => sum + value, 0) / values.length,
-                ),
-              );
-              areaAssessmentDates.set(areaId, latestFullAssessment.created_at);
+                );
+
+                const existingDate = areaAssessmentDates.get(areaId);
+                if (!existingDate || assessment.created_at > existingDate) {
+                  assessmentScores.set(areaId, calculatedScore);
+                  areaAssessmentDates.set(areaId, assessment.created_at);
+                }
+              }
             }
-          }
-        }
-
-        for (const assessment of assessments ?? []) {
-          if (
-            assessment.assessment_scope !== "area" ||
-            !assessment.security_area_id ||
-            assessment.score === null ||
-            assessment.score === undefined
-          ) {
-            continue;
-          }
-
-          const existingDate = areaAssessmentDates.get(assessment.security_area_id);
-          if (!existingDate || assessment.created_at > existingDate) {
-            assessmentScores.set(assessment.security_area_id, assessment.score);
-            areaAssessmentDates.set(
-              assessment.security_area_id,
-              assessment.created_at,
-            );
           }
         }
 
