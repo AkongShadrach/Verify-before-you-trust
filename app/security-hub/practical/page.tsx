@@ -43,6 +43,30 @@ type Attempt = {
   completed_at: string;
 };
 
+type SimulationAnswer = {
+  attempt_id: string;
+  scenario_id: string;
+  points: number | null;
+};
+
+type SimulationScenario = {
+  id: string;
+  security_area_id: string | null;
+  practical_category: string | null;
+  skills: unknown;
+};
+
+type AreaSnapshot = {
+  security_area: string;
+  practical_category: string;
+  scenarios_answered: number;
+  correct_answers: number;
+  score: number;
+  skills: SkillScore[];
+  completed_at: string;
+  attempt_id: string;
+};
+
 type ScorePresentation = {
   status: string;
   color: string;
@@ -147,24 +171,192 @@ export default function PracticalSecurityHealth() {
           return;
         }
 
-        const [categoryResult, skillResult] = await Promise.all([
+        // Build Practical Security Health cumulatively from the underlying answers.
+        // The latest completed simulation containing answers for an area becomes that
+        // area's current snapshot. A full simulation therefore establishes a baseline
+        // across all areas, while a later focused simulation updates only the area(s)
+        // it actually covered.
+        const attemptIds = completedAttempts.map((item) => item.id);
+        const { data: answerRows, error: answerError } = attemptIds.length
+          ? await supabase
+              .from("simulation_answers")
+              .select("attempt_id, scenario_id, points")
+              .in("attempt_id", attemptIds)
+          : { data: [], error: null };
+
+        if (answerError) throw answerError;
+
+        const answers = (answerRows ?? []) as SimulationAnswer[];
+        const scenarioIds = Array.from(new Set(answers.map((answer) => answer.scenario_id)));
+
+        const [scenarioResult, areaResult] = await Promise.all([
+          scenarioIds.length
+            ? supabase
+                .from("simulation_scenarios")
+                .select("id, security_area_id, practical_category, skills")
+                .in("id", scenarioIds)
+            : { data: [], error: null },
           supabase
-            .from("simulation_attempt_category_scores")
-            .select("security_area, practical_category, scenarios_answered, correct_answers, score")
-            .eq("attempt_id", latest.id),
-          supabase
-            .from("simulation_attempt_skill_scores")
-            .select("skill, scenarios_answered, correct_answers, score")
-            .eq("attempt_id", latest.id),
+            .from("security_areas")
+            .select("id, name")
+            .eq("active", true),
         ]);
 
-        if (categoryResult.error) throw categoryResult.error;
-        if (skillResult.error) throw skillResult.error;
+        if (scenarioResult.error) throw scenarioResult.error;
+        if (areaResult.error) throw areaResult.error;
+
+        const scenarioMap = new Map<string, SimulationScenario>(
+          ((scenarioResult.data ?? []) as SimulationScenario[]).map((scenario) => [scenario.id, scenario]),
+        );
+        const areaNameMap = new Map<string, string>(
+          ((areaResult.data ?? []) as { id: string; name: string }[]).map((area) => [area.id, area.name]),
+        );
+        const attemptDateMap = new Map(completedAttempts.map((item) => [item.id, item.completed_at]));
+
+        const attemptTotals = new Map<string, { answered: number; correct: number }>();
+        const attemptAreaTotals = new Map<string, Map<string, {
+          securityArea: string;
+          practicalCategory: string;
+          answered: number;
+          correct: number;
+          skills: Map<string, { answered: number; correct: number }>;
+        }>>();
+
+        for (const answer of answers) {
+          const scenario = scenarioMap.get(answer.scenario_id);
+          const securityArea = scenario?.security_area_id
+            ? areaNameMap.get(scenario.security_area_id)
+            : undefined;
+          if (!scenario || !securityArea) continue;
+
+          const attemptTotal = attemptTotals.get(answer.attempt_id) ?? { answered: 0, correct: 0 };
+          attemptTotal.answered += 1;
+          if ((answer.points ?? 0) > 0) attemptTotal.correct += 1;
+          attemptTotals.set(answer.attempt_id, attemptTotal);
+
+          const areaMap = attemptAreaTotals.get(answer.attempt_id) ?? new Map();
+          const areaKey = scenario.security_area_id ?? securityArea;
+          const areaTotal = areaMap.get(areaKey) ?? {
+            securityArea,
+            practicalCategory: scenario.practical_category ?? securityArea,
+            answered: 0,
+            correct: 0,
+            skills: new Map<string, { answered: number; correct: number }>(),
+          };
+          areaTotal.answered += 1;
+          if ((answer.points ?? 0) > 0) areaTotal.correct += 1;
+
+          const rawSkills = Array.isArray(scenario.skills) ? scenario.skills : [];
+          for (const rawSkill of rawSkills) {
+            if (typeof rawSkill !== "string" || !rawSkill.trim()) continue;
+            const skill = rawSkill.trim();
+            const skillTotal = areaTotal.skills.get(skill) ?? { answered: 0, correct: 0 };
+            skillTotal.answered += 1;
+            if ((answer.points ?? 0) > 0) skillTotal.correct += 1;
+            areaTotal.skills.set(skill, skillTotal);
+          }
+
+          areaMap.set(areaKey, areaTotal);
+          attemptAreaTotals.set(answer.attempt_id, areaMap);
+        }
+
+        // Use answer-derived percentages for history too. This prevents a focused
+        // 10-scenario simulation from being displayed as "1%" just because its
+        // stored score is the raw number of correct answers.
+        const calculatedHistory: Attempt[] = completedAttempts.map((item) => {
+          const totals = attemptTotals.get(item.id);
+          const calculatedScore = totals?.answered
+            ? Math.round((totals.correct / totals.answered) * 100)
+            : item.score ?? 0;
+          return { ...item, score: calculatedScore };
+        });
+        setHistory(calculatedHistory);
+
+        // Latest snapshot per security area: this is the cumulative rule.
+        const latestAreaSnapshots = new Map<string, AreaSnapshot>();
+        const attemptsByNewestFirst = [...completedAttempts].sort(
+          (a, b) => new Date(b.completed_at).getTime() - new Date(a.completed_at).getTime(),
+        );
+
+        for (const item of attemptsByNewestFirst) {
+          const areaMap = attemptAreaTotals.get(item.id);
+          if (!areaMap) continue;
+
+          for (const [areaKey, areaTotal] of areaMap.entries()) {
+            if (latestAreaSnapshots.has(areaKey)) continue;
+
+            const areaSkills: SkillScore[] = Array.from(areaTotal.skills.entries())
+              .map(([skill, value]) => ({
+                skill,
+                scenarios_answered: value.answered,
+                correct_answers: value.correct,
+                score: value.answered ? Math.round((value.correct / value.answered) * 100) : 0,
+              }))
+              .sort((a, b) => a.score - b.score);
+
+            latestAreaSnapshots.set(areaKey, {
+              security_area: areaTotal.securityArea,
+              practical_category: areaTotal.practicalCategory,
+              scenarios_answered: areaTotal.answered,
+              correct_answers: areaTotal.correct,
+              score: areaTotal.answered ? Math.round((areaTotal.correct / areaTotal.answered) * 100) : 0,
+              skills: areaSkills,
+              completed_at: attemptDateMap.get(item.id) ?? item.completed_at,
+              attempt_id: item.id,
+            });
+          }
+        }
+
+        const cumulativeCategories: CategoryScore[] = Array.from(latestAreaSnapshots.values())
+          .map((snapshot) => ({
+            security_area: snapshot.security_area,
+            practical_category: snapshot.practical_category,
+            scenarios_answered: snapshot.scenarios_answered,
+            correct_answers: snapshot.correct_answers,
+            score: snapshot.score,
+          }))
+          .sort((a, b) => a.score - b.score);
+
+        const cumulativeSkillsMap = new Map<string, { answered: number; correct: number }>();
+        for (const snapshot of latestAreaSnapshots.values()) {
+          for (const skill of snapshot.skills) {
+            const existing = cumulativeSkillsMap.get(skill.skill) ?? { answered: 0, correct: 0 };
+            existing.answered += skill.scenarios_answered;
+            existing.correct += skill.correct_answers;
+            cumulativeSkillsMap.set(skill.skill, existing);
+          }
+        }
+
+        const cumulativeSkills: SkillScore[] = Array.from(cumulativeSkillsMap.entries())
+          .map(([skill, value]) => ({
+            skill,
+            scenarios_answered: value.answered,
+            correct_answers: value.correct,
+            score: value.answered ? Math.round((value.correct / value.answered) * 100) : 0,
+          }))
+          .sort((a, b) => a.score - b.score);
+
+        // Overall practical health is the weighted result of the latest snapshot
+        // available for every covered area, rather than simply the last simulation.
+        const cumulativeTotals = Array.from(latestAreaSnapshots.values()).reduce(
+          (totals, snapshot) => ({
+            answered: totals.answered + snapshot.scenarios_answered,
+            correct: totals.correct + snapshot.correct_answers,
+          }),
+          { answered: 0, correct: 0 },
+        );
+        const cumulativeScore = cumulativeTotals.answered
+          ? Math.round((cumulativeTotals.correct / cumulativeTotals.answered) * 100)
+          : latest?.score ?? 0;
+
+        const cumulativeAttempt: Attempt = latest
+          ? { ...latest, score: cumulativeScore }
+          : null;
 
         if (!mounted) return;
-        setAttempt(latest);
-        setCategories((categoryResult.data ?? []) as CategoryScore[]);
-        setSkills((skillResult.data ?? []) as SkillScore[]);
+        setAttempt(cumulativeAttempt);
+        setCategories(cumulativeCategories);
+        setSkills(cumulativeSkills);
       } catch (err) {
         console.error("Practical Security Health error:", err);
         if (mounted) {
