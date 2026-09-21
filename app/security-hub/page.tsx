@@ -281,7 +281,6 @@ export default function SecurityHub() {
       </section>
 
       <section className="section" style={{ paddingTop: "0.5rem" }}><details className="security-explore"><summary><span>Explore the Platform</span><ChevronDown size={20} strokeWidth={2} aria-hidden="true" /></summary><div className="security-explore-menu">{exploreLinks.map((item) => <Link key={item.href} href={item.href} className="security-explore-link"><span>{item.title}</span><span aria-hidden="true">→</span></Link>)}</div></details></section>
-      </section>
 
       <section className="section" style={{ paddingTop: "0.5rem" }}>
         <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub keeps your latest result for each security area. A focused assessment updates only that area, while your other area results remain available until you reassess them. Dedicated result pages remain available for deeper detail.</p></div></div>
