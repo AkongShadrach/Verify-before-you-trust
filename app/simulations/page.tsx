@@ -33,6 +33,7 @@ type Choice = { text: string };
 
 type Scenario = {
   id: string; slug: string; title: string; category: string; practical_category: string; skills: string[];
+  security_area_id: string | null; securityArea: string;
   region: string; difficulty: string; scenario_text: string; choices: Choice[]; best_choice_index: number;
   explanation: string; learning_objective: string; warning_signs: string[]; sort_order: number;
 };
