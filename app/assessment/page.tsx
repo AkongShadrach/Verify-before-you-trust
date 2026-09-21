@@ -370,6 +370,11 @@ export default function Assessment() {
           user_id: user.id,
           score,
           risk_level: riskLevel,
+          assessment_scope: selectedArea === "All areas" ? "all" : "area",
+          security_area_id:
+            selectedArea === "All areas"
+              ? null
+              : areas.find((area) => area.name === selectedArea)?.id ?? null,
           completed_at: new Date().toISOString(),
         })
         .select("id")
