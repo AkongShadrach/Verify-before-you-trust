@@ -325,90 +325,41 @@ export default function SecurityHub() {
             aria-label="Security Hub actions"
             style={{
               marginTop: "1rem",
-              display: "grid",
-              gridTemplateColumns: "1.35fr 1fr 1fr 1fr",
-              alignItems: "stretch",
-              gap: 0,
-              padding: "0.3rem",
-              background: "#eef4f6",
-              border: "1px solid #d9e2e7",
-              borderRadius: "0.75rem",
-              overflow: "hidden",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.65rem",
+              flexWrap: "wrap",
             }}
           >
             <Link
               href="/assessment"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minHeight: "2.7rem",
-                padding: "0.6rem 0.8rem",
-                borderRadius: "0.55rem",
-                textDecoration: "none",
-                fontWeight: 800,
-                color: "#fff",
-                background: "#0b4f71",
-                whiteSpace: "nowrap",
-              }}
+              className="button primary"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
             >
               Take / retake assessment
             </Link>
             <Link
               href="/simulations"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minHeight: "2.7rem",
-                padding: "0.6rem 0.8rem",
-                textDecoration: "none",
-                fontWeight: 800,
-                color: "#0b4f71",
-                background: "#ffffff",
-                boxShadow: "0 2px 8px rgba(11, 79, 113, 0.08)",
-                borderRadius: "0.55rem",
-                whiteSpace: "nowrap",
-              }}
+              className="button primary"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
             >
               Practice simulations
             </Link>
             <Link
               href="/security-hub/assessment"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minHeight: "2.7rem",
-                padding: "0.6rem 0.8rem",
-                textDecoration: "none",
-                fontWeight: 800,
-                color: "#0b4f71",
-                background: "transparent",
-                whiteSpace: "nowrap",
-              }}
+              className="button primary"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
             >
               Assessment details
             </Link>
             <Link
               href="/security-hub/practical"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minHeight: "2.7rem",
-                padding: "0.6rem 0.8rem",
-                textDecoration: "none",
-                fontWeight: 800,
-                color: "#0b4f71",
-                background: "transparent",
-                whiteSpace: "nowrap",
-              }}
+              className="button primary"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
             >
               Practical details
             </Link>
-          </div>
-        </>}
+          </div>       </>}
       </section>
 
       <section className="section" style={{ paddingTop: "0.75rem" }}>
