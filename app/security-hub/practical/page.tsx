@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   Award,
@@ -124,7 +123,6 @@ function getCategoryIcon(category: string) {
 }
 
 export default function PracticalSecurityHealth() {
-  const pathname = usePathname();
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -419,51 +417,6 @@ export default function PracticalSecurityHealth() {
 
   return (
     <main>
-      <section className="section" style={{ paddingTop: "1rem", paddingBottom: "0.5rem" }}>
-        <div
-          role="navigation"
-          aria-label="Security Health views"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: "0.35rem",
-            padding: "0.35rem",
-            background: "#eef3f5",
-            border: "1px solid #d9e2e7",
-            borderRadius: "12px",
-          }}
-        >
-          <Link
-            href="/security-hub/assessment"
-            className="button"
-            aria-current={pathname === "/security-hub/assessment" ? "page" : undefined}
-            style={{
-              justifyContent: "center",
-              background: location.pathname === "/security-hub/assessment" ? "#fff" : "transparent",
-              color: "var(--blue2)",
-              borderColor: location.pathname === "/security-hub/assessment" ? "#d9e2e7" : "transparent",
-              boxShadow: location.pathname === "/security-hub/assessment" ? "0 2px 8px rgba(8, 58, 84, 0.08)" : "none",
-            }}
-          >
-            ◉ Assessment
-          </Link>
-          <Link
-            href="/security-hub/practical"
-            className="button"
-            aria-current={pathname === "/security-hub/practical" ? "page" : undefined}
-            style={{
-              justifyContent: "center",
-              background: location.pathname === "/security-hub/practical" ? "#fff" : "transparent",
-              color: "var(--blue2)",
-              borderColor: location.pathname === "/security-hub/practical" ? "#d9e2e7" : "transparent",
-              boxShadow: location.pathname === "/security-hub/practical" ? "0 2px 8px rgba(8, 58, 84, 0.08)" : "none",
-            }}
-          >
-            ◎ Practical
-          </Link>
-        </div>
-      </section>
-
       <section className="section hero">
         <div className="eyebrow">PRACTICAL SECURITY HEALTH</div>
         <h1>What you actually do.</h1>
