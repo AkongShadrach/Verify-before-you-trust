@@ -26,6 +26,7 @@ type Assessment = {
 };
 
 type AnswerRow = {
+  assessment_id: string;
   question_id: string;
   answer: string;
 };
@@ -218,12 +219,7 @@ export default function AssessmentSecurityHealth() {
             if (questionError) throw questionError;
 
             if (mounted) {
-              setAnswers(
-                (answerRows ?? []).map((row) => ({
-                  question_id: row.question_id,
-                  answer: row.answer,
-                })) as AnswerRow[],
-              );
+              setAnswers((answerRows ?? []) as AnswerRow[]);
               setQuestions((questionRows ?? []) as QuestionRow[]);
             }
           } else if (mounted) {
@@ -252,18 +248,42 @@ export default function AssessmentSecurityHealth() {
   }, []);
 
   const categoryResults = useMemo<CategoryResult[]>(() => {
-    const answerByQuestion = new Map(
-      answers.map((answer) => [answer.question_id, answer.answer]),
+    const assessmentById = new Map(history.map((item) => [item.id, item]));
+    const questionById = new Map(
+      questions.map((question) => [question.id, question]),
     );
 
-    const results = areas.map((area) => {
-      const areaQuestionIds = questions
-        .filter((question) => question.security_area_id === area.id)
-        .map((question) => question.id);
+    // For each security area, find the newest assessment that actually
+    // contains answers for that area. This preserves the full baseline while
+    // allowing a focused assessment to replace only its own area.
+    const latestAreaAssessment = new Map<string, {
+      assessmentId: string;
+      createdAt: string;
+      answers: string[];
+    }>();
 
-      const areaAnswers = areaQuestionIds
-        .map((questionId) => answerByQuestion.get(questionId))
-        .filter((answer): answer is string => Boolean(answer));
+    for (const answer of answers) {
+      const assessment = assessmentById.get(answer.assessment_id);
+      const question = questionById.get(answer.question_id);
+      const areaId = question?.security_area_id;
+
+      if (!assessment || !areaId) continue;
+
+      const existing = latestAreaAssessment.get(areaId);
+      if (!existing || assessment.created_at > existing.createdAt) {
+        latestAreaAssessment.set(areaId, {
+          assessmentId: assessment.id,
+          createdAt: assessment.created_at,
+          answers: [answer.answer],
+        });
+      } else if (existing.assessmentId === assessment.id) {
+        existing.answers.push(answer.answer);
+      }
+    }
+
+    return areas.map((area) => {
+      const latestForArea = latestAreaAssessment.get(area.id);
+      const areaAnswers = latestForArea?.answers ?? [];
 
       const applicableScores = areaAnswers
         .map(scoreAnswer)
@@ -293,9 +313,7 @@ export default function AssessmentSecurityHealth() {
         applicableCount: applicableScores.length,
       };
     });
-
-    return results;
-  }, [answers, areas, questions]);
+  }, [answers, areas, history, questions]);
 
   const weakest = useMemo(
     () =>
