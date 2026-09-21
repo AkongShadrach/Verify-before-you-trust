@@ -162,21 +162,48 @@ export default function AssessmentSecurityHealth() {
   }, []);
 
   const categoryResults = useMemo<CategoryResult[]>(() => {
-    const byOrder = new Map(answers.map((item) => [item.sortOrder, item.answer]));
+    const byOrder = new Map<number, string>();
+    for (const item of answers) {
+      byOrder.set(item.sortOrder, item.answer);
+    }
+
     const results: CategoryResult[] = [];
-    categories.forEach((category) => {
-      const scores = category.sortOrders
-        .map((order) => byOrder.get(order))
-        .filter((answer): answer is string => Boolean(answer))
-        .map(scoreAnswer)
-        .filter((score): score is number => score !== null);
-      if (!scores.length) {
-        results.push({ ...category, score: null, status: "Not assessed", answeredCount: 0 });
-        return;
+
+    for (const category of categories) {
+      const scores: number[] = [];
+
+      for (const order of category.sortOrders) {
+        const answer = byOrder.get(order);
+        if (!answer) continue;
+
+        const score = scoreAnswer(answer);
+        if (score !== null) {
+          scores.push(score);
+        }
       }
-      const score = Math.round(scores.reduce((sum, value) => sum + value, 0) / scores.length);
-      results.push({ ...category, score, status: statusFor(score), answeredCount: scores.length });
-    });
+
+      if (scores.length === 0) {
+        results.push({
+          ...category,
+          score: null,
+          status: "Not assessed",
+          answeredCount: 0,
+        });
+        continue;
+      }
+
+      const score = Math.round(
+        scores.reduce((sum, value) => sum + value, 0) / scores.length,
+      );
+
+      results.push({
+        ...category,
+        score,
+        status: statusFor(score),
+        answeredCount: scores.length,
+      });
+    }
+
     return results;
   }, [answers]);
 
