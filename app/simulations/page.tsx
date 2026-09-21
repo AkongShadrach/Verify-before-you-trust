@@ -7,7 +7,9 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
+  Check,
   Lightbulb,
+  XCircle,
   ListChecks,
   ShieldCheck,
   Target,
@@ -210,18 +212,32 @@ export default function Simulations() {
         {currentScenario.choices.map((choice, index) => {
           const selected = selectedIndex === index;
           const correct = index === currentScenario.best_choice_index;
-          const revealedCorrect = selectedIndex !== null && correct;
+          const answered = selectedIndex !== null;
+          const wrongSelection = answered && selected && !correct;
+          const revealedCorrect = answered && correct;
 
           return (
             <button
               key={index}
               type="button"
-              className={`button assessment-answer-button ${selected || revealedCorrect ? "primary" : "secondary"}`}
-              disabled={selectedIndex !== null}
+              className={`button assessment-answer-button ${selected ? "primary" : "secondary"} ${wrongSelection ? "simulation-answer-wrong" : ""} ${revealedCorrect ? "simulation-answer-correct" : ""}`}
+              disabled={answered}
               onClick={() => handleChoice(index)}
-              style={{ opacity: selectedIndex !== null && !selected && !revealedCorrect ? 0.65 : 1 }}
+              aria-pressed={selected}
+              aria-label={
+                answered && wrongSelection
+                  ? `${choice.text}. Your selection was incorrect.`
+                  : answered && revealedCorrect
+                    ? `${choice.text}. This is the correct answer.`
+                    : choice.text
+              }
+              style={{ opacity: answered && !selected && !revealedCorrect ? 0.65 : 1 }}
             >
-              {choice.text}
+              <span className="simulation-answer-text">{choice.text}</span>
+              {wrongSelection && <XCircle className="simulation-answer-icon simulation-answer-icon-wrong" size={19} strokeWidth={2.5} aria-hidden="true" />}
+              {revealedCorrect && (
+                <Check className="simulation-answer-icon simulation-answer-icon-correct" size={19} strokeWidth={2.6} aria-hidden="true" />
+              )}
             </button>
           );
         })}
@@ -229,8 +245,19 @@ export default function Simulations() {
     </article>
 
     {selectedIndex !== null && (
-      <div className="callout" style={{ marginTop: "1rem" }}>
-        <strong>{isCorrect ? "Correct — this is the safest response." : "Not the safest choice."}</strong>
+      <div
+        className={`simulation-answer-feedback ${isCorrect ? "simulation-answer-feedback-correct" : "simulation-answer-feedback-wrong"}`}
+        role="status"
+        aria-live="polite"
+      >
+        <div className="simulation-answer-feedback-title">
+          {isCorrect ? (
+            <CheckCircle2 size={20} strokeWidth={2.5} aria-hidden="true" />
+          ) : (
+            <XCircle size={20} strokeWidth={2.5} aria-hidden="true" />
+          )}
+          <strong>{isCorrect ? "Correct — this is the safest response." : "Not the safest choice."}</strong>
+        </div>
         <p>{currentScenario.explanation}</p>
       </div>
     )}
