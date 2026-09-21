@@ -16,19 +16,6 @@ import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
 import "./simulation-results.module.css";
 
-const MASTER_SECURITY_AREAS = [
-  "Account Security",
-  "Device & Mobile Security",
-  "Scam, Phishing & Social Engineering",
-  "Financial & Payment Security",
-  "Privacy & Personal Data",
-  "Network & Internet Security",
-  "Crypto & Digital Asset Security",
-  "Identity Protection",
-  "Incident Response & Recovery",
-  "Business & Organization Security",
-] as const;
-
 type Choice = { text: string };
 
 type Scenario = {
@@ -57,6 +44,7 @@ function healthLabel(score: number) { if (score >= 80) return "Strong"; if (scor
 export default function Simulations() {
   const supabase = useMemo(() => createClient(), []);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0); const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [score, setScore] = useState(0); const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -74,6 +62,7 @@ export default function Simulations() {
           .eq("active", true)
           .order("sort_order", { ascending: true });
         if (areasError) console.warn("Security areas lookup:", areasError.message);
+        setAreas((areasData ?? []) as { id: string; name: string; sort_order: number }[]);
         const names: Record<string, string> = {};
         (areasData ?? []).forEach((area) => { names[area.id] = area.name; });
 
@@ -181,23 +170,103 @@ export default function Simulations() {
   return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Test your instincts against realistic security situations before you face them in real life.</Hero><section className="section narrow"><div className="sim">
     <div style={{ marginBottom: "1.25rem" }}>
       <strong>Choose a security area</strong>
-      <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
-        <button type="button" className={selectedArea === "All areas" ? "selected" : ""} onClick={() => selectArea("All areas")}>All areas</button>
-        {MASTER_SECURITY_AREAS.map((area) => (
-          <button type="button" key={area} className={selectedArea === area ? "selected" : ""} onClick={() => selectArea(area)}>{area}</button>
+      <div className="assessment-area-filter" aria-label="Simulation security area filter">
+        <button type="button" className={`button assessment-area-button ${selectedArea === "All areas" ? "primary" : "secondary"}`} onClick={() => selectArea("All areas")}>All areas</button>
+        {areas.map((area) => (
+          <button type="button" key={area.id} className={`button assessment-area-button ${selectedArea === area.name ? "primary" : "secondary"}`} onClick={() => selectArea(area.name)}>{area.name}</button>
         ))}
       </div>
-      <small style={{ display: "block", marginTop: "0.65rem" }}>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"} in {selectedArea}</small>
     </div>
 
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}><small>{currentScenario.region} · {currentScenario.securityArea} · Scenario {currentIndex + 1} of {visibleScenarios.length}</small><small>Score: {score}/{visibleScenarios.length}</small></div>
-    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}><span className="tag">{currentScenario.category}</span><span className="tag">{difficultyLabel(currentScenario.difficulty)}</span></div>
-    <h2>{currentScenario.title}</h2><p>{currentScenario.scenario_text}</p>
-    <div className="choices">{currentScenario.choices.map((choice, index) => { const selected = selectedIndex === index; const correct = index === currentScenario.best_choice_index; return <button key={index} disabled={selectedIndex !== null} onClick={() => handleChoice(index)} style={{ fontWeight: selected || (selectedIndex !== null && correct) ? 700 : undefined, opacity: selectedIndex !== null && !selected && !correct ? 0.75 : 1 }}>{choice.text}</button>; })}</div>
-    {selectedIndex !== null && <div className="feedback" style={{ marginTop: "1rem", border: isCorrect ? "1px solid rgba(22, 101, 52, 0.2)" : "1px solid rgba(185, 28, 28, 0.2)", background: isCorrect ? "rgba(22, 101, 52, 0.05)" : "rgba(185, 28, 28, 0.05)" }}><strong>{isCorrect ? "✅ Correct — this is the safest response." : "❌ Not the safest choice."}</strong><p>{currentScenario.explanation}</p></div>}
-    <Explain term="Why this matters">{currentScenario.learning_objective}</Explain>
-    {selectedIndex !== null && currentScenario.warning_signs?.length > 0 && <div style={{ marginTop: "1rem", padding: "1rem", borderRadius: "12px", border: "1px solid rgba(0, 91, 130, 0.12)", background: "rgba(0, 91, 130, 0.035)" }}><strong><AlertTriangle size={16} aria-hidden="true" />Warning signs to notice</strong><ul style={{ marginTop: "0.75rem" }}>{currentScenario.warning_signs.map((warning, index) => <li key={index}>{warning}</li>)}</ul></div>}
-    <div className="pager"><button disabled={currentIndex === 0 || selectedIndex !== null} onClick={previousScenario}>← Previous</button><button disabled={selectedIndex === null || savingAnswer} onClick={nextScenario}>{currentIndex === visibleScenarios.length - 1 ? "View results →" : "Next →"}</button></div>
-    {savingAnswer && <small style={{ display: "block", marginTop: "0.75rem" }}>Saving your response...</small>}
+    <div className="assessment-area-notice" role="status">
+      <span className="assessment-area-notice-icon" aria-hidden="true">▮▮▮</span>
+      <strong>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"} in {selectedArea}</strong>
+    </div>
+
+    <div className="assessment-scope-note">
+      <strong>What this simulation covers</strong>
+      <span>
+        These scenarios test practical decision-making in realistic situations. A strong result means you consistently selected the safest response in the scenarios included here; it does not mean every possible real-world threat has been eliminated.
+      </span>
+    </div>
+
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+      <small>{currentScenario.region} · {currentScenario.securityArea} · Scenario {currentIndex + 1} of {visibleScenarios.length}</small>
+      <small>Score: {score}/{visibleScenarios.length}</small>
+    </div>
+
+    <article className="question">
+      <div>
+        <small>{currentScenario.securityArea} · Scenario {currentIndex + 1}/{visibleScenarios.length}</small>
+        <h3>{currentScenario.title}</h3>
+        <p>{currentScenario.scenario_text}</p>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
+          <span className="tag">{currentScenario.category}</span>
+          <span className="tag">{difficultyLabel(currentScenario.difficulty)}</span>
+        </div>
+      </div>
+
+      <div className="assessment-answer-actions">
+        {currentScenario.choices.map((choice, index) => {
+          const selected = selectedIndex === index;
+          const correct = index === currentScenario.best_choice_index;
+          const revealedCorrect = selectedIndex !== null && correct;
+
+          return (
+            <button
+              key={index}
+              type="button"
+              className={`button assessment-answer-button ${selected || revealedCorrect ? "primary" : "secondary"}`}
+              disabled={selectedIndex !== null}
+              onClick={() => handleChoice(index)}
+              style={{ opacity: selectedIndex !== null && !selected && !revealedCorrect ? 0.65 : 1 }}
+            >
+              {choice.text}
+            </button>
+          );
+        })}
+      </div>
+    </article>
+
+    {selectedIndex !== null && (
+      <div className="callout" style={{ marginTop: "1rem" }}>
+        <strong>{isCorrect ? "Correct — this is the safest response." : "Not the safest choice."}</strong>
+        <p>{currentScenario.explanation}</p>
+      </div>
+    )}
+
+    <Explain term="Why this matters">
+      <p>{currentScenario.learning_objective}</p>
+    </Explain>
+
+    {selectedIndex !== null && currentScenario.warning_signs?.length > 0 && (
+      <div className="assessment-scope-note" style={{ marginTop: "1rem" }}>
+        <strong><AlertTriangle size={16} aria-hidden="true" /> Warning signs to notice</strong>
+        <ul style={{ marginTop: "0.75rem" }}>
+          {currentScenario.warning_signs.map((warning, index) => <li key={index}>{warning}</li>)}
+        </ul>
+      </div>
+    )}
+
+    <div className="pager">
+      <button
+        type="button"
+        className="button secondary"
+        disabled={currentIndex === 0 || selectedIndex !== null}
+        onClick={previousScenario}
+      >
+        ← Previous
+      </button>
+      <button
+        type="button"
+        className="button primary"
+        disabled={selectedIndex === null || savingAnswer}
+        onClick={nextScenario}
+      >
+        {currentIndex === visibleScenarios.length - 1 ? "View results →" : "Next →"}
+      </button>
+    </div>
+
+    {savingAnswer && <p className="notice" style={{ marginTop: "0.75rem" }}>Saving your response...</p>}
   </div></section></main>;
 }
