@@ -137,6 +137,7 @@ export default function Simulations() {
   function nextScenario() { if (currentIndex >= visibleScenarios.length - 1) { setCompleted(true); return; } setCurrentIndex((value) => value + 1); setSelectedIndex(null); }
   function previousScenario() { if (currentIndex === 0 || selectedIndex !== null) return; setCurrentIndex((value) => value - 1); setSelectedIndex(null); }
   function restartSimulation() { setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
+  function selectArea(area: string) { setSelectedArea(area); setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
 
   if (loading) return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Learn to recognize suspicious situations before they become real-world problems.</Hero><section className="section narrow"><div className="sim"><p>Loading your security simulations...</p></div></section></main>;
   if (error) return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Learn to recognize suspicious situations before they become real-world problems.</Hero><section className="section narrow"><div className="sim"><div className="feedback"><strong>Simulation center unavailable</strong><p>{error}</p></div><button className="button primary" onClick={() => window.location.reload()}>Try again</button></div></section></main>;
@@ -180,9 +181,9 @@ export default function Simulations() {
     <div style={{ marginBottom: "1.25rem" }}>
       <strong>Choose a security area</strong>
       <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
-        <button type="button" className={selectedArea === "All areas" ? "selected" : ""} onClick={() => { setSelectedArea("All areas"); setCurrentIndex(0); setSelectedIndex(null); }}>All areas</button>
+        <button type="button" className={selectedArea === "All areas" ? "selected" : ""} onClick={() => selectArea("All areas")}>All areas</button>
         {MASTER_SECURITY_AREAS.map((area) => (
-          <button type="button" key={area} className={selectedArea === area ? "selected" : ""} onClick={() => { setSelectedArea(area); setCurrentIndex(0); setSelectedIndex(null); }}>{area}</button>
+          <button type="button" key={area} className={selectedArea === area ? "selected" : ""} onClick={() => selectArea(area)}>{area}</button>
         ))}
       </div>
       <small style={{ display: "block", marginTop: "0.65rem" }}>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"} in {selectedArea}</small>
