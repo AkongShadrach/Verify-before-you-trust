@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   BadgeCheck,
   CreditCard,
@@ -130,6 +131,7 @@ function formatDate(value: string) {
 }
 
 export default function AssessmentSecurityHealth() {
+  const pathname = usePathname();
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
   const [assessment, setAssessment] = useState<Assessment | null>(null);
@@ -468,7 +470,7 @@ export default function AssessmentSecurityHealth() {
           <Link
             href="/security-hub/assessment"
             className="button"
-            aria-current={location.pathname === "/security-hub/assessment" ? "page" : undefined}
+            aria-current={pathname === "/security-hub/assessment" ? "page" : undefined}
             style={{
               justifyContent: "center",
               background: location.pathname === "/security-hub/assessment" ? "#fff" : "transparent",
@@ -482,7 +484,7 @@ export default function AssessmentSecurityHealth() {
           <Link
             href="/security-hub/practical"
             className="button"
-            aria-current={location.pathname === "/security-hub/practical" ? "page" : undefined}
+            aria-current={pathname === "/security-hub/practical" ? "page" : undefined}
             style={{
               justifyContent: "center",
               background: location.pathname === "/security-hub/practical" ? "#fff" : "transparent",
