@@ -16,7 +16,6 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
   const pathname = usePathname();
   const isSettings = pathname === "/security-hub/settings" || pathname === "/security-hub/settings/account";
   return <>
-    {(pathname === "/security-hub/practical" || pathname === "/security-hub/assessment") && <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}><SecurityHubViewSelector active={pathname === "/security-hub/assessment" ? "assessment" : "practical"} /></section>}
     {isSettings && <><SecurityHubSettingsNav /><DashboardCardVisibilitySettings /><SecurityHubMfaCard /><SecurityHubActivityCard /><SecurityActivityTimeline /><FileInputName /></>}
     {pathname === "/security-hub/assessment" && <AssessmentImprovementLinks />}
     {pathname === "/security-hub/practical" && <PracticalSkillLessonLinks />}
