@@ -6291,23 +6291,23 @@ a:hover {
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
+  overflow: hidden;
 
-  /* GOLD BRAND BORDER */
+  /* CLEAN GOLD BRAND BORDER */
   border: 2px solid #d99a00;
-  border-radius: 14px;
+  border-radius: 16px;
 
   background: #ffffff;
 
-  box-shadow:
-    0 6px 20px rgba(8, 48, 70, 0.06),
-    0 0 0 1px rgba(217, 154, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(8, 48, 70, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .site-search-box:focus-within {
   border-color: #c98a00;
-
   box-shadow:
-    0 0 0 3px rgba(217, 154, 0, 0.14),
+    0 0 0 3px rgba(217, 154, 0, 0.12),
     0 8px 24px rgba(8, 48, 70, 0.08);
 }
 
@@ -6454,10 +6454,20 @@ a:hover {
     padding: 1.5rem 0;
   }
 
+  .site-search-box {
+    border-radius: 15px;
+  }
+
   .site-search-box input {
+    min-width: 0;
     padding-top: 0.9rem;
     padding-bottom: 0.9rem;
     font-size: 0.88rem;
+  }
+
+  .site-search-submit {
+    min-height: 54px;
+    border-radius: 13px;
   }
 
   .site-search-status {
@@ -6484,9 +6494,10 @@ a:hover {
   flex: 0 0 auto;
 
   min-width: 92px;
+  min-height: 58px;
 
   border: 1.5px solid #d99a00;
-  border-radius: 12px;
+  border-radius: 14px;
 
   padding: 0 1.15rem;
 
