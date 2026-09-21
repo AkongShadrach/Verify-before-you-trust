@@ -149,12 +149,27 @@ export default function Assessment() {
         setQuestions(loadedQuestions);
       } catch (error) {
         console.error("Assessment loading error:", error);
+
+        const errorDetails =
+          error && typeof error === "object"
+            ? error as {
+                message?: string;
+                code?: string;
+                details?: string;
+                hint?: string;
+              }
+            : null;
+
+        const message =
+          error instanceof Error
+            ? error.message
+            : errorDetails?.message ||
+              errorDetails?.details ||
+              errorDetails?.hint ||
+              "We could not load the assessment right now.";
+
         if (active) {
-          setLoadError(
-            error instanceof Error
-              ? error.message
-              : "We could not load the assessment right now.",
-          );
+          setLoadError(message);
         }
       } finally {
         if (active) setLoading(false);
