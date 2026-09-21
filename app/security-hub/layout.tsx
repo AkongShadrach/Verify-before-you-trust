@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import SecurityHubViewSelector from "@/components/SecurityHubViewSelector";
 import DashboardCardVisibilitySettings from "@/components/DashboardCardVisibilitySettings";
 import SecurityHubMfaCard from "@/components/SecurityHubMfaCard";
 import SecurityHubActivityCard from "@/components/SecurityHubActivityCard";
