@@ -16,6 +16,19 @@ import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
 import "./simulation-results.module.css";
 
+const MASTER_SECURITY_AREAS = [
+  "Account Security",
+  "Device & Mobile Security",
+  "Scam, Phishing & Social Engineering",
+  "Financial & Payment Security",
+  "Privacy & Personal Data",
+  "Network & Internet Security",
+  "Crypto & Digital Asset Security",
+  "Identity Protection",
+  "Incident Response & Recovery",
+  "Business & Organization Security",
+] as const;
+
 type Choice = { text: string };
 
 type Scenario = {
@@ -24,7 +37,7 @@ type Scenario = {
   explanation: string; learning_objective: string; warning_signs: string[]; sort_order: number;
 };
 
-type AnswerResult = { scenarioId: string; correct: boolean; practicalCategory: string; skills: string[] };
+type AnswerResult = { scenarioId: string; correct: boolean; securityArea: string; skills: string[] };
 
 function difficultyLabel(value: string) {
   switch (value) { case "beginner": return "Beginner"; case "intermediate": return "Intermediate"; case "advanced": return "Advanced"; default: return value; }
@@ -48,13 +61,25 @@ export default function Simulations() {
   const [score, setScore] = useState(0); const [attemptId, setAttemptId] = useState<string | null>(null);
   const [answerResults, setAnswerResults] = useState<AnswerResult[]>([]); const [savingAnswer, setSavingAnswer] = useState(false);
   const [completed, setCompleted] = useState(false); const [userId, setUserId] = useState<string | null>(null);
+  const [selectedArea, setSelectedArea] = useState<string>("All areas");
+  const [areaNames, setAreaNames] = useState<Record<string, string>>({});
 
   useEffect(() => {
     async function loadScenarios() {
       setLoading(true); setError("");
       try {
+        const { data: areasData, error: areasError } = await supabase
+          .from("security_areas")
+          .select("id, name")
+          .eq("active", true)
+          .order("sort_order", { ascending: true });
+        if (areasError) console.warn("Security areas lookup:", areasError.message);
+        const names: Record<string, string> = {};
+        (areasData ?? []).forEach((area) => { names[area.id] = area.name; });
+        setAreaNames(names);
+
         const { data: scenarioData, error: scenarioError } = await supabase.from("simulation_scenarios")
-          .select("id, slug, title, category, practical_category, skills, region, difficulty, scenario_text, choices, best_choice_index, explanation, learning_objective, warning_signs, sort_order, active")
+          .select("id, slug, title, category, practical_category, skills, security_area_id, region, difficulty, scenario_text, choices, best_choice_index, explanation, learning_objective, warning_signs, sort_order, active")
           .eq("active", true).order("sort_order", { ascending: true });
         if (scenarioError) { console.error("Simulation scenarios error:", scenarioError); setError(scenarioError.message || "We could not load the simulations right now. Please refresh and try again."); setLoading(false); return; }
         const normalizedScenarios: Scenario[] = (scenarioData ?? []).filter((row) => row.active === true).map((row) => {
@@ -65,7 +90,8 @@ export default function Simulations() {
           }).filter((choice): choice is Choice => choice !== null);
           const warningSigns = Array.isArray(row.warning_signs) ? row.warning_signs.filter((warning): warning is string => typeof warning === "string") : [];
           const skills = Array.isArray(row.skills) ? row.skills.filter((skill): skill is string => typeof skill === "string") : [];
-          return { id: row.id, slug: row.slug, title: row.title, category: row.category, practical_category: typeof row.practical_category === "string" ? row.practical_category : row.category, skills, region: row.region, difficulty: row.difficulty, scenario_text: row.scenario_text, choices, best_choice_index: row.best_choice_index, explanation: row.explanation, learning_objective: row.learning_objective, warning_signs: warningSigns, sort_order: row.sort_order };
+          const securityArea = typeof row.security_area_id === "string" ? (names[row.security_area_id] ?? "Uncategorized") : "Uncategorized";
+          return { id: row.id, slug: row.slug, title: row.title, category: row.category, practical_category: typeof row.practical_category === "string" ? row.practical_category : row.category, skills, security_area_id: row.security_area_id, securityArea, region: row.region, difficulty: row.difficulty, scenario_text: row.scenario_text, choices, best_choice_index: row.best_choice_index, explanation: row.explanation, learning_objective: row.learning_objective, warning_signs: warningSigns, sort_order: row.sort_order };
         }).filter((scenario) => scenario.choices.length > 0 && scenario.best_choice_index >= 0 && scenario.best_choice_index < scenario.choices.length);
         setScenarios(normalizedScenarios);
         const { data: authData, error: authError } = await supabase.auth.getUser();
@@ -77,11 +103,12 @@ export default function Simulations() {
     void loadScenarios();
   }, [supabase]);
 
-  const currentScenario = scenarios[currentIndex];
+  const visibleScenarios = useMemo(() => selectedArea === "All areas" ? scenarios : scenarios.filter((scenario) => scenario.securityArea === selectedArea), [scenarios, selectedArea]);
+  const currentScenario = visibleScenarios[currentIndex];
   const percentage = useMemo(() => scenarios.length ? Math.round((score / scenarios.length) * 100) : 0, [score, scenarios.length]);
   const practicalCategories = useMemo(() => {
     const grouped = new Map<string, { answered: number; correct: number }>();
-    answerResults.forEach((answer) => { const existing = grouped.get(answer.practicalCategory) ?? { answered: 0, correct: 0 }; existing.answered += 1; if (answer.correct) existing.correct += 1; grouped.set(answer.practicalCategory, existing); });
+    answerResults.forEach((answer) => { const existing = grouped.get(answer.securityArea) ?? { answered: 0, correct: 0 }; existing.answered += 1; if (answer.correct) existing.correct += 1; grouped.set(answer.securityArea, existing); });
     return Array.from(grouped.entries()).map(([name, value]) => ({ name, answered: value.answered, correct: value.correct, score: value.answered ? Math.round((value.correct / value.answered) * 100) : 0 })).sort((a, b) => a.score - b.score);
   }, [answerResults]);
   const practicalSkills = useMemo(() => {
@@ -104,12 +131,12 @@ export default function Simulations() {
     if (!currentScenario || selectedIndex !== null || savingAnswer) return;
     setSavingAnswer(true); setSelectedIndex(choiceIndex);
     const isCorrect = choiceIndex === currentScenario.best_choice_index; const newScore = isCorrect ? score + 1 : score;
-    setAnswerResults((previous) => [...previous, { scenarioId: currentScenario.id, correct: isCorrect, practicalCategory: currentScenario.practical_category, skills: currentScenario.skills }]);
+    setAnswerResults((previous) => [...previous, { scenarioId: currentScenario.id, correct: isCorrect, securityArea: currentScenario.securityArea, skills: currentScenario.skills }]);
     if (isCorrect) setScore(newScore);
-    if (userId) { const activeAttemptId = await createAttemptIfNeeded(); if (activeAttemptId) { await saveAnswer(activeAttemptId, currentScenario.id, choiceIndex, isCorrect ? 1 : 0); if (currentIndex === scenarios.length - 1) await supabase.from("simulation_attempts").update({ score: newScore, completed_at: new Date().toISOString() }).eq("id", activeAttemptId); } }
+    if (userId) { const activeAttemptId = await createAttemptIfNeeded(); if (activeAttemptId) { await saveAnswer(activeAttemptId, currentScenario.id, choiceIndex, isCorrect ? 1 : 0); if (currentIndex === visibleScenarios.length - 1) await supabase.from("simulation_attempts").update({ score: newScore, completed_at: new Date().toISOString() }).eq("id", activeAttemptId); } }
     setSavingAnswer(false);
   }
-  function nextScenario() { if (currentIndex >= scenarios.length - 1) { setCompleted(true); return; } setCurrentIndex((value) => value + 1); setSelectedIndex(null); }
+  function nextScenario() { if (currentIndex >= visibleScenarios.length - 1) { setCompleted(true); return; } setCurrentIndex((value) => value + 1); setSelectedIndex(null); }
   function previousScenario() { if (currentIndex === 0 || selectedIndex !== null) return; setCurrentIndex((value) => value - 1); setSelectedIndex(null); }
   function restartSimulation() { setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
 
@@ -152,7 +179,18 @@ export default function Simulations() {
 
   const isCorrect = selectedIndex !== null && selectedIndex === currentScenario.best_choice_index;
   return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Test your instincts against realistic security situations before you face them in real life.</Hero><section className="section narrow"><div className="sim">
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}><small>{currentScenario.region} · Scenario {currentIndex + 1} of {scenarios.length}</small><small>Score: {score}/{scenarios.length}</small></div>
+    <div style={{ marginBottom: "1.25rem" }}>
+      <strong>Choose a security area</strong>
+      <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
+        <button type="button" className={selectedArea === "All areas" ? "selected" : ""} onClick={() => { setSelectedArea("All areas"); setCurrentIndex(0); setSelectedIndex(null); }}>All areas</button>
+        {MASTER_SECURITY_AREAS.map((area) => (
+          <button type="button" key={area} className={selectedArea === area ? "selected" : ""} onClick={() => { setSelectedArea(area); setCurrentIndex(0); setSelectedIndex(null); }}>{area}</button>
+        ))}
+      </div>
+      <small style={{ display: "block", marginTop: "0.65rem" }}>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"} in {selectedArea}</small>
+    </div>
+
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}><small>{currentScenario.region} · {currentScenario.securityArea} · Scenario {currentIndex + 1} of {visibleScenarios.length}</small><small>Score: {score}/{scenarios.length}</small></div>
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}><span className="tag">{currentScenario.category}</span><span className="tag">{difficultyLabel(currentScenario.difficulty)}</span></div>
     <h2>{currentScenario.title}</h2><p>{currentScenario.scenario_text}</p>
     <div className="choices">{currentScenario.choices.map((choice, index) => { const selected = selectedIndex === index; const correct = index === currentScenario.best_choice_index; return <button key={index} disabled={selectedIndex !== null} onClick={() => handleChoice(index)} style={{ fontWeight: selected || (selectedIndex !== null && correct) ? 700 : undefined, opacity: selectedIndex !== null && !selected && !correct ? 0.75 : 1 }}>{choice.text}</button>; })}</div>
