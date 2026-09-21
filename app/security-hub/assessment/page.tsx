@@ -21,6 +21,8 @@ type Assessment = {
   score: number;
   risk_level: string;
   created_at: string;
+  assessment_scope: "all" | "area" | null;
+  security_area_id: string | null;
 };
 
 type AnswerRow = {
@@ -159,10 +161,12 @@ export default function AssessmentSecurityHealth() {
           await Promise.all([
             supabase
               .from("security_assessments")
-              .select("id, score, risk_level, created_at")
+              .select(
+                "id, score, risk_level, created_at, assessment_scope, security_area_id",
+              )
               .eq("user_id", data.user.id)
               .order("created_at", { ascending: false })
-              .limit(5),
+              .limit(100),
             supabase
               .from("security_areas")
               .select("id, name, sort_order")
@@ -184,31 +188,48 @@ export default function AssessmentSecurityHealth() {
         const latest = recent[0] ?? null;
         setAssessment(latest);
 
-        if (!latest) return;
+        /*
+         * Build the area breakdown cumulatively, just like Security Hub.
+         * A full assessment provides a baseline for the areas it answered.
+         * A focused assessment updates only its own area. The newest
+         * assessment that contains answers for an area becomes that area's
+         * current result; older area results remain visible.
+         */
+        if (recent.length) {
+          const assessmentIds = recent.map((item) => item.id);
 
-        const { data: answerRows, error: answersError } = await supabase
-          .from("assessment_answers")
-          .select("question_id, answer")
-          .eq("assessment_id", latest.id);
+          const { data: answerRows, error: answersError } = await supabase
+            .from("assessment_answers")
+            .select("assessment_id, question_id, answer")
+            .in("assessment_id", assessmentIds);
 
-        if (answersError) throw answersError;
+          if (answersError) throw answersError;
 
-        const ids = (answerRows ?? [])
-          .map((row) => row.question_id)
-          .filter(Boolean);
+          const ids = (answerRows ?? [])
+            .map((row) => row.question_id)
+            .filter(Boolean);
 
-        if (!ids.length) return;
+          if (ids.length) {
+            const { data: questionRows, error: questionError } = await supabase
+              .from("security_assessment_questions")
+              .select("id, security_area_id")
+              .in("id", ids);
 
-        const { data: questionRows, error: questionError } = await supabase
-          .from("security_assessment_questions")
-          .select("id, security_area_id")
-          .in("id", ids);
+            if (questionError) throw questionError;
 
-        if (questionError) throw questionError;
-
-        if (mounted) {
-          setAnswers((answerRows ?? []) as AnswerRow[]);
-          setQuestions((questionRows ?? []) as QuestionRow[]);
+            if (mounted) {
+              setAnswers(
+                (answerRows ?? []).map((row) => ({
+                  question_id: row.question_id,
+                  answer: row.answer,
+                })) as AnswerRow[],
+              );
+              setQuestions((questionRows ?? []) as QuestionRow[]);
+            }
+          } else if (mounted) {
+            setAnswers([]);
+            setQuestions([]);
+          }
         }
       } catch (err) {
         console.error("Assessment Security Health error:", err);
@@ -372,6 +393,11 @@ export default function AssessmentSecurityHealth() {
   const overallPresentation = presentationFor(overall);
   const previous = history[1] ?? null;
   const change = previous ? assessment.score - previous.score : null;
+  const latestAssessmentLabel =
+    assessment.assessment_scope === "area"
+      ? areas.find((area) => area.id === assessment.security_area_id)?.name ??
+        "Focused security area"
+      : "Full Security Health Check";
   const improvementAreas = categoryResults
     .filter((item) => item.score !== null && item.score < 80)
     .sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
@@ -382,8 +408,9 @@ export default function AssessmentSecurityHealth() {
         <div className="eyebrow">ASSESSMENT HEALTH</div>
         <h1>Your Security Health Check result.</h1>
         <p>
-          This result uses the same master security areas as the assessment,
-          Knowledge Center and practical simulations.
+          This page combines your latest full assessment with your newer
+          area-specific assessments, so each security area keeps its latest
+          result instead of being replaced by the most recent focused check.
         </p>
       </section>
 
@@ -411,7 +438,9 @@ export default function AssessmentSecurityHealth() {
             }}
           >
             <div>
-              <small style={{ fontWeight: 800 }}>SECURITY HEALTH SCORE</small>
+              <small style={{ fontWeight: 800 }}>
+                LATEST {assessment.assessment_scope === "area" ? "AREA" : "FULL"} ASSESSMENT
+              </small>
               <div
                 style={{
                   fontSize: "clamp(3rem, 9vw, 5rem)",
@@ -449,7 +478,7 @@ export default function AssessmentSecurityHealth() {
           </div>
 
           <p style={{ marginTop: "0.8rem", color: "#5f6f78" }}>
-            Last checked: {formatDate(assessment.created_at)}
+            {latestAssessmentLabel} · {formatDate(assessment.created_at)}
           </p>
         </div>
 
@@ -492,8 +521,10 @@ export default function AssessmentSecurityHealth() {
           <div className="eyebrow">SECURITY AREA BREAKDOWN</div>
           <h2>Where you stand</h2>
           <p>
-            Scores are calculated from the active questions mapped to each
-            master security area. “Not applicable” answers are excluded.
+            Scores are calculated from your saved assessment history. A newer
+            focused assessment updates only its selected area; results for
+            other areas remain from the latest assessment that covered them.
+            “Not applicable” answers are excluded.
           </p>
 
           <div
@@ -674,13 +705,17 @@ export default function AssessmentSecurityHealth() {
           <div className="card" style={{ marginTop: "1rem" }}>
             <div className="eyebrow">ASSESSMENT PROGRESS</div>
             <h2>Your recent results</h2>
+            <p style={{ color: "#5f6f78" }}>
+              Full and focused assessments are both retained. Focused checks
+              update only their selected security area.
+            </p>
 
             <div style={{ overflowX: "auto", marginTop: "0.75rem" }}>
               <table
                 style={{
                   width: "100%",
                   borderCollapse: "collapse",
-                  minWidth: "520px",
+                  minWidth: "720px",
                 }}
               >
                 <thead>
@@ -711,6 +746,15 @@ export default function AssessmentSecurityHealth() {
                       }}
                     >
                       Status
+                    </th>
+                    <th
+                      style={{
+                        textAlign: "left",
+                        padding: "0.65rem",
+                        borderBottom: "1px solid #d9e2e7",
+                      }}
+                    >
+                      Scope
                     </th>
                   </tr>
                 </thead>
@@ -743,6 +787,17 @@ export default function AssessmentSecurityHealth() {
                         }}
                       >
                         {statusFor(item.score)}
+                      </td>
+                      <td
+                        style={{
+                          padding: "0.65rem",
+                          borderBottom: "1px solid #edf1f3",
+                        }}
+                      >
+                        {item.assessment_scope === "area"
+                          ? areas.find((area) => area.id === item.security_area_id)?.name ??
+                            "Focused area"
+                          : "All areas"}
                       </td>
                     </tr>
                   ))}
