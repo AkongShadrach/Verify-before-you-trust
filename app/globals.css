@@ -691,6 +691,28 @@ button:disabled {
    ASSESSMENT
 ========================= */
 
+.assessment-area-filter {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.assessment-area-button {
+  min-height: 40px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.assessment-area-button:hover {
+  transform: translateY(-1px);
+}
+
+
+
 .questions {
   display: grid;
   gap: 12px;
