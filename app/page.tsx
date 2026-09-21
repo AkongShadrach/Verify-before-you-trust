@@ -3,7 +3,7 @@ import { PublicStats } from "@/components/PublicStats";
 import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
-import { Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
+import { BookOpen, Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
   { icon: MessageCircleWarning, title: "Suspicious message", href: "/analyzer" },
@@ -14,6 +14,7 @@ const actions = [
   { icon: WalletCards, title: "Crypto problem", href: "/crypto/troubleshooting" },
   { icon: Building2, title: "Protect my business", href: "/business" },
   { icon: LockKeyhole, title: "Protect my accounts", href: "/secure-accounts" },
+  { icon: BookOpen, title: "Knowledge Center", href: "/knowledge" },
   { icon: Compass, title: "I don't know where to start", href: "/verify" },
   { icon: UserRoundCheck, title: "Need professional help", href: "/consultancy" },
   { icon: FileWarning, title: "Report an incident", href: "/incidents/submit", danger: true },
