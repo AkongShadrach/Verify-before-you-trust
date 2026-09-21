@@ -12,6 +12,27 @@ export const metadata = {
   metadataBase: new URL("https://verifybeforeyoutrust.com"),
   title: "Verify Before You Trust",
   description: "Cybersecurity Awareness, Guidance & Response",
+  openGraph: {
+    title: "Verify Before You Trust",
+    description: "Cybersecurity Awareness, Guidance & Response",
+    url: "https://verifybeforeyoutrust.com",
+    siteName: "VERIFY BEFORE YOU TRUST",
+    images: [
+      {
+        url: "/profile-logo.png",
+        width: 1200,
+        height: 1200,
+        alt: "VERIFY BEFORE YOU TRUST",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Verify Before You Trust",
+    description: "Cybersecurity Awareness, Guidance & Response",
+    images: ["/profile-logo.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
