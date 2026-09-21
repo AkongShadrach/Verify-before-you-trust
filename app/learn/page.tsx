@@ -1,10 +1,27 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import { Hero, Card, Explain } from "@/components/ui";
 import SiteSearch from "@/components/SiteSearch";
 
 
+const MASTER_SECURITY_AREAS = [
+  "Account Security",
+  "Device & Mobile Security",
+  "Scam, Phishing & Social Engineering",
+  "Financial & Payment Security",
+  "Privacy & Personal Data",
+  "Network & Internet Security",
+  "Crypto & Digital Asset Security",
+  "Identity Protection",
+  "Incident Response & Recovery",
+  "Business & Organization Security",
+] as const;
+
 const topics = [
   {
     title: "Phishing & malicious links",
+    area: "Scam, Phishing & Social Engineering",
     description:
       "Understand how attackers use messages, fake websites, urgency, impersonation and malicious links to manipulate people into revealing information or taking unsafe actions.",
     href: "/knowledge",
@@ -44,6 +61,7 @@ const topics = [
 
   {
     title: "Payments & POS",
+    area: "Financial & Payment Security",
     description:
       "Understand how payment fraud happens, why screenshots and verbal confirmations are not proof, and how to verify the final amount, beneficiary and actual transaction.",
     href: "/simulations",
@@ -87,6 +105,7 @@ const topics = [
 
   {
     title: "Accounts & identity",
+    area: "Account Security",
     description:
       "Understand passwords, MFA, recovery methods, active sessions, authentication secrets and the steps involved when an account may have been compromised.",
     href: "/assessment",
@@ -125,6 +144,7 @@ const topics = [
 
   {
     title: "WhatsApp & social engineering",
+    area: "Scam, Phishing & Social Engineering",
     description:
       "Learn how impersonation, urgency, emotional pressure and trusted relationships can be used to manipulate people into sending money or revealing sensitive information.",
     href: "/simulations",
@@ -167,6 +187,7 @@ const topics = [
 
   {
     title: "Crypto security",
+    area: "Crypto & Digital Asset Security",
     description:
       "Understand recovery phrases, wallet access, transaction addresses, networks, token visibility and the consequences of irreversible blockchain transactions.",
     href: "/crypto",
@@ -211,6 +232,7 @@ const topics = [
 
   {
     title: "Business security",
+    area: "Business & Organization Security",
     description:
       "Understand practical controls such as roles, least privilege, payment approvals, backups, account management and secure employee offboarding.",
     href: "/business",
@@ -255,6 +277,7 @@ const topics = [
 
   {
     title: "Emergency response",
+    area: "Incident Response & Recovery",
     description:
       "Know what to do when something has already gone wrong, including scams, compromised accounts, exposed credentials, lost devices and suspicious transactions.",
     href: "/emergency",
@@ -291,6 +314,7 @@ const topics = [
 
   {
     title: "Evidence & lawful reporting",
+    area: "Incident Response & Recovery",
     description:
       "Learn how to preserve useful evidence and report incidents responsibly without hacking, threatening, doxxing or attempting unlawful tracking.",
     href: "/emergency",
@@ -328,6 +352,12 @@ const topics = [
 ];
 
 export default function Learn() {
+  const [selectedArea, setSelectedArea] = useState("All areas");
+  const visibleTopics = useMemo(
+    () => selectedArea === "All areas" ? topics : topics.filter((topic) => topic.area === selectedArea),
+    [selectedArea],
+  );
+
   return (
     <main>
       <Hero
@@ -381,13 +411,47 @@ export default function Learn() {
           </p>
         </div>
 
-        <div className="grid">
-          {topics.map((topic) => (
+        <div
+          style={{
+            display: "flex",
+            gap: "0.6rem",
+            flexWrap: "wrap",
+            marginBottom: "1.5rem",
+          }}
+          aria-label="Learning security area filter"
+        >
+          <button
+            type="button"
+            className={selectedArea === "All areas" ? "selected" : ""}
+            onClick={() => setSelectedArea("All areas")}
+          >
+            All areas
+          </button>
+          {MASTER_SECURITY_AREAS.map((area) => (
+            <button
+              type="button"
+              key={area}
+              className={selectedArea === area ? "selected" : ""}
+              onClick={() => setSelectedArea(area)}
+            >
+              {area}
+            </button>
+          ))}
+        </div>
+
+        <small>
+          {visibleTopics.length} learning topic{visibleTopics.length === 1 ? "" : "s"} in {selectedArea}.
+        </small>
+
+        <div className="grid" style={{ marginTop: "1rem" }}>
+          {visibleTopics.map((topic) => (
             <Card
               key={topic.title}
               title={topic.title}
               href={topic.href}
             >
+              <small style={{ display: "block", marginBottom: "0.65rem", fontWeight: 800 }}>{topic.area}</small>
+
               {topic.description}
 
               <Explain term="What will I learn?">
