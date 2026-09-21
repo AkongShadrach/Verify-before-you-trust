@@ -35,7 +35,7 @@ type CategoryDefinition = {
 };
 
 type CategoryResult = CategoryDefinition & {
-  score: number;
+  score: number | null;
   status: string;
   answeredCount: number;
 };
@@ -169,14 +169,14 @@ export default function AssessmentSecurityHealth() {
         .filter((answer): answer is string => Boolean(answer))
         .map(scoreAnswer)
         .filter((score): score is number => score !== null);
-      if (!scores.length) return [];
+      if (!scores.length) return [{ ...category, score: null, status: "Not assessed", answeredCount: 0 }];
       const score = Math.round(scores.reduce((sum, value) => sum + value, 0) / scores.length);
       return [{ ...category, score, status: statusFor(score), answeredCount: scores.length }];
     });
   }, [answers]);
 
-  const weakest = useMemo(() => [...categoryResults].sort((a, b) => a.score - b.score).slice(0, 3), [categoryResults]);
-  const strongest = useMemo(() => [...categoryResults].sort((a, b) => b.score - a.score).slice(0, 3), [categoryResults]);
+  const weakest = useMemo(() => categoryResults.filter((item) => item.score !== null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0)).slice(0, 3), [categoryResults]);
+  const strongest = useMemo(() => categoryResults.filter((item) => item.score !== null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 3), [categoryResults]);
 
   if (loading) return <main><section className="section narrow"><div className="result">Loading your assessment health...</div></section></main>;
 
@@ -196,7 +196,7 @@ export default function AssessmentSecurityHealth() {
   const overallPresentation = presentationFor(overall);
   const previous = history[1] ?? null;
   const change = previous ? assessment.score - previous.score : null;
-  const improvementAreas = categoryResults.filter((item) => item.score < 80).sort((a, b) => a.score - b.score);
+  const improvementAreas = categoryResults.filter((item) => item.score !== null && item.score < 80).sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
 
   return (
     <main>
@@ -229,14 +229,14 @@ export default function AssessmentSecurityHealth() {
           <div className="eyebrow">SECURITY AREA BREAKDOWN</div><h2>Where you stand</h2><p>Each area is calculated from the applicable questions in your latest assessment. “Not applicable” answers are not scored.</p>
           <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>
             {categoryResults.map((item) => {
-              const Icon = item.icon; const p = presentationFor(item.score);
+              const Icon = item.icon; const p = item.score === null ? { color: "#66757d", background: "#f4f7f8", border: "#d9e2e7" } : presentationFor(item.score);
               return <div key={item.title} className="card" style={{ padding: "1rem", borderColor: p.border }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", minWidth: 0 }}><span style={{ width: "2.25rem", height: "2.25rem", display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "0.55rem", background: p.background, color: p.color, flexShrink: 0 }}><Icon size={18} strokeWidth={1.9} aria-hidden="true" /></span><div><strong>{item.title}</strong><div style={{ color: p.color, fontSize: "0.85rem", fontWeight: 700 }}>{item.status}</div></div></div>
-                  <strong style={{ color: p.color, whiteSpace: "nowrap" }}>{item.score}/100</strong>
+                  <strong style={{ color: p.color, whiteSpace: "nowrap" }}>{item.score === null ? "—" : `${item.score}/100`}</strong>
                 </div>
-                <div style={{ marginTop: "0.65rem", height: "0.45rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}><div style={{ width: `${item.score}%`, height: "100%", background: p.color, borderRadius: "999px" }} /></div>
-                <p style={{ margin: "0.65rem 0 0", color: "#5f6f78" }}>{item.advice}</p><p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem" }}><strong>Next step:</strong> {item.nextStep}</p>
+                {item.score !== null && <div style={{ marginTop: "0.65rem", height: "0.45rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}><div style={{ width: `${item.score}%`, height: "100%", background: p.color, borderRadius: "999px" }} /></div>}
+                <p style={{ margin: "0.65rem 0 0", color: "#5f6f78" }}>{item.score === null ? "No assessment questions currently map to this area." : item.advice}</p>{item.score !== null && <p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem" }}><strong>Next step:</strong> {item.nextStep}</p>}
               </div>;
             })}
           </div>
