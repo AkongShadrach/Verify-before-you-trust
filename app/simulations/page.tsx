@@ -105,7 +105,7 @@ export default function Simulations() {
 
   const visibleScenarios = useMemo(() => selectedArea === "All areas" ? scenarios : scenarios.filter((scenario) => scenario.securityArea === selectedArea), [scenarios, selectedArea]);
   const currentScenario = visibleScenarios[currentIndex];
-  const percentage = useMemo(() => scenarios.length ? Math.round((score / scenarios.length) * 100) : 0, [score, scenarios.length]);
+  const percentage = useMemo(() => visibleScenarios.length ? Math.round((score / visibleScenarios.length) * 100) : 0, [score, visibleScenarios.length]);
   const practicalCategories = useMemo(() => {
     const grouped = new Map<string, { answered: number; correct: number }>();
     answerResults.forEach((answer) => { const existing = grouped.get(answer.securityArea) ?? { answered: 0, correct: 0 }; existing.answered += 1; if (answer.correct) existing.correct += 1; grouped.set(answer.securityArea, existing); });
@@ -145,7 +145,7 @@ export default function Simulations() {
   if (!scenarios.length) return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Learn to recognize suspicious situations before they become real-world problems.</Hero><section className="section narrow"><div className="sim"><h2>No simulations available</h2><p>There are currently no active simulation scenarios available.</p></div></section></main>;
 
   if (completed) {
-    const result = scoreMessage(score, scenarios.length); const missed = scenarios.length - score;
+    const result = scoreMessage(score, visibleScenarios.length); const missed = visibleScenarios.length - score;
     const strongestCategories = [...practicalCategories].sort((a, b) => b.score - a.score).slice(0, 2);
     const practiceCategories = practicalCategories.slice(0, 3); const practiceSkills = practicalSkills.slice(0, 4);
     return <main>
@@ -154,14 +154,14 @@ export default function Simulations() {
         <div className="simulation-result-score">
           <small><Target size={16} strokeWidth={2.3} aria-hidden="true" />PRACTICAL SECURITY HEALTH</small>
           <div className="simulation-result-percentage">{percentage}%</div>
-          <p>{score}/{scenarios.length} scenarios answered correctly <span aria-hidden="true">·</span> {result.level}</p>
+          <p>{score}/{visibleScenarios.length} scenarios answered correctly <span aria-hidden="true">·</span> {result.level}</p>
           <div className="simulation-progress simulation-overall-progress" role="progressbar" aria-label="Overall practical security health" aria-valuenow={percentage} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${percentage}%` }} /></div>
         </div>
         <div className="feedback simulation-result-message"><strong>{result.title}</strong><h2>{healthLabel(percentage)} practical health</h2><p>{result.text}</p></div>
         <div className="simulation-stat-grid">
           <div className="simulation-stat"><small><CheckCircle2 size={16} aria-hidden="true" />Correct</small><strong>{score}</strong></div>
           <div className="simulation-stat"><small><Lightbulb size={16} aria-hidden="true" />Needs practice</small><strong>{missed}</strong></div>
-          <div className="simulation-stat"><small><ListChecks size={16} aria-hidden="true" />Total</small><strong>{scenarios.length}</strong></div>
+          <div className="simulation-stat"><small><ListChecks size={16} aria-hidden="true" />Total</small><strong>{visibleScenarios.length}</strong></div>
         </div>
         {practicalCategories.length > 0 && <div className="simulation-section"><h3>Practical skill areas</h3><p>These scores show where your real-world decision-making was strongest and where more practice may help.</p><div className="simulation-category-list">{practicalCategories.map((item) => <div className="simulation-category" key={item.name}><div className="simulation-category-head"><strong>{item.name}</strong><strong>{item.score}%</strong></div><small>{item.correct}/{item.answered} scenario{item.answered === 1 ? "" : "s"} correct · {healthLabel(item.score)}</small><div className="simulation-progress" role="progressbar" aria-label={`${item.name} score`} aria-valuenow={item.score} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${item.score}%` }} /></div></div>)}</div></div>}
         <div className="simulation-dual-grid">
@@ -190,14 +190,14 @@ export default function Simulations() {
       <small style={{ display: "block", marginTop: "0.65rem" }}>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"} in {selectedArea}</small>
     </div>
 
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}><small>{currentScenario.region} · {currentScenario.securityArea} · Scenario {currentIndex + 1} of {visibleScenarios.length}</small><small>Score: {score}/{scenarios.length}</small></div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}><small>{currentScenario.region} · {currentScenario.securityArea} · Scenario {currentIndex + 1} of {visibleScenarios.length}</small><small>Score: {score}/{visibleScenarios.length}</small></div>
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}><span className="tag">{currentScenario.category}</span><span className="tag">{difficultyLabel(currentScenario.difficulty)}</span></div>
     <h2>{currentScenario.title}</h2><p>{currentScenario.scenario_text}</p>
     <div className="choices">{currentScenario.choices.map((choice, index) => { const selected = selectedIndex === index; const correct = index === currentScenario.best_choice_index; return <button key={index} disabled={selectedIndex !== null} onClick={() => handleChoice(index)} style={{ fontWeight: selected || (selectedIndex !== null && correct) ? 700 : undefined, opacity: selectedIndex !== null && !selected && !correct ? 0.75 : 1 }}>{choice.text}</button>; })}</div>
     {selectedIndex !== null && <div className="feedback" style={{ marginTop: "1rem", border: isCorrect ? "1px solid rgba(22, 101, 52, 0.2)" : "1px solid rgba(185, 28, 28, 0.2)", background: isCorrect ? "rgba(22, 101, 52, 0.05)" : "rgba(185, 28, 28, 0.05)" }}><strong>{isCorrect ? "✅ Correct — this is the safest response." : "❌ Not the safest choice."}</strong><p>{currentScenario.explanation}</p></div>}
     <Explain term="Why this matters">{currentScenario.learning_objective}</Explain>
     {selectedIndex !== null && currentScenario.warning_signs?.length > 0 && <div style={{ marginTop: "1rem", padding: "1rem", borderRadius: "12px", border: "1px solid rgba(0, 91, 130, 0.12)", background: "rgba(0, 91, 130, 0.035)" }}><strong><AlertTriangle size={16} aria-hidden="true" />Warning signs to notice</strong><ul style={{ marginTop: "0.75rem" }}>{currentScenario.warning_signs.map((warning, index) => <li key={index}>{warning}</li>)}</ul></div>}
-    <div className="pager"><button disabled={currentIndex === 0 || selectedIndex !== null} onClick={previousScenario}>← Previous</button><button disabled={selectedIndex === null || savingAnswer} onClick={nextScenario}>{currentIndex === scenarios.length - 1 ? "View results →" : "Next →"}</button></div>
+    <div className="pager"><button disabled={currentIndex === 0 || selectedIndex !== null} onClick={previousScenario}>← Previous</button><button disabled={selectedIndex === null || savingAnswer} onClick={nextScenario}>{currentIndex === visibleScenarios.length - 1 ? "View results →" : "Next →"}</button></div>
     {savingAnswer && <small style={{ display: "block", marginTop: "0.75rem" }}>Saving your response...</small>}
   </div></section></main>;
 }
