@@ -664,7 +664,10 @@ export default function Assessment() {
               ))}
             </div>
 
-            <div style={{ marginBottom: "1rem" }}>
+            <div className="assessment-area-notice" role="status">
+              <span className="assessment-area-notice-icon" aria-hidden="true">
+                ▮▮▮
+              </span>
               <strong>
                 {visibleQuestions.length} question{visibleQuestions.length === 1 ? "" : "s"} in {selectedArea}
               </strong>
