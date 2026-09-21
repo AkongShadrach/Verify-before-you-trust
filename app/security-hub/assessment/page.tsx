@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SecurityHubViewSelector from "@/components/SecurityHubViewSelector";
 import { useEffect, useMemo, useState } from "react";
 import {
   BadgeCheck,
@@ -336,6 +337,9 @@ export default function AssessmentSecurityHealth() {
   if (loading) {
     return (
       <main>
+      <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
+        <SecurityHubViewSelector active="assessment" />
+      </section>
         <section className="section narrow">
           <div className="result">Loading your assessment health...</div>
         </section>
