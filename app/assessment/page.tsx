@@ -49,7 +49,7 @@ const qs: Q[] = [
   },
   {
     id: 3,
-    category: "Incident Response & Recovery & Recovery",
+    category: "Incident Response & Recovery",
     question: "Have you set up and reviewed a recovery method for important accounts?",
     why: "A recovery method can help you regain access if you lose a password or an account is compromised.",
     yes: "Good. Review your recovery options periodically.",
@@ -137,7 +137,7 @@ const qs: Q[] = [
   },
   {
     id: 14,
-    category: "Incident Response & Recovery & Recovery",
+    category: "Incident Response & Recovery",
     question: "Do you maintain backups of important files and know how to recover them?",
     why: "Backups can reduce the impact of device failure, theft, accidental deletion or ransomware.",
     yes: "Good. Make sure your backups can actually be restored.",
@@ -827,7 +827,7 @@ export default function Assessment() {
                             ? "Strong"
                             : category.score >= 60
                               ? "Good foundation"
-                              : category.score >= 40
+                              : category.score >= 31
                                 ? "Needs attention"
                                 : "Priority area"}
                         </p>
