@@ -320,7 +320,36 @@ export default function SecurityHub() {
               </div>;
             })}
           </div>
-          <div className="actions" style={{ marginTop: "1rem" }}><Link className="button primary" href="/assessment">Take / retake assessment</Link><Link className="button" href="/simulations">Practice simulations</Link><Link className="button" href="/security-hub/assessment">Assessment details</Link><Link className="button" href="/security-hub/practical">Practical details</Link></div>
+          <div className="actions" style={{ marginTop: "1rem", gap: "0.55rem", flexWrap: "wrap" }}>
+            <Link
+              className="button primary"
+              href="/assessment"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
+            >
+              Take / retake assessment
+            </Link>
+            <Link
+              className="button"
+              href="/simulations"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
+            >
+              Practice simulations
+            </Link>
+            <Link
+              className="button"
+              href="/security-hub/assessment"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
+            >
+              Assessment details
+            </Link>
+            <Link
+              className="button"
+              href="/security-hub/practical"
+              style={{ minHeight: "2.75rem", borderRadius: "0.7rem", padding: "0.7rem 1rem", fontWeight: 800 }}
+            >
+              Practical details
+            </Link>
+          </div>
         </>}
       </section>
 
