@@ -4,21 +4,15 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/browser-client";
 import {
-  ArrowRight,
   BadgeCheck,
-  Bot,
   Brain,
   ChevronDown,
   CreditCard,
-  FlaskConical,
   FolderLock,
   GlobeLock,
   LockKeyhole,
   MessageCircle,
-  SearchCheck,
-  Settings,
   Shield,
-  ShieldCheck,
   Siren,
   Smartphone,
   Target,
@@ -93,19 +87,7 @@ const healthViews = [
   { icon: Target, title: "Practical Security Health", description: "View how you responded to realistic security situations involving scams, payments, accounts, devices and more.", href: "/security-hub/practical", label: "View Practical Health" },
 ];
 
-const tools = [
-  { icon: LockKeyhole, title: "Secure Your Accounts", description: "Protect your banking, crypto, social media, email, password managers, cloud storage and other important accounts.", href: "/secure-accounts", label: "Secure my accounts", featured: true },
-  { icon: ShieldCheck, title: "Knowledge", description: "Build your understanding of cybersecurity through practical, easy-to-follow guidance.", href: "/knowledge", label: "Explore knowledge" },
-  { icon: ShieldCheck, title: "Security Health Check", description: "Review your security habits and get a practical snapshot of areas that may need attention.", href: "/assessment", label: "Check my security" },
-  { icon: SearchCheck, title: "Analyze a Suspicious Message", description: "Paste a suspicious message and check for pressure, credential requests, impersonation and other warning signs.", href: "/analyzer", label: "Analyze message" },
-  { icon: FlaskConical, title: "Practice Security Simulations", description: "Train with realistic situations involving payments, fake bank representatives, screenshots and crypto requests.", href: "/simulations", label: "Start simulation" },
-  { icon: Siren, title: "Security Emergency", description: "Something already happened? Follow a structured response path to preserve evidence, secure accounts and recover safely.", href: "/emergency", label: "Get emergency guidance" },
-  { icon: Bot, title: "Verify Security Assistant", description: "Not sure which tool to use? Start here and follow a structured path based on what happened.", href: "/assistant", label: "Open assistant" },
-  { icon: MessageCircle, title: "Get Human Assistance", description: "For situations that need context, review or professional assistance, send a consultation request.", href: "/consultancy", label: "Request assistance" },
-  { icon: Settings, title: "Settings", description: "Manage your profile, appearance, account, security, notifications and privacy preferences.", href: "/security-hub/settings", label: "Open settings" },
-];
 
-const incident = { icon: Siren, title: "Incidents", status: "No saved incidents yet", description: "Your security incident records will appear here when the incident-tracking system is connected.", href: "/emergency", label: "Emergency guidance" };
 
 const exploreLinks = [
   { title: "Learning", href: "/learn" },
