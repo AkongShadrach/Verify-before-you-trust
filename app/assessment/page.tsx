@@ -188,6 +188,23 @@ export default function Assessment() {
     [questions, selectedArea],
   );
 
+  // A selected security area is a complete assessment mode in its own right.
+  // All areas retains the full 100-question assessment.
+  const assessmentQuestions = visibleQuestions;
+
+  const answeredAssessmentCount = assessmentQuestions.filter(
+    (question) => Boolean(answers[question.id]),
+  ).length;
+
+  const assessmentIsComplete =
+    assessmentQuestions.length > 0 &&
+    answeredAssessmentCount === assessmentQuestions.length;
+
+  const assessmentLabel =
+    selectedArea === "All areas"
+      ? "Full Security Health Check"
+      : selectedArea + " Security Check";
+
   const categoryResults = useMemo<CategoryResult[]>(() => {
     return areas.map((area) => {
       const areaQuestions = questions.filter(
@@ -231,10 +248,11 @@ export default function Assessment() {
 
   const applicableQuestions = useMemo(
     () =>
-      questions.filter(
-        (question) => answers[question.id] && answers[question.id] !== "not_applicable",
+      assessmentQuestions.filter(
+        (question) =>
+          answers[question.id] && answers[question.id] !== "not_applicable",
       ),
-    [answers, questions],
+    [answers, assessmentQuestions],
   );
 
   const score = useMemo(() => {
@@ -262,7 +280,14 @@ export default function Assessment() {
     setSaved(null);
     setSaveError("");
 
-    if (Object.keys(next).length === questions.length) {
+    const completedQuestionCount = assessmentQuestions.filter(
+      (question) => Boolean(next[question.id]),
+    ).length;
+
+    if (
+      assessmentQuestions.length > 0 &&
+      completedQuestionCount === assessmentQuestions.length
+    ) {
       setSubmitted(true);
     }
   }
@@ -355,7 +380,7 @@ export default function Assessment() {
         throw new Error("The assessment record could not be created.");
       }
 
-      const answerRows = questions.map((question) => {
+      const answerRows = assessmentQuestions.map((question) => {
         const value = answers[question.id];
 
         if (!value) {
@@ -393,9 +418,9 @@ export default function Assessment() {
   }
 
   useEffect(() => {
-    if (!submitted || saveStartedRef.current) return;
+    if (!submitted || saveStartedRef.current || !assessmentIsComplete) return;
     void saveAssessment();
-  }, [submitted]);
+  }, [submitted, assessmentIsComplete]);
 
   useEffect(() => {
     if (!submitted) return;
@@ -475,7 +500,13 @@ export default function Assessment() {
           <>
             <div style={{ marginBottom: "1.5rem" }}>
               <strong>
-                {answeredCount} of {questions.length} answered
+                {selectedArea === "All areas"
+                  ? answeredCount + " of " + questions.length + " answered"
+                  : answeredAssessmentCount +
+                    " of " +
+                    assessmentQuestions.length +
+                    " answered in " +
+                    selectedArea}
               </strong>
             </div>
 
@@ -620,14 +651,26 @@ export default function Assessment() {
             </div>
 
             <div className="callout">
-              <strong>Your priority areas</strong>
+              <strong>
+                {selectedArea === "All areas"
+                  ? "Your priority areas"
+                  : "Your " + selectedArea + " result"}
+              </strong>
               <p>
-                These are the areas with your lowest applicable scores. Start
-                with these rather than trying to fix everything at once.
+                {selectedArea === "All areas"
+                  ? "These are the areas with your lowest applicable scores. Start with these rather than trying to fix everything at once."
+                  : "This result reflects only your responses to the " +
+                    selectedArea +
+                    " questions."}
               </p>
 
               <ul style={{ margin: "0.9rem 0 0", paddingLeft: "1.25rem" }}>
-                {priorityCategories.map((category) => (
+                {(selectedArea === "All areas"
+                  ? priorityCategories
+                  : priorityCategories.filter(
+                      (category) => category.name === selectedArea,
+                    )
+                ).map((category) => (
                   <li key={category.name} style={{ marginBottom: "0.45rem" }}>
                     <strong>{category.name}</strong> — {category.score}%
                   </li>
@@ -636,15 +679,26 @@ export default function Assessment() {
             </div>
 
             <section style={{ marginTop: "1.5rem" }}>
-              <h2>Your security areas</h2>
+              <h2>
+                {selectedArea === "All areas"
+                  ? "Your security areas"
+                  : selectedArea + " results"}
+              </h2>
               <p>
-                Here are your results across key areas of cybersecurity. Each
-                area is based on the questions in this assessment and shows how
-                well you’re currently protected.
+                {selectedArea === "All areas"
+                  ? "Here are your results across key areas of cybersecurity. Each area is based on the questions in this assessment and shows how well you’re currently protected."
+                  : "Here is your result for " +
+                    selectedArea +
+                    ", based only on the applicable questions in this focused assessment."}
               </p>
 
               <div className="grid">
-                {categoryResults.map((category) => (
+                {(selectedArea === "All areas"
+                  ? categoryResults
+                  : categoryResults.filter(
+                      (category) => category.name === selectedArea,
+                    )
+                ).map((category) => (
                   <article className="card" key={category.name}>
                     <small>{category.name.toUpperCase()}</small>
 
@@ -711,7 +765,7 @@ export default function Assessment() {
 
             {saved === true && (
               <div className="notice">
-                <strong>Assessment saved securely.</strong>
+                <strong>{assessmentLabel} saved securely.</strong>
                 <p>
                   Your result has been saved to your Security Hub account.
                 </p>
