@@ -346,6 +346,15 @@ export default function SecurityHub() {
 
 
 
+      <section className="section">
+        <div className="card">
+          <div className="eyebrow">A SIMPLE RULE</div>
+          <h2>Pause before you act.</h2>
+          <p>When something feels urgent, unusual or confusing, stop and verify before sending money, sharing information, entering credentials or approving a request.</p>
+          <strong>VERIFY BEFORE YOU TRUST.</strong>
+        </div>
+      </section>
+
       <section className="section" style={{ paddingTop: "0.5rem" }}><details className="security-explore"><summary><span>Explore the Platform</span><ChevronDown size={20} strokeWidth={2} aria-hidden="true" /></summary><div className="security-explore-menu">{exploreLinks.map((item) => <Link key={item.href} href={item.href} className="security-explore-link"><span>{item.title}</span><span aria-hidden="true">→</span></Link>)}</div></details></section>
 
       <style>{`
