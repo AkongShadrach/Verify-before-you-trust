@@ -349,7 +349,7 @@ export default function PracticalSecurityHealth() {
           ? Math.round((cumulativeTotals.correct / cumulativeTotals.answered) * 100)
           : latest?.score ?? 0;
 
-        const cumulativeAttempt: Attempt = latest
+        const cumulativeAttempt: Attempt | null = latest
           ? { ...latest, score: cumulativeScore }
           : null;
 
