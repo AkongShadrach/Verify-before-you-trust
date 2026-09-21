@@ -163,16 +163,21 @@ export default function AssessmentSecurityHealth() {
 
   const categoryResults = useMemo<CategoryResult[]>(() => {
     const byOrder = new Map(answers.map((item) => [item.sortOrder, item.answer]));
-    return categories.flatMap((category) => {
+    const results: CategoryResult[] = [];
+    categories.forEach((category) => {
       const scores = category.sortOrders
         .map((order) => byOrder.get(order))
         .filter((answer): answer is string => Boolean(answer))
         .map(scoreAnswer)
         .filter((score): score is number => score !== null);
-      if (!scores.length) return [{ ...category, score: null, status: "Not assessed", answeredCount: 0 }];
+      if (!scores.length) {
+        results.push({ ...category, score: null, status: "Not assessed", answeredCount: 0 });
+        return;
+      }
       const score = Math.round(scores.reduce((sum, value) => sum + value, 0) / scores.length);
-      return [{ ...category, score, status: statusFor(score), answeredCount: scores.length }];
+      results.push({ ...category, score, status: statusFor(score), answeredCount: scores.length });
     });
+    return results;
   }, [answers]);
 
   const weakest = useMemo(() => categoryResults.filter((item) => item.score !== null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0)).slice(0, 3), [categoryResults]);
