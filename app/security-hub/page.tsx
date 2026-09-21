@@ -143,27 +143,69 @@ export default function SecurityHub() {
 
         const [{ data: areas, error: areasError }, { data: assessments, error: assessmentError }, { data: attempts, error: attemptsError }] = await Promise.all([
           supabase.from("security_areas").select("id, name, sort_order").eq("active", true).order("sort_order"),
-          supabase.from("security_assessments").select("id").eq("user_id", data.user.id).order("created_at", { ascending: false }).limit(1),
-          supabase.from("simulation_attempts").select("id").eq("user_id", data.user.id).not("completed_at", "is", null).order("completed_at", { ascending: false }).limit(1),
+          supabase
+            .from("security_assessments")
+            .select("id, score, created_at, assessment_scope, security_area_id")
+            .eq("user_id", data.user.id)
+            .order("created_at", { ascending: false })
+            .limit(100),
+          supabase
+            .from("simulation_attempts")
+            .select("id")
+            .eq("user_id", data.user.id)
+            .not("completed_at", "is", null)
+            .order("completed_at", { ascending: false })
+            .limit(1),
         ]);
         if (areasError) throw areasError;
         if (assessmentError) throw assessmentError;
         if (attemptsError) throw attemptsError;
 
         const orderedAreas = (areas ?? []).filter((area) => MASTER_AREA_NAMES.includes(area.name)) as Area[];
-        const latestAssessmentId = assessments?.[0]?.id ?? null;
-        const latestAttemptId = attempts?.[0]?.id ?? null;
 
+        /*
+         * Assessment results are cumulative by security area.
+         *
+         * A full assessment creates a baseline for all ten areas. A focused
+         * assessment updates only its selected area. Therefore a newer
+         * focused assessment must not erase the results for the other areas.
+         * For each area we use whichever relevant assessment is newest:
+         *   - a focused assessment for that area, or
+         *   - the newest full assessment.
+         */
         const assessmentScores = new Map<string, number>();
-        if (latestAssessmentId) {
-          const { data: answers, error: answerError } = await supabase.from("assessment_answers").select("question_id, answer").eq("assessment_id", latestAssessmentId);
+        const areaAssessmentDates = new Map<string, string>();
+        const fullAssessments = (assessments ?? []).filter(
+          (assessment) => assessment.assessment_scope === "all",
+        );
+        const latestFullAssessment = fullAssessments[0] ?? null;
+
+        if (latestFullAssessment) {
+          const { data: answers, error: answerError } = await supabase
+            .from("assessment_answers")
+            .select("question_id, answer")
+            .eq("assessment_id", latestFullAssessment.id);
           if (answerError) throw answerError;
-          const ids = ((answers ?? []) as AssessmentAnswer[]).map((row) => row.question_id).filter(Boolean);
+
+          const ids = ((answers ?? []) as AssessmentAnswer[])
+            .map((row) => row.question_id)
+            .filter(Boolean);
+
           if (ids.length) {
-            const { data: questions, error: questionError } = await supabase.from("security_assessment_questions").select("id, security_area_id").in("id", ids);
+            const { data: questions, error: questionError } = await supabase
+              .from("security_assessment_questions")
+              .select("id, security_area_id")
+              .in("id", ids);
             if (questionError) throw questionError;
+
             const scoresByArea = new Map<string, number[]>();
-            const questionMap = new Map(((questions ?? []) as AssessmentQuestion[]).map((q) => [q.id, q.security_area_id]));
+            const questionMap = new Map(
+              ((questions ?? []) as AssessmentQuestion[]).map((q) => [
+                q.id,
+                q.security_area_id,
+              ]),
+            );
+
             for (const row of (answers ?? []) as AssessmentAnswer[]) {
               const areaId = questionMap.get(row.question_id);
               const score = scoreAnswer(String(row.answer ?? ""));
@@ -172,7 +214,36 @@ export default function SecurityHub() {
               values.push(score);
               scoresByArea.set(areaId, values);
             }
-            for (const [areaId, values] of scoresByArea) assessmentScores.set(areaId, Math.round(values.reduce((sum, value) => sum + value, 0) / values.length));
+
+            for (const [areaId, values] of scoresByArea) {
+              assessmentScores.set(
+                areaId,
+                Math.round(
+                  values.reduce((sum, value) => sum + value, 0) / values.length,
+                ),
+              );
+              areaAssessmentDates.set(areaId, latestFullAssessment.created_at);
+            }
+          }
+        }
+
+        for (const assessment of assessments ?? []) {
+          if (
+            assessment.assessment_scope !== "area" ||
+            !assessment.security_area_id ||
+            assessment.score === null ||
+            assessment.score === undefined
+          ) {
+            continue;
+          }
+
+          const existingDate = areaAssessmentDates.get(assessment.security_area_id);
+          if (!existingDate || assessment.created_at > existingDate) {
+            assessmentScores.set(assessment.security_area_id, assessment.score);
+            areaAssessmentDates.set(
+              assessment.security_area_id,
+              assessment.created_at,
+            );
           }
         }
 
@@ -210,7 +281,7 @@ export default function SecurityHub() {
       </section>
 
       <section className="section" style={{ paddingTop: "0.5rem" }}>
-        <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub brings your latest assessment and practical results together across the same 10 security areas. Dedicated result pages remain available for deeper detail.</p></div></div>
+        <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub keeps your latest result for each security area. A focused assessment updates only that area, while your other area results remain available until you reassess them. Dedicated result pages remain available for deeper detail.</p></div></div>
         {healthLoading ? <div className="card security-health-loading">Loading your latest security health...</div> : !signedIn ? <div className="card security-health-loading"><strong>Sign in to see your personal security picture.</strong><p>Your area results are private to your account.</p><Link className="button primary" href="/login">Sign in</Link></div> : <>
           <div className="security-health-summary"><strong>{assessedCount} of {areaScores.length || 10} security areas have results</strong><span>Assessment + practical results use the same master security areas.</span></div>
           <div className="security-area-grid">
