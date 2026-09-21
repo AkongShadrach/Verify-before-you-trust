@@ -62,7 +62,6 @@ export default function Simulations() {
   const [answerResults, setAnswerResults] = useState<AnswerResult[]>([]); const [savingAnswer, setSavingAnswer] = useState(false);
   const [completed, setCompleted] = useState(false); const [userId, setUserId] = useState<string | null>(null);
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
-  const [areaNames, setAreaNames] = useState<Record<string, string>>({});
 
   useEffect(() => {
     async function loadScenarios() {
@@ -76,7 +75,6 @@ export default function Simulations() {
         if (areasError) console.warn("Security areas lookup:", areasError.message);
         const names: Record<string, string> = {};
         (areasData ?? []).forEach((area) => { names[area.id] = area.name; });
-        setAreaNames(names);
 
         const { data: scenarioData, error: scenarioError } = await supabase.from("simulation_scenarios")
           .select("id, slug, title, category, practical_category, skills, security_area_id, region, difficulty, scenario_text, choices, best_choice_index, explanation, learning_objective, warning_signs, sort_order, active")
