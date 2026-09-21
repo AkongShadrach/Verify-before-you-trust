@@ -555,7 +555,9 @@ export default function Assessment() {
             </div>
 
             <div className="assessment-scope-note">
-              <strong>What this assessment covers</strong>
+              <strong style={{ display: "block", marginBottom: "0.35rem" }}>
+                What this assessment covers
+              </strong>
               <span>
                 Questions are mapped to the security topics inside each area.
                 A high score means the applicable practices covered here were
