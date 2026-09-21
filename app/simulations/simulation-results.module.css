@@ -371,3 +371,40 @@
 :global(.simulation-answer-feedback-correct .simulation-answer-feedback-title) {
   color: #22864a;
 }
+
+
+/* Strong visual overrides for simulation answer states */
+:global(button.button.assessment-answer-button.simulation-answer-wrong) {
+  border-color: #d64545 !important;
+  box-shadow: inset 0 0 0 1px #d64545 !important;
+}
+
+:global(button.button.assessment-answer-button.simulation-answer-wrong .simulation-answer-icon-wrong) {
+  color: #c62828 !important;
+  stroke: #c62828 !important;
+}
+
+:global(button.button.assessment-answer-button.simulation-answer-correct) {
+  background: #ecf9f0 !important;
+  background-color: #ecf9f0 !important;
+  border-color: #b9e4c7 !important;
+  color: #164c2a !important;
+  box-shadow: inset 0 0 0 1px #d5f0dc !important;
+}
+
+:global(button.button.assessment-answer-button.simulation-answer-correct .simulation-answer-icon-correct) {
+  color: #2eae63 !important;
+  stroke: #2eae63 !important;
+}
+
+:global(.simulation-answer-feedback-wrong .simulation-answer-feedback-title),
+:global(.simulation-answer-feedback-wrong .simulation-answer-feedback-title svg) {
+  color: #b42318 !important;
+  stroke: #b42318 !important;
+}
+
+:global(.simulation-answer-feedback-correct .simulation-answer-feedback-title),
+:global(.simulation-answer-feedback-correct .simulation-answer-feedback-title svg) {
+  color: #22864a !important;
+  stroke: #22864a !important;
+}
