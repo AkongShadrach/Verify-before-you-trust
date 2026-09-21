@@ -691,6 +691,68 @@ button:disabled {
    ASSESSMENT
 ========================= */
 
+.assessment-area-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f4b400;
+  border-left: 5px solid #f4b400;
+  border-radius: 12px;
+  background: #fff8df;
+  color: #5f4900;
+  box-shadow: 0 8px 24px rgba(11, 61, 92, 0.06);
+  line-height: 1.35;
+}
+
+.assessment-area-notice strong {
+  font-weight: 850;
+}
+
+.assessment-area-notice-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  color: #c98700;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: -0.18em;
+  line-height: 1;
+  transform: scaleX(0.75);
+  transform-origin: left center;
+}
+
+.assessment-area-notice-icon::first-letter {
+  font-size: 0.7rem;
+}
+
+@media (max-width: 560px) {
+  .assessment-area-notice {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+.assessment-area-filter {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.assessment-area-button {
+  min-height: 40px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.assessment-area-button:hover {
+  transform: translateY(-1px);
+}
 .assessment-area-filter {
   display: flex;
   gap: 0.55rem;
