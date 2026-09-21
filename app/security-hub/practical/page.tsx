@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import SecurityHubViewSelector from "@/components/SecurityHubViewSelector";
 import {
   Award,
   BadgeCheck,
@@ -417,6 +418,9 @@ export default function PracticalSecurityHealth() {
 
   return (
     <main>
+      <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
+        <SecurityHubViewSelector active="practical" />
+      </section>
       <section className="section hero">
         <div className="eyebrow">PRACTICAL SECURITY HEALTH</div>
         <h1>What you actually do.</h1>
