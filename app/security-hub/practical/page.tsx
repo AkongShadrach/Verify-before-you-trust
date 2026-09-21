@@ -23,6 +23,7 @@ import {
 import { createClient } from "@/lib/browser-client";
 
 type CategoryScore = {
+  security_area: string;
   practical_category: string;
   scenarios_answered: number;
   correct_answers: number;
@@ -153,7 +154,7 @@ export default function PracticalSecurityHealth() {
         const [categoryResult, skillResult] = await Promise.all([
           supabase
             .from("simulation_attempt_category_scores")
-            .select("practical_category, scenarios_answered, correct_answers, score")
+            .select("security_area, practical_category, scenarios_answered, correct_answers, score")
             .eq("attempt_id", latest.id),
           supabase
             .from("simulation_attempt_skill_scores")
@@ -281,15 +282,15 @@ export default function PracticalSecurityHealth() {
             <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>
               {sortedCategories.map((item) => {
                 const presentation = getScorePresentation(item.score);
-                const Icon = getCategoryIcon(item.practical_category);
-                return <div key={item.practical_category} className="card" style={{ padding: "1rem", borderColor: presentation.border, background: presentation.background }}><div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}><div style={{ display: "flex", alignItems: "center", gap: "0.55rem", minWidth: 0 }}><Icon size={19} strokeWidth={2} color={presentation.color} aria-hidden="true" /><strong style={{ color: "var(--blue2)" }}>{item.practical_category}</strong></div><strong style={{ color: presentation.color, flexShrink: 0 }}>{item.score}%</strong></div><small>{item.correct_answers}/{item.scenarios_answered} correct · {healthLabel(item.score)}</small><div style={{ marginTop: "0.6rem", height: "0.45rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}><div style={{ width: `${Math.max(0, Math.min(100, item.score))}%`, height: "100%", background: presentation.color, borderRadius: "999px" }} /></div></div>;
+                const Icon = getCategoryIcon(item.security_area);
+                return <div key={item.practical_category} className="card" style={{ padding: "1rem", borderColor: presentation.border, background: presentation.background }}><div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}><div style={{ display: "flex", alignItems: "center", gap: "0.55rem", minWidth: 0 }}><Icon size={19} strokeWidth={2} color={presentation.color} aria-hidden="true" /><strong style={{ color: "var(--blue2)" }}>{item.security_area}</strong></div><strong style={{ color: presentation.color, flexShrink: 0 }}>{item.score}%</strong></div><small>{item.correct_answers}/{item.scenarios_answered} correct · {healthLabel(item.score)}</small><div style={{ marginTop: "0.6rem", height: "0.45rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}><div style={{ width: `${Math.max(0, Math.min(100, item.score))}%`, height: "100%", background: presentation.color, borderRadius: "999px" }} /></div></div>;
               })}
             </div>
           </section>
         )}
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginTop: "1rem" }}>
-          <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><Award size={19} aria-hidden="true" /> Strongest areas</strong>{strongestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{strongestCategories.map((item) => <li key={item.practical_category}>{item.practical_category} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strongest areas.</p>}</div>
+          <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><Award size={19} aria-hidden="true" /> Strongest areas</strong>{strongestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{strongestCategories.map((item) => <li key={item.security_area}>{item.security_area} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strongest areas.</p>}</div>
           <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><Target size={19} aria-hidden="true" /> Practice next</strong>{weakestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{weakestCategories.map((item) => <li key={item.practical_category}>{item.practical_category} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify practice areas.</p>}</div>
         </div>
 
