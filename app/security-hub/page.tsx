@@ -161,7 +161,12 @@ export default function SecurityHub() {
         if (assessmentError) throw assessmentError;
         if (attemptsError) throw attemptsError;
 
-        const orderedAreas = (areas ?? []).filter((area) => MASTER_AREA_NAMES.includes(area.name)) as Area[];
+        // Keep every active master security area visible in the Hub.
+        // Results are filled independently below; a new focused assessment
+        // must never reduce the area list to only the latest assessment.
+        const orderedAreas = (areas ?? [])
+          .filter((area) => MASTER_AREA_NAMES.includes(area.name))
+          .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)) as Area[];
 
         /*
          * Assessment results are cumulative by security area.
@@ -283,7 +288,10 @@ export default function SecurityHub() {
       <section className="section" style={{ paddingTop: "0.5rem" }}>
         <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub keeps your latest result for each security area. A focused assessment updates only that area, while your other area results remain available until you reassess them. Dedicated result pages remain available for deeper detail.</p></div></div>
         {healthLoading ? <div className="card security-health-loading">Loading your latest security health...</div> : !signedIn ? <div className="card security-health-loading"><strong>Sign in to see your personal security picture.</strong><p>Your area results are private to your account.</p><Link className="button primary" href="/login">Sign in</Link></div> : <>
-          <div className="security-health-summary"><strong>{assessedCount} of {areaScores.length || 10} security areas have results</strong><span>Assessment + practical results use the same master security areas.</span></div>
+          <div className="security-health-summary">
+            <strong>{assessedCount} of {areaScores.length || 10} security areas have results</strong>
+            <span>Each area keeps its latest result independently. A focused assessment updates only that area.</span>
+          </div>
           <div className="security-area-grid">
             {areaScores.map((item) => {
               const Icon = areaIcons[item.area.name] ?? Shield;
