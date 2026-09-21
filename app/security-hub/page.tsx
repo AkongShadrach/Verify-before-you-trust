@@ -274,6 +274,16 @@ export default function SecurityHub() {
 
   return (
     <main id="security-hub-top">
+      <section className="section" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
+        <details className="security-explore" style={{ width: "fit-content", maxWidth: "100%" }}>
+          <summary style={{ width: "fit-content", maxWidth: "100%", minHeight: "2.75rem", padding: "0.65rem 0.9rem", borderRadius: "0.7rem" }}>
+            <span>Explore the Platform</span>
+            <ChevronDown size={20} strokeWidth={2} aria-hidden="true" />
+          </summary>
+          <div className="security-explore-menu">{exploreLinks.map((item) => <Link key={item.href} href={item.href} className="security-explore-link"><span>{item.title}</span><span aria-hidden="true">→</span></Link>)}</div>
+        </details>
+      </section>
+
       <section className="section hero" style={{ paddingTop: "2.5rem", paddingBottom: "1.25rem" }}>
         <div className="eyebrow">SECURITY HUB</div>
         <h1>Your Security Hub.</h1>
@@ -343,8 +353,6 @@ export default function SecurityHub() {
             </Link>
           </div>       </>}
       </section>
-
-      <section className="section" style={{ paddingTop: "0.5rem" }}><details className="security-explore"><summary><span>Explore the Platform</span><ChevronDown size={20} strokeWidth={2} aria-hidden="true" /></summary><div className="security-explore-menu">{exploreLinks.map((item) => <Link key={item.href} href={item.href} className="security-explore-link"><span>{item.title}</span><span aria-hidden="true">→</span></Link>)}</div></details></section>
 
       <section className="section">
         <div className="card">
