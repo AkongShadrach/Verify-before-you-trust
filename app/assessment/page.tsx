@@ -17,6 +17,19 @@ type Q = {
   notApplicable?: string;
 };
 
+const MASTER_SECURITY_AREAS = [
+  "Account Security",
+  "Device & Mobile Security",
+  "Scam, Phishing & Social Engineering",
+  "Financial & Payment Security",
+  "Privacy & Personal Data",
+  "Network & Internet Security",
+  "Crypto & Digital Asset Security",
+  "Identity Protection",
+  "Incident Response & Recovery",
+  "Business & Organization Security",
+] as const;
+
 const qs: Q[] = [
   {
     id: 1,
@@ -36,7 +49,7 @@ const qs: Q[] = [
   },
   {
     id: 3,
-    category: "Data & Recovery Security",
+    category: "Incident Response & Recovery & Recovery",
     question: "Have you set up and reviewed a recovery method for important accounts?",
     why: "A recovery method can help you regain access if you lose a password or an account is compromised.",
     yes: "Good. Review your recovery options periodically.",
@@ -76,7 +89,7 @@ const qs: Q[] = [
   },
   {
     id: 8,
-    category: "Scam & Social Engineering",
+    category: "Scam, Phishing & Social Engineering",
     question: "Before opening an unexpected link, do you independently verify where it leads?",
     why: "A familiar logo, name or convincing message does not prove who sent it.",
     yes: "Good. Keep the verification channel independent.",
@@ -84,7 +97,7 @@ const qs: Q[] = [
   },
   {
     id: 9,
-    category: "Scam & Social Engineering",
+    category: "Scam, Phishing & Social Engineering",
     question: "When a message creates urgency or fear, do you pause before acting?",
     why: "Pressure can cause people to bypass normal verification and make unsafe decisions.",
     yes: "Excellent. Make verification your default response to pressure.",
@@ -92,7 +105,7 @@ const qs: Q[] = [
   },
   {
     id: 10,
-    category: "Scam & Social Engineering",
+    category: "Scam, Phishing & Social Engineering",
     question: "If someone claims to be from a bank, company or support team, do you verify them using an official contact route?",
     why: "Scammers often impersonate trusted organizations and support teams.",
     yes: "Good. Use contact details you obtained independently.",
@@ -100,7 +113,7 @@ const qs: Q[] = [
   },
   {
     id: 11,
-    category: "Financial Security",
+    category: "Financial & Payment Security",
     question: "Before sending money, do you verify the recipient, amount and purpose?",
     why: "Payment details can be changed, spoofed or impersonated.",
     yes: "Good. Verify high-value or changed instructions especially carefully.",
@@ -108,7 +121,7 @@ const qs: Q[] = [
   },
   {
     id: 12,
-    category: "Financial Security",
+    category: "Financial & Payment Security",
     question: "When using a POS or payment terminal, do you keep control of the transaction and verify the final amount before authorization?",
     why: "A small change to an amount can turn a normal transaction into a loss.",
     yes: "Good. Check the final transaction details before confirming.",
@@ -124,7 +137,7 @@ const qs: Q[] = [
   },
   {
     id: 14,
-    category: "Data & Recovery Security",
+    category: "Incident Response & Recovery & Recovery",
     question: "Do you maintain backups of important files and know how to recover them?",
     why: "Backups can reduce the impact of device failure, theft, accidental deletion or ransomware.",
     yes: "Good. Make sure your backups can actually be restored.",
@@ -148,7 +161,7 @@ const qs: Q[] = [
   },
   {
     id: 17,
-    category: "Digital Asset Security",
+    category: "Crypto & Digital Asset Security",
     question: "If you use crypto wallets, do you keep recovery phrases and private keys completely secret?",
     why: "Anyone with a recovery phrase or private key may be able to control the wallet.",
     yes: "Good. Keep recovery secrets offline or otherwise protected and never share them.",
@@ -157,7 +170,7 @@ const qs: Q[] = [
   },
   {
     id: 18,
-    category: "Digital Asset Security",
+    category: "Crypto & Digital Asset Security",
     question: "If you use crypto, do you verify the network, address and amount before signing or sending?",
     why: "Blockchain transactions can be difficult or impossible to reverse once confirmed.",
     yes: "Good. Continue checking the network, asset, amount and recipient before confirming.",
@@ -174,7 +187,7 @@ const qs: Q[] = [
   },
   {
     id: 20,
-    category: "Incident Response",
+    category: "Incident Response & Recovery",
     question: "Do you know what to do if you suspect an account, device or payment has been compromised?",
     why: "Preparation reduces panic and delays during an incident.",
     yes: "Good. Keep your response steps accessible.",
@@ -209,6 +222,7 @@ export default function Assessment() {
   const [saved, setSaved] = useState<boolean | null>(null);
   const [saveError, setSaveError] = useState("");
   const [shareMessage, setShareMessage] = useState("");
+  const [selectedArea, setSelectedArea] = useState<string>("All areas");
 
   const resultRef = useRef<HTMLDivElement | null>(null);
   const saveStartedRef = useRef(false);
@@ -343,6 +357,8 @@ export default function Assessment() {
     return Math.round((yesCount / applicableQuestions.length) * 100);
   }, [answers, applicableQuestions, submitted]);
 
+  const visibleQuestions = useMemo(() => selectedArea === "All areas" ? qs : qs.filter((q) => q.category === selectedArea), [selectedArea]);
+
   const categories = useMemo(() => {
     const map: Record<
       string,
@@ -352,6 +368,10 @@ export default function Assessment() {
         notApplicable: number;
       }
     > = {};
+
+    MASTER_SECURITY_AREAS.forEach((area) => {
+      map[area] = { total: 0, yes: 0, notApplicable: 0 };
+    });
 
     qs.forEach((q) => {
       if (!map[q.category]) {
@@ -617,8 +637,42 @@ export default function Assessment() {
               </strong>
             </div>
 
+            <div
+              style={{
+                display: "flex",
+                gap: "0.55rem",
+                flexWrap: "wrap",
+                marginBottom: "1.25rem",
+              }}
+              aria-label="Security area filter"
+            >
+              <button
+                type="button"
+                className={selectedArea === "All areas" ? "selected" : ""}
+                onClick={() => setSelectedArea("All areas")}
+              >
+                All areas
+              </button>
+              {MASTER_SECURITY_AREAS.map((area) => (
+                <button
+                  type="button"
+                  key={area}
+                  className={selectedArea === area ? "selected" : ""}
+                  onClick={() => setSelectedArea(area)}
+                >
+                  {area}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ marginBottom: "1rem" }}>
+              <strong>
+                {visibleQuestions.length} question{visibleQuestions.length === 1 ? "" : "s"} in {selectedArea}
+              </strong>
+            </div>
+
             <div className="questions">
-              {qs.map((q) => {
+              {visibleQuestions.map((q) => {
                 const currentAnswer = answers[q.id];
 
                 return (
