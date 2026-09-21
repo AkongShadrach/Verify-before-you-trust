@@ -638,12 +638,7 @@ export default function Assessment() {
             </div>
 
             <div
-              style={{
-                display: "flex",
-                gap: "0.55rem",
-                flexWrap: "wrap",
-                marginBottom: "1.25rem",
-              }}
+              className="assessment-area-filter"
               aria-label="Security area filter"
             >
               <button
