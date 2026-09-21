@@ -235,8 +235,6 @@ export default function AssessmentSecurityHealth() {
       answers.map((answer) => [answer.question_id, answer.answer]),
     );
 
-    const areaById = new Map(areas.map((area) => [area.id, area]));
-
     const results = areas.map((area) => {
       const areaQuestionIds = questions
         .filter((question) => question.security_area_id === area.id)
@@ -275,7 +273,7 @@ export default function AssessmentSecurityHealth() {
       };
     });
 
-    return results.filter((item) => areaById.has(areas.find((area) => area.name === item.title)?.id ?? ""));
+    return results;
   }, [answers, areas, questions]);
 
   const weakest = useMemo(
