@@ -272,6 +272,31 @@ export default function SecurityHub() {
 
   const assessedCount = useMemo(() => areaScores.filter((item) => item.assessment !== null || item.practical !== null).length, [areaScores]);
 
+  const assessmentAverage = useMemo(() => {
+    const values = areaScores.map((item) => item.assessment).filter((value): value is number => value !== null);
+    return values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null;
+  }, [areaScores]);
+
+  const practicalAverage = useMemo(() => {
+    const values = areaScores.map((item) => item.practical).filter((value): value is number => value !== null);
+    return values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null;
+  }, [areaScores]);
+
+  const priorityAreas = useMemo(
+    () =>
+      areaScores
+        .map((item) => ({
+          ...item,
+          priorityScore: item.assessment !== null && item.practical !== null
+            ? Math.min(item.assessment, item.practical)
+            : item.assessment ?? item.practical ?? 101,
+        }))
+        .filter((item) => item.priorityScore < 80)
+        .sort((a, b) => a.priorityScore - b.priorityScore)
+        .slice(0, 3),
+    [areaScores],
+  );
+
   return (
     <main id="security-hub-top">
       <section className="section" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
@@ -297,6 +322,27 @@ export default function SecurityHub() {
             <strong>{assessedCount} of {areaScores.length || 10} security areas have results</strong>
             <span>Each area keeps its latest result independently. A focused assessment updates only that area.</span>
           </div>
+
+          <div className="security-health-dashboard">
+            <div className="security-health-metric"><span>Coverage</span><strong>{assessedCount}/{areaScores.length || 10}</strong><small>areas assessed</small></div>
+            <div className="security-health-metric"><span>Assessment</span><strong>{assessmentAverage === null ? "—" : `${assessmentAverage}%`}</strong><small>{assessmentAverage === null ? "Not assessed" : scoreStatus(assessmentAverage)}</small></div>
+            <div className="security-health-metric"><span>Practical</span><strong>{practicalAverage === null ? "—" : `${practicalAverage}%`}</strong><small>{practicalAverage === null ? "Not assessed" : scoreStatus(practicalAverage)}</small></div>
+          </div>
+
+          {priorityAreas.length > 0 && (
+            <div className="security-priority-panel">
+              <div className="eyebrow">AREAS TO STRENGTHEN</div>
+              <h3>What needs your attention?</h3>
+              <div className="security-priority-list">
+                {priorityAreas.map((item) => (
+                  <div key={item.area.id} className="security-priority-item">
+                    <div><strong>{item.area.name}</strong><small>{item.priorityScore}% · {scoreStatus(item.priorityScore)}</small></div>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="security-area-grid">
             {areaScores.map((item) => {
               const Icon = areaIcons[item.area.name] ?? Shield;
@@ -374,6 +420,19 @@ export default function SecurityHub() {
         .security-health-loading { border-top:4px solid var(--gold); }
         .security-health-summary { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:1rem 0; padding:.8rem 1rem; border:1px solid #d9e2e7; border-radius:.65rem; background:#f8fbfc; color:#5f6f78; }
         .security-health-summary strong { color:var(--blue2); }
+        .security-health-dashboard { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1rem 0; }
+        .security-health-metric { padding:1rem; border:1px solid #d9e2e7; border-radius:.7rem; background:#fff; }
+        .security-health-metric span,.security-health-metric small { display:block; color:#66757d; }
+        .security-health-metric span { font-weight:750; font-size:.82rem; }
+        .security-health-metric strong { display:block; margin:.2rem 0; font-size:1.7rem; color:var(--blue2); }
+        .security-health-metric small { font-size:.78rem; }
+        .security-priority-panel { margin:1rem 0; padding:1rem; border:1px solid #ead39a; border-radius:.75rem; background:#fffaf0; }
+        .security-priority-panel h3 { margin:.2rem 0 0; }
+        .security-priority-list { display:grid; gap:.5rem; margin-top:.8rem; }
+        .security-priority-item { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem .8rem; border-radius:.6rem; background:#fff; border:1px solid #ead39a; }
+        .security-priority-item strong,.security-priority-item small { display:block; }
+        .security-priority-item small { margin-top:.15rem; color:#9a6700; }
+        .security-priority-item > span { color:#9a6700; font-size:1.1rem; font-weight:800; }
         .security-area-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
         .security-area-card { border-top:3px solid #d9e2e7; }
         .security-area-heading { display:flex; align-items:center; gap:.7rem; }
@@ -395,7 +454,7 @@ export default function SecurityHub() {
         .security-explore-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; padding:.8rem; background:#fff; border:1px solid #d9e2e7; border-top:0; border-radius:0 0 .75rem .75rem; }
         .security-explore-link { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3rem; padding:.75rem .85rem; border:1px solid #d9e2e7; border-radius:.55rem; background:#f8fbfc; color:#123247; text-decoration:none; font-weight:700; }
         .security-explore-link:hover { border-color:#0b4f71; background:#eef7fb; }
-        @media(max-width:700px){ .security-health-grid,.security-area-grid,.security-explore-menu{grid-template-columns:1fr;} .security-area-scores{grid-template-columns:1fr;} }
+        @media(max-width:700px){ .security-health-grid,.security-area-grid,.security-explore-menu{grid-template-columns:1fr;} .security-area-scores{grid-template-columns:1fr;} .security-health-dashboard{grid-template-columns:1fr;} .security-health-metric{padding:.85rem;} }
       `}</style>
     </main>
   );
