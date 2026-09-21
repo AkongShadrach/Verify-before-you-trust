@@ -375,7 +375,16 @@ export default function PracticalSecurityHealth() {
 
   const weakestCategories = useMemo(() => [...categories].sort((a, b) => a.score - b.score).slice(0, 3), [categories]);
   const strongestCategories = useMemo(() => [...categories].sort((a, b) => b.score - a.score).slice(0, 3), [categories]);
-  const practiceSkills = useMemo(() => [...skills].sort((a, b) => a.score - b.score).slice(0, 5), [skills]);
+  // "Skills to strengthen" is a meaningful intervention list, not simply the
+  // five lowest-scoring skills. Only skills below the 50% practical threshold
+  // belong here; once a skill reaches 50% it should no longer be presented as
+  // a priority weakness.
+  const practiceSkills = useMemo(
+    () => [...skills]
+      .filter((skill) => skill.score < 50)
+      .sort((a, b) => a.score - b.score),
+    [skills],
+  );
   const sortedCategories = useMemo(() => [...categories].sort((a, b) => a.score - b.score), [categories]);
 
   const previousAttempt = history.length > 1 ? history[1] : null;
@@ -482,7 +491,41 @@ export default function PracticalSecurityHealth() {
           <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><Target size={19} aria-hidden="true" /> Practice next</strong>{weakestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{weakestCategories.map((item) => <li key={item.practical_category}>{item.practical_category} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify practice areas.</p>}</div>
         </div>
 
-        {practiceSkills.length > 0 && <div className="card" style={{ marginTop: "1rem" }}><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><ShieldCheck size={19} aria-hidden="true" /> Skills to strengthen</strong><div style={{ display: "grid", gap: "0.55rem", marginTop: "0.75rem" }}>{practiceSkills.map((item) => { const presentation = getScorePresentation(item.score); return <div key={item.skill}><div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}><span>{humanizeSkill(item.skill)}</span><strong style={{ color: presentation.color }}>{item.score}%</strong></div><div style={{ marginTop: "0.35rem", height: "0.35rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}><div style={{ width: `${Math.max(0, Math.min(100, item.score))}%`, height: "100%", background: presentation.color, borderRadius: "999px" }} /></div></div>; })}</div></div>}
+        {practiceSkills.length > 0 ? (
+          <div className="card" style={{ marginTop: "1rem" }}>
+            <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}>
+              <ShieldCheck size={19} aria-hidden="true" /> Skills to strengthen
+            </strong>
+            <p style={{ marginTop: "0.45rem", color: "#5f6f78" }}>
+              These are the practical skills currently below 50% and therefore need focused practice.
+            </p>
+            <div style={{ display: "grid", gap: "0.75rem", marginTop: "0.75rem" }}>
+              {practiceSkills.map((item) => {
+                const presentation = getScorePresentation(item.score);
+                return (
+                  <div key={item.skill} style={{ padding: "0.7rem 0", borderTop: "1px solid var(--line)" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}>
+                      <span>{humanizeSkill(item.skill)}</span>
+                      <strong style={{ color: presentation.color }}>{item.score}%</strong>
+                    </div>
+                    <div style={{ marginTop: "0.35rem", height: "0.35rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}>
+                      <div style={{ width: `${Math.max(0, Math.min(100, item.score))}%`, height: "100%", background: presentation.color, borderRadius: "999px" }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="card" style={{ marginTop: "1rem" }}>
+            <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#2eae63" }}>
+              <ShieldCheck size={19} aria-hidden="true" /> Skills to strengthen
+            </strong>
+            <p style={{ marginTop: "0.45rem", marginBottom: 0, color: "#5f6f78" }}>
+              No tracked skill is currently below 50%. Keep practicing to maintain your progress.
+            </p>
+          </div>
+        )}
 
         <div className="actions" style={{ marginTop: "1.25rem" }}><Link className="button primary" href="/simulations">Practice again</Link><Link className="button secondary" href="/security-hub">Back to Security Hub</Link></div>
         <p style={{ textAlign: "center", fontWeight: 800, marginTop: "1.5rem" }}>VERIFY BEFORE YOU TRUST.</p>
