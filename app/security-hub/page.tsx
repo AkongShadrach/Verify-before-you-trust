@@ -337,7 +337,6 @@ export default function SecurityHub() {
                 {priorityAreas.map((item) => (
                   <div key={item.area.id} className="security-priority-item">
                     <div><strong>{item.area.name}</strong><small>{item.priorityScore}% · {scoreStatus(item.priorityScore)}</small></div>
-                    <span aria-hidden="true">→</span>
                   </div>
                 ))}
               </div>
