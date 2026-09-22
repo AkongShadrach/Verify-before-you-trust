@@ -23,15 +23,19 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
     <style>{`
       .security-hub-account-bar{
         position:relative;
-        z-index:35;
+        z-index:70;
         width:100%;
-        display:flex;
-        justify-content:flex-end;
-        align-items:center;
-        padding:10px 38px 4px;
-        background:var(--page,#f5f7fa);
+        height:0;
+        padding:0 38px;
+        background:transparent;
+        pointer-events:none;
       }
-      .security-hub-account-menu{position:relative}
+      .security-hub-account-menu{
+        position:absolute;
+        top:10px;
+        right:38px;
+        pointer-events:auto;
+      }
       .security-hub-account-trigger{
         display:inline-flex;
         align-items:center;
@@ -155,7 +159,11 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
       .security-hub-account-signout{font-family:inherit}
       @media(max-width:900px){
         .security-hub-account-bar{
-          padding:9px 38px 5px;
+          padding:0 38px;
+        }
+        .security-hub-account-menu{
+          top:9px;
+          right:38px;
         }
         .security-hub-account-avatar{width:50px;height:50px}
         .security-hub-account-panel{
