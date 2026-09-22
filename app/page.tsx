@@ -3,6 +3,7 @@ import { PublicStats } from "@/components/PublicStats";
 import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
+import TypewriterHero from "@/components/TypewriterHero";
 import { BookOpen, Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
@@ -64,7 +65,7 @@ export default function Home() {
       <section className="hero">
         <div>
           <div className="eyebrow">CYBERSECURITY AWARENESS • GUIDANCE • RESPONSE</div>
-          <h1>Something suspicious happened?<br /><span>Don&apos;t guess. Verify.</span></h1>
+          <TypewriterHero />
           <p className="lead">Practical cybersecurity guidance for scams, compromised accounts, phones, payments, crypto, privacy and business security.</p>
           <div className="actions"><Link className="button primary" href="/verify">VERIFY THIS</Link><Link className="button secondary" href="/assistant">ASK THE SECURITY ASSISTANT</Link></div>
           <b className="principle">STOP. VERIFY. THEN TRUST.</b>
