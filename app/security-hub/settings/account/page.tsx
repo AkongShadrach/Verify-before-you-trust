@@ -282,8 +282,8 @@ export default function SecurityHubSettingsAccount() {
       setMfaCode("");
       setMfaChallengeId("");
       setMfaFactorId("");
-      if (action === "password") await changePassword();
-      else await changeEmail();
+      if (action === "password") await changePassword(true);
+      else await changeEmail(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "MFA verification failed.");
     } finally {
@@ -293,7 +293,7 @@ export default function SecurityHubSettingsAccount() {
   async function saveProfile() { setBusy("profile"); startFeedback("profile"); try { const clean = username.trim().toLowerCase(); if (clean && !/^[a-z0-9_]{3,30}$/.test(clean)) throw new Error("Username must be 3–30 characters using letters, numbers or underscores."); const { error: e } = await supabase.from("profiles").update({ display_name: displayName.trim() || null, username: clean || null, avatar_url: avatarUrl.trim() || null }).eq("id", userId); if (e) throw e; setUsername(clean); setMessage("Profile saved."); window.dispatchEvent(new Event("vbt-profile-changed")); } catch (e) { setError(e instanceof Error ? e.message : "Could not save profile."); } finally { setBusy(""); } }
   async function uploadAvatar(file: File) { setBusy("avatar"); startFeedback("profile"); try { if (!["image/png","image/jpeg","image/webp"].includes(file.type)) throw new Error("Choose a PNG, JPG or WebP image."); if (file.size > 2 * 1024 * 1024) throw new Error("Profile pictures must be 2 MB or smaller."); const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg"; const path = `${userId}/avatar-${crypto.randomUUID()}.${ext}`; const { error: uploadError } = await supabase.storage.from("avatars").upload(path, file, { upsert: false, cacheControl: "3600", contentType: file.type }); if (uploadError) throw uploadError; const { data } = supabase.storage.from("avatars").getPublicUrl(path); const { error: profileError } = await supabase.from("profiles").update({ avatar_url: data.publicUrl }).eq("id", userId); if (profileError) throw profileError; setAvatarUrl(data.publicUrl); setMessage("Profile picture uploaded successfully."); window.dispatchEvent(new Event("vbt-profile-changed")); } catch (e) { setError(e instanceof Error ? e.message : "Could not upload profile picture."); } finally { setBusy(""); } }
   async function savePreferences(section: "appearance" | "notifications" = "appearance") { setBusy("preferences"); startFeedback(section); try { const { error: e } = await supabase.from("profiles").update({ preferences }).eq("id", userId); if (e) throw e; setMessage("Preferences saved."); } catch (e) { setError(e instanceof Error ? e.message : "Could not save preferences."); } finally { setBusy(""); } }
-  async function changePassword() {
+  async function changePassword(skipAal2 = false) {
   setBusy("password");
   startFeedback("password");
 
@@ -321,8 +321,10 @@ export default function SecurityHubSettingsAccount() {
       );
     }
 
-    const hasAal2 = !mfaEnabled || await beginAal2StepUp("password");
-    if (!hasAal2) return;
+    if (mfaEnabled && !skipAal2) {
+      const hasAal2 = await beginAal2StepUp("password");
+      if (!hasAal2) return;
+    }
 
     const { error: updateError } =
   await supabase.auth.updateUser({
@@ -348,7 +350,7 @@ export default function SecurityHubSettingsAccount() {
     setBusy("");
   }
 }
-  async function changeEmail() { setBusy("email"); startFeedback("email"); try { const clean = newEmail.trim().toLowerCase(); if (!clean || clean === email.toLowerCase()) throw new Error("Enter a different email address."); const hasAal2 = !mfaEnabled || await beginAal2StepUp("email"); if (!hasAal2) return; const { error: e } = await supabase.auth.updateUser({ email: clean }); if (e) throw e; setMessage("Email change requested. Follow the confirmation instructions."); } catch (e) { setError(e instanceof Error ? e.message : "Could not change email."); } finally { setBusy(""); } }
+  async function changeEmail(skipAal2 = false) { setBusy("email"); startFeedback("email"); try { const clean = newEmail.trim().toLowerCase(); if (!clean || clean === email.toLowerCase()) throw new Error("Enter a different email address."); if (mfaEnabled && !skipAal2) { const hasAal2 = await beginAal2StepUp("email"); if (!hasAal2) return; } const { error: e } = await supabase.auth.updateUser({ email: clean }); if (e) throw e; setMessage("Email change requested. Follow the confirmation instructions."); } catch (e) { setError(e instanceof Error ? e.message : "Could not change email."); } finally { setBusy(""); } }
   async function signOutOthers() { setBusy("sessions"); startFeedback("security"); try { const { error: e } = await supabase.auth.signOut({ scope: "others" }); if (e) throw e; setMessage("Other sessions have been signed out where supported."); } catch (e) { setError(e instanceof Error ? e.message : "Could not sign out other sessions."); } finally { setBusy(""); } }
   async function requestDeletion() { startFeedback("privacy"); if (!window.confirm("Request account deletion? This records the request for secure processing; it does not immediately delete the Auth account.")) return; setBusy("delete"); setError(""); setMessage(""); try { const stamp = new Date().toISOString(); const { error: e } = await supabase.from("profiles").update({ deletion_requested_at: stamp }).eq("id", userId); if (e) throw e; setDeletionRequested(stamp); setMessage("Account deletion request recorded for secure processing."); } catch (e) { setError(e instanceof Error ? e.message : "Could not record deletion request."); } finally { setBusy(""); } }
   async function exportData() { setBusy("download"); startFeedback("privacy"); try { const { data: auth } = await supabase.auth.getUser(); downloadData({ exported_at: new Date().toISOString(), account: { id: auth.user?.id, email: auth.user?.email, created_at: auth.user?.created_at }, profile: { display_name: displayName, username, avatar_url: avatarUrl, deletion_requested_at: deletionRequested }, preferences }); setMessage("Your available account data has been downloaded."); } finally { setBusy(""); } }
