@@ -11550,3 +11550,75 @@ select,
     padding: 0 10px !important;
   }
 }
+
+
+/* TEAM PROFILE BUTTONS — CONSISTENT OVAL STYLE */
+.team-card-actions .team-profile-button,
+.team-card-actions a.team-profile-button,
+.team-card-actions span.team-profile-button {
+  width: 118px !important;
+  height: 64px !important;
+  min-width: 118px !important;
+  min-height: 64px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(11,61,92,.16) !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: var(--blue) !important;
+  text-decoration: none !important;
+  box-shadow:
+    0 10px 24px rgba(11,61,92,.10),
+    0 0 0 5px rgba(11,61,92,.05) !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+}
+
+.team-card-actions .team-profile-button .team-profile-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--blue) !important;
+  box-shadow: none !important;
+  font-weight: 850 !important;
+}
+
+.team-card-actions .team-profile-button:hover {
+  transform: translateY(-2px);
+  background: #fff !important;
+  border-color: rgba(11,61,92,.24) !important;
+  color: var(--blue2) !important;
+  box-shadow:
+    0 14px 28px rgba(11,61,92,.14),
+    0 0 0 5px rgba(18,97,141,.07) !important;
+}
+
+.team-card-actions .team-profile-button:hover .team-profile-label {
+  background: transparent !important;
+  color: var(--blue2) !important;
+}
+
+@media (max-width: 560px) {
+  .team-card-actions .team-profile-button,
+  .team-card-actions a.team-profile-button,
+  .team-card-actions span.team-profile-button {
+    width: 108px !important;
+    min-width: 108px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    border-radius: 999px !important;
+  }
+}
