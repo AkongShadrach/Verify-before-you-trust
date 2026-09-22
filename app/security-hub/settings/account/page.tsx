@@ -252,8 +252,10 @@ export default function SecurityHubSettingsAccount() {
     return <div className="settings-notice" role="status" style={{ borderColor:error?"#efb4ae":"#a9d9bc", background:error?"#fff0ef":"#edf8f1", color:error?"#8f241c":"#17623c", marginTop:"1rem" }}>{error || message}</div>;
   }
   async function beginAal2StepUp(action: "password" | "email") {
-    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (aal?.currentLevel === "aal2") return true;
+    // Sensitive account changes must always trigger a fresh MFA challenge
+    // when a verified MFA factor exists. Do not treat an existing AAL2
+    // session as sufficient because the user is explicitly authorizing a
+    // password/email change right now.
     const { data: factors, error: factorError } = await supabase.auth.mfa.listFactors();
     if (factorError) throw factorError;
     const factor = [...(factors?.totp ?? []), ...(factors?.phone ?? [])].find((item) => item.status === "verified");
@@ -264,7 +266,7 @@ export default function SecurityHubSettingsAccount() {
     setMfaChallengeId(challenge.id);
     setMfaCode("");
     setMfaPendingAction(action);
-    setError("For your security, enter your 6-digit MFA code below to confirm this account change.");
+    setError("");
     setMessage("");
     return false;
   }
@@ -321,9 +323,14 @@ export default function SecurityHubSettingsAccount() {
       );
     }
 
-    if (mfaEnabled && !skipAal2) {
-      const hasAal2 = await beginAal2StepUp("password");
-      if (!hasAal2) return;
+    if (!skipAal2) {
+      const { data: factors, error: factorError } = await supabase.auth.mfa.listFactors();
+      if (factorError) throw factorError;
+      const hasVerifiedMfa = (factors?.all ?? []).some((factor) => factor.status === "verified");
+      if (hasVerifiedMfa) {
+        await beginAal2StepUp("password");
+        return;
+      }
     }
 
     const { error: updateError } =
@@ -350,7 +357,7 @@ export default function SecurityHubSettingsAccount() {
     setBusy("");
   }
 }
-  async function changeEmail(skipAal2 = false) { setBusy("email"); startFeedback("email"); try { const clean = newEmail.trim().toLowerCase(); if (!clean || clean === email.toLowerCase()) throw new Error("Enter a different email address."); if (mfaEnabled && !skipAal2) { const hasAal2 = await beginAal2StepUp("email"); if (!hasAal2) return; } const { error: e } = await supabase.auth.updateUser({ email: clean }); if (e) throw e; setMessage("Email change requested. Follow the confirmation instructions."); } catch (e) { setError(e instanceof Error ? e.message : "Could not change email."); } finally { setBusy(""); } }
+  async function changeEmail(skipAal2 = false) { setBusy("email"); startFeedback("email"); try { const clean = newEmail.trim().toLowerCase(); if (!clean || clean === email.toLowerCase()) throw new Error("Enter a different email address."); if (!skipAal2) { const { data: factors, error: factorError } = await supabase.auth.mfa.listFactors(); if (factorError) throw factorError; const hasVerifiedMfa = (factors?.all ?? []).some((factor) => factor.status === "verified"); if (hasVerifiedMfa) { await beginAal2StepUp("email"); return; } } const { error: e } = await supabase.auth.updateUser({ email: clean }); if (e) throw e; setMessage("Email change requested. Follow the confirmation instructions."); } catch (e) { setError(e instanceof Error ? e.message : "Could not change email."); } finally { setBusy(""); } }
   async function signOutOthers() { setBusy("sessions"); startFeedback("security"); try { const { error: e } = await supabase.auth.signOut({ scope: "others" }); if (e) throw e; setMessage("Other sessions have been signed out where supported."); } catch (e) { setError(e instanceof Error ? e.message : "Could not sign out other sessions."); } finally { setBusy(""); } }
   async function requestDeletion() { startFeedback("privacy"); if (!window.confirm("Request account deletion? This records the request for secure processing; it does not immediately delete the Auth account.")) return; setBusy("delete"); setError(""); setMessage(""); try { const stamp = new Date().toISOString(); const { error: e } = await supabase.from("profiles").update({ deletion_requested_at: stamp }).eq("id", userId); if (e) throw e; setDeletionRequested(stamp); setMessage("Account deletion request recorded for secure processing."); } catch (e) { setError(e instanceof Error ? e.message : "Could not record deletion request."); } finally { setBusy(""); } }
   async function exportData() { setBusy("download"); startFeedback("privacy"); try { const { data: auth } = await supabase.auth.getUser(); downloadData({ exported_at: new Date().toISOString(), account: { id: auth.user?.id, email: auth.user?.email, created_at: auth.user?.created_at }, profile: { display_name: displayName, username, avatar_url: avatarUrl, deletion_requested_at: deletionRequested }, preferences }); setMessage("Your available account data has been downloaded."); } finally { setBusy(""); } }
