@@ -12103,3 +12103,60 @@ select,
     animation: none;
   }
 }
+
+
+/* =========================================================
+   ABOUT PAGE — BRAND LOCKUP + CTA CONTRAST
+========================================================= */
+
+.about-brand-lockup {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(82%, 440px);
+}
+
+.about-brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,.22));
+}
+
+.about-brand-lockup > span {
+  color: rgba(255,255,255,.88);
+  font-size: .64rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.about-final-cta h2 {
+  color: #fff !important;
+  text-shadow: 0 8px 30px rgba(0,0,0,.18);
+}
+
+.about-final-cta .eyebrow {
+  color: #f4b400 !important;
+}
+
+@media (max-width: 760px) {
+  .about-brand-lockup {
+    width: min(86%, 360px);
+  }
+
+  .about-brand-lockup > span {
+    font-size: .58rem;
+    letter-spacing: .11em;
+  }
+
+  .about-final-cta h2 {
+    color: #fff !important;
+    font-size: clamp(2.7rem, 11.5vw, 4.3rem);
+    line-height: 1.02;
+  }
+}
