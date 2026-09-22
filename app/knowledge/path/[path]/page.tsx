@@ -96,7 +96,7 @@ export default function KnowledgePath() {
   const filteredArticles = useMemo(() => {
     const source =
       selectedArea === "All areas"
-        ? articles
+        ? articles.filter((article) => article.slug !== "business-security-essentials")
         : articles.filter(
             (article) =>
               article.security_area_id === areaIdByName.get(selectedArea),
