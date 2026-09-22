@@ -51,7 +51,6 @@ export default function Team() {
                     title="View LinkedIn profile"
                   >
                     <span className="linkedin-mark" aria-hidden="true">in</span>
-                    <span>LinkedIn</span>
                   </a>
                 </div>
               </div>
