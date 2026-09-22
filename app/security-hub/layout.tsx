@@ -19,6 +19,7 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
     {isSettings && <><SecurityHubSettingsNav /><DashboardCardVisibilitySettings /><SecurityHubMfaCard /><SecurityHubActivityCard /><SecurityActivityTimeline /><FileInputName /></>}
     {pathname === "/security-hub/assessment" && <AssessmentImprovementLinks />}
     {pathname === "/security-hub/practical" && <PracticalSkillLessonLinks />}
+    <SecurityHubAccountBar />
     {children}
     <style>{`
       .security-hub-account-bar{
