@@ -67,12 +67,12 @@ export default function TypewriterHero() {
   }, []);
 
   return (
-    <h1 aria-label={lines.join(" ")}>
-      <span style={{ color: "#f7fbff" }}>{visibleLines[0]}</span>
+    <h1 className="typewriter-hero-title" aria-label={lines.join(" ")}>
+      <span className="typewriter-line typewriter-line-1" style={{ color: "#f7fbff" }}>{visibleLines[0]}</span>
       <br />
-      <span style={{ color: "#f4b400" }}>{visibleLines[1]}</span>
+      <span className="typewriter-line typewriter-line-2" style={{ color: "#f4b400" }}>{visibleLines[1]}</span>
       <br />
-      <span style={{ color: "#b77900" }}>{visibleLines[2]}</span>
+      <span className="typewriter-line typewriter-line-3" style={{ color: "#b77900" }}>{visibleLines[2]}</span>
     </h1>
   );
 }
