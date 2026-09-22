@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero } from "@/components/ui";
 
 const principles = [
@@ -27,9 +28,29 @@ const principles = [
   },
 ];
 
+const pillars = [
+  {
+    number: "01",
+    title: "Understand",
+    text: "Learn what a threat looks like and why people fall for it.",
+  },
+  {
+    number: "02",
+    title: "Verify",
+    text: "Check the person, message, link, payment request or information before acting.",
+  },
+  {
+    number: "03",
+    title: "Act",
+    text: "Choose the safest practical response and know when to get help.",
+  },
+];
+
+const platformSteps = ["Learn", "Simulate", "Verify", "Assess", "Improve"];
+
 export default function About() {
   return (
-    <main>
+    <main className="about-page">
       <Hero
         eyebrow="ABOUT US"
         title="Cybersecurity education that starts with real life."
@@ -38,62 +59,169 @@ export default function About() {
         decisions when pressure is real and technical language is confusing.
       </Hero>
 
-      <section className="section two">
-        <div>
+      <section className="about-why section">
+        <div className="about-why-grid">
+          <div className="about-why-copy">
+            <div className="eyebrow">WHY WE EXIST</div>
+            <h2>Cybersecurity should not require you to be a security expert.</h2>
+            <p>
+              Everyday digital risks often arrive as ordinary conversations:
+              a message from someone you know, a payment request, a login
+              prompt, a new link or a request for personal information.
+            </p>
+            <p>
+              We turn those moments into practical security decisions people
+              can understand, verify and act on.
+            </p>
+          </div>
+
+          <div className="about-trust-architecture" aria-label="Verify Before You Trust security approach">
+            <div className="about-shield">
+              <span>✓</span>
+              <small>TRUST<br />THROUGH<br />VERIFICATION</small>
+            </div>
+            <div className="about-orbit about-orbit-one" />
+            <div className="about-orbit about-orbit-two" />
+            <div className="about-architecture-label">WHEN IT MATTERS</div>
+            <div className="about-architecture-rule">VERIFY<br />BEFORE<br />YOU TRUST</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-pillars-section">
+        <div className="section">
+          <div className="about-section-heading">
+            <div className="eyebrow">OUR PRINCIPLE</div>
+            <h2>Three habits. One safer decision.</h2>
+          </div>
+
+          <div className="about-pillars">
+            {pillars.map((pillar) => (
+              <article className="about-pillar" key={pillar.number}>
+                <span>{pillar.number}</span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-mission-section">
+        <div className="section about-mission-card">
           <div>
             <div className="eyebrow">OUR MISSION</div>
-
-            <h2>
-              Make practical security easier to understand and act on.
-            </h2>
-
+            <h2>Make practical security easier.</h2>
+          </div>
+          <div className="about-mission-copy">
             <p>
               The platform combines learning, verification tools, simulations,
-              emergency guidance, incident organization and human consultancy.
+              assessments, emergency guidance, incident organization and human
+              consultancy.
             </p>
-
             <p>
               Its perspective deliberately includes situations people
               encounter in Nigeria and across Africa, while also addressing
               digital-security problems that affect people globally.
             </p>
-
             <p>
               The goal is not to make cybersecurity feel complicated. It is to
               help people recognize warning signs, slow down when necessary,
               verify important information and make safer decisions.
             </p>
           </div>
+        </div>
+      </section>
 
+      <section className="section about-approach-section">
+        <div className="about-section-heading about-approach-heading">
+          <div className="eyebrow">HOW WE WORK</div>
+          <h2>From awareness to action.</h2>
+          <p>
+            A security lesson becomes more useful when people can practise it,
+            test their habits and know what to do next.
+          </p>
+        </div>
+
+        <div className="about-platform-flow">
+          {platformSteps.map((step, index) => (
+            <div className="about-flow-step" key={step}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{step}</strong>
+              {index < platformSteps.length - 1 && <i aria-hidden="true">→</i>}
+            </div>
+          ))}
+        </div>
+
+        <div className="about-approach-grid">
           <article className="card">
-            <h3>Our approach</h3>
-
-            <ol>
-              {principles.map((principle) => (
-                <li key={principle.title}>
-                  <strong>{principle.title}.</strong>{" "}
-                  {principle.text}
-                </li>
-              ))}
-            </ol>
+            <h3>Real-world first</h3>
+            <p>We teach through situations people actually encounter in everyday digital life.</p>
+          </article>
+          <article className="card">
+            <h3>Practical by design</h3>
+            <p>Lessons and tools are designed to support safer decisions, not just technical knowledge.</p>
+          </article>
+          <article className="card">
+            <h3>Built for people</h3>
+            <p>Complex cybersecurity ideas are translated into language people can understand and use.</p>
           </article>
         </div>
       </section>
 
-      <section className="section narrow">
-        <div className="callout">
-          <strong>Our central principle</strong>
+      <section className="about-principles-section section">
+        <div className="about-section-heading">
+          <div className="eyebrow">OUR APPROACH</div>
+          <h2>What we encourage people to do when something feels wrong.</h2>
+        </div>
 
-          <p>
-            A message can look professional. A familiar person can be
-            impersonated. A payment screenshot can look convincing. A website
-            can look genuine.
-          </p>
+        <div className="about-principles-list">
+          {principles.map((principle, index) => (
+            <article className="about-principle-row" key={principle.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{principle.title}</h3>
+                <p>{principle.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          <p>
-            When the consequences matter, don't rely on appearance alone.
-            <strong> Verify before you trust.</strong>
-          </p>
+      <section className="about-rule-section">
+        <div className="section narrow">
+          <div className="about-rule-card">
+            <div className="about-rule-mark">✓</div>
+            <div>
+              <div className="eyebrow">OUR CENTRAL PRINCIPLE</div>
+              <h2>When the consequences matter, don't rely on appearance alone.</h2>
+              <p>
+                A message can look professional. A familiar person can be
+                impersonated. A payment screenshot can look convincing. A
+                website can look genuine.
+              </p>
+              <strong>Verify before you trust.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-final-cta">
+        <div className="section">
+          <div className="about-final-cta-inner">
+            <div>
+              <div className="eyebrow">START WITH ONE HABIT</div>
+              <h2>Your digital safety starts with verification.</h2>
+            </div>
+            <div className="actions">
+              <Link href="/knowledge" className="button secondary">
+                Explore the Knowledge Center
+              </Link>
+              <Link href="/security-hub" className="button primary">
+                Check Your Security
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </main>
