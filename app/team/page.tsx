@@ -39,7 +39,7 @@ export default function Team() {
                 <p className="team-role">Cybersecurity Awareness Advocate</p>
 
                 <div className="team-card-actions">
-                  <Link href="/team/shadrach-akong" className="button primary">
+                  <Link href="/team/shadrach-akong" className="team-profile-button">
                     <span className="team-profile-label">Profile</span>
                   </Link>
                   <a
@@ -72,9 +72,7 @@ export default function Team() {
                 <p className="team-role">Technical Team Member</p>
                 <p className="team-role">Supporting Role</p>
 
-                <span className="button" aria-disabled="true">
-                  Profile
-                </span>
+                <span className="team-profile-button" aria-disabled="true"><span className="team-profile-label">Profile</span></span>
               </div>
             </Card>
           </div>
@@ -94,7 +92,7 @@ export default function Team() {
                 <p className="team-role">Growth &amp; Marketing Strategist</p>
                 <p className="team-role">Growth, Marketing &amp; Communications Lead</p>
 
-                <Link href="/team/jesse-mathias" className="button primary">
+                <Link href="/team/jesse-mathias" className="team-profile-button">
                     <span className="team-profile-label">Profile</span>
                   </Link>
               </div>
@@ -116,7 +114,7 @@ export default function Team() {
                 <p className="team-role">Technology &amp; Digital Solution Professional</p>
                 <p className="team-role">Partnership Lead</p>
 
-                <Link href="/team/andrew-arikpo" className="button primary">
+                <Link href="/team/andrew-arikpo" className="team-profile-button">
                     <span className="team-profile-label">Profile</span>
                   </Link>
               </div>
@@ -138,7 +136,7 @@ export default function Team() {
                 <p className="team-role">Business &amp; Operations Professional</p>
                 <p className="team-role">Head of Business Operations</p>
 
-                <Link href="/team/rachel-akong" className="button primary">
+                <Link href="/team/rachel-akong" className="team-profile-button">
                     <span className="team-profile-label">Profile</span>
                   </Link>
               </div>
