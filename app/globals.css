@@ -12160,3 +12160,20 @@ select,
     line-height: 1.02;
   }
 }
+
+
+
+/* Central principle mark now uses the production shield asset. */
+.about-rule-shield {
+  display: block;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .about-rule-shield {
+    width: 46px;
+    height: 46px;
+  }
+}
