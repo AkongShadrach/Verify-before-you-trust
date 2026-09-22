@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/ui";
 
@@ -76,9 +77,15 @@ export default function About() {
           </div>
 
           <div className="about-trust-architecture" aria-label="Verify Before You Trust security approach">
-            <div className="about-shield">
-              <span>✓</span>
-              <small>TRUST<br />THROUGH<br />VERIFICATION</small>
+            <div className="about-brand-lockup">
+              <Image
+                src="/logo-v3.png"
+                alt="VERIFY BEFORE YOU TRUST"
+                width={440}
+                height={142}
+                className="about-brand-logo"
+              />
+              <span>TRUST THROUGH VERIFICATION</span>
             </div>
             <div className="about-orbit about-orbit-one" />
             <div className="about-orbit about-orbit-two" />
