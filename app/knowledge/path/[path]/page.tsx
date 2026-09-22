@@ -108,6 +108,11 @@ export default function KnowledgePath() {
     return counts;
   }, [articles, areas]);
 
+  const visibleSecurityAreas = MASTER_SECURITY_AREAS.filter(
+    (area) =>
+      pathKey === "business" || area !== "Business & Organization Security",
+  );
+
   return (
     <main>
       <Hero eyebrow={copy.eyebrow} title={copy.title}>
@@ -177,7 +182,7 @@ export default function KnowledgePath() {
             All areas
           </button>
 
-          {MASTER_SECURITY_AREAS.map((area) => (
+          {visibleSecurityAreas.map((area) => (
             <button
               type="button"
               key={area}
@@ -206,7 +211,6 @@ export default function KnowledgePath() {
                 {pathKey === "business" && article.knowledge_path === "business" && (
                   <small className="knowledge-business-badge">BUSINESS-SPECIFIC</small>
                 )}
-                <small>Open lesson →</small>
               </Card>
             ))}
           </div>
