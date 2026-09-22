@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { Hero, Card } from "@/components/ui";
 import SiteSearch from "@/components/SiteSearch";
 import { createClient } from "@/lib/browser-client";
