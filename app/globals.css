@@ -7897,11 +7897,11 @@ select,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 220px;
-  height: 78px;
-  min-height: 78px;
+  width: 118px;
+  height: 64px;
+  min-height: 64px;
   margin: 0;
-  padding: 0 28px;
+  padding: 0 18px;
   border: 1px solid rgba(11,61,92,.14);
   border-radius: 999px;
   background: rgba(255,255,255,.96);
@@ -7983,12 +7983,12 @@ select,
   }
 
   .team-profile-button {
-    width: 220px;
-    height: 78px;
-    min-height: 78px;
+    width: 108px;
+    height: 56px;
+    min-height: 56px;
     border-radius: 999px;
-    padding: 0 24px;
-    font-size: 1rem;
+    padding: 0 16px;
+    font-size: .95rem;
   }
 
   .team-profile-button .team-profile-label {
