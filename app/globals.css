@@ -9975,3 +9975,141 @@ select,
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE — DEEP AQUA / BLUE-GREEN DIGITAL CANVAS
+   Replace the pale blog-like surface with a richer,
+   dimensional brand environment while preserving
+   readable navy/gold hero typography.
+========================================================= */
+
+.homepage-main {
+  background:
+    radial-gradient(ellipse at 4% 8%, rgba(18,97,141,.34), transparent 30%),
+    radial-gradient(ellipse at 96% 17%, rgba(244,180,0,.22), transparent 27%),
+    radial-gradient(ellipse at 55% 36%, rgba(42,157,157,.22), transparent 34%),
+    radial-gradient(ellipse at 12% 72%, rgba(18,97,141,.22), transparent 31%),
+    radial-gradient(ellipse at 88% 84%, rgba(244,180,0,.13), transparent 30%),
+    linear-gradient(135deg, #c5dfe5 0%, #b4d4dc 28%, #c9dfe0 55%, #d8e4d9 78%, #c1d8df 100%);
+  background-size: 145% 145%;
+  animation: homepageDeepCanvas 20s ease-in-out infinite alternate;
+}
+
+.homepage-main::before {
+  background:
+    linear-gradient(118deg, transparent 0 12%, rgba(11,61,92,.055) 12.1%, transparent 12.35% 100%),
+    linear-gradient(68deg, transparent 0 81%, rgba(244,180,0,.08) 81.1%, transparent 81.4% 100%),
+    radial-gradient(circle at 17% 22%, rgba(255,255,255,.34) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 15%, rgba(244,180,0,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 61%, rgba(18,97,141,.28) 0 2px, transparent 3px);
+  opacity: .95;
+}
+
+.homepage-main::after {
+  border-color: rgba(11,61,92,.16);
+  box-shadow:
+    0 0 0 70px rgba(18,97,141,.025),
+    0 0 0 140px rgba(244,180,0,.025);
+}
+
+.homepage-hero {
+  isolation: isolate;
+}
+
+.homepage-hero::before {
+  background:
+    radial-gradient(ellipse at 8% 30%, rgba(18,97,141,.22), transparent 34%),
+    radial-gradient(ellipse at 92% 65%, rgba(244,180,0,.18), transparent 31%),
+    radial-gradient(ellipse at 48% 5%, rgba(255,255,255,.26), transparent 38%);
+}
+
+.homepage-hero .panel {
+  background:
+    linear-gradient(145deg, rgba(246,252,253,.92), rgba(221,238,241,.82));
+  border-color: rgba(11,61,92,.18);
+  box-shadow:
+    0 30px 80px rgba(7,45,64,.18),
+    0 0 0 1px rgba(244,180,0,.07);
+}
+
+.homepage-hero .action {
+  background:
+    linear-gradient(135deg, rgba(245,252,253,.91), rgba(213,233,237,.88));
+  border-color: rgba(11,61,92,.16);
+  box-shadow:
+    0 8px 22px rgba(7,45,64,.09),
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+.homepage-hero .action:hover {
+  background:
+    linear-gradient(135deg, rgba(255,250,235,.98), rgba(225,239,241,.96));
+  border-color: rgba(199,135,0,.52);
+}
+
+.homepage-hero .action:nth-child(4) {
+  background:
+    linear-gradient(135deg, rgba(255,244,211,.94), rgba(219,235,237,.90));
+  border-color: rgba(199,135,0,.44);
+}
+
+.homepage-mission-section {
+  background:
+    radial-gradient(ellipse at 7% 20%, rgba(18,97,141,.23), transparent 30%),
+    radial-gradient(ellipse at 93% 28%, rgba(244,180,0,.18), transparent 28%),
+    radial-gradient(ellipse at 50% 92%, rgba(21,143,156,.18), transparent 36%),
+    linear-gradient(160deg, #b9d5dc 0%, #aacbd3 42%, #c1d9d9 72%, #a9cbd3 100%);
+}
+
+.homepage-mission-copy {
+  background:
+    linear-gradient(145deg, rgba(245,251,251,.78), rgba(218,235,238,.62));
+  border-color: rgba(11,61,92,.16);
+  box-shadow:
+    0 28px 70px rgba(7,45,64,.12),
+    inset 0 1px 0 rgba(255,255,255,.72);
+}
+
+@keyframes homepageDeepCanvas {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 48% 38%;
+  }
+  100% {
+    background-position: 100% 72%;
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-main {
+    background:
+      radial-gradient(ellipse at 5% 7%, rgba(18,97,141,.32), transparent 34%),
+      radial-gradient(ellipse at 97% 19%, rgba(244,180,0,.20), transparent 31%),
+      radial-gradient(ellipse at 50% 42%, rgba(42,157,157,.20), transparent 40%),
+      radial-gradient(ellipse at 8% 78%, rgba(18,97,141,.20), transparent 34%),
+      linear-gradient(145deg, #c4dfe5 0%, #b3d3db 34%, #c9dedf 68%, #b9d4dc 100%);
+    background-size: 165% 165%;
+  }
+
+  .homepage-hero::before {
+    background:
+      radial-gradient(ellipse at 5% 30%, rgba(18,97,141,.23), transparent 37%),
+      radial-gradient(ellipse at 97% 66%, rgba(244,180,0,.18), transparent 35%);
+  }
+
+  .homepage-mission-section {
+    background:
+      radial-gradient(ellipse at 5% 18%, rgba(18,97,141,.22), transparent 34%),
+      radial-gradient(ellipse at 96% 38%, rgba(244,180,0,.17), transparent 32%),
+      linear-gradient(160deg, #b8d4db 0%, #a9cad2 48%, #bed8d9 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-main {
+    animation: none !important;
+  }
+}
