@@ -7905,24 +7905,23 @@ select,
   height: 64px;
   min-height: 64px;
   padding: 0;
-  border: 1px solid rgba(255,255,255,.55);
+  border: 1px solid var(--blue);
   border-radius: 50%;
-  background: rgba(255,255,255,.72);
-  color: #0a66c2;
+  background: var(--blue);
+  color: #fff;
   box-shadow:
-    0 10px 24px rgba(11,61,92,.10),
-    inset 0 1px 0 rgba(255,255,255,.9);
+    0 10px 24px rgba(11,61,92,.18),
+    0 0 0 5px rgba(11,61,92,.07);
   line-height: 1;
-  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
 
 .team-linkedin:hover {
   transform: translateY(-2px);
-  border-color: rgba(10,102,194,.45);
-  background: rgba(243,248,252,.95);
+  background: var(--blue2);
   box-shadow:
-    0 14px 28px rgba(11,61,92,.14),
-    0 0 0 4px rgba(10,102,194,.06);
+    0 14px 28px rgba(11,61,92,.22),
+    0 0 0 5px rgba(18,97,141,.10);
 }
 
 .team-linkedin:focus-visible {
@@ -7960,7 +7959,7 @@ select,
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #0a66c2;
+  background: var(--blue);
   color: #fff;
   font-size: 21px;
   font-weight: 900;
