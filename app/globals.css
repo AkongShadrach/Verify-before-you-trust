@@ -7893,7 +7893,7 @@ select,
   margin-top: 8px;
 }
 
-.team-card-actions .button {
+.team-profile-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7913,7 +7913,7 @@ select,
   line-height: 1;
 }
 
-.team-card-actions .button .team-profile-label {
+.team-profile-button .team-profile-label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7926,7 +7926,7 @@ select,
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
 }
 
-.team-card-actions .button:hover {
+.team-profile-button:hover {
   transform: translateY(-2px);
   border-color: rgba(11,61,92,.24);
   background: rgba(255,255,255,.98);
@@ -7935,7 +7935,7 @@ select,
     0 0 0 5px rgba(18,97,141,.07);
 }
 
-.team-card-actions .button:hover .team-profile-label {
+.team-profile-button:hover .team-profile-label {
   background: var(--blue2);
 }
 .team-linkedin {
@@ -7976,7 +7976,7 @@ select,
     gap: 8px;
   }
 
-  .team-card-actions .button {
+  .team-profile-button {
     width: 108px;
     height: 56px;
     min-height: 56px;
@@ -7984,7 +7984,7 @@ select,
     font-size: .9rem;
   }
 
-  .team-card-actions .button .team-profile-label {
+  .team-profile-button .team-profile-label {
     min-width: 76px;
     min-height: 36px;
     padding: 0 10px;
