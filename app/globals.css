@@ -10782,3 +10782,33 @@ select,
     letter-spacing: -0.06em !important;
   }
 }
+
+
+/* =========================================================
+   TYPEWRITER — FIXED HERO SPACE
+   The animation can write/delete independently without
+   moving the lead, buttons, principle, or sections below.
+========================================================= */
+
+.typewriter-hero-title {
+  min-height: 4.15em;
+  margin-bottom: 22px;
+}
+
+.typewriter-hero-title .typewriter-line {
+  display: inline;
+}
+
+/* Mobile: the long first line wraps across three visual
+   lines on the narrow layout, so reserve that space. */
+@media (max-width: 600px) {
+  .typewriter-hero-title {
+    min-height: 5.05em;
+  }
+}
+
+@media (max-width: 390px) {
+  .typewriter-hero-title {
+    min-height: 5.15em;
+  }
+}
