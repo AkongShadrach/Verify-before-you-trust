@@ -9647,3 +9647,331 @@ select,
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE ATMOSPHERE — PROFESSIONAL DIGITAL AURORA
+   Stronger visual depth inspired by the partnership,
+   sponsorship and contact sections.
+========================================================= */
+
+.homepage-main {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 7% 9%, rgba(18,97,141,.16), transparent 25%),
+    radial-gradient(ellipse at 94% 18%, rgba(244,180,0,.15), transparent 23%),
+    radial-gradient(ellipse at 52% 42%, rgba(22,145,157,.10), transparent 32%),
+    radial-gradient(ellipse at 14% 76%, rgba(244,180,0,.09), transparent 25%),
+    linear-gradient(145deg, #f8fafb 0%, #edf5f7 34%, #e3eff2 66%, #d8e8ed 100%);
+  background-size: 135% 135%;
+  animation: homepageAurora 18s ease-in-out infinite alternate;
+}
+
+.homepage-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 11% 17%, rgba(255,255,255,.78) 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 12%, rgba(244,180,0,.30) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 54%, rgba(18,97,141,.24) 0 1.5px, transparent 2.5px),
+    linear-gradient(116deg, transparent 0 17%, rgba(18,97,141,.045) 17.1%, transparent 17.35% 100%),
+    linear-gradient(68deg, transparent 0 78%, rgba(244,180,0,.05) 78.1%, transparent 78.35% 100%);
+  opacity: .9;
+}
+
+.homepage-main::after {
+  content: "";
+  position: absolute;
+  width: 760px;
+  height: 760px;
+  left: -470px;
+  top: 320px;
+  border: 1px solid rgba(18,97,141,.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 65px rgba(18,97,141,.018),
+    0 0 0 130px rgba(244,180,0,.022);
+  transform: rotate(-16deg);
+  pointer-events: none;
+  animation: homepageOrbit 22s linear infinite;
+}
+
+.homepage-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.homepage-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 17% 39%, rgba(18,97,141,.15), transparent 31%),
+    radial-gradient(ellipse at 87% 67%, rgba(244,180,0,.13), transparent 29%),
+    radial-gradient(ellipse at 56% 10%, rgba(255,255,255,.55), transparent 36%);
+  animation: homepageHeroAurora 12s ease-in-out infinite alternate;
+}
+
+.homepage-hero .panel {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.96), rgba(246,251,252,.91));
+  border: 1px solid rgba(11,61,92,.13);
+  box-shadow:
+    0 30px 80px rgba(7,45,64,.13),
+    0 0 0 1px rgba(244,180,0,.045);
+  backdrop-filter: blur(14px);
+}
+
+.homepage-hero .panel::before {
+  width: 330px;
+  height: 330px;
+  right: -165px;
+  top: -165px;
+  background:
+    radial-gradient(circle,
+      rgba(244,180,0,.19) 0%,
+      rgba(244,180,0,.075) 30%,
+      transparent 70%);
+  animation: homepagePanelGlow 8s ease-in-out infinite alternate;
+}
+
+.homepage-hero .panel::after {
+  content: "";
+  position: absolute;
+  left: -110px;
+  bottom: -150px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(18,97,141,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px rgba(18,97,141,.018);
+  pointer-events: none;
+}
+
+.homepage-hero .action {
+  border-color: rgba(11,61,92,.12);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.94), rgba(239,247,249,.92));
+  box-shadow:
+    0 7px 20px rgba(11,61,92,.055),
+    inset 0 1px 0 rgba(255,255,255,.85);
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    background .22s ease;
+}
+
+.homepage-hero .action::before {
+  background:
+    linear-gradient(
+      110deg,
+      transparent 0%,
+      rgba(244,180,0,.10) 43%,
+      rgba(255,255,255,.55) 50%,
+      transparent 62%
+    );
+}
+
+.homepage-hero .action:hover {
+  border-color: rgba(199,135,0,.48);
+  background:
+    linear-gradient(135deg, rgba(255,252,242,.98), rgba(241,248,250,.97));
+  box-shadow:
+    0 12px 28px rgba(11,61,92,.10),
+    0 0 0 1px rgba(244,180,0,.06);
+  transform: translateY(-3px);
+}
+
+.homepage-hero .action:nth-child(1),
+.homepage-hero .action:nth-child(3) {
+  background:
+    linear-gradient(135deg, rgba(238,247,250,.98), rgba(255,255,255,.94));
+}
+
+.homepage-hero .action:nth-child(4) {
+  border-color: rgba(199,135,0,.38);
+  background:
+    linear-gradient(135deg, rgba(255,249,232,.98), rgba(248,252,253,.96));
+  box-shadow:
+    0 8px 22px rgba(199,135,0,.07),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.homepage-hero .action:nth-child(5),
+.homepage-hero .action:nth-child(6) {
+  background:
+    linear-gradient(135deg, rgba(237,247,250,.98), rgba(248,251,252,.96));
+}
+
+.homepage-hero .action:nth-child(7) {
+  background:
+    linear-gradient(135deg, rgba(255,249,231,.98), rgba(247,250,251,.96));
+}
+
+.homepage-hero .action:nth-child(10) {
+  background:
+    linear-gradient(135deg, rgba(240,247,250,.98), rgba(250,252,252,.96));
+}
+
+.homepage-mission-section {
+  position: relative;
+  overflow: hidden;
+  max-width: none;
+  padding: 92px max(24px, calc((100vw - 1240px) / 2)) 104px;
+  background:
+    radial-gradient(ellipse at 10% 22%, rgba(18,97,141,.13), transparent 27%),
+    radial-gradient(ellipse at 91% 28%, rgba(244,180,0,.13), transparent 26%),
+    radial-gradient(ellipse at 54% 92%, rgba(19,130,145,.11), transparent 34%),
+    linear-gradient(180deg, rgba(221,235,239,.92), rgba(207,225,231,.98));
+}
+
+.homepage-mission-section::before {
+  width: 760px;
+  height: 760px;
+  right: -410px;
+  top: -250px;
+  border-color: rgba(244,180,0,.22);
+  box-shadow:
+    0 0 0 75px rgba(244,180,0,.024),
+    0 0 0 150px rgba(18,97,141,.024);
+  animation: homepageMissionOrbit 24s linear infinite;
+}
+
+.homepage-mission-section::after {
+  height: 190px;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(7,52,63,.12) 100%
+    );
+}
+
+.homepage-mission-copy {
+  border: 1px solid rgba(11,61,92,.12);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.73), rgba(244,250,251,.56));
+  box-shadow:
+    0 28px 70px rgba(11,61,92,.09),
+    inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes homepageAurora {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 58% 36%;
+  }
+  100% {
+    background-position: 100% 75%;
+  }
+}
+
+@keyframes homepageHeroAurora {
+  from {
+    transform: translate3d(-12px,0,0) scale(1);
+    opacity: .72;
+  }
+  to {
+    transform: translate3d(18px,-10px,0) scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes homepageOrbit {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(344deg);
+  }
+}
+
+@keyframes homepagePanelGlow {
+  from {
+    transform: translate3d(0,0,0) scale(.88);
+    opacity: .55;
+  }
+  to {
+    transform: translate3d(-20px,20px,0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-main {
+    background:
+      radial-gradient(ellipse at 8% 8%, rgba(18,97,141,.18), transparent 29%),
+      radial-gradient(ellipse at 94% 21%, rgba(244,180,0,.16), transparent 28%),
+      radial-gradient(ellipse at 50% 48%, rgba(21,143,156,.10), transparent 38%),
+      linear-gradient(145deg, #f8fafb 0%, #edf5f7 38%, #e0edf1 72%, #d5e6eb 100%);
+    background-size: 150% 150%;
+  }
+
+  .homepage-main::before {
+    opacity: .78;
+    background:
+      radial-gradient(circle at 9% 16%, rgba(255,255,255,.75) 0 1px, transparent 2px),
+      radial-gradient(circle at 83% 25%, rgba(244,180,0,.28) 0 1.5px, transparent 2.5px),
+      linear-gradient(118deg, transparent 0 22%, rgba(18,97,141,.045) 22.1%, transparent 22.4% 100%);
+  }
+
+  .homepage-main::after {
+    width: 520px;
+    height: 520px;
+    left: -350px;
+    top: 520px;
+  }
+
+  .homepage-hero::before {
+    background:
+      radial-gradient(ellipse at 10% 34%, rgba(18,97,141,.17), transparent 34%),
+      radial-gradient(ellipse at 92% 70%, rgba(244,180,0,.14), transparent 32%),
+      linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%);
+  }
+
+  .homepage-hero .panel {
+    box-shadow:
+      0 22px 58px rgba(7,45,64,.12),
+      0 0 0 1px rgba(244,180,0,.045);
+  }
+
+  .homepage-mission-section {
+    padding: 70px 20px 82px;
+    background:
+      radial-gradient(ellipse at 8% 18%, rgba(18,97,141,.14), transparent 31%),
+      radial-gradient(ellipse at 94% 34%, rgba(244,180,0,.13), transparent 30%),
+      linear-gradient(180deg, #e0edf1 0%, #d3e4e9 100%);
+  }
+
+  .homepage-mission-copy {
+    border-radius: 26px;
+    box-shadow:
+      0 22px 55px rgba(11,61,92,.085),
+      inset 0 1px 0 rgba(255,255,255,.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-main,
+  .homepage-main::after,
+  .homepage-hero::before,
+  .homepage-hero .panel::before,
+  .homepage-mission-section::before {
+    animation: none !important;
+  }
+}
