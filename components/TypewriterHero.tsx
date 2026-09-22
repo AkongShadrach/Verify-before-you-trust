@@ -68,11 +68,11 @@ export default function TypewriterHero() {
 
   return (
     <h1 aria-label={lines.join(" ")}>
-      <span>{visibleLines[0]}</span>
+      <span style={{ color: "#12618d" }}>{visibleLines[0]}</span>
       <br />
-      <span>{visibleLines[1]}</span>
+      <span style={{ color: "#f4b400" }}>{visibleLines[1]}</span>
       <br />
-      <span>{visibleLines[2]}</span>
+      <span style={{ color: "#f4b400" }}>{visibleLines[2]}</span>
     </h1>
   );
 }
