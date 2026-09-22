@@ -4,7 +4,7 @@ import TeamScrollReveal from "@/components/TeamScrollReveal";
 
 export default function Team() {
   return (
-    <main>
+    <main className="team-page">
       <Hero
         eyebrow="MEET OUR TEAM"
         title="The people behind VERIFY BEFORE YOU TRUST."
@@ -13,8 +13,8 @@ export default function Team() {
         technology and human-centred security education.
       </Hero>
 
-      <section className="section">
-        <div className="section-heading">
+      <section className="section team-intro-section">
+        <div className="section-heading team-intro-heading">
           <small>01 · OUR TEAM</small>
           <h2>People building a safer digital culture.</h2>
           <p>
@@ -148,7 +148,7 @@ export default function Team() {
         </TeamScrollReveal>
       </section>
 
-      <section className="section">
+      <section className="section team-mission-section">
         <div className="result team-mission">
           <small className="gold-label">02 · OUR APPROACH</small>
 
