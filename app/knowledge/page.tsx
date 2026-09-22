@@ -86,7 +86,7 @@ export default function Knowledge() {
 
       <section className="section narrow">
         <div className="callout">
-          <strong>Learn → Understand → Practice → Verify → Act</strong>
+          <strong>Learn → Practice → Verify → Assess → Improve → Reassess</strong>
 
           <p>
             The Knowledge Center is designed to work with the rest of VERIFY
