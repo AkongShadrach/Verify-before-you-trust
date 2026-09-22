@@ -52,9 +52,9 @@ const organizationSchema = {
 
 export default function Home() {
   return (
-    <main>
+    <main className="homepage-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-      <section className="hero">
+      <section className="hero homepage-hero">
         <div>
           <div className="eyebrow">CYBERSECURITY AWARENESS • GUIDANCE • RESPONSE</div>
           <TypewriterHero />
@@ -69,8 +69,8 @@ export default function Home() {
         </div>
       </section>
       <div className="trust">Practical · Beginner-friendly · Nigeria + Africa aware · Safety-first · Human escalation</div>
-      <section className="section">
-        <div className="section-intro" style={{maxWidth:"900px",marginInline:"auto",textAlign:"center",display:"block"}}>
+      <section className="section homepage-mission-section">
+        <div className="section-intro homepage-mission-copy" style={{maxWidth:"900px",marginInline:"auto",textAlign:"center",display:"block"}}>
           <div className="eyebrow">WHY THIS MATTERS</div>
           <h2>Cybersecurity should be for everyone.</h2>
           <p style={{fontSize:"1.15rem",lineHeight:1.8,marginTop:"1.25rem"}}>
