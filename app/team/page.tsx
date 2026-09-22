@@ -40,7 +40,7 @@ export default function Team() {
 
                 <div className="team-card-actions">
                   <Link href="/team/shadrach-akong" className="button primary">
-                    Profile
+                    <span className="team-profile-label">Profile</span>
                   </Link>
                   <a
                     href="https://linkedin.com/in/shadrachakong"
@@ -95,8 +95,8 @@ export default function Team() {
                 <p className="team-role">Growth, Marketing &amp; Communications Lead</p>
 
                 <Link href="/team/jesse-mathias" className="button primary">
-                  Profile
-                </Link>
+                    <span className="team-profile-label">Profile</span>
+                  </Link>
               </div>
             </Card>
           </div>
@@ -117,8 +117,8 @@ export default function Team() {
                 <p className="team-role">Partnership Lead</p>
 
                 <Link href="/team/andrew-arikpo" className="button primary">
-                  Profile
-                </Link>
+                    <span className="team-profile-label">Profile</span>
+                  </Link>
               </div>
             </Card>
           </div>
@@ -139,8 +139,8 @@ export default function Team() {
                 <p className="team-role">Head of Business Operations</p>
 
                 <Link href="/team/rachel-akong" className="button primary">
-                  Profile
-                </Link>
+                    <span className="team-profile-label">Profile</span>
+                  </Link>
               </div>
             </Card>
           </div>
