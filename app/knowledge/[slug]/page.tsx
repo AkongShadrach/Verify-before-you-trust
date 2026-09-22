@@ -661,7 +661,7 @@ export default async function KnowledgeArticle({ params }: Props) {
       <section className="section narrow knowledge-article-header">
         <Link
           href="/knowledge"
-          className="knowledge-back-link"
+          className="button secondary knowledge-back-link"
         >
           ← Back to Knowledge Center
         </Link>
@@ -793,7 +793,7 @@ export default async function KnowledgeArticle({ params }: Props) {
           <p>
             <Link
               href="/consultancy"
-              className="knowledge-consultancy-link"
+              className="button primary knowledge-consultancy-link"
             >
               Use the consultancy form →
             </Link>
@@ -814,11 +814,11 @@ export default async function KnowledgeArticle({ params }: Props) {
         </div>
 
         <div className="knowledge-continue">
-          <Link href="/learn">
+          <Link href="/learn" className="button secondary">
             ← Continue learning
           </Link>
 
-          <Link href="/knowledge">
+          <Link href="/knowledge" className="button primary">
             Browse Knowledge Center →
           </Link>
         </div>
