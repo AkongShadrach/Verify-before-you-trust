@@ -9333,3 +9333,19 @@ select,
     height: 4px;
   }
 }
+
+
+/* HOMEPAGE HERO — looping typewriter */
+.typewriter-gold { color: #c98a00; }
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: .08em;
+  color: #c98a00;
+  font-size: .78em;
+  animation: typewriter-blink .8s steps(1,end) infinite;
+  vertical-align: .08em;
+}
+@keyframes typewriter-blink {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
