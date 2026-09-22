@@ -203,6 +203,25 @@ export default function KnowledgePath() {
             : `${filteredArticles.length} published lesson${filteredArticles.length === 1 ? "" : "s"} in ${selectedArea}.`}
         </small>
 
+        {pathKey === "business" && selectedArea === "All areas" && (
+          <article className="card knowledge-business-feature-card">
+            <div className="knowledge-path-number">01</div>
+            <div className="knowledge-path-eyebrow">BUSINESS SECURITY CENTER</div>
+            <h3>Business Security Essentials</h3>
+            <p>
+              Make security part of how your business operates. Get practical
+              guidance on accounts, access, payments, information, devices,
+              recovery and incident response.
+            </p>
+            <small>
+              Practical business security guidance for teams, freelancers,
+              organizations and growing businesses.
+            </small>
+            <Link className="card-link" href="/business">
+              Open →
+            </Link>
+          </article>
+        )}
         {!loading && filteredArticles.length > 0 && (
           <div className="grid" style={{ marginTop: "1rem" }}>
             {filteredArticles.map((article) => (
