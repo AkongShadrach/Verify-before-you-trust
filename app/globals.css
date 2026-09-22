@@ -10658,3 +10658,98 @@ select,
   border-color: rgba(255,255,255,.72);
   box-shadow: 0 12px 28px rgba(0,0,0,.16);
 }
+
+
+/* =========================================================
+   WHY THIS MATTERS — BLACK-FRAME FEATURE CARD
+   Matches the approved mobile reference direction.
+========================================================= */
+
+.homepage-mission-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 22%, rgba(18,124,165,.30), transparent 32%),
+    radial-gradient(circle at 92% 34%, rgba(244,180,0,.18), transparent 28%),
+    linear-gradient(135deg, #063951 0%, #0b4663 48%, #123d4d 100%);
+}
+
+.homepage-mission-copy {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #111820 !important;
+  border-radius: 38px !important;
+  background:
+    radial-gradient(circle at 92% 7%, rgba(244,180,0,.17), transparent 25%),
+    linear-gradient(145deg, #eef8ff 0%, #fdfdfb 55%, #fff3cf 100%) !important;
+  box-shadow:
+    0 34px 90px rgba(2,24,36,.28),
+    0 0 0 1px rgba(255,255,255,.25),
+    inset 0 1px 0 rgba(255,255,255,.85);
+  backdrop-filter: blur(12px);
+}
+
+.homepage-mission-copy::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -190px;
+  top: -190px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244,180,0,.13),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.homepage-mission-copy .eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #bd8100;
+}
+
+.homepage-mission-copy h2,
+.homepage-mission-copy p {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage-mission-copy h2 {
+  color: #101b28;
+}
+
+.homepage-mission-copy p {
+  color: #687887;
+}
+
+@media (max-width: 600px) {
+  .homepage-mission-section {
+    padding: 70px 38px 82px !important;
+    background:
+      radial-gradient(circle at 3% 20%, rgba(18,124,165,.34), transparent 36%),
+      radial-gradient(circle at 98% 38%, rgba(244,180,0,.17), transparent 32%),
+      linear-gradient(135deg, #063951 0%, #0b4663 52%, #123d4d 100%);
+  }
+
+  .homepage-mission-copy {
+    border-width: 3px !important;
+    border-radius: 34px !important;
+    padding: 34px 22px 40px !important;
+    box-shadow:
+      0 30px 72px rgba(2,24,36,.30),
+      0 0 0 1px rgba(255,255,255,.22),
+      inset 0 1px 0 rgba(255,255,255,.85);
+  }
+
+  .homepage-mission-copy h2 {
+    font-size: clamp(2.75rem, 12vw, 4.5rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  .homepage-mission-copy p {
+    font-size: 1.08rem !important;
+    line-height: 1.72 !important;
+  }
+}
