@@ -10623,3 +10623,38 @@ select,
     animation: none !important;
   }
 }
+
+
+/* Final contrast pass for the dark reference-style hero. */
+.homepage-hero .eyebrow {
+  color: #f4b400;
+  text-shadow: 0 1px 14px rgba(0,0,0,.16);
+}
+
+.homepage-hero .lead {
+  color: #dbe7ee;
+  text-shadow: 0 1px 12px rgba(0,0,0,.12);
+}
+
+.homepage-hero .principle {
+  color: #f7fbff;
+  letter-spacing: .14em;
+}
+
+.homepage-hero .actions .button.primary {
+  background: #0b5d82;
+  border-color: rgba(255,255,255,.10);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+}
+
+.homepage-hero .actions .button.primary:hover {
+  background: #0d719d;
+}
+
+.homepage-hero .actions .button.secondary {
+  background: rgba(255,255,255,.96);
+  color: #17212b;
+  border-color: rgba(255,255,255,.72);
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+}
