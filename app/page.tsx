@@ -70,11 +70,15 @@ export default function Home() {
       </section>
       <div className="trust">Practical · Beginner-friendly · Nigeria + Africa aware · Safety-first · Human escalation</div>
       <section className="section">
-        <div className="card" style={{borderTop:"4px solid #0b4f71",background:"#f8fbfc"}}>
-          <div style={{display:"flex",alignItems:"flex-start",gap:"1rem",flexWrap:"wrap"}}>
-            <div style={{width:"3.5rem",height:"3.5rem",display:"flex",alignItems:"center",justifyContent:"center",borderRadius:"0.8rem",background:"#eef7f8",color:"#0b4f71",flexShrink:0}}><LockKeyhole size={29} strokeWidth={1.8} aria-hidden="true"/></div>
-            <div style={{flex:1,minWidth:"240px"}}><div className="eyebrow">PROTECT WHAT MATTERS</div><h2 style={{marginTop:"0.35rem"}}>Secure Your Accounts</h2><p>Protect your banking, social media, email, crypto/Web3, password manager and cloud-storage accounts with practical, step-by-step guidance.</p><div className="actions"><Link className="button primary" href="/secure-accounts">SECURE MY ACCOUNTS →</Link></div></div>
-          </div>
+        <div className="section-intro" style={{maxWidth:"900px",marginInline:"auto",textAlign:"center",display:"block"}}>
+          <div className="eyebrow">WHY THIS MATTERS</div>
+          <h2>Cybersecurity should be for everyone.</h2>
+          <p style={{fontSize:"1.15rem",lineHeight:1.8,marginTop:"1.25rem"}}>
+            As more of everyday life moves online, staying safe can no longer be left to cybersecurity professionals alone. Many modern attacks do not need to break sophisticated systems — they exploit ordinary human decisions: a rushed click, a trusted-looking message, a shared code, a fake payment request or information given to the wrong person.
+          </p>
+          <p style={{fontSize:"1.15rem",lineHeight:1.8,marginTop:"1rem"}}>
+            We believe cybersecurity should be simple enough for everyone to understand and practical enough for everyone to use. <strong>VERIFY BEFORE YOU TRUST</strong> exists to help everyday people recognize risks, make safer decisions and know what to do when something goes wrong.
+          </p>
         </div>
       </section>
       <div className="homepage-closing-zone">
