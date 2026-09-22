@@ -321,16 +321,6 @@ export default function SecurityHubSettingsAccount() {
       );
     }
 
-    const { error: signInError } =
-      await supabase.auth.signInWithPassword({
-        email: user.email,
-        password: currentPassword,
-      });
-
-    if (signInError) {
-      throw new Error("Current password is incorrect.");
-    }
-
     const hasAal2 = await beginAal2StepUp("password");
     if (!hasAal2) return;
 
