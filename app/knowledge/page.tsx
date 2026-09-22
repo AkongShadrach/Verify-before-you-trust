@@ -69,7 +69,12 @@ export default function Knowledge() {
 
         <div className="grid">
           {knowledgePaths.map((path) => (
-            <Card key={path.number} title={path.title} href={path.href}>
+            <Card
+              key={path.number}
+              title={path.title}
+              href={path.href}
+              className="knowledge-path-card"
+            >
               <div className="knowledge-path-number">{path.number}</div>
               <div className="knowledge-path-eyebrow">{path.eyebrow}</div>
               <p>{path.description}</p>
