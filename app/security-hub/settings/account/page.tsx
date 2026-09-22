@@ -539,7 +539,7 @@ export default function SecurityHubSettingsAccount() {
   {renderNotice("appearance")}<div className="actions">
     <button
       className="button primary"
-      onClick={savePreferences}
+      onClick={() => savePreferences("appearance")}
       disabled={busy === "preferences"}
       type="button"
     >
