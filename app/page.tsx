@@ -4,19 +4,15 @@ import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
 import TypewriterHero from "@/components/TypewriterHero";
-import { BookOpen, Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
+import { Building2, Compass, FileWarning, Link2, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
   { icon: MessageCircleWarning, title: "Suspicious message", href: "/analyzer" },
   { icon: Siren, title: "Something happened", href: "/emergency" },
   { icon: Link2, title: "Verify a link", href: "/link-checker" },
-  { icon: ShieldCheck, title: "Check my security", href: "/assessment" },
-  { icon: ShieldCheck, title: "Test my security", href: "/simulations" },
+  { icon: ShieldCheck, title: "Verify this", href: "/verify" },
   { icon: WalletCards, title: "Crypto problem", href: "/crypto/troubleshooting" },
   { icon: Building2, title: "Protect my business", href: "/business" },
-  { icon: LockKeyhole, title: "Protect my accounts", href: "/secure-accounts" },
-  { icon: BookOpen, title: "Knowledge Center", href: "/knowledge" },
-  { icon: Compass, title: "I don't know where to start", href: "/verify" },
   { icon: UserRoundCheck, title: "Need professional help", href: "/consultancy" },
   { icon: FileWarning, title: "Report an incident", href: "/incidents/submit", danger: true },
 ];
@@ -84,7 +80,7 @@ export default function Home() {
       <section className="section">
         <div className="card" style={{borderTop:"4px solid #0b4f71",background:"#f8fbfc"}}>
           <div style={{display:"flex",alignItems:"flex-start",gap:"1rem",flexWrap:"wrap"}}>
-            <div style={{width:"3.5rem",height:"3.5rem",display:"flex",alignItems:"center",justifyContent:"center",borderRadius:"0.8rem",background:"#eef7f8",color:"#0b4f71",flexShrink:0}}><LockKeyhole size={29} strokeWidth={1.8} aria-hidden="true"/></div>
+            <div style={{width:"3.5rem",height:"3.5rem",display:"flex",alignItems:"center",justifyContent:"center",borderRadius:"0.8rem",background:"#eef7f8",color:"#0b4f71",flexShrink:0}}><ShieldCheck size={29} strokeWidth={1.8} aria-hidden="true"/></div>
             <div style={{flex:1,minWidth:"240px"}}><div className="eyebrow">PROTECT WHAT MATTERS</div><h2 style={{marginTop:"0.35rem"}}>Secure Your Accounts</h2><p>Protect your banking, social media, email, crypto/Web3, password manager and cloud-storage accounts with practical, step-by-step guidance.</p><div className="actions"><Link className="button primary" href="/secure-accounts">SECURE MY ACCOUNTS →</Link></div></div>
           </div>
         </div>
