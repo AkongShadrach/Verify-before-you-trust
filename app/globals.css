@@ -10113,3 +10113,126 @@ select,
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE "WHAT HAPPENED?" CARDS — DYNAMIC BRAND PALETTE
+   Subtle individual surfaces instead of one uniform white
+   list. Colors stay within the blue / teal / gold system.
+========================================================= */
+
+.homepage-hero .action-grid .action {
+  position: relative;
+  overflow: hidden;
+  border-width: 1px;
+}
+
+.homepage-hero .action-grid .action::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--card-accent, rgba(18,97,141,.45));
+  opacity: .9;
+}
+
+.homepage-hero .action-grid .action > span {
+  position: relative;
+  z-index: 2;
+  color: var(--card-accent, var(--blue2));
+}
+
+.homepage-hero .action-grid .action b,
+.homepage-hero .action-grid .action em {
+  position: relative;
+  z-index: 2;
+}
+
+/* Blue family — trust / verification */
+.homepage-hero .action-grid .action:nth-child(1),
+.homepage-hero .action-grid .action:nth-child(4),
+.homepage-hero .action-grid .action:nth-child(9) {
+  --card-accent: #12618d;
+  background:
+    linear-gradient(135deg, rgba(226,242,247,.98), rgba(247,251,252,.96));
+  border-color: rgba(18,97,141,.18);
+}
+
+/* Teal family — response / protection */
+.homepage-hero .action-grid .action:nth-child(2),
+.homepage-hero .action-grid .action:nth-child(5),
+.homepage-hero .action-grid .action:nth-child(8) {
+  --card-accent: #167d86;
+  background:
+    linear-gradient(135deg, rgba(222,241,241,.98), rgba(246,251,251,.96));
+  border-color: rgba(22,125,134,.19);
+}
+
+/* Gold family — decisions / action */
+.homepage-hero .action-grid .action:nth-child(3),
+.homepage-hero .action-grid .action:nth-child(7),
+.homepage-hero .action-grid .action:nth-child(11) {
+  --card-accent: #c48700;
+  background:
+    linear-gradient(135deg, rgba(255,247,220,.98), rgba(249,251,250,.96));
+  border-color: rgba(196,135,0,.22);
+}
+
+/* Cool blue family — learning / capability */
+.homepage-hero .action-grid .action:nth-child(6),
+.homepage-hero .action-grid .action:nth-child(10),
+.homepage-hero .action-grid .action:nth-child(12) {
+  --card-accent: #315f83;
+  background:
+    linear-gradient(135deg, rgba(229,238,246,.98), rgba(248,251,252,.96));
+  border-color: rgba(49,95,131,.18);
+}
+
+/* Give the card collection a subtle alternating rhythm. */
+.homepage-hero .action-grid .action:nth-child(odd) {
+  box-shadow:
+    0 7px 20px rgba(7,45,64,.065),
+    inset 0 1px 0 rgba(255,255,255,.78);
+}
+
+.homepage-hero .action-grid .action:nth-child(even) {
+  box-shadow:
+    0 7px 20px rgba(7,45,64,.045),
+    inset 0 1px 0 rgba(255,255,255,.82);
+}
+
+.homepage-hero .action-grid .action:hover {
+  transform: translateY(-3px) scale(1.008);
+  box-shadow:
+    0 14px 30px rgba(7,45,64,.11),
+    0 0 0 1px color-mix(in srgb, var(--card-accent) 18%, transparent);
+}
+
+.homepage-hero .action-grid .action:hover::after {
+  width: 4px;
+}
+
+@media (max-width: 560px) {
+  .homepage-hero .action-grid .action {
+    min-height: 72px;
+    border-radius: 15px;
+  }
+
+  .homepage-hero .action-grid .action::after {
+    top: 12px;
+    bottom: 12px;
+  }
+}
+
+/* Keep the incident card intentionally distinct from the normal palette. */
+.homepage-hero .action-grid .action[style*="#a93535"] {
+  --card-accent: #ffffff;
+  background: linear-gradient(135deg, #b23838, #9f2f35) !important;
+  border-color: #a93535 !important;
+  box-shadow:
+    0 10px 24px rgba(169,53,53,.20),
+    inset 0 1px 0 rgba(255,255,255,.14);
+}
