@@ -47,7 +47,7 @@ const pillars = [
   },
 ];
 
-const platformSteps = ["Learn", "Simulate", "Verify", "Assess", "Improve"];
+const platformSteps = ["Learn", "Practice", "Verify", "Assess", "Improve", "Reassess"];
 
 export default function About() {
   return (
@@ -198,7 +198,15 @@ export default function About() {
       <section className="about-rule-section">
         <div className="section narrow">
           <div className="about-rule-card">
-            <div className="about-rule-mark">✓</div>
+            <div className="about-rule-mark" aria-hidden="true">
+              <Image
+                src="/logo-icon.png"
+                alt=""
+                width={72}
+                height={72}
+                className="about-rule-shield"
+              />
+            </div>
             <div>
               <div className="eyebrow">OUR CENTRAL PRINCIPLE</div>
               <h2>When the consequences matter, don't rely on appearance alone.</h2>
