@@ -116,4 +116,4 @@ export function Hero({eyebrow,title,children}:{eyebrow:string;title:string;child
 export function Explain({term,children}:{term:string;children:ReactNode}){return <details className="explain"><summary>{term}</summary><div>{children}</div></details>}
 export function Steps({label="Click to see protection steps",children}:{label?:string;children:ReactNode}){return <details className="steps"><summary>{label}</summary><div className="steps-content">{children}</div></details>}
 export function BackToSecureAccounts(){return <Link className="button secondary" href="/secure-accounts">← Back to Secure Your Accounts</Link>}
-export function Card({title,children,href}:{title:ReactNode;children:ReactNode;href?:string}){return <article className="card"><h3>{title}</h3><div>{children}</div>{href&&<Link className="card-link" href={href}>Open →</Link>}</article>}
+export function Card({title,children,href,className}:{title:ReactNode;children:ReactNode;href?:string;className?:string}){return <article className={className ? `card ${className}` : "card"}><h3>{title}</h3><div>{children}</div>{href&&<Link className="card-link" href={href}>Open →</Link>}</article>}
