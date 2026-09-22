@@ -370,7 +370,7 @@ export default function Learn() {
 
       <section className="section narrow">
         <div className="result">
-          <strong>Learn → Understand → Practice → Verify → Act</strong>
+          <strong>Learn → Practice → Verify → Assess → Improve → Reassess</strong>
 
           <p>
             Cybersecurity is not only about knowing definitions. It is about
