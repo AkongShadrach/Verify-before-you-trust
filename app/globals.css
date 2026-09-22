@@ -7980,6 +7980,7 @@ select,
     width: 108px;
     height: 56px;
     min-height: 56px;
+    border-radius: 11px;
     font-size: .9rem;
   }
 
@@ -7987,6 +7988,7 @@ select,
     min-width: 76px;
     min-height: 36px;
     padding: 0 10px;
+    border-radius: 8px;
   }
 
   .team-linkedin {
