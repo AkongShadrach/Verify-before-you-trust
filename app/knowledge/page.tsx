@@ -142,7 +142,7 @@ export default function Knowledge() {
         >
           <button
             type="button"
-            className={selectedArea === "All areas" ? "selected" : ""}
+            className={`button assessment-area-button ${selectedArea === "All areas" ? "primary" : "secondary"}`}
             onClick={() => setSelectedArea("All areas")}
           >
             All areas
@@ -152,7 +152,7 @@ export default function Knowledge() {
             <button
               type="button"
               key={area}
-              className={selectedArea === area ? "selected" : ""}
+              className={`button assessment-area-button ${selectedArea === area ? "primary" : "secondary"}`}
               onClick={() => setSelectedArea(area)}
             >
               {area}
