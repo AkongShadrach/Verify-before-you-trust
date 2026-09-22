@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const lines = [
   "Something suspicious happened?",
   "Don't guess.",
-  "Verify.",
+  "Verify!",
 ];
 
 export default function TypewriterHero() {
