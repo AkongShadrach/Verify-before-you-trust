@@ -448,7 +448,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/emergency",
     assessHref: "/assessment",
-    scenarioSlugs: ["evidence-before-delete"],
+    scenarioSlugs: ["evidence-before-delete","whatsapp-payment-evidence","sender-deletes-payment-request"],
     assessmentArea: "Incident Response & Recovery",
   },
   {
