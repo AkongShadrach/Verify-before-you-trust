@@ -379,7 +379,7 @@ export default function SecurityHub() {
             </div>
             <div className="security-learning-actions">
               <Link className="button primary" href={`/learn/${learningContextModule.slug}`}>Return to learning module →</Link>
-              <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(learningContextModule.assessmentArea ?? sourceModule.area)}&returnTo=${encodeURIComponent(`/security-hub?from=${learningContextModule.slug}`)}`}>Reassess this area →</Link>
+              <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(learningContextModule.assessmentArea ?? learningContextModule.area)}&returnTo=${encodeURIComponent(`/security-hub?from=${learningContextModule.slug}`)}`}>Reassess this area →</Link>
             </div>
           </div>
         )}
