@@ -14,6 +14,7 @@ export type LearningModule = {
   assessmentArea?: string;
   practiceFocus?: string;
   verifyFocus?: string;
+  verifyMethods?: string[];
   improveFocus?: string;
 };
 
@@ -40,6 +41,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can recognize when appearance, urgency or familiarity is being used as a substitute for proof.",
     practiceFocus: "Decide what evidence you need before trusting a request, link, person or payment.",
     verifyFocus: "Identify the claim, then verify it through a channel you did not receive the request through.",
+    verifyMethods: ["Use the organisation's official website or app, a phone number you already had before the request, or another trusted channel you found independently."],
     improveFocus: "Write down one verification habit you will use before consequential actions.",
     knowledgeSlug: "website-verification",
     practiceHref: "/simulations",
@@ -58,6 +60,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify pressure tactics and create a pause before acting.",
     practiceFocus: "Recognize urgency, fear, authority and rewards before deciding what to do.",
     verifyFocus: "Create a pause and independently confirm the request before acting.",
+    verifyMethods: ["Call the person using a phone number already saved in your contacts; for an organisation, use its official website or published contact details rather than the message."],
     improveFocus: "Choose a specific pause rule for urgent messages and practise it.",
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
@@ -75,6 +78,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can name the evidence you need before trusting a high-consequence request.",
     practiceFocus: "Compare convincing appearance with the evidence that would actually prove a claim.",
     verifyFocus: "Name the authoritative evidence required for the decision in front of you.",
+    verifyMethods: ["Use the official website, a known phone number, an account you already trust, or the actual transaction/account record—depending on what you are verifying."],
     improveFocus: "Build a simple proof checklist for high-consequence requests.",
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
@@ -92,6 +96,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify the account that deserves your strongest protection.",
     practiceFocus: "Trace how control of one email account can affect password resets and other services.",
     verifyFocus: "Review which recovery and sign-in controls protect your most important email account.",
+    verifyMethods: ["Open the email provider's official website or app directly, review security settings and recovery methods, and use official account-security notifications rather than links in unexpected messages."],
     improveFocus: "Strengthen the email account that acts as a gateway to other services.",
     knowledgeSlug: "mfa-explained",
     practiceHref: "/simulations",
@@ -109,6 +114,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify the layers that should protect an important account.",
     practiceFocus: "Compare passwords, MFA and verification codes as layers of account protection.",
     verifyFocus: "Practise recognising authentication requests and codes that should never be disclosed or approved blindly.",
+    verifyMethods: ["Open the service's official app or website directly to review MFA settings; never use a verification code or approval request as proof that the person contacting you is legitimate."],
     improveFocus: "Upgrade one important account's authentication and recovery controls.",
     knowledgeSlug: "mfa-explained",
     practiceHref: "/simulations",
@@ -126,6 +132,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can review recovery methods without treating them as an afterthought.",
     practiceFocus: "Map the recovery methods that could be used to regain access to an important account.",
     verifyFocus: "Check whether each recovery route is still controlled by you and protected appropriately.",
+    verifyMethods: ["Use the service's official website or app to review recovery methods, and contact official support through contact details published there—not through an unexpected recovery message."],
     improveFocus: "Remove or update weak, obsolete or exposed recovery methods.",
 
     practiceHref: "/simulations",
@@ -143,6 +150,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can verify a payment independently instead of relying on screenshots or verbal confirmation.",
     practiceFocus: "Practise checking the beneficiary, amount, purpose and payment destination before sending money.",
     verifyFocus: "Confirm payment details through an independent trusted channel before acting.",
+    verifyMethods: ["Call the recipient using a phone number already known to you, confirm through a previously trusted channel, and where relevant verify the beneficiary through the bank or payment service before sending."],
     improveFocus: "Adopt a repeatable pre-payment verification checklist.",
     knowledgeSlug: "verify-before-you-pay",
     practiceHref: "/simulations",
@@ -160,6 +168,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify the authoritative source that confirms whether money actually arrived.",
     practiceFocus: "Distinguish a screenshot or message from authoritative confirmation that money arrived.",
     verifyFocus: "Check the actual account, transaction record or trusted payment confirmation.",
+    verifyMethods: ["Check your own bank/payment account, transaction history, SMS or app notification from the financial service, rather than accepting a screenshot supplied by the payer."],
     improveFocus: "Make 'confirm actual receipt' a required step before releasing goods or services.",
 
     practiceHref: "/simulations",
@@ -177,6 +186,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can stop amount-switching and similar POS manipulation before authorization.",
     practiceFocus: "Practise checking the amount displayed on the payment device before authorization.",
     verifyFocus: "Compare the requested amount with the final amount shown immediately before approval.",
+    verifyMethods: ["Compare the amount requested with the amount displayed on the POS screen before approving; for a disputed transaction, use the bank/payment provider's official receipt or support channel."],
     improveFocus: "Adopt a final-amount check for every POS transaction.",
 
     practiceHref: "/simulations",
@@ -194,6 +204,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can question why information is needed before providing it.",
     practiceFocus: "Decide what information is necessary, sensitive or unnecessary in a real request.",
     verifyFocus: "Ask why information is needed, who will receive it and how it will be used before sharing it.",
+    verifyMethods: ["Contact the organisation through its official website or published phone number and ask why the information is needed, who will receive it and how it will be used."],
     improveFocus: "Reduce one unnecessary source of personal-data exposure.",
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
@@ -211,6 +222,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can make a more deliberate decision about identity documents and sensitive details.",
     practiceFocus: "Practise making a minimum-information decision when someone requests identity details.",
     verifyFocus: "Separate legitimate identity verification from requests for unnecessary information or codes.",
+    verifyMethods: ["Verify the organisation through its official website or a phone number you obtained independently, then confirm which identity details are genuinely required."],
     improveFocus: "Create a personal rule for questioning excessive identity-data requests.",
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
@@ -228,6 +240,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can reduce avoidable personal-data exposure over time.",
     practiceFocus: "Audit what old accounts, documents and personal details may still be exposed.",
     verifyFocus: "Identify which exposure is unnecessary and what action can safely reduce it.",
+    verifyMethods: ["Search for your own public information, open old accounts through their official websites/apps, and use each service's official privacy, account-deletion or security controls."],
     improveFocus: "Complete one concrete cleanup action and record what changed.",
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
@@ -245,6 +258,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can explain why a suspicious message deserves independent verification.",
     practiceFocus: "Inspect the sender, request, urgency, destination and consequence before clicking.",
     verifyFocus: "Check the destination and independently verify the request before entering sensitive information.",
+    verifyMethods: ["Do not use the message's link or phone number; open the organisation's official website/app yourself, use a phone number published there, or contact the sender through a known channel."],
     improveFocus: "Create a short message-check routine and use it consistently.",
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
@@ -262,6 +276,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can use a separate trusted channel instead of trusting a profile, number or message alone.",
     practiceFocus: "Practise switching channels when a familiar person makes an unusual request.",
     verifyFocus: "Contact the person through a previously trusted channel rather than the message or profile making the request.",
+    verifyMethods: ["Call the person using a number already saved or independently obtained; for an organisation, use its official website or published contact number instead of replying to the requesting account."],
     improveFocus: "Adopt an independent-callback rule for unusual requests.",
 
     practiceHref: "/simulations",
@@ -279,6 +294,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can slow down when an offer creates pressure to act immediately.",
     practiceFocus: "Compare an attractive offer with the evidence required before committing money or information.",
     verifyFocus: "Verify the organisation, registration or opportunity through an independent authoritative source.",
+    verifyMethods: ["Check the organisation's official website and relevant regulator or registration records, and contact the organisation through independently published contact details."],
     improveFocus: "Create a rule against paying upfront or acting under artificial urgency.",
 
     practiceHref: "/simulations",
@@ -296,6 +312,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify the basic device protections that should be enabled and maintained.",
     practiceFocus: "Treat the phone as a gateway to accounts, messages, payments and recovery methods.",
     verifyFocus: "Check the controls that protect the device if it is lost, stolen or accessed by someone else.",
+    verifyMethods: ["Open the phone manufacturer's official settings/help resources directly, review device security settings, and use your mobile network or service provider's official channel if the phone is lost."],
     improveFocus: "Complete a basic phone-security review and prepare a lost-phone response.",
 
     practiceHref: "/simulations",
@@ -313,6 +330,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can evaluate an app source and requested permissions before installation.",
     practiceFocus: "Evaluate an app's source, purpose, permissions and requested installation method.",
     verifyFocus: "Verify the app through an official source before installing or granting sensitive permissions.",
+    verifyMethods: ["Find the app through the official app store or the developer's official website, compare the publisher details, and check the requested permissions before installing."],
     improveFocus: "Remove unnecessary or suspicious apps and review their permissions.",
 
     practiceHref: "/simulations",
@@ -330,6 +348,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can use independent verification instead of trusting branding or a familiar-looking page.",
     practiceFocus: "Practise inspecting a destination before entering credentials or sensitive information.",
     verifyFocus: "Use independent checks and the platform's verification tool where appropriate.",
+    verifyMethods: ["Inspect the exact domain, open the organisation's official website independently rather than following the received link, and use the VERIFY BEFORE YOU TRUST analyzer where appropriate."],
     improveFocus: "Make destination verification a routine before sensitive sign-ins or payments.",
     knowledgeSlug: "website-verification",
     practiceHref: "/simulations",
@@ -348,6 +367,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can recognize requests for a recovery phrase as a high-risk event.",
     practiceFocus: "Recognize a wallet recovery phrase as a master secret rather than ordinary account information.",
     verifyFocus: "Reject requests for the phrase and verify supposed support or recovery requests independently.",
+    verifyMethods: ["Use the wallet's official app or official support documentation; never follow recovery instructions from an unsolicited caller, message, website or social-media account."],
     improveFocus: "Review where the recovery phrase is stored and who could access it.",
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
@@ -365,6 +385,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify the critical details that must match before sending.",
     practiceFocus: "Practise checking asset, amount, destination and network before committing a transaction.",
     verifyFocus: "Independently confirm the destination and transaction details before sending.",
+    verifyMethods: ["Check the destination address and network in the wallet itself, compare the address through a trusted source or previously verified contact, and use the official wallet/exchange interface before confirming."],
     improveFocus: "Adopt a final transaction checklist before irreversible transfers.",
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
@@ -382,6 +403,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can stop escalation, preserve useful evidence and move into legitimate recovery.",
     practiceFocus: "Practise the first decisions after suspected account, device, payment or credential compromise.",
     verifyFocus: "Identify what should be stopped, protected, preserved and reported before attempting recovery.",
+    verifyMethods: ["Contact the affected bank, platform, network provider or service through its official website, app or published phone number; do not use contact details supplied by the suspected attacker."],
     improveFocus: "Create a simple first-response sequence for the incidents most relevant to you.",
     knowledgeSlug: "incident-first-response",
     practiceHref: "/emergency",
@@ -399,6 +421,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can document an incident without hacking, threatening or exposing someone unlawfully.",
     practiceFocus: "Practise identifying useful evidence without escalating or interfering with an incident.",
     verifyFocus: "Preserve relevant messages, references, timestamps and records before deleting or changing them unnecessarily.",
+    verifyMethods: ["Save the original messages, URLs, phone numbers, transaction references and timestamps, then report through the affected provider's official website/app or an appropriate official reporting channel."],
     improveFocus: "Prepare a safe incident record that can be given to the relevant provider or authority.",
 
     practiceHref: "/emergency",
@@ -416,6 +439,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can identify high-impact business accounts and the controls they need.",
     practiceFocus: "Identify the business accounts whose compromise could affect money, data or operations.",
     verifyFocus: "Match high-impact accounts with appropriate authentication, access and recovery controls.",
+    verifyMethods: ["Open each service through its official website/app, review account administrators, MFA and recovery settings, and verify support requests using independently published contact details."],
     improveFocus: "Prioritize one high-impact business account for a security improvement.",
     knowledgeSlug: "business-account-security-explained",
     practiceHref: "/business",
@@ -433,6 +457,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     outcome: "You can create an independent verification step before a consequential business action.",
     practiceFocus: "Practise handling changed bank details, urgent payments and unusual instructions.",
     verifyFocus: "Use previously trusted contact details or another independent channel to verify consequential changes.",
+    verifyMethods: ["Call the supplier using a phone number already stored in your business records, confirm the change through a previously trusted channel, and use official bank/payment records before approving the payment."],
     improveFocus: "Make independent verification mandatory for high-impact payment or beneficiary changes.",
 
     practiceHref: "/business",
