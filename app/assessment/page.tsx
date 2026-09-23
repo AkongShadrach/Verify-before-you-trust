@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Share2 } from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
@@ -52,6 +52,8 @@ function statusFor(score: number) {
 
 export default function Assessment() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedArea = searchParams.get("area");
   const supabase = useMemo(() => createClient(), []);
 
   const [authChecking, setAuthChecking] = useState(true);
@@ -145,6 +147,9 @@ export default function Assessment() {
 
         setAreas(loadedAreas);
         setQuestions(loadedQuestions);
+        if (requestedArea && loadedAreas.some((area) => area.name === requestedArea)) {
+          setSelectedArea(requestedArea);
+        }
       } catch (error) {
         console.error("Assessment loading error:", error);
 
@@ -177,7 +182,7 @@ export default function Assessment() {
     return () => {
       active = false;
     };
-  }, [router, supabase]);
+  }, [requestedArea, router, supabase]);
 
   const answeredCount = Object.keys(answers).length;
 
