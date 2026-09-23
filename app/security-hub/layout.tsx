@@ -19,9 +19,30 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
     {isSettings && <><SecurityHubSettingsNav /><DashboardCardVisibilitySettings /><SecurityHubMfaCard /><SecurityHubActivityCard /><SecurityActivityTimeline /><FileInputName /></>}
     {pathname === "/security-hub/assessment" && <AssessmentImprovementLinks />}
     {pathname === "/security-hub/practical" && <PracticalSkillLessonLinks />}
-    <SecurityHubAccountBar />
-    {children}
+    <div className="security-hub-shell">
+      <SecurityHubAccountBar />
+      {children}
+    </div>
     <style>{`
+
+      .security-hub-shell{
+        position:relative;
+        min-height:100%;
+      }
+      .security-hub-shell .security-hub-account-bar{
+        position:absolute;
+        top:0;
+        left:0;
+        right:0;
+        width:100%;
+        height:0;
+        padding:0 38px;
+        pointer-events:none;
+      }
+      .security-hub-shell .security-hub-account-menu{
+        top:9px;
+      }
+
       .security-hub-account-bar{
         position:relative;
         z-index:70;
