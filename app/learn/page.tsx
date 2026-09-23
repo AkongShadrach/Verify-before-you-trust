@@ -24,6 +24,7 @@ export default function Learn() {
   const [selectedArea, setSelectedArea] = useState("All areas");
   const [selectedPath, setSelectedPath] = useState("all");
   const [lastOpenedSlug, setLastOpenedSlug] = useState<string | null>(null);
+  const [showAllModules, setShowAllModules] = useState(false);
 
   useEffect(() => {
     try {
@@ -114,6 +115,18 @@ export default function Learn() {
         </section>
       )}
 
+      <section className="section narrow learn-mobile-module-toggle">
+        <button
+          type="button"
+          className="button secondary"
+          onClick={() => setShowAllModules((current) => !current)}
+          aria-expanded={showAllModules}
+          aria-controls="guided-learning-modules"
+        >
+          {showAllModules ? "Hide all modules ↑" : "Show all modules ↓"}
+        </button>
+      </section>
+
       <SiteSearch
         label="SEARCH THE LEARNING CENTER"
         placeholder="Search modules, situations and practical guidance..."
@@ -137,7 +150,10 @@ export default function Learn() {
                 type="button"
                 key={path.id}
                 className={`learn-path-card ${selectedPath === path.id ? "selected" : ""}`}
-                onClick={() => setSelectedPath(path.id)}
+                onClick={() => {
+                  setSelectedPath(path.id);
+                  setShowAllModules(true);
+                }}
               >
                 <span className="learn-path-number">{String(count).padStart(2, "0")}</span>
                 <span className="learn-path-content">
@@ -178,12 +194,18 @@ export default function Learn() {
           }))}
           allCount={LEARNING_MODULES.length}
           selected={selectedArea}
-          onSelect={setSelectedArea}
+          onSelect={(area) => {
+            setSelectedArea(area);
+            setShowAllModules(true);
+          }}
           className="learn-security-area-cards"
         />
       </section>
 
-      <section className="section">
+      <section
+        id="guided-learning-modules"
+        className={`section learn-guided-modules ${showAllModules ? "is-expanded" : "is-collapsed"}`}
+      >
         <div className="section-heading">
           <small>GUIDED MODULES</small>
           <h2>
