@@ -92,6 +92,14 @@ export default function LearningModulePage() {
             <small>03 · VERIFY</small>
             <h2>Verify what matters</h2>
             <p>{module.verifyFocus || "Apply the VERIFY BEFORE YOU TRUST principle independently before taking a consequential action."}</p>
+            {module.verifyMethods?.length ? (
+              <div className="learn-module-verification-methods">
+                <strong>Use an independent method</strong>
+                <ul>
+                  {module.verifyMethods.map((method) => <li key={method}>{method}</li>)}
+                </ul>
+              </div>
+            ) : null}
             <Link className="button secondary" href={module.verifyHref || "/analyzer"}>
               Open verification guidance →
             </Link>
