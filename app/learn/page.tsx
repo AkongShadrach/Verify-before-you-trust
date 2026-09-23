@@ -27,7 +27,7 @@ export default function Learn() {
   const nextModule = currentIndex >= 0 ? LEARNING_MODULES[currentIndex + 1] : LEARNING_MODULES[0];
 
   return (
-    <main className="learn-center-page">
+    <main className="learn-center-page" data-learning-center="hub">
       <Hero
         eyebrow="LEARNING CENTER"
         title="Build safer digital habits."
