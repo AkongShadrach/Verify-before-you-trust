@@ -77,19 +77,6 @@ export default function Learn() {
       )}
 
       <section className="section narrow">
-        <div className="learn-center-intro">
-          <small className="gold-label">WHY LEARNING IS DIFFERENT</small>
-          <h2>Knowledge explains. Learning changes what you do.</h2>
-          <p>
-            The Knowledge Center is your reference library. The Learning Center
-            is your guided practice system: it connects a practical lesson to
-            practice, verification, assessment and improvement.
-          </p>
-          <strong>LEARN → PRACTICE → VERIFY → ASSESS → IMPROVE → REASSESS</strong>
-        </div>
-      </section>
-
-      <section className="section narrow">
         <LearningCenterExplore />
       </section>
 
