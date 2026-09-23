@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Hero } from "@/components/ui";
 import SiteSearch from "@/components/SiteSearch";
@@ -22,6 +22,18 @@ const MASTER_SECURITY_AREAS = [
 export default function Learn() {
   const [selectedArea, setSelectedArea] = useState("All areas");
   const [selectedPath, setSelectedPath] = useState("all");
+  const [lastOpenedSlug, setLastOpenedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("vbyt-learning-last-opened");
+      if (saved && LEARNING_MODULES.some((module) => module.slug === saved)) {
+        setLastOpenedSlug(saved);
+      }
+    } catch {
+      // Learning navigation should remain usable if storage is unavailable.
+    }
+  }, []);
 
   const areaCounts = useMemo(
     () =>
@@ -31,6 +43,10 @@ export default function Learn() {
       }, {}),
     [],
   );
+
+  const currentModule = useMemo(() => LEARNING_MODULES.find((module) => module.slug === lastOpenedSlug), [lastOpenedSlug]);
+  const currentIndex = currentModule ? LEARNING_MODULES.findIndex((module) => module.slug === currentModule.slug) : -1;
+  const nextModule = currentIndex >= 0 ? LEARNING_MODULES[currentIndex + 1] : LEARNING_MODULES[0];
 
   const visibleModules = useMemo(
     () =>
@@ -65,6 +81,37 @@ export default function Learn() {
           <strong>LEARN → PRACTICE → VERIFY → ASSESS → IMPROVE → REASSESS</strong>
         </div>
       </section>
+
+      {currentModule ? (
+        <section className="section narrow">
+          <div className="learn-continue-card">
+            <div>
+              <small className="gold-label">YOUR CURRENT PLACE</small>
+              <h2>Continue with Module {currentModule.number}: {currentModule.title}</h2>
+              <p>
+                This is based on the last learning module you opened on this device. It is a navigation aid, not a completion score.
+              </p>
+            </div>
+            <div className="learn-continue-actions">
+              <Link className="button primary" href={`/learn/${currentModule.slug}`}>Continue learning →</Link>
+              {nextModule && nextModule.slug !== currentModule.slug ? (
+                <Link className="button secondary" href={`/learn/${nextModule.slug}`}>Next module →</Link>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="section narrow">
+          <div className="learn-continue-card learn-continue-card-start">
+            <div>
+              <small className="gold-label">BEGIN HERE</small>
+              <h2>Start with Module 01</h2>
+              <p>Follow the curriculum in order, or choose the path that matches the capability you want to build.</p>
+            </div>
+            <Link className="button primary" href="/learn/verify-before-you-trust">Start learning →</Link>
+          </div>
+        </section>
+      )}
 
       <SiteSearch
         label="SEARCH THE LEARNING CENTER"
