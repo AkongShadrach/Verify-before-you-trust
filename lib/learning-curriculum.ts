@@ -227,7 +227,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     slug: "identity-information",
     number: "11",
     path: "identity",
-    area: "Identity Protection",
+    area: "Privacy & Personal Data",
     title: "Share Only What Is Needed",
     description: "Practice reducing the amount of identity information exposed during everyday transactions and requests.",
     outcome: "You can make a more deliberate decision about identity documents and sensitive details.",
@@ -240,7 +240,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     assessHref: "/assessment",
     scenarioSlugs: ["unnecessary-id-copy","id-watermark"],
-    assessmentArea: "Identity Protection",
+    assessmentArea: "Privacy & Personal Data",
   },
   {
     slug: "clean-up-your-digital-exposure",
