@@ -8,6 +8,7 @@ import {
   Grid2X2,
   LockKeyhole,
   Mail,
+  Shield,
   ShieldCheck,
   Siren,
   Smartphone,
@@ -61,7 +62,7 @@ export default function SecurityAreaCards({
     const content = (
       <>
         <span className="security-area-card-icon" aria-hidden="true">
-          <Icon size={30} strokeWidth={2.25} />
+          <Icon size={24} strokeWidth={2.2} />
         </span>
         <span className="security-area-card-divider" aria-hidden="true" />
         <span className="security-area-card-content">
@@ -70,7 +71,7 @@ export default function SecurityAreaCards({
         </span>
         <span className="security-area-card-count">{item.count}</span>
         {showChevron && onSelect ? (
-          <ChevronRight className="security-area-card-chevron" size={28} strokeWidth={1.8} aria-hidden="true" />
+          <ChevronRight className="security-area-card-chevron" size={20} strokeWidth={2} aria-hidden="true" />
         ) : null}
       </>
     );
@@ -80,7 +81,7 @@ export default function SecurityAreaCards({
         <button
           type="button"
           key={item.name}
-          className={`security-area-card ${isSelected ? "selected" : ""}`}
+          className={"button secondary security-area-card" + (isSelected ? " selected" : "")}
           onClick={() => onSelect(isAll ? allLabel : item.name)}
           aria-pressed={isSelected}
         >
@@ -90,14 +91,14 @@ export default function SecurityAreaCards({
     }
 
     return (
-      <div key={item.name} className={`security-area-card ${isSelected ? "selected" : ""}`}>
+      <div key={item.name} className={"security-area-card" + (isSelected ? " selected" : "")}>
         {content}
       </div>
     );
   };
 
   return (
-    <div className={`security-area-cards ${className}`} aria-label="Security areas">
+    <div className={"security-area-cards " + className} aria-label="Security areas">
       {allCount !== undefined ? renderCard({ name: allLabel, count: allCount }, true) : null}
       {items.map((item) => renderCard(item))}
     </div>
