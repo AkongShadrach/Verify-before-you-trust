@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -46,8 +45,7 @@ function healthLabel(score: number) { if (score >= 80) return "Strong"; if (scor
 
 export default function Simulations() {
   const supabase = useMemo(() => createClient(), []);
-  const searchParams = useSearchParams();
-  const scenarioSlug = searchParams.get("scenario");
+  const [scenarioSlug, setScenarioSlug] = useState<string | null>(null);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
@@ -58,6 +56,7 @@ export default function Simulations() {
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
 
   useEffect(() => {
+    setScenarioSlug(new URLSearchParams(window.location.search).get("scenario"));
     async function loadScenarios() {
       setLoading(true); setError("");
       try {
