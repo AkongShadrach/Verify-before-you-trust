@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./security-area-cards.css";
 import "./admin-polish.css";
 import { Header, Footer } from "@/components/ui";
 import { BackToTop } from "@/components/BackToTopButton";
