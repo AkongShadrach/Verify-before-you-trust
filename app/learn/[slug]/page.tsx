@@ -82,10 +82,7 @@ export default function LearningModulePage() {
           <article className="learn-module-detail-card">
             <small>02 · PRACTICE</small>
             <h2>Put the decision into practice</h2>
-            <p>
-              Move from explanation to a realistic situation. Use the practical
-              area below to test how you respond when the decision matters.
-            </p>
+            <p>{module.practiceFocus || "Move from explanation to a realistic situation and test how you respond when the decision matters."}</p>
             <Link className="button primary" href={practiceHref}>
               Practice this skill →
             </Link>
@@ -94,10 +91,7 @@ export default function LearningModulePage() {
           <article className="learn-module-detail-card">
             <small>03 · VERIFY</small>
             <h2>Verify what matters</h2>
-            <p>
-              Apply the VERIFY BEFORE YOU TRUST principle independently before
-              taking a consequential action.
-            </p>
+            <p>{module.verifyFocus || "Apply the VERIFY BEFORE YOU TRUST principle independently before taking a consequential action."}</p>
             <Link className="button secondary" href={module.verifyHref || "/analyzer"}>
               Open verification guidance →
             </Link>
@@ -118,10 +112,7 @@ export default function LearningModulePage() {
           <article className="learn-module-detail-card learn-module-improve">
             <small>05 · IMPROVE</small>
             <h2>Turn the result into an action</h2>
-            <p>
-              Use your assessment result and the relevant guidance to fix the
-              weakness instead of stopping at awareness.
-            </p>
+            <p>{module.improveFocus || "Use your assessment result and relevant guidance to fix the weakness instead of stopping at awareness."}</p>
             <Link className="button secondary" href="/security-hub">
               Open Security Hub →
             </Link>
