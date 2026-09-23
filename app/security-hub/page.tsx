@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/browser-client";
 import {
   BadgeCheck,
@@ -109,10 +109,27 @@ export default function SecurityHub() {
   const [healthLoading, setHealthLoading] = useState(true);
   const [areaScores, setAreaScores] = useState<AreaScore[]>([]);
 
-  // Always open the Security Hub at its true top so the Explore controls
-  // and account/profile controls are visible immediately.
-  useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  // Always open the Security Hub at its true top. Manual restoration plus
+  // two animation-frame resets prevents browser/Next scroll restoration
+  // from reopening the page at the previous scroll position.
+  useEffect(() => {
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    const resetScroll = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    };
+
+    resetScroll();
+    const firstFrame = window.requestAnimationFrame(() => {
+      resetScroll();
+      window.requestAnimationFrame(resetScroll);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.history.scrollRestoration = previousRestoration;
+    };
   }, []);
 
   useEffect(() => {
