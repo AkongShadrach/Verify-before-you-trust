@@ -147,9 +147,6 @@ export default function Assessment() {
 
         setAreas(loadedAreas);
         setQuestions(loadedQuestions);
-        if (requestedArea && loadedAreas.some((area) => area.name === requestedArea)) {
-          setSelectedArea(requestedArea);
-        }
       } catch (error) {
         console.error("Assessment loading error:", error);
 
@@ -183,6 +180,12 @@ export default function Assessment() {
       active = false;
     };
   }, [router, supabase]);
+
+  useEffect(() => {
+    if (requestedArea && areas.some((area) => area.name === requestedArea)) {
+      setSelectedArea(requestedArea);
+    }
+  }, [areas, requestedArea]);
 
   const answeredCount = Object.keys(answers).length;
 
