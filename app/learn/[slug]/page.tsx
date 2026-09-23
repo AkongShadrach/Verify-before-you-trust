@@ -77,18 +77,14 @@ export default function LearningModulePage() {
           <article className="learn-module-detail-card learn-module-learn">
             <small>01 · LEARN</small>
             <h2>Understand the principle</h2>
-            <p>{module.description}</p>
-            <div className="learn-module-outcome">
-              <strong>Learning outcome</strong>
-              <span>{module.outcome}</span>
-            </div>
+            <p className="learn-module-core-lesson">{module.lesson}</p>
             {module.knowledgeSlug ? (
               <Link className="button secondary" href={`/knowledge/${module.knowledgeSlug}`}>
-                Read the deeper Knowledge Center lesson →
+                Read more in the Knowledge Center →
               </Link>
             ) : (
               <Link className="button secondary" href="/knowledge">
-                Explore the Knowledge Center →
+                Read more in the Knowledge Center →
               </Link>
             )}
           </article>
