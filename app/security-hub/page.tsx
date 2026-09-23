@@ -181,7 +181,9 @@ export default function SecurityHub() {
         const orderedAreas = (areas ?? [])
           .filter((area) => MASTER_AREA_NAMES.includes(area.name))
           .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)) as Area[];
-        const latestAttemptId = attempts?.[0]?.id ?? null;
+        const latestAttempt = attempts?.[0] as { id: string; learning_module_slug: string | null } | undefined;
+        const latestAttemptId = latestAttempt?.id ?? null;
+        if (latestAttempt?.learning_module_slug) setLatestPracticalModuleSlug(latestAttempt.learning_module_slug);
 
         /*
          * Build the current assessment picture from every saved assessment.
@@ -312,8 +314,8 @@ export default function SecurityHub() {
   const learningContextModule = sourceModule ?? latestPracticalModule;
 
   const sourceAreaScore = useMemo(
-    () => sourceModule ? areaScores.find((item) => item.area.name === learningContextModule.assessmentArea) : undefined,
-    [areaScores, sourceModule],
+    () => learningContextModule ? areaScores.find((item) => item.area.name === learningContextModule.assessmentArea) : undefined,
+    [areaScores, learningContextModule],
   );
 
   const assessedCount = useMemo(() => areaScores.filter((item) => item.assessment !== null || item.practical !== null).length, [areaScores]);
