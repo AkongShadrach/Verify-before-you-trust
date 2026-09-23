@@ -216,6 +216,7 @@ export default function Learn() {
                 <span>{module.number}</span>
                 <small>{module.area}</small>
               </div>
+              {lastOpenedSlug === module.slug ? <div className="learn-module-status current">Current module</div> : null}
               <h3>{module.title}</h3>
               <p>{module.description}</p>
               <div className="learn-module-outcome">
