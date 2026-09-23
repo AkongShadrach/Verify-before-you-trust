@@ -10,6 +10,8 @@ export type LearningModule = {
   practiceHref: string;
   verifyHref?: string;
   assessHref: string;
+  scenarioSlugs?: string[];
+  assessmentArea?: string;
 };
 
 export const LEARNING_PATHS = [
@@ -37,6 +39,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/analyzer",
     assessHref: "/assessment",
+    scenarioSlugs: ["lookalike-domain","phishing-link"],
+    assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
     slug: "slow-down-under-pressure",
@@ -49,6 +53,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["phishing-urgency","fake-support-whatsapp"],
+    assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
     slug: "recognize-proof-vs-appearance",
@@ -61,6 +67,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["verification-code-identity"],
+    assessmentArea: "Identity Protection",
   },
   {
     slug: "protect-the-email-gateway",
@@ -73,6 +81,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "mfa-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["leaked-password-alert"],
+    assessmentArea: "Account Security",
   },
   {
     slug: "build-strong-authentication",
@@ -85,6 +95,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "mfa-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["whatsapp-code","bank-call-otp"],
+    assessmentArea: "Account Security",
   },
   {
     slug: "secure-account-recovery",
@@ -97,6 +109,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["account-recovery-scam"],
+    assessmentArea: "Account Security",
   },
   {
     slug: "verify-before-you-pay",
@@ -109,6 +123,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "verify-before-you-pay",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["fake-payment-screenshot","pos-amount-change"],
+    assessmentArea: "Financial & Payment Security",
   },
   {
     slug: "payment-screenshots-are-not-proof",
@@ -121,6 +137,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["fake-payment-screenshot"],
+    assessmentArea: "Financial & Payment Security",
   },
   {
     slug: "check-the-pos-amount",
@@ -133,6 +151,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["pos-amount-change","pos-double-charge"],
+    assessmentArea: "Financial & Payment Security",
   },
   {
     slug: "protect-your-personal-information",
@@ -145,6 +165,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["identity-documents-request"],
+    assessmentArea: "Privacy & Personal Data",
   },
   {
     slug: "identity-information",
@@ -157,6 +179,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["old-document-cleanup","verification-code-identity"],
+    assessmentArea: "Identity Protection",
   },
   {
     slug: "clean-up-your-digital-exposure",
@@ -169,6 +193,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["old-document-cleanup"],
+    assessmentArea: "Privacy & Personal Data",
   },
   {
     slug: "spot-a-phishing-message",
@@ -181,6 +207,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["phishing-link","fake-support-whatsapp"],
+    assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
     slug: "verify-a-person-separately",
@@ -193,6 +221,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["fake-support-whatsapp","impersonation"],
+    assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
     slug: "recognize-fake-offers",
@@ -205,6 +235,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["investment-scam","recruitment-scam"],
+    assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
     slug: "secure-your-phone",
@@ -217,6 +249,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["lost-phone"],
+    assessmentArea: "Device & Mobile Security",
   },
   {
     slug: "think-before-installing",
@@ -229,6 +263,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["fake-bank-app","malicious-apk","phone-permission"],
+    assessmentArea: "Device & Mobile Security",
   },
   {
     slug: "verify-the-website",
@@ -242,6 +278,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/analyzer",
     assessHref: "/assessment",
+    scenarioSlugs: ["lookalike-domain"],
+    assessmentArea: "Network & Internet Security",
   },
   {
     slug: "protect-your-recovery-phrase",
@@ -254,6 +292,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
     assessHref: "/assessment",
+    scenarioSlugs: ["crypto-recovery"],
+    assessmentArea: "Crypto & Digital Asset Security",
   },
   {
     slug: "verify-a-crypto-transaction",
@@ -266,6 +306,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
     assessHref: "/assessment",
+    scenarioSlugs: ["crypto-network","crypto-address-check","crypto-transaction"],
+    assessmentArea: "Crypto & Digital Asset Security",
   },
   {
     slug: "first-response-when-something-goes-wrong",
@@ -278,6 +320,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "incident-first-response",
     practiceHref: "/emergency",
     assessHref: "/assessment",
+    scenarioSlugs: ["incident-breach","malware-after-install"],
+    assessmentArea: "Incident Response & Recovery",
   },
   {
     slug: "preserve-evidence-and-report",
@@ -290,6 +334,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/emergency",
     assessHref: "/assessment",
+    scenarioSlugs: ["evidence-preservation"],
+    assessmentArea: "Incident Response & Recovery",
   },
   {
     slug: "business-account-security",
@@ -302,6 +348,8 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "business-account-security-explained",
     practiceHref: "/business",
     assessHref: "/assessment",
+    scenarioSlugs: ["ceo-payment-request"],
+    assessmentArea: "Business & Organization Security",
   },
   {
     slug: "verify-business-payments",
@@ -314,6 +362,8 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/business",
     assessHref: "/assessment",
+    scenarioSlugs: ["ceo-payment-request","business-payment-fraud"],
+    assessmentArea: "Business & Organization Security",
   },
 ];
 
