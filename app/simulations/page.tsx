@@ -45,7 +45,7 @@ function healthLabel(score: number) { if (score >= 80) return "Strong"; if (scor
 
 export default function Simulations() {
   const supabase = useMemo(() => createClient(), []);
-  const [scenarioSlug, setScenarioSlug] = useState<string | null>(null);
+  const [requestedScenarioSlugs, setRequestedScenarioSlugs] = useState<string[]>([]);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
@@ -56,7 +56,11 @@ export default function Simulations() {
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
 
   useEffect(() => {
-    setScenarioSlug(new URLSearchParams(window.location.search).get("scenario"));
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("scenarios")?.split(",").map((slug) => slug.trim()).filter(Boolean) ?? [];
+    const legacyScenario = params.get("scenario");
+    const requestedSlugs = requested.length ? requested : legacyScenario ? [legacyScenario] : [];
+    setRequestedScenarioSlugs(requestedSlugs);
     async function loadScenarios() {
       setLoading(true); setError("");
       try {
@@ -86,12 +90,9 @@ export default function Simulations() {
           return { id: row.id, slug: row.slug, title: row.title, category: row.category, practical_category: typeof row.practical_category === "string" ? row.practical_category : row.category, skills, security_area_id: row.security_area_id, securityArea, region: row.region, difficulty: row.difficulty, scenario_text: row.scenario_text, choices, best_choice_index: row.best_choice_index, explanation: row.explanation, learning_objective: row.learning_objective, warning_signs: warningSigns, sort_order: row.sort_order };
         }).filter((scenario) => scenario.choices.length > 0 && scenario.best_choice_index >= 0 && scenario.best_choice_index < scenario.choices.length);
         setScenarios(normalizedScenarios);
-        if (scenarioSlug) {
-          const targetIndex = normalizedScenarios.findIndex((scenario) => scenario.slug === scenarioSlug);
-          if (targetIndex >= 0) {
-            setSelectedArea("All areas");
-            setCurrentIndex(targetIndex);
-          }
+        if (requestedSlugs.length) {
+          setSelectedArea("All areas");
+          setCurrentIndex(0);
         }
         const { data: authData, error: authError } = await supabase.auth.getUser();
         if (authError) console.warn("Simulation authentication lookup:", authError.message);
@@ -100,9 +101,22 @@ export default function Simulations() {
       finally { setLoading(false); }
     }
     void loadScenarios();
-  }, [scenarioSlug, supabase]);
+  }, [supabase]);
 
-  const visibleScenarios = useMemo(() => selectedArea === "All areas" ? scenarios : scenarios.filter((scenario) => scenario.securityArea === selectedArea), [scenarios, selectedArea]);
+  const scopedScenarios = useMemo(
+    () =>
+      requestedScenarioSlugs.length
+        ? scenarios.filter((scenario) => requestedScenarioSlugs.includes(scenario.slug))
+        : scenarios,
+    [scenarios, requestedScenarioSlugs],
+  );
+  const visibleScenarios = useMemo(
+    () =>
+      selectedArea === "All areas"
+        ? scopedScenarios
+        : scopedScenarios.filter((scenario) => scenario.securityArea === selectedArea),
+    [scopedScenarios, selectedArea],
+  );
   const currentScenario = visibleScenarios[currentIndex];
   const percentage = useMemo(() => visibleScenarios.length ? Math.round((score / visibleScenarios.length) * 100) : 0, [score, visibleScenarios.length]);
   const practicalCategories = useMemo(() => {
