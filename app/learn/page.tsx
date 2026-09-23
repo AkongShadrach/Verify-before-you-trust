@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Hero } from "@/components/ui";
 import SiteSearch from "@/components/SiteSearch";
+import SecurityAreaCards from "@/components/SecurityAreaCards";
 import { LEARNING_MODULES, LEARNING_PATHS } from "@/lib/learning-curriculum";
 
 const MASTER_SECURITY_AREAS = [
@@ -170,28 +171,16 @@ export default function Learn() {
           </p>
         </div>
 
-        <div className="learn-area-filter" aria-label="Learning security area filter">
-          <button
-            type="button"
-            className={`learn-area-card learn-area-card-all ${selectedArea === "All areas" ? "selected" : ""}`}
-            onClick={() => setSelectedArea("All areas")}
-          >
-            <span>All areas</span>
-            <span className="learn-area-count">{LEARNING_MODULES.length}</span>
-          </button>
-
-          {MASTER_SECURITY_AREAS.map((area) => (
-            <button
-              type="button"
-              key={area}
-              className={`learn-area-card ${selectedArea === area ? "selected" : ""}`}
-              onClick={() => setSelectedArea(area)}
-            >
-              <span>{area}</span>
-              <span className="learn-area-count">{areaCounts[area]}</span>
-            </button>
-          ))}
-        </div>
+        <SecurityAreaCards
+          items={MASTER_SECURITY_AREAS.map((area) => ({
+            name: area,
+            count: areaCounts[area],
+          }))}
+          allCount={LEARNING_MODULES.length}
+          selected={selectedArea}
+          onSelect={setSelectedArea}
+          className="learn-security-area-cards"
+        />
       </section>
 
       <section className="section">
