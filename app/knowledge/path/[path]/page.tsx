@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Hero, Card } from "@/components/ui";
 import SiteSearch from "@/components/SiteSearch";
+import SecurityAreaCards from "@/components/SecurityAreaCards";
 import { createClient } from "@/lib/browser-client";
 
 const MASTER_SECURITY_AREAS = [
@@ -182,32 +183,16 @@ export default function KnowledgePath() {
           </p>
         </div>
 
-        <div
-          className="knowledge-area-filter"
-          aria-label={`${copy.shortLabel} security area filter`}
-        >
-          <button
-            type="button"
-            className={`button assessment-area-button ${selectedArea === "All areas" ? "primary" : "secondary"}`}
-            onClick={() => setSelectedArea("All areas")}
-          >
-            All areas
-          </button>
-
-          {visibleSecurityAreas.map((area) => (
-            <button
-              type="button"
-              key={area}
-              className={`button assessment-area-button ${selectedArea === area ? "primary" : "secondary"}`}
-              onClick={() => setSelectedArea(area)}
-            >
-              {area}
-              {areaCounts.has(area) && (
-                <span className="knowledge-area-count">{areaCounts.get(area)}</span>
-              )}
-            </button>
-          ))}
-        </div>
+        <SecurityAreaCards
+          items={visibleSecurityAreas.map((area) => ({
+            name: area,
+            count: areaCounts.get(area) ?? 0,
+          }))}
+          allCount={articles.length}
+          selected={selectedArea}
+          onSelect={setSelectedArea}
+          className="knowledge-security-area-cards"
+        />
 
         <small>
           {loading
