@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import { getLearningModule } from "@/lib/learning-curriculum";
+import SecurityAreaCards from "@/components/SecurityAreaCards";
 
 type CategoryScore = {
   security_area: string;
@@ -500,13 +501,14 @@ export default function PracticalSecurityHealth() {
           <section style={{ marginTop: "1rem" }}>
             <div className="eyebrow">PRACTICAL SKILL AREAS</div>
             <h2>How you performed</h2>
-            <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>
-              {sortedCategories.map((item) => {
-                const presentation = getScorePresentation(item.score);
-                const Icon = getCategoryIcon(item.security_area);
-                return <div key={item.practical_category} className="card" style={{ padding: "1rem", borderColor: presentation.border, background: presentation.background }}><div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center" }}><div style={{ display: "flex", alignItems: "center", gap: "0.55rem", minWidth: 0 }}><Icon size={19} strokeWidth={2} color={presentation.color} aria-hidden="true" /><strong style={{ color: "var(--blue2)" }}>{item.security_area}</strong></div><strong style={{ color: presentation.color, flexShrink: 0 }}>{item.score}%</strong></div><small>{item.correct_answers}/{item.scenarios_answered} correct · {healthLabel(item.score)}</small><div style={{ marginTop: "0.6rem", height: "0.45rem", background: "#e6edf0", borderRadius: "999px", overflow: "hidden" }}><div style={{ width: `${Math.max(0, Math.min(100, item.score))}%`, height: "100%", background: presentation.color, borderRadius: "999px" }} /></div></div>;
-              })}
-            </div>
+            <SecurityAreaCards
+              items={sortedCategories.map((item) => ({
+                name: item.security_area,
+                count: `${item.score}%`,
+                meta: `${item.correct_answers}/${item.scenarios_answered} correct · ${healthLabel(item.score)}`,
+              }))}
+              className="practical-security-area-cards"
+            />
           </section>
         )}
 
