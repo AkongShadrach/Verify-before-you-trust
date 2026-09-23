@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -45,6 +46,8 @@ function healthLabel(score: number) { if (score >= 80) return "Strong"; if (scor
 
 export default function Simulations() {
   const supabase = useMemo(() => createClient(), []);
+  const searchParams = useSearchParams();
+  const scenarioSlug = searchParams.get("scenario");
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
@@ -84,6 +87,13 @@ export default function Simulations() {
           return { id: row.id, slug: row.slug, title: row.title, category: row.category, practical_category: typeof row.practical_category === "string" ? row.practical_category : row.category, skills, security_area_id: row.security_area_id, securityArea, region: row.region, difficulty: row.difficulty, scenario_text: row.scenario_text, choices, best_choice_index: row.best_choice_index, explanation: row.explanation, learning_objective: row.learning_objective, warning_signs: warningSigns, sort_order: row.sort_order };
         }).filter((scenario) => scenario.choices.length > 0 && scenario.best_choice_index >= 0 && scenario.best_choice_index < scenario.choices.length);
         setScenarios(normalizedScenarios);
+        if (scenarioSlug) {
+          const targetIndex = normalizedScenarios.findIndex((scenario) => scenario.slug === scenarioSlug);
+          if (targetIndex >= 0) {
+            setSelectedArea("All areas");
+            setCurrentIndex(targetIndex);
+          }
+        }
         const { data: authData, error: authError } = await supabase.auth.getUser();
         if (authError) console.warn("Simulation authentication lookup:", authError.message);
         setUserId(authData.user?.id ?? null);
@@ -91,7 +101,7 @@ export default function Simulations() {
       finally { setLoading(false); }
     }
     void loadScenarios();
-  }, [supabase]);
+  }, [scenarioSlug, supabase]);
 
   const visibleScenarios = useMemo(() => selectedArea === "All areas" ? scenarios : scenarios.filter((scenario) => scenario.securityArea === selectedArea), [scenarios, selectedArea]);
   const currentScenario = visibleScenarios[currentIndex];
