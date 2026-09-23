@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Share2 } from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
@@ -52,8 +52,7 @@ function statusFor(score: number) {
 
 export default function Assessment() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const requestedArea = searchParams.get("area");
+  const [requestedArea, setRequestedArea] = useState<string | null>(null);
   const supabase = useMemo(() => createClient(), []);
 
   const [authChecking, setAuthChecking] = useState(true);
@@ -72,6 +71,7 @@ export default function Assessment() {
   const saveStartedRef = useRef(false);
 
   useEffect(() => {
+    setRequestedArea(new URLSearchParams(window.location.search).get("area"));
     let active = true;
 
     (async () => {
@@ -182,7 +182,7 @@ export default function Assessment() {
     return () => {
       active = false;
     };
-  }, [requestedArea, router, supabase]);
+  }, [router, supabase]);
 
   const answeredCount = Object.keys(answers).length;
 
