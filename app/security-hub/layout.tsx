@@ -26,8 +26,8 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
         position:relative;
         z-index:70;
         width:100%;
-        min-height:70px;
-        padding:9px 38px 6px;
+        height:0;
+        padding:0 38px;
         background:transparent;
         pointer-events:none;
       }
@@ -174,8 +174,8 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
       }
       @media(max-width:560px){
         .security-hub-account-bar{
-          min-height:70px;
-          padding:9px 38px 5px;
+          height:0;
+          padding:0 38px;
         }
         .security-hub-account-trigger{padding:3px 6px 3px 3px}
         .security-hub-account-avatar{width:50px;height:50px}
