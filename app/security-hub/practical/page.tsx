@@ -22,6 +22,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
+import { getLearningModule } from "@/lib/learning-curriculum";
 
 type CategoryScore = {
   security_area: string;
@@ -42,6 +43,7 @@ type Attempt = {
   id: string;
   score: number;
   completed_at: string;
+  learning_module_slug: string | null;
 };
 
 type SimulationAnswer = {
@@ -131,6 +133,7 @@ export default function PracticalSecurityHealth() {
   const [categories, setCategories] = useState<CategoryScore[]>([]);
   const [skills, setSkills] = useState<SkillScore[]>([]);
   const [error, setError] = useState("");
+  const [latestLearningModuleSlug, setLatestLearningModuleSlug] = useState<string | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -152,7 +155,7 @@ export default function PracticalSecurityHealth() {
 
         const { data: attempts, error: attemptsError } = await supabase
           .from("simulation_attempts")
-          .select("id, score, completed_at")
+          .select("id, score, completed_at, learning_module_slug")
           .eq("user_id", data.user.id)
           .not("completed_at", "is", null)
           .order("completed_at", { ascending: false })
@@ -163,6 +166,7 @@ export default function PracticalSecurityHealth() {
         const completedAttempts = (attempts ?? []) as Attempt[];
         const latest = completedAttempts[0] ?? null;
         setHistory(completedAttempts);
+        setLatestLearningModuleSlug(latest?.learning_module_slug ?? null);
 
         if (!latest) {
           setAttempt(null);
@@ -415,6 +419,7 @@ export default function PracticalSecurityHealth() {
   }
 
   const overallPresentation = getScorePresentation(attempt.score);
+  const learningModule = latestLearningModuleSlug ? getLearningModule(latestLearningModuleSlug) : null;
 
   return (
     <main>
@@ -428,6 +433,21 @@ export default function PracticalSecurityHealth() {
       </section>
 
       <section className="section narrow">
+        {learningModule && (
+          <div className="security-learning-context">
+            <div>
+              <div className="eyebrow">IMPROVE THIS LEARNING AREA</div>
+              <h2>{learningModule.title}</h2>
+              <p>{learningModule.improveFocus || "Use this practical result to strengthen the habit covered by this module, then reassess the same area."}</p>
+              <small>{learningModule.assessmentArea}</small>
+            </div>
+            <div className="security-learning-actions">
+              <Link className="button primary" href={`/learn/${learningModule.slug}`}>Return to learning module →</Link>
+              {learningModule.assessmentArea ? <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(learningModule.assessmentArea)}&returnTo=${encodeURIComponent(`/learn/${learningModule.slug}`)}`}>Reassess this area →</Link> : null}
+            </div>
+          </div>
+        )}
+
         <div className="card" style={{ borderColor: overallPresentation.border, background: overallPresentation.background }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", alignItems: "flex-end" }}>
             <div>
@@ -531,9 +551,22 @@ export default function PracticalSecurityHealth() {
           </div>
         )}
 
-        <div className="actions" style={{ marginTop: "1.25rem" }}><Link className="button primary" href="/simulations">Practice again</Link><Link className="button secondary" href="/security-hub">Back to Security Hub</Link></div>
+        <div className="actions" style={{ marginTop: "1.25rem" }}>
+          <Link className="button primary" href="/simulations">Practice again</Link>
+          {learningModule ? <Link className="button primary" href={`/learn/${learningModule.slug}`}>Return to learning module →</Link> : null}
+          <Link className="button secondary" href="/security-hub">Back to Security Hub</Link>
+        </div>
         <p style={{ textAlign: "center", fontWeight: 800, marginTop: "1.5rem" }}>VERIFY BEFORE YOU TRUST.</p>
-      </section>
+      <style>{`
+        .security-learning-context { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin:1rem 0; padding:1rem; border:1px solid #c9dce8; border-left:4px solid var(--gold); border-radius:.75rem; background:linear-gradient(135deg,#f8fbfc,#fff); }
+        .security-learning-context h2 { margin:.2rem 0 .4rem; }
+        .security-learning-context p { margin:.3rem 0; color:#52656f; max-width:62ch; }
+        .security-learning-context small { color:#66757d; }
+        .security-learning-actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
+        .security-learning-actions .button { white-space:nowrap; }
+        @media(max-width:700px){ .security-learning-context{flex-direction:column;} .security-learning-actions{justify-content:flex-start;} }
+      `}</style>
+    </section>
     </main>
   );
 }
