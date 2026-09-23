@@ -10,6 +10,21 @@ export default function LearningCenterExplore() {
 
   return (
     <div className="learn-explore">
+      <div className="learn-explore-intro">
+        <small className="gold-label">WHY LEARNING IS DIFFERENT</small>
+        <h2>Knowledge explains. Learning changes what you do.</h2>
+        <p>
+          The Knowledge Center is your reference library. The Learning Center
+          is your guided practice system: it connects a practical lesson to
+          practice, verification, assessment and improvement.
+        </p>
+        <strong className="learn-journey-chain">
+          <span>LEARN</span> <i>&gt;</i> <span>PRACTICE</span> <i>&gt;</i>{" "}
+          <span>VERIFY</span> <i>&gt;</i> <span>ASSESS</span> <i>&gt;</i>{" "}
+          <span>IMPROVE</span> <i>&gt;</i> <span>REASSESS</span>
+        </strong>
+      </div>
+
       <div className="learn-explore-heading">
         <div>
           <small className="gold-label">EXPLORE LEARNING CENTER</small>
@@ -23,7 +38,7 @@ export default function LearningCenterExplore() {
           aria-expanded={open}
           aria-controls="learn-explore-menu"
         >
-          {open ? "Close Explore ↑" : "Explore Learning Center →"}
+          {open ? "Close Explore" : "Explore Learning Center >"}
         </button>
       </div>
 
