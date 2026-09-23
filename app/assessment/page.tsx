@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Share2 } from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
+import { LEARNING_MODULES } from "@/lib/learning-curriculum";
 
 type Answer = "yes" | "no" | "not_sure" | "not_applicable";
 
@@ -276,6 +277,12 @@ export default function Assessment() {
 
     return Math.round((yesCount / applicableQuestions.length) * 100);
   }, [answers, applicableQuestions, submitted]);
+
+  const learningByArea = useMemo(() => {
+    const map = new Map<string, (typeof LEARNING_MODULES)[number]>();
+    for (const module of LEARNING_MODULES) if (!map.has(module.assessmentArea ?? module.area)) map.set(module.assessmentArea ?? module.area, module);
+    return map;
+  }, []);
 
   const priorityCategories = useMemo(
     () =>
@@ -757,6 +764,29 @@ export default function Assessment() {
               </div>
             </section>
 
+            <section className="assessment-next-steps">
+              <div className="eyebrow">WHAT TO DO NEXT</div>
+              <h2>Turn your result into action.</h2>
+              <p>Your assessment identifies where to strengthen your security habits. Use the matching Learning Center module to learn the control, practise it, and then reassess the same area.</p>
+              <div className="assessment-next-step-grid">
+                {(selectedArea === "All areas" ? priorityCategories : priorityCategories.filter((category) => category.name === selectedArea)).map((category) => {
+                  const module = learningByArea.get(category.name);
+                  if (!module) return null;
+                  return (
+                    <article className="card assessment-next-step" key={category.name}>
+                      <small>{category.name.toUpperCase()}</small>
+                      <h3>{module.title}</h3>
+                      <p>{module.improveFocus}</p>
+                      <div className="assessment-next-step-actions">
+                        <a className="button primary" href={`/learn/${module.slug}`}>Open learning module →</a>
+                        <a className="button secondary" href={`/assessment?area=${encodeURIComponent(category.name)}&returnTo=${encodeURIComponent(`/learn/${module.slug}`)}`}>Reassess later →</a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+
             <div className="callout">
               <strong>Important: what 100% means</strong>
               <p>
@@ -864,6 +894,18 @@ export default function Assessment() {
           </div>
         )}
       </section>
+      <style>{`
+        .assessment-next-steps { margin-top: 1.75rem; padding: 1.1rem; border: 1px solid #c9dce8; border-left: 4px solid var(--gold); border-radius: .75rem; background: #f8fbfc; }
+        .assessment-next-steps h2 { margin: .2rem 0 .35rem; }
+        .assessment-next-steps > p { color: #52656f; max-width: 70ch; }
+        .assessment-next-step-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
+        .assessment-next-step { display:flex; flex-direction:column; }
+        .assessment-next-step h3 { margin: .3rem 0; color: var(--blue2); }
+        .assessment-next-step p { color:#52656f; flex:1; }
+        .assessment-next-step-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.7rem; }
+        .assessment-next-step-actions .button { white-space:nowrap; }
+        @media(max-width:800px){ .assessment-next-step-grid{grid-template-columns:1fr;} }
+      `}</style>
     </main>
   );
 }
