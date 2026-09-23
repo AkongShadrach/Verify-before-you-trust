@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import SiteSearch from "@/components/SiteSearch";
 import LearningCenterExplore from "@/components/LearningCenterExplore";
 import { LEARNING_MODULES, LEARNING_PATHS } from "@/lib/learning-curriculum";
 
@@ -49,10 +48,6 @@ export default function LearningModulesPage() {
       </section>
 
       <section className="section">
-        <SiteSearch
-          label="SEARCH ALL LESSONS"
-          placeholder="Search modules, situations and practical guidance..."
-        />
 
         <div className="section-heading">
           <small>GUIDED MODULES</small>
