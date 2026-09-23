@@ -94,7 +94,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Secure the Recovery Route",
     description: "Learn why recovery email addresses, phone numbers and backup methods deserve the same attention as passwords.",
     outcome: "You can review recovery methods without treating them as an afterthought.",
-    knowledgeSlug: "recovery-methods-explained",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -118,7 +118,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "A Payment Screenshot Is Not Proof",
     description: "Learn how fake or misleading payment evidence can create pressure to release goods or services.",
     outcome: "You can identify the authoritative source that confirms whether money actually arrived.",
-    knowledgeSlug: "payment-screenshots",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -130,7 +130,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Check the POS Amount",
     description: "Practice checking the final amount shown by the payment device before approving a transaction.",
     outcome: "You can stop amount-switching and similar POS manipulation before authorization.",
-    knowledgeSlug: "pos-payment-security",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -190,7 +190,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Verify a Person Separately",
     description: "Practice responding when a familiar person or organization makes an unusual request.",
     outcome: "You can use a separate trusted channel instead of trusting a profile, number or message alone.",
-    knowledgeSlug: "impersonation-and-social-engineering",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -202,7 +202,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Recognize Fake Offers",
     description: "Learn how rewards, investment promises, jobs and urgent opportunities can be used to bypass verification.",
     outcome: "You can slow down when an offer creates pressure to act immediately.",
-    knowledgeSlug: "fake-investment-scams",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -214,7 +214,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Secure Your Phone",
     description: "Build the everyday controls that protect the device through which many of your accounts are accessed.",
     outcome: "You can identify the basic device protections that should be enabled and maintained.",
-    knowledgeSlug: "device-security-explained",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -226,7 +226,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Think Before Installing",
     description: "Learn how malicious or unnecessary applications can create access to information, accounts and devices.",
     outcome: "You can evaluate an app source and requested permissions before installation.",
-    knowledgeSlug: "device-security-explained",
+
     practiceHref: "/simulations",
     assessHref: "/assessment",
   },
@@ -287,7 +287,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Preserve Evidence and Report",
     description: "Learn what information can help a bank, platform, service provider or appropriate authority understand an incident.",
     outcome: "You can document an incident without hacking, threatening or exposing someone unlawfully.",
-    knowledgeSlug: "incident-evidence-and-reporting",
+
     practiceHref: "/emergency",
     assessHref: "/assessment",
   },
@@ -311,7 +311,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Verify Business Payments and Changes",
     description: "Build approval and callback habits for payment requests, changed bank details and other high-impact instructions.",
     outcome: "You can create an independent verification step before a consequential business action.",
-    knowledgeSlug: "business-payment-verification",
+
     practiceHref: "/business",
     assessHref: "/assessment",
   },
