@@ -353,8 +353,20 @@ const topics = [
 
 export default function Learn() {
   const [selectedArea, setSelectedArea] = useState("All areas");
+  const areaCounts = useMemo(
+    () =>
+      MASTER_SECURITY_AREAS.reduce<Record<string, number>>((counts, area) => {
+        counts[area] = topics.filter((topic) => topic.area === area).length;
+        return counts;
+      }, {}),
+    [],
+  );
+
   const visibleTopics = useMemo(
-    () => selectedArea === "All areas" ? topics : topics.filter((topic) => topic.area === selectedArea),
+    () =>
+      selectedArea === "All areas"
+        ? topics
+        : topics.filter((topic) => topic.area === selectedArea),
     [selectedArea],
   );
 
@@ -411,30 +423,25 @@ export default function Learn() {
           </p>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            gap: "0.6rem",
-            flexWrap: "wrap",
-            marginBottom: "1.5rem",
-          }}
-          aria-label="Learning security area filter"
-        >
+        <div className="learn-area-filter" aria-label="Learning security area filter">
           <button
             type="button"
-            className={`button assessment-area-button ${selectedArea === "All areas" ? "primary" : "secondary"}`}
+            className={`learn-area-card learn-area-card-all ${selectedArea === "All areas" ? "selected" : ""}`}
             onClick={() => setSelectedArea("All areas")}
           >
-            All areas
+            <span>All areas</span>
+            <span className="learn-area-count">{topics.length}</span>
           </button>
+
           {MASTER_SECURITY_AREAS.map((area) => (
             <button
               type="button"
               key={area}
-              className={`button assessment-area-button ${selectedArea === area ? "primary" : "secondary"}`}
+              className={`learn-area-card ${selectedArea === area ? "selected" : ""}`}
               onClick={() => setSelectedArea(area)}
             >
-              {area}
+              <span>{area}</span>
+              <span className="learn-area-count">{areaCounts[area]}</span>
             </button>
           ))}
         </div>
