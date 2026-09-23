@@ -372,14 +372,14 @@ export default function SecurityHub() {
               <h3>{learningContextModule.title}</h3>
               <p>{learningContextModule.improveFocus}</p>
               <small>
-                {sourceModule.assessmentArea}
+                {learningContextModule.assessmentArea}
                 {sourceAreaScore?.assessment !== null && sourceAreaScore?.assessment !== undefined ? ` · Latest assessment ${sourceAreaScore.assessment}%` : " · No assessment result for this area yet"}
                 {sourceAreaScore?.practical !== null && sourceAreaScore?.practical !== undefined ? ` · Practical ${sourceAreaScore.practical}%` : ""}
               </small>
             </div>
             <div className="security-learning-actions">
               <Link className="button primary" href={`/learn/${learningContextModule.slug}`}>Return to learning module →</Link>
-              <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(sourceModule.assessmentArea ?? sourceModule.area)}&returnTo=${encodeURIComponent(`/security-hub?from=${sourceModule.slug}`)}`}>Reassess this area →</Link>
+              <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(learningContextModule.assessmentArea ?? sourceModule.area)}&returnTo=${encodeURIComponent(`/security-hub?from=${learningContextModule.slug}`)}`}>Reassess this area →</Link>
             </div>
           </div>
         )}
