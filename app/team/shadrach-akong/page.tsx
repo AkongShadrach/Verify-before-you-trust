@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Hero, Card, Explain } from "@/components/ui";
 
 export default function ShadrachAkongProfile() {
   return (
-    <main>
+    <main className="team-member-profile-page">
       <Hero
         eyebrow="FOUNDER PROFILE"
         title="Shadrach Akong"
@@ -15,8 +16,20 @@ export default function ShadrachAkongProfile() {
 
       <section className="section">
         <div className="team-profile">
-          <div className="team-profile-image">
+          <div className="team-profile-portrait">
+            <div className="team-profile-image">
             <img src="/team/shadrach-akong.jpg" alt="Shadrach Akong" />
+            </div>
+            <div className="team-profile-seal" aria-label="Official VERIFY BEFORE YOU TRUST team member">
+              <Image
+                src="/logo-icon.png"
+                alt=""
+                width={44}
+                height={44}
+                className="team-profile-seal-icon"
+              />
+              <span>OFFICIAL<br />TEAM</span>
+            </div>
           </div>
 
           <div className="team-profile-content">
