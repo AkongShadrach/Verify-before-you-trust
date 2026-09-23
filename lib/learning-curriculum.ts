@@ -87,7 +87,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["verification-code-identity"],
+    scenarioSlugs: ["verification-code-identity","identity-mismatch"],
     assessmentArea: "Identity Protection",
   },
   {
@@ -106,7 +106,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "mfa-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["leaked-password-alert"],
+    scenarioSlugs: ["leaked-password-alert","password-reuse"],
     assessmentArea: "Account Security",
   },
   {
@@ -144,7 +144,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["account-recovery-scam"],
+    scenarioSlugs: ["account-recovery-scam","email-password-reset"],
     assessmentArea: "Account Security",
   },
   {
@@ -220,7 +220,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["too-much-personal-information"],
+    scenarioSlugs: ["too-much-personal-information","nin-request-for-giveaway"],
     assessmentArea: "Privacy & Personal Data",
   },
   {
@@ -239,7 +239,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["unnecessary-id-copy"],
+    scenarioSlugs: ["unnecessary-id-copy","id-watermark"],
     assessmentArea: "Identity Protection",
   },
   {
@@ -258,7 +258,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["old-document-cleanup"],
+    scenarioSlugs: ["old-document-cleanup","public-profile-oversharing"],
     assessmentArea: "Privacy & Personal Data",
   },
   {
@@ -334,7 +334,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["lost-phone-first-response"],
+    scenarioSlugs: ["lost-phone-first-response","sim-swap-warning"],
     assessmentArea: "Device & Mobile Security",
   },
   {
@@ -373,7 +373,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/analyzer",
     assessHref: "/assessment",
-    scenarioSlugs: ["lookalike-domain"],
+    scenarioSlugs: ["lookalike-domain","browser-security-warning"],
     assessmentArea: "Network & Internet Security",
   },
   {
@@ -392,7 +392,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
     assessHref: "/assessment",
-    scenarioSlugs: ["crypto-recovery"],
+    scenarioSlugs: ["crypto-recovery","fake-crypto-support"],
     assessmentArea: "Crypto & Digital Asset Security",
   },
   {
