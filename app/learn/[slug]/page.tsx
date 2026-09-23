@@ -37,7 +37,7 @@ export default function LearningModulePage() {
   const index = LEARNING_MODULES.findIndex((item) => item.slug === module.slug);
   const next = LEARNING_MODULES[index + 1];
   const practiceHref = module.scenarioSlugs?.length
-    ? `/simulations?scenarios=${encodeURIComponent(module.scenarioSlugs.join(","))}&returnTo=${encodeURIComponent(`/learn/${module.slug}`)}`
+    ? `/simulations?scenarios=${encodeURIComponent(module.scenarioSlugs.join(","))}&returnTo=${encodeURIComponent(`/learn/${module.slug}`)}&learningModule=${encodeURIComponent(module.slug)}`
     : module.practiceHref;
   const assessHref = module.assessmentArea
     ? `/assessment?area=${encodeURIComponent(module.assessmentArea)}&returnTo=${encodeURIComponent(`/learn/${module.slug}`)}`
