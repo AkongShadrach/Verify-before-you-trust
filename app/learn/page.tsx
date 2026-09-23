@@ -25,6 +25,7 @@ export default function Learn() {
   const [selectedPath, setSelectedPath] = useState("all");
   const [lastOpenedSlug, setLastOpenedSlug] = useState<string | null>(null);
   const [showAllModules, setShowAllModules] = useState(false);
+  const [expandedMobilePath, setExpandedMobilePath] = useState("start-here");
 
   useEffect(() => {
     try {
@@ -58,6 +59,15 @@ export default function Learn() {
           (selectedPath === "all" || module.path === selectedPath),
       ),
     [selectedArea, selectedPath],
+  );
+
+  const mobilePathGroups = useMemo(
+    () =>
+      LEARNING_PATHS.map((path) => ({
+        ...path,
+        modules: visibleModules.filter((module) => module.path === path.id),
+      })).filter((path) => path.modules.length > 0),
+    [visibleModules],
   );
 
   return (
@@ -152,6 +162,7 @@ export default function Learn() {
                 className={`learn-path-card ${selectedPath === path.id ? "selected" : ""}`}
                 onClick={() => {
                   setSelectedPath(path.id);
+                  setExpandedMobilePath(path.id);
                   setShowAllModules(true);
                 }}
               >
@@ -196,6 +207,14 @@ export default function Learn() {
           selected={selectedArea}
           onSelect={(area) => {
             setSelectedArea(area);
+            const firstMatchingPath = LEARNING_PATHS.find((path) =>
+              LEARNING_MODULES.some(
+                (module) =>
+                  module.path === path.id &&
+                  (area === "All areas" || module.area === area),
+              ),
+            );
+            if (firstMatchingPath) setExpandedMobilePath(firstMatchingPath.id);
             setShowAllModules(true);
           }}
           className="learn-security-area-cards"
@@ -220,7 +239,48 @@ export default function Learn() {
           </p>
         </div>
 
-        <div className="learn-module-grid">
+        <div className="learn-mobile-path-groups">
+          {mobilePathGroups.map((path) => {
+            const expanded = expandedMobilePath === path.id;
+            return (
+              <div className={`learn-mobile-path-group ${expanded ? "expanded" : ""}`} key={path.id}>
+                <button
+                  type="button"
+                  className="learn-mobile-path-header"
+                  onClick={() =>
+                    setExpandedMobilePath((current) => (current === path.id ? "" : path.id))
+                  }
+                  aria-expanded={expanded}
+                >
+                  <span className="learn-mobile-path-chevron" aria-hidden="true">
+                    {expanded ? "▾" : "▸"}
+                  </span>
+                  <strong>{path.title}</strong>
+                  <span className="learn-mobile-path-count">
+                    {String(path.modules.length).padStart(2, "0")}
+                  </span>
+                </button>
+
+                {expanded ? (
+                  <div className="learn-mobile-path-modules">
+                    {path.modules.map((module) => (
+                      <Link
+                        className={`learn-mobile-module-link ${lastOpenedSlug === module.slug ? "current" : ""}`}
+                        href={`/learn/${module.slug}`}
+                        key={module.slug}
+                      >
+                        <span>Module {module.number}</span>
+                        <strong>{module.title}</strong>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="learn-module-grid learn-desktop-module-grid">
           {visibleModules.map((module) => (
             <article className="learn-module-card" key={module.slug}>
               <div className="learn-module-top">
