@@ -1,0 +1,194 @@
+/* Compact shared security-area controls.
+   Loaded after globals.css so these overrides apply without touching
+   the site's core visual system. */
+
+.security-area-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto 1.1rem;
+}
+
+.security-area-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cfd6dc;
+  border-radius: 10px;
+  background: #fff;
+  color: #17212b;
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(11, 61, 92, 0.05);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease, transform .18s ease;
+}
+
+button.security-area-card {
+  cursor: pointer;
+}
+
+button.security-area-card:hover,
+button.security-area-card:focus-visible {
+  border-color: #c48700;
+  background: #fffdf7;
+  box-shadow: 0 3px 10px rgba(11, 61, 92, 0.08);
+  outline: none;
+}
+
+.security-area-card.selected {
+  border-color: #c48700;
+  box-shadow: 0 3px 12px rgba(196, 135, 0, 0.12);
+}
+
+.security-area-card-icon {
+  flex: 0 0 26px;
+  width: 26px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #17212b;
+}
+
+.security-area-card-divider {
+  flex: 0 0 1px;
+  width: 1px;
+  height: 26px;
+  margin: 0 0.55rem;
+  background: #d9dfe4;
+}
+
+.security-area-card-content {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.security-area-card-content strong {
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.security-area-card-content small {
+  display: none;
+}
+
+.security-area-card-count {
+  flex: 0 0 auto;
+  width: 27px;
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.35rem;
+  border: 1px solid #d9dfe4;
+  border-radius: 999px;
+  background: #f5f7f8;
+  color: #17212b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.security-area-card-chevron {
+  flex: 0 0 auto;
+  margin-left: 0.2rem;
+  color: #17212b;
+}
+
+.learn-security-area-cards,
+.knowledge-security-area-cards,
+.practical-security-area-cards {
+  margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+  .security-area-cards {
+    gap: 0.45rem;
+    width: 100%;
+    max-width: none;
+  }
+
+  .security-area-card {
+    min-height: 48px;
+    padding: 0.45rem 0.55rem;
+    border-radius: 9px;
+  }
+
+  .security-area-card-icon {
+    flex-basis: 23px;
+    width: 23px;
+  }
+
+  .security-area-card-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .security-area-card-divider {
+    height: 24px;
+    margin-left: 0.45rem;
+    margin-right: 0.45rem;
+  }
+
+  .security-area-card-content strong {
+    font-size: 0.82rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+
+  .security-area-card-count {
+    width: 25px;
+    height: 25px;
+    margin-left: 0.25rem;
+    font-size: 0.68rem;
+  }
+
+  .security-area-card-chevron {
+    width: 18px;
+    height: 18px;
+    margin-left: 0.15rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .security-area-card {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .security-area-card-divider {
+    margin-left: 0.35rem;
+    margin-right: 0.35rem;
+  }
+
+  .security-area-card-content strong {
+    font-size: 0.76rem;
+    letter-spacing: -0.03em;
+  }
+
+  .security-area-card-count {
+    width: 23px;
+    height: 23px;
+    font-size: 0.64rem;
+  }
+}
