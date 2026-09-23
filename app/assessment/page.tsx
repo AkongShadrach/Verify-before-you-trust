@@ -53,6 +53,7 @@ function statusFor(score: number) {
 export default function Assessment() {
   const router = useRouter();
   const [requestedArea, setRequestedArea] = useState<string | null>(null);
+  const [returnTo, setReturnTo] = useState<string | null>(null);
   const supabase = useMemo(() => createClient(), []);
 
   const [authChecking, setAuthChecking] = useState(true);
@@ -71,7 +72,9 @@ export default function Assessment() {
   const saveStartedRef = useRef(false);
 
   useEffect(() => {
-    setRequestedArea(new URLSearchParams(window.location.search).get("area"));
+    const params = new URLSearchParams(window.location.search);
+    setRequestedArea(params.get("area"));
+    setReturnTo(params.get("returnTo"));
     let active = true;
 
     (async () => {
@@ -81,7 +84,7 @@ export default function Assessment() {
         if (!active) return;
 
         if (error || !data.user) {
-          router.replace("/login?next=/assessment");
+          router.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
           return;
         }
 
@@ -809,6 +812,16 @@ export default function Assessment() {
                 marginTop: "1.5rem",
               }}
             >
+              {returnTo ? (
+                <button
+                  type="button"
+                  className="button primary"
+                  onClick={() => router.push(returnTo)}
+                >
+                  Return to learning module →
+                </button>
+              ) : null}
+
               <button
                 type="button"
                 className="button primary"
