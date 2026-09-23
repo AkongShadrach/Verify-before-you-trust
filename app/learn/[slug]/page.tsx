@@ -26,7 +26,9 @@ export default function LearningModulePage() {
 
   const index = LEARNING_MODULES.findIndex((item) => item.slug === module.slug);
   const next = LEARNING_MODULES[index + 1];
-  const practiceHref = module.scenarioSlugs?.[0] ? `/simulations?scenario=${encodeURIComponent(module.scenarioSlugs[0])}` : module.practiceHref;
+  const practiceHref = module.scenarioSlugs?.length
+    ? `/simulations?scenarios=${encodeURIComponent(module.scenarioSlugs.join(","))}`
+    : module.practiceHref;
   const assessHref = module.assessmentArea ? `/assessment?area=${encodeURIComponent(module.assessmentArea)}` : module.assessHref;
 
   return (
@@ -83,9 +85,20 @@ export default function LearningModulePage() {
             <small>02 · PRACTICE</small>
             <h2>Put the decision into practice</h2>
             <p>{module.practiceFocus || "Move from explanation to a realistic situation and test how you respond when the decision matters."}</p>
-            <Link className="button primary" href={practiceHref}>
-              Practice this skill →
-            </Link>
+            {module.scenarioSlugs?.length ? (
+              <Link className="button primary" href={practiceHref}>
+                Practice the mapped scenario{module.scenarioSlugs.length === 1 ? "" : "s"} →
+              </Link>
+            ) : (
+              <div className="learn-module-self-practice">
+                <strong>Self-practice module</strong>
+                <p>
+                  This module does not currently have a dedicated simulation.
+                  Use the practice prompt above, then continue to verification
+                  and assessment.
+                </p>
+              </div>
+            )}
           </article>
 
           <article className="learn-module-detail-card">
