@@ -209,7 +209,6 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["old-document-cleanup"],
     assessmentArea: "Privacy & Personal Data",
   },
   {
@@ -444,7 +443,6 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "business-account-security-explained",
     practiceHref: "/business",
     assessHref: "/assessment",
-    scenarioSlugs: ["ceo-payment-request"],
     assessmentArea: "Business & Organization Security",
   },
   {
