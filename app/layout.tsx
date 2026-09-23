@@ -19,19 +19,19 @@ export const metadata = {
     siteName: "VERIFY BEFORE YOU TRUST",
     images: [
       {
-        url: "/profile-logo.svg",
+        url: "/profile-logo.png",
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: "VERIFY BEFORE YOU TRUST",
       },
     ],
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Verify Before You Trust",
     description: "Cybersecurity Awareness, Guidance & Response",
-    images: ["/profile-logo.svg"],
+    images: ["/profile-logo.png"],
   },
   icons: {
     icon: [
