@@ -8,8 +8,6 @@ import {
   Grid2X2,
   LockKeyhole,
   Mail,
-  MessageCircle,
-  Shield,
   ShieldCheck,
   Siren,
   Smartphone,
