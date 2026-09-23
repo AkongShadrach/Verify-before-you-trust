@@ -12819,3 +12819,109 @@ button.security-area-card:focus-visible {
     display: block;
   }
 }
+
+
+/* Learning Center mobile curriculum path accordions */
+.learn-mobile-path-groups {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .learn-mobile-path-groups {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .learn-mobile-path-group {
+    overflow: hidden;
+    border: 1px solid rgba(11, 61, 92, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .learn-mobile-path-group.expanded {
+    border-color: rgba(18, 97, 141, 0.28);
+  }
+
+  .learn-mobile-path-header {
+    width: 100%;
+    min-height: 52px;
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.8rem 0.9rem;
+    border: 0;
+    background: transparent;
+    color: #17212b;
+    text-align: left;
+  }
+
+  .learn-mobile-path-chevron {
+    color: #12618d;
+    font-size: 0.9rem;
+    font-weight: 900;
+  }
+
+  .learn-mobile-path-header strong {
+    font-size: 0.92rem;
+    line-height: 1.2;
+  }
+
+  .learn-mobile-path-count {
+    min-width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #eef2f5;
+    color: #52616b;
+    font-size: 0.72rem;
+    font-weight: 900;
+  }
+
+  .learn-mobile-path-modules {
+    display: grid;
+    border-top: 1px solid #e4eaed;
+    padding: 0.25rem 0 0.35rem;
+  }
+
+  .learn-mobile-module-link {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 1rem 0.75rem 1.25rem;
+    border-bottom: 1px solid #edf1f3;
+    color: #17212b;
+  }
+
+  .learn-mobile-module-link:last-child {
+    border-bottom: 0;
+  }
+
+  .learn-mobile-module-link span {
+    color: #a17000;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .learn-mobile-module-link strong {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .learn-mobile-module-link.current {
+    background: #fff8df;
+  }
+
+  .learn-mobile-module-link.current strong {
+    color: #0b4b69;
+  }
+
+  .learn-desktop-module-grid {
+    display: none;
+  }
+}
