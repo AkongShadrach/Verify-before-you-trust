@@ -26,6 +26,8 @@ export default function LearningModulePage() {
 
   const index = LEARNING_MODULES.findIndex((item) => item.slug === module.slug);
   const next = LEARNING_MODULES[index + 1];
+  const practiceHref = module.scenarioSlugs?.[0] ? `/simulations?scenario=${encodeURIComponent(module.scenarioSlugs[0])}` : module.practiceHref;
+  const assessHref = module.assessmentArea ? `/assessment?area=${encodeURIComponent(module.assessmentArea)}` : module.assessHref;
 
   return (
     <main className="learn-module-page">
@@ -84,7 +86,7 @@ export default function LearningModulePage() {
               Move from explanation to a realistic situation. Use the practical
               area below to test how you respond when the decision matters.
             </p>
-            <Link className="button primary" href={module.practiceHref}>
+            <Link className="button primary" href={practiceHref}>
               Practice this skill →
             </Link>
           </article>
@@ -108,7 +110,7 @@ export default function LearningModulePage() {
               Test the security practice associated with this module and see
               where your current habits need attention.
             </p>
-            <Link className="button secondary" href={module.assessHref}>
+            <Link className="button secondary" href={assessHref}>
               Assess this area →
             </Link>
           </article>
