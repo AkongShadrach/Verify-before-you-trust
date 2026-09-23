@@ -165,7 +165,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["identity-documents-request"],
+    scenarioSlugs: ["old-document-cleanup"],
     assessmentArea: "Privacy & Personal Data",
   },
   {
@@ -207,7 +207,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["phishing-link","fake-support-whatsapp"],
+    scenarioSlugs: ["bank-alert-link","fake-support-whatsapp"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
@@ -221,7 +221,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["fake-support-whatsapp","impersonation"],
+    scenarioSlugs: ["fake-support-whatsapp","family-emergency","scam-call-recording"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
@@ -235,7 +235,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["investment-scam","recruitment-scam"],
+    scenarioSlugs: ["social-media-dm","job-interview-fee","fake-recruitment-fee"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
@@ -249,7 +249,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["lost-phone"],
+    scenarioSlugs: ["lost-phone-first-response"],
     assessmentArea: "Device & Mobile Security",
   },
   {
@@ -306,7 +306,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
     assessHref: "/assessment",
-    scenarioSlugs: ["crypto-network","crypto-address-check","crypto-transaction"],
+    scenarioSlugs: ["crypto-network","crypto-address-check","wrong-wallet-address"],
     assessmentArea: "Crypto & Digital Asset Security",
   },
   {
@@ -334,7 +334,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/emergency",
     assessHref: "/assessment",
-    scenarioSlugs: ["evidence-preservation"],
+    scenarioSlugs: ["evidence-before-delete"],
     assessmentArea: "Incident Response & Recovery",
   },
   {
@@ -362,7 +362,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/business",
     assessHref: "/assessment",
-    scenarioSlugs: ["ceo-payment-request","business-payment-fraud"],
+    scenarioSlugs: ["vendor-bank-change","changed-vendor-account"],
     assessmentArea: "Business & Organization Security",
   },
 ];
