@@ -27,9 +27,11 @@ export default function LearningModulePage() {
   const index = LEARNING_MODULES.findIndex((item) => item.slug === module.slug);
   const next = LEARNING_MODULES[index + 1];
   const practiceHref = module.scenarioSlugs?.length
-    ? `/simulations?scenarios=${encodeURIComponent(module.scenarioSlugs.join(","))}`
+    ? `/simulations?scenarios=${encodeURIComponent(module.scenarioSlugs.join(","))}&returnTo=${encodeURIComponent(`/learn/${module.slug}`)}`
     : module.practiceHref;
-  const assessHref = module.assessmentArea ? `/assessment?area=${encodeURIComponent(module.assessmentArea)}` : module.assessHref;
+  const assessHref = module.assessmentArea
+    ? `/assessment?area=${encodeURIComponent(module.assessmentArea)}&returnTo=${encodeURIComponent(`/learn/${module.slug}`)}`
+    : module.assessHref;
 
   return (
     <main className="learn-module-page">
@@ -134,7 +136,7 @@ export default function LearningModulePage() {
             <small>05 · IMPROVE</small>
             <h2>Turn the result into an action</h2>
             <p>{module.improveFocus || "Use your assessment result and relevant guidance to fix the weakness instead of stopping at awareness."}</p>
-            <Link className="button secondary" href="/security-hub">
+            <Link className="button secondary" href={`/security-hub?from=${encodeURIComponent(module.slug)}`}>
               Open Security Hub →
             </Link>
           </article>
@@ -146,7 +148,7 @@ export default function LearningModulePage() {
               After improving the habit, reassess it. The goal is not one
               perfect session; it is a safer pattern that holds up over time.
             </p>
-            <Link className="button secondary" href="/assessment">
+            <Link className="button secondary" href={`/assessment?returnTo=${encodeURIComponent(`/learn/${module.slug}`)}`}>
               Reassess your security →
             </Link>
           </article>
