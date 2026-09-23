@@ -12300,8 +12300,12 @@ select,
   display: flex;
   align-items: center;
   width: 42px;
+  min-width: 42px;
   height: 42px;
-  padding: 4px;
+  min-height: 42px;
+  flex: 0 0 42px;
+  box-sizing: border-box;
+  padding: 3px;
   border: 1px solid rgba(244,180,0,.72);
   border-radius: 999px;
   background: rgba(255,255,255,.96);
@@ -12320,11 +12324,7 @@ select,
 }
 
 .team-profile-seal span {
-  color: #9a6900;
-  font-size: .55rem;
-  line-height: 1.12;
-  font-weight: 950;
-  letter-spacing: .12em;
+  display: none;
 }
 
 .team-member-profile-page .team-profile-content {
@@ -12406,14 +12406,17 @@ select,
     right: 14px;
     top: auto;
     bottom: 18px;
-    width: 40px;
-    height: 40px;
-    padding: 3px;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    min-height: 38px;
+    flex: 0 0 38px;
+    padding: 2px;
   }
 
   .team-profile-seal-icon {
-    width: 32px;
-    height: 32px;
+    width: 31px;
+    height: 31px;
   }
 
   .team-member-profile-page .team-profile-content h2 {
