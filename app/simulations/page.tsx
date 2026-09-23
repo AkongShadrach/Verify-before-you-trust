@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Hero, Explain } from "@/components/ui";
 import { createClient } from "@/lib/browser-client";
+import { getLearningModule } from "@/lib/learning-curriculum";
 import "./simulation-results.module.css";
 
 type Choice = { text: string };
@@ -47,6 +48,7 @@ export default function Simulations() {
   const supabase = useMemo(() => createClient(), []);
   const [requestedScenarioSlugs, setRequestedScenarioSlugs] = useState<string[]>([]);
   const [returnTo, setReturnTo] = useState<string | null>(null);
+  const [learningModuleSlug, setLearningModuleSlug] = useState<string | null>(null);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
@@ -63,6 +65,7 @@ export default function Simulations() {
     const requestedSlugs = requested.length ? requested : legacyScenario ? [legacyScenario] : [];
     setRequestedScenarioSlugs(requestedSlugs);
     setReturnTo(params.get("returnTo"));
+    setLearningModuleSlug(params.get("learningModule"));
     async function loadScenarios() {
       setLoading(true); setError("");
       try {
@@ -134,7 +137,7 @@ export default function Simulations() {
 
   async function createAttemptIfNeeded() {
     if (!userId) return null; if (attemptId) return attemptId;
-    const { data, error: attemptError } = await supabase.from("simulation_attempts").insert({ user_id: userId, score: 0 }).select("id").single();
+    const { data, error: attemptError } = await supabase.from("simulation_attempts").insert({ user_id: userId, score: 0, learning_module_slug: learningModuleSlug }).select("id").single();
     if (attemptError) { console.error("Could not create simulation attempt:", attemptError); return null; }
     setAttemptId(data.id); return data.id;
   }
@@ -161,7 +164,9 @@ export default function Simulations() {
   if (!scenarios.length) return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Learn to recognize suspicious situations before they become real-world problems.</Hero><section className="section narrow"><div className="sim"><h2>No simulations available</h2><p>There are currently no active simulation scenarios available.</p></div></section></main>;
 
   if (completed) {
-    const result = scoreMessage(score, visibleScenarios.length); const missed = visibleScenarios.length - score;
+    const result = scoreMessage(score, visibleScenarios.length);
+    const resultModule = learningModuleSlug ? getLearningModule(learningModuleSlug) : null;
+    const moduleReturnHref = returnTo || (resultModule ? `/learn/${resultModule.slug}` : null); const missed = visibleScenarios.length - score;
     const strongestCategories = [...practicalCategories].sort((a, b) => b.score - a.score).slice(0, 2);
     const practiceCategories = practicalCategories.slice(0, 3); const practiceSkills = practicalSkills.slice(0, 4);
     return <main>
@@ -186,10 +191,24 @@ export default function Simulations() {
         </div>
         {practiceSkills.length > 0 && <div className="simulation-skills"><strong><Lightbulb size={18} strokeWidth={2.2} aria-hidden="true" />Specific skills to strengthen</strong><div>{practiceSkills.map((item) => <span className="tag" key={item.skill}>{item.skill.replaceAll("_", " ")} · {item.score}%</span>)}</div></div>}
         <div className="feedback simulation-principle"><strong><ShieldCheck size={18} strokeWidth={2.2} aria-hidden="true" />Security principle to remember</strong><p>When a situation involves urgency, money, credentials, verification codes or recovery information, pause and verify before you act.</p></div>
+        {resultModule && (
+          <div className="simulation-learning-context">
+            <div>
+              <div className="eyebrow">WHAT TO DO NEXT</div>
+              <h2>Continue your learning journey.</h2>
+              <p><strong>{resultModule.title}</strong></p>
+              <p>{resultModule.improveFocus || "Use this result to strengthen the security habit covered by this module, then reassess the same area."}</p>
+            </div>
+            <div className="simulation-learning-actions">
+              {moduleReturnHref ? <Link className="button primary" href={moduleReturnHref}>Return to learning module →</Link> : null}
+              {resultModule.assessmentArea ? <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(resultModule.assessmentArea)}&returnTo=${encodeURIComponent(`/learn/${resultModule.slug}`)}`}>Reassess this area →</Link> : null}
+            </div>
+          </div>
+        )}
         <div className="simulation-next-step"><strong><ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />Recommended next step</strong><p>{percentage >= 75 ? "Keep practicing unfamiliar scenarios and continue applying verification habits in real situations." : "Practice again, focusing first on the lowest-scoring practical areas and the warning signs you missed."}</p></div>
         <p className="simulation-signature">VERIFY BEFORE YOU TRUST.</p>
         <div className="simulation-result-actions"><button className="button primary" onClick={restartSimulation}>Practice again</button>{returnTo ? (
-          <Link className="button primary" href={returnTo}>Return to learning module →</Link>
+          <Link className="button primary" href={moduleReturnHref}>Return to learning module →</Link>
         ) : null}
         <Link className="button secondary" href="/security-hub">Return to Security Hub</Link></div>
       </div></section>
