@@ -39,7 +39,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/analyzer",
     assessHref: "/assessment",
-    scenarioSlugs: ["lookalike-domain","phishing-link"],
+    scenarioSlugs: ["lookalike-domain","bank-alert-link"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
@@ -53,7 +53,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["phishing-urgency","fake-support-whatsapp"],
+    scenarioSlugs: ["bank-alert-link","fake-support-whatsapp"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
