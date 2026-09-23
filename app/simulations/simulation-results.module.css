@@ -408,3 +408,49 @@
   color: #22864a !important;
   stroke: #22864a !important;
 }
+
+
+:global(.simulation-learning-context) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #c9dce8;
+  border-left: 4px solid var(--gold);
+  border-radius: .75rem;
+  background: linear-gradient(135deg, #f8fbfc, #fff);
+}
+
+:global(.simulation-learning-context h2) {
+  margin: .2rem 0 .4rem;
+}
+
+:global(.simulation-learning-context p) {
+  margin: .3rem 0;
+  color: #52656f;
+  max-width: 62ch;
+}
+
+:global(.simulation-learning-actions) {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+:global(.simulation-learning-actions .button) {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  :global(.simulation-learning-context) {
+    flex-direction: column;
+  }
+
+  :global(.simulation-learning-actions) {
+    justify-content: flex-start;
+  }
+}
