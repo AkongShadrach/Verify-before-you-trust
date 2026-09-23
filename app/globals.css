@@ -12787,3 +12787,35 @@ button.security-area-card:focus-visible {
     display: none;
   }
 }
+
+
+/* Learning Center mobile curriculum control */
+.learn-mobile-module-toggle {
+  display: none;
+}
+
+.learn-guided-modules.is-collapsed {
+  display: block;
+}
+
+@media (max-width: 650px) {
+  .learn-mobile-module-toggle {
+    display: flex;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 20px;
+  }
+
+  .learn-mobile-module-toggle .button {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .learn-guided-modules.is-collapsed {
+    display: none;
+  }
+
+  .learn-guided-modules.is-expanded {
+    display: block;
+  }
+}
