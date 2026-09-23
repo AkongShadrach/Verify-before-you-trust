@@ -3,7 +3,6 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import LearningCenterExplore from "@/components/LearningCenterExplore";
-import SecurityAreaCards from "@/components/SecurityAreaCards";
 import { LEARNING_MODULES } from "@/lib/learning-curriculum";
 
 const MASTER_SECURITY_AREAS = [
