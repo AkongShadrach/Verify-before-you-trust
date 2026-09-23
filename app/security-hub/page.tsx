@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/browser-client";
 import {
   BadgeCheck,
@@ -108,6 +108,12 @@ export default function SecurityHub() {
   const [signedIn, setSignedIn] = useState(false);
   const [healthLoading, setHealthLoading] = useState(true);
   const [areaScores, setAreaScores] = useState<AreaScore[]>([]);
+
+  // Always open the Security Hub at its true top so the Explore controls
+  // and account/profile controls are visible immediately.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, []);
 
   useEffect(() => {
     const supabase = createClient();
