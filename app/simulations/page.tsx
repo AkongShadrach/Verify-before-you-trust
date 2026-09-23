@@ -207,7 +207,7 @@ export default function Simulations() {
         )}
         <div className="simulation-next-step"><strong><ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />Recommended next step</strong><p>{percentage >= 75 ? "Keep practicing unfamiliar scenarios and continue applying verification habits in real situations." : "Practice again, focusing first on the lowest-scoring practical areas and the warning signs you missed."}</p></div>
         <p className="simulation-signature">VERIFY BEFORE YOU TRUST.</p>
-        <div className="simulation-result-actions"><button className="button primary" onClick={restartSimulation}>Practice again</button>{returnTo ? (
+        <div className="simulation-result-actions"><button className="button primary" onClick={restartSimulation}>Practice again</button>{returnTo && moduleReturnHref ? (
           <Link className="button primary" href={moduleReturnHref}>Return to learning module →</Link>
         ) : null}
         <Link className="button secondary" href="/security-hub">Return to Security Hub</Link></div>
