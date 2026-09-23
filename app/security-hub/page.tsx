@@ -110,6 +110,7 @@ export default function SecurityHub() {
   const [healthLoading, setHealthLoading] = useState(true);
   const [areaScores, setAreaScores] = useState<AreaScore[]>([]);
   const [sourceModuleSlug, setSourceModuleSlug] = useState<string | null>(null);
+  const [latestPracticalModuleSlug, setLatestPracticalModuleSlug] = useState<string | null>(null);
 
   // Always open the Security Hub at its true top. Manual restoration plus
   // two animation-frame resets prevents browser/Next scroll restoration
@@ -303,8 +304,15 @@ export default function SecurityHub() {
 
   const sourceModule = useMemo(() => (sourceModuleSlug ? getLearningModule(sourceModuleSlug) : undefined), [sourceModuleSlug]);
 
+  const latestPracticalModule = useMemo(
+    () => latestPracticalModuleSlug ? getLearningModule(latestPracticalModuleSlug) : undefined,
+    [latestPracticalModuleSlug],
+  );
+
+  const learningContextModule = sourceModule ?? latestPracticalModule;
+
   const sourceAreaScore = useMemo(
-    () => sourceModule ? areaScores.find((item) => item.area.name === sourceModule.assessmentArea) : undefined,
+    () => sourceModule ? areaScores.find((item) => item.area.name === learningContextModule.assessmentArea) : undefined,
     [areaScores, sourceModule],
   );
 
@@ -355,12 +363,12 @@ export default function SecurityHub() {
 
       <section className="section" style={{ paddingTop: "0.5rem" }}>
         <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub keeps your latest result for each security area. A focused assessment updates only that area, while your other area results remain available until you reassess them. Dedicated result pages remain available for deeper detail.</p></div></div>
-        {sourceModule && (
+        {learningContextModule && (
           <div className="security-learning-context">
             <div>
               <div className="eyebrow">IMPROVE THIS LEARNING AREA</div>
-              <h3>{sourceModule.title}</h3>
-              <p>{sourceModule.improveFocus}</p>
+              <h3>{learningContextModule.title}</h3>
+              <p>{learningContextModule.improveFocus}</p>
               <small>
                 {sourceModule.assessmentArea}
                 {sourceAreaScore?.assessment !== null && sourceAreaScore?.assessment !== undefined ? ` · Latest assessment ${sourceAreaScore.assessment}%` : " · No assessment result for this area yet"}
@@ -368,7 +376,7 @@ export default function SecurityHub() {
               </small>
             </div>
             <div className="security-learning-actions">
-              <Link className="button primary" href={`/learn/${sourceModule.slug}`}>Return to learning module →</Link>
+              <Link className="button primary" href={`/learn/${learningContextModule.slug}`}>Return to learning module →</Link>
               <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(sourceModule.assessmentArea ?? sourceModule.area)}&returnTo=${encodeURIComponent(`/security-hub?from=${sourceModule.slug}`)}`}>Reassess this area →</Link>
             </div>
           </div>
