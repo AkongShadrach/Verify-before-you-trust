@@ -46,6 +46,7 @@ function healthLabel(score: number) { if (score >= 80) return "Strong"; if (scor
 export default function Simulations() {
   const supabase = useMemo(() => createClient(), []);
   const [requestedScenarioSlugs, setRequestedScenarioSlugs] = useState<string[]>([]);
+  const [returnTo, setReturnTo] = useState<string | null>(null);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
@@ -61,6 +62,7 @@ export default function Simulations() {
     const legacyScenario = params.get("scenario");
     const requestedSlugs = requested.length ? requested : legacyScenario ? [legacyScenario] : [];
     setRequestedScenarioSlugs(requestedSlugs);
+    setReturnTo(params.get("returnTo"));
     async function loadScenarios() {
       setLoading(true); setError("");
       try {
@@ -186,7 +188,10 @@ export default function Simulations() {
         <div className="feedback simulation-principle"><strong><ShieldCheck size={18} strokeWidth={2.2} aria-hidden="true" />Security principle to remember</strong><p>When a situation involves urgency, money, credentials, verification codes or recovery information, pause and verify before you act.</p></div>
         <div className="simulation-next-step"><strong><ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />Recommended next step</strong><p>{percentage >= 75 ? "Keep practicing unfamiliar scenarios and continue applying verification habits in real situations." : "Practice again, focusing first on the lowest-scoring practical areas and the warning signs you missed."}</p></div>
         <p className="simulation-signature">VERIFY BEFORE YOU TRUST.</p>
-        <div className="simulation-result-actions"><button className="button primary" onClick={restartSimulation}>Practice again</button><Link className="button secondary" href="/security-hub">Return to Security Hub</Link></div>
+        <div className="simulation-result-actions"><button className="button primary" onClick={restartSimulation}>Practice again</button>{returnTo ? (
+          <Link className="button primary" href={returnTo}>Return to learning module →</Link>
+        ) : null}
+        <Link className="button secondary" href="/security-hub">Return to Security Hub</Link></div>
       </div></section>
     </main>;
   }
