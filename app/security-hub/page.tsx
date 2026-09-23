@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/browser-client";
+import { getLearningModule } from "@/lib/learning-curriculum";
 import {
   BadgeCheck,
   Brain,
@@ -108,6 +109,7 @@ export default function SecurityHub() {
   const [signedIn, setSignedIn] = useState(false);
   const [healthLoading, setHealthLoading] = useState(true);
   const [areaScores, setAreaScores] = useState<AreaScore[]>([]);
+  const [sourceModuleSlug, setSourceModuleSlug] = useState<string | null>(null);
 
   // Always open the Security Hub at its true top. Manual restoration plus
   // two animation-frame resets prevents browser/Next scroll restoration
@@ -130,6 +132,12 @@ export default function SecurityHub() {
       window.cancelAnimationFrame(firstFrame);
       window.history.scrollRestoration = previousRestoration;
     };
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const from = params.get("from");
+    setSourceModuleSlug(from && getLearningModule(from) ? from : null);
   }, []);
 
   useEffect(() => {
@@ -293,6 +301,13 @@ export default function SecurityHub() {
     return () => { mounted = false; };
   }, []);
 
+  const sourceModule = useMemo(() => (sourceModuleSlug ? getLearningModule(sourceModuleSlug) : undefined), [sourceModuleSlug]);
+
+  const sourceAreaScore = useMemo(
+    () => sourceModule ? areaScores.find((item) => item.area.name === sourceModule.assessmentArea) : undefined,
+    [areaScores, sourceModule],
+  );
+
   const assessedCount = useMemo(() => areaScores.filter((item) => item.assessment !== null || item.practical !== null).length, [areaScores]);
 
   const assessmentAverage = useMemo(() => {
@@ -340,6 +355,25 @@ export default function SecurityHub() {
 
       <section className="section" style={{ paddingTop: "0.5rem" }}>
         <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub keeps your latest result for each security area. A focused assessment updates only that area, while your other area results remain available until you reassess them. Dedicated result pages remain available for deeper detail.</p></div></div>
+        {sourceModule && (
+          <div className="security-learning-context">
+            <div>
+              <div className="eyebrow">IMPROVE THIS LEARNING AREA</div>
+              <h3>{sourceModule.title}</h3>
+              <p>{sourceModule.improveFocus}</p>
+              <small>
+                {sourceModule.assessmentArea}
+                {sourceAreaScore?.assessment !== null && sourceAreaScore?.assessment !== undefined ? ` · Latest assessment ${sourceAreaScore.assessment}%` : " · No assessment result for this area yet"}
+                {sourceAreaScore?.practical !== null && sourceAreaScore?.practical !== undefined ? ` · Practical ${sourceAreaScore.practical}%` : ""}
+              </small>
+            </div>
+            <div className="security-learning-actions">
+              <Link className="button primary" href={`/learn/${sourceModule.slug}`}>Return to learning module →</Link>
+              <Link className="button secondary" href={`/assessment?area=${encodeURIComponent(sourceModule.assessmentArea ?? sourceModule.area)}&returnTo=${encodeURIComponent(`/security-hub?from=${sourceModule.slug}`)}`}>Reassess this area →</Link>
+            </div>
+          </div>
+        )}
+
         {healthLoading ? <div className="card security-health-loading">Loading your latest security health...</div> : !signedIn ? <div className="card security-health-loading"><strong>Sign in to see your personal security picture.</strong><p>Your area results are private to your account.</p><Link className="button primary" href="/login">Sign in</Link></div> : <>
           <div className="security-health-summary">
             <strong>{assessedCount} of {areaScores.length || 10} security areas have results</strong>
@@ -440,6 +474,12 @@ export default function SecurityHub() {
         .security-health-title { display:flex; align-items:center; gap:.7rem; color:var(--blue2); font-weight:850; }
         .security-health-card p { margin:.8rem 0 1rem; color:var(--muted); }
         .security-health-loading { border-top:4px solid var(--gold); }
+        .security-learning-context { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin:1rem 0; padding:1rem; border:1px solid #c9dce8; border-left:4px solid var(--gold); border-radius:.75rem; background:linear-gradient(135deg,#f8fbfc,#fff); }
+        .security-learning-context h3 { margin:.15rem 0 .35rem; color:var(--blue2); }
+        .security-learning-context p { margin:.35rem 0; color:#52656f; max-width:62ch; }
+        .security-learning-context small { display:block; color:#66757d; }
+        .security-learning-actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
+        .security-learning-actions .button { white-space:nowrap; }
         .security-health-summary { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:1rem 0; padding:.8rem 1rem; border:1px solid #d9e2e7; border-radius:.65rem; background:#f8fbfc; color:#5f6f78; }
         .security-health-summary strong { color:var(--blue2); }
         .security-health-dashboard { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1rem 0; }
@@ -476,7 +516,7 @@ export default function SecurityHub() {
         .security-explore-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; padding:.8rem; background:#fff; border:1px solid #d9e2e7; border-top:0; border-radius:0 0 .75rem .75rem; }
         .security-explore-link { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3rem; padding:.75rem .85rem; border:1px solid #d9e2e7; border-radius:.55rem; background:#f8fbfc; color:#123247; text-decoration:none; font-weight:700; }
         .security-explore-link:hover { border-color:#0b4f71; background:#eef7fb; }
-        @media(max-width:700px){ .security-health-grid,.security-area-grid,.security-explore-menu{grid-template-columns:1fr;} .security-area-scores{grid-template-columns:1fr;} .security-health-dashboard{grid-template-columns:1fr;} .security-health-metric{padding:.85rem;} }
+        @media(max-width:700px){ .security-learning-context{flex-direction:column;} .security-learning-actions{justify-content:flex-start;} .security-health-grid,.security-area-grid,.security-explore-menu{grid-template-columns:1fr;} .security-area-scores{grid-template-columns:1fr;} .security-health-dashboard{grid-template-columns:1fr;} .security-health-metric{padding:.85rem;} }
       `}</style>
     </main>
   );
