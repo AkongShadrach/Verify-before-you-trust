@@ -49,7 +49,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/analyzer",
     assessHref: "/assessment",
-    scenarioSlugs: ["lookalike-domain","bank-alert-link"],
+    scenarioSlugs: ["bank-alert-link","fake-support-whatsapp"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
@@ -220,6 +220,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
     assessHref: "/assessment",
+    scenarioSlugs: ["too-much-personal-information","unnecessary-id-copy"],
     assessmentArea: "Privacy & Personal Data",
   },
   {
@@ -238,7 +239,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["old-document-cleanup","verification-code-identity"],
+    scenarioSlugs: ["verification-code-identity"],
     assessmentArea: "Identity Protection",
   },
   {
@@ -467,6 +468,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "business-account-security-explained",
     practiceHref: "/business",
     assessHref: "/assessment",
+    scenarioSlugs: ["shared-business-password","unexpected-business-admin"],
     assessmentArea: "Business & Organization Security",
   },
   {
