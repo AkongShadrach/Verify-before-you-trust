@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { Hero } from "@/components/ui";
 import { getLearningModule, LEARNING_MODULES } from "@/lib/learning-curriculum";
@@ -8,6 +9,15 @@ import { getLearningModule, LEARNING_MODULES } from "@/lib/learning-curriculum";
 export default function LearningModulePage() {
   const params = useParams<{ slug: string }>();
   const module = getLearningModule(params.slug);
+
+  useEffect(() => {
+    if (!module) return;
+    try {
+      window.localStorage.setItem("vbyt-learning-last-opened", module.slug);
+    } catch {
+      // The module remains fully usable if browser storage is unavailable.
+    }
+  }, [module?.slug]);
 
   if (!module) {
     return (
