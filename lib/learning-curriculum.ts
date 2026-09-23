@@ -277,7 +277,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "phishing-messages-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["bank-alert-link","fake-support-whatsapp"],
+    scenarioSlugs: ["bank-alert-link","delivery-fee-phishing"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
