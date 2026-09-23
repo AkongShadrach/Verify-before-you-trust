@@ -24,15 +24,14 @@ export default function JesseMathiasProfile() {
               alt="Jesse Mathias"
             />
             </div>
-            <div className="team-profile-seal" aria-label="Official VERIFY BEFORE YOU TRUST team member">
+            <div className="team-profile-seal" aria-label="VERIFY BEFORE YOU TRUST">
               <Image
                 src="/logo-icon.png"
-                alt=""
+                alt="VERIFY BEFORE YOU TRUST"
                 width={44}
                 height={44}
                 className="team-profile-seal-icon"
               />
-              <span>OFFICIAL<br />TEAM</span>
             </div>
           </div>
 
