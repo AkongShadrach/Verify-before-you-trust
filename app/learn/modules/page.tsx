@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import SiteSearch from "@/components/SiteSearch";
 import LearningCenterExplore from "@/components/LearningCenterExplore";
@@ -8,14 +8,29 @@ import { LEARNING_MODULES, LEARNING_PATHS } from "@/lib/learning-curriculum";
 
 export default function LearningModulesPage() {
   const [openPath, setOpenPath] = useState("start-here");
+  const [selectedArea, setSelectedArea] = useState("All areas");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const area = params.get("area");
+    if (area) setSelectedArea(area);
+  }, []);
+
+  const visibleModules = useMemo(
+    () =>
+      LEARNING_MODULES.filter(
+        (module) => selectedArea === "All areas" || module.area === selectedArea,
+      ),
+    [selectedArea],
+  );
 
   const grouped = useMemo(
     () =>
       LEARNING_PATHS.map((path) => ({
         ...path,
-        modules: LEARNING_MODULES.filter((module) => module.path === path.id),
+        modules: visibleModules.filter((module) => module.path === path.id),
       })),
-    [],
+    [visibleModules],
   );
 
   return (
@@ -41,8 +56,17 @@ export default function LearningModulesPage() {
 
         <div className="section-heading">
           <small>GUIDED MODULES</small>
-          <h2>{LEARNING_MODULES.length} lessons</h2>
+          <h2>{visibleModules.length} lessons</h2>
           <p>Choose a learning path, then open the module you need.</p>
+          {selectedArea !== "All areas" ? (
+            <button
+              type="button"
+              className="learn-directory-filter"
+              onClick={() => setSelectedArea("All areas")}
+            >
+              Showing: {selectedArea} · Show all lessons
+            </button>
+          ) : null}
         </div>
 
         <div className="learn-module-directory">
