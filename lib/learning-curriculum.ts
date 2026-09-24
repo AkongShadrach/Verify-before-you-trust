@@ -176,7 +176,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     path: "money",
     area: "Financial & Payment Security",
     title: "A Payment Screenshot Is Not Proof",
-    knowledgeSlug: "fake-payment-evidence-explained",
+    knowledgeSlug: "payment-confirmation-explained",
     description: "Learn how fake or misleading payment evidence can create pressure to release goods or services.",
     outcome: "You can identify the authoritative source that confirms whether money actually arrived.",
     lesson: "A payment screenshot shows what someone wants you to believe, not necessarily what your account received. Before releasing goods or services, check your own bank or payment account, transaction history or official notification. Trust the actual transaction record, not a screenshot supplied by the payer.",
@@ -186,7 +186,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Make 'confirm actual receipt' a required step before releasing goods or services.",
 
     practiceHref: "/simulations",
-    verifyHref: "/knowledge/fake-payment-evidence-explained",
+    verifyHref: "/knowledge/payment-confirmation-explained",
     assessHref: "/assessment",
     scenarioSlugs: ["fake-payment-screenshot"],
     assessmentArea: "Financial & Payment Security",
