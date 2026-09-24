@@ -186,7 +186,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Make 'confirm actual receipt' a required step before releasing goods or services.",
 
     practiceHref: "/simulations",
-    verifyHref: "/knowledge/payment-confirmation-explained",
+    verifyHref: "/verify/payment-received",
     assessHref: "/assessment",
     scenarioSlugs: ["fake-payment-screenshot"],
     assessmentArea: "Financial & Payment Security",
