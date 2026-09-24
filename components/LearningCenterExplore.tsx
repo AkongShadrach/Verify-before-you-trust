@@ -20,9 +20,9 @@ export default function LearningCenterExplore() {
           practice, verification, assessment and improvement.
         </p>
         <strong className="learn-journey-chain">
-          <span>LEARN</span> <i>&gt;</i> <span>PRACTICE</span> <i>&gt;</i>{" "}
-          <span>VERIFY</span> <i>&gt;</i> <span>ASSESS</span> <i>&gt;</i>{" "}
-          <span>IMPROVE</span> <i>&gt;</i> <span>REASSESS</span>
+          <span>LEARN</span> <i>→</i> <span>PRACTICE</span> <i>→</i>{" "}
+          <span>VERIFY</span> <i>→</i> <span>ASSESS</span> <i>→</i>{" "}
+          <span>IMPROVE</span> <i>→</i> <span>REASSESS</span>
         </strong>
       </div>
 
