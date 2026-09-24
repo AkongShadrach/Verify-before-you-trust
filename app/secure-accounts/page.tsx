@@ -547,7 +547,20 @@ export default function SecureAccounts() {
       if (!details) return;
 
       details.open = true;
-      details.scrollIntoView({ block: "start" });
+
+      const section = document.getElementById("email-accounts");
+      if (!section) return;
+
+      const headerOffset = 92;
+      const top =
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        headerOffset;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
     };
 
     const frame = window.requestAnimationFrame(openEmailGuides);
