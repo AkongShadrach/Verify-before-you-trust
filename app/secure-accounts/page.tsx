@@ -903,7 +903,15 @@ export default function SecureAccounts() {
             const CategoryIcon = category.icon;
 
             return (
-              <Card
+              <div
+                key={category.title}
+                id={
+                  category.title === "Email accounts"
+                    ? "email-accounts"
+                    : undefined
+                }
+              >
+                <Card
                 key={category.title}
                 title={
                   <span
@@ -972,7 +980,8 @@ export default function SecureAccounts() {
                     </p>
                   </div>
                 </Explain>
-              </Card>
+                </Card>
+              </div>
             );
           })}
         </div>
