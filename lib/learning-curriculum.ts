@@ -105,6 +105,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Strengthen the email account that acts as a gateway to other services.",
     knowledgeSlug: "mfa-explained",
     practiceHref: "/simulations",
+    verifyHref: "/secure-accounts#email-accounts",
     assessHref: "/assessment",
     scenarioSlugs: ["leaked-password-alert","password-reuse"],
     assessmentArea: "Account Security",
