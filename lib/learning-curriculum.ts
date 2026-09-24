@@ -205,7 +205,9 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Compare the amount requested with the amount displayed on the POS screen before approving; for a disputed transaction, use the bank/payment provider's official receipt or support channel."],
     improveFocus: "Adopt a final-amount check for every POS transaction.",
 
+    knowledgeSlug: "pos-safety-nigeria",
     practiceHref: "/simulations",
+    verifyHref: "/knowledge/pos-safety-nigeria",
     assessHref: "/assessment",
     scenarioSlugs: ["pos-amount-change","pos-double-charge"],
     assessmentArea: "Financial & Payment Security",
