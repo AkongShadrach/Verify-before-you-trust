@@ -165,6 +165,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Adopt a repeatable pre-payment verification checklist.",
     knowledgeSlug: "verify-before-you-pay",
     practiceHref: "/simulations",
+    verifyHref: "/verify/bank-transfer",
     assessHref: "/assessment",
     scenarioSlugs: ["fake-payment-screenshot","pos-amount-change"],
     assessmentArea: "Financial & Payment Security",
