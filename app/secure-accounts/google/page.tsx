@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect } from "react";
 import { Hero, Card, Steps } from "@/components/ui";
 
 const googleChecks = [
@@ -415,6 +418,32 @@ const googleChecks = [
 ];
 
 export default function GoogleSecurity() {
+  useEffect(() => {
+    if (window.location.hash !== "#recovery-information") return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const section = document.getElementById("recovery-information");
+      const details = section?.querySelector("details") as HTMLDetailsElement | null;
+
+      if (!section || !details) return;
+
+      details.open = true;
+
+      const headerOffset = 92;
+      const top =
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        headerOffset;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <main>
       <Hero
@@ -457,10 +486,18 @@ export default function GoogleSecurity() {
 
         <div className="grid">
           {googleChecks.map((check) => (
-            <Card title={check.title} key={check.title}>
-              <p>{check.summary}</p>
+            <div
+              key={check.title}
+              id={
+                check.title === "Review your recovery information"
+                  ? "recovery-information"
+                  : undefined
+              }
+            >
+              <Card title={check.title}>
+                <p>{check.summary}</p>
 
-              <Steps label="Click to see protection steps">
+                <Steps label="Click to see protection steps">
                 <h4>Step-by-step</h4>
 
                 <ol>
@@ -472,8 +509,9 @@ export default function GoogleSecurity() {
                 <p>
                   <strong>VERIFY:</strong> {check.verify}
                 </p>
-              </Steps>
-            </Card>
+                </Steps>
+              </Card>
+            </div>
           ))}
         </div>
       </section>
