@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
 import { Hero, Card, Explain } from "@/components/ui";
 import type { LucideIcon } from "lucide-react";
@@ -533,6 +536,25 @@ function EducationalNumber({
 }
 
 export default function SecureAccounts() {
+  useEffect(() => {
+    if (window.location.hash !== "#email-accounts") return;
+
+    const openEmailGuides = () => {
+      const details = document.getElementById(
+        "email-accounts-guides",
+      ) as HTMLDetailsElement | null;
+
+      if (!details) return;
+
+      details.open = true;
+      details.scrollIntoView({ block: "start" });
+    };
+
+    const frame = window.requestAnimationFrame(openEmailGuides);
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const cryptoCategory = accountCategories.find(
     (category) => category.title === "Crypto accounts & wallets",
   );
@@ -933,7 +955,16 @@ export default function SecureAccounts() {
               >
                 <p>{category.summary}</p>
 
-                <Explain term="View available guides">
+                <details
+                  id={
+                    category.title === "Email accounts"
+                      ? "email-accounts-guides"
+                      : undefined
+                  }
+                  className="explain"
+                >
+                  <summary>View available guides</summary>
+                  <div>
                   {category.title === "Crypto accounts & wallets" ? (
                     <>
                       <div>
@@ -979,7 +1010,8 @@ export default function SecureAccounts() {
                       actually using.
                     </p>
                   </div>
-                </Explain>
+                </div>
+                </details>
                 </Card>
               </div>
             );
