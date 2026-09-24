@@ -144,6 +144,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Remove or update weak, obsolete or exposed recovery methods.",
 
     practiceHref: "/simulations",
+    verifyHref: "/secure-accounts/google#recovery-information",
     assessHref: "/assessment",
     scenarioSlugs: ["account-recovery-scam","email-password-reset"],
     assessmentArea: "Account Security",
