@@ -1,6 +1,7 @@
 import { Hero, Card } from "@/components/ui";
 import SiteSearch from "@/components/SiteSearch";
 import { createClient } from "@/lib/browser-client";
+import { Building2, UserRound } from "lucide-react";
 
 const knowledgePaths = [
   {
@@ -11,6 +12,7 @@ const knowledgePaths = [
       "Learn the practical habits that protect your accounts, devices, identity, money, privacy and everyday digital life.",
     href: "/knowledge/path/personal",
     action: "Explore Personal Security →",
+    icon: UserRound,
   },
   {
     number: "02",
@@ -20,6 +22,7 @@ const knowledgePaths = [
       "Learn cybersecurity through an organizational lens, including access control, payment verification, employee security, recovery and incident response.",
     href: "/knowledge/path/business",
     action: "Explore Business & Organization →",
+    icon: Building2,
   },
 ];
 
@@ -75,6 +78,9 @@ export default function Knowledge() {
               href={path.href}
               className="knowledge-path-card"
             >
+              <div className="knowledge-path-icon" aria-hidden="true">
+                <path.icon size={30} strokeWidth={2.1} />
+              </div>
               <div className="knowledge-path-number">{path.number}</div>
               <div className="knowledge-path-eyebrow">{path.eyebrow}</div>
               <p>{path.description}</p>
