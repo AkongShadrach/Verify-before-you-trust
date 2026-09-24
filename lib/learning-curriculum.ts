@@ -137,6 +137,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     title: "Secure the Recovery Route",
     description: "Learn why recovery email addresses, phone numbers and backup methods deserve the same attention as passwords.",
     outcome: "You can review recovery methods without treating them as an afterthought.",
+    knowledgeSlug: "account-recovery-explained",
     lesson: "Recovery methods can become an alternative way into an account. Review the recovery email, phone number and backup methods for important services. Remove old or exposed methods and make sure every recovery route is still controlled and protected by you.",
     practiceFocus: "Map the recovery methods that could be used to regain access to an important account.",
     verifyFocus: "Check whether each recovery route is still controlled by you and protected appropriately.",
