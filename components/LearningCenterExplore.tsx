@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { LEARNING_MODULES, LEARNING_PATHS } from "@/lib/learning-curriculum";
 
@@ -38,7 +39,12 @@ export default function LearningCenterExplore() {
           aria-expanded={open}
           aria-controls="learn-explore-menu"
         >
-          {open ? "Close Explore" : "Explore Learning Center >"}
+          <span>{open ? "Close Explore" : "Explore Learning Center"}</span>
+          {open ? (
+            <ChevronUp size={20} strokeWidth={2.2} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={20} strokeWidth={2.2} aria-hidden="true" />
+          )}
         </button>
       </div>
 
