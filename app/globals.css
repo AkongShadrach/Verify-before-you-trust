@@ -10900,6 +10900,27 @@ select,
 .knowledge-path-selection .grid {
   gap: 18px;
 }
+.knowledge-path-icon {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: .85rem;
+  border-radius: 15px;
+  background: #fff7df;
+  color: #c48700;
+  box-shadow: inset 0 0 0 1px rgba(196,135,0,.06);
+}
+
+@media (max-width: 600px) {
+  .knowledge-path-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: .7rem;
+  }
+}
+
 .knowledge-path-selection .knowledge-path-card .card-link,
 .knowledge-path-selection .knowledge-path-card .card-link:focus,
 .knowledge-path-selection .knowledge-path-card .card-link:focus-visible,
