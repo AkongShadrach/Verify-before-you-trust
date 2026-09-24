@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
 import { Explain } from "@/components/ui";
 
+// Knowledge articles are backed by live Supabase content. Do not cache a 404 before an article is published or renamed.
+export const dynamic = "force-dynamic";
+
 type Article = {
   slug: string;
   title: string;
