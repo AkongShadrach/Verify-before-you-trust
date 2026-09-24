@@ -13560,9 +13560,11 @@ button.security-area-card:focus-visible {
 
 .learn-journey-chain i {
   font-style: normal;
-  font-weight: 800;
-  font-size: .9em;
-  opacity: .8;
+  font-weight: 700;
+  font-size: .72em;
+  line-height: 1;
+  opacity: .78;
+  margin: 0 .04em;
 }
 
 .learn-explore-heading {
