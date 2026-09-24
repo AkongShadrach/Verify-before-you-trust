@@ -12959,6 +12959,14 @@ button.security-area-card:focus-visible {
 .learn-explore-trigger {
   flex: 0 0 auto;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.learn-explore-trigger svg {
+  flex: 0 0 auto;
 }
 
 .learn-explore-menu {
