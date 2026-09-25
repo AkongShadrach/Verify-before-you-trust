@@ -45,6 +45,7 @@ const publicRoutes = [
   "/verify/crypto-recovery-phrase",
   "/verify/crypto-transaction-verification",
   "/verify/incident-first-response",
+  "/verify/evidence-preservation",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
