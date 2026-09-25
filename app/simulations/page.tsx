@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -57,6 +57,9 @@ export default function Simulations() {
   const [answerResults, setAnswerResults] = useState<AnswerResult[]>([]); const [savingAnswer, setSavingAnswer] = useState(false);
   const [completed, setCompleted] = useState(false); const [userId, setUserId] = useState<string | null>(null);
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
+  const questionRef = useRef<HTMLElement | null>(null);
+  const resultScoreRef = useRef<HTMLDivElement | null>(null);
+  const shouldScrollRef = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -154,7 +157,23 @@ export default function Simulations() {
     if (userId) { const activeAttemptId = await createAttemptIfNeeded(); if (activeAttemptId) { await saveAnswer(activeAttemptId, currentScenario.id, choiceIndex, isCorrect ? 1 : 0); if (currentIndex === visibleScenarios.length - 1) await supabase.from("simulation_attempts").update({ score: newScore, completed_at: new Date().toISOString() }).eq("id", activeAttemptId); } }
     setSavingAnswer(false);
   }
-  function nextScenario() { if (currentIndex >= visibleScenarios.length - 1) { setCompleted(true); return; } setCurrentIndex((value) => value + 1); setSelectedIndex(null); }
+  function nextScenario() {
+    shouldScrollRef.current = true;
+    if (currentIndex >= visibleScenarios.length - 1) { setCompleted(true); return; }
+    setCurrentIndex((value) => value + 1);
+    setSelectedIndex(null);
+  }
+  useEffect(() => {
+    if (!shouldScrollRef.current) return;
+    shouldScrollRef.current = false;
+    requestAnimationFrame(() => {
+      const target = completed ? resultScoreRef.current : questionRef.current;
+      if (!target) return;
+      const headerOffset = 96;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
+  }, [currentIndex, completed]);
   function previousScenario() { if (currentIndex === 0 || selectedIndex !== null) return; setCurrentIndex((value) => value - 1); setSelectedIndex(null); }
   function restartSimulation() { setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
   function selectArea(area: string) { setSelectedArea(area); setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
@@ -172,7 +191,7 @@ export default function Simulations() {
     return <main>
       <Hero eyebrow="SIMULATION RESULTS" title="Your practical security health.">This result reflects how you responded to realistic security situations — not just what you know in theory.</Hero>
       <section className="section narrow"><div className="sim simulation-result">
-        <div className="simulation-result-score">
+        <div ref={resultScoreRef} className="simulation-result-score">
           <small><Target size={16} strokeWidth={2.3} aria-hidden="true" />PRACTICAL SECURITY HEALTH</small>
           <div className="simulation-result-percentage">{percentage}%</div>
           <p>{score}/{visibleScenarios.length} scenarios answered correctly <span aria-hidden="true">·</span> {result.level}</p>
@@ -244,7 +263,7 @@ export default function Simulations() {
       <small>Score: {score}/{visibleScenarios.length}</small>
     </div>
 
-    <article className="question">
+    <article ref={questionRef} className="question">
       <div>
         <small>{currentScenario.securityArea} · Scenario {currentIndex + 1}/{visibleScenarios.length}</small>
         <h3>{currentScenario.title}</h3>
