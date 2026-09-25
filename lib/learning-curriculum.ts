@@ -395,7 +395,17 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyHref: "/verify/app-download-safety",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["fake-bank-app","malicious-apk","phone-permission"],
+    scenarioSlugs: [
+      "fake-bank-app",
+      "malicious-apk",
+      "phone-permission",
+      "fake-security-update",
+      "job-interview-apk",
+      "remote-support-install",
+      "grant-application-install",
+      "delivery-app-install",
+      "cracked-software-download",
+    ],
     assessmentArea: "Device & Mobile Security",
   },
   {
