@@ -319,6 +319,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyFocus: "Contact the person through a previously trusted channel rather than the message or profile making the request.",
     verifyMethods: ["Call the person using a number already saved or independently obtained; for an organisation, use its official website or published contact number instead of replying to the requesting account."],
     improveFocus: "Adopt an independent-callback rule for unusual requests.",
+    knowledgeSlug: "impersonation-scams-explained",
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
