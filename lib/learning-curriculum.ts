@@ -639,7 +639,21 @@ export const LEARNING_MODULES: LearningModule[] = [
     knowledgeSlug: "payment-fraud",
     practiceHref: "/business",
     assessHref: "/assessment",
-    scenarioSlugs: ["vendor-bank-change","ceo-payment-request"],
+    verifyHref: "/verify/payment-fraud",
+    scenarioSlugs: [
+      "vendor-bank-change",
+      "ceo-payment-request",
+      "changed-invoice-details",
+      "business-crypto-wallet-change",
+      "business-payment-qr-code",
+      "business-payment-link",
+      "fake-payment-screenshot",
+      "business-test-payment",
+      "business-duplicate-payment",
+      "business-last-minute-beneficiary",
+      "business-confidential-payment",
+      "business-familiar-supplier-new-contact",
+    ],
     assessmentArea: "Business & Organization Security",
   },
 ];
@@ -647,3 +661,4 @@ export const LEARNING_MODULES: LearningModule[] = [
 export function getLearningModule(slug: string) {
   return LEARNING_MODULES.find((module) => module.slug === slug);
 }
+
