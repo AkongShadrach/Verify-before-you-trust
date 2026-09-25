@@ -229,7 +229,13 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/verify/personal-information",
     assessHref: "/assessment",
-    scenarioSlugs: ["too-much-personal-information","nin-request-for-giveaway"],
+    scenarioSlugs: [
+      "too-much-personal-information",
+      "nin-request-for-giveaway",
+      "bank-call-otp",
+      "unnecessary-id-copy",
+      "fake-support-whatsapp",
+    ],
     assessmentArea: "Privacy & Personal Data",
   },
   {
