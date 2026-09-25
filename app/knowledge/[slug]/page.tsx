@@ -844,16 +844,14 @@ export default async function KnowledgeArticle({ params }: Props) {
         </div>
 
         {verificationGuideHref && (
-          <div className="knowledge-verification-cta">
-            <div>
-              <small>STRUCTURED VERIFICATION GUIDE</small>
-              <h3>Ready to apply this lesson?</h3>
-              <p>
-                Work through the recovery-phrase verification guide with
-                practical checks and real-world examples. Never enter your
-                actual recovery phrase into the guide.
-              </p>
-            </div>
+          <div className="result">
+            <small>STRUCTURED VERIFICATION GUIDE</small>
+            <h3>Ready to apply this lesson?</h3>
+            <p>
+              Work through the recovery-phrase verification guide with
+              practical checks and real-world examples. Never enter your
+              actual recovery phrase into the guide.
+            </p>
 
             <Link
               href={verificationGuideHref}
