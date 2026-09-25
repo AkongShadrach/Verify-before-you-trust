@@ -42,6 +42,7 @@ const publicRoutes = [
   "/verify/payment",
   "/verify/social-media",
   "/verify/whatsapp",
+  "/verify/crypto-recovery-phrase",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
