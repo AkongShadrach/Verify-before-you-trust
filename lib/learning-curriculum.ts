@@ -392,6 +392,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Remove unnecessary or suspicious apps and review their permissions.",
 
     knowledgeSlug: "app-download-safety",
+    verifyHref: "/verify/app-download-safety",
     practiceHref: "/simulations",
     assessHref: "/assessment",
     scenarioSlugs: ["fake-bank-app","malicious-apk","phone-permission"],
