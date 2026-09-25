@@ -487,6 +487,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Check the destination address and network in the wallet itself, compare the address through a trusted source or previously verified contact, and use the official wallet/exchange interface before confirming."],
     improveFocus: "Adopt a final transaction checklist before irreversible transfers.",
     knowledgeSlug: "crypto-transaction-verification",
+    verifyHref: "/verify/crypto-transaction-verification",
     practiceHref: "/crypto",
     assessHref: "/assessment",
     scenarioSlugs: ["crypto-network","crypto-address-check","wrong-wallet-address"],
