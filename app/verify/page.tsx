@@ -16,95 +16,218 @@ const items = [
   {
     title: "WhatsApp message",
     description:
-      "A WhatsApp message, profile or request that may involve impersonation, urgency, money, account access or suspicious links.",
-    href: "/verify/whatsapp",
+      "Received a WhatsApp message or request you are unsure about? Take the message to the message analyzer before you respond.",
+    href: "/analyzer",
   },
   {
     title: "Email",
     description:
-      "An email that appears unusual, urgent, threatening, rewarding or suspicious, especially when it asks you to click, pay or provide information.",
-    href: "/verify/email",
+      "Paste a suspicious email or email request into the message analyzer before clicking, replying, paying or sharing information.",
+    href: "/analyzer",
   },
   {
     title: "Payment request",
     description:
-      "A request to pay money, send a payment screenshot, approve a transaction or respond to an unusual payment instruction.",
-    href: "/verify/payment",
+      "Received a payment request as a message? Paste it into the message analyzer before approving, sending money or responding.",
+    href: "/analyzer",
   },
   {
     title: "Bank or transfer request",
     description:
-      "A bank-transfer instruction, recipient account, account-number change, payment request or other request involving money movement.",
-    href: "/verify/bank-transfer",
+      "Received a bank-transfer instruction or changed payment detail in a message? Analyze the message before acting.",
+    href: "/analyzer",
   },
   {
     title: "Job offer",
     description:
-      "A job, recruitment or work-from-home opportunity that asks for money, personal information, documents or unusual actions.",
-    href: "/verify/job-offer",
+      "Received a recruitment or work-from-home message? Analyze the offer before paying, sharing documents or continuing the conversation.",
+    href: "/analyzer",
   },
   {
     title: "Investment opportunity",
     description:
-      "An investment, trading or money-making opportunity that promises returns, urgency, guaranteed profit or unusual payment instructions.",
-    href: "/verify/investment",
+      "Received an investment or money-making message? Analyze the message before sending money or sharing sensitive information.",
+    href: "/analyzer",
   },
   {
     title: "Online seller",
     description:
-      "A seller, marketplace listing, social-media shop or online vendor you are unsure about before paying or sharing information.",
-    href: "/verify/online-seller",
+      "Received a seller's message or offer? Analyze the message before paying, sharing information or moving the conversation elsewhere.",
+    href: "/analyzer",
   },
   {
-    title: "Crypto transaction",
+    title: "Crypto request",
     description:
-      "A cryptocurrency transaction, wallet address, token, network or digital-asset request you are unsure about.",
-    href: "/crypto",
+      "Received a crypto-related message, wallet request or transaction instruction? Analyze the message before sending or signing anything.",
+    href: "/analyzer",
   },
   {
-    title: "Social-media account",
+    title: "Social-media message",
     description:
-      "A social-media profile, account or message that may be impersonating someone or requesting money, information or account access.",
-    href: "/verify/social-media",
+      "Received a suspicious social-media message or request? Analyze it before responding, paying or sharing account information.",
+    href: "/analyzer",
   },
 ];
 
-const guidedVerification = [
+const securityAreas = [
   {
-    title: "Protect Your Recovery Phrase",
+    name: "Account Security",
+    slug: "account-security",
     description:
-      "A structured guide for requests, support messages, websites or troubleshooting instructions involving wallet recovery phrases, seed phrases or other recovery secrets.",
-    href: "/verify/crypto-recovery-phrase",
+      "Protect accounts, credentials, authentication methods, and recovery access.",
+    guides: [],
   },
   {
-    title: "Verify a Crypto Transaction",
+    name: "Device & Mobile Security",
+    slug: "device-mobile-security",
     description:
-      "Check the asset, recipient, wallet address, network, amount, fees, approvals and final confirmation before signing or sending a crypto transaction.",
-    href: "/verify/crypto-transaction-verification",
+      "Protect phones, computers, apps, downloads, updates, and mobile access.",
+    guides: [],
   },
   {
-    title: "First Response When Something Goes Wrong",
+    name: "Scam, Phishing & Social Engineering",
+    slug: "scam-phishing-social-engineering",
     description:
-      "A step-by-step response when an account, device, payment, credential or other security situation may already have been compromised.",
-    href: "/verify/incident-first-response",
+      "Recognize manipulation, impersonation, phishing, and scam tactics.",
+    guides: [
+      {
+        title: "WhatsApp Verification",
+        description:
+          "Verify WhatsApp identities, unusual requests, urgency, links and other suspicious conversations before acting.",
+        href: "/verify/whatsapp",
+      },
+      {
+        title: "Email Verification",
+        description:
+          "Verify email sender identity, unusual requests, links, attachments, urgency and other suspicious email signals.",
+        href: "/verify/email",
+      },
+      {
+        title: "Job Offer Verification",
+        description:
+          "Verify recruiters, organisations, payment requests, sensitive-information requests and unusual recruitment instructions.",
+        href: "/verify/job-offer",
+      },
+      {
+        title: "Investment Verification",
+        description:
+          "Verify the person or organisation behind an investment opportunity, its claims, platform and payment instructions.",
+        href: "/verify/investment",
+      },
+      {
+        title: "Online Seller Verification",
+        description:
+          "Verify sellers, listings, identities, prices, payment arrangements and delivery claims before paying.",
+        href: "/verify/online-seller",
+      },
+      {
+        title: "Social-Media Account Verification",
+        description:
+          "Verify account identity, impersonation risks, unusual requests and account information before trusting the profile.",
+        href: "/verify/social-media",
+      },
+    ],
   },
   {
-    title: "Preserve Evidence and Report",
+    name: "Financial & Payment Security",
+    slug: "financial-payment-security",
     description:
-      "Record what happened, preserve useful evidence, protect sensitive information and report a security incident through an appropriate channel.",
-    href: "/verify/evidence-preservation",
+      "Protect money, transfers, payments, banking activity, and payment evidence.",
+    guides: [
+      {
+        title: "Payment Verification",
+        description:
+          "Verify beneficiaries, amounts, changed bank details, independent confirmation and payment evidence before acting.",
+        href: "/verify/payment",
+      },
+      {
+        title: "Bank Transfer Verification",
+        description:
+          "Verify the beneficiary, changed bank details, amount and payment instruction before approving a transfer.",
+        href: "/verify/bank-transfer",
+      },
+    ],
   },
   {
-    title: "Business Account Security",
+    name: "Privacy & Personal Data",
+    slug: "privacy-personal-data",
     description:
-      "Review business accounts, administrator access, MFA, recovery methods, sessions, connected applications, permissions and offboarding.",
-    href: "/verify/business-account-security",
+      "Protect personal information, sensitive data, permissions, and privacy choices.",
+    guides: [],
   },
   {
-    title: "Business Payment Changes",
+    name: "Network & Internet Security",
+    slug: "network-internet-security",
     description:
-      "Verify changed supplier details, urgent payment requests, invoices, beneficiaries, wallet addresses, QR codes and other consequential payment instructions.",
-    href: "/verify/payment-fraud",
+      "Use networks, websites, Wi-Fi, and online connections safely.",
+    guides: [],
+  },
+  {
+    name: "Crypto & Digital Asset Security",
+    slug: "crypto-digital-asset-security",
+    description:
+      "Protect wallets, recovery secrets, transactions, networks, and digital assets.",
+    guides: [
+      {
+        title: "Protect Your Recovery Phrase",
+        description:
+          "Verify requests, support messages, websites and troubleshooting instructions involving wallet recovery phrases and other recovery secrets.",
+        href: "/verify/crypto-recovery-phrase",
+      },
+      {
+        title: "Verify a Crypto Transaction",
+        description:
+          "Check the asset, recipient, wallet address, network, amount, fees, approvals and final confirmation before signing or sending.",
+        href: "/verify/crypto-transaction-verification",
+      },
+    ],
+  },
+  {
+    name: "Identity Protection",
+    slug: "identity-protection",
+    description:
+      "Protect identity information, documents, and identity-verification processes.",
+    guides: [],
+  },
+  {
+    name: "Incident Response & Recovery",
+    slug: "incident-response-recovery",
+    description:
+      "Respond to compromise, fraud, device loss, data exposure, and recovery needs.",
+    guides: [
+      {
+        title: "First Response When Something Goes Wrong",
+        description:
+          "Respond safely when an account, device, payment, credential or other security situation may already have been compromised.",
+        href: "/verify/incident-first-response",
+      },
+      {
+        title: "Preserve Evidence and Report",
+        description:
+          "Record what happened, preserve useful evidence, protect sensitive information and report an incident appropriately.",
+        href: "/verify/evidence-preservation",
+      },
+    ],
+  },
+  {
+    name: "Business & Organization Security",
+    slug: "business-organization-security",
+    description:
+      "Protect organizational accounts, access, devices, payments, data, and recovery.",
+    guides: [
+      {
+        title: "Business Account Security",
+        description:
+          "Review business accounts, administrator access, MFA, recovery methods, sessions, connected applications, permissions and offboarding.",
+        href: "/verify/business-account-security",
+      },
+      {
+        title: "Business Payment Changes",
+        description:
+          "Verify changed supplier details, urgent payment requests, invoices, beneficiaries, wallet addresses, QR codes and other consequential business payment instructions.",
+        href: "/verify/payment-fraud",
+      },
+    ],
   },
 ];
 
@@ -133,19 +256,10 @@ export default function Verify() {
           </p>
 
           <p>
-            Choose the situation that comes closest to what you are dealing
-            with. The platform will guide you toward the most appropriate
-            verification, learning or response workflow.
+            Use Quick Verification when you have something specific in front
+            of you that you want to analyze. Use Guided Verification when you
+            want a structured method for verifying the wider situation.
           </p>
-
-          <Explain term="What happens after I choose?">
-            Depending on the situation, you may be asked for additional
-            information such as a message, link, description or other relevant
-            details. The goal is not simply to label something safe or
-            dangerous. A useful verification result should explain the risk,
-            show why the result was reached, identify what could not be
-            verified, and tell you what to do next.
-          </Explain>
 
           <Explain term="What should I never share?">
             Never submit passwords, one-time passwords, recovery phrases,
@@ -159,21 +273,18 @@ export default function Verify() {
         <div className="section-heading">
           <small>QUICK VERIFICATION</small>
 
-          <h2>What are you trying to verify?</h2>
+          <h2>Have something suspicious right now?</h2>
 
           <p>
-            Start with the situation that most closely matches what happened.
-            These are the fast entry points for common verification needs.
+            Choose what you received. Except for suspicious links, these
+            options take you to the central message analyzer, where you can
+            bring the suspicious message or request for analysis.
           </p>
         </div>
 
         <div className="grid">
           {items.map((item) => (
-            <Card
-              title={item.title}
-              href={item.href}
-              key={item.title}
-            >
+            <Card title={item.title} href={item.href} key={item.title}>
               {item.description}
             </Card>
           ))}
@@ -184,27 +295,60 @@ export default function Verify() {
         <div className="section-heading">
           <small>GUIDED VERIFICATION</small>
 
-          <h2>Need a deeper verification guide?</h2>
+          <h2>Verify a situation step by step</h2>
 
           <p>
-            These structured guides are designed for higher-impact situations
-            where a simple check is not enough. They are useful whether you
-            arrive here directly or reach them through a learning module.
+            Browse the guided verification library using the same ten security
+            areas used throughout the Knowledge Center. Each guide provides a
+            structured method for applying verification to a real situation.
           </p>
         </div>
 
         <div className="grid">
-          {guidedVerification.map((item) => (
+          {securityAreas.map((area) => (
             <Card
-              title={item.title}
-              href={item.href}
-              key={item.title}
+              title={area.name}
+              href={`#security-area-${area.slug}`}
+              key={area.slug}
             >
-              {item.description}
+              {area.description}
             </Card>
           ))}
         </div>
       </section>
+
+      {securityAreas.map((area) => (
+        <section
+          className="section"
+          id={`security-area-${area.slug}`}
+          key={area.slug}
+        >
+          <div className="section-heading">
+            <small>{area.name.toUpperCase()}</small>
+            <h2>{area.name}</h2>
+            <p>{area.description}</p>
+          </div>
+
+          {area.guides.length > 0 ? (
+            <div className="grid">
+              {area.guides.map((guide) => (
+                <Card title={guide.title} href={guide.href} key={guide.title}>
+                  {guide.description}
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="result">
+              <strong>No dedicated guided verification guide yet.</strong>
+              <p>
+                This security area is part of the platform's verification
+                framework. Dedicated guided verification resources will appear
+                here as this area is expanded.
+              </p>
+            </div>
+          )}
+        </section>
+      ))}
 
       <section className="section narrow">
         <div className="result">
@@ -223,20 +367,19 @@ export default function Verify() {
             understanding a security topic and applying it to a real decision.
           </p>
 
-          <Explain term="Why are some guides more detailed?">
-            Some situations involve several decisions rather than one simple
-            check. For example, a crypto transaction may require separate
-            verification of the asset, recipient, network, amount, fees and
-            final wallet confirmation. Business account security may require
-            reviewing MFA, recovery, sessions, connected applications and
-            permissions. The guided pages make those checks explicit.
+          <Explain term="Why are some areas empty?">
+            The ten security areas are the shared taxonomy for the platform,
+            matching the Knowledge Center. Not every area needs a dedicated
+            guided verification page at the same time. The structure lets new
+            guides be added to the correct area without changing the navigation
+            model.
           </Explain>
 
           <Explain term="Can I use a guide without taking the lesson?">
-            Yes. The guided verification pages are public resources. The
-            learning modules link to the same guides so learners can apply what
-            they have just studied, but the guides are also available directly
-            when someone needs them.
+            Yes. The guided verification pages are public resources. Learning
+            modules link to the same guides so learners can apply what they
+            have studied, but anyone can use a guide directly when they need
+            it.
           </Explain>
         </div>
       </section>
