@@ -570,6 +570,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Save the original messages, URLs, phone numbers, transaction references and timestamps, then report through the affected provider's official website/app or an appropriate official reporting channel."],
     improveFocus: "Prepare a safe incident record that can be given to the relevant provider or authority.",
 
+    knowledgeSlug: "evidence-preservation-explained",
     practiceHref: "/emergency",
     assessHref: "/assessment",
     scenarioSlugs: ["evidence-before-delete","whatsapp-payment-evidence","sender-deletes-payment-request"],
