@@ -566,6 +566,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     lesson: "Evidence can help a bank, platform, service provider or authority understand what happened. Preserve the original messages, phone numbers, URLs, account details, transaction references and timestamps before deleting or changing them unnecessarily. Keep the record factual and report it through the appropriate official channel.",
     practiceFocus: "Practise identifying useful evidence without escalating or interfering with an incident.",
     verifyFocus: "Preserve relevant messages, references, timestamps and records before deleting or changing them unnecessarily.",
+    verifyHref: "/verify/evidence-preservation",
     verifyMethods: ["Save the original messages, URLs, phone numbers, transaction references and timestamps, then report through the affected provider's official website/app or an appropriate official reporting channel."],
     improveFocus: "Prepare a safe incident record that can be given to the relevant provider or authority.",
 
