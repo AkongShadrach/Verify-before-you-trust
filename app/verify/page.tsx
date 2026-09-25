@@ -247,7 +247,7 @@ export default function Verify() {
   };
 
   return (
-    <main>
+    <main className="verify-page">
       <Hero
         eyebrow="VERIFY"
         title="Before you click. Before you pay. Before you trust."
@@ -258,8 +258,8 @@ export default function Verify() {
         next step.
       </Hero>
 
-      <section className="section narrow">
-        <div className="result">
+      <section className="section narrow verify-intro">
+        <div className="verify-intro-card">
           <strong>Start with the situation—not the cybersecurity jargon.</strong>
 
           <p>
@@ -283,7 +283,7 @@ export default function Verify() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section verify-quick-section">
         <div className="section-heading">
           <small>QUICK VERIFICATION</small>
 
@@ -296,16 +296,16 @@ export default function Verify() {
           </p>
         </div>
 
-        <div className="grid">
+        <div className="grid verify-quick-grid">
           {items.map((item) => (
-            <Card title={item.title} href={item.href} key={item.title}>
+            <Card className="verify-quick-card" title={item.title} href={item.href} key={item.title}>
               {item.description}
             </Card>
           ))}
         </div>
       </section>
 
-      <section className="section" id="guided-verification-areas">
+      <section className="section verify-guided-section" id="guided-verification-areas">
         <div className="section-heading">
           <small>GUIDED VERIFICATION</small>
 
@@ -369,8 +369,8 @@ export default function Verify() {
         </section>
       ))}
 
-      <section className="section narrow">
-        <div className="result">
+      <section className="section narrow verify-journey-section">
+        <div className="verify-journey-card">
           <strong>How Verify fits into the learning system.</strong>
 
           <p>
@@ -403,8 +403,8 @@ export default function Verify() {
         </div>
       </section>
 
-      <section className="section narrow">
-        <div className="result">
+      <section className="section narrow verify-results-section">
+        <div className="verify-results-card">
           <strong>What a verification result should help you understand.</strong>
 
           <p>
@@ -434,8 +434,8 @@ export default function Verify() {
         </div>
       </section>
 
-      <section className="section narrow">
-        <div className="callout">
+      <section className="section narrow verify-final-section">
+        <div className="verify-final-card">
           <strong>VERIFY BEFORE YOU TRUST.</strong>
 
           <p>
