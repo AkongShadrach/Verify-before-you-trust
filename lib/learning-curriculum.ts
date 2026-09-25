@@ -273,6 +273,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Complete one concrete cleanup action and record what changed.",
     knowledgeSlug: "data-exposure",
     practiceHref: "/simulations",
+    verifyHref: "/verify/data-exposure",
     assessHref: "/assessment",
     scenarioSlugs: ["old-document-cleanup","public-profile-oversharing"],
     assessmentArea: "Privacy & Personal Data",
