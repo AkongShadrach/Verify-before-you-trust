@@ -391,6 +391,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Find the app through the official app store or the developer's official website, compare the publisher details, and check the requested permissions before installing."],
     improveFocus: "Remove unnecessary or suspicious apps and review their permissions.",
 
+    knowledgeSlug: "app-download-safety",
     practiceHref: "/simulations",
     assessHref: "/assessment",
     scenarioSlugs: ["fake-bank-app","malicious-apk","phone-permission"],
