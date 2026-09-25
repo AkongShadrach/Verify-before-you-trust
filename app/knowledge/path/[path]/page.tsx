@@ -121,6 +121,16 @@ export default function KnowledgePath() {
     return counts;
   }, [articles, areas]);
 
+  const handleAreaSelect = (name: string) => {
+    setSelectedArea(name);
+    window.requestAnimationFrame(() => {
+      document.getElementById("knowledge-area-content")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
+
   const visibleSecurityAreas = MASTER_SECURITY_AREAS.filter(
     (area) =>
       pathKey === "business" || area !== "Business & Organization Security",
@@ -190,7 +200,7 @@ export default function KnowledgePath() {
           }))}
           allCount={articles.length}
           selected={selectedArea}
-          onSelect={setSelectedArea}
+          onSelect={handleAreaSelect}
           className="knowledge-security-area-cards"
         />
 
@@ -201,7 +211,7 @@ export default function KnowledgePath() {
         </small>
 
         {!loading && filteredArticles.length > 0 && (
-          <div className="grid" style={{ marginTop: "1rem" }}>
+          <div id="knowledge-area-content" className="grid" style={{ marginTop: "1rem", scrollMarginTop: "110px" }}>
             {filteredArticles.map((article) => (
               <Card key={article.id} title={article.title} href={`/knowledge/${article.slug}`}>
                 <p>{article.category ?? "Security guidance"}</p>
