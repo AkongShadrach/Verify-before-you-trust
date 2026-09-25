@@ -1,4 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import { Hero, Card, Explain } from "@/components/ui";
+import SecurityAreaCards from "@/components/SecurityAreaCards";
 
 const items = [
   {
@@ -232,6 +236,16 @@ const securityAreas = [
 ];
 
 export default function Verify() {
+  const [selectedSecurityArea, setSelectedSecurityArea] = useState("All areas");
+  const totalGuides = securityAreas.reduce((total, area) => total + area.guides.length, 0);
+
+  const handleSecurityAreaSelect = (name: string) => {
+    setSelectedSecurityArea(name);
+    const targetId =
+      name === "All areas" ? "guided-verification-areas" : `security-area-${securityAreas.find((area) => area.name === name)?.slug ?? ""}`;
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <main>
       <Hero
@@ -291,7 +305,7 @@ export default function Verify() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="guided-verification-areas">
         <div className="section-heading">
           <small>GUIDED VERIFICATION</small>
 
@@ -304,17 +318,22 @@ export default function Verify() {
           </p>
         </div>
 
-        <div className="grid">
-          {securityAreas.map((area) => (
-            <Card
-              title={area.name}
-              href={`#security-area-${area.slug}`}
-              key={area.slug}
-            >
-              {area.description}
-            </Card>
-          ))}
-        </div>
+        <SecurityAreaCards
+          items={securityAreas.map((area) => ({
+            name: area.name,
+            count: area.guides.length,
+          }))}
+          allCount={totalGuides}
+          selected={selectedSecurityArea}
+          onSelect={handleSecurityAreaSelect}
+          className="knowledge-security-area-cards"
+        />
+
+        <small>
+          {selectedSecurityArea === "All areas"
+            ? `${totalGuides} guided verification guide${totalGuides === 1 ? "" : "s"} across the security areas.`
+            : `${securityAreas.find((area) => area.name === selectedSecurityArea)?.guides.length ?? 0} guided verification guide${(securityAreas.find((area) => area.name === selectedSecurityArea)?.guides.length ?? 0) === 1 ? "" : "s"} in ${selectedSecurityArea}.`}
+        </small>
       </section>
 
       {securityAreas.map((area) => (
@@ -324,7 +343,7 @@ export default function Verify() {
           key={area.slug}
         >
           <div className="section-heading">
-            <small>{area.name.toUpperCase()}</small>
+            <small>SECURITY AREA</small>
             <h2>{area.name}</h2>
             <p>{area.description}</p>
           </div>
