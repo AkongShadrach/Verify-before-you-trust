@@ -39,8 +39,20 @@ export default function LearningSecurityAreasPage() {
   );
 
   const toggleArea = (area: string) => {
+    const willOpen = openArea !== area;
     setOpenArea((current) => (current === area ? null : area));
     setOpenPath(null);
+
+    if (willOpen) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document.getElementById(`learning-security-area-${encodeURIComponent(area)}`)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        });
+      });
+    }
   };
 
   const togglePath = (area: string, pathId: string) => {
@@ -77,8 +89,10 @@ export default function LearningSecurityAreasPage() {
 
             return (
               <section
+                id={`learning-security-area-${encodeURIComponent(area)}`}
                 className={`learn-security-area-group ${areaOpen ? "expanded" : ""}`}
                 key={area}
+                style={{ scrollMarginTop: "110px" }}
               >
                 <button
                   type="button"
