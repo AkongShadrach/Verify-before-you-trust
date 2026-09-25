@@ -528,6 +528,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Contact the affected bank, platform, network provider or service through its official website, app or published phone number; do not use contact details supplied by the suspected attacker."],
     improveFocus: "Create a simple first-response sequence for the incidents most relevant to you.",
     knowledgeSlug: "incident-first-response",
+    verifyHref: "/verify/incident-first-response",
     practiceHref: "/emergency",
     assessHref: "/assessment",
     scenarioSlugs: ["incident-breach","malware-after-install"],
