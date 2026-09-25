@@ -636,6 +636,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Call the supplier using a phone number already stored in your business records, confirm the change through a previously trusted channel, and use official bank/payment records before approving the payment."],
     improveFocus: "Make independent verification mandatory for high-impact payment or beneficiary changes.",
 
+    knowledgeSlug: "payment-fraud",
     practiceHref: "/business",
     assessHref: "/assessment",
     scenarioSlugs: ["vendor-bank-change","ceo-payment-request"],
