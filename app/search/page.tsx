@@ -1,4 +1,4 @@
-import SiteSearch from "@/components/SiteSearch";
+import GlobalSearch from "@/components/GlobalSearch";
 import { Hero } from "@/components/ui";
 
 export default function SearchPage() {
@@ -8,11 +8,10 @@ export default function SearchPage() {
         eyebrow="SEARCH"
         title="Find the security guidance you need."
       >
-        Search the VERIFY BEFORE YOU TRUST Knowledge Center for practical
-        cybersecurity lessons, concepts and guidance.
+        Search the entire VERIFY BEFORE YOU TRUST website for lessons, concepts, security areas, verification guides, tools and practical scenarios.
       </Hero>
 
-      <SiteSearch />
+      <GlobalSearch />
 
       <section className="section narrow">
         <div className="callout">
