@@ -13780,17 +13780,7 @@ button.security-area-card:focus-visible {
   border-bottom: 1px solid rgba(11, 61, 92, .07);
 }
 
-.verify-guided-section > .section-heading,
-.verify-guided-section > .security-area-cards,
-.verify-guided-section > small,
-.verify-guided-section > section {
-  width: min(1240px, calc(100% - 48px));
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .verify-guided-section .security-area-cards {
-  max-width: 760px;
   margin-top: 1.5rem;
 }
 
@@ -13908,11 +13898,8 @@ button.security-area-card:focus-visible {
     min-height: 0;
   }
 
-  .verify-guided-section > .section-heading,
-  .verify-guided-section > .security-area-cards,
-  .verify-guided-section > small,
-  .verify-guided-section > section {
-    width: calc(100% - 40px);
+  .verify-guided-section .security-area-cards {
+    width: 100%;
   }
 }
 
