@@ -77,15 +77,21 @@ export async function GET(request: Request) {
 
   if (supabase) {
     const pattern = `%${query}%`;
-    const [knowledge, scenarios] = await Promise.all([
-      supabase.from("knowledge_articles").select("slug,title,category,content,locale").eq("published", true)
-        .or(`title.ilike.${pattern},category.ilike.${pattern},content.ilike.${pattern}`).limit(40),
-      supabase.from("simulation_scenarios").select("slug,title,category,scenario_text,learning_objective,warning_signs,security_area_id").eq("active", true)
-        .or(`title.ilike.${pattern},category.ilike.${pattern},scenario_text.ilike.${pattern},learning_objective.ilike.${pattern}`).limit(40),
+    const [knowledgeTitle, knowledgeCategory, knowledgeContent, scenarioTitle, scenarioCategory, scenarioText, scenarioObjective] = await Promise.all([
+      supabase.from("knowledge_articles").select("slug,title,category,content,locale").eq("published", true).ilike("title", pattern).limit(40),
+      supabase.from("knowledge_articles").select("slug,title,category,content,locale").eq("published", true).ilike("category", pattern).limit(40),
+      supabase.from("knowledge_articles").select("slug,title,category,content,locale").eq("published", true).ilike("content", pattern).limit(40),
+      supabase.from("simulation_scenarios").select("slug,title,category,scenario_text,learning_objective,warning_signs,security_area_id").eq("active", true).ilike("title", pattern).limit(40),
+      supabase.from("simulation_scenarios").select("slug,title,category,scenario_text,learning_objective,warning_signs,security_area_id").eq("active", true).ilike("category", pattern).limit(40),
+      supabase.from("simulation_scenarios").select("slug,title,category,scenario_text,learning_objective,warning_signs,security_area_id").eq("active", true).ilike("scenario_text", pattern).limit(40),
+      supabase.from("simulation_scenarios").select("slug,title,category,scenario_text,learning_objective,warning_signs,security_area_id").eq("active", true).ilike("learning_objective", pattern).limit(40),
     ]);
 
-    if (!knowledge.error) {
-      for (const article of knowledge.data || []) {
+    const knowledgeMap = new Map<string, typeof knowledgeTitle.data[number]>();
+    for (const source of [knowledgeTitle, knowledgeCategory, knowledgeContent]) {
+      for (const article of source.data || []) knowledgeMap.set(article.slug, article);
+    }
+    for (const article of knowledgeMap.values()) {
         results.push({
           type: "Knowledge",
           title: article.title,
@@ -97,8 +103,11 @@ export async function GET(request: Request) {
       }
     }
 
-    if (!scenarios.error) {
-      for (const scenario of scenarios.data || []) {
+    const scenarioMap = new Map<string, typeof scenarioTitle.data[number]>();
+    for (const source of [scenarioTitle, scenarioCategory, scenarioText, scenarioObjective]) {
+      for (const scenario of source.data || []) scenarioMap.set(scenario.slug, scenario);
+    }
+    for (const scenario of scenarioMap.values()) {
         results.push({
           type: "Practice",
           title: scenario.title,
