@@ -13616,10 +13616,10 @@ button.security-area-card:focus-visible {
 .verify-page .page-hero::before {
   content: "";
   position: absolute;
-  width: 360px;
-  height: 360px;
-  right: -130px;
-  top: -150px;
+  width: 540px;
+  height: 540px;
+  right: -260px;
+  top: -242px;
   border-radius: 50%;
   background: rgba(244, 180, 0, .10);
   pointer-events: none;
