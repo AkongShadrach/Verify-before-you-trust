@@ -44,6 +44,7 @@ const publicRoutes = [
   "/verify/whatsapp",
   "/verify/crypto-recovery-phrase",
   "/verify/crypto-transaction-verification",
+  "/verify/business-account-security",
   "/verify/incident-first-response",
   "/verify/evidence-preservation",
 ];
