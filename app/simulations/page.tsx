@@ -57,6 +57,7 @@ export default function Simulations() {
   const [answerResults, setAnswerResults] = useState<AnswerResult[]>([]); const [savingAnswer, setSavingAnswer] = useState(false);
   const [completed, setCompleted] = useState(false); const [userId, setUserId] = useState<string | null>(null);
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
+  const [moduleAreaNotice, setModuleAreaNotice] = useState(false);
   const questionRef = useRef<HTMLElement | null>(null);
   const resultScoreRef = useRef<HTMLDivElement | null>(null);
   const shouldScrollRef = useRef(false);
@@ -176,7 +177,19 @@ export default function Simulations() {
   }, [currentIndex, completed]);
   function previousScenario() { if (currentIndex === 0 || selectedIndex !== null) return; setCurrentIndex((value) => value - 1); setSelectedIndex(null); }
   function restartSimulation() { setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
-  function selectArea(area: string) { setSelectedArea(area); setCurrentIndex(0); setSelectedIndex(null); setScore(0); setAttemptId(null); setAnswerResults([]); setCompleted(false); }
+  function selectArea(area: string) {
+    if (learningModuleSlug && area !== "All areas") {
+      setModuleAreaNotice(true);
+      return;
+    }
+    setSelectedArea(area);
+    setCurrentIndex(0);
+    setSelectedIndex(null);
+    setScore(0);
+    setAttemptId(null);
+    setAnswerResults([]);
+    setCompleted(false);
+  }
 
   if (loading) return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Learn to recognize suspicious situations before they become real-world problems.</Hero><section className="section narrow"><div className="sim"><p>Loading your security simulations...</p></div></section></main>;
   if (error) return <main><Hero eyebrow="SIMULATION & LEARNING CENTER" title="Practice before the real threat arrives.">Learn to recognize suspicious situations before they become real-world problems.</Hero><section className="section narrow"><div className="sim"><div className="feedback"><strong>Simulation center unavailable</strong><p>{error}</p></div><button className="button primary" onClick={() => window.location.reload()}>Try again</button></div></section></main>;
@@ -245,6 +258,45 @@ export default function Simulations() {
         ))}
       </div>
     </div>
+
+    {moduleAreaNotice && learningModuleSlug && (() => {
+      const moduleContext = getLearningModule(learningModuleSlug);
+      if (!moduleContext) return null;
+      return (
+        <div
+          className="simulation-module-area-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="simulation-module-area-title"
+        >
+          <div className="simulation-module-area-dialog">
+            <div className="simulation-module-area-icon" aria-hidden="true">
+              <ShieldCheck size={28} strokeWidth={2.2} />
+            </div>
+            <div className="eyebrow">MODULE PRACTICE</div>
+            <h2 id="simulation-module-area-title">
+              You are practicing {moduleContext.title}.
+            </h2>
+            <p>
+              This practice session is focused on the <strong>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"}</strong> assigned to this learning module.
+              Choosing another Security Area would take you outside this module's focused practice set.
+            </p>
+            <p>
+              Complete the scenarios for <strong>Module {moduleContext.number}: {moduleContext.title}</strong> here. You can explore all Security Area simulations separately after returning to the main Simulation Center.
+            </p>
+            <div className="simulation-module-area-actions">
+              <button
+                type="button"
+                className="button primary"
+                onClick={() => setModuleAreaNotice(false)}
+              >
+                Return to Module {moduleContext.number} Practice
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    })()}
 
     <div className="assessment-area-notice" role="status">
       <span className="assessment-area-notice-icon" aria-hidden="true">▮▮▮</span>
