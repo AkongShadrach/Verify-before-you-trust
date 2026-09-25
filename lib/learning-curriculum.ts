@@ -324,7 +324,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["fake-support-whatsapp","family-emergency","scam-call-recording"],
+    scenarioSlugs: ["fake-support-whatsapp","family-emergency","scam-call-recording","personal-details-impersonation"],
     assessmentArea: "Scam, Phishing & Social Engineering",
   },
   {
