@@ -209,20 +209,7 @@ const securityAreas = [
     slug: "network-internet-security",
     description:
       "Use networks, websites, Wi-Fi, and online connections safely.",
-    guides: [
-      {
-        title: "Verify a Person Separately",
-        description:
-          "Verify familiar identities independently when an unusual request could cause financial, account or other serious harm.",
-        href: "/verify/person-separately",
-      },
-      {
-        title: "Identity Information Verification",
-        description:
-          "Verify identity-document requests for purpose, scope, recipient, channel and unnecessary exposure before sharing.",
-        href: "/verify/identity-information",
-      },
-    ],
+    guides: [],
   },
   {
     name: "Crypto & Digital Asset Security",
@@ -249,7 +236,20 @@ const securityAreas = [
     slug: "identity-protection",
     description:
       "Protect identity information, documents, and identity-verification processes.",
-    guides: [],
+    guides: [
+      {
+        title: "Verify a Person Separately",
+        description:
+          "Verify familiar identities independently when an unusual request could cause financial, account or other serious harm.",
+        href: "/verify/person-separately",
+      },
+      {
+        title: "Identity Information Verification",
+        description:
+          "Verify identity-document requests for purpose, scope, recipient, channel and unnecessary exposure before sharing.",
+        href: "/verify/identity-information",
+      },
+    ],
   },
   {
     name: "Incident Response & Recovery",
