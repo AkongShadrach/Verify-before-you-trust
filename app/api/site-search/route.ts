@@ -89,44 +89,50 @@ export async function GET(request: Request) {
       supabase.from("simulation_scenarios").select("slug,title,category,scenario_text,learning_objective,warning_signs,security_area_id").eq("active", true).ilike("learning_objective", pattern).limit(40),
     ]);
 
-    const knowledgeMap = new Map<string, typeof knowledgeTitle.data[number]>();
+    const knowledgeMap = new Map<string, NonNullable<typeof knowledgeTitle.data>[number]>();
     for (const source of [knowledgeTitle, knowledgeCategory, knowledgeContent]) {
-      for (const article of source.data || []) knowledgeMap.set(article.slug, article);
+      for (const article of source.data || []) {
+        knowledgeMap.set(article.slug, article);
+      }
     }
     for (const article of knowledgeMap.values()) {
-        results.push({
-          type: "Knowledge",
+      results.push({
+        type: "Knowledge",
+        title: article.title,
+        description: String(article.content || "").replace(/\s+/g, " ").slice(0, 260),
+        href: `/knowledge/${article.slug}`,
+        area: article.category,
+        score: scoreText({
           title: article.title,
-          description: String(article.content || "").replace(/\s+/g, " ").slice(0, 260),
-          href: `/knowledge/${article.slug}`,
+          description: article.content || "",
           area: article.category,
-          score: scoreText({ title: article.title, description: article.content || "", area: article.category, content: article.content }, query) + 80,
-        });
-      }
+          content: article.content,
+        }, query) + 80,
+      });
     }
 
-    const scenarioMap = new Map<string, typeof scenarioTitle.data[number]>();
+    const scenarioMap = new Map<string, NonNullable<typeof scenarioTitle.data>[number]>();
     for (const source of [scenarioTitle, scenarioCategory, scenarioText, scenarioObjective]) {
-      for (const scenario of source.data || []) scenarioMap.set(scenario.slug, scenario);
+      for (const scenario of source.data || []) {
+        scenarioMap.set(scenario.slug, scenario);
+      }
     }
     for (const scenario of scenarioMap.values()) {
-        results.push({
-          type: "Practice",
+      results.push({
+        type: "Practice",
+        title: scenario.title,
+        description: scenario.learning_objective || String(scenario.scenario_text || "").replace(/\s+/g, " ").slice(0, 220),
+        href: `/simulations?scenarios=${encodeURIComponent(scenario.slug)}`,
+        area: scenario.category,
+        score: scoreText({
           title: scenario.title,
-          description: scenario.learning_objective || String(scenario.scenario_text || "").replace(/\s+/g, " ").slice(0, 220),
-          href: `/simulations?scenarios=${encodeURIComponent(scenario.slug)}`,
+          description: scenario.learning_objective || "",
           area: scenario.category,
-          score: scoreText({
-            title: scenario.title,
-            description: scenario.learning_objective || "",
-            area: scenario.category,
-            content: `${scenario.scenario_text || ""} ${(scenario.warning_signs || []).join(" ")}`,
-          }, query) + 35,
-        });
-      }
+          content: `${scenario.scenario_text || ""} ${(scenario.warning_signs || []).join(" ")}`,
+        }, query) + 35,
+      });
     }
   }
-
   const deduped = new Map<string, Result>();
   for (const result of results) {
     const key = result.href;
