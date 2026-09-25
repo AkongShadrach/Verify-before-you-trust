@@ -458,6 +458,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Review where the recovery phrase is stored and who could access it.",
     knowledgeSlug: "crypto-recovery-phrase",
     practiceHref: "/crypto",
+    verifyHref: "/verify/crypto-recovery-phrase",
     assessHref: "/assessment",
     scenarioSlugs: ["crypto-recovery","fake-crypto-support"],
     assessmentArea: "Crypto & Digital Asset Security",
