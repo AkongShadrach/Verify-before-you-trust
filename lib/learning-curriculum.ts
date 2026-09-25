@@ -364,7 +364,17 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyHref: "/verify/device-security",
     practiceHref: "/simulations",
     assessHref: "/assessment",
-    scenarioSlugs: ["lost-phone-first-response","sim-swap-warning"],
+    scenarioSlugs: [
+      "fake-bank-app",
+      "sim-swap-warning",
+      "fake-bank-support",
+      "lost-phone-recovery-scam",
+      "phone-permission",
+      "browser-security-warning",
+      "screen-share-support",
+      "old-device-session",
+      "malware-after-install",
+    ],
     assessmentArea: "Device & Mobile Security",
   },
   {
