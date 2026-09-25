@@ -252,7 +252,7 @@ export default function Simulations() {
     </div>
 
     <div className="assessment-scope-note">
-      <strong>What this simulation covers</strong>
+      <strong>What this simulation covers:</strong>
       <span>
         These scenarios test practical decision-making in realistic situations. A strong result means you consistently selected the safest response in the scenarios included here; it does not mean every possible real-world threat has been eliminated.
       </span>
