@@ -56,34 +56,55 @@ const items = [
     href: "/verify/online-seller",
   },
   {
-    title: "Business account security",
-    description:
-      "A business account, administrator, recovery method, access request or unusual business instruction that could affect money, data or operations.",
-    href: "/verify/business-account-security",
-  },
-  {
-    title: "Business payment change",
-    description:
-      "A supplier bank-account change, urgent payment request, changed invoice, new wallet address, QR code or other business payment instruction that needs independent verification.",
-    href: "/verify/payment-fraud",
-  },
-  {
     title: "Crypto transaction",
     description:
       "A cryptocurrency transaction, wallet address, token, network or digital-asset request you are unsure about.",
     href: "/crypto",
   },
   {
-    title: "Crypto recovery phrase",
-    description:
-      "A request, recovery instruction, support message or website asking for your wallet recovery phrase or seed phrase.",
-    href: "/verify/crypto-recovery-phrase",
-  },
-  {
     title: "Social-media account",
     description:
       "A social-media profile, account or message that may be impersonating someone or requesting money, information or account access.",
     href: "/verify/social-media",
+  },
+];
+
+const guidedVerification = [
+  {
+    title: "Protect Your Recovery Phrase",
+    description:
+      "A structured guide for requests, support messages, websites or troubleshooting instructions involving wallet recovery phrases, seed phrases or other recovery secrets.",
+    href: "/verify/crypto-recovery-phrase",
+  },
+  {
+    title: "Verify a Crypto Transaction",
+    description:
+      "Check the asset, recipient, wallet address, network, amount, fees, approvals and final confirmation before signing or sending a crypto transaction.",
+    href: "/verify/crypto-transaction-verification",
+  },
+  {
+    title: "First Response When Something Goes Wrong",
+    description:
+      "A step-by-step response when an account, device, payment, credential or other security situation may already have been compromised.",
+    href: "/verify/incident-first-response",
+  },
+  {
+    title: "Preserve Evidence and Report",
+    description:
+      "Record what happened, preserve useful evidence, protect sensitive information and report a security incident through an appropriate channel.",
+    href: "/verify/evidence-preservation",
+  },
+  {
+    title: "Business Account Security",
+    description:
+      "Review business accounts, administrator access, MFA, recovery methods, sessions, connected applications, permissions and offboarding.",
+    href: "/verify/business-account-security",
+  },
+  {
+    title: "Business Payment Changes",
+    description:
+      "Verify changed supplier details, urgent payment requests, invoices, beneficiaries, wallet addresses, QR codes and other consequential payment instructions.",
+    href: "/verify/payment-fraud",
   },
 ];
 
@@ -136,14 +157,13 @@ export default function Verify() {
 
       <section className="section">
         <div className="section-heading">
-          <small>CHOOSE YOUR SITUATION</small>
+          <small>QUICK VERIFICATION</small>
 
           <h2>What are you trying to verify?</h2>
 
           <p>
-            Select the situation that most closely matches what happened.
-            If you are unsure, choose “Something else” and use the guided
-            assistant.
+            Start with the situation that most closely matches what happened.
+            These are the fast entry points for common verification needs.
           </p>
         </div>
 
@@ -157,6 +177,67 @@ export default function Verify() {
               {item.description}
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-heading">
+          <small>GUIDED VERIFICATION</small>
+
+          <h2>Need a deeper verification guide?</h2>
+
+          <p>
+            These structured guides are designed for higher-impact situations
+            where a simple check is not enough. They are useful whether you
+            arrive here directly or reach them through a learning module.
+          </p>
+        </div>
+
+        <div className="grid">
+          {guidedVerification.map((item) => (
+            <Card
+              title={item.title}
+              href={item.href}
+              key={item.title}
+            >
+              {item.description}
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="section narrow">
+        <div className="result">
+          <strong>How Verify fits into the learning system.</strong>
+
+          <p>
+            The Verify library is open to everyone. A learner may arrive here
+            from a lesson, while someone facing a real situation can come
+            directly to the appropriate guide.
+          </p>
+
+          <p>
+            The wider learning path connects the same ideas:
+            <strong> Knowledge → Learn → Practice → Verify → Assess → Improve</strong>.
+            The verification guides provide a practical bridge between
+            understanding a security topic and applying it to a real decision.
+          </p>
+
+          <Explain term="Why are some guides more detailed?">
+            Some situations involve several decisions rather than one simple
+            check. For example, a crypto transaction may require separate
+            verification of the asset, recipient, network, amount, fees and
+            final wallet confirmation. Business account security may require
+            reviewing MFA, recovery, sessions, connected applications and
+            permissions. The guided pages make those checks explicit.
+          </Explain>
+
+          <Explain term="Can I use a guide without taking the lesson?">
+            Yes. The guided verification pages are public resources. The
+            learning modules link to the same guides so learners can apply what
+            they have just studied, but the guides are also available directly
+            when someone needs them.
+          </Explain>
         </div>
       </section>
 
