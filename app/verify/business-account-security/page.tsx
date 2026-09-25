@@ -152,9 +152,11 @@ export default function BusinessAccountSecurityVerification() {
             are controlled by the organization.
           </p>
           <p>
-            CISA guidance similarly recommends MFA, individual accounts,
-            prompt removal of access when people leave and restrictions on
-            privileged accounts. citeturn0search12turn0search16
+            These controls are also reflected in established
+            cybersecurity guidance for organizations: protect important
+            accounts with strong authentication, avoid unnecessary shared
+            credentials, remove access when roles change or people leave, and
+            restrict privileged access.
           </p>
           <Explain term="What should never be shared?">
             <p>
