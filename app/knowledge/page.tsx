@@ -60,6 +60,10 @@ export default function Knowledge() {
         </div>
       </section>
 
+      <section className="section knowledge-search-section">
+        <SiteSearch label="SEARCH THE KNOWLEDGE CENTER" placeholder="Search Knowledge Center lessons, topics and explanations..." />
+      </section>
+
       <section className="section knowledge-path-selection">
         <div className="section-heading">
           <small>KNOWLEDGE PATHS</small>
