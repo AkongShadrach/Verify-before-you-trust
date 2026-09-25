@@ -320,6 +320,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Call the person using a number already saved or independently obtained; for an organisation, use its official website or published contact number instead of replying to the requesting account."],
     improveFocus: "Adopt an independent-callback rule for unusual requests.",
     knowledgeSlug: "impersonation-scams-explained",
+    verifyHref: "/verify/person-separately",
 
     practiceHref: "/simulations",
     assessHref: "/assessment",
