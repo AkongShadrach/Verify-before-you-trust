@@ -79,14 +79,34 @@ const securityAreas = [
     slug: "account-security",
     description:
       "Protect accounts, credentials, authentication methods, and recovery access.",
-    guides: [],
+    guides: [
+      {
+        title: "Account Security Verification",
+        description:
+          "Review high-impact accounts, authentication, recovery methods, devices, sessions and security activity before trusting your account protection.",
+        href: "/secure-accounts",
+      },
+    ],
   },
   {
     name: "Device & Mobile Security",
     slug: "device-mobile-security",
     description:
       "Protect phones, computers, apps, downloads, updates, and mobile access.",
-    guides: [],
+    guides: [
+      {
+        title: "Device Security Verification",
+        description:
+          "Verify device locks, applications, permissions, accounts and active sessions to reduce exposure if your phone or computer is lost or accessed.",
+        href: "/verify/device-security",
+      },
+      {
+        title: "App & Software Verification",
+        description:
+          "Verify software sources, publishers, permissions and remote-access requests before installing or approving access.",
+        href: "/verify/app-download-safety",
+      },
+    ],
   },
   {
     name: "Scam, Phishing & Social Engineering",
@@ -150,6 +170,12 @@ const securityAreas = [
           "Verify the beneficiary, changed bank details, amount and payment instruction before approving a transfer.",
         href: "/verify/bank-transfer",
       },
+      {
+        title: "Payment Received Verification",
+        description:
+          "Verify the actual account transaction, status and amount before releasing goods, services or access based on a payment claim.",
+        href: "/verify/payment-received",
+      },
     ],
   },
   {
@@ -157,14 +183,46 @@ const securityAreas = [
     slug: "privacy-personal-data",
     description:
       "Protect personal information, sensitive data, permissions, and privacy choices.",
-    guides: [],
+    guides: [
+      {
+        title: "Personal Information Verification",
+        description:
+          "Verify why personal information is requested, who is requesting it, whether it is necessary and whether the channel is appropriate before sharing.",
+        href: "/verify/personal-information",
+      },
+      {
+        title: "Identity Information Verification",
+        description:
+          "Check identity-document requests for purpose, scope, recipient, channel and unnecessary exposure before sharing.",
+        href: "/verify/identity-information",
+      },
+      {
+        title: "Digital Exposure Verification",
+        description:
+          "Audit what personal information is publicly visible across social accounts, documents, images, listings, groups and search results.",
+        href: "/verify/data-exposure",
+      },
+    ],
   },
   {
     name: "Network & Internet Security",
     slug: "network-internet-security",
     description:
       "Use networks, websites, Wi-Fi, and online connections safely.",
-    guides: [],
+    guides: [
+      {
+        title: "Verify a Person Separately",
+        description:
+          "Verify familiar identities independently when an unusual request could cause financial, account or other serious harm.",
+        href: "/verify/person-separately",
+      },
+      {
+        title: "Identity Information Verification",
+        description:
+          "Verify identity-document requests for purpose, scope, recipient, channel and unnecessary exposure before sharing.",
+        href: "/verify/identity-information",
+      },
+    ],
   },
   {
     name: "Crypto & Digital Asset Security",
