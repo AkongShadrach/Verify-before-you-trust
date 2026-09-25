@@ -45,6 +45,7 @@ const publicRoutes = [
   "/verify/crypto-recovery-phrase",
   "/verify/crypto-transaction-verification",
   "/verify/business-account-security",
+  "/verify/payment-fraud",
   "/verify/incident-first-response",
   "/verify/evidence-preservation",
 ];
