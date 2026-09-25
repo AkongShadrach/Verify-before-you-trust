@@ -56,6 +56,12 @@ const items = [
     href: "/verify/online-seller",
   },
   {
+    title: "Business account security",
+    description:
+      "A business account, administrator, recovery method, access request or unusual business instruction that could affect money, data or operations.",
+    href: "/verify/business-account-security",
+  },
+  {
     title: "Crypto transaction",
     description:
       "A cryptocurrency transaction, wallet address, token, network or digital-asset request you are unsure about.",
