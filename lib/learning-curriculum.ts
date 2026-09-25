@@ -361,6 +361,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Complete a basic phone-security review and prepare a lost-phone response.",
 
     knowledgeSlug: "device-security-explained",
+    verifyHref: "/verify/device-security",
     practiceHref: "/simulations",
     assessHref: "/assessment",
     scenarioSlugs: ["lost-phone-first-response","sim-swap-warning"],
