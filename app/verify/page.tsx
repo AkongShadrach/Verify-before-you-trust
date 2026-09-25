@@ -62,6 +62,12 @@ const items = [
     href: "/verify/business-account-security",
   },
   {
+    title: "Business payment change",
+    description:
+      "A supplier bank-account change, urgent payment request, changed invoice, new wallet address, QR code or other business payment instruction that needs independent verification.",
+    href: "/verify/payment-fraud",
+  },
+  {
     title: "Crypto transaction",
     description:
       "A cryptocurrency transaction, wallet address, token, network or digital-asset request you are unsure about.",
