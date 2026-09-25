@@ -86,6 +86,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     improveFocus: "Build a simple proof checklist for high-consequence requests.",
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
+    verifyHref: "/verify/identity-information",
     assessHref: "/assessment",
     scenarioSlugs: ["verification-code-identity","identity-mismatch"],
     assessmentArea: "Identity Protection",
