@@ -600,6 +600,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     lesson: "Business accounts can control money, customer data, communications and operations. Identify the accounts with the greatest impact and protect them with strong authentication, limited access, secure recovery and regular review of administrators. A business security control is only useful if the people who manage it use it consistently.",
     practiceFocus: "Identify the business accounts whose compromise could affect money, data or operations.",
     verifyFocus: "Match high-impact accounts with appropriate authentication, access and recovery controls.",
+    verifyHref: "/verify/business-account-security",
     verifyMethods: ["Open each service through its official website/app, review account administrators, MFA and recovery settings, and verify support requests using independently published contact details."],
     improveFocus: "Prioritize one high-impact business account for a security improvement.",
     knowledgeSlug: "business-account-security-explained",
