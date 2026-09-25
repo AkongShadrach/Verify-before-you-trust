@@ -275,7 +275,16 @@ export const LEARNING_MODULES: LearningModule[] = [
     practiceHref: "/simulations",
     verifyHref: "/verify/data-exposure",
     assessHref: "/assessment",
-    scenarioSlugs: ["old-document-cleanup","public-profile-oversharing"],
+    scenarioSlugs: [
+      "old-public-phone-number",
+      "old-document-cleanup",
+      "public-travel-post",
+      "old-business-listing-exposure",
+      "cloud-file-share",
+      "family-information-exposure",
+      "reused-username-exposure",
+      "information-published-by-others",
+    ],
     assessmentArea: "Privacy & Personal Data",
   },
   {
