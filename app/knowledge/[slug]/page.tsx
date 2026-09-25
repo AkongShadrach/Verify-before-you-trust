@@ -626,6 +626,29 @@ function renderLessonContent(content: string): ReactNode[] {
   return output;
 }
 
+function replaceRecoveryPhraseExamples(content: string, slug: string): string {
+  if (slug !== "crypto-recovery-phrase") return content;
+
+  const example12 =
+    "green mad pet galaxy egg matter matrix prison refuse sense ordinary yellow";
+
+  const example24 =
+    "green under success good symbol another shed magic wrap hammer bulb intact\n" +
+    "gadget divorce twin tonight reason outdoor destroy simple truth cigar social volcano";
+
+  const placeholder12 = Array.from({ length: 12 }, (_, index) =>
+    `\\[WORD ${String(index + 1).padStart(2, "0")}\\]`
+  ).join("\\s+");
+
+  const placeholder24 = Array.from({ length: 24 }, (_, index) =>
+    `\\[WORD ${String(index + 1).padStart(2, "0")}\\]`
+  ).join("\\s+");
+
+  return content
+    .replace(new RegExp(placeholder24, "g"), example24)
+    .replace(new RegExp(placeholder12, "g"), example12);
+}
+
 export default async function KnowledgeArticle({ params }: Props) {
   const { slug } = await params;
 
@@ -656,7 +679,7 @@ export default async function KnowledgeArticle({ params }: Props) {
   }
 
   const article = data as Article;
-  const content = String(article.content || "").trim();
+  const content = replaceRecoveryPhraseExamples(String(article.content || "").trim(), slug);
 
   return (
     <main>
