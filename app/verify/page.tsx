@@ -62,6 +62,12 @@ const items = [
     href: "/crypto",
   },
   {
+    title: "Crypto recovery phrase",
+    description:
+      "A request, recovery instruction, support message or website asking for your wallet recovery phrase or seed phrase.",
+    href: "/verify/crypto-recovery-phrase",
+  },
+  {
     title: "Social-media account",
     description:
       "A social-media profile, account or message that may be impersonating someone or requesting money, information or account access.",
