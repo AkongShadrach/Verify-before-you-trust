@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { SITE_SEARCH_LEARNING_ITEMS, SITE_SEARCH_STATIC_ITEMS } from "@/lib/site-search-index";
+import { LEARNING_MODULES } from "@/lib/learning-curriculum";
 
 type Result = {
   type: string;
@@ -69,7 +70,8 @@ export async function GET(request: Request) {
   if (query.length < 2) return NextResponse.json({ results: [] });
   if (query.length > 100) return NextResponse.json({ results: [], error: "Search query is too long." }, { status: 400 });
 
-  const staticItems = [...SITE_SEARCH_STATIC_ITEMS, ...SITE_SEARCH_LEARNING_ITEMS];
+  const moduleItems = LEARNING_MODULES.map((module) => ({ type: "Learning" as const, title: module.title, description: module.description, keywords: [module.area, module.path, module.knowledgeSlug || "", module.verifyFocus || "", ...(module.verifyMethods || [])], href: `/learn/${module.slug}`, area: module.area }));
+  const staticItems = [...SITE_SEARCH_STATIC_ITEMS, ...SITE_SEARCH_LEARNING_ITEMS, ...moduleItems];
   const results: Result[] = staticItems.map((item) => ({
     ...item,
     score: scoreText(item, query),
