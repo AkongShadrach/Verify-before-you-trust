@@ -360,6 +360,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     verifyMethods: ["Open the phone manufacturer's official settings/help resources directly, review device security settings, and use your mobile network or service provider's official channel if the phone is lost."],
     improveFocus: "Complete a basic phone-security review and prepare a lost-phone response.",
 
+    knowledgeSlug: "device-security-explained",
     practiceHref: "/simulations",
     assessHref: "/assessment",
     scenarioSlugs: ["lost-phone-first-response","sim-swap-warning"],
