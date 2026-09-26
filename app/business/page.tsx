@@ -28,7 +28,7 @@ const businessTopics = [
     number: "02",
     title: "Least privilege",
     summary:
-      "Give people the access required for their role—not everything available.",
+      "Give people the access required for their role. Do not give access to everything available.",
     keyIdea:
       "Access should match responsibility. Someone should not receive administrative or sensitive access simply because it is convenient.",
     example:
@@ -340,7 +340,7 @@ export default function Business() {
 
           <p>
             The goal is to make safer decisions part of normal business
-            operations—not something the team remembers only after something
+            operations. It should not be something the team remembers only after something
             goes wrong.
           </p>
 
