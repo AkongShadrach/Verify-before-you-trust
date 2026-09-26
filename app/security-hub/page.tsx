@@ -392,8 +392,8 @@ export default function SecurityHub() {
 
           <div className="security-health-dashboard">
             <div className="security-health-metric"><span>Coverage</span><strong>{assessedCount}/{areaScores.length || 10}</strong><small>areas assessed</small></div>
-            <div className="security-health-metric"><span>Assessment</span><strong>{assessmentAverage === null ? "—" : `${assessmentAverage}%`}</strong><small>{assessmentAverage === null ? "Not assessed" : scoreStatus(assessmentAverage)}</small></div>
-            <div className="security-health-metric"><span>Practical</span><strong>{practicalAverage === null ? "—" : `${practicalAverage}%`}</strong><small>{practicalAverage === null ? "Not assessed" : scoreStatus(practicalAverage)}</small></div>
+            <div className="security-health-metric"><span>Assessment</span><strong>{assessmentAverage === null ? "Not available" : `${assessmentAverage}%`}</strong><small>{assessmentAverage === null ? "Not assessed" : scoreStatus(assessmentAverage)}</small></div>
+            <div className="security-health-metric"><span>Practical</span><strong>{practicalAverage === null ? "Not available" : `${practicalAverage}%`}</strong><small>{practicalAverage === null ? "Not assessed" : scoreStatus(practicalAverage)}</small></div>
           </div>
 
           {priorityAreas.length > 0 && (
@@ -417,8 +417,8 @@ export default function SecurityHub() {
               return <div key={item.area.id} className="card security-area-card">
                 <div className="security-area-heading"><span className="security-area-icon"><Icon size={21} strokeWidth={1.9} aria-hidden="true" /></span><div><strong>{item.area.name}</strong><small>{item.assessment !== null || item.practical !== null ? "Latest results" : "Not assessed yet"}</small></div></div>
                 <div className="security-area-scores">
-                  <div className="security-score-box" style={{ background: assessmentPresentation.background, borderColor: assessmentPresentation.border }}><span>Assessment</span><strong style={{ color: assessmentPresentation.color }}>{item.assessment === null ? "—" : `${item.assessment}%`}</strong><small style={{ color: assessmentPresentation.color }}>{scoreStatus(item.assessment)}</small></div>
-                  <div className="security-score-box" style={{ background: practicalPresentation.background, borderColor: practicalPresentation.border }}><span>Practical</span><strong style={{ color: practicalPresentation.color }}>{item.practical === null ? "—" : `${item.practical}%`}</strong><small style={{ color: practicalPresentation.color }}>{scoreStatus(item.practical)}</small></div>
+                  <div className="security-score-box" style={{ background: assessmentPresentation.background, borderColor: assessmentPresentation.border }}><span>Assessment</span><strong style={{ color: assessmentPresentation.color }}>{item.assessment === null ? "Not available" : `${item.assessment}%`}</strong><small style={{ color: assessmentPresentation.color }}>{scoreStatus(item.assessment)}</small></div>
+                  <div className="security-score-box" style={{ background: practicalPresentation.background, borderColor: practicalPresentation.border }}><span>Practical</span><strong style={{ color: practicalPresentation.color }}>{item.practical === null ? "Not available" : `${item.practical}%`}</strong><small style={{ color: practicalPresentation.color }}>{scoreStatus(item.practical)}</small></div>
                 </div>
                 <p className="security-area-action"><strong>Recommended action:</strong> {recommendedAction(item.assessment, item.practical)}</p>
               </div>;
