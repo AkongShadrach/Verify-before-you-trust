@@ -356,31 +356,42 @@ export default function SponsorPage() {
         }
         .sponsor-support-grid svg{
           position:relative;
-          z-index:1;
+          z-index:2;
           width:34px;
           height:34px;
-          color:#a96f00;
+          color:#a96f00 !important;
+          stroke:#a96f00 !important;
           padding:11px;
           border-radius:18px;
           background:#fff1bd;
-          border:1px solid rgba(196,135,0,.14);
+          border:1px solid rgba(196,135,0,.22);
           box-sizing:content-box;
+          opacity:1 !important;
         }
         .sponsor-support-grid article:nth-child(1) svg{
-          color:#a96f00;
+          color:#a96f00 !important;
+          stroke:#a96f00 !important;
         }
         .sponsor-support-grid article:nth-child(2) svg{
-          color:#176fa8;
+          color:#176fa8 !important;
+          stroke:#176fa8 !important;
           background:#cde4ff;
-          border-color:rgba(75,156,255,.16);
+          border-color:rgba(75,156,255,.22);
         }
         .sponsor-support-grid article:nth-child(3) svg{
-          color:#a96f00;
+          color:#a96f00 !important;
+          stroke:#a96f00 !important;
         }
         .sponsor-support-grid article:nth-child(4) svg{
-          color:#13856f;
+          color:#13856f !important;
+          stroke:#13856f !important;
           background:#bdf0e4;
-          border-color:rgba(57,196,165,.16);
+          border-color:rgba(57,196,165,.22);
+        }
+        .sponsor-support-grid svg *{
+          stroke:currentColor !important;
+          fill:none !important;
+          opacity:1 !important;
         }
         .sponsor-support-grid h3{
           position:relative;
