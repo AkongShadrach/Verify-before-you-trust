@@ -13960,3 +13960,64 @@ button.security-area-card:focus-visible {
   color: #dbe7ee;
 }
 
+
+
+/* JOIN OUR TEAM — MATCH THE TEAM PAGE HERO */
+.join-team-page .page-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 6% 24%, rgba(35,155,198,.34), transparent 35%),
+    radial-gradient(circle at 94% 12%, rgba(244,180,0,.23), transparent 29%),
+    radial-gradient(circle at 62% 100%, rgba(14,96,132,.34), transparent 35%),
+    linear-gradient(135deg, #052f49 0%, #074968 48%, #0c3e55 100%);
+  box-shadow:
+    0 30px 80px rgba(3,35,51,.28),
+    inset 0 -1px 0 rgba(255,255,255,.10);
+}
+.join-team-page .page-hero::before {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  right: -250px;
+  top: -290px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.12), transparent 67%);
+  pointer-events: none;
+}
+.join-team-page .page-hero::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  left: -180px;
+  bottom: -210px;
+  border-radius: 50%;
+  border: 1px solid rgba(244,180,0,.25);
+  box-shadow:
+    0 0 0 32px rgba(244,180,0,.045),
+    0 0 0 68px rgba(244,180,0,.025);
+  pointer-events: none;
+}
+.join-team-page .page-hero .eyebrow {
+  color: #f4b400;
+  text-shadow: 0 2px 18px rgba(0,0,0,.22);
+}
+.join-team-page .page-hero h1 {
+  color: #fff;
+  text-shadow: 0 12px 38px rgba(0,0,0,.22);
+}
+.join-team-page .page-hero p {
+  color: #dce9ef;
+  text-shadow: 0 2px 15px rgba(0,0,0,.14);
+}
+@media (max-width: 760px) {
+  .join-team-page .page-hero {
+    background:
+      radial-gradient(circle at 0% 20%, rgba(35,155,198,.40), transparent 39%),
+      radial-gradient(circle at 100% 18%, rgba(244,180,0,.25), transparent 31%),
+      linear-gradient(135deg, #052f49 0%, #074968 52%, #0c3e55 100%);
+  }
+}
