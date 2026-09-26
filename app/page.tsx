@@ -64,7 +64,7 @@ export default function Home() {
         </div>
         <div className="panel">
           <small>START HERE</small><h2>What happened?</h2>
-          <p>Choose the situation closest to yours. You do not need to know the cybersecurity term first.</p>
+          <p>Choose what best matches your situation. You don't need to know the cybersecurity term. Just start with what happened.</p>
           <div className="action-grid">{actions.map((action) => { const Icon = action.icon; const dangerStyle = action.danger ? { background: "#a93535", borderColor: "#a93535", color: "#fff" } : undefined; return <Link className="action" href={action.href} key={action.title} style={dangerStyle}><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",color:action.danger ? "#fff" : undefined}}><Icon size={20} strokeWidth={1.9}/></span><b style={action.danger ? {color:"#fff"} : undefined}>{action.title}</b><em aria-hidden="true" style={action.danger ? {color:"#fff"} : undefined}>→</em></Link>; })}</div>
         </div>
       </section>
