@@ -131,8 +131,8 @@ export function PublicStats() {
 
   const formatNumber = (value: number) => value.toLocaleString();
   const formatActivityNumber = (value: number) => {
-    if (loading) return "—";
-    if (error) return "—";
+    if (loading) return "Loading…";
+    if (error) return "Unavailable";
     return formatNumber(value);
   };
 
