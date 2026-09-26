@@ -82,7 +82,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     lesson: "Something can look official and still be false. A logo, familiar name, profile photo, screenshot or convincing message is only appearance. Before a high-consequence decision, identify the evidence that would actually prove the claim and check that evidence from an authoritative source.",
     practiceFocus: "Compare convincing appearance with the evidence that would actually prove a claim.",
     verifyFocus: "Name the authoritative evidence required for the decision in front of you.",
-    verifyMethods: ["Use the official website, a known phone number, an account you already trust, or the actual transaction/account record—depending on what you are verifying."],
+    verifyMethods: ["Use the official website, a known phone number, an account you already trust, or the actual transaction or account record, depending on what you are verifying."],
     improveFocus: "Build a simple proof checklist for high-consequence requests.",
     knowledgeSlug: "identity-information",
     practiceHref: "/simulations",
@@ -141,7 +141,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     lesson: "Recovery methods can become an alternative way into an account. Review the recovery email, phone number and backup methods for important services. Remove old or exposed methods and make sure every recovery route is still controlled and protected by you.",
     practiceFocus: "Map the recovery methods that could be used to regain access to an important account.",
     verifyFocus: "Check whether each recovery route is still controlled by you and protected appropriately.",
-    verifyMethods: ["Use the service's official website or app to review recovery methods, and contact official support through contact details published there—not through an unexpected recovery message."],
+    verifyMethods: ["Use the service's official website or app to review recovery methods, and contact official support through contact details published there. Do not use an unexpected recovery message."],
     improveFocus: "Remove or update weak, obsolete or exposed recovery methods.",
 
     practiceHref: "/simulations",
