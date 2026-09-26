@@ -640,7 +640,7 @@ const sections: TroubleshootingSection[] = [
   },
 
   {
-    title: "Crypto swaps — DEX",
+    title: "Crypto swaps | DEX",
     description:
       "Understand why decentralized-exchange swaps fail, remain pending or produce unexpected results.",
     topics: [
