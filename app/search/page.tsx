@@ -18,7 +18,7 @@ export default function SearchPage() {
           <strong>Search smarter. Verify what you find.</strong>
 
           <p>
-            Search is a navigation tool—not a substitute for verification.
+            Search is a navigation tool. It is not a substitute for verification.
             When a real security decision involves money, passwords,
             authentication codes, recovery information or access, always
             verify through the appropriate trusted channel.
