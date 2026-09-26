@@ -168,7 +168,7 @@ export default function FacebookSecurity() {
 
       <section className="section narrow">
         <div className="result">
-          <strong>Privacy and security are connected—but they are not the same.</strong>
+          <strong>Privacy and security are connected. They are not the same.</strong>
 
           <p>
             Privacy settings help control who can see information about you.
