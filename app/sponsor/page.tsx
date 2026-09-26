@@ -359,18 +359,26 @@ export default function SponsorPage() {
           z-index:1;
           width:34px;
           height:34px;
-          color:#0d1820;
+          color:#a96f00;
           padding:11px;
           border-radius:18px;
           background:#fff1bd;
           border:1px solid rgba(196,135,0,.14);
           box-sizing:content-box;
         }
+        .sponsor-support-grid article:nth-child(1) svg{
+          color:#a96f00;
+        }
         .sponsor-support-grid article:nth-child(2) svg{
+          color:#176fa8;
           background:#cde4ff;
           border-color:rgba(75,156,255,.16);
         }
+        .sponsor-support-grid article:nth-child(3) svg{
+          color:#a96f00;
+        }
         .sponsor-support-grid article:nth-child(4) svg{
+          color:#13856f;
           background:#bdf0e4;
           border-color:rgba(57,196,165,.16);
         }
