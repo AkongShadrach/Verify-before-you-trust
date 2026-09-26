@@ -65,7 +65,7 @@ export default function JoinOurTeam() {
   }
 
   return (
-    <main>
+    <main className="join-team-page">
       <Hero
         eyebrow="JOIN OUR TEAM"
         title="Help build a safer digital culture."
