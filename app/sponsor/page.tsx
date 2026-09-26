@@ -157,7 +157,7 @@ export default function SponsorPage() {
                 {supportTypes.map(type => <option key={type}>{type}</option>)}
               </select>
             </label>
-            <label>Amount / budget <span>(optional — for financial support)</span><input name="amount_or_budget" maxLength={120} placeholder="e.g. ₦500,000 or Open to discussion" /></label>
+            <label>Amount / budget <span>(optional. For financial support)</span><input name="amount_or_budget" maxLength={120} placeholder="e.g. ₦500,000 or Open to discussion" /></label>
             <label>What would you like to support?<textarea name="intended_support" required minLength={10} maxLength={5000} rows={5} placeholder="Tell us about the school, community, programme, resources or area you would like to support." /></label>
             <label>Your message<textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder="Anything else you would like us to know?" /></label>
             <label className="consent"><input type="checkbox" name="consent" required /><span>I agree that VERIFY BEFORE YOU TRUST may contact me about this sponsorship enquiry.</span></label>
