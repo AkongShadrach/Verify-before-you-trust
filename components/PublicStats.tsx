@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type PlatformStats = {
   lessons: number;
+  scenarios: number;
   incidents: number;
   assessments: number;
   simulations: number;
@@ -21,6 +22,7 @@ type StatisticsResponse = {
 
 const initialStats: PlatformStats = {
   lessons: 0,
+  scenarios: 0,
   incidents: 0,
   assessments: 0,
   simulations: 0,
@@ -120,6 +122,7 @@ export function PublicStats() {
   const incidentCount = Math.max(stats.incidents, PUBLIC_INCIDENT_CASES);
   const hasRecordedActivity =
     stats.lessons > 0 ||
+    stats.scenarios > 0 ||
     incidentCount > 0 ||
     stats.assessments > 0 ||
     stats.simulations > 0 ||
@@ -136,18 +139,23 @@ export function PublicStats() {
   const impactStats = [
     {
       number: stats.lessons,
-      label: "Security Lessons",
-      description: "Practical guidance for safer digital decisions.",
+      label: "Lessons Published",
+      description: "Published lessons available across the Knowledge Center.",
+    },
+    {
+      number: stats.scenarios,
+      label: "Scenarios Published",
+      description: "Published interactive scenarios available for practical learning.",
+    },
+    {
+      number: stats.simulations,
+      label: "Simulations Completed",
+      description: "Recorded simulation attempts completed on the platform.",
     },
     {
       number: stats.assessments,
       label: "Assessments Completed",
-      description: "Completed security awareness assessments.",
-    },
-    {
-      number: stats.simulations,
-      label: "Security Simulations",
-      description: "Interactive scenarios that test security decisions.",
+      description: "Recorded security assessments completed on the platform.",
     },
     {
       number: stats.consultations,
