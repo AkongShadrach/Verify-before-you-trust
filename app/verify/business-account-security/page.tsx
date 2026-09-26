@@ -175,7 +175,7 @@ export default function BusinessAccountSecurityVerification() {
           <h2>Work through the control chain.</h2>
           <p>
             A business account should be verified as a system of access,
-            authentication, recovery and permissions—not just as a username
+            authentication, recovery and permissions. It is more than a username
             and password.
           </p>
         </div>
@@ -222,7 +222,7 @@ export default function BusinessAccountSecurityVerification() {
           </ol>
           <p>
             A “yes” should mean the control is actually configured and
-            understood—not merely that someone believes it is in place.
+            understood. Do not rely merely on someone believing it is in place.
           </p>
         </div>
       </section>
