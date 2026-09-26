@@ -202,7 +202,7 @@ export default function Simulations() {
     const strongestCategories = [...practicalCategories].sort((a, b) => b.score - a.score).slice(0, 2);
     const practiceCategories = practicalCategories.slice(0, 3); const practiceSkills = practicalSkills.slice(0, 4);
     return <main>
-      <Hero eyebrow="SIMULATION RESULTS" title="Your practical security health.">This result reflects how you responded to realistic security situations — not just what you know in theory.</Hero>
+      <Hero eyebrow="SIMULATION RESULTS" title="Your practical security health.">This result reflects how you responded to realistic security situations. It reflects more than what you know in theory.</Hero>
       <section className="section narrow"><div className="sim simulation-result">
         <div ref={resultScoreRef} className="simulation-result-score">
           <small><Target size={16} strokeWidth={2.3} aria-hidden="true" />PRACTICAL SECURITY HEALTH</small>
@@ -218,8 +218,8 @@ export default function Simulations() {
         </div>
         {practicalCategories.length > 0 && <div className="simulation-section"><h3>Practical skill areas</h3><p>These scores show where your real-world decision-making was strongest and where more practice may help.</p><div className="simulation-category-list">{practicalCategories.map((item) => <div className="simulation-category" key={item.name}><div className="simulation-category-head"><strong>{item.name}</strong><strong>{item.score}%</strong></div><small>{item.correct}/{item.answered} scenario{item.answered === 1 ? "" : "s"} correct · {healthLabel(item.score)}</small><div className="simulation-progress" role="progressbar" aria-label={`${item.name} score`} aria-valuenow={item.score} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${item.score}%` }} /></div></div>)}</div></div>}
         <div className="simulation-dual-grid">
-          <div className="simulation-card"><strong><Award size={18} strokeWidth={2.2} aria-hidden="true" />Strongest areas</strong>{strongestCategories.length ? <ul>{strongestCategories.map((item) => <li key={item.name}>{item.name} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strengths.</p>}</div>
-          <div className="simulation-card"><strong><Target size={18} strokeWidth={2.2} aria-hidden="true" />Practice next</strong>{practiceCategories.length ? <ul>{practiceCategories.map((item) => <li key={item.name}>{item.name} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to build your practice plan.</p>}</div>
+          <div className="simulation-card"><strong><Award size={18} strokeWidth={2.2} aria-hidden="true" />Strongest areas</strong>{strongestCategories.length ? <ul>{strongestCategories.map((item) => <li key={item.name}>{item.name} | Score: {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strengths.</p>}</div>
+          <div className="simulation-card"><strong><Target size={18} strokeWidth={2.2} aria-hidden="true" />Practice next</strong>{practiceCategories.length ? <ul>{practiceCategories.map((item) => <li key={item.name}>{item.name} | Score: {item.score}%</li>)}</ul> : <p>Complete more scenarios to build your practice plan.</p>}</div>
         </div>
         {practiceSkills.length > 0 && <div className="simulation-skills"><strong><Lightbulb size={18} strokeWidth={2.2} aria-hidden="true" />Specific skills to strengthen</strong><div>{practiceSkills.map((item) => <span className="tag" key={item.skill}>{item.skill.replaceAll("_", " ")} · {item.score}%</span>)}</div></div>}
         <div className="feedback simulation-principle"><strong><ShieldCheck size={18} strokeWidth={2.2} aria-hidden="true" />Security principle to remember</strong><p>When a situation involves urgency, money, credentials, verification codes or recovery information, pause and verify before you act.</p></div>
@@ -374,7 +374,7 @@ export default function Simulations() {
           ) : (
             <XCircle size={20} strokeWidth={2.5} aria-hidden="true" />
           )}
-          <strong>{isCorrect ? "Correct — this is the safest response." : "Not the safest choice."}</strong>
+          <strong>{isCorrect ? "Correct. This is the safest response." : "Not the safest choice."}</strong>
         </div>
         <p>{currentScenario.explanation}</p>
       </div>
