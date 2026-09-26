@@ -654,7 +654,7 @@ export default function AssessmentSecurityHealth() {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {item.score === null ? "—" : `${item.score}/100`}
+                      {item.score === null ? "Not available" : `${item.score}/100`}
                     </strong>
                   </div>
 
@@ -708,7 +708,7 @@ export default function AssessmentSecurityHealth() {
             <ul style={{ marginTop: "0.6rem" }}>
               {weakest.map((item) => (
                 <li key={item.title}>
-                  {item.title} — {item.score}/100
+                  {item.title} | Score: {item.score}/100
                 </li>
               ))}
             </ul>
@@ -719,7 +719,7 @@ export default function AssessmentSecurityHealth() {
             <ul style={{ marginTop: "0.6rem" }}>
               {strongest.map((item) => (
                 <li key={item.title}>
-                  {item.title} — {item.score}/100
+                  {item.title} | Score: {item.score}/100
                 </li>
               ))}
             </ul>
