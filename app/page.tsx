@@ -74,7 +74,7 @@ export default function Home() {
           <div className="eyebrow">WHY THIS MATTERS</div>
           <h2>Cybersecurity should be for everyone.</h2>
           <p style={{fontSize:"1.15rem",lineHeight:1.8,marginTop:"1.25rem"}}>
-            As more of everyday life moves online, staying safe can no longer be left to cybersecurity professionals alone. Many modern attacks do not need to break sophisticated systems — they exploit ordinary human decisions: a rushed click, a trusted-looking message, a shared code, a fake payment request or information given to the wrong person.
+            As more of everyday life moves online, staying safe can no longer be left to cybersecurity professionals alone. Many modern attacks do not need to break sophisticated systems. They exploit ordinary human decisions: a rushed click, a trusted-looking message, a shared code, a fake payment request or information given to the wrong person.
           </p>
           <p style={{fontSize:"1.15rem",lineHeight:1.8,marginTop:"1rem"}}>
             We believe cybersecurity should be simple enough for everyone to understand and practical enough for everyone to use. <strong>VERIFY BEFORE YOU TRUST</strong> exists to help everyday people recognize risks, make safer decisions and know what to do when something goes wrong.
