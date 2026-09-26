@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HeartHandshake, ShieldCheck, School, Megaphone, BookOpen, Laptop } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -17,6 +17,37 @@ const supportTypes = [
 export default function SponsorPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>(".sponsor-support-grid article")
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((card) => card.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const card = entry.target as HTMLElement;
+            card.classList.add("is-visible");
+            observer.unobserve(card);
+          }
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    cards.forEach((card, index) => {
+      card.style.setProperty("--reveal-delay", `${index * 140}ms`);
+      observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -220,6 +251,14 @@ export default function SponsorPage() {
         }
         .sponsor-support-grid article{
           position:relative;
+          opacity:0;
+          transform:translateY(28px) scale(.985);
+          transition:
+            opacity .42s cubic-bezier(.22,.8,.28,1),
+            transform .42s cubic-bezier(.22,.8,.28,1),
+            box-shadow .25s ease,
+            border-color .25s ease;
+          transition-delay:var(--reveal-delay,0ms);
           overflow:hidden;
           min-height:220px;
           display:flex;
@@ -249,7 +288,11 @@ export default function SponsorPage() {
           box-shadow:0 0 0 24px rgba(18,97,141,.025);
           pointer-events:none;
         }
-        .sponsor-support-grid article:hover{
+        .sponsor-support-grid article.is-visible{
+          opacity:1;
+          transform:translateY(0) scale(1);
+        }
+        .sponsor-support-grid article.is-visible:hover{
           transform:translateY(-5px);
           border-color:rgba(196,135,0,.38);
           box-shadow:0 30px 68px rgba(11,61,92,.15),inset 0 1px 0 rgba(255,255,255,.95);
@@ -281,6 +324,13 @@ export default function SponsorPage() {
         }
         .sponsor-form-section{max-width:1200px}.sponsor-form-shell{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;background:linear-gradient(145deg,#10261f,#123d4d);border:1px solid rgba(244,180,0,.6);border-radius:30px;padding:34px;color:#fff;box-shadow:0 24px 60px rgba(7,30,28,.14)}.sponsor-form-copy{padding:18px 12px}.sponsor-form-copy .eyebrow{color:#f4b400}.sponsor-form-copy h2{color:#fff !important;font-size:clamp(2.3rem,5vw,4.3rem);line-height:.98;letter-spacing:-.05em}.sponsor-form-copy p{color:#cfe0e5;line-height:1.8;font-size:1.05rem}.sponsor-safety{display:flex;gap:10px;align-items:flex-start;margin-top:28px;padding:14px;border:1px solid rgba(244,180,0,.3);border-radius:14px;background:rgba(244,180,0,.07);color:#e8f0f2;line-height:1.55}.sponsor-safety svg{color:#f4b400;flex-shrink:0}
         .sponsor-form{background:#f8fbfc;border-radius:22px;padding:24px;color:#202b2f;display:grid;gap:15px}.sponsor-form label{display:grid;gap:7px;font-weight:800}.sponsor-form label span{font-weight:500;color:#68777d;font-size:.88rem}.sponsor-form input,.sponsor-form select,.sponsor-form textarea{width:100%;box-sizing:border-box;border:1px solid #cbd6da;border-radius:11px;padding:12px 13px;font:inherit;background:#fff;color:#202b2f}.sponsor-form textarea{resize:vertical}.sponsor-form .consent{display:flex;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:600}.sponsor-form .consent input{width:18px;margin-top:3px}.sponsor-submit{width:100%;margin-top:4px}.sponsor-message{padding:14px;border-radius:12px;background:#edf7ef;border:1px solid #a9c8af;color:#234f2a;font-weight:700;line-height:1.5}
+        @media (prefers-reduced-motion: reduce){
+          .sponsor-support-grid article{
+            opacity:1;
+            transform:none;
+            transition:none;
+          }
+        }
         @keyframes sponsorFloat{0%,100%{transform:translate3d(0,0,0) scale(.95)}50%{transform:translate3d(-18px,18px,0) scale(1.08)}}
         @media(max-width:900px){
           .sponsor-support-grid{grid-template-columns:1fr}
