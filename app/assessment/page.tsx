@@ -327,7 +327,7 @@ export default function Assessment() {
 
   async function challengeFriend() {
     const challengeUrl = `${window.location.origin}/assessment`;
-    const shareTitle = "VERIFY BEFORE YOU TRUST — Security Health Check";
+    const shareTitle = "VERIFY BEFORE YOU TRUST | Security Health Check";
     const shareText =
       "I just completed the VERIFY BEFORE YOU TRUST Security Health Check. Take yours and see how strong your security habits are.";
 
@@ -612,7 +612,7 @@ export default function Assessment() {
                           }}
                         >
                           {currentAnswer === "yes"
-                            ? "Good — keep this security practice in place."
+                            ? "Good. Keep this security practice in place."
                             : currentAnswer === "no"
                               ? "This is a security gap worth addressing."
                               : currentAnswer === "not_sure"
@@ -710,7 +710,7 @@ export default function Assessment() {
                     )
                 ).map((category) => (
                   <li key={category.name} style={{ marginBottom: "0.45rem" }}>
-                    <strong>{category.name}</strong> — {category.score}%
+                    <strong>{category.name}</strong> <span>Score: {category.score}%</span>
                   </li>
                 ))}
               </ul>
