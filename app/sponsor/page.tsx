@@ -123,10 +123,10 @@ export default function SponsorPage() {
         </div>
 
         <div className="sponsor-support-grid">
-          <article><School size={28}/><h3>Reach schools</h3><p>Help us bring cybersecurity awareness to students, teachers and school communities.</p></article>
-          <article><Megaphone size={28}/><h3>Expand outreach</h3><p>Support community campaigns and awareness programmes that can reach more people.</p></article>
-          <article><BookOpen size={28}/><h3>Build education</h3><p>Help create practical learning materials, simulations and resources.</p></article>
-          <article><Laptop size={28}/><h3>Strengthen the platform</h3><p>Support technology, tools and infrastructure that help us scale safely.</p></article>
+          <article><span className="sponsor-card-icon sponsor-card-icon-gold"><School size={34} strokeWidth={2.6} color="#A96F00" /></span><h3>Reach schools</h3><p>Help us bring cybersecurity awareness to students, teachers and school communities.</p></article>
+          <article><span className="sponsor-card-icon sponsor-card-icon-blue"><Megaphone size={34} strokeWidth={2.6} color="#176FA8" /></span><h3>Expand outreach</h3><p>Support community campaigns and awareness programmes that can reach more people.</p></article>
+          <article><span className="sponsor-card-icon sponsor-card-icon-gold"><BookOpen size={34} strokeWidth={2.6} color="#A96F00" /></span><h3>Build education</h3><p>Help create practical learning materials, simulations and resources.</p></article>
+          <article><span className="sponsor-card-icon sponsor-card-icon-green"><Laptop size={34} strokeWidth={2.6} color="#13856F" /></span><h3>Strengthen the platform</h3><p>Support technology, tools and infrastructure that help us scale safely.</p></article>
         </div>
       </section>
 
@@ -392,6 +392,41 @@ export default function SponsorPage() {
           stroke:currentColor !important;
           fill:none !important;
           opacity:1 !important;
+        }
+        .sponsor-card-icon{
+          position:relative;
+          z-index:10;
+          display:inline-flex;
+          align-items:center;
+          justify-content:center;
+          width:56px;
+          height:56px;
+          flex:0 0 56px;
+          border-radius:18px;
+          opacity:1 !important;
+          visibility:visible !important;
+          background:#fff1bd !important;
+          border:1px solid rgba(196,135,0,.28);
+          box-shadow:0 8px 20px rgba(10,40,50,.08);
+        }
+        .sponsor-card-icon svg{
+          display:block !important;
+          opacity:1 !important;
+          visibility:visible !important;
+          color:inherit !important;
+          stroke:currentColor !important;
+          fill:none !important;
+        }
+        .sponsor-card-icon-gold{color:#a96f00 !important}
+        .sponsor-card-icon-blue{
+          color:#176fa8 !important;
+          background:#cde4ff !important;
+          border-color:rgba(75,156,255,.28);
+        }
+        .sponsor-card-icon-green{
+          color:#13856f !important;
+          background:#bdf0e4 !important;
+          border-color:rgba(57,196,165,.28);
         }
         .sponsor-support-grid h3{
           position:relative;
