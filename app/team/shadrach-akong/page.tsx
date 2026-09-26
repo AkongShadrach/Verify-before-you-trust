@@ -46,7 +46,7 @@ export default function ShadrachAkongProfile() {
 
             <p>
               His work brings together technical security knowledge and the
-              human side of cybersecurity—helping ordinary users understand
+              human side of cybersecurity. Helping ordinary users understand
               how everyday decisions can expose accounts, money, information
               and devices.
             </p>
@@ -88,7 +88,7 @@ export default function ShadrachAkongProfile() {
           <Card title="Human-Centred Security">
             <p>
               Helping people recognize the decisions attackers try to
-              influence—clicking, approving, transferring, sharing or trusting.
+              influence. This includes clicking, approving, transferring, sharing or trusting.
             </p>
 
             <Explain term="Why focus on people?">
@@ -116,31 +116,31 @@ export default function ShadrachAkongProfile() {
 
               <ul>
                 <li>
-                  <strong>Security Simulations</strong> — practise responding
+                  <strong>Security Simulations</strong><span>: practise responding
                   to realistic security situations.
                 </li>
                 <li>
-                  <strong>Security Assessments</strong> — evaluate security
+                  <strong>Security Assessments</strong><span>: evaluate security
                   habits and identify areas that need attention.
                 </li>
                 <li>
-                  <strong>Message Analyzer</strong> — examine suspicious
+                  <strong>Message Analyzer</strong><span>: examine suspicious
                   messages and recognize warning signs.
                 </li>
                 <li>
-                  <strong>Scam Analyzer</strong> — assess potentially
+                  <strong>Scam Analyzer</strong><span>: assess potentially
                   fraudulent situations before taking action.
                 </li>
                 <li>
-                  <strong>Security Tools</strong> — use practical resources
+                  <strong>Security Tools</strong><span>: use practical resources
                   when dealing with real-world security questions.
                 </li>
                 <li>
-                  <strong>Knowledge Center</strong> — understand the deeper
+                  <strong>Knowledge Center</strong><span>: understand the deeper
                   principle behind each warning.
                 </li>
                 <li>
-                  <strong>Business &amp; Organization</strong> — apply secure
+                  <strong>Business &amp; Organization</strong><span>: apply secure
                   practices to accounts, payments, access, recovery and
                   incident response.
                 </li>
