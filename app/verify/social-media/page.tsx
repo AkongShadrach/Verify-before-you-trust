@@ -186,7 +186,7 @@ export default function SocialMediaVerification() {
 
       <section className="section narrow">
         <div className="callout">
-          <strong>Trust the person—not just the profile.</strong>
+          <strong>Trust the person. Do not rely only on the profile.</strong>
 
           <p>
             Social-media accounts can be copied, impersonated or compromised.
