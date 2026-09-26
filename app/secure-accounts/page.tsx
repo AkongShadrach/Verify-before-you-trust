@@ -657,7 +657,7 @@ export default function SecureAccounts() {
       </section>
 
       {/* =====================================================
-          01 — UNDERSTANDING ACCOUNT SECURITY
+          01. UNDERSTANDING ACCOUNT SECURITY
           ===================================================== */}
 
       <section className="section narrow">
@@ -715,7 +715,7 @@ export default function SecureAccounts() {
       </section>
 
       {/* =====================================================
-          02 — CORE SECURITY LAYERS
+          02. CORE SECURITY LAYERS
           ===================================================== */}
 
       <section className="section">
@@ -794,7 +794,7 @@ export default function SecureAccounts() {
       </section>
 
       {/* =====================================================
-          03 — NEVER SHARE SECRETS
+          03. NEVER SHARE SECRETS
           ===================================================== */}
 
       <section className="section narrow">
@@ -840,7 +840,7 @@ export default function SecureAccounts() {
       </section>
 
       {/* =====================================================
-          04 — COMPARISON
+          04. COMPARISON
           ===================================================== */}
 
       <section className="section narrow">
@@ -918,7 +918,7 @@ export default function SecureAccounts() {
       </section>
 
       {/* =====================================================
-          05 — ACCOUNT LIBRARY
+          05. ACCOUNT LIBRARY
           ===================================================== */}
 
       <section className="section">
@@ -1033,7 +1033,7 @@ export default function SecureAccounts() {
       </section>
 
       {/* =====================================================
-          06 — VERIFY THE RESULT
+          06. VERIFY THE RESULT
           ===================================================== */}
 
       <section className="section narrow">
