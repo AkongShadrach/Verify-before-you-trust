@@ -129,7 +129,7 @@ export default function CryptoRecoveryPhraseVerification() {
         distinguish a legitimate recovery process from fake support, phishing,
         troubleshooting scams and other requests designed to obtain control of
         a wallet. The safest verification method is to verify the wallet and
-        recovery process independently—not to give the requester your phrase.
+        recovery process independently. Never give the requester your phrase.
       </Hero>
 
       <section className="section narrow">
@@ -271,7 +271,7 @@ export default function CryptoRecoveryPhraseVerification() {
 
           <p>
             If you may have revealed the phrase, focus on legitimate recovery
-            and protection—not on negotiating with the person who requested it.
+            and protection. Do not negotiate with the person who requested it.
           </p>
         </div>
 
