@@ -154,7 +154,7 @@ export default function PaymentFraudVerification() {
           </p>
           <p>
             The safest verification channel is one that existed before the
-            suspicious or changed instruction—for example, a phone number in
+            suspicious or changed instruction. For example, a phone number in
             your business records, an established supplier contact or an
             independently verified official account.
           </p>
