@@ -318,7 +318,7 @@ export default function Verify() {
 
       <section className="section narrow verify-intro">
         <div className="verify-intro-card">
-          <strong>Start with the situation—not the cybersecurity jargon.</strong>
+          <strong>Start with the situation. You do not need to know the cybersecurity jargon first.</strong>
 
           <p>
             Suspicious messages, fake websites, payment requests, account
