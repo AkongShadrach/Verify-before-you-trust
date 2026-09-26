@@ -116,31 +116,31 @@ export default function ShadrachAkongProfile() {
 
               <ul>
                 <li>
-                  <strong>Security Simulations</strong><span>: practise responding
+                  <strong>Security Simulations</strong>: practise responding
                   to realistic security situations.
                 </li>
                 <li>
-                  <strong>Security Assessments</strong><span>: evaluate security
+                  <strong>Security Assessments</strong>: evaluate security
                   habits and identify areas that need attention.
                 </li>
                 <li>
-                  <strong>Message Analyzer</strong><span>: examine suspicious
+                  <strong>Message Analyzer</strong>: examine suspicious
                   messages and recognize warning signs.
                 </li>
                 <li>
-                  <strong>Scam Analyzer</strong><span>: assess potentially
+                  <strong>Scam Analyzer</strong>: assess potentially
                   fraudulent situations before taking action.
                 </li>
                 <li>
-                  <strong>Security Tools</strong><span>: use practical resources
+                  <strong>Security Tools</strong>: use practical resources
                   when dealing with real-world security questions.
                 </li>
                 <li>
-                  <strong>Knowledge Center</strong><span>: understand the deeper
+                  <strong>Knowledge Center</strong>: understand the deeper
                   principle behind each warning.
                 </li>
                 <li>
-                  <strong>Business &amp; Organization</strong><span>: apply secure
+                  <strong>Business &amp; Organization</strong>: apply secure
                   practices to accounts, payments, access, recovery and
                   incident response.
                 </li>
