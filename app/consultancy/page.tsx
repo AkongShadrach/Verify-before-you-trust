@@ -58,7 +58,7 @@ export default function Consultancy() {
   }
 
   return (
-    <main>
+    <main className="consultancy-page">
       <Hero
         eyebrow="CONSULTANCY"
         title="When you need a person to look at the problem."
