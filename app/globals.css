@@ -14021,3 +14021,72 @@ button.security-area-card:focus-visible {
       linear-gradient(135deg, #052f49 0%, #074968 52%, #0c3e55 100%);
   }
 }
+
+
+/* Consultancy hero matches the About Us visual language */
+.consultancy-page {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 6% 10%, rgba(18,97,141,.13), transparent 26%),
+    radial-gradient(circle at 94% 24%, rgba(244,180,0,.10), transparent 23%),
+    linear-gradient(180deg, #f5f8fa 0%, #eaf2f4 48%, #dfecef 100%);
+}
+
+.consultancy-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.consultancy-page .page-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 5% 25%, rgba(35,155,198,.36), transparent 35%),
+    radial-gradient(circle at 94% 10%, rgba(244,180,0,.22), transparent 29%),
+    radial-gradient(circle at 60% 100%, rgba(14,96,132,.32), transparent 35%),
+    linear-gradient(135deg, #052f49 0%, #074968 48%, #0c3e55 100%);
+  box-shadow: 0 30px 80px rgba(3,35,51,.20);
+}
+
+.consultancy-page .page-hero::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -230px;
+  top: -280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.12), transparent 67%);
+  pointer-events: none;
+}
+
+.consultancy-page .page-hero::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  left: -175px;
+  bottom: -210px;
+  border-radius: 50%;
+  border: 1px solid rgba(244,180,0,.24);
+  box-shadow:
+    0 0 0 32px rgba(244,180,0,.04),
+    0 0 0 68px rgba(244,180,0,.025);
+  pointer-events: none;
+}
+
+.consultancy-page .page-hero .eyebrow {
+  color: #f4b400;
+}
+
+.consultancy-page .page-hero h1 {
+  color: #fff;
+  text-shadow: 0 12px 38px rgba(0,0,0,.20);
+}
+
+.consultancy-page .page-hero p {
+  color: #dce9ef;
+}
+
