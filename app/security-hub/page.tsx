@@ -354,7 +354,7 @@ export default function SecurityHub() {
   );
 
   return (
-    <main id="security-hub-top">
+    <main id="security-hub-top" className="security-hub-page-shell">
       <SecurityCommandNav active="hub" />
       <div className="security-hub-experience">
       <section className="section" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
@@ -490,6 +490,16 @@ export default function SecurityHub() {
       </div>
       <style>{`
 
+        .security-hub-page-shell{
+          min-height:100vh;
+          background:
+            radial-gradient(circle at 88% 8%,rgba(224,170,0,.12),transparent 25rem),
+            radial-gradient(circle at 5% 48%,rgba(34,139,150,.16),transparent 28rem),
+            linear-gradient(145deg,#073f55 0%,#07566d 48%,#062f43 100%);
+        }
+        .security-hub-page-shell > .security-command-nav{
+          margin-top:0;
+        }
         .security-hub-experience {
           position:relative;
           overflow:hidden;
