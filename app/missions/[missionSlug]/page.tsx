@@ -92,7 +92,7 @@ function difficultyLabel(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-export default function MissionPlayer({ params, searchParams }: { params: Promise<{ missionSlug: string }>; searchParams: Promise<{ retry?: string }> }) {
+export default function MissionPlayer({ params, searchParams }: { params: Promise<{ missionSlug: string }>; searchParams: Promise<{ retry?: string; challenge?: string; run?: string }> }) {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
   const [mission, setMission] = useState<Mission | null>(null);
@@ -124,6 +124,9 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
     async function load() {
       try {
         const resolved = await params;
+        const resolvedSearch = await searchParams;
+        const retryRequested = resolvedSearch.retry === "1";
+        const retryChallengeId = resolvedSearch.challenge ?? null;
         const [{ data: authData }, { data: missionData, error: missionError }] = await Promise.all([
           supabase.auth.getUser(),
           supabase
@@ -178,38 +181,61 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
         setNextMissionSlug((nextMission as { slug?: string } | null)?.slug ?? null);
 
         if (user) {
-          const { data: attempts, error: attemptsError } = await supabase
-            .from("challenge_attempts")
-            .select("challenge_id,is_correct,xp_earned")
-            .eq("user_id", user.id)
-            .eq("status", "completed")
-            .in("challenge_id", normalized.map((challenge) => challenge.id));
+          if (retryRequested) {
+            const retryIndex = retryChallengeId
+              ? normalized.findIndex((challenge) => challenge.id === retryChallengeId)
+              : -1;
+            const fallbackIndex = normalized.findIndex(
+              (challenge) => !completedChallengeIds.has(challenge.id),
+            );
 
-          if (!attemptsError) {
-            const answeredIds = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
-            const correctIds = new Set(
-              (attempts ?? [])
+            setCompletedChallengeIds(new Set());
+            setCompletedCount(0);
+            setAnsweredCount(0);
+            setMissionXpEarned(0);
+            setMissionComplete(false);
+            setMissionFinished(false);
+            setCurrentIndex(retryIndex >= 0 ? retryIndex : Math.max(0, fallbackIndex));
+            setAttemptId(null);
+            setStartedAt(null);
+            setSecondsLeft(null);
+            setSelectedIndex(null);
+            setResult(null);
+            setError("");
+          } else {
+            const { data: attempts, error: attemptsError } = await supabase
+              .from("challenge_attempts")
+              .select("challenge_id,is_correct,xp_earned")
+              .eq("user_id", user.id)
+              .eq("status", "completed")
+              .in("challenge_id", normalized.map((challenge) => challenge.id));
+
+            if (!attemptsError) {
+              const answeredIds = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
+              const correctIds = new Set(
+                (attempts ?? [])
+                  .filter((attempt) => attempt.is_correct === true)
+                  .map((attempt) => attempt.challenge_id),
+              );
+              const missionAttemptXp = (attempts ?? [])
                 .filter((attempt) => attempt.is_correct === true)
-                .map((attempt) => attempt.challenge_id),
-            );
-            const missionAttemptXp = (attempts ?? [])
-              .filter((attempt) => attempt.is_correct === true)
-              .reduce((sum, attempt) => sum + Number(attempt.xp_earned ?? 0), 0);
+                .reduce((sum, attempt) => sum + Number(attempt.xp_earned ?? 0), 0);
 
-            setCompletedChallengeIds(correctIds);
-            setCompletedCount(correctIds.size);
-            setAnsweredCount(answeredIds.size);
-            setMissionXpEarned(
-              Math.min(missionRow.completion_xp, Math.max(0, missionAttemptXp)),
-            );
+              setCompletedChallengeIds(correctIds);
+              setCompletedCount(correctIds.size);
+              setAnsweredCount(answeredIds.size);
+              setMissionXpEarned(
+                Math.min(missionRow.completion_xp, Math.max(0, missionAttemptXp)),
+              );
 
-            if (correctIds.size >= normalized.length && normalized.length > 0) {
-              setMissionComplete(true);
-            } else if (answeredIds.size >= normalized.length && normalized.length > 0) {
-              setMissionFinished(true);
-            } else {
-              const firstUnanswered = normalized.findIndex((challenge) => !answeredIds.has(challenge.id));
-              if (firstUnanswered >= 0) setCurrentIndex(firstUnanswered);
+              if (correctIds.size >= normalized.length && normalized.length > 0) {
+                setMissionComplete(true);
+              } else if (answeredIds.size >= normalized.length && normalized.length > 0) {
+                setMissionFinished(true);
+              } else {
+                const firstUnanswered = normalized.findIndex((challenge) => !answeredIds.has(challenge.id));
+                if (firstUnanswered >= 0) setCurrentIndex(firstUnanswered);
+              }
             }
           }
 
@@ -219,7 +245,6 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
             .eq("user_id", user.id)
             .maybeSingle();
           if (typeof stats?.level === "number") setSecurityLevel(stats.level);
-
         }
       } catch (loadError) {
         if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
@@ -473,7 +498,7 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
 
           <div className={styles.completionActions}>
             <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
-            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.secondaryAction} type="button" onClick={() => router.push(`/missions/${missionSlug}?retry=1&run=${Date.now()}`)}>Retry Mission <span>↻</span></button> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.secondaryAction} type="button" onClick={() => router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(currentChallenge?.id ?? "")}&run=${Date.now()}`)}>Retry Mission <span>↻</span></button> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
           </div>
         </section>
       </main>
