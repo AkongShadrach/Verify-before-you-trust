@@ -4,7 +4,7 @@ import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
 import TypewriterHero from "@/components/TypewriterHero";
-import { BookOpen, Building2, Compass, FileWarning, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
+import { BookOpen, Building2, Compass, FileWarning, Gamepad2, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
 const actions = [
   { icon: MessageCircleWarning, title: "Suspicious message", href: "/analyzer" },
@@ -13,6 +13,7 @@ const actions = [
   { icon: ShieldCheck, title: "Verify this", href: "/verify" },
   { icon: ShieldCheck, title: "Check my security", href: "/assessment" },
   { icon: ShieldCheck, title: "Test my security", href: "/simulations" },
+  { icon: Gamepad2, title: "Cybersecurity Game Zone", href: "/missions" },
   { icon: WalletCards, title: "Crypto problem", href: "/crypto/troubleshooting" },
   { icon: Building2, title: "Protect my business", href: "/business" },
   { icon: LockKeyhole, title: "Protect my accounts", href: "/secure-accounts" },
