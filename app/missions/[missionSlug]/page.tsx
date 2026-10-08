@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -93,6 +94,7 @@ function difficultyLabel(value: string) {
 
 export default function MissionPlayer({ params, searchParams }: { params: Promise<{ missionSlug: string }>; searchParams: Promise<{ retry?: string }> }) {
   const supabase = useMemo(() => createClient(), []);
+  const router = useRouter();
   const [mission, setMission] = useState<Mission | null>(null);
   const [campaign, setCampaign] = useState<Campaign | null>(null);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
@@ -471,7 +473,7 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
 
           <div className={styles.completionActions}>
             <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
-            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <Link className={styles.secondaryAction} href={`/missions/${missionSlug}?retry=1`}>Retry Mission <span>↻</span></Link> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.secondaryAction} type="button" onClick={() => router.push(`/missions/${missionSlug}?retry=1&run=${Date.now()}`)}>Retry Mission <span>↻</span></button> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
           </div>
         </section>
       </main>
