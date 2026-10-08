@@ -180,14 +180,7 @@ export default function SecurityHub() {
         if (areasError) throw areasError;
         if (assessmentError) throw assessmentError;
         if (attemptsError) throw attemptsError;
-        if (statsError) throw statsError;
-        if (progressError) throw progressError;
-        if (missionError) throw missionError;
         if (badgesError) throw badgesError;
-
-        if (statsRow) setMissionStats(statsRow as MissionStats);
-        setMissionProgress((progressRows ?? []) as MissionProgress[]);
-        setMissionSummaries((missionRows ?? []) as MissionSummary[]);
         setBadgeCount((badges ?? []).length);
 
         // Keep every active master security area visible in the Hub.
