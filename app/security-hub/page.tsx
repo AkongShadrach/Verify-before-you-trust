@@ -69,7 +69,7 @@ function scoreStatus(score: number | null) {
 function scorePresentation(score: number | null) {
   if (score === null) return { color: "#66757d", background: "#f4f7f8", border: "#d9e2e7" };
   if (score >= 80) return { color: "#46eab6", background: "rgba(70,234,182,.10)", border: "rgba(70,234,182,.28)" };
-  if (score >= 60) return { color: "#2563a6", background: "#eef5fb", border: "#b9d4ea" };
+  if (score >= 60) return { color: "#7dd3fc", background: "rgba(125,211,252,.10)", border: "rgba(125,211,252,.28)" };
   if (score >= 31) return { color: "#9a6700", background: "#fff7e6", border: "#ead39a" };
   return { color: "#b42318", background: "#fff0ef", border: "#efb4ae" };
 }
