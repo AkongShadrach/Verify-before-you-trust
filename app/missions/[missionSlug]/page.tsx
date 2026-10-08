@@ -460,7 +460,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
           <p>{mission.briefing}</p>
           <div className={styles.meta}>
             <span className={styles.pill}><Target size={14} /> {mission.challenge_count} challenges</span>
-            <span className={styles.pill}><Zap size={14} /> {mission.completion_xp} XP completion reward</span>
+            <span className={styles.pill}><Zap size={14} /> up to {mission.completion_xp} XP</span>
             <span className={styles.pill}><Award size={14} /> {difficultyLabel(mission.difficulty)}</span>
           </div>
         </div>
