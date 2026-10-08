@@ -92,6 +92,7 @@ const healthViews = [
 
 const exploreLinks = [
   { title: "Learning", href: "/learn" },
+  { title: "Mission Center", href: "/missions" },
   { title: "Verify This", href: "/verify" },
   { title: "Scam Analyzer", href: "/analyzer" },
   { title: "Simulations", href: "/simulations" },
