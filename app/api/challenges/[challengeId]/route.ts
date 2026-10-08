@@ -101,7 +101,47 @@ async function isMissionUnlocked(
     .overrideTypes<{ id: string; campaign_id: string; mission_number: number } | null, { merge: false }>();
 
   if (error) throw new Error(error.message);
-  if (!mission || mission.mission_number <= 1) return true;
+  if (!mission) return false;
+
+  const { data: campaign } = await admin
+    .from("challenge_campaigns")
+    .select("id,sort_order")
+    .eq("id", mission.campaign_id)
+    .eq("active", true)
+    .maybeSingle();
+
+  if (!campaign) return false;
+
+  if (campaign.sort_order > 1) {
+    const { data: previousCampaign } = await admin
+      .from("challenge_campaigns")
+      .select("id")
+      .eq("active", true)
+      .eq("sort_order", campaign.sort_order - 1)
+      .maybeSingle();
+
+    if (!previousCampaign) return false;
+
+    const { data: previousMissions } = await admin
+      .from("challenge_missions")
+      .select("id")
+      .eq("campaign_id", previousCampaign.id)
+      .eq("active", true);
+
+    const previousIds = (previousMissions ?? []).map((item) => item.id);
+    if (!previousIds.length) return false;
+
+    const { data: completedPrevious } = await admin
+      .from("challenge_mission_progress")
+      .select("mission_id")
+      .eq("user_id", userId)
+      .eq("status", "completed")
+      .in("mission_id", previousIds);
+
+    if ((completedPrevious ?? []).length < previousIds.length) return false;
+  }
+
+  if (mission.mission_number <= 1) return true;
 
   const { data: previousMission, error: previousMissionError } = await admin
     .from("challenge_missions")
