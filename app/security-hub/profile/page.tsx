@@ -400,6 +400,50 @@ export default function SecurityProfile() {
         .layer-row>span:first-child{min-width:0}.layer-row>span:first-child>span{display:flex;align-items:baseline;gap:.25rem;flex-wrap:wrap}.layer-row small{font-size:.62rem;color:#7fa0ae;font-weight:750}.layer-meter{height:.46rem;border-radius:999px;background:rgba(137,185,203,.16);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}.layer-meter i{display:block;height:100%;border-radius:inherit;background:#55d9ff;box-shadow:0 0 10px rgba(85,217,255,.22)}.practical-layer .layer-meter i{background:#b38cff;box-shadow:0 0 10px rgba(179,140,255,.22)}.mission-layer .layer-meter i{background:#3ce5b2;box-shadow:0 0 10px rgba(60,229,178,.22)}
         .record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;position:relative;z-index:1}.record-grid .record-stat{min-width:0;min-height:112px;padding:.72rem .5rem;border:1px solid rgba(116,213,240,.18);border-radius:.8rem;background:rgba(255,255,255,.055);display:grid;grid-template-rows:2.45rem 1.65rem 2rem;align-content:center;justify-items:center;row-gap:.18rem;text-align:center;backdrop-filter:blur(8px)}.record-icon{width:2.35rem;height:2.35rem;display:grid;place-items:center;border-radius:.7rem;border:1px solid rgba(244,189,37,.28);background:rgba(244,189,37,.1);color:#ffd45d;box-sizing:border-box}.streak-record .record-icon{color:#ff9148;border-color:rgba(255,126,58,.3);background:rgba(255,108,38,.1)}.mission-record .record-icon{color:#64d8ff;border-color:rgba(72,204,255,.3);background:rgba(39,183,238,.1)}.record-stat>strong{font-size:1.18rem;line-height:1.65rem;color:#fff;white-space:nowrap;align-self:center}.record-stat>span:last-child{font-size:.62rem;line-height:1rem;color:#aac2cc;margin:0;align-self:start;max-width:100%}.record-stat>span:last-child em{font-style:normal;display:block}.record-stat>div span{font-size:.62rem;color:#aac2cc;margin-top:.12rem}
         @media(max-width:650px){.layer-row{grid-template-columns:minmax(0,1fr) auto auto}.layer-meter{grid-column:1/-1;width:100%}.layer-row>span:first-child>span{display:block}.layer-row small{display:block;margin-top:.1rem}.record-grid .record-stat{min-height:116px;padding:.65rem .3rem;grid-template-rows:2.25rem 1.55rem 2.2rem;row-gap:.15rem}.record-icon{width:2.15rem;height:2.15rem}.record-icon svg{width:16px;height:16px}.record-stat>strong{font-size:1.08rem;line-height:1.55rem}.record-stat>span:last-child{font-size:.58rem;line-height:.85rem}.record-stat>span:last-child em{display:block}}
+
+        /* Security Record: strict vertical stat stack */
+        .profile-page .record-grid .record-stat{
+          display:grid !important;
+          grid-template-columns:1fr !important;
+          grid-template-rows:2.45rem 1.65rem 2rem !important;
+          align-items:center !important;
+          justify-items:center !important;
+          align-content:center !important;
+          text-align:center !important;
+          row-gap:.18rem !important;
+        }
+        .profile-page .record-grid .record-stat .record-icon{
+          grid-column:1 !important;
+          grid-row:1 !important;
+          margin:0 !important;
+          align-self:center !important;
+          justify-self:center !important;
+        }
+        .profile-page .record-grid .record-stat>strong{
+          grid-column:1 !important;
+          grid-row:2 !important;
+          margin:0 !important;
+          align-self:center !important;
+          justify-self:center !important;
+          text-align:center !important;
+        }
+        .profile-page .record-grid .record-stat>span:last-child{
+          grid-column:1 !important;
+          grid-row:3 !important;
+          margin:0 !important;
+          align-self:start !important;
+          justify-self:center !important;
+          text-align:center !important;
+          width:100% !important;
+        }
+        @media(max-width:650px){
+          .profile-page .record-grid .record-stat{
+            min-height:116px !important;
+            grid-template-columns:1fr !important;
+            grid-template-rows:2.25rem 1.55rem 2.2rem !important;
+            row-gap:.15rem !important;
+          }
+        }
       `}</style>
     </main>
   );
