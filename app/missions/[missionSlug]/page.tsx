@@ -67,10 +67,10 @@ type AttemptResult = {
   current_streak: number;
   mission_completed: boolean;
   mission_completion_xp: number;
-  mission_xp_earned: number;
-  mission_xp_available: number;
-  mission_score: number;
-  mission_total: number;
+  mission_xp_earned?: number;
+  mission_xp_available?: number;
+  mission_score?: number;
+  mission_total?: number;
   badges_awarded?: string[];
 };
 
@@ -177,20 +177,34 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
         if (user) {
           const { data: attempts, error: attemptsError } = await supabase
             .from("challenge_attempts")
-            .select("challenge_id")
+            .select("challenge_id,is_correct,xp_earned")
             .eq("user_id", user.id)
             .eq("status", "completed")
-            .eq("is_correct", true)
             .in("challenge_id", normalized.map((challenge) => challenge.id));
+
           if (!attemptsError) {
-            const ids = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
-            setCompletedChallengeIds(ids);
-            setCompletedCount(ids.size);
-            const firstUncompleted = normalized.findIndex((challenge) => !ids.has(challenge.id));
-            if (firstUncompleted >= 0) {
-              setCurrentIndex(firstUncompleted);
-            } else if (normalized.length > 0) {
+            const answeredIds = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
+            const correctIds = new Set(
+              (attempts ?? [])
+                .filter((attempt) => attempt.is_correct === true)
+                .map((attempt) => attempt.challenge_id),
+            );
+            const missionAttemptXp = (attempts ?? [])
+              .filter((attempt) => attempt.is_correct === true)
+              .reduce((sum, attempt) => sum + Number(attempt.xp_earned ?? 0), 0);
+
+            setCompletedChallengeIds(correctIds);
+            setCompletedCount(correctIds.size);
+            setAnsweredCount(answeredIds.size);
+            setMissionXpEarned(missionAttemptXp);
+
+            if (correctIds.size >= normalized.length && normalized.length > 0) {
               setMissionComplete(true);
+            } else if (answeredIds.size >= normalized.length && normalized.length > 0) {
+              setMissionFinished(true);
+            } else {
+              const firstUnanswered = normalized.findIndex((challenge) => !answeredIds.has(challenge.id));
+              if (firstUnanswered >= 0) setCurrentIndex(firstUnanswered);
             }
           }
 
