@@ -196,7 +196,9 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             setCompletedChallengeIds(correctIds);
             setCompletedCount(correctIds.size);
             setAnsweredCount(answeredIds.size);
-            setMissionXpEarned(missionAttemptXp);
+            setMissionXpEarned(
+              Math.min(missionRow.completion_xp, Math.max(0, missionAttemptXp)),
+            );
 
             if (correctIds.size >= normalized.length && normalized.length > 0) {
               setMissionComplete(true);
@@ -205,17 +207,6 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             } else {
               const firstUnanswered = normalized.findIndex((challenge) => !answeredIds.has(challenge.id));
               if (firstUnanswered >= 0) setCurrentIndex(firstUnanswered);
-            }
-
-            const { data: progress } = await supabase
-              .from("challenge_mission_progress")
-              .select("xp_earned")
-              .eq("user_id", user.id)
-              .eq("mission_id", missionRow.id)
-              .maybeSingle();
-
-            if (typeof progress?.xp_earned === "number") {
-              setMissionXpEarned(Math.max(0, Number(progress.xp_earned)));
             }
           }
 
@@ -312,7 +303,12 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
       setResult(nextResult);
       setSecurityLevel(nextResult.current_level);
       setSecondsLeft(0);
-      setMissionXpEarned(nextResult.mission_xp_earned ?? 0);
+      setMissionXpEarned((value) =>
+        Math.min(
+          mission?.completion_xp ?? challenges.length * 100,
+          Math.max(0, value) + Math.max(0, nextResult.xp_earned ?? 0),
+        ),
+      );
       setAnsweredCount((value) => Math.min(challenges.length, value + 1));
       if (nextResult.correct) {
         setCompletedCount((value) =>
