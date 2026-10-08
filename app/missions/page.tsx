@@ -54,6 +54,8 @@ export default function MissionsIndex() {
     return { campaign, campaignMissions, completed, unlocked };
   }), [campaigns, missions, progress, signedIn]);
 
+  if (loading) return <main className={styles.shell}><section className={styles.content}><p>Loading missions...</p></section></main>;
+
   if (!campaigns.length) return <main className={styles.shell}><section className={styles.content}><div className={styles.card}><ShieldAlert size={34}/><h2>No missions available yet</h2><p>New missions are being prepared. Check back soon.</p></div></section></main>;
 
   return (
