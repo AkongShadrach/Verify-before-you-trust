@@ -300,6 +300,7 @@ export async function POST(
       .eq("user_id", user.id)
       .eq("challenge_id", challenge.id)
       .eq("status", "completed")
+      .eq("is_correct", true)
       .limit(1);
 
     const alreadyEarnedXp = (previousCompleted?.length ?? 0) > 0;
@@ -367,7 +368,7 @@ export async function POST(
 
     const completedAt = now.toISOString();
 
-    const { data: updatedAttempt, error: updateError } = await admin
+    const { error: updateError } = await admin
       .from("challenge_attempts")
       .update({
         status: "completed",
@@ -379,12 +380,28 @@ export async function POST(
       })
       .eq("id", attempt.id)
       .eq("user_id", user.id)
-      .eq("status", "started")
-      .select("id")
+      .eq("status", "started");
+
+    if (updateError) {
+      console.error("Challenge attempt finalization failed:", updateError);
+      throw new Error(updateError.message);
+    }
+
+    const { data: finalizedAttempt, error: finalizedAttemptError } = await admin
+      .from("challenge_attempts")
+      .select("id,status")
+      .eq("id", attempt.id)
+      .eq("user_id", user.id)
       .maybeSingle();
 
-    if (updateError) throw new Error(updateError.message);
-    if (!updatedAttempt) return jsonError("This challenge was submitted from another session.", 409);
+    if (finalizedAttemptError) {
+      console.error("Challenge attempt verification failed:", finalizedAttemptError);
+      throw new Error(finalizedAttemptError.message);
+    }
+
+    if (!finalizedAttempt || finalizedAttempt.status !== "completed") {
+      return jsonError("This challenge could not be finalized. Please try again.", 409);
+    }
 
     const { error: answerError } = await admin
       .from("challenge_answers")
@@ -662,6 +679,7 @@ export async function POST(
     );
   } catch (error) {
     console.error("Challenge POST failed:", error);
-    return jsonError("Unable to process this challenge.", 500);
+    const message = error instanceof Error ? error.message : "Unknown challenge processing error.";
+    return jsonError(message, 500);
   }
 }
