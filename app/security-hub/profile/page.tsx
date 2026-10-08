@@ -24,6 +24,7 @@ type Stats = {
   best_streak: number;
   level: number;
 };
+type BadgeDefinition = { id:string; slug:string; name:string; description:string; icon:string|null; category:string|null; xp_reward:number; };
 type BadgeRow = {
   id: string;
   slug: string;
@@ -90,9 +91,10 @@ export default function SecurityProfile() {
       if (!auth.user) { setLoading(false); return; }
       setSignedIn(true);
 
-      const [{ data: statsRow }, { data: badgeRows }, { data: missionRows }, { data: progressRows }] = await Promise.all([
+      const [{ data: statsRow }, { data: badgeRows }, { data: badgeDefinitions }, { data: missionRows }, { data: progressRows }] = await Promise.all([
         supabase.from("challenge_user_stats").select("total_xp,total_attempts,correct_attempts,accuracy_percent,current_streak,best_streak,level").eq("user_id",auth.user.id).maybeSingle(),
         supabase.from("challenge_user_badges").select("earned_at, badge:challenge_badges(id,slug,name,description,icon,category,xp_reward)").eq("user_id",auth.user.id).order("earned_at",{ascending:false}),
+        supabase.from("challenge_badges").select("id,slug,name,description,icon,category,xp_reward").eq("active",true).order("sort_order"),
         supabase.from("challenge_missions").select("id,mission_number,title,slug,challenge_count,completion_xp").eq("active",true).order("mission_number"),
         supabase.from("challenge_mission_progress").select("mission_id,status,completed_challenges,total_challenges,xp_earned").eq("user_id",auth.user.id),
       ]);
@@ -105,6 +107,7 @@ export default function SecurityProfile() {
         })
         .filter(Boolean) as BadgeRow[];
       setBadges(normalizedBadges);
+      setAllBadges((badgeDefinitions ?? []) as BadgeDefinition[]);
       setMissions((missionRows ?? []) as Mission[]);
       setProgress((progressRows ?? []) as Progress[]);
       setLoading(false);
@@ -118,6 +121,8 @@ export default function SecurityProfile() {
     return missions.find(m=>!completed.has(m.id)) ?? missions[missions.length-1];
   },[missions,progress]);
   const level = stats?.level ?? 1;
+  const earnedBadgeIds = useMemo(() => new Set(badges.map(b => b.id)), [badges]);
+  const badgeCompletion = allBadges.length ? Math.round((badges.length / allBadges.length) * 100) : 0;
   const levelName = levelNames[level] ?? "Security Beginner";
 
   if (loading) return <main className="section"><div className="card">Loading your Security Profile...</div></main>;
@@ -158,7 +163,15 @@ export default function SecurityProfile() {
 
           <section className="card">
             <div className="eyebrow">ACHIEVEMENTS</div><h2>Badges earned</h2>
-            {badges.length ? <div className="badge-grid">{badges.map(b=><div className="badge-card" key={b.id}><span><IconForBadge icon={b.icon}/></span><div><strong>{b.name}</strong><small>{b.description}</small></div></div>)}</div> : <div className="empty-achievements"><Award size={30}/><p>Complete your first mission challenge to start building your achievement record.</p></div>}
+            <div className="achievement-summary"><strong>{badges.length}/{allBadges.length}</strong><span>achievements earned</span><div><span style={{width: `${badgeCompletion}%`}} /></div></div>
+            <div className="badge-grid">{allBadges.map(b => {
+              const earned = earnedBadgeIds.has(b.id);
+              const earnedBadge = badges.find(item => item.id === b.id);
+              return <div className={`badge-card ${earned ? "earned" : "locked"}`} key={b.id}>
+                <span>{earned ? <IconForBadge icon={b.icon}/> : <LockKeyhole size={21}/>}</span>
+                <div><strong>{b.name}</strong><small>{b.description}</small><em>{earned ? `Earned ${earnedBadge?.earned_at ? new Date(earnedBadge.earned_at).toLocaleDateString() : ""}` : `${b.xp_reward} XP reward`}</em></div>
+              </div>;
+            })}</div>
           </section>
         </div>
 
@@ -175,7 +188,7 @@ export default function SecurityProfile() {
         .profile-title{display:flex;align-items:center;gap:.9rem;margin:1rem 0 1.4rem}.profile-title h1{margin:0;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em}.profile-title p{margin:.25rem 0;color:#d9e9f1}.profile-avatar{width:4.2rem;height:4.2rem;display:flex;align-items:center;justify-content:center;border-radius:1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
         .profile-level{display:flex;align-items:center;gap:1rem;max-width:700px}.profile-level span{display:block;font-size:.7rem;letter-spacing:.12em;font-weight:900;color:#f4b400}.profile-level strong{display:block;font-size:1.2rem}.level-track{flex:1;height:.65rem;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden}.level-track span{display:block;height:100%;background:#f4b400;border-radius:inherit}
         .profile-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1rem}.profile-metrics>div{display:flex;align-items:center;gap:.6rem;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:#fff}.profile-metrics svg{color:#0b4f71}.profile-metrics strong{font-size:1.35rem;color:var(--blue2)}.profile-metrics span{color:#66757d;font-size:.78rem}
-        .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.card h2{margin-top:.2rem}.campaign-progress{padding:.8rem;border-radius:.65rem;background:#f8fbfc;margin:1rem 0}.campaign-progress strong{font-size:1.6rem;color:var(--blue2);margin-right:.5rem}.campaign-progress span{color:#66757d}.mission-list{display:grid;gap:.5rem}.mission-row{display:grid;grid-template-columns:2rem 1fr auto;gap:.7rem;align-items:center;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;text-decoration:none;color:inherit}.mission-row:hover{border-color:#9cb9c8;background:#f8fbfc}.mission-number{width:2rem;height:2rem;display:grid;place-items:center;border-radius:.5rem;background:#edf4f7;color:#0b4f71;font-weight:900}.mission-row strong,.mission-row small{display:block}.mission-row small{margin-top:.15rem;color:#66757d}.badge-grid{display:grid;gap:.6rem}.badge-card{display:flex;gap:.7rem;padding:.75rem;border:1px solid var(--line);border-radius:.6rem;background:#f8fbfc}.badge-card>span{width:2.3rem;height:2.3rem;display:flex;align-items:center;justify-content:center;border-radius:.55rem;background:#fff3cf;color:#9a6700}.badge-card strong,.badge-card small{display:block}.badge-card small{margin-top:.15rem;color:#66757d}.empty-achievements{padding:1.2rem;border:1px dashed #c9dce8;border-radius:.7rem;color:#66757d}.next-step{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;border-left:4px solid #f4b400}.next-step h2{margin-bottom:.3rem}.next-step p{margin:0;color:#66757d}.profile-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.profile-links a{color:var(--blue2);font-weight:800;text-decoration:none}
+        .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.card h2{margin-top:.2rem}.campaign-progress{padding:.8rem;border-radius:.65rem;background:#f8fbfc;margin:1rem 0}.campaign-progress strong{font-size:1.6rem;color:var(--blue2);margin-right:.5rem}.campaign-progress span{color:#66757d}.mission-list{display:grid;gap:.5rem}.mission-row{display:grid;grid-template-columns:2rem 1fr auto;gap:.7rem;align-items:center;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;text-decoration:none;color:inherit}.mission-row:hover{border-color:#9cb9c8;background:#f8fbfc}.mission-number{width:2rem;height:2rem;display:grid;place-items:center;border-radius:.5rem;background:#edf4f7;color:#0b4f71;font-weight:900}.mission-row strong,.mission-row small{display:block}.mission-row small{margin-top:.15rem;color:#66757d}.badge-grid{display:grid;gap:.6rem}.achievement-summary{padding:.8rem;border-radius:.65rem;background:#f8fbfc;margin:1rem 0}.achievement-summary strong{font-size:1.5rem;color:var(--blue2);margin-right:.45rem}.achievement-summary>span{color:#66757d}.achievement-summary>div{height:.45rem;background:#e5edf1;border-radius:999px;overflow:hidden;margin-top:.55rem}.achievement-summary>div>span{display:block;height:100%;background:#0b4f71;border-radius:inherit}.badge-card{display:flex;gap:.7rem;padding:.75rem;border:1px solid var(--line);border-radius:.6rem;background:#f8fbfc}.badge-card.locked{opacity:.58;filter:saturate(.3)}.badge-card.earned{background:#fffdf5;border-color:#ead39a}.badge-card>span{width:2.3rem;height:2.3rem;display:flex;align-items:center;justify-content:center;border-radius:.55rem;background:#fff3cf;color:#9a6700}.badge-card strong,.badge-card small,.badge-card em{display:block}.badge-card small{margin-top:.15rem;color:#66757d}.badge-card em{margin-top:.2rem;color:#9a6700;font-size:.7rem;font-style:normal;font-weight:800}.empty-achievements{padding:1.2rem;border:1px dashed #c9dce8;border-radius:.7rem;color:#66757d}.next-step{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;border-left:4px solid #f4b400}.next-step h2{margin-bottom:.3rem}.next-step p{margin:0;color:#66757d}.profile-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.profile-links a{color:var(--blue2);font-weight:800;text-decoration:none}
         .profile-empty{max-width:650px;margin:3rem auto;text-align:center}.profile-empty svg{margin:auto;color:#0b4f71}.profile-empty p{color:#66757d}
         @media(max-width:700px){.profile-metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.profile-level{align-items:flex-start;flex-direction:column}.level-track{width:100%}.next-step{align-items:flex-start;flex-direction:column}}
       `}</style>
