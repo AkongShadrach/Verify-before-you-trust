@@ -142,6 +142,7 @@ export default function SecurityProfile() {
 
   return (
     <main className="profile-page">
+      <SecurityCommandNav active="profile" />
       <section className="profile-hero">
         <div className="profile-hero-inner">
           <div className="eyebrow">SECURITY PROFILE</div>
