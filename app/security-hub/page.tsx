@@ -68,7 +68,7 @@ function scoreStatus(score: number | null) {
 
 function scorePresentation(score: number | null) {
   if (score === null) return { color: "#66757d", background: "#f4f7f8", border: "#d9e2e7" };
-  if (score >= 80) return { color: "#177245", background: "#edf8f1", border: "#a9d9bc" };
+  if (score >= 80) return { color: "#46eab6", background: "rgba(70,234,182,.10)", border: "rgba(70,234,182,.28)" };
   if (score >= 60) return { color: "#2563a6", background: "#eef5fb", border: "#b9d4ea" };
   if (score >= 31) return { color: "#9a6700", background: "#fff7e6", border: "#ead39a" };
   return { color: "#b42318", background: "#fff0ef", border: "#efb4ae" };
@@ -594,7 +594,7 @@ export default function SecurityHub() {
         .security-area-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
         .security-health-area-card { border-top:3px solid #d9e2e7; }
         .security-area-heading { display:flex; align-items:center; gap:.7rem; }
-        .security-area-heading strong { display:block; color:var(--blue2); }
+        .security-area-heading strong { display:block; color:#46eab6 !important; }
         .security-area-heading small { display:block; margin-top:.18rem; color:#66757d; }
         .security-area-icon { width:2.5rem; height:2.5rem; display:flex; align-items:center; justify-content:center; border-radius:.6rem; background:#eef7f8; color:#0b4f71; flex-shrink:0; }
         .security-area-scores { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin-top:1rem; }
