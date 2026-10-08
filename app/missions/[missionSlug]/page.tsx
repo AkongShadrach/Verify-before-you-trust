@@ -331,26 +331,85 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
 
   if (missionComplete) {
     return (
-      <main className={styles.shell}>
-        <section className={styles.hero}><div className={styles.heroInner}>
-          <div className={styles.eyebrow}>MISSION COMPLETE · {campaign.title.toUpperCase()}</div>
-          <h1>{mission.title}</h1>
-          <p>{mission.objective}</p>
-        </div></section>
-        <section className={styles.content}>
-          <div className={styles.completion}>
-            <div className={styles.completionIcon}><Trophy size={34} /></div>
-            <h2>You completed the mission.</h2>
-            <p>You recognized the trust signals attackers use to lower your guard. Keep that habit when a familiar person, brand or account asks you to act.</p>
+      <main className={`${styles.shell} ${styles.completionShell}`}>
+        <section className={styles.completionHero}>
+          <div className={styles.completionCelebration} aria-hidden="true">
+            <span className={styles.completionOrbitOne} />
+            <span className={styles.completionOrbitTwo} />
+            <span className={styles.completionGlowOne} />
+            <span className={styles.completionGlowTwo} />
+            <span className={styles.completionStarOne}>✦</span>
+            <span className={styles.completionStarTwo}>✦</span>
+            <span className={styles.completionStarThree}>✦</span>
+            <span className={styles.completionConfettiOne} />
+            <span className={styles.completionConfettiTwo} />
+            <span className={styles.completionConfettiThree} />
+            <span className={styles.completionConfettiFour} />
+          </div>
+          <div className={styles.completionHeroInner}>
+            <div className={styles.completionBadge}>
+              <Trophy size={34} strokeWidth={2.2} />
+            </div>
+            <div className={styles.completionEyebrow}>MISSION COMPLETE</div>
+            <h1>Mission accomplished.</h1>
+            <p>{mission.title} is complete. You recognized the trust signals attackers use to lower your guard.</p>
+            <div className={styles.completionRibbon}>
+              <span>CAMPAIGN</span>
+              <strong>{campaign.title}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.completionContent}>
+          <div className={styles.completionScore}>
+            <div className={styles.completionScoreTop}>
+              <div>
+                <span className={styles.scoreLabel}>MISSION SCORE</span>
+                <strong>{completedCount}/{challenges.length}</strong>
+                <span>challenges completed</span>
+              </div>
+              <div className={styles.xpBurst}>
+                <Zap size={18} />
+                <strong>+{mission.completion_xp} XP</strong>
+                <span>mission reward</span>
+              </div>
+            </div>
+
+            <div className={styles.completionProgress}>
+              <div className={styles.completionProgressTrack}>
+                <div className={styles.completionProgressFill} />
+              </div>
+              <span>100% mission complete</span>
+            </div>
+
             <div className={styles.completionStats}>
-              <div className={styles.stat}><strong>{mission.completion_xp} XP</strong><span>Mission reward</span></div>
-              <div className={styles.stat}><strong>{completedCount}/{challenges.length}</strong><span>Challenges completed</span></div>
-              <div className={styles.stat}><strong>Level {result?.current_level ?? "✓"}</strong><span>Security level</span></div>
+              <div className={styles.stat}>
+                <span className={styles.statIcon}><Target size={18} /></span>
+                <strong>{completedCount}/{challenges.length}</strong>
+                <span>Challenges</span>
+              </div>
+              <div className={styles.stat}>
+                <span className={styles.statIcon}><Zap size={18} /></span>
+                <strong>+{mission.completion_xp}</strong>
+                <span>Mission XP</span>
+              </div>
+              <div className={styles.stat}>
+                <span className={styles.statIcon}><Award size={18} /></span>
+                <strong>Level {result?.current_level ?? "✓"}</strong>
+                <span>Security level</span>
+              </div>
             </div>
-            <div className={styles.completionActions}>
-              <Link href="/security-hub">Open Security Hub</Link>
-              {nextMissionSlug ? <Link className="secondary" href={`/missions/${nextMissionSlug}`}>Next mission</Link> : <Link className="secondary" href="/missions">Mission Center</Link>}
-            </div>
+          </div>
+
+          <div className={styles.completionMessage}>
+            <span className={styles.completionMessageEyebrow}>KEEP THE HABIT</span>
+            <h2>Familiar does not mean trusted.</h2>
+            <p>Keep verifying when a familiar person, brand or account asks you to act. Attackers often borrow trust before they ask for money, codes, information or access.</p>
+          </div>
+
+          <div className={styles.completionActions}>
+            <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
+            {nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
           </div>
         </section>
       </main>
