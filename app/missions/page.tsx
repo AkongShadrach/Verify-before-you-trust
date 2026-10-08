@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Award, CheckCircle2, LockKeyhole, ShieldAlert, Target, Zap } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
@@ -54,7 +55,8 @@ export default function MissionsIndex() {
     return { campaign, campaignMissions, completed, unlocked };
   }), [campaigns, missions, progress, signedIn]);
 
-  if (loading) return <main className={styles.shell}><section className={styles.content}><p>Loading missions...</p></section></main>;
+  if (loading) return <main className={styles.shell}>
+      <SecurityCommandNav active="missions" /><section className={styles.content}><p>Loading missions...</p></section></main>;
 
   if (!campaigns.length) return <main className={styles.shell}><section className={styles.content}><div className={styles.card}><ShieldAlert size={34}/><h2>No missions available yet</h2><p>New missions are being prepared. Check back soon.</p></div></section></main>;
 
