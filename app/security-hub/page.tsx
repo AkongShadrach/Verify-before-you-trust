@@ -157,7 +157,7 @@ export default function SecurityHub() {
         if (!mounted) return;
         setSignedIn(true);
 
-        const [{ data: areas, error: areasError }, { data: assessments, error: assessmentError }, { data: attempts, error: attemptsError }, { data: statsRow, error: statsError }, { data: progressRows, error: progressError }, { data: missionRows, error: missionError }, { data: badges, error: badgesError }] = await Promise.all([
+        const [{ data: areas, error: areasError }, { data: assessments, error: assessmentError }, { data: attempts, error: attemptsError }, { data: badges, error: badgesError }] = await Promise.all([
           supabase.from("security_areas").select("id, name, sort_order").eq("active", true).order("sort_order"),
           supabase
             .from("security_assessments")
