@@ -91,7 +91,7 @@ function difficultyLabel(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-export default function MissionPlayer({ params }: { params: Promise<{ missionSlug: string }> }) {
+export default function MissionPlayer({ params, searchParams }: { params: Promise<{ missionSlug: string }>; searchParams: Promise<{ retry?: string }> }) {
   const supabase = useMemo(() => createClient(), []);
   const [mission, setMission] = useState<Mission | null>(null);
   const [campaign, setCampaign] = useState<Campaign | null>(null);
@@ -115,6 +115,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
   const [answeredCount, setAnsweredCount] = useState(0);
   const [nextMissionSlug, setNextMissionSlug] = useState<string | null>(null);
   const [securityLevel, setSecurityLevel] = useState<number | null>(null);
+  const [missionSlug, setMissionSlug] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -226,7 +227,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
     }
     void load();
     return () => { active = false; };
-  }, [params, supabase]);
+  }, [params, searchParams, supabase]);
 
   const currentChallenge = challenges[currentIndex] ?? null;
   const isLast = currentIndex === challenges.length - 1;
@@ -470,7 +471,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
 
           <div className={styles.completionActions}>
             <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
-            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <Link className={styles.secondaryAction} href={`/missions/${mission.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}>Retry Mission <span>↻</span></Link> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <Link className={styles.secondaryAction} href={`/missions/${missionSlug}?retry=1`}>Retry Mission <span>↻</span></Link> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
           </div>
         </section>
       </main>
