@@ -515,7 +515,7 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
 
           <div className={styles.completionActions}>
             <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
-            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.secondaryAction} type="button" onClick={() => router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(currentChallenge?.id ?? "")}&run=${Date.now()}`)}>Retry Mission <span>↻</span></button> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.secondaryAction} type="button" onClick={() => { const retryChallenge = challenges.find((challenge) => !completedChallengeIds.has(challenge.id)) ?? currentChallenge; router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(retryChallenge?.id ?? "")}&run=${Date.now()}`); }}>Retry Mission <span>↻</span></button> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
           </div>
         </section>
       </main>
