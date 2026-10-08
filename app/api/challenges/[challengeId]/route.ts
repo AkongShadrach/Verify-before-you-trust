@@ -450,6 +450,9 @@ export async function POST(
 
     let missionCompleted = false;
     let missionCompletionXp = 0;
+    let missionScore = 0;
+    let missionTotal = 0;
+    let missionXpEarned = 0;
     const badgesAwarded: string[] = [];
 
     const { data: firstBadge } = await admin
@@ -503,7 +506,7 @@ export async function POST(
 
         const { data: completedMissionAttempts } = await admin
           .from("challenge_attempts")
-          .select("challenge_id,is_correct")
+          .select("challenge_id,is_correct,xp_earned")
           .eq("user_id", user.id)
           .eq("status", "completed")
           .in(
@@ -520,6 +523,16 @@ export async function POST(
         );
         const completedChallenges = completedUnique.size;
         const totalChallenges = mission.challenge_count || missionChallengeIds.length;
+        const missionXp = (completedMissionAttempts ?? [])
+          .filter((item) => item.is_correct === true)
+          .reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0);
+        const boundedMissionXp = Math.min(
+          Number(mission.completion_xp ?? 0),
+          Math.max(0, missionXp),
+        );
+        missionScore = Math.min(totalChallenges, completedChallenges);
+        missionTotal = totalChallenges;
+        missionXpEarned = boundedMissionXp;
         const missionIsComplete = completedChallenges >= totalChallenges;
 
         const { data: existingProgress } = await admin
@@ -538,7 +551,7 @@ export async function POST(
               status: "completed",
               completed_challenges: completedChallenges,
               total_challenges: totalChallenges,
-              xp_earned: mission.completion_xp ?? 0,
+              xp_earned: boundedMissionXp,
               started_at: existingProgress?.started_at ?? completedAt,
               completed_at: completedAt,
               updated_at: completedAt,
@@ -646,7 +659,7 @@ export async function POST(
               status: "in_progress",
               completed_challenges: completedChallenges,
               total_challenges: totalChallenges,
-              xp_earned: 0,
+              xp_earned: boundedMissionXp,
               started_at: existingProgress?.started_at ?? completedAt,
               updated_at: completedAt,
             });
