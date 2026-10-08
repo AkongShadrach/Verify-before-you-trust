@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import SecurityHealthSwitcher from "@/components/SecurityHealthSwitcher";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
 import {
   Award,
   BadgeCheck,
@@ -425,7 +425,7 @@ export default function PracticalSecurityHealth() {
   return (
     <main>
       <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
-        <SecurityHealthSwitcher active="practical" />
+        <SecurityCommandNav active="practical" />
       </section>
       <section className="section hero">
         <div className="eyebrow">PRACTICAL SECURITY HEALTH</div>
