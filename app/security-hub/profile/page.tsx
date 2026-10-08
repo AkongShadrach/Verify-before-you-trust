@@ -266,7 +266,7 @@ export default function SecurityProfile() {
         <div className="profile-links"><Link href="/security-hub">← Security Hub</Link><Link href="/security-hub/assessment">Assessment Health</Link><Link href="/security-hub/practical">Practical Security Health</Link><Link href="/missions">Mission Center</Link></div>
       </section>
 
-      <style>{\`
+      <style>{`
         .profile-page{background:#f5f8fa;min-height:100vh;color:#10202a}
         .profile-hero{background:linear-gradient(135deg,#073b59 0%,#0b587f 58%,#126b89 100%);color:#fff}
         .profile-hero-inner{max-width:1180px;margin:0 auto;padding:2.3rem 1.25rem 2.4rem}
@@ -288,7 +288,7 @@ export default function SecurityProfile() {
         .profile-links{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1rem}.profile-links a{color:#0b587f;font-weight:850;text-decoration:none;font-size:.78rem}.profile-loading{max-width:700px;margin:4rem auto;padding:2rem;text-align:center;color:#64757e}.profile-empty{max-width:650px;margin:3rem auto;padding:2rem;text-align:center}.profile-empty svg{margin:auto;color:#0b587f}.profile-empty p{color:#64757e}
         @media(max-width:850px){.stats-grid{grid-template-columns:repeat(3,1fr)}.evidence-grid{grid-template-columns:1fr}.readiness-main{grid-template-columns:130px 1fr}}
         @media(max-width:650px){.profile-hero-inner{padding:1.8rem 1rem 1.9rem}.profile-shell{padding:.9rem}.identity-row{align-items:flex-start}.profile-avatar{width:3.7rem;height:3.7rem}.identity-copy h1{font-size:2.15rem}.level-meta{align-items:flex-start;flex-direction:column}.level-target{text-align:left}.readiness-card{padding:1rem}.readiness-main{grid-template-columns:1fr;gap:.8rem}.readiness-score strong{font-size:3.7rem}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-card{min-height:76px}.journey-header{flex-direction:column}.journey-xp{text-align:left}.two-column{grid-template-columns:1fr}.badge-grid{grid-template-columns:1fr}.record-card{grid-template-columns:1fr}.record-grid{display:grid;grid-template-columns:repeat(3,1fr)}}
-      \`}</style>
+      `}</style>
     </main>
   );
 }
