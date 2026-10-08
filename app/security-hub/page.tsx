@@ -414,7 +414,7 @@ export default function SecurityHub() {
               const Icon = areaIcons[item.area.name] ?? Shield;
               const assessmentPresentation = scorePresentation(item.assessment);
               const practicalPresentation = scorePresentation(item.practical);
-              return <div key={item.area.id} className="card security-area-card">
+              return <div key={item.area.id} className="card security-health-area-card">
                 <div className="security-area-heading"><span className="security-area-icon"><Icon size={21} strokeWidth={1.9} aria-hidden="true" /></span><div><strong>{item.area.name}</strong><small>{item.assessment !== null || item.practical !== null ? "Latest results" : "Not assessed yet"}</small></div></div>
                 <div className="security-area-scores">
                   <div className="security-score-box" style={{ background: assessmentPresentation.background, borderColor: assessmentPresentation.border }}><span>Assessment</span><strong style={{ color: assessmentPresentation.color }}>{item.assessment === null ? "Not available" : `${item.assessment}%`}</strong><small style={{ color: assessmentPresentation.color }}>{scoreStatus(item.assessment)}</small></div>
@@ -506,7 +506,7 @@ export default function SecurityHub() {
         .security-priority-item small { margin-top:.15rem; color:#9a6700; }
         .security-priority-item > span { color:#9a6700; font-size:1.1rem; font-weight:800; }
         .security-area-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-        .security-area-card { border-top:3px solid #d9e2e7; }
+        .security-health-area-card { border-top:3px solid #d9e2e7; }
         .security-area-heading { display:flex; align-items:center; gap:.7rem; }
         .security-area-heading strong { display:block; color:var(--blue2); }
         .security-area-heading small { display:block; margin-top:.18rem; color:#66757d; }
