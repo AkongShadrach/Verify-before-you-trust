@@ -165,7 +165,7 @@ export default function SecurityProfile() {
             <span className={"readiness-pill "+readinessTone(readiness)}>{readinessLabel(readiness)}</span>
           </div>
           <div className="readiness-main">
-            <div className="readiness-score"><strong>{readiness??"—"}</strong><span>{readiness!==null?"/100":"No baseline"}</span></div>
+            <div className="readiness-score" style={{["--score" as string]: readiness ?? 0}}><strong>{readiness??"—"}</strong><span>{readiness!==null?"/100":"No baseline"}</span></div>
             <div className="readiness-copy">
               <p>{readiness!==null?"Your readiness combines your latest assessment, practical simulation and mission accuracy. Keep building evidence across all three.":"Complete an assessment, practical simulation or mission to begin building your security readiness baseline."}</p>
               <div className="readiness-track"><span style={{width:(readiness??0)+"%"}}/></div>
