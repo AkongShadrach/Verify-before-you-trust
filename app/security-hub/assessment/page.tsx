@@ -452,7 +452,7 @@ export default function AssessmentSecurityHealth() {
 
   return (
     <main className="assessment-health-experience">
-      <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
+      <section className="section assessment-command-nav-wrap" style={{ paddingTop: 0, paddingBottom: 0, marginTop: "-2rem" }}>
         <SecurityCommandNav active="assessment" />
       </section>
       <section className="section hero">
