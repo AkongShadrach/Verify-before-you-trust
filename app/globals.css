@@ -13839,14 +13839,15 @@ button.security-area-card:focus-visible {
 }
 
 .verify-final-card::after {
-  content: "✓";
+  content: "";
   position: absolute;
-  right: 1.2rem;
-  bottom: -1.5rem;
-  color: rgba(244, 180, 0, .13);
-  font-size: 11rem;
-  font-weight: 900;
-  line-height: 1;
+  width: 240px;
+  height: 240px;
+  right: -34px;
+  bottom: -52px;
+  background: url("/logo-icon.png") center / contain no-repeat;
+  opacity: .14;
+  pointer-events: none;
 }
 
 .verify-final-card > * {
