@@ -547,23 +547,35 @@ export default function AssessmentSecurityHealth() {
           </p>
 
           {change !== null && (
-            <div
-              style={{
-                marginTop: "0.9rem",
-                padding: "0.85rem 0.95rem",
-                background: "#f7fafb",
-                border: "1px solid #d9e2e7",
-                borderRadius: "0.55rem",
-              }}
-            >
-              <strong>
-                {change > 0 ? `+${change}` : change} points since your
-                previous assessment
-              </strong>
-              <p style={{ margin: "0.3rem 0 0" }}>
-                Retake the assessment after working on your priority areas to
-                measure your progress.
-              </p>
+            <div className={`assessment-change-card ${change > 0 ? "positive" : change < 0 ? "negative" : "neutral"}`}>
+              <div className="assessment-change-top">
+                <div>
+                  <div className="assessment-change-label">CHANGE SINCE LAST ASSESSMENT</div>
+                  <strong className="assessment-change-title">
+                    {change > 0
+                      ? "Your security score improved"
+                      : change < 0
+                        ? "Your security score decreased"
+                        : "Your security score is unchanged"}
+                  </strong>
+                </div>
+                <div className="assessment-change-value" aria-label={`${change} points since previous assessment`}>
+                  <span>{change > 0 ? "↑" : change < 0 ? "↓" : "→"}</span>
+                  {change > 0 ? "+" : ""}{change}
+                  <small>pts</small>
+                </div>
+              </div>
+              <div className="assessment-change-message">
+                {change < 0
+                  ? "Your latest result is lower than your previous assessment. Focus on your priority areas before your next assessment."
+                  : change > 0
+                    ? "You are moving in the right direction. Keep strengthening your weaker areas and retake the assessment to track progress."
+                    : "Your score has not changed since your previous assessment. Keep working on your priority areas and check again later."}
+              </div>
+              <div className="assessment-change-footer">
+                <span>Next step</span>
+                <strong>Work on your priority areas →</strong>
+              </div>
             </div>
           )}
         </div>
@@ -877,6 +889,20 @@ export default function AssessmentSecurityHealth() {
         .assessment-health-experience::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background:radial-gradient(ellipse at 110% 18%,transparent 0 18rem,rgba(255,255,255,.08) 18.1rem 18.2rem,transparent 18.3rem),radial-gradient(ellipse at -10% 70%,transparent 0 20rem,rgba(255,255,255,.06) 20.1rem 20.2rem,transparent 20.3rem);}
         .assessment-health-experience>*{position:relative;z-index:1}.assessment-health-experience .section{color:#f7fbfc}.assessment-health-experience .assessment-command-nav-wrap{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}.assessment-health-experience .assessment-command-nav-wrap .security-command-nav{width:min(calc(100% - 1.25rem),1180px);margin:0 auto 1rem}.assessment-health-experience h1,.assessment-health-experience h2,.assessment-health-experience h3{color:#fff!important}.assessment-health-experience p,.assessment-health-experience li{color:#d7e7ec}.assessment-health-experience .card strong{color:#46eab6!important}.assessment-health-experience .card p{color:#d7e7ec!important}.assessment-health-experience .hero{padding-top:2.25rem!important;padding-bottom:2.5rem!important;max-width:900px}.assessment-health-experience .hero h1{color:#fff;max-width:15ch}.assessment-health-experience .hero p{color:#c8dce4;max-width:48rem;font-size:1.08rem}.assessment-health-experience .eyebrow{color:#f4c62f;letter-spacing:.14em}
         .assessment-health-experience .card,.assessment-health-experience .callout,.assessment-health-experience .result{background:rgba(255,255,255,.075)!important;border-color:rgba(190,226,232,.2)!important;color:#f5fbfc;box-shadow:0 18px 45px rgba(0,0,0,.12)}
+        .assessment-health-experience .assessment-change-card{margin-top:.9rem;padding:1.05rem 1.1rem;border:1px solid rgba(70,234,182,.32);border-radius:1rem;background:linear-gradient(135deg,rgba(8,65,83,.92),rgba(7,48,67,.9));box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08);overflow:hidden}
+        .assessment-health-experience .assessment-change-card.negative{border-color:rgba(244,198,47,.42);background:linear-gradient(135deg,rgba(53,62,57,.94),rgba(8,48,64,.94))}
+        .assessment-health-experience .assessment-change-card.positive{border-color:rgba(70,234,182,.42)}
+        .assessment-health-experience .assessment-change-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .assessment-health-experience .assessment-change-label{font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#9fc4ce;margin-bottom:.35rem}
+        .assessment-health-experience .assessment-change-title{display:block!important;color:#fff!important;font-size:1rem;line-height:1.35}
+        .assessment-health-experience .assessment-change-value{min-width:5rem;min-height:3.7rem;padding:.45rem .7rem;border-radius:.8rem;display:flex;align-items:center;justify-content:center;gap:.25rem;background:rgba(255,255,255,.08);color:#46eab6;font-size:1.45rem;font-weight:900;line-height:1}
+        .assessment-health-experience .assessment-change-card.negative .assessment-change-value{color:#f4c62f;background:rgba(244,198,47,.1)}
+        .assessment-health-experience .assessment-change-value span{font-size:1rem}
+        .assessment-health-experience .assessment-change-value small{font-size:.62rem;font-weight:800;opacity:.82}
+        .assessment-health-experience .assessment-change-message{margin-top:.9rem;color:#cfe1e7;font-size:.92rem;line-height:1.55}
+        .assessment-health-experience .assessment-change-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.9rem;padding-top:.75rem;border-top:1px solid rgba(190,226,232,.14);font-size:.78rem;color:#8fb2bd}
+        .assessment-health-experience .assessment-change-footer strong{color:#46eab6!important;font-size:.78rem}
+
         .assessment-health-experience .card h2,.assessment-health-experience .card h3,.assessment-health-experience .callout strong{color:#fff}.assessment-health-experience .card p,.assessment-health-experience .callout p{color:#c8dce4!important}.assessment-health-experience .card>strong{color:#46eab6!important}.assessment-health-experience .actions .button{border-color:rgba(190,226,232,.22)}.assessment-health-experience .button.secondary,.assessment-health-experience .button:not(.primary){color:#e5f2f6;background:rgba(255,255,255,.07);border-color:rgba(190,226,232,.22)}
         .assessment-health-experience table{color:#f5fbfc}.assessment-health-experience th{color:#c8dce4}.assessment-health-experience td{color:#d8e7ec}.assessment-health-experience a:not(.button){color:#46eab6}.assessment-health-experience .security-command-nav{margin-bottom:0}
         @media(max-width:700px){.assessment-health-experience .assessment-command-nav-wrap .security-command-nav{width:calc(100% - .5rem);margin:0 auto .75rem}.assessment-health-experience .hero{padding-top:1.75rem!important;padding-bottom:2rem!important}.assessment-health-experience .hero h1{max-width:13ch}}
