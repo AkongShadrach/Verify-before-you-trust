@@ -62,6 +62,7 @@ export default function MissionsIndex() {
 
   return (
     <main className={styles.shell}>
+      <SecurityCommandNav active="missions" />
       <section className={styles.hero}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Journey</h1>
         <p>Progress through campaigns that turn cybersecurity knowledge into decisions you can make under pressure.</p>
