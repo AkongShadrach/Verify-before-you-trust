@@ -107,6 +107,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
   const [missionComplete, setMissionComplete] = useState(false);
   const [totalXpEarned, setTotalXpEarned] = useState(0);
   const [completedCount, setCompletedCount] = useState(0);
+  const [nextMissionSlug, setNextMissionSlug] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -134,7 +135,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
         const missionRow = missionData as Mission;
         setMission(missionRow);
 
-        const [{ data: campaignData, error: campaignError }, { data: challengeData, error: challengeError }] = await Promise.all([
+        const [{ data: campaignData, error: campaignError }, { data: challengeData, error: challengeError }, { data: nextMission }] = await Promise.all([
           supabase
             .from("challenge_campaigns")
             .select("id,title,subtitle,description")
@@ -147,6 +148,13 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             .eq("mission_id", missionRow.id)
             .eq("active", true)
             .order("mission_order", { ascending: true }),
+          supabase
+            .from("challenge_missions")
+            .select("slug")
+            .eq("campaign_id", missionRow.campaign_id)
+            .eq("mission_number", missionRow.mission_number + 1)
+            .eq("active", true)
+            .maybeSingle(),
         ]);
         if (campaignError) throw new Error(campaignError.message);
         if (challengeError) throw new Error(challengeError.message);
@@ -169,6 +177,12 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             const ids = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
             setCompletedChallengeIds(ids);
             setCompletedCount(ids.size);
+            const firstUncompleted = normalized.findIndex((challenge) => !ids.has(challenge.id));
+            if (firstUncompleted >= 0) {
+              setCurrentIndex(firstUncompleted);
+            } else if (normalized.length > 0) {
+              setMissionComplete(true);
+            }
           }
 
           const { data: progress } = await supabase
@@ -334,7 +348,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             </div>
             <div className={styles.completionActions}>
               <Link href="/security-hub">Open Security Hub</Link>
-              <Link className="secondary" href="/missions/the-art-of-deception/the-urgency-game">Next mission</Link>
+              {nextMissionSlug ? <Link className="secondary" href={`/missions/${nextMissionSlug}`}>Next mission</Link> : <Link className="secondary" href="/missions">Mission Center</Link>}
             </div>
           </div>
         </section>
