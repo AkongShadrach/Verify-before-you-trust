@@ -426,7 +426,7 @@ export async function POST(
     if (challenge.mission_id) {
       const { data: mission } = await admin
         .from("challenge_missions")
-        .select("id,challenge_count,completion_xp,completion_badge_id")
+        .select("id,campaign_id,challenge_count,completion_xp,completion_badge_id")
         .eq("id", challenge.mission_id)
         .eq("active", true)
         .maybeSingle();
