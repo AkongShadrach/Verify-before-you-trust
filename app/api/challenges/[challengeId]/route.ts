@@ -476,6 +476,10 @@ export async function POST(
 
     let missionCompleted = false;
     let missionCompletionXp = 0;
+    let missionXpEarnedForResponse = xpEarned;
+    let missionScoreForResponse = isCorrect ? 1 : 0;
+    let missionTotalForResponse = mission ? totalMissionChallenges : 1;
+    let missionXpAvailableForResponse = mission?.completion_xp ?? xpEarned;
     const badgesAwarded: string[] = [];
 
     const { data: firstBadge } = await admin
@@ -542,6 +546,10 @@ export async function POST(
           .filter((item) => item.is_correct === true)
           .reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0);
         const missionIsComplete = completedChallenges >= totalChallenges;
+        missionXpEarnedForResponse = missionXpEarned;
+        missionScoreForResponse = completedChallenges;
+        missionTotalForResponse = totalChallenges;
+        missionXpAvailableForResponse = mission.completion_xp;
 
         const { data: existingProgress } = await admin
           .from("challenge_mission_progress")
@@ -675,20 +683,10 @@ export async function POST(
         current_streak: nextStreak,
         mission_completed: missionCompleted,
         mission_completion_xp: missionCompletionXp,
-        mission_xp_earned: mission ? Number(
-          missionIsComplete
-            ? (await admin
-                .from("challenge_attempts")
-                .select("xp_earned")
-                .eq("user_id", user.id)
-                .eq("status", "completed")
-                .in("challenge_id", missionChallengeIds.length ? missionChallengeIds : ["00000000-0000-0000-0000-000000000000"])
-            ).data?.reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0)
-            : xpEarned
-        ) : xpEarned,
-        mission_xp_available: mission?.completion_xp ?? xpEarned,
-        mission_score: mission ? completedChallenges : (isCorrect ? 1 : 0),
-        mission_total: mission ? totalChallenges : 1,
+        mission_xp_earned: missionXpEarnedForResponse,
+        mission_xp_available: missionXpAvailableForResponse,
+        mission_score: missionScoreForResponse,
+        mission_total: missionTotalForResponse,
         badges_awarded: [...new Set(badgesAwarded)],
       },
       { headers: { "Cache-Control": "private, no-store" } }
