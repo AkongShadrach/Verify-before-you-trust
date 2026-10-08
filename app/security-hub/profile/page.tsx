@@ -35,7 +35,7 @@ type BadgeRow = {
   xp_reward: number;
   earned_at: string;
 };
-type Mission = {
+type Campaign = { id: string; slug: string; title: string; difficulty: string; completion_xp: number; sort_order: number };\ntype Mission = {
   id: string;
   mission_number: number;
   title: string;
