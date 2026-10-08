@@ -103,9 +103,9 @@ function presentationFor(score: number) {
     };
   if (score >= 60)
     return {
-      color: "#2563a6",
-      background: "#eef5fb",
-      border: "#b9d4ea",
+      color: "#6bbcff",
+      background: "#e7f5ff",
+      border: "#8dcdf5",
     };
   if (score >= 31)
     return {
@@ -879,7 +879,7 @@ export default function AssessmentSecurityHealth() {
         .assessment-health-experience .card,.assessment-health-experience .callout,.assessment-health-experience .result{background:rgba(255,255,255,.075)!important;border-color:rgba(190,226,232,.2)!important;color:#f5fbfc;box-shadow:0 18px 45px rgba(0,0,0,.12)}
         .assessment-health-experience .card h2,.assessment-health-experience .card h3,.assessment-health-experience .callout strong{color:#fff}.assessment-health-experience .card p,.assessment-health-experience .callout p{color:#c8dce4!important}.assessment-health-experience .card>strong{color:#46eab6!important}.assessment-health-experience .actions .button{border-color:rgba(190,226,232,.22)}.assessment-health-experience .button.secondary,.assessment-health-experience .button:not(.primary){color:#e5f2f6;background:rgba(255,255,255,.07);border-color:rgba(190,226,232,.22)}
         .assessment-health-experience table{color:#f5fbfc}.assessment-health-experience th{color:#c8dce4}.assessment-health-experience td{color:#d8e7ec}.assessment-health-experience a:not(.button){color:#46eab6}.assessment-health-experience .security-command-nav{margin-bottom:0}
-        @media(max-width:700px){.assessment-health-experience .hero{padding-top:1.75rem!important;padding-bottom:2rem!important}.assessment-health-experience .hero h1{max-width:13ch}}
+        @media(max-width:700px){.assessment-health-experience .assessment-command-nav-wrap .security-command-nav{width:calc(100% - .5rem);margin:0 auto .75rem}.assessment-health-experience .hero{padding-top:1.75rem!important;padding-bottom:2rem!important}.assessment-health-experience .hero h1{max-width:13ch}}
       `}</style>
 \n    </main>
   );
