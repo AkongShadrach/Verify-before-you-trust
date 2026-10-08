@@ -35,8 +35,10 @@ type BadgeRow = {
   xp_reward: number;
   earned_at: string;
 };
-type Campaign = { id: string; slug: string; title: string; difficulty: string; completion_xp: number; sort_order: number };\ntype Mission = {
+type Campaign = { id: string; slug: string; title: string; difficulty: string; completion_xp: number; sort_order: number };
+type Mission = {
   id: string;
+  campaign_id: string;
   mission_number: number;
   title: string;
   slug: string;
@@ -120,14 +122,28 @@ export default function SecurityProfile() {
   },[]);
 
   const completedMissions = useMemo(() => progress.filter(p=>p.status==="completed").length,[progress]);
+  const completedCampaigns = useMemo(() => campaigns.filter(c => {
+    const campaignMissions = missions.filter(m => m.campaign_id === c.id);
+    return campaignMissions.length > 0 && campaignMissions.every(m => progress.find(p => p.mission_id === m.id)?.status === "completed");
+  }).length,[campaigns,missions,progress]);
+  const currentCampaign = useMemo(() => {
+    return campaigns.find(c => missions.some(m => m.campaign_id === c.id && progress.find(p => p.mission_id === m.id)?.status !== "completed"))
+      ?? campaigns[campaigns.length - 1];
+  },[campaigns,missions,progress]);
   const nextMission = useMemo(() => {
+    if (!currentCampaign) return undefined;
     const completed = new Set(progress.filter(p=>p.status==="completed").map(p=>p.mission_id));
-    return missions.find(m=>!completed.has(m.id)) ?? missions[missions.length-1];
-  },[missions,progress]);
+    const campaignMissions = missions.filter(m => m.campaign_id === currentCampaign.id);
+    return campaignMissions.find(m=>!completed.has(m.id)) ?? campaignMissions[campaignMissions.length-1];
+  },[currentCampaign,missions,progress]);
   const level = stats?.level ?? 1;
   const earnedBadgeIds = useMemo(() => new Set(badges.map(b => b.id)), [badges]);
   const badgeCompletion = allBadges.length ? Math.round((badges.length / allBadges.length) * 100) : 0;
-  const levelName = levelNames[level] ?? "Security Beginner";\n  const levelThresholds = [0,500,1200,2000,3000,4500,6500];\n  const currentThreshold = levelThresholds[Math.max(0, Math.min(level - 1, levelThresholds.length - 1))] ?? 0;\n  const nextThreshold = levelThresholds[Math.min(level, levelThresholds.length - 1)];\n  const levelProgress = nextThreshold ? Math.max(0, Math.min(100, Math.round(((stats?.total_xp ?? 0) - currentThreshold) / (nextThreshold - currentThreshold) * 100))) : 100;
+  const levelName = levelNames[level] ?? "Security Beginner";
+  const levelThresholds = [0,500,1200,2000,3000,4500,6500];
+  const currentThreshold = levelThresholds[Math.max(0, Math.min(level - 1, levelThresholds.length - 1))] ?? 0;
+  const nextThreshold = level >= 7 ? null : levelThresholds[level];
+  const levelProgress = nextThreshold !== null ? Math.max(0, Math.min(100, Math.round(((stats?.total_xp ?? 0) - currentThreshold) / (nextThreshold - currentThreshold) * 100))) : 100;
 
   if (loading) return <main className="section"><div className="card">Loading your Security Profile...</div></main>;
 
@@ -156,7 +172,8 @@ export default function SecurityProfile() {
         <div className="profile-grid">
           <section className="card">
             <div className="eyebrow">MISSION RECORD</div><h2>Campaign progress</h2>
-            <div className="campaign-progress"><strong>{completedCampaigns}/{campaigns.length}</strong><span>campaigns completed</span><small>{completedMissions}/{missions.length} missions completed</small></div>\n            {currentCampaign && <div className="current-campaign"><div><span>CURRENT CAMPAIGN</span><strong>{currentCampaign.title}</strong><small>{currentCampaign.difficulty} · {missions.filter(m=>m.campaign_id===currentCampaign.id).filter(m=>progress.find(p=>p.mission_id===m.id)?.status==="completed").length}/{missions.filter(m=>m.campaign_id===currentCampaign.id).length} missions complete</small></div><Link href="/missions">View roadmap →</Link></div>}
+            <div className="campaign-progress"><strong>{completedCampaigns}/{campaigns.length}</strong><span>campaigns completed</span><small>{completedMissions}/{missions.length} missions completed</small></div>
+            {currentCampaign && <div className="current-campaign"><div><span>CURRENT CAMPAIGN</span><strong>{currentCampaign.title}</strong><small>{currentCampaign.difficulty} · {missions.filter(m=>m.campaign_id===currentCampaign.id).filter(m=>progress.find(p=>p.mission_id===m.id)?.status==="completed").length}/{missions.filter(m=>m.campaign_id===currentCampaign.id).length} missions complete</small></div><Link href="/missions">View roadmap →</Link></div>}
             <div className="mission-list">
               {missions.filter(m => m.campaign_id === currentCampaign?.id).map(m => {
                 const p=progress.find(x=>x.mission_id===m.id);
