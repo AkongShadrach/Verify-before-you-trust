@@ -24,6 +24,30 @@ type Area = { id: string; name: string; sort_order: number | null };
 type AssessmentAnswer = { question_id: string; answer: string };
 type AssessmentQuestion = { id: string; security_area_id: string | null };
 type AreaScore = { area: Area; assessment: number | null; practical: number | null };
+type MissionStats = {
+  total_xp: number;
+  total_attempts: number;
+  correct_attempts: number;
+  accuracy_percent: number;
+  current_streak: number;
+  best_streak: number;
+  level: number;
+};
+type MissionProgress = {
+  mission_id: string;
+  status: string;
+  completed_challenges: number;
+  total_challenges: number;
+  xp_earned: number;
+  completed_at: string | null;
+};
+type MissionSummary = {
+  id: string;
+  mission_number: number;
+  title: string;
+  slug: string;
+  challenge_count: number;
+};
 
 const MASTER_AREA_NAMES = [
   "Account Security",
@@ -112,6 +136,9 @@ export default function SecurityHub() {
   const [areaScores, setAreaScores] = useState<AreaScore[]>([]);
   const [sourceModuleSlug, setSourceModuleSlug] = useState<string | null>(null);
   const [latestPracticalModuleSlug, setLatestPracticalModuleSlug] = useState<string | null>(null);
+  const [missionStats, setMissionStats] = useState<MissionStats | null>(null);
+  const [missionProgress, setMissionProgress] = useState<MissionProgress[]>([]);
+  const [missionSummaries, setMissionSummaries] = useState<MissionSummary[]>([]);
 
   // Always open the Security Hub at its true top. Manual restoration plus
   // two animation-frame resets prevents browser/Next scroll restoration
@@ -156,7 +183,7 @@ export default function SecurityHub() {
         if (!mounted) return;
         setSignedIn(true);
 
-        const [{ data: areas, error: areasError }, { data: assessments, error: assessmentError }, { data: attempts, error: attemptsError }] = await Promise.all([
+        const [{ data: areas, error: areasError }, { data: assessments, error: assessmentError }, { data: attempts, error: attemptsError }, { data: statsRow, error: statsError }, { data: progressRows, error: progressError }, { data: missionRows, error: missionError }] = await Promise.all([
           supabase.from("security_areas").select("id, name, sort_order").eq("active", true).order("sort_order"),
           supabase
             .from("security_assessments")
@@ -171,10 +198,31 @@ export default function SecurityHub() {
             .not("completed_at", "is", null)
             .order("completed_at", { ascending: false })
             .limit(1),
+          supabase
+            .from("challenge_user_stats")
+            .select("total_xp,total_attempts,correct_attempts,accuracy_percent,current_streak,best_streak,level")
+            .eq("user_id", data.user.id)
+            .maybeSingle(),
+          supabase
+            .from("challenge_mission_progress")
+            .select("mission_id,status,completed_challenges,total_challenges,xp_earned,completed_at")
+            .eq("user_id", data.user.id),
+          supabase
+            .from("challenge_missions")
+            .select("id,mission_number,title,slug,challenge_count")
+            .eq("active", true)
+            .order("mission_number"),
         ]);
         if (areasError) throw areasError;
         if (assessmentError) throw assessmentError;
         if (attemptsError) throw attemptsError;
+        if (statsError) throw statsError;
+        if (progressError) throw progressError;
+        if (missionError) throw missionError;
+
+        if (statsRow) setMissionStats(statsRow as MissionStats);
+        setMissionProgress((progressRows ?? []) as MissionProgress[]);
+        setMissionSummaries((missionRows ?? []) as MissionSummary[]);
 
         // Keep every active master security area visible in the Hub.
         // Results are filled independently below; a new focused assessment
@@ -331,6 +379,25 @@ export default function SecurityHub() {
     return values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null;
   }, [areaScores]);
 
+  const missionCompletedCount = useMemo(
+    () => missionProgress.filter((item) => item.status === "completed").length,
+    [missionProgress],
+  );
+
+  const missionTotalCount = missionSummaries.length;
+
+  const missionProgressPercent = useMemo(() => {
+    if (!missionTotalCount) return 0;
+    return Math.round((missionCompletedCount / missionTotalCount) * 100);
+  }, [missionCompletedCount, missionTotalCount]);
+
+  const currentMission = useMemo(() => {
+    const completedIds = new Set(
+      missionProgress.filter((item) => item.status === "completed").map((item) => item.mission_id),
+    );
+    return missionSummaries.find((mission) => !completedIds.has(mission.id)) ?? missionSummaries[missionSummaries.length - 1];
+  }, [missionProgress, missionSummaries]);
+
   const priorityAreas = useMemo(
     () =>
       areaScores
@@ -467,6 +534,43 @@ export default function SecurityHub() {
           </div>       </>}
       </section>
 
+      {signedIn && (
+        <section className="section">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">MISSION PROFILE</div>
+              <h2>Your security mission progress</h2>
+              <p>Mission performance is tracked separately from your assessment and practical health. Your Security Profile can use all three signals without mixing their scores.</p>
+            </div>
+            <Link className="button secondary" href="/missions">Open Mission Center →</Link>
+          </div>
+
+          <div className="security-mission-dashboard">
+            <div className="security-mission-main">
+              <div className="security-mission-level">
+                <span className="security-mission-icon"><Target size={22} /></span>
+                <div><span>Current level</span><strong>Level {missionStats?.level ?? 1}</strong></div>
+              </div>
+              <div className="security-mission-xp"><span>Total mission XP</span><strong>{missionStats?.total_xp ?? 0}</strong><small>XP earned through completed challenges and mission milestones</small></div>
+              <div className="security-mission-progress"><div className="security-mission-progress-label"><span>Campaign progress</span><strong>{missionCompletedCount}/{missionTotalCount}</strong></div><div className="security-mission-bar"><span style={{ width: `${missionProgressPercent}%` }} /></div></div>
+            </div>
+            <div className="security-mission-stats">
+              <div><span>Accuracy</span><strong>{missionStats ? `${missionStats.accuracy_percent}%` : "0%"}</strong></div>
+              <div><span>Current streak</span><strong>{missionStats?.current_streak ?? 0}</strong></div>
+              <div><span>Best streak</span><strong>{missionStats?.best_streak ?? 0}</strong></div>
+              <div><span>Challenges</span><strong>{missionStats?.total_attempts ?? 0}</strong></div>
+            </div>
+          </div>
+
+          {currentMission && (
+            <Link href={`/missions/${currentMission.slug}`} className="security-current-mission">
+              <div><div className="eyebrow">NEXT MISSION</div><h3>Mission {currentMission.mission_number}: {currentMission.title}</h3><p>Continue your mission path and strengthen your practical decision making.</p></div>
+              <span>Continue →</span>
+            </Link>
+          )}
+        </section>
+      )}
+
       <section className="section">
         <div className="card">
           <div className="eyebrow">A SIMPLE RULE</div>
@@ -479,6 +583,27 @@ export default function SecurityHub() {
 
 
       <style>{`
+        .security-mission-dashboard { display:grid; grid-template-columns:1.25fr .75fr; gap:1rem; margin:1rem 0; }
+        .security-mission-main,.security-mission-stats { border:1px solid #d9e2e7; border-radius:.75rem; background:#fff; padding:1rem; }
+        .security-mission-level { display:flex; align-items:center; gap:.7rem; }
+        .security-mission-icon { width:2.65rem; height:2.65rem; display:flex; align-items:center; justify-content:center; border-radius:.65rem; background:#eef7fb; color:#0b4f71; }
+        .security-mission-level span,.security-mission-xp span,.security-mission-xp small,.security-mission-progress-label span { display:block; color:#66757d; }
+        .security-mission-level strong { display:block; color:var(--blue2); font-size:1.2rem; }
+        .security-mission-xp { margin:1rem 0; padding:1rem; border-radius:.65rem; background:#f8fbfc; }
+        .security-mission-xp strong { display:block; color:var(--blue2); font-size:2rem; line-height:1.1; margin:.2rem 0; }
+        .security-mission-xp small { font-size:.76rem; }
+        .security-mission-progress-label { display:flex; justify-content:space-between; gap:1rem; font-size:.82rem; }
+        .security-mission-progress-label strong { color:var(--blue2); }
+        .security-mission-bar { height:.55rem; margin-top:.45rem; overflow:hidden; border-radius:999px; background:#e7eef2; }
+        .security-mission-bar span { display:block; height:100%; border-radius:inherit; background:#0b4f71; }
+        .security-mission-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+        .security-mission-stats>div { padding:.8rem; border:1px solid #d9e2e7; border-radius:.6rem; background:#f8fbfc; }
+        .security-mission-stats span { display:block; color:#66757d; font-size:.76rem; font-weight:750; }
+        .security-mission-stats strong { display:block; margin-top:.2rem; color:var(--blue2); font-size:1.35rem; }
+        .security-current-mission { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1rem; padding:1rem; border:1px solid #c9dce8; border-left:4px solid var(--gold); border-radius:.75rem; background:linear-gradient(135deg,#f8fbfc,#fff); color:inherit; text-decoration:none; }
+        .security-current-mission h3 { margin:.15rem 0 .35rem; color:var(--blue2); }
+        .security-current-mission p { margin:0; color:#66757d; }
+        .security-current-mission>span { color:var(--blue2); font-weight:850; white-space:nowrap; }
         .security-health-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
         .security-health-card { display:block; text-decoration:none; color:inherit; border-top:4px solid var(--gold); transition:transform 160ms ease,box-shadow 160ms ease; }
         .security-health-card:hover,.security-tool-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
@@ -527,7 +652,7 @@ export default function SecurityHub() {
         .security-explore-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; padding:.8rem; background:#fff; border:1px solid #d9e2e7; border-top:0; border-radius:0 0 .75rem .75rem; }
         .security-explore-link { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3rem; padding:.75rem .85rem; border:1px solid #d9e2e7; border-radius:.55rem; background:#f8fbfc; color:#123247; text-decoration:none; font-weight:700; }
         .security-explore-link:hover { border-color:#0b4f71; background:#eef7fb; }
-        @media(max-width:700px){ .security-learning-context{flex-direction:column;} .security-learning-actions{justify-content:flex-start;} .security-health-grid,.security-area-grid,.security-explore-menu{grid-template-columns:1fr;} .security-area-scores{grid-template-columns:1fr;} .security-health-dashboard{grid-template-columns:1fr;} .security-health-metric{padding:.85rem;} }
+        @media(max-width:700px){ .security-mission-dashboard{grid-template-columns:1fr;} .security-current-mission{align-items:flex-start;flex-direction:column;} .security-learning-context{flex-direction:column;} .security-learning-actions{justify-content:flex-start;} .security-health-grid,.security-area-grid,.security-explore-menu{grid-template-columns:1fr;} .security-area-scores{grid-template-columns:1fr;} .security-health-dashboard{grid-template-columns:1fr;} .security-health-metric{padding:.85rem;} }
       `}</style>
     </main>
   );
