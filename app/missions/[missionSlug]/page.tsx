@@ -174,6 +174,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             .select("challenge_id")
             .eq("user_id", user.id)
             .eq("status", "completed")
+            .eq("is_correct", true)
             .in("challenge_id", normalized.map((challenge) => challenge.id));
           if (!attemptsError) {
             const ids = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
