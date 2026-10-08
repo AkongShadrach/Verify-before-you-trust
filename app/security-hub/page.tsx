@@ -532,8 +532,12 @@ export default function SecurityHub() {
           border-color:rgba(190,226,232,.2) !important;
           color:#f5fbfc;
         }
-        .security-health-summary strong,.security-health-metric strong,.security-area-heading strong { color:#fff; }
+        .security-health-summary strong,.security-health-metric strong,.security-area-heading strong { color:#46eab6; }
         .security-health-summary span,.security-health-metric span,.security-health-metric small,.security-area-heading small,.security-area-action { color:#bcd1d9; }
+        .security-area-action strong { color:#46eab6; }
+        .security-priority-panel .eyebrow { color:#f4bd25; }
+        .security-hub-health-section .security-learning-context h3 { color:#46eab6; }
+        .security-hub-health-section .security-learning-context small { color:#bcd1d9; }
         .security-area-icon { background:rgba(45,174,185,.16); color:#d9f4f6; }
         .security-score-box { background:rgba(255,255,255,.08) !important; border-color:rgba(190,226,232,.2) !important; }
         .security-score-box span { color:#bcd1d9; }
