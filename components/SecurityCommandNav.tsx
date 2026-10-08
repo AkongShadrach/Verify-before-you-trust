@@ -1,0 +1,29 @@
+"use client";
+
+import Link from "next/link";
+import { Brain, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
+
+type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions";
+
+const items = [
+  { key: "hub" as const, label: "Security Hub", href: "/security-hub", icon: LayoutDashboard },
+  { key: "profile" as const, label: "Profile", href: "/security-hub/profile", icon: UserRound },
+  { key: "assessment" as const, label: "Assessment", href: "/security-hub/assessment", icon: Brain },
+  { key: "practical" as const, label: "Practical", href: "/security-hub/practical", icon: Target },
+  { key: "missions" as const, label: "Missions", href: "/missions", icon: Trophy },
+];
+
+export default function SecurityCommandNav({ active }: { active: ActiveView }) {
+  return (
+    <nav className="security-command-nav" aria-label="Security command center">
+      <div className="security-command-nav-inner">
+        {items.map(({ key, label, href, icon: Icon }) => (
+          <Link key={key} href={href} className={active === key ? "active" : ""} aria-current={active === key ? "page" : undefined}>
+            <Icon size={17} strokeWidth={2.1} aria-hidden="true" />
+            <span>{label}</span>
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
