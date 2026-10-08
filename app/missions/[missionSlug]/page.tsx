@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -8,8 +9,10 @@ import {
   Award,
   CheckCircle2,
   Clock3,
+  GraduationCap,
   LockKeyhole,
   ShieldAlert,
+  ShieldCheck,
   Target,
   Trophy,
   XCircle,
