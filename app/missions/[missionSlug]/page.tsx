@@ -1,0 +1,451 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  Award,
+  CheckCircle2,
+  Clock3,
+  LockKeyhole,
+  ShieldAlert,
+  Target,
+  Trophy,
+  XCircle,
+  Zap,
+} from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+import styles from "./mission-player.module.css";
+
+type Mission = {
+  id: string;
+  campaign_id: string;
+  mission_number: number;
+  title: string;
+  briefing: string | null;
+  objective: string | null;
+  difficulty: string;
+  challenge_count: number;
+  completion_xp: number;
+};
+
+type Campaign = {
+  id: string;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+};
+
+type Option = string | { label?: string; text?: string };
+type Challenge = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  challenge_type: string;
+  difficulty: string;
+  scenario_text: string | null;
+  options: Option[] | null;
+  base_xp: number;
+  bonus_xp: number;
+  mission_order: number;
+  time_limit_seconds: number | null;
+};
+
+type AttemptResult = {
+  correct: boolean;
+  timed_out: boolean;
+  xp_earned: number;
+  xp_breakdown?: {
+    base?: number;
+    first_challenge_bonus?: number;
+    correct_streak_bonus?: number;
+    mission_completion_bonus?: number;
+  };
+  explanation: string | null;
+  current_level: number;
+  current_streak: number;
+  mission_completed: boolean;
+  mission_completion_xp: number;
+  badge_awarded: boolean;
+};
+
+const typeLabels: Record<string, string> = {
+  knowledge: "Knowledge",
+  spot_scam: "Spot the Scam",
+  what_would_you_do: "What Would You Do?",
+  real_world: "Real World",
+  skill: "Skill Challenge",
+};
+
+function optionText(option: Option) {
+  if (typeof option === "string") return option;
+  return option.label ?? option.text ?? "Answer";
+}
+
+function difficultyLabel(value: string) {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+export default function MissionPlayer({ params }: { params: Promise<{ missionSlug: string }> }) {
+  const supabase = useMemo(() => createClient(), []);
+  const [mission, setMission] = useState<Mission | null>(null);
+  const [campaign, setCampaign] = useState<Campaign | null>(null);
+  const [challenges, setChallenges] = useState<Challenge[]>([]);
+  const [completedChallengeIds, setCompletedChallengeIds] = useState<Set<string>>(new Set());
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [startedAt, setStartedAt] = useState<string | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [result, setResult] = useState<AttemptResult | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [starting, setStarting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [signedIn, setSignedIn] = useState(false);
+  const [missionComplete, setMissionComplete] = useState(false);
+  const [totalXpEarned, setTotalXpEarned] = useState(0);
+  const [completedCount, setCompletedCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const resolved = await params;
+        const [{ data: authData }, { data: missionData, error: missionError }] = await Promise.all([
+          supabase.auth.getUser(),
+          supabase
+            .from("challenge_missions")
+            .select("id,campaign_id,mission_number,title,briefing,objective,difficulty,challenge_count,completion_xp")
+            .eq("slug", resolved.missionSlug)
+            .eq("active", true)
+            .maybeSingle(),
+        ]);
+        if (!active) return;
+        const user = authData.user ?? null;
+        setSignedIn(Boolean(user));
+        if (missionError) throw new Error(missionError.message);
+        if (!missionData) {
+          setError("This mission is not available.");
+          return;
+        }
+
+        const missionRow = missionData as Mission;
+        setMission(missionRow);
+
+        const [{ data: campaignData, error: campaignError }, { data: challengeData, error: challengeError }] = await Promise.all([
+          supabase
+            .from("challenge_campaigns")
+            .select("id,title,subtitle,description")
+            .eq("id", missionRow.campaign_id)
+            .eq("active", true)
+            .maybeSingle(),
+          supabase
+            .from("challenge_definitions")
+            .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
+            .eq("mission_id", missionRow.id)
+            .eq("active", true)
+            .order("mission_order", { ascending: true }),
+        ]);
+        if (campaignError) throw new Error(campaignError.message);
+        if (challengeError) throw new Error(challengeError.message);
+        if (!campaignData) throw new Error("The campaign for this mission could not be loaded.");
+
+        const normalized = ((challengeData ?? []) as Challenge[]).filter(
+          (challenge) => Array.isArray(challenge.options) && challenge.options.length > 0,
+        );
+        setCampaign(campaignData as Campaign);
+        setChallenges(normalized);
+
+        if (user) {
+          const { data: attempts, error: attemptsError } = await supabase
+            .from("challenge_attempts")
+            .select("challenge_id")
+            .eq("user_id", user.id)
+            .eq("status", "completed")
+            .in("challenge_id", normalized.map((challenge) => challenge.id));
+          if (!attemptsError) {
+            const ids = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
+            setCompletedChallengeIds(ids);
+            setCompletedCount(ids.size);
+          }
+
+          const { data: progress } = await supabase
+            .from("challenge_mission_progress")
+            .select("status,completed_challenges,xp_earned")
+            .eq("user_id", user.id)
+            .eq("mission_id", missionRow.id)
+            .maybeSingle();
+          if (progress?.status === "completed") setMissionComplete(true);
+          if (typeof progress?.completed_challenges === "number") setCompletedCount(progress.completed_challenges);
+        }
+      } catch (loadError) {
+        if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void load();
+    return () => { active = false; };
+  }, [params, supabase]);
+
+  const currentChallenge = challenges[currentIndex] ?? null;
+  const isLast = currentIndex === challenges.length - 1;
+  const progressPercent = challenges.length ? Math.round(((currentIndex + (result ? 1 : 0)) / challenges.length) * 100) : 0;
+
+  useEffect(() => {
+    if (!startedAt || !secondsLeft || result || !currentChallenge?.time_limit_seconds) return;
+    const interval = window.setInterval(() => {
+      const remaining = Math.max(
+        0,
+        Math.ceil(
+          (new Date(startedAt).getTime() + currentChallenge.time_limit_seconds! * 1000 - Date.now()) / 1000,
+        ),
+      );
+      setSecondsLeft(remaining);
+      if (remaining === 0 && !submitting) {
+        void submitAnswer(selectedIndex ?? 0, true);
+      }
+    }, 250);
+    return () => window.clearInterval(interval);
+  }, [startedAt, currentChallenge, result, selectedIndex, submitting]);
+
+  async function startChallenge() {
+    if (!currentChallenge || !signedIn || starting || submitting) return;
+    setStarting(true);
+    setError("");
+    setResult(null);
+    setSelectedIndex(null);
+    try {
+      const response = await fetch(`/api/challenges/${currentChallenge.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "start" }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to start this challenge.");
+      setAttemptId(payload.attempt_id);
+      setStartedAt(payload.started_at);
+      const limit = currentChallenge.time_limit_seconds;
+      setSecondsLeft(limit ? Math.max(0, Math.ceil((new Date(payload.started_at).getTime() + limit * 1000 - Date.now()) / 1000)) : null);
+    } catch (startError) {
+      setError(startError instanceof Error ? startError.message : "Unable to start this challenge.");
+    } finally {
+      setStarting(false);
+    }
+  }
+
+  async function submitAnswer(choiceIndex: number, timedOut = false) {
+    if (!currentChallenge || !attemptId || submitting || result) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/challenges/${currentChallenge.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submit",
+          attempt_id: attemptId,
+          selected_choice_index: choiceIndex,
+        }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to submit this challenge.");
+      const nextResult = payload as AttemptResult;
+      setResult(nextResult);
+      setSecondsLeft(0);
+      setTotalXpEarned((value) => value + (nextResult.xp_earned ?? 0) + (nextResult.mission_completion_xp ?? 0));
+      if (nextResult.mission_completed) setMissionComplete(true);
+      if (nextResult.mission_completed) setCompletedCount(challenges.length);
+      if (!nextResult.mission_completed) setCompletedCount((value) => Math.max(value, completedCount + (nextResult.correct || timedOut ? 1 : 1)));
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Unable to submit your answer.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function goNext() {
+    if (!result) return;
+    if (result.mission_completed || isLast) {
+      setMissionComplete(true);
+      return;
+    }
+    setCurrentIndex((value) => value + 1);
+    setAttemptId(null);
+    setStartedAt(null);
+    setSecondsLeft(null);
+    setSelectedIndex(null);
+    setResult(null);
+    setError("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const currentOptions = (currentChallenge?.options ?? []).map(optionText);
+
+  if (loading) {
+    return <main className={styles.shell}><section className={styles.content}><div className={styles.loading}><p>Loading your mission...</p></div></section></main>;
+  }
+
+  if (error && !mission) {
+    return <main className={styles.shell}><section className={styles.content}><div className={styles.errorCard}><ShieldAlert size={34} color="#b42318" /><h2>Mission unavailable</h2><p className={styles.muted}>{error}</p><Link className="button primary" href="/security-hub">Return to Security Hub</Link></div></section></main>;
+  }
+
+  if (!mission || !campaign || !challenges.length) return null;
+
+  if (!signedIn) {
+    return (
+      <main className={styles.shell}>
+        <section className={styles.hero}><div className={styles.heroInner}>
+          <div className={styles.eyebrow}>MISSION {mission.mission_number} · {campaign.title.toUpperCase()}</div>
+          <h1>{mission.title}</h1>
+          <p>{mission.briefing}</p>
+        </div></section>
+        <section className={styles.content}>
+          <div className={styles.authCard}>
+            <LockKeyhole size={36} color="#0b3d5c" />
+            <h2>Sign in to enter this mission</h2>
+            <p className={styles.muted}>Your challenge attempts, XP, streak and mission progress are saved to your Security Hub.</p>
+            <Link className="button primary" href="/login">Sign in to continue</Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (missionComplete) {
+    return (
+      <main className={styles.shell}>
+        <section className={styles.hero}><div className={styles.heroInner}>
+          <div className={styles.eyebrow}>MISSION COMPLETE · {campaign.title.toUpperCase()}</div>
+          <h1>{mission.title}</h1>
+          <p>{mission.objective}</p>
+        </div></section>
+        <section className={styles.content}>
+          <div className={styles.completion}>
+            <div className={styles.completionIcon}><Trophy size={34} /></div>
+            <h2>You completed the mission.</h2>
+            <p>You recognized the trust signals attackers use to lower your guard. Keep that habit when a familiar person, brand or account asks you to act.</p>
+            <div className={styles.completionStats}>
+              <div className={styles.stat}><strong>{mission.completion_xp} XP</strong><span>Mission reward</span></div>
+              <div className={styles.stat}><strong>{completedCount}/{challenges.length}</strong><span>Challenges completed</span></div>
+              <div className={styles.stat}><strong>Level {result?.current_level ?? "✓"}</strong><span>Security level</span></div>
+            </div>
+            <div className={styles.completionActions}>
+              <Link href="/security-hub">Open Security Hub</Link>
+              <Link className="secondary" href="/missions/the-art-of-deception/the-urgency-game">Next mission</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className={styles.shell}>
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <div className={styles.eyebrow}>MISSION {mission.mission_number} · {campaign.title.toUpperCase()}</div>
+          <h1>{mission.title}</h1>
+          <p>{mission.briefing}</p>
+          <div className={styles.meta}>
+            <span className={styles.pill}><Target size={14} /> {mission.challenge_count} challenges</span>
+            <span className={styles.pill}><Zap size={14} /> {mission.completion_xp} XP completion reward</span>
+            <span className={styles.pill}><Award size={14} /> {difficultyLabel(mission.difficulty)}</span>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.content}>
+        <Link className={styles.back} href="/security-hub"><ArrowLeft size={16} /> Security Hub</Link>
+
+        <div className={styles.briefing}>
+          <strong>Mission objective</strong>
+          <p className={styles.muted}>{mission.objective}</p>
+          <div className={styles.briefGrid}>
+            <div className={styles.briefCard}><div className={styles.briefLabel}>What you are learning</div><p>How familiarity, authority and friendliness can be used to lower your guard.</p></div>
+            <div className={styles.briefCard}><div className={styles.briefLabel}>Mission rule</div><p>Familiarity is not proof of identity. Verify through a separate trusted channel before acting.</p></div>
+          </div>
+        </div>
+
+        <div className={styles.progressWrap}>
+          <div className={styles.progressTop}><span>Mission progress</span><span>{Math.min(completedCount, challenges.length)} of {challenges.length} completed</span></div>
+          <div className={styles.progressTrack}><div className={styles.progressFill} style={{ width: `${Math.min(100, Math.max(progressPercent, Math.round((completedCount / challenges.length) * 100)))}%` }} /></div>
+        </div>
+
+        <div className={styles.challenge}>
+          <div className={styles.challengeHeader}>
+            <div>
+              <div className={styles.typeLabel}>{typeLabels[currentChallenge.challenge_type] ?? "Challenge"} · Challenge {currentIndex + 1}</div>
+              <h2 className={styles.challengeTitle}>{currentChallenge.title}</h2>
+              {currentChallenge.description && <p className={styles.muted}>{currentChallenge.description}</p>}
+            </div>
+            {currentChallenge.time_limit_seconds && !result && (
+              <div className={`${styles.timer} ${secondsLeft !== null && secondsLeft <= 5 ? styles.danger : ""}`} aria-live="polite">
+                <Clock3 size={15} />
+                <strong>{secondsLeft ?? currentChallenge.time_limit_seconds}s</strong>
+                <span>remaining</span>
+              </div>
+            )}
+          </div>
+
+          <div className={styles.scenario}>
+            <strong>Situation</strong>
+            <div>{currentChallenge.scenario_text}</div>
+          </div>
+
+          <div className={styles.choices}>
+            {currentOptions.map((option, index) => {
+              const selected = selectedIndex === index;
+              return (
+                <button
+                  key={`${currentChallenge.id}-${index}`}
+                  className={`${styles.choice} ${selected ? styles.selected : ""}`}
+                  type="button"
+                  disabled={!attemptId || Boolean(result) || submitting}
+                  onClick={() => {
+                    setSelectedIndex(index);
+                    if (!attemptId) return;
+                  }}
+                >
+                  <span className={styles.choiceLetter}>{String.fromCharCode(65 + index)}</span>
+                  <span className={styles.choiceText}>{option}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {error && <div className="feedback" role="alert"><strong>Something went wrong.</strong><p>{error}</p></div>}
+
+          {!result ? (
+            <div className={styles.actions}>
+              <span className={styles.hint}>{attemptId ? "Choose the safest response, then submit it." : "Your timer starts when you enter the challenge."}</span>
+              {!attemptId ? (
+                <button className="button primary" type="button" onClick={() => void startChallenge()} disabled={starting}>{starting ? "Starting..." : "Enter Challenge"}</button>
+              ) : (
+                <button className="button primary" type="button" onClick={() => void submitAnswer(selectedIndex ?? 0)} disabled={selectedIndex === null || submitting}>{submitting ? "Submitting..." : "Submit Answer"}</button>
+              )}
+            </div>
+          ) : (
+            <div className={`${styles.result} ${result.correct ? styles.good : styles.bad}`} aria-live="polite">
+              <div className={styles.resultTop}>
+                <div className={styles.resultIcon}>{result.correct ? <CheckCircle2 color="#27704b" size={25} /> : <XCircle color="#b42318" size={25} />}</div>
+                <div>
+                  <h3>{result.timed_out ? "Time expired" : result.correct ? "Correct decision" : "Not the safest decision"}</h3>
+                  <p>{result.explanation}</p>
+                  {result.xp_earned > 0 && <span className={styles.xp}><Zap size={14} /> +{result.xp_earned} XP</span>}
+                  {result.mission_completion_xp > 0 && <span className={styles.xp}><Trophy size={14} /> +{result.mission_completion_xp} mission XP</span>}
+                </div>
+              </div>
+              <div className={styles.actions}>
+                <span className={styles.hint}>Level {result.current_level} · Streak {result.current_streak} day{result.current_streak === 1 ? "" : "s"}</span>
+                <button className="button primary" type="button" onClick={goNext}>{result.mission_completed || isLast ? "Complete Mission" : "Next Challenge"}</button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}
