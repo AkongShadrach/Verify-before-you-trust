@@ -181,46 +181,59 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
         setNextMissionSlug((nextMission as { slug?: string } | null)?.slug ?? null);
 
         if (user) {
-          if (retryRequested) {
-            const retryIndex = retryChallengeId
-              ? normalized.findIndex((challenge) => challenge.id === retryChallengeId)
-              : -1;
-            const fallbackIndex = normalized.findIndex(
-              (challenge) => !completedChallengeIds.has(challenge.id),
-            );
+          const { data: attempts, error: attemptsError } = await supabase
+            .from("challenge_attempts")
+            .select("challenge_id,is_correct,xp_earned")
+            .eq("user_id", user.id)
+            .eq("status", "completed")
+            .in("challenge_id", normalized.map((challenge) => challenge.id));
 
-            setCompletedChallengeIds(new Set());
-            setCompletedCount(0);
-            setAnsweredCount(0);
-            setMissionXpEarned(0);
-            setMissionComplete(false);
-            setMissionFinished(false);
-            setCurrentIndex(retryIndex >= 0 ? retryIndex : Math.max(0, fallbackIndex));
-            setAttemptId(null);
-            setStartedAt(null);
-            setSecondsLeft(null);
-            setSelectedIndex(null);
-            setResult(null);
-            setError("");
-          } else {
-            const { data: attempts, error: attemptsError } = await supabase
-              .from("challenge_attempts")
-              .select("challenge_id,is_correct,xp_earned")
-              .eq("user_id", user.id)
-              .eq("status", "completed")
-              .in("challenge_id", normalized.map((challenge) => challenge.id));
-
-            if (!attemptsError) {
-              const answeredIds = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
-              const correctIds = new Set(
-                (attempts ?? [])
-                  .filter((attempt) => attempt.is_correct === true)
-                  .map((attempt) => attempt.challenge_id),
-              );
-              const missionAttemptXp = (attempts ?? [])
+          if (!attemptsError) {
+            const answeredIds = new Set((attempts ?? []).map((attempt) => attempt.challenge_id));
+            const correctIds = new Set(
+              (attempts ?? [])
                 .filter((attempt) => attempt.is_correct === true)
+                .map((attempt) => attempt.challenge_id),
+            );
+            const missionAttemptXp = (attempts ?? [])
+              .filter((attempt) => attempt.is_correct === true)
+              .reduce((sum, attempt) => sum + Number(attempt.xp_earned ?? 0), 0);
+
+            if (retryRequested) {
+              const retryIndex = retryChallengeId
+                ? normalized.findIndex((challenge) => challenge.id === retryChallengeId)
+                : -1;
+
+              // A retry is a fresh run from the failed challenge onward.
+              // Keep challenges already passed, but treat the failed challenge
+              // as unanswered so the user can earn a new successful result.
+              const carriedCorrectIds = new Set(correctIds);
+              if (retryChallengeId) carriedCorrectIds.delete(retryChallengeId);
+
+              const carriedXp = (attempts ?? [])
+                .filter(
+                  (attempt) =>
+                    attempt.is_correct === true &&
+                    attempt.challenge_id !== retryChallengeId,
+                )
                 .reduce((sum, attempt) => sum + Number(attempt.xp_earned ?? 0), 0);
 
+              setCompletedChallengeIds(carriedCorrectIds);
+              setCompletedCount(carriedCorrectIds.size);
+              setAnsweredCount(carriedCorrectIds.size);
+              setMissionXpEarned(
+                Math.min(missionRow.completion_xp, Math.max(0, carriedXp)),
+              );
+              setMissionComplete(false);
+              setMissionFinished(false);
+              setCurrentIndex(retryIndex >= 0 ? retryIndex : 0);
+              setAttemptId(null);
+              setStartedAt(null);
+              setSecondsLeft(null);
+              setSelectedIndex(null);
+              setResult(null);
+              setError("");
+            } else {
               setCompletedChallengeIds(correctIds);
               setCompletedCount(correctIds.size);
               setAnsweredCount(answeredIds.size);
