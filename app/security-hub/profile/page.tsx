@@ -266,7 +266,7 @@ export default function SecurityProfile() {
         <div className="profile-links"><Link href="/security-hub">← Security Hub</Link><Link href="/security-hub/assessment">Assessment Health</Link><Link href="/security-hub/practical">Practical Security Health</Link><Link href="/missions">Mission Center</Link></div>
       </section>
 
-      <style>{\`
+      <style>{`
         .profile-page{
           --ink:#10232d;--muted:#667983;--blue:#075274;--blue-deep:#063a56;--teal:#087b68;
           --gold:#d9a313;--gold-soft:#fff5d7;--surface:#ffffff;--surface-soft:#f7fafb;--line:#d9e5e9;
@@ -407,7 +407,7 @@ export default function SecurityProfile() {
           .record-card{grid-template-columns:1fr;padding:1.15rem}.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.record-grid div{min-width:0;padding:.65rem .35rem}.record-grid strong{font-size:1.08rem}
           .profile-links{gap:.65rem 1rem}
         }
-      \`}</style>
+      `}</style>
     </main>
   );
 }
