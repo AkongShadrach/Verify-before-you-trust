@@ -127,6 +127,7 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
         const resolvedSearch = await searchParams;
         const retryRequested = resolvedSearch.retry === "1";
         const retryChallengeId = resolvedSearch.challenge ?? null;
+        setMissionSlug(resolved.missionSlug);
         const [{ data: authData }, { data: missionData, error: missionError }] = await Promise.all([
           supabase.auth.getUser(),
           supabase
