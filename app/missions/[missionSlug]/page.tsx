@@ -206,6 +206,17 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               const firstUnanswered = normalized.findIndex((challenge) => !answeredIds.has(challenge.id));
               if (firstUnanswered >= 0) setCurrentIndex(firstUnanswered);
             }
+
+            const { data: progress } = await supabase
+              .from("challenge_mission_progress")
+              .select("xp_earned")
+              .eq("user_id", user.id)
+              .eq("mission_id", missionRow.id)
+              .maybeSingle();
+
+            if (typeof progress?.xp_earned === "number") {
+              setMissionXpEarned(Math.max(0, Number(progress.xp_earned)));
+            }
           }
 
           const { data: stats } = await supabase
