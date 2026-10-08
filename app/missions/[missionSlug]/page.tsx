@@ -643,6 +643,13 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
             </div>
           ) : (
             <div className={`${styles.result} ${result.correct ? styles.good : styles.bad}`} aria-live="polite">
+              {result.correct && (
+                <div className={styles.answerCelebration} aria-hidden="true">
+                  {Array.from({ length: 24 }, (_, index) => (
+                    <span key={index} className={styles.celebrationParticle} />
+                  ))}
+                </div>
+              )}
               <div className={styles.resultTop}>
                 <div className={styles.resultIcon}>{result.correct ? <CheckCircle2 color="#27704b" size={25} /> : <XCircle color="#b42318" size={25} />}</div>
                 <div>
