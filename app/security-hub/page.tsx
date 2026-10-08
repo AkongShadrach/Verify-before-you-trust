@@ -18,7 +18,6 @@ import {
   Siren,
   Smartphone,
   Target,
-  UserRound,
   WalletCards,
 } from "lucide-react";
 
