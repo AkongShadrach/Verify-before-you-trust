@@ -262,6 +262,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
           action: "submit",
           attempt_id: attemptId,
           selected_choice_index: choiceIndex,
+          client_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         }),
       });
       const payload = await response.json().catch(() => ({}));
