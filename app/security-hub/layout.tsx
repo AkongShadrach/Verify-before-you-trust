@@ -194,9 +194,9 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
         }
       }
       @media(max-width:560px){
-        .security-hub-account-menu{top:86px;}
-        /* On the Security Hub home, align the account avatar horizontally with Explore. */
-        .security-hub-shell:has(#security-hub-top) .security-hub-account-menu{top:80px;}
+        /* Keep the account avatar at one consistent mobile position across
+           Security Hub, Profile, Assessment and Practical pages. */
+        .security-hub-account-menu{top:80px;}
         .security-hub-account-bar{
           height:0;
           padding:0 38px;
