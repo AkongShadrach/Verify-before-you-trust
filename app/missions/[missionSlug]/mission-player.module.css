@@ -70,6 +70,164 @@
 .secondaryAction{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff}
 .primaryAction:hover,.secondaryAction:hover{transform:translateY(-2px)}
 @keyframes missionOrbit{to{transform:rotate(360deg)}}@keyframes timerPulse{to{transform:scale(1.045);box-shadow:0 0 0 5px rgba(180,35,24,.08)}}@keyframes resultIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes completionBadgeFloat{50%{transform:translateY(-7px) rotate(-2deg)}}@keyframes completionOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes completionOrbitReverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}@keyframes completionStar{0%,100%{transform:translateY(0) scale(.85);opacity:.45}50%{transform:translateY(-12px) scale(1.12);opacity:1}}@keyframes completionParticle{0%,100%{transform:translateY(0) scale(.7);opacity:.2}50%{transform:translateY(-28px) scale(1.15);opacity:.8}}@keyframes completionCardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes progressSweep{from{width:0}to{width:100%}}
+
+/* Reward panel upgrade: turn the completion score into a game-style results console. */
+.completionScore{
+  margin-top:-38px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(circle at 86% 12%,rgba(244,180,0,.20),transparent 25%),
+    radial-gradient(circle at 12% 90%,rgba(35,133,151,.24),transparent 30%),
+    linear-gradient(145deg,#0a3043 0%,#0b4359 52%,#092b3d 100%);
+  border:1px solid rgba(244,180,0,.55);
+  border-radius:30px;
+  padding:30px;
+  box-shadow:0 28px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12);
+  animation:completionCardIn .55s ease both;
+}
+.completionScore::before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(244,180,0,.18);
+  border-radius:22px;
+  pointer-events:none;
+}
+.completionScore::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  right:-70px;
+  top:-70px;
+  border-radius:50%;
+  background:rgba(244,180,0,.13);
+  filter:blur(18px);
+  animation:scoreGlow 4s ease-in-out infinite alternate;
+}
+.completionScoreTop,
+.completionProgress,
+.completionStats{
+  position:relative;
+  z-index:2;
+}
+.scoreLabel{
+  color:#f4b400;
+  text-shadow:0 0 14px rgba(244,180,0,.22);
+}
+.completionScoreTop>div:first-child strong{
+  color:#fff;
+  text-shadow:0 8px 28px rgba(0,0,0,.25);
+}
+.completionScoreTop>div:first-child>span:last-child{
+  color:#c8dfe7;
+}
+.xpBurst{
+  position:relative;
+  min-width:130px;
+  padding:13px 15px;
+  align-items:center;
+  border:1px solid rgba(244,180,0,.32);
+  border-radius:18px;
+  background:rgba(244,180,0,.10);
+  box-shadow:0 0 24px rgba(244,180,0,.08);
+  animation:xpPulse 2.6s ease-in-out infinite;
+}
+.xpBurst svg{color:#f4b400;filter:drop-shadow(0 0 7px rgba(244,180,0,.5))}
+.xpBurst strong{color:#f4b400;text-shadow:0 0 18px rgba(244,180,0,.25)}
+.xpBurst span{color:#c8dfe7}
+.completionProgress{
+  padding:14px 0 3px;
+}
+.completionProgressTrack{
+  height:12px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.18);
+}
+.completionProgressFill{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(90deg,#23845a,#f4b400);
+  box-shadow:0 0 18px rgba(244,180,0,.35);
+}
+.completionProgressFill::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  width:42%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:translateX(-140%);
+  animation:progressShine 2.2s ease-in-out infinite;
+}
+.completionProgress>span{
+  color:#f4b400;
+  text-shadow:0 0 10px rgba(244,180,0,.18);
+}
+.completionStats{
+  gap:14px;
+}
+.completionStats .stat{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:rgba(255,255,255,.065);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.completionStats .stat::before{
+  content:"";
+  position:absolute;
+  width:90px;
+  height:90px;
+  right:-45px;
+  top:-45px;
+  border-radius:50%;
+  background:rgba(244,180,0,.08);
+}
+.completionStats .stat:hover{
+  transform:translateY(-4px);
+  border-color:rgba(244,180,0,.35);
+  background:rgba(255,255,255,.09);
+}
+.completionStats .statIcon{
+  background:rgba(244,180,0,.12);
+  color:#f4b400;
+  border:1px solid rgba(244,180,0,.18);
+  box-shadow:0 0 18px rgba(244,180,0,.06);
+}
+.completionStats .stat strong{
+  color:#fff;
+  text-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+.completionStats .stat span:last-child{
+  color:#c8dfe7;
+}
+@keyframes scoreGlow{from{transform:scale(.85);opacity:.55}to{transform:scale(1.12);opacity:1}}
+@keyframes xpPulse{0%,100%{transform:translateY(0);box-shadow:0 0 24px rgba(244,180,0,.08)}50%{transform:translateY(-3px);box-shadow:0 10px 30px rgba(244,180,0,.14)}}
+@keyframes progressShine{0%{transform:translateX(-140%)}55%,100%{transform:translateX(260%)}}
+@media(max-width:700px){
+  .completionScore{
+    margin-top:-28px;
+    padding:22px 18px;
+    border-radius:24px;
+  }
+  .completionScore::before{inset:9px;border-radius:18px}
+  .completionScoreTop{align-items:stretch}
+  .completionScoreTop>div:first-child strong{font-size:clamp(2.8rem,15vw,4.4rem)}
+  .xpBurst{min-width:112px;padding:10px 9px}
+  .xpBurst strong{font-size:1.25rem}
+  .completionProgress{gap:9px}
+  .completionProgress>span{font-size:.62rem}
+  .completionStats{gap:10px}
+  .completionStats .stat{padding:17px 10px}
+}
+
 @media(max-width:700px){
   .completionHero{padding:58px 17px 62px}
   .completionHero::before{inset:10px;border-radius:24px}
