@@ -194,6 +194,7 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
         }
       }
       @media(max-width:560px){
+        .security-hub-account-menu{top:86px;}
         .security-hub-account-bar{
           height:0;
           padding:0 38px;
