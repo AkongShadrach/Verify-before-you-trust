@@ -14143,3 +14143,13 @@ button.security-area-card:focus-visible {
   .security-command-nav a{min-width:72px;min-height:2.7rem;font-size:.62rem;padding:.55rem .42rem}
   .security-command-nav a svg{width:15px;height:15px}
 }
+
+/* Mobile Security Command navigation sits in the same visual band as Explore. */
+@media(max-width:760px){
+  .security-command-nav{
+    margin-top:6.75rem;
+  }
+  .security-command-nav + .section{
+    margin-top:0;
+  }
+}
