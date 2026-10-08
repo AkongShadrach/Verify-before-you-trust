@@ -82,7 +82,8 @@ export default function SecurityProfile() {
   const [stats,setStats] = useState<Stats | null>(null);
   const [badges,setBadges] = useState<BadgeRow[]>([]);
   const [allBadges,setAllBadges] = useState<BadgeDefinition[]>([]);
-  const [campaigns,setCampaigns] = useState<Campaign[]>([]);\n  const [missions,setMissions] = useState<Mission[]>([]);
+  const [campaigns,setCampaigns] = useState<Campaign[]>([]);
+  const [missions,setMissions] = useState<Mission[]>([]);
   const [progress,setProgress] = useState<Progress[]>([]);
 
   useEffect(() => {
@@ -92,15 +93,17 @@ export default function SecurityProfile() {
       if (!auth.user) { setLoading(false); return; }
       setSignedIn(true);
 
-      const [{ data: statsRow }, { data: badgeRows }, { data: badgeDefinitions }, { data: missionRows }, { data: progressRows }] = await Promise.all([
+      const [{ data: statsRow }, { data: badgeRows }, { data: badgeDefinitions }, { data: campaignRows }, { data: missionRows }, { data: progressRows }] = await Promise.all([
         supabase.from("challenge_user_stats").select("total_xp,total_attempts,correct_attempts,accuracy_percent,current_streak,best_streak,level").eq("user_id",auth.user.id).maybeSingle(),
         supabase.from("challenge_user_badges").select("earned_at, badge:challenge_badges(id,slug,name,description,icon,category,xp_reward)").eq("user_id",auth.user.id).order("earned_at",{ascending:false}),
         supabase.from("challenge_badges").select("id,slug,name,description,icon,category,xp_reward").eq("active",true).order("sort_order"),
-        supabase.from("challenge_campaigns").select("id,slug,title,difficulty,completion_xp,sort_order").eq("active",true).order("sort_order"),\n        supabase.from("challenge_missions").select("id,campaign_id,mission_number,title,slug,challenge_count,completion_xp").eq("active",true).order("mission_number"),
+        supabase.from("challenge_campaigns").select("id,slug,title,difficulty,completion_xp,sort_order").eq("active",true).order("sort_order"),
+        supabase.from("challenge_missions").select("id,campaign_id,mission_number,title,slug,challenge_count,completion_xp").eq("active",true).order("mission_number"),
         supabase.from("challenge_mission_progress").select("mission_id,status,completed_challenges,total_challenges,xp_earned").eq("user_id",auth.user.id),
       ]);
 
-      if (statsRow) setStats(statsRow as Stats);\n      setCampaigns((campaignRows ?? []) as Campaign[]);
+      if (statsRow) setStats(statsRow as Stats);
+      setCampaigns((campaignRows ?? []) as Campaign[]);
       const normalizedBadges = ((badgeRows ?? []) as Array<{earned_at:string; badge: BadgeRow | BadgeRow[] | null}>)
         .map(row => {
           const badge = Array.isArray(row.badge) ? row.badge[0] : row.badge;
