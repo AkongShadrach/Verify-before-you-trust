@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/browser-client";
 import { getLearningModule } from "@/lib/learning-curriculum";
@@ -423,6 +424,7 @@ export default function SecurityHub() {
 
   return (
     <main id="security-hub-top">
+      <SecurityCommandNav active="hub" />
       <section className="section" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
         <details className="security-explore" style={{ width: "fit-content", maxWidth: "100%" }}>
           <summary style={{ width: "fit-content", maxWidth: "100%", minHeight: "2.75rem", padding: "0.65rem 0.9rem", borderRadius: "0.7rem" }}>
