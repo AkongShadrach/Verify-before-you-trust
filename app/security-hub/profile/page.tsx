@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
 import { Award, BadgeCheck, Brain, CheckCircle2, ChevronRight, Coins, Flame, Flag, LockKeyhole, ShieldCheck, Target, TrendingUp, UserRound } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
@@ -134,7 +135,8 @@ export default function SecurityProfile() {
   const earnedBadgeIds=useMemo(()=>new Set(badges.map(b=>b.id)),[badges]);
   const badgeCompletion=allBadges.length?Math.round(badges.length/allBadges.length*100):0;
 
-  if(loading)return <main className="profile-page"><div className="profile-loading">Loading your Security Profile...</div></main>;
+  if(loading)return <main className="profile-page">
+      <SecurityCommandNav active="profile" /><div className="profile-loading">Loading your Security Profile...</div></main>;
 
   if(!signedIn)return <main className="profile-page"><div className="profile-empty card"><UserRound size={36}/><div className="eyebrow">SECURITY PROFILE</div><h1>Your cybersecurity identity starts here.</h1><p>Sign in to save your progress, badges, mission achievements and security development.</p><Link className="button primary" href="/login">Sign in</Link></div></main>;
 
