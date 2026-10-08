@@ -81,6 +81,7 @@ export default function SecurityProfile() {
   const [signedIn,setSignedIn] = useState(false);
   const [stats,setStats] = useState<Stats | null>(null);
   const [badges,setBadges] = useState<BadgeRow[]>([]);
+  const [allBadges,setAllBadges] = useState<BadgeDefinition[]>([]);
   const [missions,setMissions] = useState<Mission[]>([]);
   const [progress,setProgress] = useState<Progress[]>([]);
 
