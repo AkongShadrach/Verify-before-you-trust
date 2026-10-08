@@ -67,7 +67,11 @@ type AttemptResult = {
   current_streak: number;
   mission_completed: boolean;
   mission_completion_xp: number;
-  badge_awarded: boolean;
+  mission_xp_earned: number;
+  mission_xp_available: number;
+  mission_score: number;
+  mission_total: number;
+  badges_awarded?: string[];
 };
 
 const typeLabels: Record<string, string> = {
@@ -105,8 +109,10 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
   const [error, setError] = useState("");
   const [signedIn, setSignedIn] = useState(false);
   const [missionComplete, setMissionComplete] = useState(false);
-  const [totalXpEarned, setTotalXpEarned] = useState(0);
+  const [missionFinished, setMissionFinished] = useState(false);
+  const [missionXpEarned, setMissionXpEarned] = useState(0);
   const [completedCount, setCompletedCount] = useState(0);
+  const [answeredCount, setAnsweredCount] = useState(0);
   const [nextMissionSlug, setNextMissionSlug] = useState<string | null>(null);
   const [securityLevel, setSecurityLevel] = useState<number | null>(null);
 
@@ -219,12 +225,12 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
   const progressPercent = challenges.length ? Math.round(((currentIndex + (result ? 1 : 0)) / challenges.length) * 100) : 0;
 
   useEffect(() => {
-    if (!missionComplete) return;
+    if (!missionComplete && !missionFinished) return;
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     });
-  }, [missionComplete]);
+  }, [missionComplete, missionFinished]);
 
   useEffect(() => {
     if (!startedAt || !secondsLeft || result || !currentChallenge?.time_limit_seconds) return;
@@ -289,10 +295,13 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
       setResult(nextResult);
       setSecurityLevel(nextResult.current_level);
       setSecondsLeft(0);
-      setTotalXpEarned((value) => value + (nextResult.xp_earned ?? 0) + (nextResult.mission_completion_xp ?? 0));
-      if (nextResult.mission_completed) setMissionComplete(true);
-      if (nextResult.mission_completed) setCompletedCount(challenges.length);
-      if (nextResult.correct) setCompletedCount((value) => Math.max(value, completedCount + 1));
+      setMissionXpEarned(nextResult.mission_xp_earned ?? 0);
+      setAnsweredCount((value) => Math.min(challenges.length, value + 1));
+      if (nextResult.correct) setCompletedCount((value) => Math.max(value, nextResult.mission_score ?? value + 1));
+      if (nextResult.mission_completed) {
+        setMissionComplete(true);
+        setCompletedCount(challenges.length);
+      }
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Unable to submit your answer.");
     } finally {
@@ -302,18 +311,12 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
 
   function goNext() {
     if (!result) return;
-    if (result.mission_completed || isLast) {
+    if (result.mission_completed) {
       setMissionComplete(true);
       return;
     }
-    if (!result.correct) {
-      setAttemptId(null);
-      setStartedAt(null);
-      setSecondsLeft(null);
-      setSelectedIndex(null);
-      setResult(null);
-      setError("");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (isLast) {
+      setMissionFinished(true);
       return;
     }
     setCurrentIndex((value) => value + 1);
@@ -358,7 +361,10 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
     );
   }
 
-  if (missionComplete) {
+  if (missionComplete || missionFinished) {
+    const score = result?.mission_score ?? completedCount;
+    const missionXp = result?.mission_xp_earned ?? missionXpEarned;
+    const isSuccessful = missionComplete;
     return (
       <main className={`${styles.shell} ${styles.completionShell}`}>
         <section className={styles.completionHero}>
@@ -379,9 +385,9 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             <div className={styles.completionBadge}>
               <Trophy size={34} strokeWidth={2.2} />
             </div>
-            <div className={styles.completionEyebrow}>MISSION COMPLETE</div>
-            <h1>Mission accomplished.</h1>
-            <p>{mission.title} is complete. You recognized the trust signals attackers use to lower your guard.</p>
+            <div className={styles.completionEyebrow}>{isSuccessful ? "MISSION COMPLETE" : "MISSION RESULT"}</div>
+            <h1>{isSuccessful ? "Mission accomplished." : "Mission finished."}</h1>
+            <p>{isSuccessful ? `${mission.title} is complete. You recognized the trust signals attackers use to lower your guard.` : `${mission.title} is finished. Your decisions have been recorded. Review what you missed and use the result to sharpen your judgment.`}</p>
             <div className={styles.completionRibbon}>
               <span>CAMPAIGN</span>
               <strong>{campaign.title}</strong>
@@ -394,33 +400,33 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             <div className={styles.completionScoreTop}>
               <div>
                 <span className={styles.scoreLabel}>MISSION SCORE</span>
-                <strong>{completedCount}/{challenges.length}</strong>
-                <span>challenges completed</span>
+                <strong>{score}/{challenges.length}</strong>
+                <span>challenges correct</span>
               </div>
               <div className={styles.xpBurst}>
                 <Zap size={18} />
-                <strong>+{mission.completion_xp} XP</strong>
-                <span>mission reward</span>
+                <strong>+{missionXp} XP</strong>
+                <span>{isSuccessful ? "mission XP earned" : `earned from ${score}/${challenges.length}`}</span>
               </div>
             </div>
 
             <div className={styles.completionProgress}>
               <div className={styles.completionProgressTrack}>
-                <div className={styles.completionProgressFill} />
+                <div className={styles.completionProgressFill} style={{ width: `${Math.round((score / challenges.length) * 100)}%` }} />
               </div>
-              <span>100% mission complete</span>
+              <span>{Math.round((score / challenges.length) * 100)}% mission score</span>
             </div>
 
             <div className={styles.completionStats}>
               <div className={styles.stat}>
                 <span className={styles.statIcon}><Target size={18} /></span>
-                <strong>{completedCount}/{challenges.length}</strong>
-                <span>Challenges</span>
+                <strong>{score}/{challenges.length}</strong>
+                <span>Score</span>
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}><Zap size={18} /></span>
-                <strong>+{mission.completion_xp}</strong>
-                <span>Mission XP</span>
+                <strong>+{missionXp}</strong>
+                <span>XP Earned</span>
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}><Award size={18} /></span>
@@ -431,14 +437,14 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
           </div>
 
           <div className={styles.completionMessage}>
-            <span className={styles.completionMessageEyebrow}>KEEP THE HABIT</span>
-            <h2>Familiar does not mean trusted.</h2>
-            <p>Keep verifying when a familiar person, brand or account asks you to act. Attackers often borrow trust before they ask for money, codes, information or access.</p>
+            <span className={styles.completionMessageEyebrow}>{isSuccessful ? "KEEP THE HABIT" : "LEARN FROM THE MISS"}</span>
+            <h2>{isSuccessful ? "Familiar does not mean trusted." : "A wrong decision is still useful data."}</h2>
+            <p>{isSuccessful ? "Keep verifying when a familiar person, brand or account asks you to act. Attackers often borrow trust before they ask for money, codes, information or access." : "You do not get another attempt in this mission. Your mistake counts toward the final score, while the explanation shows what the safer decision was."}</p>
           </div>
 
           <div className={styles.completionActions}>
             <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
-            {nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <Link className={styles.secondaryAction} href={`/missions/${mission.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}>Retry Mission <span>↻</span></Link> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
           </div>
         </section>
       </main>
@@ -473,8 +479,8 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
         </div>
 
         <div className={styles.progressWrap}>
-          <div className={styles.progressTop}><span>Mission progress</span><span>{Math.min(completedCount, challenges.length)} of {challenges.length} completed</span></div>
-          <div className={styles.progressTrack}><div className={styles.progressFill} style={{ width: `${Math.min(100, Math.max(progressPercent, Math.round((completedCount / challenges.length) * 100)))}%` }} /></div>
+          <div className={styles.progressTop}><span>Mission progress</span><span>{Math.min(answeredCount, challenges.length)} of {challenges.length} answered · {completedCount} correct</span></div>
+          <div className={styles.progressTrack}><div className={styles.progressFill} style={{ width: `${Math.min(100, Math.max(progressPercent, Math.round((answeredCount / challenges.length) * 100)))}%` }} /></div>
         </div>
 
         <div className={styles.challenge}>
@@ -484,7 +490,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               <h2 className={styles.challengeTitle}>{currentChallenge.title}</h2>
               {currentChallenge.description && <p className={styles.muted}>{currentChallenge.description}</p>}
             </div>
-            {currentChallenge.time_limit_seconds && !result && (
+            {currentChallenge.time_limit_seconds && attemptId && !result && (
               <div className={`${styles.timer} ${secondsLeft !== null && secondsLeft <= 5 ? styles.danger : ""}`} aria-live="polite">
                 <Clock3 size={15} />
                 <strong>{secondsLeft ?? currentChallenge.time_limit_seconds}s</strong>
@@ -545,7 +551,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               <div className={styles.resultTop}>
                 <div className={styles.resultIcon}>{result.correct ? <CheckCircle2 color="#27704b" size={25} /> : <XCircle color="#b42318" size={25} />}</div>
                 <div>
-                  <h3>{result.timed_out ? "Time expired" : result.correct ? "Correct decision" : "Not the safest decision"}</h3>
+                  <h3>{result.timed_out ? "Time expired" : result.correct ? "Correct decision" : "Incorrect decision"}</h3>
                   <p>{result.explanation}</p>
                   {result.xp_earned > 0 && <span className={styles.xp}><Zap size={14} /> +{result.xp_earned} XP</span>}
                   {result.mission_completion_xp > 0 && <span className={styles.xp}><Trophy size={14} /> +{result.mission_completion_xp} mission XP</span>}
@@ -553,7 +559,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               </div>
               <div className={styles.actions}>
                 <span className={styles.hint}>Level {result.current_level} · Streak {result.current_streak} day{result.current_streak === 1 ? "" : "s"}</span>
-                <button className="button primary" type="button" onClick={goNext}>{!result.correct ? "Try Again" : result.mission_completed || isLast ? "Complete Mission" : "Next Challenge"}</button>
+                <button className="button primary" type="button" onClick={goNext}>{result.mission_completed ? "View Mission Result" : isLast ? "View Final Score" : "Next Challenge"}</button>
               </div>
             </div>
           )}
