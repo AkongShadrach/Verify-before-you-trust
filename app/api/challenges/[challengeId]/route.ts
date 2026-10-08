@@ -294,32 +294,6 @@ export async function POST(
 
     const isCorrect = !timedOut && selectedChoiceIndex === challenge.correct_choice_index;
 
-    let mission: {
-      id: string;
-      campaign_id: string;
-      challenge_count: number;
-      completion_xp: number;
-      completion_badge_id: string | null;
-    } | null = null;
-
-    if (challenge.mission_id) {
-      const { data: missionData, error: missionError } = await admin
-        .from("challenge_missions")
-        .select("id,campaign_id,challenge_count,completion_xp,completion_badge_id")
-        .eq("id", challenge.mission_id)
-        .eq("active", true)
-        .maybeSingle();
-
-      if (missionError) throw new Error(missionError.message);
-      mission = missionData;
-    }
-
-    const totalMissionChallenges = mission?.challenge_count ?? 0;
-    const missionQuestionReward = mission && totalMissionChallenges > 0
-      ? Math.floor(mission.completion_xp / totalMissionChallenges) +
-        ((challenge.mission_order ?? 1) <= (mission.completion_xp % totalMissionChallenges) ? 1 : 0)
-      : challenge.base_xp + challenge.bonus_xp;
-
     const { data: previousCompleted } = await admin
       .from("challenge_attempts")
       .select("id")
@@ -370,7 +344,7 @@ export async function POST(
     const hadActivityToday = activeDays.has(today);
 
     if (isCorrect && !alreadyEarnedXp) {
-      xpEarned = missionQuestionReward;
+      xpEarned = challenge.base_xp + challenge.bonus_xp;
 
       const { data: recentAttempts } = await admin
         .from("challenge_attempts")
@@ -476,10 +450,6 @@ export async function POST(
 
     let missionCompleted = false;
     let missionCompletionXp = 0;
-    let missionXpEarnedForResponse = xpEarned;
-    let missionScoreForResponse = isCorrect ? 1 : 0;
-    let missionTotalForResponse = mission ? totalMissionChallenges : 1;
-    let missionXpAvailableForResponse = mission?.completion_xp ?? xpEarned;
     const badgesAwarded: string[] = [];
 
     const { data: firstBadge } = await admin
@@ -514,7 +484,15 @@ export async function POST(
       }
     }
 
-    if (mission) {
+    if (challenge.mission_id) {
+      const { data: mission } = await admin
+        .from("challenge_missions")
+        .select("id,campaign_id,challenge_count,completion_xp,completion_badge_id")
+        .eq("id", challenge.mission_id)
+        .eq("active", true)
+        .maybeSingle();
+
+      if (mission) {
         const { data: missionChallenges } = await admin
           .from("challenge_definitions")
           .select("id")
@@ -525,7 +503,7 @@ export async function POST(
 
         const { data: completedMissionAttempts } = await admin
           .from("challenge_attempts")
-          .select("challenge_id,is_correct,xp_earned")
+          .select("challenge_id,is_correct")
           .eq("user_id", user.id)
           .eq("status", "completed")
           .in(
@@ -541,15 +519,8 @@ export async function POST(
             .map((item) => item.challenge_id)
         );
         const completedChallenges = completedUnique.size;
-        const totalChallenges = missionChallengeIds.length || mission.challenge_count;
-        const missionXpEarned = (completedMissionAttempts ?? [])
-          .filter((item) => item.is_correct === true)
-          .reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0);
+        const totalChallenges = mission.challenge_count || missionChallengeIds.length;
         const missionIsComplete = completedChallenges >= totalChallenges;
-        missionXpEarnedForResponse = missionXpEarned;
-        missionScoreForResponse = Math.min(completedChallenges, totalChallenges);
-        missionTotalForResponse = totalChallenges;
-        missionXpAvailableForResponse = mission.completion_xp;
 
         const { data: existingProgress } = await admin
           .from("challenge_mission_progress")
@@ -567,7 +538,7 @@ export async function POST(
               status: "completed",
               completed_challenges: completedChallenges,
               total_challenges: totalChallenges,
-              xp_earned: missionXpEarned,
+              xp_earned: mission.completion_xp ?? 0,
               started_at: existingProgress?.started_at ?? completedAt,
               completed_at: completedAt,
               updated_at: completedAt,
@@ -578,6 +549,25 @@ export async function POST(
           if (completionUpdate?.status === "completed") {
             missionCompleted = true;
             missionCompletionXp = 0;
+
+            if (missionCompletionXp > 0) {
+              const finalXp = totalXp + missionCompletionXp;
+              await admin
+                .from("challenge_user_stats")
+                .upsert({
+                  user_id: user.id,
+                  total_xp: finalXp,
+                  total_attempts: totalAttempts,
+                  correct_attempts: correctAttempts,
+                  accuracy_percent:
+                    totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
+                  current_streak: nextStreak,
+                  best_streak: bestStreak,
+                  level: levelForXp(finalXp),
+                  last_challenge_at: completedAt,
+                  updated_at: completedAt,
+                });
+            }
 
             if (mission.completion_badge_id) {
               const { data: missionBadge } = await admin
@@ -656,7 +646,7 @@ export async function POST(
               status: "in_progress",
               completed_challenges: completedChallenges,
               total_challenges: totalChallenges,
-              xp_earned: missionXpEarned,
+              xp_earned: 0,
               started_at: existingProgress?.started_at ?? completedAt,
               updated_at: completedAt,
             });
@@ -672,7 +662,7 @@ export async function POST(
         score_percent: isCorrect ? 100 : 0,
         xp_earned: xpEarned,
         xp_breakdown: {
-          base: isCorrect && !alreadyEarnedXp ? missionQuestionReward : 0,
+          base: isCorrect && !alreadyEarnedXp ? challenge.base_xp + challenge.bonus_xp : 0,
           first_challenge_bonus: firstChallengeBonus,
           correct_streak_bonus: streakBonus,
           mission_completion_bonus: missionCompletionXp,
@@ -683,10 +673,6 @@ export async function POST(
         current_streak: nextStreak,
         mission_completed: missionCompleted,
         mission_completion_xp: missionCompletionXp,
-        mission_xp_earned: missionXpEarnedForResponse,
-        mission_xp_available: missionXpAvailableForResponse,
-        mission_score: missionScoreForResponse,
-        mission_total: missionTotalForResponse,
         badges_awarded: [...new Set(badgesAwarded)],
       },
       { headers: { "Cache-Control": "private, no-store" } }
