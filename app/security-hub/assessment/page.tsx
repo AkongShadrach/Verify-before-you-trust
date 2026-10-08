@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import SecurityHealthSwitcher from "@/components/SecurityHealthSwitcher";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
 import {
   BadgeCheck,
@@ -453,7 +453,7 @@ export default function AssessmentSecurityHealth() {
   return (
     <main>
       <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
-        <SecurityHealthSwitcher active="assessment" />
+        <SecurityCommandNav active="assessment" />
       </section>
       <section className="section hero">
         <div className="eyebrow">ASSESSMENT HEALTH</div>
