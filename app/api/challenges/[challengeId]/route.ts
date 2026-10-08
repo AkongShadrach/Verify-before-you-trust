@@ -39,7 +39,23 @@ const levelForXp = (xp: number) => {
   return 1;
 };
 
-const getUtcDay = (value: string | Date) => new Date(value).toISOString().slice(0, 10);
+const getDayKey = (value: string | Date, timeZone = "UTC") => {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(value));
+  } catch {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "UTC",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(value));
+  }
+};
 
 const jsonError = (message: string, status: number) =>
   NextResponse.json({ error: message }, { status });
@@ -81,7 +97,8 @@ async function isMissionUnlocked(
     .select("id,campaign_id,mission_number")
     .eq("id", missionId)
     .eq("active", true)
-    .maybeSingle();
+    .maybeSingle()
+    .overrideTypes<{ id: string; campaign_id: string; mission_number: number } | null, { merge: false }>();
 
   if (error) throw new Error(error.message);
   if (!mission || mission.mission_number <= 1) return true;
@@ -298,8 +315,32 @@ export async function POST(
       .maybeSingle();
 
     const now = new Date();
-    const today = getUtcDay(now);
-    const lastDay = stats?.last_challenge_at ? getUtcDay(stats.last_challenge_at) : null;
+    const requestedTimeZone = typeof body.client_timezone === "string" ? body.client_timezone : "UTC";
+    const timeZone = (() => {
+      try {
+        new Intl.DateTimeFormat("en-US", { timeZone: requestedTimeZone }).format(now);
+        return requestedTimeZone;
+      } catch {
+        return "UTC";
+      }
+    })();
+    const today = getDayKey(now, timeZone);
+
+    const streakWindowStart = new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000).toISOString();
+    const { data: recentCompletedAttempts } = await admin
+      .from("challenge_attempts")
+      .select("completed_at")
+      .eq("user_id", user.id)
+      .eq("status", "completed")
+      .not("completed_at", "is", null)
+      .gte("completed_at", streakWindowStart);
+
+    const activeDays = new Set(
+      (recentCompletedAttempts ?? [])
+        .filter((item) => item.completed_at)
+        .map((item) => getDayKey(item.completed_at as string, timeZone)),
+    );
+    const hadActivityToday = activeDays.has(today);
 
     if (isCorrect && !alreadyEarnedXp) {
       xpEarned = challenge.base_xp + challenge.bonus_xp;
@@ -318,7 +359,7 @@ export async function POST(
         xpEarned += streakBonus;
       }
 
-      if (lastDay !== today) {
+      if (!hadActivityToday) {
         firstChallengeBonus = 50;
         xpEarned += firstChallengeBonus;
       }
@@ -358,12 +399,15 @@ export async function POST(
 
     if (answerError) throw new Error(answerError.message);
 
-    const nextStreak =
-      lastDay === today
-        ? stats?.current_streak ?? 1
-        : lastDay === new Date(now.getTime() - 86400000).toISOString().slice(0, 10)
-          ? (stats?.current_streak ?? 0) + 1
-          : 1;
+    activeDays.add(today);
+    let nextStreak = 1;
+    const cursor = new Date(now);
+    for (let offset = 0; offset < 8; offset += 1) {
+      const dayKey = getDayKey(cursor, timeZone);
+      if (!activeDays.has(dayKey)) break;
+      nextStreak = offset + 1;
+      cursor.setUTCDate(cursor.getUTCDate() - 1);
+    }
 
     const correctAttempts = (stats?.correct_attempts ?? 0) + (isCorrect ? 1 : 0);
     const totalAttempts = (stats?.total_attempts ?? 0) + 1;
