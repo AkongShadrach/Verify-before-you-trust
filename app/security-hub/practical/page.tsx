@@ -513,13 +513,13 @@ export default function PracticalSecurityHealth() {
         )}
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginTop: "1rem" }}>
-          <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><Award size={19} aria-hidden="true" /> Strongest areas</strong>{strongestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{strongestCategories.map((item) => <li key={item.security_area}>{item.security_area} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strongest areas.</p>}</div>
-          <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}><Target size={19} aria-hidden="true" /> Practice next</strong>{weakestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{weakestCategories.map((item) => <li key={item.practical_category}>{item.practical_category} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify practice areas.</p>}</div>
+          <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#46eab6" }}><Award size={19} aria-hidden="true" /> Strongest areas</strong>{strongestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{strongestCategories.map((item) => <li key={item.security_area}>{item.security_area} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify your strongest areas.</p>}</div>
+          <div className="card"><strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#46eab6" }}><Target size={19} aria-hidden="true" /> Practice next</strong>{weakestCategories.length ? <ul style={{ marginTop: "0.65rem" }}>{weakestCategories.map((item) => <li key={item.practical_category}>{item.practical_category} — {item.score}%</li>)}</ul> : <p>Complete more scenarios to identify practice areas.</p>}</div>
         </div>
 
         {practiceSkills.length > 0 ? (
           <div className="card" style={{ marginTop: "1rem" }}>
-            <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--blue2)" }}>
+            <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#46eab6" }}>
               <ShieldCheck size={19} aria-hidden="true" /> Skills to strengthen
             </strong>
             <p style={{ marginTop: "0.45rem", color: "#5f6f78" }}>
@@ -544,7 +544,7 @@ export default function PracticalSecurityHealth() {
           </div>
         ) : (
           <div className="card" style={{ marginTop: "1rem" }}>
-            <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#2eae63" }}>
+            <strong style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#46eab6" }}>
               <ShieldCheck size={19} aria-hidden="true" /> Skills to strengthen
             </strong>
             <p style={{ marginTop: "0.45rem", marginBottom: 0, color: "#5f6f78" }}>
@@ -601,9 +601,55 @@ export default function PracticalSecurityHealth() {
         .practical-health-experience .security-learning-context p{color:#c8dce4!important}
         .practical-health-experience .card small,
         .practical-health-experience .security-learning-context small{color:#a9c8d1!important}
-        .practical-health-experience .card strong{color:#46eab6}
+        .practical-health-experience .card strong{color:#46eab6!important}
         .practical-health-experience .security-learning-context h2{color:#fff!important}
-        .practical-health-experience .security-learning-context{border-left:4px solid #46eab6!important}
+        .practical-health-experience .security-learning-context{
+          position:relative;
+          overflow:hidden;
+          border:1px solid rgba(70,234,182,.28)!important;
+          border-radius:1.25rem;
+          background:
+            radial-gradient(circle at 100% 0%,rgba(70,234,182,.13),transparent 15rem),
+            linear-gradient(145deg,rgba(9,72,91,.94),rgba(7,48,67,.96))!important;
+          box-shadow:0 20px 50px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.08);
+        }
+        .practical-health-experience .security-learning-context::before{
+          content:"";
+          position:absolute;
+          width:180px;
+          height:180px;
+          right:-90px;
+          bottom:-100px;
+          border:1px solid rgba(70,234,182,.18);
+          border-radius:50%;
+          box-shadow:0 0 0 28px rgba(70,234,182,.035),0 0 0 56px rgba(70,234,182,.02);
+          pointer-events:none;
+        }
+        .practical-health-experience .security-learning-context > *{position:relative;z-index:1}
+        .practical-health-experience .security-learning-context .eyebrow{
+          display:inline-flex;
+          align-items:center;
+          min-height:1.9rem;
+          padding:.25rem .65rem;
+          border:1px solid rgba(244,198,47,.25);
+          border-radius:999px;
+          background:rgba(244,198,47,.08);
+          color:#f4c62f!important;
+          font-size:.66rem;
+          letter-spacing:.13em;
+        }
+        .practical-health-experience .security-learning-context h2{
+          margin:.85rem 0 .5rem;
+          max-width:24ch;
+          color:#fff!important;
+        }
+        .practical-health-experience .security-learning-context p{
+          max-width:58ch;
+          line-height:1.6;
+        }
+        .practical-health-experience .security-learning-actions{
+          padding-top:.25rem;
+        }
         .practical-health-experience .security-learning-actions .button.secondary,
         .practical-health-experience .button:not(.primary){
           color:#e5f2f6;
