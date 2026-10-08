@@ -108,6 +108,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
   const [totalXpEarned, setTotalXpEarned] = useState(0);
   const [completedCount, setCompletedCount] = useState(0);
   const [nextMissionSlug, setNextMissionSlug] = useState<string | null>(null);
+  const [securityLevel, setSecurityLevel] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -185,6 +186,13 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               setMissionComplete(true);
             }
           }
+
+          const { data: stats } = await supabase
+            .from("challenge_user_stats")
+            .select("level")
+            .eq("user_id", user.id)
+            .maybeSingle();
+          if (typeof stats?.level === "number") setSecurityLevel(stats.level);
 
           const { data: progress } = await supabase
             .from("challenge_mission_progress")
@@ -278,11 +286,12 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
       if (!response.ok) throw new Error(payload.error ?? "Unable to submit this challenge.");
       const nextResult = payload as AttemptResult;
       setResult(nextResult);
+      setSecurityLevel(nextResult.current_level);
       setSecondsLeft(0);
       setTotalXpEarned((value) => value + (nextResult.xp_earned ?? 0) + (nextResult.mission_completion_xp ?? 0));
       if (nextResult.mission_completed) setMissionComplete(true);
       if (nextResult.mission_completed) setCompletedCount(challenges.length);
-      if (!nextResult.mission_completed) setCompletedCount((value) => Math.max(value, completedCount + (nextResult.correct || timedOut ? 1 : 1)));
+      if (nextResult.correct) setCompletedCount((value) => Math.max(value, completedCount + 1));
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Unable to submit your answer.");
     } finally {
@@ -294,6 +303,16 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
     if (!result) return;
     if (result.mission_completed || isLast) {
       setMissionComplete(true);
+      return;
+    }
+    if (!result.correct) {
+      setAttemptId(null);
+      setStartedAt(null);
+      setSecondsLeft(null);
+      setSelectedIndex(null);
+      setResult(null);
+      setError("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     setCurrentIndex((value) => value + 1);
@@ -404,7 +423,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}><Award size={18} /></span>
-                <strong>Level {result?.current_level ?? "✓"}</strong>
+                <strong>Level {securityLevel ?? result?.current_level ?? 1}</strong>
                 <span>Security level</span>
               </div>
             </div>
@@ -473,31 +492,41 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             )}
           </div>
 
-          <div className={styles.scenario}>
-            <strong>Situation</strong>
-            <div>{currentChallenge.scenario_text}</div>
-          </div>
+          {attemptId ? (
+            <>
+              <div className={styles.scenario}>
+                <strong>Situation</strong>
+                <div>{currentChallenge.scenario_text}</div>
+              </div>
 
-          <div className={styles.choices}>
-            {currentOptions.map((option, index) => {
-              const selected = selectedIndex === index;
-              return (
-                <button
-                  key={`${currentChallenge.id}-${index}`}
-                  className={`${styles.choice} ${selected ? styles.selected : ""}`}
-                  type="button"
-                  disabled={!attemptId || Boolean(result) || submitting}
-                  onClick={() => {
-                    setSelectedIndex(index);
-                    if (!attemptId) return;
-                  }}
-                >
-                  <span className={styles.choiceLetter}>{String.fromCharCode(65 + index)}</span>
-                  <span className={styles.choiceText}>{option}</span>
-                </button>
-              );
-            })}
-          </div>
+              <div className={styles.choices}>
+                {currentOptions.map((option, index) => {
+                  const selected = selectedIndex === index;
+                  return (
+                    <button
+                      key={`${currentChallenge.id}-${index}`}
+                      className={`${styles.choice} ${selected ? styles.selected : ""}`}
+                      type="button"
+                      disabled={Boolean(result) || submitting}
+                      onClick={() => setSelectedIndex(index)}
+                    >
+                      <span className={styles.choiceLetter}>{String.fromCharCode(65 + index)}</span>
+                      <span className={styles.choiceText}>{option}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <div className={styles.preStart}>
+              <div className={styles.preStartIcon}><ShieldAlert size={24} /></div>
+              <div>
+                <strong>Challenge locked</strong>
+                <p>The situation and answer choices will appear when you enter the challenge.</p>
+              </div>
+              <span className={styles.preStartRule}>Your timer starts immediately.</span>
+            </div>
+          )}
 
           {error && <div className="feedback" role="alert"><strong>Something went wrong.</strong><p>{error}</p></div>}
 
@@ -523,7 +552,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
               </div>
               <div className={styles.actions}>
                 <span className={styles.hint}>Level {result.current_level} · Streak {result.current_streak} day{result.current_streak === 1 ? "" : "s"}</span>
-                <button className="button primary" type="button" onClick={goNext}>{result.mission_completed || isLast ? "Complete Mission" : "Next Challenge"}</button>
+                <button className="button primary" type="button" onClick={goNext}>{!result.correct ? "Try Again" : result.mission_completed || isLast ? "Complete Mission" : "Next Challenge"}</button>
               </div>
             </div>
           )}
