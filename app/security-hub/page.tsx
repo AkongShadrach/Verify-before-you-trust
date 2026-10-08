@@ -356,6 +356,7 @@ export default function SecurityHub() {
   return (
     <main id="security-hub-top">
       <SecurityCommandNav active="hub" />
+      <div className="security-hub-experience">
       <section className="section" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
         <details className="security-explore" style={{ width: "fit-content", maxWidth: "100%" }}>
           <summary style={{ width: "fit-content", maxWidth: "100%", minHeight: "2.75rem", padding: "0.65rem 0.9rem", borderRadius: "0.7rem" }}>
@@ -366,13 +367,13 @@ export default function SecurityHub() {
         </details>
       </section>
 
-      <section className="section hero" style={{ paddingTop: "2.5rem", paddingBottom: "1.25rem" }}>
+      <section className="section hero security-hub-hero" style={{ paddingTop: "2.5rem", paddingBottom: "1.25rem" }}>
         <div className="eyebrow">SECURITY HUB</div>
         <h1>Your Security Hub.</h1>
         <p>Your personal security command centre. Access your security health, practical tools, guidance, simulations, emergency support and more.</p>
       </section>
 
-      <section className="section" style={{ paddingTop: "0.5rem" }}>
+      <section className="section security-hub-health-section" style={{ paddingTop: "0.5rem" }}>
         <div className="section-heading"><div><div className="eyebrow">SECURITY HEALTH</div><h2>Your security results</h2><p>The Security Hub keeps your latest result for each security area. A focused assessment updates only that area, while your other area results remain available until you reassess them. Dedicated result pages remain available for deeper detail.</p></div></div>
         {learningContextModule && (
           <div className="security-learning-context">
@@ -476,7 +477,7 @@ export default function SecurityHub() {
       </section>
 
       <section className="section">
-        <div className="card">
+        <div className="card security-hub-rule-card">
           <div className="eyebrow">A SIMPLE RULE</div>
           <h2>Pause before you act.</h2>
           <p>When something feels urgent, unusual or confusing, stop and verify before sending money, sharing information, entering credentials or approving a request.</p>
@@ -486,7 +487,79 @@ export default function SecurityHub() {
 
 
 
+      </div>
       <style>{`
+
+        .security-hub-experience {
+          position:relative;
+          overflow:hidden;
+          background:
+            radial-gradient(circle at 88% 8%, rgba(224,170,0,.12), transparent 25rem),
+            radial-gradient(circle at 5% 48%, rgba(34,139,150,.16), transparent 28rem),
+            linear-gradient(145deg,#073f55 0%,#07566d 48%,#062f43 100%);
+          color:#f7fbfc;
+          padding-bottom:3rem;
+        }
+        .security-hub-experience::before {
+          content:"";
+          position:absolute;
+          inset:0;
+          pointer-events:none;
+          opacity:.32;
+          background:
+            radial-gradient(ellipse at 110% 18%, transparent 0 18rem, rgba(255,255,255,.08) 18.1rem 18.2rem, transparent 18.3rem),
+            radial-gradient(ellipse at -10% 70%, transparent 0 20rem, rgba(255,255,255,.06) 20.1rem 20.2rem, transparent 20.3rem);
+        }
+        .security-hub-experience > * { position:relative; z-index:1; }
+        .security-hub-experience .section { color:#f7fbfc; }
+        .security-hub-experience .eyebrow { color:#f4c62f; letter-spacing:.14em; }
+        .security-hub-hero { padding-top:3rem !important; padding-bottom:2.75rem !important; }
+        .security-hub-hero h1 { color:#fff; max-width:12ch; }
+        .security-hub-hero p { color:#c8dce4; max-width:42rem; font-size:1.15rem; }
+        .security-hub-health-section {
+          margin:0 1rem;
+          padding:2rem !important;
+          border:1px solid rgba(171,224,232,.22);
+          border-radius:1.4rem;
+          background:rgba(4,42,59,.58);
+          box-shadow:0 20px 55px rgba(0,0,0,.18);
+          backdrop-filter:blur(8px);
+        }
+        .security-hub-health-section h2,.security-hub-health-section h3 { color:#fff; }
+        .security-hub-health-section p { color:#bcd1d9; }
+        .security-health-summary,.security-health-metric,.security-priority-panel,.security-health-area-card {
+          background:rgba(255,255,255,.075) !important;
+          border-color:rgba(190,226,232,.2) !important;
+          color:#f5fbfc;
+        }
+        .security-health-summary strong,.security-health-metric strong,.security-area-heading strong { color:#fff; }
+        .security-health-summary span,.security-health-metric span,.security-health-metric small,.security-area-heading small,.security-area-action { color:#bcd1d9; }
+        .security-area-icon { background:rgba(45,174,185,.16); color:#d9f4f6; }
+        .security-score-box { background:rgba(255,255,255,.08) !important; border-color:rgba(190,226,232,.2) !important; }
+        .security-score-box span { color:#bcd1d9; }
+        .security-priority-panel { background:rgba(255,193,7,.08) !important; border-color:rgba(244,198,47,.35) !important; }
+        .security-priority-item { background:rgba(255,255,255,.07); border-color:rgba(244,198,47,.22); color:#fff; }
+        .security-learning-context {
+          background:rgba(255,255,255,.07);
+          border-color:rgba(190,226,232,.2);
+        }
+        .security-learning-context h3 { color:#fff; }
+        .security-learning-context p,.security-learning-context small { color:#bcd1d9; }
+        .security-hub-rule-card {
+          background:rgba(255,255,255,.075) !important;
+          border:1px solid rgba(190,226,232,.2);
+          color:#fff;
+          box-shadow:0 18px 45px rgba(0,0,0,.15);
+        }
+        .security-hub-rule-card h2 { color:#fff; }
+        .security-hub-rule-card p { color:#c8dce4; }
+        .security-hub-experience .security-explore { margin-bottom:0; }
+        .security-hub-experience .security-explore-menu { background:#073b50; border-color:rgba(190,226,232,.2); }
+        .security-hub-experience .security-explore-link { background:rgba(255,255,255,.07); border-color:rgba(190,226,232,.2); color:#fff; }
+        @media(max-width:700px){
+          .security-hub-health-section { margin:0 .75rem; padding:1.25rem !important; border-radius:1.1rem; }
+          .security-hub-hero { padding-top:2.5rem !important; padding-bottom:2rem !important; }
+        }
         .security-health-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
         .security-health-card { display:block; text-decoration:none; color:inherit; border-top:4px solid var(--gold); transition:transform 160ms ease,box-shadow 160ms ease; }
         .security-health-card:hover,.security-tool-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
