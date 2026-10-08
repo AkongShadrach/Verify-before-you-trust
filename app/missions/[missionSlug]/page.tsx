@@ -538,11 +538,35 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
         <Link className={styles.back} href="/security-hub"><ArrowLeft size={16} /> Security Hub</Link>
 
         <div className={styles.briefing}>
-          <strong>Mission objective</strong>
-          <p className={styles.muted}>{mission.objective}</p>
+          <div className={styles.briefObjective}>
+            <div className={styles.briefObjectiveCopy}>
+              <div className={styles.briefLabel}>Mission objective</div>
+              <h2>{mission.objective}</h2>
+            </div>
+            <div className={styles.briefShield} aria-hidden="true">
+              <span className={styles.briefShieldOrbit} />
+              <span className={styles.briefShieldOrbitTwo} />
+              <Image src="/logo-icon.png" alt="" width={112} height={112} className={styles.briefShieldImage} />
+              <span className={styles.briefShieldStar}>✦</span>
+              <span className={styles.briefShieldStarTwo}>✦</span>
+            </div>
+          </div>
+
           <div className={styles.briefGrid}>
-            <div className={styles.briefCard}><div className={styles.briefLabel}>What you are learning</div><p>How familiarity, authority and friendliness can be used to lower your guard.</p></div>
-            <div className={styles.briefCard}><div className={styles.briefLabel}>Mission rule</div><p>Familiarity is not proof of identity. Verify through a separate trusted channel before acting.</p></div>
+            <div className={styles.briefCard}>
+              <div className={styles.briefCardIcon}><GraduationCap size={22} /></div>
+              <div>
+                <div className={styles.briefLabel}>What you are learning</div>
+                <p>How familiarity, authority and friendliness can be used to lower your guard.</p>
+              </div>
+            </div>
+            <div className={styles.briefCard}>
+              <div className={styles.briefCardIcon}><ShieldCheck size={22} /></div>
+              <div>
+                <div className={styles.briefLabel}>Mission rule</div>
+                <p>Familiarity is not proof of identity. Verify through a separate trusted channel before acting.</p>
+              </div>
+            </div>
           </div>
         </div>
 
