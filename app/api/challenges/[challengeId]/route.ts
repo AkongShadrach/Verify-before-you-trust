@@ -359,9 +359,11 @@ export async function POST(
     if (answerError) throw new Error(answerError.message);
 
     const nextStreak =
-      isCorrect
-        ? (lastDay === today ? stats?.current_streak ?? 1 : (stats?.current_streak ?? 0) + 1)
-        : (lastDay === today ? stats?.current_streak ?? 0 : 0);
+      lastDay === today
+        ? stats?.current_streak ?? 1
+        : lastDay === new Date(now.getTime() - 86400000).toISOString().slice(0, 10)
+          ? (stats?.current_streak ?? 0) + 1
+          : 1;
 
     const correctAttempts = (stats?.correct_attempts ?? 0) + (isCorrect ? 1 : 0);
     const totalAttempts = (stats?.total_attempts ?? 0) + 1;
@@ -387,7 +389,39 @@ export async function POST(
 
     let missionCompleted = false;
     let missionCompletionXp = 0;
-    let badgeAwarded = false;
+    const badgesAwarded: string[] = [];
+
+    const { data: firstBadge } = await admin
+      .from("challenge_badges")
+      .select("id,name")
+      .eq("slug", "first-verification")
+      .eq("active", true)
+      .maybeSingle();
+
+    if (firstBadge && totalAttempts === 1) {
+      const { error: firstBadgeError } = await admin
+        .from("challenge_user_badges")
+        .upsert({ user_id: user.id, badge_id: firstBadge.id, earned_at: completedAt });
+
+      if (!firstBadgeError) badgesAwarded.push(firstBadge.name);
+    }
+
+    if (nextStreak >= 7) {
+      const { data: streakBadge } = await admin
+        .from("challenge_badges")
+        .select("id,name")
+        .eq("slug", "seven-day-defender")
+        .eq("active", true)
+        .maybeSingle();
+
+      if (streakBadge) {
+        const { error: streakBadgeError } = await admin
+          .from("challenge_user_badges")
+          .upsert({ user_id: user.id, badge_id: streakBadge.id, earned_at: completedAt });
+
+        if (!streakBadgeError) badgesAwarded.push(streakBadge.name);
+      }
+    }
 
     if (challenge.mission_id) {
       const { data: mission } = await admin
@@ -473,15 +507,71 @@ export async function POST(
             }
 
             if (mission.completion_badge_id) {
-              const { error: badgeError } = await admin
-                .from("challenge_user_badges")
-                .upsert({
-                  user_id: user.id,
-                  badge_id: mission.completion_badge_id,
-                  earned_at: completedAt,
-                });
+              const { data: missionBadge } = await admin
+                .from("challenge_badges")
+                .select("id,name")
+                .eq("id", mission.completion_badge_id)
+                .eq("active", true)
+                .maybeSingle();
 
-              if (!badgeError) badgeAwarded = true;
+              if (missionBadge) {
+                const { error: badgeError } = await admin
+                  .from("challenge_user_badges")
+                  .upsert({
+                    user_id: user.id,
+                    badge_id: missionBadge.id,
+                    earned_at: completedAt,
+                  });
+
+                if (!badgeError) badgesAwarded.push(missionBadge.name);
+              }
+            }
+
+            const { data: allMissions } = await admin
+              .from("challenge_missions")
+              .select("id")
+              .eq("campaign_id", mission.campaign_id)
+              .eq("active", true);
+
+            const allMissionIds = (allMissions ?? []).map((item) => item.id);
+
+            if (allMissionIds.length) {
+              const { data: completedProgress } = await admin
+                .from("challenge_mission_progress")
+                .select("mission_id")
+                .eq("user_id", user.id)
+                .eq("status", "completed")
+                .in("mission_id", allMissionIds);
+
+              if ((completedProgress ?? []).length >= allMissionIds.length) {
+                const { data: campaign } = await admin
+                  .from("challenge_campaigns")
+                  .select("completion_badge_id")
+                  .eq("id", mission.campaign_id)
+                  .eq("active", true)
+                  .maybeSingle();
+
+                if (campaign?.completion_badge_id) {
+                  const { data: campaignBadge } = await admin
+                    .from("challenge_badges")
+                    .select("id,name")
+                    .eq("id", campaign.completion_badge_id)
+                    .eq("active", true)
+                    .maybeSingle();
+
+                  if (campaignBadge) {
+                    const { error: campaignBadgeError } = await admin
+                      .from("challenge_user_badges")
+                      .upsert({
+                        user_id: user.id,
+                        badge_id: campaignBadge.id,
+                        earned_at: completedAt,
+                      });
+
+                    if (!campaignBadgeError) badgesAwarded.push(campaignBadge.name);
+                  }
+                }
+              }
             }
           }
         } else {
@@ -520,7 +610,7 @@ export async function POST(
         current_streak: nextStreak,
         mission_completed: missionCompleted,
         mission_completion_xp: missionCompletionXp,
-        badge_awarded: badgeAwarded,
+        badges_awarded: [...new Set(badgesAwarded)],
       },
       { headers: { "Cache-Control": "private, no-store" } }
     );
