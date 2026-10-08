@@ -339,6 +339,30 @@ export default function SecurityProfile() {
         @media(max-width:850px){.two-column{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(3,1fr)}.evidence-grid{grid-template-columns:1fr}.readiness-main{grid-template-columns:150px 1fr}}
         @media(max-width:650px){.profile-hero-inner{padding:1.75rem 1rem 2.55rem}.profile-shell{padding:0 .9rem 1.5rem;margin-top:-1rem}.identity-row{align-items:flex-start;margin-top:.9rem}.profile-avatar{width:3.65rem;height:3.65rem;border-radius:1.1rem}.identity-copy h1{font-size:2.18rem;line-height:1.05}.identity-copy p{font-size:.88rem;line-height:1.5}.level-panel{padding:.95rem;border-radius:1rem}.level-meta{align-items:flex-start;flex-direction:column;gap:.35rem}.level-target{text-align:left;font-size:.76rem}.readiness-card{padding:1.05rem}.section-heading{align-items:flex-start}.section-heading h2{font-size:1.55rem;line-height:1.1}.readiness-pill{margin-top:.15rem}.readiness-main{grid-template-columns:1fr;gap:.85rem;padding:.75rem 0 1rem}.readiness-score{width:142px;height:142px;margin:.15rem auto .25rem}.readiness-score strong{font-size:3.45rem}.readiness-copy p{font-size:.84rem}.evidence-grid{gap:.65rem}.evidence-card{grid-template-columns:3.15rem 1fr auto;padding:.85rem}.evidence-icon{width:3.15rem;height:3.15rem;min-width:3.15rem}.evidence-card strong{font-size:1.15rem}.stats-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}.stat-card{min-height:88px;padding:.75rem;grid-template-columns:2.8rem 1fr}.stat-card svg{width:2.8rem;height:2.8rem;padding:.62rem}.stat-card strong{font-size:1.2rem}.journey-card{padding:1rem}.journey-header{flex-direction:column;gap:.45rem}.journey-xp{text-align:left;font-size:1.3rem}.journey-mission{grid-template-columns:2.25rem 1fr auto;padding:.72rem}.mission-dot{width:2.25rem;height:2.25rem}.journey-mission strong{font-size:.84rem}.journey-mission small{font-size:.65rem}.two-column{grid-template-columns:1fr}.focus-card{padding:1.05rem}.badge-grid{grid-template-columns:1fr}.record-card{grid-template-columns:1fr;padding:1.15rem}.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.record-grid div{min-width:0;padding:.65rem .35rem}.record-grid strong{font-size:1.08rem}.record-grid div{grid-template-columns:auto 1fr}.layer-row{grid-template-columns:1fr auto auto}.layer-meter{display:none!important}.profile-links{gap:.65rem 1rem}}
       
+        /* Security Development: fixed centered icon column */
+        .profile-page .layer-row>span:first-child{
+          display:grid !important;
+          grid-template-columns:3.15rem minmax(0,1fr) !important;
+          align-items:center !important;
+          column-gap:.7rem !important;
+          min-width:0 !important;
+        }
+        .profile-page .layer-row .layer-icon{
+          grid-column:1 !important;
+          justify-self:center !important;
+          align-self:center !important;
+          margin:0 !important;
+        }
+        .profile-page .layer-row .layer-copy{
+          grid-column:2 !important;
+          min-width:0 !important;
+        }
+        @media(max-width:650px){
+          .profile-page .layer-row>span:first-child{
+            grid-template-columns:3.15rem minmax(0,1fr) !important;
+            column-gap:.7rem !important;
+          }
+        }
         .profile-page .focus-card{background:
           radial-gradient(circle at 90% 5%,rgba(77,216,255,.1),transparent 13rem),
           radial-gradient(circle at 5% 95%,rgba(0,226,164,.07),transparent 14rem),
