@@ -486,7 +486,7 @@ export async function POST(
 
         const { data: completedMissionAttempts } = await admin
           .from("challenge_attempts")
-          .select("challenge_id")
+          .select("challenge_id,is_correct")
           .eq("user_id", user.id)
           .eq("status", "completed")
           .in(
@@ -497,7 +497,9 @@ export async function POST(
           );
 
         const completedUnique = new Set(
-          (completedMissionAttempts ?? []).map((item) => item.challenge_id)
+          (completedMissionAttempts ?? [])
+            .filter((item) => item.is_correct === true)
+            .map((item) => item.challenge_id)
         );
         const completedChallenges = completedUnique.size;
         const totalChallenges = mission.challenge_count || missionChallengeIds.length;
