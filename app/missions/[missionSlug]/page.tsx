@@ -207,8 +207,13 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             .eq("user_id", user.id)
             .eq("mission_id", missionRow.id)
             .maybeSingle();
-          if (progress?.status === "completed") setMissionComplete(true);
-          if (typeof progress?.completed_challenges === "number") setCompletedCount(progress.completed_challenges);
+          if (typeof progress?.xp_earned === "number") {
+            setMissionXpEarned(Math.max(0, Number(progress.xp_earned)));
+          }
+          if (progress?.status === "completed" && ids.size >= normalized.length) {
+            setMissionComplete(true);
+          }
+          setCompletedCount(ids.size);
         }
       } catch (loadError) {
         if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
@@ -297,7 +302,14 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
       setSecondsLeft(0);
       setMissionXpEarned(nextResult.mission_xp_earned ?? 0);
       setAnsweredCount((value) => Math.min(challenges.length, value + 1));
-      if (nextResult.correct) setCompletedCount((value) => Math.max(value, nextResult.mission_score ?? value + 1));
+      if (nextResult.correct) {
+        setCompletedCount((value) =>
+          Math.min(
+            challenges.length,
+            Math.max(value, nextResult.mission_score ?? value + 1),
+          ),
+        );
+      }
       if (nextResult.mission_completed) {
         setMissionComplete(true);
         setCompletedCount(challenges.length);
@@ -362,9 +374,15 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
   }
 
   if (missionComplete || missionFinished) {
-    const score = result?.mission_score ?? completedCount;
-    const missionXp = result?.mission_xp_earned ?? missionXpEarned;
-    const isSuccessful = missionComplete;
+    const score = Math.min(
+      challenges.length,
+      Math.max(0, result?.mission_score ?? completedCount),
+    );
+    const missionXp = Math.max(0, result?.mission_xp_earned ?? missionXpEarned);
+    const scorePercent = challenges.length
+      ? Math.min(100, Math.max(0, Math.round((score / challenges.length) * 100)))
+      : 0;
+    const isSuccessful = score === challenges.length && challenges.length > 0;
     return (
       <main className={`${styles.shell} ${styles.completionShell}`}>
         <section className={styles.completionHero}>
@@ -412,9 +430,9 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
 
             <div className={styles.completionProgress}>
               <div className={styles.completionProgressTrack}>
-                <div className={styles.completionProgressFill} style={{ width: `${Math.round((score / challenges.length) * 100)}%` }} />
+                <div className={styles.completionProgressFill} style={{ width: `${scorePercent}%` }} />
               </div>
-              <span>{Math.round((score / challenges.length) * 100)}% mission score</span>
+              <span>{scorePercent}% mission score</span>
             </div>
 
             <div className={styles.completionStats}>
