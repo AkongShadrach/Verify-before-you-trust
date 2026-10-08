@@ -80,15 +80,15 @@ type ScorePresentation = {
 
 function getScorePresentation(score: number): ScorePresentation {
   if (score >= 80) {
-    return { status: "Strong", color: "#2eae63", background: "#eef9f2", border: "#b9e0c8" };
+    return { status: "Strong", color: "#46eab6", background: "rgba(70,234,182,.10)", border: "rgba(70,234,182,.28)" };
   }
   if (score >= 60) {
-    return { status: "Good", color: "#2eae63", background: "#f2faf5", border: "#b9e0c8" };
+    return { status: "Good", color: "#46eab6", background: "rgba(70,234,182,.10)", border: "rgba(70,234,182,.28)" };
   }
   if (score >= 31) {
-    return { status: "Needs attention", color: "#9a6700", background: "#fff9e8", border: "#ead39a" };
+    return { status: "Needs attention", color: "#f4c62f", background: "rgba(244,198,47,.10)", border: "rgba(244,198,47,.32)" };
   }
-  return { status: "Priority area", color: "#b42318", background: "#fff1f0", border: "#efb0aa" };
+  return { status: "Priority area", color: "#ff8a8a", background: "rgba(255,110,110,.10)", border: "rgba(255,138,138,.30)" };
 }
 
 function healthLabel(score: number) {
@@ -404,27 +404,27 @@ export default function PracticalSecurityHealth() {
         : "Your score is unchanged from your previous simulation. Keep practicing to build consistency.";
 
   if (loading) {
-    return <main><section className="section narrow"><div className="result">Loading your practical security health...</div></section></main>;
+    return <main className="practical-health-experience"><section className="section narrow"><div className="result">Loading your practical security health...</div></section></main>;
   }
 
   if (!signedIn) {
-    return <main><section className="section narrow"><div className="result"><div className="eyebrow">PRACTICAL SECURITY HEALTH</div><h1>Sign in to view your practical health.</h1><p>Your practical result is personal to your account and comes from completed security simulations.</p><div className="actions"><Link className="button primary" href="/login">Sign in</Link><Link className="button" href="/security-hub">Back to Security Hub</Link></div></div></section></main>;
+    return <main className="practical-health-experience"><section className="section narrow"><div className="result"><div className="eyebrow">PRACTICAL SECURITY HEALTH</div><h1>Sign in to view your practical health.</h1><p>Your practical result is personal to your account and comes from completed security simulations.</p><div className="actions"><Link className="button primary" href="/login">Sign in</Link><Link className="button" href="/security-hub">Back to Security Hub</Link></div></div></section></main>;
   }
 
   if (error) {
-    return <main><section className="section narrow"><div className="result"><div className="eyebrow">PRACTICAL SECURITY HEALTH</div><h1>We could not load your result.</h1><p>{error}</p><Link className="button" href="/security-hub">Back to Security Hub</Link></div></section></main>;
+    return <main className="practical-health-experience"><section className="section narrow"><div className="result"><div className="eyebrow">PRACTICAL SECURITY HEALTH</div><h1>We could not load your result.</h1><p>{error}</p><Link className="button" href="/security-hub">Back to Security Hub</Link></div></section></main>;
   }
 
   if (!attempt) {
-    return <main><section className="section narrow"><div className="result"><div className="eyebrow">PRACTICAL SECURITY HEALTH</div><h1>See how you respond in real situations.</h1><p>You have not completed a security simulation yet. Complete the simulations to create your first practical security health result.</p><div className="actions"><Link className="button primary" href="/simulations">Start simulations</Link><Link className="button" href="/security-hub">Back to Security Hub</Link></div></div></section></main>;
+    return <main className="practical-health-experience"><section className="section narrow"><div className="result"><div className="eyebrow">PRACTICAL SECURITY HEALTH</div><h1>See how you respond in real situations.</h1><p>You have not completed a security simulation yet. Complete the simulations to create your first practical security health result.</p><div className="actions"><Link className="button primary" href="/simulations">Start simulations</Link><Link className="button" href="/security-hub">Back to Security Hub</Link></div></div></section></main>;
   }
 
   const overallPresentation = getScorePresentation(attempt.score);
   const learningModule = latestLearningModuleSlug ? getLearningModule(latestLearningModuleSlug) : null;
 
   return (
-    <main>
-      <section className="section" style={{ paddingTop: "1.25rem", paddingBottom: 0 }}>
+    <main className="practical-health-experience">
+      <section className="section practical-command-nav-wrap" style={{ paddingTop: 0, paddingBottom: 0, marginTop: 0, maxWidth: "none", width: "100%" }}>
         <SecurityCommandNav active="practical" />
       </section>
       <section className="section hero">
@@ -560,13 +560,70 @@ export default function PracticalSecurityHealth() {
         </div>
         <p style={{ textAlign: "center", fontWeight: 800, marginTop: "1.5rem" }}>VERIFY BEFORE YOU TRUST.</p>
       <style>{`
-        .security-learning-context { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin:1rem 0; padding:1rem; border:1px solid #c9dce8; border-left:4px solid var(--gold); border-radius:.75rem; background:linear-gradient(135deg,#f8fbfc,#fff); }
-        .security-learning-context h2 { margin:.2rem 0 .4rem; }
-        .security-learning-context p { margin:.3rem 0; color:#52656f; max-width:62ch; }
-        .security-learning-context small { color:#66757d; }
-        .security-learning-actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
-        .security-learning-actions .button { white-space:nowrap; }
-        @media(max-width:700px){ .security-learning-context{flex-direction:column;} .security-learning-actions{justify-content:flex-start;} }
+        .practical-health-experience{
+          min-height:100vh;
+          position:relative;
+          overflow:hidden;
+          background:
+            radial-gradient(circle at 88% 8%,rgba(224,170,0,.12),transparent 25rem),
+            radial-gradient(circle at 5% 48%,rgba(34,139,150,.16),transparent 28rem),
+            linear-gradient(145deg,#073f55 0%,#07566d 48%,#062f43 100%);
+          color:#f7fbfc;
+          padding-bottom:3rem;
+        }
+        .practical-health-experience::before{
+          content:"";
+          position:absolute;
+          inset:0;
+          pointer-events:none;
+          opacity:.28;
+          background:
+            radial-gradient(ellipse at 110% 18%,transparent 0 18rem,rgba(255,255,255,.08) 18.1rem 18.2rem,transparent 18.3rem),
+            radial-gradient(ellipse at -10% 70%,transparent 0 20rem,rgba(255,255,255,.06) 20.1rem 20.2rem,transparent 20.3rem);
+        }
+        .practical-health-experience>*{position:relative;z-index:1}
+        .practical-health-experience .section{color:#f7fbfc}
+        .practical-health-experience .practical-command-nav-wrap{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+        .practical-health-experience .hero{padding-top:2.25rem!important;padding-bottom:2.5rem!important;max-width:900px}
+        .practical-health-experience .hero h1,.practical-health-experience h2,.practical-health-experience h3{color:#fff!important}
+        .practical-health-experience .hero h1{max-width:15ch}
+        .practical-health-experience .hero p{color:#c8dce4;max-width:48rem;font-size:1.08rem}
+        .practical-health-experience .eyebrow{color:#f4c62f;letter-spacing:.14em}
+        .practical-health-experience .card,
+        .practical-health-experience .result,
+        .practical-health-experience .security-learning-context{
+          background:rgba(255,255,255,.075)!important;
+          border-color:rgba(190,226,232,.2)!important;
+          color:#f5fbfc;
+          box-shadow:0 18px 45px rgba(0,0,0,.12);
+        }
+        .practical-health-experience .card p,
+        .practical-health-experience .security-learning-context p{color:#c8dce4!important}
+        .practical-health-experience .card small,
+        .practical-health-experience .security-learning-context small{color:#a9c8d1!important}
+        .practical-health-experience .card strong{color:#46eab6}
+        .practical-health-experience .security-learning-context h2{color:#fff!important}
+        .practical-health-experience .security-learning-context{border-left:4px solid #46eab6!important}
+        .practical-health-experience .security-learning-actions .button.secondary,
+        .practical-health-experience .button:not(.primary){
+          color:#e5f2f6;
+          background:rgba(255,255,255,.07);
+          border-color:rgba(190,226,232,.22);
+        }
+        .practical-health-experience .button.primary{
+          background:#46eab6;
+          color:#063847;
+          border-color:#46eab6;
+          box-shadow:0 8px 20px rgba(70,234,182,.18);
+        }
+        .practical-health-experience a:not(.button){color:#46eab6}
+        .practical-health-experience .security-learning-context .eyebrow{color:#f4c62f}
+        .practical-health-experience .security-command-nav{margin-bottom:0}
+        @media(max-width:700px){
+          .practical-health-experience .hero{padding-top:1.75rem!important;padding-bottom:2rem!important}
+          .practical-health-experience .hero h1{max-width:13ch}
+          .practical-health-experience .security-learning-actions{width:100%}
+        }
       `}</style>
     </section>
     </main>
