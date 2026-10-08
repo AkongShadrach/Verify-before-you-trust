@@ -1,0 +1,487 @@
+import { NextResponse } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { createSupabaseAdminClient } from "@/lib/supabase-admin";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+type ChallengeOption = string | { label?: string; text?: string; [key: string]: unknown };
+
+type Challenge = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  challenge_type: string;
+  difficulty: string;
+  security_area_id: string | null;
+  security_topic_id: string | null;
+  security_skill_id: string | null;
+  scenario_text: string | null;
+  options: ChallengeOption[] | null;
+  correct_choice_index: number;
+  explanation: string | null;
+  base_xp: number;
+  bonus_xp: number;
+  active: boolean;
+  mission_id: string | null;
+  mission_order: number | null;
+  time_limit_seconds: number | null;
+};
+
+const levelForXp = (xp: number) => {
+  if (xp >= 6500) return 7;
+  if (xp >= 4500) return 6;
+  if (xp >= 3000) return 5;
+  if (xp >= 2000) return 4;
+  if (xp >= 1200) return 3;
+  if (xp >= 500) return 2;
+  return 1;
+};
+
+const getUtcDay = (value: string | Date) => new Date(value).toISOString().slice(0, 10);
+
+const jsonError = (message: string, status: number) =>
+  NextResponse.json({ error: message }, { status });
+
+async function getAuthenticatedUser() {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.getUser();
+
+  if (error || !data.user) {
+    return { user: null, error: jsonError("You must be signed in to play challenges.", 401) };
+  }
+
+  return { user: data.user, error: null };
+}
+
+async function getChallenge(admin: ReturnType<typeof createSupabaseAdminClient>, challengeId: string) {
+  const { data, error } = await admin
+    .from("challenge_definitions")
+    .select(
+      "id,slug,title,description,challenge_type,difficulty,security_area_id,security_topic_id,security_skill_id,scenario_text,options,correct_choice_index,explanation,base_xp,bonus_xp,active,mission_id,mission_order,time_limit_seconds"
+    )
+    .eq("id", challengeId)
+    .eq("active", true)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return data as Challenge | null;
+}
+
+function publicChallenge(challenge: Challenge) {
+  return {
+    id: challenge.id,
+    slug: challenge.slug,
+    title: challenge.title,
+    description: challenge.description,
+    challenge_type: challenge.challenge_type,
+    difficulty: challenge.difficulty,
+    security_area_id: challenge.security_area_id,
+    security_topic_id: challenge.security_topic_id,
+    security_skill_id: challenge.security_skill_id,
+    scenario_text: challenge.scenario_text,
+    options: challenge.options,
+    base_xp: challenge.base_xp,
+    bonus_xp: challenge.bonus_xp,
+    mission_id: challenge.mission_id,
+    mission_order: challenge.mission_order,
+    time_limit_seconds: challenge.time_limit_seconds,
+  };
+}
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ challengeId: string }> }
+) {
+  try {
+    const { user, error: authError } = await getAuthenticatedUser();
+    if (authError || !user) return authError!;
+
+    const { challengeId } = await params;
+    const admin = createSupabaseAdminClient();
+    const challenge = await getChallenge(admin, challengeId);
+
+    if (!challenge) return jsonError("Challenge not found.", 404);
+
+    return NextResponse.json(
+      { challenge: publicChallenge(challenge) },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
+  } catch (error) {
+    console.error("Challenge GET failed:", error);
+    return jsonError("Unable to load this challenge.", 500);
+  }
+}
+
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ challengeId: string }> }
+) {
+  try {
+    const { user, error: authError } = await getAuthenticatedUser();
+    if (authError || !user) return authError!;
+
+    const { challengeId } = await params;
+    const body = await request.json().catch(() => null);
+
+    if (!body || typeof body !== "object") {
+      return jsonError("Invalid request body.", 400);
+    }
+
+    const admin = createSupabaseAdminClient();
+    const challenge = await getChallenge(admin, challengeId);
+
+    if (!challenge) return jsonError("Challenge not found.", 404);
+
+    if (body.action === "start") {
+      const { data: existing } = await admin
+        .from("challenge_attempts")
+        .select("id,status,started_at,completed_at")
+        .eq("user_id", user.id)
+        .eq("challenge_id", challenge.id)
+        .eq("status", "started")
+        .order("started_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (existing) {
+        const startedAt = new Date(existing.started_at).getTime();
+        const limit = challenge.time_limit_seconds;
+        const expired = limit !== null && Date.now() > startedAt + limit * 1000;
+
+        if (!expired) {
+          return NextResponse.json({
+            action: "started",
+            attempt_id: existing.id,
+            challenge: publicChallenge(challenge),
+            started_at: existing.started_at,
+            resumed: true,
+          });
+        }
+
+        await admin
+          .from("challenge_attempts")
+          .update({ status: "abandoned", completed_at: new Date().toISOString() })
+          .eq("id", existing.id)
+          .eq("user_id", user.id)
+          .eq("status", "started");
+      }
+
+      const { data: attempt, error } = await admin
+        .from("challenge_attempts")
+        .insert({
+          user_id: user.id,
+          challenge_id: challenge.id,
+          status: "started",
+          started_at: new Date().toISOString(),
+        })
+        .select("id,started_at")
+        .single();
+
+      if (error || !attempt) {
+        console.error("Challenge start failed:", error);
+        return jsonError("Unable to start this challenge.", 500);
+      }
+
+      return NextResponse.json({
+        action: "started",
+        attempt_id: attempt.id,
+        challenge: publicChallenge(challenge),
+        started_at: attempt.started_at,
+        resumed: false,
+      });
+    }
+
+    if (body.action !== "submit") {
+      return jsonError("Unsupported challenge action.", 400);
+    }
+
+    const attemptId = typeof body.attempt_id === "string" ? body.attempt_id : "";
+    const selectedChoiceIndex =
+      Number.isInteger(body.selected_choice_index) ? body.selected_choice_index : null;
+
+    if (!attemptId || selectedChoiceIndex === null) {
+      return jsonError("A valid attempt and answer are required.", 400);
+    }
+
+    const { data: attempt, error: attemptError } = await admin
+      .from("challenge_attempts")
+      .select("id,user_id,challenge_id,status,started_at,completed_at")
+      .eq("id", attemptId)
+      .eq("user_id", user.id)
+      .eq("challenge_id", challenge.id)
+      .maybeSingle();
+
+    if (attemptError) throw new Error(attemptError.message);
+    if (!attempt) return jsonError("Challenge attempt not found.", 404);
+
+    if (attempt.status !== "started") {
+      return jsonError("This challenge attempt has already been submitted.", 409);
+    }
+
+    const options = Array.isArray(challenge.options) ? challenge.options : [];
+    if (selectedChoiceIndex < 0 || selectedChoiceIndex >= options.length) {
+      return jsonError("Invalid answer choice.", 400);
+    }
+
+    const startedAt = new Date(attempt.started_at).getTime();
+    const timeLimitMs = challenge.time_limit_seconds
+      ? challenge.time_limit_seconds * 1000
+      : null;
+    const timedOut = timeLimitMs !== null && Date.now() > startedAt + timeLimitMs;
+
+    const isCorrect = !timedOut && selectedChoiceIndex === challenge.correct_choice_index;
+
+    const { data: previousCompleted } = await admin
+      .from("challenge_attempts")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("challenge_id", challenge.id)
+      .eq("status", "completed")
+      .limit(1);
+
+    const alreadyEarnedXp = (previousCompleted?.length ?? 0) > 0;
+
+    let xpEarned = 0;
+    let streakBonus = 0;
+    let firstChallengeBonus = 0;
+
+    const { data: stats } = await admin
+      .from("challenge_user_stats")
+      .select("total_xp,total_attempts,correct_attempts,current_streak,best_streak,last_challenge_at")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    const now = new Date();
+    const today = getUtcDay(now);
+    const lastDay = stats?.last_challenge_at ? getUtcDay(stats.last_challenge_at) : null;
+
+    if (isCorrect && !alreadyEarnedXp) {
+      xpEarned = challenge.base_xp + challenge.bonus_xp;
+
+      const { data: recentAttempts } = await admin
+        .from("challenge_attempts")
+        .select("is_correct,completed_at")
+        .eq("user_id", user.id)
+        .eq("status", "completed")
+        .order("completed_at", { ascending: false })
+        .limit(4);
+
+      const priorCorrectCount = (recentAttempts ?? []).filter((item) => item.is_correct === true).length;
+      if (priorCorrectCount >= 4) {
+        streakBonus = 100;
+        xpEarned += streakBonus;
+      }
+
+      if (lastDay !== today) {
+        firstChallengeBonus = 50;
+        xpEarned += firstChallengeBonus;
+      }
+    }
+
+    const completedAt = now.toISOString();
+
+    const { data: updatedAttempt, error: updateError } = await admin
+      .from("challenge_attempts")
+      .update({
+        status: "completed",
+        selected_choice_index: selectedChoiceIndex,
+        is_correct: isCorrect,
+        score_percent: isCorrect ? 100 : 0,
+        xp_earned: xpEarned,
+        completed_at: completedAt,
+      })
+      .eq("id", attempt.id)
+      .eq("user_id", user.id)
+      .eq("status", "started")
+      .select("id")
+      .maybeSingle();
+
+    if (updateError) throw new Error(updateError.message);
+    if (!updatedAttempt) return jsonError("This challenge was submitted from another session.", 409);
+
+    const { error: answerError } = await admin
+      .from("challenge_answers")
+      .insert({
+        attempt_id: attempt.id,
+        user_id: user.id,
+        selected_choice_index: selectedChoiceIndex,
+        answered_at: completedAt,
+        is_correct: isCorrect,
+        xp_earned: xpEarned,
+      });
+
+    if (answerError) throw new Error(answerError.message);
+
+    const nextStreak =
+      isCorrect
+        ? (lastDay === today ? stats?.current_streak ?? 1 : (stats?.current_streak ?? 0) + 1)
+        : (lastDay === today ? stats?.current_streak ?? 0 : 0);
+
+    const correctAttempts = (stats?.correct_attempts ?? 0) + (isCorrect ? 1 : 0);
+    const totalAttempts = (stats?.total_attempts ?? 0) + 1;
+    const totalXp = Number(stats?.total_xp ?? 0) + xpEarned;
+    const bestStreak = Math.max(stats?.best_streak ?? 0, nextStreak);
+
+    const { error: statsError } = await admin
+      .from("challenge_user_stats")
+      .upsert({
+        user_id: user.id,
+        total_xp: totalXp,
+        total_attempts: totalAttempts,
+        correct_attempts: correctAttempts,
+        accuracy_percent: totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
+        current_streak: nextStreak,
+        best_streak: bestStreak,
+        level: levelForXp(totalXp),
+        last_challenge_at: completedAt,
+        updated_at: completedAt,
+      });
+
+    if (statsError) throw new Error(statsError.message);
+
+    let missionCompleted = false;
+    let missionCompletionXp = 0;
+    let badgeAwarded = false;
+
+    if (challenge.mission_id) {
+      const { data: mission } = await admin
+        .from("challenge_missions")
+        .select("id,challenge_count,completion_xp,completion_badge_id")
+        .eq("id", challenge.mission_id)
+        .eq("active", true)
+        .maybeSingle();
+
+      if (mission) {
+        const { data: missionChallenges } = await admin
+          .from("challenge_definitions")
+          .select("id")
+          .eq("mission_id", mission.id)
+          .eq("active", true);
+
+        const missionChallengeIds = (missionChallenges ?? []).map((item) => item.id);
+
+        const { data: completedMissionAttempts } = await admin
+          .from("challenge_attempts")
+          .select("challenge_id")
+          .eq("user_id", user.id)
+          .eq("status", "completed")
+          .in(
+            "challenge_id",
+            missionChallengeIds.length
+              ? missionChallengeIds
+              : ["00000000-0000-0000-0000-000000000000"]
+          );
+
+        const completedUnique = new Set(
+          (completedMissionAttempts ?? []).map((item) => item.challenge_id)
+        );
+        const completedChallenges = completedUnique.size;
+        const totalChallenges = mission.challenge_count || missionChallengeIds.length;
+        const missionIsComplete = completedChallenges >= totalChallenges;
+
+        const { data: existingProgress } = await admin
+          .from("challenge_mission_progress")
+          .select("status,started_at")
+          .eq("user_id", user.id)
+          .eq("mission_id", mission.id)
+          .maybeSingle();
+
+        if (missionIsComplete && existingProgress?.status !== "completed") {
+          const { data: completionUpdate } = await admin
+            .from("challenge_mission_progress")
+            .upsert({
+              user_id: user.id,
+              mission_id: mission.id,
+              status: "completed",
+              completed_challenges: completedChallenges,
+              total_challenges: totalChallenges,
+              xp_earned: mission.completion_xp ?? 0,
+              started_at: existingProgress?.started_at ?? completedAt,
+              completed_at: completedAt,
+              updated_at: completedAt,
+            })
+            .select("mission_id,status")
+            .single();
+
+          if (completionUpdate?.status === "completed") {
+            missionCompleted = true;
+            missionCompletionXp = mission.completion_xp ?? 0;
+
+            if (missionCompletionXp > 0) {
+              const finalXp = totalXp + missionCompletionXp;
+              await admin
+                .from("challenge_user_stats")
+                .upsert({
+                  user_id: user.id,
+                  total_xp: finalXp,
+                  total_attempts: totalAttempts,
+                  correct_attempts: correctAttempts,
+                  accuracy_percent:
+                    totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
+                  current_streak: nextStreak,
+                  best_streak: bestStreak,
+                  level: levelForXp(finalXp),
+                  last_challenge_at: completedAt,
+                  updated_at: completedAt,
+                });
+            }
+
+            if (mission.completion_badge_id) {
+              const { error: badgeError } = await admin
+                .from("challenge_user_badges")
+                .upsert({
+                  user_id: user.id,
+                  badge_id: mission.completion_badge_id,
+                  earned_at: completedAt,
+                });
+
+              if (!badgeError) badgeAwarded = true;
+            }
+          }
+        } else {
+          await admin
+            .from("challenge_mission_progress")
+            .upsert({
+              user_id: user.id,
+              mission_id: mission.id,
+              status: "in_progress",
+              completed_challenges: completedChallenges,
+              total_challenges: totalChallenges,
+              xp_earned: 0,
+              started_at: existingProgress?.started_at ?? completedAt,
+              updated_at: completedAt,
+            });
+        }
+      }
+    }
+
+    return NextResponse.json(
+      {
+        action: "submitted",
+        correct: isCorrect,
+        timed_out: timedOut,
+        score_percent: isCorrect ? 100 : 0,
+        xp_earned: xpEarned,
+        xp_breakdown: {
+          base: isCorrect && !alreadyEarnedXp ? challenge.base_xp + challenge.bonus_xp : 0,
+          first_challenge_bonus: firstChallengeBonus,
+          correct_streak_bonus: streakBonus,
+          mission_completion_bonus: missionCompletionXp,
+        },
+        already_earned_xp: alreadyEarnedXp,
+        explanation: challenge.explanation,
+        current_level: levelForXp(totalXp + missionCompletionXp),
+        current_streak: nextStreak,
+        mission_completed: missionCompleted,
+        mission_completion_xp: missionCompletionXp,
+        badge_awarded: badgeAwarded,
+      },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
+  } catch (error) {
+    console.error("Challenge POST failed:", error);
+    return jsonError("Unable to process this challenge.", 500);
+  }
+}
