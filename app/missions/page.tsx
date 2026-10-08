@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Award, ShieldAlert, Target, Zap } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import styles from "./missions.module.css";
@@ -10,7 +10,7 @@ type Campaign = { id: string; slug: string; title: string; subtitle: string | nu
 type Mission = { id: string; campaign_id: string; slug: string; mission_number: number; title: string; briefing: string | null; difficulty: string; challenge_count: number; completion_xp: number };
 
 export default function MissionsIndex() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [missions, setMissions] = useState<Mission[]>([]);
   const [loading, setLoading] = useState(true);
