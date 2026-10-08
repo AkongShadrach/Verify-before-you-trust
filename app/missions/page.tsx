@@ -9,7 +9,7 @@ import styles from "./missions.module.css";
 type Campaign = { id: string; slug: string; title: string; subtitle: string | null; description: string | null; difficulty: string; completion_xp: number; cover_icon: string };
 type Mission = { id: string; campaign_id: string; slug: string; mission_number: number; title: string; briefing: string | null; difficulty: string; challenge_count: number; completion_xp: number };
 type MissionStatus = "locked" | "available" | "in_progress" | "completed";
-type MissionProgress = { mission_id: string; status: MissionStatus; completed_challenges: number; total_challenges: number };
+type MissionProgress = { mission_id: string; status: MissionStatus; completed_challenges: number; total_challenges: number; xp_earned: number };
 
 export default function MissionsIndex() {
   const supabase = useMemo(() => createClient(), []);
@@ -33,7 +33,7 @@ export default function MissionsIndex() {
       if (user) {
         const { data: progressData } = await supabase
           .from("challenge_mission_progress")
-          .select("mission_id,status,completed_challenges,total_challenges")
+          .select("mission_id,status,completed_challenges,total_challenges,xp_earned")
           .eq("user_id", user.id);
         setProgress((progressData ?? []) as MissionProgress[]);
       }
