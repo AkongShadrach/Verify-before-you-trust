@@ -368,7 +368,7 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
     return (
       <main className={`${styles.shell} ${styles.completionShell}`}>
         <section className={styles.completionHero}>
-          <div className={styles.completionCelebration} aria-hidden="true">
+          {isSuccessful && <div className={styles.completionCelebration} aria-hidden="true">
             <span className={styles.completionOrbitOne} />
             <span className={styles.completionOrbitTwo} />
             <span className={styles.completionGlowOne} />
@@ -380,10 +380,10 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             <span className={styles.completionConfettiTwo} />
             <span className={styles.completionConfettiThree} />
             <span className={styles.completionConfettiFour} />
-          </div>
+          </div>}
           <div className={styles.completionHeroInner}>
             <div className={styles.completionBadge}>
-              <Trophy size={34} strokeWidth={2.2} />
+              {isSuccessful ? <Trophy size={34} strokeWidth={2.2} /> : <XCircle size={34} strokeWidth={2.2} />}
             </div>
             <div className={styles.completionEyebrow}>{isSuccessful ? "MISSION COMPLETE" : "MISSION RESULT"}</div>
             <h1>{isSuccessful ? "Mission accomplished." : "Mission finished."}</h1>
