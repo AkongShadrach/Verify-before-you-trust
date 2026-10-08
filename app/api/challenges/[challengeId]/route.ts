@@ -541,13 +541,13 @@ export async function POST(
             .map((item) => item.challenge_id)
         );
         const completedChallenges = completedUnique.size;
-        const totalChallenges = mission.challenge_count || missionChallengeIds.length;
+        const totalChallenges = missionChallengeIds.length || mission.challenge_count;
         const missionXpEarned = (completedMissionAttempts ?? [])
           .filter((item) => item.is_correct === true)
           .reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0);
         const missionIsComplete = completedChallenges >= totalChallenges;
         missionXpEarnedForResponse = missionXpEarned;
-        missionScoreForResponse = completedChallenges;
+        missionScoreForResponse = Math.min(completedChallenges, totalChallenges);
         missionTotalForResponse = totalChallenges;
         missionXpAvailableForResponse = mission.completion_xp;
 
