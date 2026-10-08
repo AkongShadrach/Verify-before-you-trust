@@ -69,6 +69,45 @@ async function getChallenge(admin: ReturnType<typeof createSupabaseAdminClient>,
   return data as Challenge | null;
 }
 
+async function isMissionUnlocked(
+  admin: ReturnType<typeof createSupabaseAdminClient>,
+  userId: string,
+  missionId: string | null,
+) {
+  if (!missionId) return true;
+
+  const { data: mission, error } = await admin
+    .from("challenge_missions")
+    .select("id,campaign_id,mission_number")
+    .eq("id", missionId)
+    .eq("active", true)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!mission || mission.mission_number <= 1) return true;
+
+  const { data: previousMission, error: previousMissionError } = await admin
+    .from("challenge_missions")
+    .select("id")
+    .eq("campaign_id", mission.campaign_id)
+    .eq("mission_number", mission.mission_number - 1)
+    .eq("active", true)
+    .maybeSingle();
+
+  if (previousMissionError) throw new Error(previousMissionError.message);
+  if (!previousMission) return false;
+
+  const { data: progress, error: progressError } = await admin
+    .from("challenge_mission_progress")
+    .select("status")
+    .eq("user_id", userId)
+    .eq("mission_id", previousMission.id)
+    .maybeSingle();
+
+  if (progressError) throw new Error(progressError.message);
+  return progress?.status === "completed";
+}
+
 function publicChallenge(challenge: Challenge) {
   return {
     id: challenge.id,
@@ -135,6 +174,11 @@ export async function POST(
     if (!challenge) return jsonError("Challenge not found.", 404);
 
     if (body.action === "start") {
+      const missionUnlocked = await isMissionUnlocked(admin, user.id, challenge.mission_id);
+      if (!missionUnlocked) {
+        return jsonError("Complete the previous mission before starting this one.", 403);
+      }
+
       const { data: existing } = await admin
         .from("challenge_attempts")
         .select("id,status,started_at,completed_at")
