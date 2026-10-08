@@ -8,6 +8,9 @@ type Table<Row, Insert = Row, Update = Partial<Row>> = {
 };
 
 export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: "14.5";
+  };
   public: {
     Tables: {
       challenge_definitions: Table<{
