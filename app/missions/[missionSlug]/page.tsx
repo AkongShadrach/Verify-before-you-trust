@@ -215,19 +215,6 @@ export default function MissionPlayer({ params }: { params: Promise<{ missionSlu
             .maybeSingle();
           if (typeof stats?.level === "number") setSecurityLevel(stats.level);
 
-          const { data: progress } = await supabase
-            .from("challenge_mission_progress")
-            .select("status,completed_challenges,xp_earned")
-            .eq("user_id", user.id)
-            .eq("mission_id", missionRow.id)
-            .maybeSingle();
-          if (typeof progress?.xp_earned === "number") {
-            setMissionXpEarned(Math.max(0, Number(progress.xp_earned)));
-          }
-          if (progress?.status === "completed" && ids.size >= normalized.length) {
-            setMissionComplete(true);
-          }
-          setCompletedCount(ids.size);
         }
       } catch (loadError) {
         if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
