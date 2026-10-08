@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Award, BadgeCheck, Brain, CheckCircle2, ChevronRight, Flame, LockKeyhole, ShieldCheck, Target, TrendingUp, UserRound } from "lucide-react";
+import { Award, BadgeCheck, Brain, CheckCircle2, ChevronRight, Coins, Flame, Flag, LockKeyhole, ShieldCheck, Target, TrendingUp, UserRound } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 
 type Stats = { total_xp:number; total_attempts:number; correct_attempts:number; accuracy_percent:number; current_streak:number; best_streak:number; level:number };
@@ -103,6 +103,9 @@ export default function SecurityProfile() {
   },[]);
 
   const completedMissions=useMemo(()=>progress.filter(p=>p.status==="completed").length,[progress]);
+  const totalXp=stats?.total_xp??0;
+  const currentStreak=stats?.current_streak??0;
+  const missionAccuracy=stats?.accuracy_percent??0;
   const completedCampaigns=useMemo(()=>campaigns.filter(c=>{
     const cm=missions.filter(m=>m.campaign_id===c.id);
     return cm.length>0&&cm.every(m=>progress.find(p=>p.mission_id===m.id)?.status==="completed");
@@ -150,7 +153,7 @@ export default function SecurityProfile() {
           </div>
           <div className="level-panel">
             <div className="level-meta">
-              <div><span>LEVEL {level}</span><strong>{stats?.total_xp??0} XP</strong></div>
+              <div><span>LEVEL {level}</span><strong>{totalXp} XP</strong></div>
               <div className="level-target">{nextThreshold!==null?(Math.max(0,nextThreshold-(stats?.total_xp??0))+" XP to "+(levelNames[level+1]??"next level")):"Maximum level reached"}</div>
             </div>
             <div className="level-track"><span style={{width:levelProgress+"%"}}/></div>
@@ -182,7 +185,7 @@ export default function SecurityProfile() {
             </Link>
             <Link href="/missions" className="evidence-card">
               <span className="evidence-icon"><ShieldCheck size={20}/></span>
-              <div><small>MISSIONS</small><strong>{stats?.accuracy_percent??0}%</strong><span>{stats?.total_attempts??0} challenges attempted</span></div><ChevronRight size={18}/>
+              <div><small>MISSIONS</small><strong>{missionAccuracy}%</strong><span>{stats?.total_attempts??0} challenges attempted</span></div><ChevronRight size={18}/>
             </Link>
           </div>
         </section>
@@ -190,8 +193,8 @@ export default function SecurityProfile() {
         <section className="stats-grid">
           <div className="stat-card"><TrendingUp size={21}/><strong>{completedCampaigns}</strong><span>Campaigns completed</span></div>
           <div className="stat-card"><Target size={21}/><strong>{stats?.total_attempts??0}</strong><span>Challenges attempted</span></div>
-          <div className="stat-card"><CheckCircle2 size={21}/><strong>{stats?.accuracy_percent??0}%</strong><span>Mission accuracy</span></div>
-          <div className="stat-card"><Flame size={21}/><strong>{stats?.current_streak??0}</strong><span>Current streak</span></div>
+          <div className="stat-card"><CheckCircle2 size={21}/><strong>{missionAccuracy}%</strong><span>Mission accuracy</span></div>
+          <div className="stat-card"><Flame size={21}/><strong>{currentStreak}</strong><span>Current streak</span></div>
           <div className="stat-card"><Award size={21}/><strong>{badges.length}</strong><span>Achievements earned</span></div>
         </section>
 
@@ -229,7 +232,7 @@ export default function SecurityProfile() {
             <div className="layer-list">
               <Link href="/security-hub/assessment" className="layer-row assessment-layer"><span><span className="layer-icon"><Brain size={18}/></span><span className="layer-copy">Knowledge <small>Assessment</small></span></span><span className="layer-meter"><i style={{width:(assessment?.score??0)+"%"}}/></span><strong>{assessment?assessment.score+"%":"Start"}</strong><ChevronRight size={17}/></Link>
               <Link href="/security-hub/practical" className="layer-row practical-layer"><span><span className="layer-icon"><Target size={18}/></span><span className="layer-copy">Practical judgment <small>Simulation</small></span></span><span className="layer-meter"><i style={{width:(practical?.score??0)+"%"}}/></span><strong>{practical?practical.score+"%":"Start"}</strong><ChevronRight size={17}/></Link>
-              <Link href="/missions" className="layer-row mission-layer"><span><span className="layer-icon"><ShieldCheck size={18}/></span><span className="layer-copy">Decision making <small>Missions</small></span></span><span className="layer-meter"><i style={{width:(stats?.accuracy_percent??0)+"%"}}/></span><strong>{stats?.accuracy_percent??0}%</strong><ChevronRight size={17}/></Link>
+              <Link href="/missions" className="layer-row mission-layer"><span><span className="layer-icon"><ShieldCheck size={18}/></span><span className="layer-copy">Decision making <small>Missions</small></span></span><span className="layer-meter"><i style={{width:(stats?.accuracy_percent??0)+"%"}}/></span><strong>{missionAccuracy}%</strong><ChevronRight size={17}/></Link>
             </div>
           </div>
           <div className="card focus-card next-focus-card">
@@ -259,7 +262,7 @@ export default function SecurityProfile() {
 
         <section className="record-card">
           <div><div className="eyebrow">SECURITY RECORD</div><h2>A growing record of safer decisions.</h2><p>Your profile turns learning, practice and mission performance into a visible record of progress.</p></div>
-          <div className="record-grid"><div><span className="record-icon xp"><Award size={20}/></span><strong>{stats?.total_xp??0}</strong><span>Total XP</span></div><div><span className="record-icon streak"><Flame size={20}/></span><strong>{stats?.current_streak??0}</strong><span>Current streak</span></div><div><span className="record-icon missions"><Flag size={20}/></span><strong>{completedMissions}</strong><span>Missions completed</span></div></div>
+          <div className="record-grid"><div><span className="record-icon xp"><Award size={20}/></span><strong>{stats?.total_xp??0}</strong><span>Total XP</span></div><div><span className="record-icon streak"><Flame size={20}/></span><strong>{currentStreak}</strong><span>Current streak</span></div><div><span className="record-icon missions"><Flag size={20}/></span><strong>{completedMissions}</strong><span>Missions completed</span></div></div>
         </section>
 
         <div className="profile-links"><Link href="/security-hub">← Security Hub</Link><Link href="/security-hub/assessment">Assessment Health</Link><Link href="/security-hub/practical">Practical Security Health</Link><Link href="/missions">Mission Center</Link></div>
@@ -331,6 +334,11 @@ export default function SecurityProfile() {
         .record-grid div>strong{align-self:end}.record-grid div>span:last-child{align-self:start}
         @media(max-width:850px){.two-column{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(3,1fr)}.evidence-grid{grid-template-columns:1fr}.readiness-main{grid-template-columns:150px 1fr}}
         @media(max-width:650px){.profile-hero-inner{padding:1.75rem 1rem 2.55rem}.profile-shell{padding:0 .9rem 1.5rem;margin-top:-1rem}.identity-row{align-items:flex-start;margin-top:.9rem}.profile-avatar{width:3.65rem;height:3.65rem;border-radius:1.1rem}.identity-copy h1{font-size:2.18rem;line-height:1.05}.identity-copy p{font-size:.88rem;line-height:1.5}.level-panel{padding:.95rem;border-radius:1rem}.level-meta{align-items:flex-start;flex-direction:column;gap:.35rem}.level-target{text-align:left;font-size:.76rem}.readiness-card{padding:1.05rem}.section-heading{align-items:flex-start}.section-heading h2{font-size:1.55rem;line-height:1.1}.readiness-pill{margin-top:.15rem}.readiness-main{grid-template-columns:1fr;gap:.85rem;padding:.75rem 0 1rem}.readiness-score{width:142px;height:142px;margin:.15rem auto .25rem}.readiness-score strong{font-size:3.45rem}.readiness-copy p{font-size:.84rem}.evidence-grid{gap:.65rem}.evidence-card{grid-template-columns:3.15rem 1fr auto;padding:.85rem}.evidence-icon{width:3.15rem;height:3.15rem;min-width:3.15rem}.evidence-card strong{font-size:1.15rem}.stats-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}.stat-card{min-height:88px;padding:.75rem;grid-template-columns:2.8rem 1fr}.stat-card svg{width:2.8rem;height:2.8rem;padding:.62rem}.stat-card strong{font-size:1.2rem}.journey-card{padding:1rem}.journey-header{flex-direction:column;gap:.45rem}.journey-xp{text-align:left;font-size:1.3rem}.journey-mission{grid-template-columns:2.25rem 1fr auto;padding:.72rem}.mission-dot{width:2.25rem;height:2.25rem}.journey-mission strong{font-size:.84rem}.journey-mission small{font-size:.65rem}.two-column{grid-template-columns:1fr}.focus-card{padding:1.05rem}.badge-grid{grid-template-columns:1fr}.record-card{grid-template-columns:1fr;padding:1.15rem}.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.record-grid div{min-width:0;padding:.65rem .35rem}.record-grid strong{font-size:1.08rem}.record-grid div{grid-template-columns:auto 1fr}.layer-row{grid-template-columns:1fr auto auto}.layer-meter{display:none!important}.profile-links{gap:.65rem 1rem}}
+      
+        .layer-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(90px,.8fr) auto auto;gap:.75rem;align-items:center}
+        .layer-row>span:first-child{min-width:0}.layer-row>span:first-child>span{display:flex;align-items:baseline;gap:.25rem;flex-wrap:wrap}.layer-row small{font-size:.62rem;color:#7fa0ae;font-weight:750}.layer-meter{height:.46rem;border-radius:999px;background:rgba(137,185,203,.16);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}.layer-meter i{display:block;height:100%;border-radius:inherit;background:#55d9ff;box-shadow:0 0 10px rgba(85,217,255,.22)}.practical-layer .layer-meter i{background:#b38cff;box-shadow:0 0 10px rgba(179,140,255,.22)}.mission-layer .layer-meter i{background:#3ce5b2;box-shadow:0 0 10px rgba(60,229,178,.22)}
+        .record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;position:relative;z-index:1}.record-grid .record-stat{min-width:0;padding:.78rem;border:1px solid rgba(116,213,240,.18);border-radius:.8rem;background:rgba(255,255,255,.055);display:flex;align-items:center;gap:.65rem;text-align:left;backdrop-filter:blur(8px)}.record-icon{width:2.35rem;height:2.35rem;flex:0 0 auto;display:grid;place-items:center;border-radius:.7rem;border:1px solid rgba(244,189,37,.28);background:rgba(244,189,37,.1);color:#ffd45d}.streak-record .record-icon{color:#ff9148;border-color:rgba(255,126,58,.3);background:rgba(255,108,38,.1)}.mission-record .record-icon{color:#64d8ff;border-color:rgba(72,204,255,.3);background:rgba(39,183,238,.1)}.record-stat>div strong,.record-stat>div span{display:block}.record-stat>div strong{font-size:1.18rem;color:#fff}.record-stat>div span{font-size:.62rem;color:#aac2cc;margin-top:.12rem}
+        @media(max-width:650px){.layer-row{grid-template-columns:minmax(0,1fr) auto auto}.layer-meter{grid-column:1/-1;width:100%}.layer-row>span:first-child>span{display:block}.layer-row small{display:block;margin-top:.1rem}.record-grid .record-stat{padding:.62rem .48rem;gap:.42rem}.record-icon{width:2rem;height:2rem}.record-icon svg{width:16px;height:16px}.record-stat>div strong{font-size:1rem}.record-stat>div span{font-size:.56rem}}
       `}</style>
     </main>
   );
