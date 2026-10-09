@@ -558,7 +558,7 @@ export default function PracticalSecurityHealth() {
           {learningModule ? <Link className="button primary" href={`/learn/${learningModule.slug}`}>Return to learning module →</Link> : null}
           <Link className="button secondary" href="/security-hub">Back to Security Hub</Link>
         </div>
-        <p style={{ textAlign: "center", fontWeight: 800, marginTop: "1.5rem" }}>VERIFY BEFORE YOU TRUST.</p>
+        <p style={{ textAlign: "center", fontWeight: 800, marginTop: "1.5rem", color: "#ffffff" }}>VERIFY BEFORE YOU TRUST.</p>
       <style>{`
         .practical-health-experience{
           min-height:100vh;
