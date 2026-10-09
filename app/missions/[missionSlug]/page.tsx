@@ -509,13 +509,13 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
 
           <div className={styles.completionMessage}>
             <span className={styles.completionMessageEyebrow}>{isSuccessful ? "KEEP THE HABIT" : "LEARN FROM THE MISS"}</span>
-            <h2>{isSuccessful ? "Familiar does not mean trusted." : "A wrong decision is still useful data."}</h2>
+            <h2>{isSuccessful ? "Familiarity is not proof of authenticity." : "A wrong decision is still useful data."}</h2>
             <p>{isSuccessful ? "Keep verifying when a familiar person, brand or account asks you to act. Attackers often borrow trust before they ask for money, codes, information or access." : "This run is finished, but you can retry from the challenge where you made the wrong decision. Your previous correct challenges stay counted, and a new correct decision will be saved to your mission progress."}</p>
           </div>
 
           <div className={styles.completionActions}>
-            <Link className={styles.primaryAction} href="/missions">Mission Center</Link>
-            {isSuccessful && nextMissionSlug ? <Link className={styles.secondaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.secondaryAction} type="button" onClick={() => { const retryChallenge = challenges.find((challenge) => !completedChallengeIds.has(challenge.id)) ?? currentChallenge; router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(retryChallenge?.id ?? "")}&run=${Date.now()}`); }}>Retry Mission <span>↻</span></button> : <Link className={styles.secondaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.primaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.primaryAction} type="button" onClick={() => { const retryChallenge = challenges.find((challenge) => !completedChallengeIds.has(challenge.id)) ?? currentChallenge; router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(retryChallenge?.id ?? "")}&run=${Date.now()}`); }}>Retry Mission <span>↻</span></button> : <Link className={styles.primaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            <Link className={styles.secondaryAction} href="/missions">Mission Center</Link>
           </div>
         </section>
       </main>
