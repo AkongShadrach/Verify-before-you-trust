@@ -599,6 +599,19 @@ export default function PracticalSecurityHealth() {
         }
         .practical-health-experience .card p,
         .practical-health-experience .security-learning-context p{color:#c8dce4!important}
+        /* Keep the requested black text, but give list content a light surface for contrast. */
+        .practical-health-experience .card ul{
+          margin-left:0;
+          padding:.65rem .75rem .65rem 2rem;
+          border-radius:.75rem;
+          background:rgba(255,255,255,.92);
+          color:#111827!important;
+        }
+        .practical-health-experience .card ul li{
+          color:#111827!important;
+          line-height:1.55;
+          overflow-wrap:anywhere;
+        }
         .practical-health-experience .card small,
         .practical-health-experience .security-learning-context small{color:#a9c8d1!important}
         .practical-health-experience .card strong{color:#46eab6!important}
