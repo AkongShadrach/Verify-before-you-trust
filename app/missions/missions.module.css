@@ -47,3 +47,12 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 .card{background:linear-gradient(145deg,rgba(8,58,82,.94),rgba(3,31,48,.92));border:1px solid rgba(116,220,246,.2);border-radius:22px;padding:30px;text-align:center;box-shadow:0 22px 55px rgba(0,0,0,.25);color:#f5fbfd}
 .campaignXP{color:#f7fbfc !important}.campaignXP svg{color:#f4c343 !important;stroke-width:2.3}.campaignXP strong{color:#f7fbfc !important;font-weight:900;text-shadow:0 1px 10px rgba(0,0,0,.18)}.campaignXP span{color:#c9dce3 !important;font-weight:900}.campaignLocked .campaignXP,.campaignLocked .campaignXP strong{color:#edf5f7 !important}.campaignLocked .campaignXP span{color:#bfd3da !important}
 @media(max-width:700px){.hero{padding:45px 18px 40px}.hero h1{font-size:clamp(2.6rem,12vw,4rem)}.content{padding:20px 16px}.intro{grid-template-columns:1fr;gap:12px}.intro>div,.rule{padding:21px;border-radius:20px}.campaign{padding:14px;border-radius:21px}.campaignHeader{grid-template-columns:50px 1fr;gap:12px}.campaignNumber{width:50px;height:50px;border-radius:15px}.campaignTitle h2{font-size:1.45rem}.campaignTitle p{font-size:.84rem}.campaignXP{grid-column:2;justify-self:start;margin-top:-2px}.campaignProgress>div:first-child{align-items:flex-start;flex-direction:column}.mission{grid-template-columns:48px 1fr;gap:11px;padding:12px}.mission .arrow{display:none}.number{width:48px;height:48px}.mission h3{font-size:1rem}.mission p{font-size:.76rem}.mission .meta{display:flex}.mission .meta span{font-size:.6rem}.meta span{font-size:.66rem}}
+
+.heroActions{margin-top:24px;display:flex;align-items:center}
+.startGame{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid rgba(70,234,182,.5);border-radius:16px;background:linear-gradient(135deg,rgba(70,234,182,.18),rgba(5,73,83,.7));color:#f7ffff;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.startGame:hover{transform:translateY(-2px);border-color:#46eab6;background:linear-gradient(135deg,rgba(70,234,182,.25),rgba(5,73,83,.8))}
+.startGame>span{display:flex;flex-direction:column;gap:2px;line-height:1.1}
+.startGame strong{font-size:.82rem;letter-spacing:.08em;color:#46eab6}
+.startGame small{font-size:.7rem;color:#c5dce3;font-weight:700}
+.startGame svg:first-child{color:#46eab6}
+@media(max-width:600px){.heroActions{margin-top:20px}.startGame{width:100%;justify-content:space-between;padding:13px 15px}.startGame strong{font-size:.78rem}}
