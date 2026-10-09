@@ -46,13 +46,44 @@ export default function MissionsIndex() {
     void load();
   }, [supabase]);
 
-  const firstMission = useMemo(() => {
-    const firstCampaign = campaigns[0];
-    if (!firstCampaign) return null;
-    return missions
-      .filter((mission) => mission.campaign_id === firstCampaign.id)
-      .sort((a, b) => a.mission_number - b.mission_number)[0] ?? null;
-  }, [campaigns, missions]);
+  const continueTarget = useMemo(() => {
+    for (const [campaignIndex, campaign] of campaigns.entries()) {
+      const campaignMissions = missions
+        .filter((mission) => mission.campaign_id === campaign.id)
+        .sort((a, b) => a.mission_number - b.mission_number);
+      if (!campaignMissions.length) continue;
+
+      const allPreviousCampaignsComplete = campaigns.slice(0, campaignIndex).every((previousCampaign) => {
+        const previousMissions = missions.filter((mission) => mission.campaign_id === previousCampaign.id);
+        return previousMissions.length > 0 && previousMissions.every((mission) =>
+          progress.find((item) => item.mission_id === mission.id)?.status === "completed"
+        );
+      });
+      if (!allPreviousCampaignsComplete) break;
+
+      const nextMission = campaignMissions.find((mission) =>
+        progress.find((item) => item.mission_id === mission.id)?.status !== "completed"
+      );
+      if (nextMission) {
+        const saved = progress.find((item) => item.mission_id === nextMission.id);
+        const hasStarted = progress.some((item) => item.status === "in_progress" || item.status === "completed");
+        return {
+          mission: nextMission,
+          campaign,
+          campaignNumber: campaignIndex + 1,
+          label: !hasStarted
+            ? "START GAME"
+            : campaignIndex > 0 && nextMission.mission_number === campaignMissions[0].mission_number
+              ? `CONTINUE TO CAMPAIGN ${campaignIndex + 1}`
+              : `CONTINUE MISSION ${nextMission.mission_number}`,
+          detail: `Campaign ${campaignIndex + 1} · Mission ${nextMission.mission_number}`,
+          hasStarted,
+          inProgress: saved?.status === "in_progress",
+        };
+      }
+    }
+    return null;
+  }, [campaigns, missions, progress]);
 
   const campaignStates = useMemo(() => campaigns.map((campaign, index) => {
     const campaignMissions = missions.filter((mission) => mission.campaign_id === campaign.id);
@@ -75,8 +106,10 @@ export default function MissionsIndex() {
         <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Journey</h1>
         <p>Progress through campaigns that turn cybersecurity knowledge into decisions you can make under pressure.</p>
         <div className={styles.meta}><span><Target size={15}/> {campaigns.length} campaigns</span><span><Zap size={15}/> {missions.length} missions</span><span><Award size={15}/> {campaigns.reduce((sum,c)=>sum+c.completion_xp,0).toLocaleString()} campaign XP</span></div>
-        {firstMission && <div className={styles.heroActions}>
-          <Link href={`/missions/${firstMission.slug}`} className={styles.startGame}><Gamepad2 size={21} aria-hidden="true"/><span><strong>START GAME</strong><small>Campaign 1 · Mission 1</small></span><ArrowRight size={21} aria-hidden="true"/></Link>
+        {continueTarget ? <div className={styles.heroActions}>
+          <Link href={`/missions/${continueTarget.mission.slug}`} className={styles.startGame}><Gamepad2 size={21} aria-hidden="true"/><span><strong>{continueTarget.label}</strong><small>{continueTarget.detail}{continueTarget.inProgress ? " · In progress" : ""}</small></span><ArrowRight size={21} aria-hidden="true"/></Link>
+        </div> : <div className={styles.heroActions}>
+          <Link href="/security-hub/profile" className={styles.startGame}><CheckCircle2 size={21} aria-hidden="true"/><span><strong>VIEW COMPLETED JOURNEY</strong><small>All available campaigns completed</small></span><ArrowRight size={21} aria-hidden="true"/></Link>
         </div>}
       </div></section>
       <section className={styles.content}>
