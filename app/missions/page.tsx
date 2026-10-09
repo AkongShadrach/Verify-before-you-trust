@@ -3,7 +3,7 @@
 import Link from "next/link";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Award, CheckCircle2, LockKeyhole, ShieldAlert, Target, Zap } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Gamepad2, LockKeyhole, ShieldAlert, Target, Zap } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import styles from "./missions.module.css";
 
@@ -46,6 +46,14 @@ export default function MissionsIndex() {
     void load();
   }, [supabase]);
 
+  const firstMission = useMemo(() => {
+    const firstCampaign = campaigns[0];
+    if (!firstCampaign) return null;
+    return missions
+      .filter((mission) => mission.campaign_id === firstCampaign.id)
+      .sort((a, b) => a.mission_number - b.mission_number)[0] ?? null;
+  }, [campaigns, missions]);
+
   const campaignStates = useMemo(() => campaigns.map((campaign, index) => {
     const campaignMissions = missions.filter((mission) => mission.campaign_id === campaign.id);
     const completed = campaignMissions.filter((mission) => progress.find((item) => item.mission_id === mission.id)?.status === "completed").length;
@@ -67,6 +75,9 @@ export default function MissionsIndex() {
         <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Journey</h1>
         <p>Progress through campaigns that turn cybersecurity knowledge into decisions you can make under pressure.</p>
         <div className={styles.meta}><span><Target size={15}/> {campaigns.length} campaigns</span><span><Zap size={15}/> {missions.length} missions</span><span><Award size={15}/> {campaigns.reduce((sum,c)=>sum+c.completion_xp,0).toLocaleString()} campaign XP</span></div>
+        {firstMission && <div className={styles.heroActions}>
+          <Link href={`/missions/${firstMission.slug}`} className={styles.startGame}><Gamepad2 size={21} aria-hidden="true"/><span><strong>START GAME</strong><small>Campaign 1 · Mission 1</small></span><ArrowRight size={21} aria-hidden="true"/></Link>
+        </div>}
       </div></section>
       <section className={styles.content}>
         <div className={styles.intro}><div><div className={styles.label}>MISSION PROTOCOL</div><h2>One campaign at a time. One decision at a time.</h2><p>{signedIn?"Complete every mission in a campaign to unlock the next campaign. Your decisions, XP and achievements stay with your Security Profile.":"Sign in to save progress. Campaigns unlock in order, with each mission testing a different part of your security judgment."}</p></div>
