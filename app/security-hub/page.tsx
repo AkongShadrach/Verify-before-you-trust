@@ -490,6 +490,7 @@ export default function SecurityHub() {
       </div>
       <style>{`
 
+        .security-hub-page-shell .security-hub-motto{color:#ffffff!important}
         .security-hub-page-shell{
           min-height:100vh;
           background:
