@@ -35,6 +35,8 @@ type Mission = {
 
 type Campaign = {
   id: string;
+  slug?: string;
+  sort_order?: number;
   title: string;
   subtitle: string | null;
   description: string | null;
@@ -119,6 +121,7 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
   const [completedCount, setCompletedCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
   const [nextMissionSlug, setNextMissionSlug] = useState<string | null>(null);
+  const [nextActionLabel, setNextActionLabel] = useState("Continue Playing");
   const [securityLevel, setSecurityLevel] = useState<number | null>(null);
   const [missionSlug, setMissionSlug] = useState("");
 
@@ -155,7 +158,7 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
         const [{ data: campaignData, error: campaignError }, { data: challengeData, error: challengeError }, { data: nextMission }] = await Promise.all([
           supabase
             .from("challenge_campaigns")
-            .select("id,title,subtitle,description")
+            .select("id,slug,title,subtitle,description,sort_order")
             .eq("id", missionRow.campaign_id)
             .eq("active", true)
             .maybeSingle(),
@@ -182,7 +185,32 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
         );
         setCampaign(campaignData as Campaign);
         setChallenges(normalized);
-        setNextMissionSlug((nextMission as { slug?: string } | null)?.slug ?? null);
+        let nextSlug = (nextMission as { slug?: string } | null)?.slug ?? null;
+        let nextLabel = "Continue Playing";
+        if (!nextSlug && typeof (campaignData as Campaign).sort_order === "number") {
+          const { data: nextCampaign } = await supabase
+            .from("challenge_campaigns")
+            .select("id,title,sort_order")
+            .eq("active", true)
+            .gt("sort_order", (campaignData as Campaign).sort_order as number)
+            .order("sort_order", { ascending: true })
+            .limit(1)
+            .maybeSingle();
+          if (nextCampaign) {
+            const { data: firstNextMission } = await supabase
+              .from("challenge_missions")
+              .select("slug")
+              .eq("campaign_id", nextCampaign.id)
+              .eq("active", true)
+              .order("mission_number", { ascending: true })
+              .limit(1)
+              .maybeSingle();
+            nextSlug = (firstNextMission as { slug?: string } | null)?.slug ?? null;
+            if (nextSlug) nextLabel = `Continue to ${nextCampaign.title}`;
+          }
+        }
+        setNextMissionSlug(nextSlug);
+        setNextActionLabel(nextLabel);
 
         if (user) {
           const { data: attempts, error: attemptsError } = await supabase
@@ -514,7 +542,8 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
           </div>
 
           <div className={styles.completionActions}>
-            {isSuccessful && nextMissionSlug ? <Link className={styles.primaryAction} href={`/missions/${nextMissionSlug}`}>Next Mission <span>→</span></Link> : !isSuccessful ? <button className={styles.primaryAction} type="button" onClick={() => { const retryChallenge = challenges.find((challenge) => !completedChallengeIds.has(challenge.id)) ?? currentChallenge; router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(retryChallenge?.id ?? "")}&run=${Date.now()}`); }}>Retry Mission <span>↻</span></button> : <Link className={styles.primaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            {isSuccessful && nextMissionSlug ? <Link className={styles.primaryAction} href={`/missions/${nextMissionSlug}`}>{nextActionLabel} <span>→</span></Link> : !isSuccessful ? <button className={styles.primaryAction} type="button" onClick={() => { const retryChallenge = challenges.find((challenge) => !completedChallengeIds.has(challenge.id)) ?? currentChallenge; router.push(`/missions/${missionSlug}?retry=1&challenge=${encodeURIComponent(retryChallenge?.id ?? "")}&run=${Date.now()}`); }}>Retry Mission <span>↻</span></button> : <Link className={styles.primaryAction} href="/security-hub">Open Security Hub <span>→</span></Link>}
+            <Link className={styles.secondaryAction} href="/security-hub">Security Hub</Link>
             <Link className={styles.secondaryAction} href="/missions">Mission Center</Link>
           </div>
         </section>
