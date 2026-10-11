@@ -82,19 +82,6 @@ export default function InteractiveExperiencePage() {
       try {
         const requestedMissionSlug = new URLSearchParams(window.location.search).get("mission") || "the-friendly-stranger";
         const isUrgencyMission = requestedMissionSlug === "the-urgency-game";
-        const introLines = isUrgencyMission
-          ? [
-              "A message arrives with an offer that expires today.",
-              "The sender wants you to act before you have time to think.",
-              "A deadline, a payment request, and fear of missing out begin to stack up.",
-              "Your mission: slow the pressure down and verify before you act.",
-            ]
-          : [
-              "A familiar WhatsApp contact suddenly asks for urgent help.",
-              "The profile looks right, but the person may not be who they claim.",
-              "Money, a new number, and pressure to act make the situation riskier.",
-              "Your mission: verify independently before trust turns into a mistake.",
-            ];
         setMissionSlug(requestedMissionSlug);
         const [{ data: authData }, { data: missionData, error: missionError }] = await Promise.all([
           supabase.auth.getUser(),
@@ -177,6 +164,19 @@ export default function InteractiveExperiencePage() {
   const missionTakeaway = urgencyMission
     ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
     : "Slow down. Verify independently. Never let pressure choose for you.";
+  const introLines = urgencyMission
+    ? [
+        "A message arrives with an offer that expires today.",
+        "The sender wants you to act before you have time to think.",
+        "A deadline, a payment request, and fear of missing out begin to stack up.",
+        "Your mission: slow the pressure down and verify before you act.",
+      ]
+    : [
+        "A familiar WhatsApp contact suddenly asks for urgent help.",
+        "The profile looks right, but the person may not be who they claim.",
+        "Money, a new number, and pressure to act make the situation riskier.",
+        "Your mission: verify independently before trust turns into a mistake.",
+      ];
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
   const isLast = currentIndex === challenges.length - 1;
