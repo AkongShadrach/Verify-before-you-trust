@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, Eye, RotateCcw, CheckCircle2, XCircle, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, RotateCcw, CheckCircle2, XCircle, Trophy } from "lucide-react";
 import styles from "./experience.module.css";
 
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
