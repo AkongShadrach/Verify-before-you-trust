@@ -121,7 +121,8 @@ export default function InteractiveExperiencePage() {
             <div className={styles.photoScene}>
               <div className={`${styles.photoPanel} ${styles.scammerPanel}`}>
                 <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85)" }} role="img" aria-label="Masked, unverified contact representing a possible scammer" />
-                <span className={styles.maskHood} aria-hidden="true"><span /></span>
+                <span className={styles.maskHood} aria-hidden="true" />
+                <span className={styles.hackerLaptop} aria-hidden="true"><span /></span>
                 <span className={styles.characterLabel}>UNKNOWN CONTACT</span>
                 <span className={styles.scammerFlag}>UNVERIFIED</span>
               </div>
