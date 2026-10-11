@@ -7,20 +7,12 @@ import { createClient } from "@/lib/browser-client";
 import styles from "./experience.module.css";
 
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
-const MISSION_SLUG = "the-friendly-stranger";
-
 const gameAvatars = [
   { id: "alex", name: "Alex", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
   { id: "jordan", name: "Jordan", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
   { id: "sam", name: "Sam", style: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=500&h=650&q=85" },
 ];
 
-const introLines = [
-  "A familiar WhatsApp contact suddenly asks for urgent help.",
-  "The profile looks right, but the person may not be who they claim.",
-  "Money, a new number, and pressure to act make the situation riskier.",
-  "Your mission: verify independently before trust turns into a mistake.",
-];
 
 type Option = string | { label?: string; text?: string };
 type Challenge = {
@@ -65,6 +57,7 @@ export default function InteractiveExperiencePage() {
   const supabase = useMemo(() => createClient(), []);
   const [stage, setStage] = useState<"avatar" | "intro" | "decision" | "outcome" | "complete" | "signin">("avatar");
   const [avatarId, setAvatarId] = useState("alex");
+  const [missionSlug, setMissionSlug] = useState("the-friendly-stranger");
   const [lineIndex, setLineIndex] = useState(0);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [mission, setMission] = useState<Mission | null>(null);
@@ -87,17 +80,33 @@ export default function InteractiveExperiencePage() {
     let active = true;
     async function loadMission() {
       try {
+        const requestedMissionSlug = new URLSearchParams(window.location.search).get("mission") || "the-friendly-stranger";
+        const isUrgencyMission = requestedMissionSlug === "the-urgency-game";
+        const introLines = isUrgencyMission
+          ? [
+              "A message arrives with an offer that expires today.",
+              "The sender wants you to act before you have time to think.",
+              "A deadline, a payment request, and fear of missing out begin to stack up.",
+              "Your mission: slow the pressure down and verify before you act.",
+            ]
+          : [
+              "A familiar WhatsApp contact suddenly asks for urgent help.",
+              "The profile looks right, but the person may not be who they claim.",
+              "Money, a new number, and pressure to act make the situation riskier.",
+              "Your mission: verify independently before trust turns into a mistake.",
+            ];
+        setMissionSlug(requestedMissionSlug);
         const [{ data: authData }, { data: missionData, error: missionError }] = await Promise.all([
           supabase.auth.getUser(),
           supabase.from("challenge_missions")
             .select("id,title,mission_number,challenge_count,completion_xp")
-            .eq("slug", MISSION_SLUG).eq("active", true).maybeSingle(),
+            .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
         ]);
         if (!active) return;
         const user = authData.user ?? null;
         setSignedIn(Boolean(user));
         if (missionError) throw new Error(missionError.message);
-        if (!missionData) throw new Error("Mission 1 is not available right now.");
+        if (!missionData) throw new Error("This mission is not available right now.");
         const missionRow = missionData as Mission;
         setMission(missionRow);
 
@@ -108,7 +117,7 @@ export default function InteractiveExperiencePage() {
         const normalized = ((challengeData ?? []) as Challenge[]).filter(
           (item) => Array.isArray(item.options) && item.options.length > 0,
         );
-        if (!normalized.length) throw new Error("Mission 1 has no active challenges.");
+        if (!normalized.length) throw new Error("This mission has no active challenges.");
         if (!active) return;
         setChallenges(normalized);
 
@@ -159,6 +168,15 @@ export default function InteractiveExperiencePage() {
   }, [stage, lineIndex]);
 
   const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
+  const urgencyMission = missionSlug === "the-urgency-game";
+  const missionLabel = urgencyMission ? "THE URGENCY GAME" : "THE FRIENDLY STRANGER";
+  const missionNumberLabel = mission ? String(mission.mission_number).padStart(2, "0") : "01";
+  const introHeading = urgencyMission
+    ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
+    : (lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter.");
+  const missionTakeaway = urgencyMission
+    ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
+    : "Slow down. Verify independently. Never let pressure choose for you.";
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
   const isLast = currentIndex === challenges.length - 1;
@@ -321,7 +339,7 @@ export default function InteractiveExperiencePage() {
       <section className={styles.stage}>
         <div className={styles.sceneGlow} aria-hidden="true" />
         <div className={styles.sceneGrid} aria-hidden="true" />
-        <div className={styles.missionTag}><span className={styles.liveDot} /> CAMPAIGN 01 <b>MISSION 01</b></div>
+        <div className={styles.missionTag}><span className={styles.liveDot} /> CAMPAIGN 01 <b>MISSION {missionNumberLabel}</b></div>
 
         {error && !mission && <div className={styles.completeScene}><p className={styles.kicker}>MISSION UNAVAILABLE</p><h1>We could not load the mission.</h1><p className={styles.completeLead}>{error}</p><Link href="/missions" className={styles.primaryButton}>Return to Mission Center <ArrowRight size={18}/></Link></div>}
 
@@ -329,7 +347,7 @@ export default function InteractiveExperiencePage() {
           <div className={styles.avatarPicker}>
             <p className={styles.kicker}>YOUR IN-GAME IDENTITY</p>
             <h1>Choose the face that represents you.</h1>
-            <p className={styles.avatarIntro}>Choose your cyber identity before entering Mission 1. This character is separate from your account profile and stays on this device.</p>
+            <p className={styles.avatarIntro}>Choose your cyber identity before entering {missionLabel}. This character is separate from your account profile and stays on this device.</p>
             <div className={styles.avatarGrid}>
               {gameAvatars.map((avatar) => (
                 <button key={avatar.id} type="button" className={`${styles.avatarOption} ${avatarId === avatar.id ? styles.avatarOptionSelected : ""}`} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
@@ -357,15 +375,15 @@ export default function InteractiveExperiencePage() {
               <div className={styles.photoPanel}><div className={styles.personPhoto} style={{ backgroundImage: `url(${selectedAvatar.image})` }} role="img" aria-label={`Selected player avatar: ${selectedAvatar.name}`} /><span className={styles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span><span className={styles.playerIdentity}>{selectedAvatar.style}</span></div>
             </div>
             <div className={styles.storyText} aria-live="polite">
-              <p className={styles.kicker}>THE FRIENDLY STRANGER</p>
-              <h1>{lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter."}</h1>
+              <p className={styles.kicker}>{missionLabel}</p>
+              <h1>{introHeading}</h1>
               <p className={styles.storyLine}>{introLines[Math.min(lineIndex, introLines.length - 1)]}</p>
               <div className={styles.lineProgress} aria-label={`Introduction ${Math.min(lineIndex + 1, introLines.length)} of ${introLines.length}`}>{introLines.map((_, i) => <span key={i} className={i <= lineIndex ? styles.lineActive : ""} />)}</div>
             </div>
             <div className={styles.introActions}>
               <button className={styles.skipButton} onClick={() => setStage("avatar")}><RotateCcw size={15} /> Change identity</button>
               <button className={styles.skipButton} onClick={beginDecision}>Skip introduction <ArrowRight size={16} /></button>
-              {lineIndex >= introLines.length && <button className={styles.primaryButton} onClick={beginDecision}>Enter Mission 1 <ArrowRight size={18} /></button>}
+              {lineIndex >= 4 && <button className={styles.primaryButton} onClick={beginDecision}>Enter Mission {missionNumberLabel} <ArrowRight size={18} /></button>}
             </div>
           </div>
         )}
@@ -375,17 +393,17 @@ export default function InteractiveExperiencePage() {
             <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
             <h1>Sign in to enter Mission 1.</h1>
             <p className={styles.completeLead}>Your challenge answers, XP, streaks, and mission progress are saved to your account. Sign in first, then return to this story.</p>
-            <div className={styles.outcomeActions}><Link href="/login?next=%2Fmissions%2Fexperience" className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
+            <div className={styles.outcomeActions}><Link href={`/login?next=${encodeURIComponent(`/missions/experience?mission=${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
           </div>
         )}
 
         {mission && stage === "decision" && currentChallenge && (
           <div className={styles.decisionScene}>
-            <div className={styles.chapter}><span>MISSION 01 · THE FRIENDLY STRANGER</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
+            <div className={styles.chapter}><span>MISSION {missionNumberLabel} · {missionLabel}</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
             <div className={styles.missionProgress}><span style={{ width: `${((currentIndex + 1) / challenges.length) * 100}%` }} /></div>
             <div className={styles.messageCard}>
               <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049404913-2005c02245fa?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
-              <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Mission 1 · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>
+              <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Mission {missionNumberLabel} · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>
               <p>{currentChallenge.scenario_text}</p>
               <div className={styles.messageFooter}><span>Scenario loaded from Mission Center</span><span className={styles.typingDots}><i /><i /><i /></span></div>
             </div>
@@ -417,10 +435,10 @@ export default function InteractiveExperiencePage() {
           <div className={styles.completeScene}>
             <div className={styles.completeBadge}>{allCorrect ? <Trophy size={34}/> : <ShieldCheck size={34}/>}</div>
             <p className={styles.kicker}>{allCorrect ? "MISSION ACCOMPLISHED" : "MISSION RESULT"}</p>
-            <h1>{allCorrect ? "You completed The Friendly Stranger." : "Your run is complete. Keep learning."}</h1>
-            <p className={styles.completeLead}>{allCorrect ? "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat." : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
+            <h1>{allCorrect ? `You completed ${mission?.title ?? "the mission"}.` : "Your run is complete. Keep learning."}</h1>
+            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
-            <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>MISSION TAKEAWAY</span><p>Slow down. Verify independently. Never let pressure choose for you.</p></div>
+            <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>MISSION TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
             <div className={styles.outcomeActions}>
               {!allCorrect && <button className={styles.secondaryButton} onClick={retryMission}><RotateCcw size={16}/> Retry missed challenges</button>}
@@ -433,7 +451,7 @@ export default function InteractiveExperiencePage() {
           </div>
         )}
       </section>
-      <footer className={styles.footer}><span>TRAIN YOUR INSTINCTS. VERIFY BEFORE YOU TRUST.</span><span>MISSION 1 · PROGRESS SAVED TO YOUR ACCOUNT</span></footer>
+      <footer className={styles.footer}><span>TRAIN YOUR INSTINCTS. VERIFY BEFORE YOU TRUST.</span><span>MISSION {missionNumberLabel} · PROGRESS SAVED TO YOUR ACCOUNT</span></footer>
     </main>
   );
 }
