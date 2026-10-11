@@ -5,6 +5,14 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, Eye, RotateCcw } from "lucide-react";
 import styles from "./experience.module.css";
 
+const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
+
+const gameAvatars = [
+  { id: "alex", name: "Alex", style: "Calm strategist", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "jordan", name: "Jordan", style: "Sharp observer", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "sam", name: "Sam", style: "Bold problem-solver", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=500&h=650&q=85" },
+];
+
 const introLines = [
   "It starts with a message from someone who seems familiar.",
   "They know your name. Their profile looks convincing.",
@@ -34,10 +42,37 @@ const choices = [
 ];
 
 export default function InteractiveExperiencePage() {
-  const [stage, setStage] = useState<"intro" | "decision" | "outcome">("intro");
+  const [stage, setStage] = useState<"avatar" | "intro" | "decision" | "outcome">("avatar");
+  const [avatarId, setAvatarId] = useState<string>("alex");
   const [lineIndex, setLineIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [soundOn, setSoundOn] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedAvatar = window.localStorage.getItem(GAME_AVATAR_KEY);
+      if (savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) {
+        setAvatarId(savedAvatar);
+        setStage("intro");
+      }
+    } catch {
+      // The avatar picker still works for this session if storage is unavailable.
+    }
+  }, []);
+
+  const chooseAvatar = (id: string) => {
+    setAvatarId(id);
+    try {
+      window.localStorage.setItem(GAME_AVATAR_KEY, id);
+    } catch {
+      // Continue for this session if browser storage is unavailable.
+    }
+    setLineIndex(0);
+    setSelected(null);
+    setStage("intro");
+  };
+
+  const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
 
   useEffect(() => {
     if (stage !== "intro" || lineIndex >= introLines.length) return;
@@ -60,17 +95,39 @@ export default function InteractiveExperiencePage() {
         <div className={styles.sceneGlow} aria-hidden="true" />
         <div className={styles.sceneGrid} aria-hidden="true" />
         <div className={styles.missionTag}><span className={styles.liveDot} /> PILOT MISSION <b>01</b></div>
+        {stage === "avatar" && (
+          <div className={styles.avatarPicker}>
+            <p className={styles.kicker}>YOUR IN-GAME IDENTITY</p>
+            <h1>Choose the face that represents you.</h1>
+            <p className={styles.avatarIntro}>This is your character inside the cyber adventure, separate from your account profile photo. Your choice will stay consistent across missions on this device.</p>
+            <div className={styles.avatarGrid}>
+              {gameAvatars.map((avatar) => (
+                <button key={avatar.id} type="button" className={`${styles.avatarOption} ${avatarId === avatar.id ? styles.avatarOptionSelected : ""}`} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
+                  <span className={styles.avatarPortrait} style={{ backgroundImage: `url(${avatar.image})` }} />
+                  <span className={styles.avatarName}>{avatar.name}</span>
+                  <span className={styles.avatarStyle}>{avatar.style}</span>
+                  {avatarId === avatar.id && <span className={styles.avatarChosen}>SELECTED</span>}
+                </button>
+              ))}
+            </div>
+            <button type="button" className={styles.primaryButton} onClick={() => chooseAvatar(avatarId)}>Use this character <ArrowRight size={18} /></button>
+            <p className={styles.avatarNote}>You can change your game identity later. It does not change your account profile.</p>
+          </div>
+        )}
+
         {stage === "intro" && (
           <div className={styles.introScene}>
             <div className={styles.photoScene}>
-              <div className={styles.photoPanel}>
-                <div className={styles.personPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85)" }} role="img" aria-label="Photographic portrait representing an unfamiliar contact" />
+              <div className={`${styles.photoPanel} ${styles.scammerPanel}`}>
+                <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85)" }} role="img" aria-label="Masked, unverified contact representing a possible scammer" />
+                <span className={styles.maskHood} aria-hidden="true"><span /></span>
                 <span className={styles.characterLabel}>UNKNOWN CONTACT</span>
+                <span className={styles.scammerFlag}>UNVERIFIED</span>
               </div>
               <div className={styles.photoDivider} aria-hidden="true" />
               <div className={styles.photoPanel}>
-                <div className={styles.personPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85)" }} role="img" aria-label="Photographic portrait representing you in the scenario" />
-                <span className={styles.characterLabel}>YOU</span>
+                <div className={styles.personPhoto} style={{ backgroundImage: `url(${selectedAvatar.image})` }} role="img" aria-label={`Selected player avatar: ${selectedAvatar.name}`} />
+                <span className={styles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span>
               </div>
             </div>
             <div className={styles.storyText} aria-live="polite">
@@ -80,6 +137,7 @@ export default function InteractiveExperiencePage() {
               <div className={styles.lineProgress} aria-label={`Introduction ${Math.min(lineIndex + 1, introLines.length)} of ${introLines.length}`}>{introLines.map((_, i) => <span key={i} className={i <= lineIndex ? styles.lineActive : ""} />)}</div>
             </div>
             <div className={styles.introActions}>
+              <button className={styles.skipButton} onClick={() => setStage("avatar")}><RotateCcw size={15} /> Change game identity</button>
               <button className={styles.skipButton} onClick={beginDecision}>Skip introduction <ArrowRight size={16} /></button>
               {lineIndex >= introLines.length && <button className={styles.primaryButton} onClick={beginDecision}>Enter the scenario <ArrowRight size={18} /></button>}
             </div>
