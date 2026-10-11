@@ -75,6 +75,7 @@ export default function InteractiveExperiencePage() {
   const [correctIds, setCorrectIds] = useState<Set<string>>(new Set());
   const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
+  const [retryMode, setRetryMode] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -288,12 +289,20 @@ export default function InteractiveExperiencePage() {
       setStage("complete");
       return;
     }
-    if (isLast) {
+    if (isLast && !retryMode) {
       setStage("complete");
       return;
     }
 
-    const nextIndex = currentIndex + 1;
+    const nextIndex = retryMode
+      ? challenges.findIndex((item, index) => index > currentIndex && !correctIds.has(item.id))
+      : currentIndex + 1;
+
+    if (nextIndex < 0) {
+      setRetryMode(false);
+      setStage("complete");
+      return;
+    }
     const nextChallenge = challenges[nextIndex];
     if (!nextChallenge) {
       setStage("complete");
@@ -313,15 +322,23 @@ export default function InteractiveExperiencePage() {
     await startChallengeFor(nextChallenge);
   }
 
-  function retryMission() {
+  async function retryMission() {
     const firstUnpassed = challenges.findIndex((item) => !correctIds.has(item.id));
-    setCurrentIndex(firstUnpassed >= 0 ? firstUnpassed : 0);
+    if (firstUnpassed < 0) {
+      setStage("complete");
+      return;
+    }
+
+    setRetryMode(true);
+    setCurrentIndex(firstUnpassed);
     setAttemptId(null);
     setSelectedIndex(null);
     setOutcome(null);
     setLastResult(null);
     setError("");
     setStage("decision");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    await startChallengeFor(challenges[firstUnpassed]);
   }
 
   function restartStory() {
