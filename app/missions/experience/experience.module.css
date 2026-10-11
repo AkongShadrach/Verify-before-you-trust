@@ -45,3 +45,15 @@
 .avatarMotto{display:block;margin-top:9px;color:#b5d4ce;font-size:10px;line-height:1.5;font-style:italic}
 .playerIdentity{position:absolute;z-index:2;left:0;right:0;bottom:39px;text-align:center;color:#46eab6;font-size:8px;letter-spacing:.08em;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 @media(max-width:600px){.avatarMotto{font-size:9px}.playerIdentity{bottom:35px;font-size:7px}}
+
+/* Refined anonymous hood: a realistic shadowed silhouette rather than a cut-out face cover */
+.maskHood{left:50%;top:5%;width:82%;height:72%;border-radius:48% 48% 35% 35%;clip-path:none;background:linear-gradient(115deg,#202d33 0%,#080f14 36%,#020507 72%,#17242a 100%);box-shadow:0 5px 22px rgba(0,0,0,.42),inset 0 0 28px rgba(0,0,0,.95);overflow:hidden}
+.maskHood:before{left:12%;right:12%;top:35%;height:35%;border:0;border-radius:48% 48% 40% 40%;background:linear-gradient(180deg,#020609 0%,#000204 72%,#111c21 100%);box-shadow:inset 0 12px 18px rgba(0,0,0,.95)}
+.maskHood span{top:45%;left:25%;width:12%;height:2px;background:rgba(114,145,150,.5);box-shadow:0 0 5px rgba(114,145,150,.12)}
+.maskHood span:after{left:310%;width:100%;height:100%;background:rgba(114,145,150,.5);box-shadow:0 0 5px rgba(114,145,150,.12)}
+.photoPanel:last-child{flex:.82;max-width:260px}
+.photoPanel:first-child{flex:1;max-width:310px}
+.messageAvatar:after{left:4%;right:4%;top:4%;bottom:4%;border-radius:50%;background:linear-gradient(150deg,#1b272d 0%,#05090c 55%,#101a20 100%);border:1px solid rgba(139,177,181,.3);box-shadow:inset 0 0 12px rgba(0,0,0,.95)}
+.messageAvatar span{left:28%;right:28%;top:47%;height:2px;background:rgba(114,145,150,.55);box-shadow:none}
+.messageAvatar span:after{left:190%;background:rgba(114,145,150,.55);box-shadow:none}
+@media(max-width:600px){.maskHood{top:5%;width:84%;height:70%}.photoPanel:last-child{flex:.82;max-width:unset}.photoPanel:first-child{flex:1;max-width:unset}.playerIdentity{bottom:35px;font-size:7px}}
