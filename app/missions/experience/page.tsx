@@ -112,8 +112,9 @@ export default function InteractiveExperiencePage() {
         if (!active) return;
         setChallenges(normalized);
 
+        let savedAvatar: string | null = null;
         try {
-          const savedAvatar = window.localStorage.getItem(GAME_AVATAR_KEY);
+          savedAvatar = window.localStorage.getItem(GAME_AVATAR_KEY);
           if (savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) {
             setAvatarId(savedAvatar);
             setStage("intro");
