@@ -235,6 +235,7 @@ export default function InteractiveExperiencePage() {
       setOutcome(result);
       setLastResult(result);
       setSessionXp((value) => value + Math.max(0, result.xp_earned ?? 0));
+      setStage("outcome");
       setAnsweredIds((previous) => new Set(previous).add(currentChallenge.id));
       if (result.correct) setCorrectIds((previous) => new Set(previous).add(currentChallenge.id));
     } catch (submitError) {
