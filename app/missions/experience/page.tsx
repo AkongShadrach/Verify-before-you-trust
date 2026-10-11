@@ -148,7 +148,7 @@ export default function InteractiveExperiencePage() {
           <div className={styles.decisionScene}>
             <div className={styles.chapter}><span>INCOMING MESSAGE</span><span>01 / 03</span></div>
             <div className={styles.messageCard}>
-              <div className={styles.messageAvatar} role="img" aria-label="Profile photo for an unverified contact" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=85)" }} /><div className={styles.messageMeta}><strong>“Hey, it’s me”</strong><span>Unknown number · Just now</span></div><span className={styles.messageBadge}>UNVERIFIED</span>
+              <div className={styles.messageAvatar} role="img" aria-label="Masked profile avatar for an unverified contact" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=85)" }}><span aria-hidden="true" /></div><div className={styles.messageMeta}><strong>“Hey, it’s me”</strong><span>Unknown number · Just now</span></div><span className={styles.messageBadge}>UNVERIFIED</span>
               <p>Hi! I changed my number. I need a quick favour, please. Can you help me urgently? I’ll explain later.</p>
               <div className={styles.messageFooter}><span>Message received</span><span className={styles.typingDots}><i /><i /><i /></span></div>
             </div>
