@@ -69,3 +69,14 @@
 .scammerFlag{z-index:3;bottom:13%;left:50%;transform:translateX(-50%);background:rgba(14,19,22,.9);box-shadow:0 2px 8px rgba(0,0,0,.6)}
 .photoPanel:first-child:after{background:linear-gradient(180deg,rgba(3,17,23,.02) 5%,rgba(3,17,23,.04) 30%,rgba(3,17,23,.8) 100%)}
 @media(max-width:600px){.maskHood{top:6%;width:86%;height:62%}.hackerLaptop{left:8%;right:8%;bottom:21%;height:28%}.scammerFlag{bottom:13%;font-size:7px}}
+
+/* Final photographic treatment: use one complete stock photo, never a CSS face overlay */
+.scammerPanel .personPhoto{inset:0;background-size:cover;background-position:center 42%;filter:brightness(.88) saturate(.78);transform:none}
+.scammerPanel .maskHood,.scammerPanel .hackerLaptop{display:none!important}
+.scammerPanel:after{background:linear-gradient(180deg,rgba(3,17,23,.03) 0%,rgba(3,17,23,.02) 48%,rgba(3,17,23,.88) 100%)}
+.scammerFlag{bottom:48px}
+.messageAvatar{background-size:cover;background-position:center 35%;background-repeat:no-repeat}
+.messageAvatar:after,.messageAvatar span,.messageAvatar span:after{display:none!important}
+.photoPanel:last-child{flex:.78;max-width:245px}
+.photoPanel:first-child{flex:1;max-width:310px}
+@media(max-width:600px){.photoPanel:last-child{flex:.78;max-width:unset}.photoPanel:first-child{flex:1;max-width:unset}.scammerPanel .personPhoto{background-position:center 38%}.scammerFlag{bottom:43px}}
