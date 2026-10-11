@@ -15,3 +15,24 @@
 .messageBadge{color:#ffd08b;border-color:#a47743}
 .messageCard>p{color:#e0efeb}
 @media(max-width:600px){.photoScene{height:clamp(205px,58vw,270px);gap:10px}.photoPanel{border-radius:14px 14px 0 0}.photoPanel .characterLabel{font-size:8px;letter-spacing:.1em;bottom:13px}.photoDivider{display:none}.messageAvatar{width:40px;height:40px}}
+
+/* Persistent game-only identity picker */
+.avatarPicker{width:100%;max-width:850px;margin:0 auto;text-align:center;animation:fadeUp .45s ease both}
+.avatarPicker h1{margin:0 auto 14px;max-width:720px;color:#f0fffb;font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-.035em}
+.avatarIntro{max-width:650px;margin:0 auto 28px;color:#a9c7c4;font-size:14px;line-height:1.75}
+.avatarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 auto 25px}
+.avatarOption{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-width:0;padding:10px 10px 16px;border:1px solid #2b4d55;border-radius:16px;background:linear-gradient(150deg,rgba(19,58,65,.95),rgba(8,32,42,.95));color:#e9f8f5;text-align:center;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.avatarOption:hover{transform:translateY(-2px);border-color:#478d80}
+.avatarOptionSelected{border-color:#46eab6;box-shadow:0 0 0 1px rgba(70,234,182,.22),0 12px 35px rgba(0,0,0,.18)}
+.avatarPortrait{display:block;width:100%;height:clamp(155px,24vw,250px);border-radius:10px;background-size:cover;background-position:center 30%;background-color:#12313a;margin-bottom:13px}
+.avatarName{font-size:15px;font-weight:900}
+.avatarStyle{margin-top:5px;color:#9bbdb7;font-size:11px;line-height:1.4}
+.avatarChosen{margin-top:11px;color:#46eab6;font-size:9px;letter-spacing:.16em;font-weight:900}
+.avatarNote{margin:15px 0 0;color:#729b97;font-size:11px;line-height:1.6}
+.scammerPanel .personPhoto{filter:brightness(.52) saturate(.65)}
+.maskHood{position:absolute;z-index:1;left:50%;top:9%;width:76%;height:63%;transform:translateX(-50%);border-radius:48% 48% 32% 32%;background:linear-gradient(145deg,#101a20,#020608 70%);box-shadow:0 0 0 2px rgba(153,181,184,.18),inset 0 0 24px rgba(0,0,0,.9);clip-path:polygon(12% 0,88% 0,100% 24%,91% 57%,79% 83%,68% 100%,32% 100%,21% 83%,9% 57%,0 24%)}
+.maskHood:before{content:"";position:absolute;left:9%;right:9%;top:31%;height:24%;border-radius:50%;background:linear-gradient(180deg,#26343a,#030608);border:1px solid rgba(116,151,157,.22)}
+.maskHood span{position:absolute;z-index:2;top:39%;left:24%;width:16%;height:5%;border-radius:50%;background:#9bbdc0;box-shadow:0 0 8px rgba(155,189,192,.18)}
+.maskHood span:after{content:"";position:absolute;left:235%;top:0;width:100%;height:100%;border-radius:50%;background:#9bbdc0;box-shadow:0 0 8px rgba(155,189,192,.18)}
+.scammerFlag{position:absolute;z-index:2;left:50%;bottom:48px;transform:translateX(-50%);padding:5px 8px;border:1px solid rgba(243,191,124,.65);border-radius:5px;background:rgba(30,22,14,.78);color:#f3bf7c;font-size:8px;letter-spacing:.13em;font-weight:900}
+@media(max-width:600px){.avatarGrid{gap:8px;margin-bottom:20px}.avatarOption{padding:7px 7px 12px;border-radius:12px}.avatarPortrait{height:clamp(135px,43vw,190px);border-radius:8px;margin-bottom:10px}.avatarName{font-size:12px}.avatarStyle{font-size:9px}.avatarChosen{font-size:8px}.avatarIntro{font-size:13px;margin-bottom:21px}.maskHood{top:9%;width:82%;height:61%}.scammerFlag{bottom:41px;font-size:7px;padding:4px 6px}}
