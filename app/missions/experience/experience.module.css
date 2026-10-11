@@ -57,3 +57,15 @@
 .messageAvatar span{left:28%;right:28%;top:47%;height:2px;background:rgba(114,145,150,.55);box-shadow:none}
 .messageAvatar span:after{left:190%;background:rgba(114,145,150,.55);box-shadow:none}
 @media(max-width:600px){.maskHood{top:5%;width:84%;height:70%}.photoPanel:last-child{flex:.82;max-width:unset}.photoPanel:first-child{flex:1;max-width:unset}.playerIdentity{bottom:35px;font-size:7px}}
+
+/* Anonymous contact inspired by a realistic hooded person behind a laptop */
+.scammerPanel .personPhoto{filter:brightness(.28) saturate(.45);transform:scale(1.08)}
+.maskHood{left:50%;top:5%;width:83%;height:64%;border-radius:47% 47% 31% 31%;clip-path:none;background:linear-gradient(115deg,#303a42 0%,#141b21 30%,#05080b 68%,#242e35 100%);box-shadow:0 8px 22px rgba(0,0,0,.58),inset 0 -15px 24px rgba(0,0,0,.9);overflow:hidden}
+.maskHood:before{content:"";position:absolute;left:9%;right:9%;top:36%;height:47%;border-radius:48% 48% 35% 35%;background:radial-gradient(ellipse at 58% 25%,#11171b 0%,#030507 60%,#000 100%);border:1px solid rgba(91,108,117,.18);box-shadow:inset 0 0 25px #000}
+.maskHood span,.maskHood span:after{display:none}
+.hackerLaptop{position:absolute;z-index:2;left:13%;right:13%;bottom:22%;height:29%;border:1px solid #68747b;border-bottom:4px solid #20272c;border-radius:8px 8px 2px 2px;background:linear-gradient(145deg,#353a40,#171b20 65%,#242a30);box-shadow:0 -4px 15px rgba(0,0,0,.35),0 8px 12px rgba(0,0,0,.3)}
+.hackerLaptop:after{content:"";position:absolute;left:-3%;right:-3%;bottom:-8px;height:8px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#4c555b,#111518);border:1px solid #3a4247}
+.hackerLaptop span{position:absolute;top:8px;left:50%;width:4px;height:4px;border-radius:50%;background:#65737a;transform:translateX(-50%)}
+.scammerFlag{z-index:3;bottom:13%;left:50%;transform:translateX(-50%);background:rgba(14,19,22,.9);box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.photoPanel:first-child:after{background:linear-gradient(180deg,rgba(3,17,23,.02) 5%,rgba(3,17,23,.04) 30%,rgba(3,17,23,.8) 100%)}
+@media(max-width:600px){.maskHood{top:6%;width:86%;height:62%}.hackerLaptop{left:8%;right:8%;bottom:21%;height:28%}.scammerFlag{bottom:13%;font-size:7px}}
