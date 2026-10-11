@@ -62,10 +62,16 @@ export default function InteractiveExperiencePage() {
         <div className={styles.missionTag}><span className={styles.liveDot} /> PILOT MISSION <b>01</b></div>
         {stage === "intro" && (
           <div className={styles.introScene}>
-            <div className={styles.characters} aria-hidden="true">
-              <div className={styles.stranger}><div className={styles.strangerHead} /><div className={styles.strangerBody}><span className={styles.phone} /></div><span className={styles.characterLabel}>UNKNOWN CONTACT</span></div>
-              <div className={styles.sceneDivider} />
-              <div className={styles.target}><div className={styles.targetHead} /><div className={styles.targetBody}><span className={styles.targetPhone}><span /></span></div><span className={styles.characterLabel}>YOU</span></div>
+            <div className={styles.photoScene}>
+              <div className={styles.photoPanel}>
+                <div className={styles.personPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85)" }} role="img" aria-label="Photographic portrait representing an unfamiliar contact" />
+                <span className={styles.characterLabel}>UNKNOWN CONTACT</span>
+              </div>
+              <div className={styles.photoDivider} aria-hidden="true" />
+              <div className={styles.photoPanel}>
+                <div className={styles.personPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85)" }} role="img" aria-label="Photographic portrait representing you in the scenario" />
+                <span className={styles.characterLabel}>YOU</span>
+              </div>
             </div>
             <div className={styles.storyText} aria-live="polite">
               <p className={styles.kicker}>THE UNFAMILIAR FRIEND</p>
@@ -84,7 +90,7 @@ export default function InteractiveExperiencePage() {
           <div className={styles.decisionScene}>
             <div className={styles.chapter}><span>INCOMING MESSAGE</span><span>01 / 03</span></div>
             <div className={styles.messageCard}>
-              <div className={styles.messageAvatar}>?</div><div className={styles.messageMeta}><strong>“Hey, it’s me”</strong><span>Unknown number · Just now</span></div><span className={styles.messageBadge}>UNVERIFIED</span>
+              <div className={styles.messageAvatar} role="img" aria-label="Profile photo for an unverified contact" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=85)" }} /><div className={styles.messageMeta}><strong>“Hey, it’s me”</strong><span>Unknown number · Just now</span></div><span className={styles.messageBadge}>UNVERIFIED</span>
               <p>Hi! I changed my number. I need a quick favour, please. Can you help me urgently? I’ll explain later.</p>
               <div className={styles.messageFooter}><span>Message received</span><span className={styles.typingDots}><i /><i /><i /></span></div>
             </div>
