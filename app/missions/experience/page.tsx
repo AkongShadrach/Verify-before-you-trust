@@ -180,6 +180,10 @@ export default function InteractiveExperiencePage() {
       setStage("signin");
       return;
     }
+    if (allCorrect || (challenges.length > 0 && answeredIds.size >= challenges.length)) {
+      setStage("complete");
+      return;
+    }
     setError("");
     setSelectedIndex(null);
     setOutcome(null);
