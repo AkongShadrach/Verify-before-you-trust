@@ -106,3 +106,66 @@
   .finalStats span{font-size:8px}
   .missionTakeaway{padding:17px}
 }
+
+/* Mobile introduction fit: keep both character portraits and the opening story visible together */
+@media(max-width:600px){
+  .introScene{justify-content:flex-start}
+  .photoScene{
+    height:clamp(145px,42vw,175px);
+    width:min(100%,520px);
+    gap:8px;
+    margin:0 auto;
+  }
+  .photoPanel{
+    border-radius:11px 11px 0 0;
+  }
+  .photoPanel .characterLabel{
+    bottom:9px;
+    font-size:7px;
+    letter-spacing:.08em;
+  }
+  .playerIdentity{
+    bottom:27px;
+    font-size:6px;
+    letter-spacing:.06em;
+  }
+  .scammerFlag{
+    bottom:27px;
+    font-size:6px;
+    padding:3px 5px;
+  }
+  .storyText{
+    margin:20px auto 14px;
+  }
+  .storyText .kicker{
+    margin-bottom:8px;
+    font-size:8px;
+  }
+  .storyText h1{
+    font-size:26px;
+    margin-bottom:8px;
+  }
+  .storyLine{
+    font-size:12px;
+    line-height:1.45;
+    min-height:42px;
+    max-width:340px;
+  }
+  .lineProgress{
+    margin-top:12px;
+  }
+  .lineProgress span{
+    width:22px;
+  }
+  .introActions{
+    gap:6px;
+  }
+  .introActions .skipButton{
+    padding:8px;
+    font-size:11px;
+  }
+  .introActions .primaryButton{
+    padding:11px 15px;
+    font-size:12px;
+  }
+}
