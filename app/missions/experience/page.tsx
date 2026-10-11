@@ -156,14 +156,19 @@ export default function InteractiveExperiencePage() {
 
   const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
   const urgencyMission = missionSlug === "the-urgency-game";
+  const phishingMission = missionSlug === "the-phishing-trap";
   const missionLabel = urgencyMission ? "THE URGENCY GAME" : "THE FRIENDLY STRANGER";
   const missionNumberLabel = mission ? String(mission.mission_number).padStart(2, "0") : "01";
   const introHeading = urgencyMission
     ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
-    : (lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter.");
+    : phishingMission
+      ? (lineIndex === 0 ? "It looks official." : lineIndex === 1 ? "Details reveal the trap." : lineIndex === 2 ? "The link is the lure." : "Your decisions matter.")
+      : (lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter.");
   const missionTakeaway = urgencyMission
     ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
-    : "Slow down. Verify independently. Never let pressure choose for you.";
+    : phishingMission
+      ? "A message can look official and still be dangerous. Inspect the details and verify through an independently found official channel."
+      : "Slow down. Verify independently. Never let pressure choose for you.";
   const introLines = urgencyMission
     ? [
         "A message arrives with an offer that expires today.",
@@ -171,12 +176,19 @@ export default function InteractiveExperiencePage() {
         "A deadline, a payment request, and fear of missing out begin to stack up.",
         "Your mission: slow the pressure down and verify before you act.",
       ]
-    : [
-        "A familiar WhatsApp contact suddenly asks for urgent help.",
-        "The profile looks right, but the person may not be who they claim.",
-        "Money, a new number, and pressure to act make the situation riskier.",
-        "Your mission: verify independently before trust turns into a mistake.",
-      ];
+    : missionSlug === "the-phishing-trap"
+      ? [
+          "A message looks official. That is exactly why you should look closer.",
+          "A familiar logo, a convincing warning, and a link are designed to earn your trust.",
+          "The danger is hidden in the details the sender hopes you will ignore.",
+          "Your mission: inspect the message, verify the source, and never trust the link by default.",
+        ]
+      : [
+          "A familiar WhatsApp contact suddenly asks for urgent help.",
+          "The profile looks right, but the person may not be who they claim.",
+          "Money, a new number, and pressure to act make the situation riskier.",
+          "Your mission: verify independently before trust turns into a mistake.",
+        ];
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
   const isLast = currentIndex === challenges.length - 1;
@@ -436,7 +448,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.completeBadge}>{allCorrect ? <Trophy size={34}/> : <ShieldCheck size={34}/>}</div>
             <p className={styles.kicker}>{allCorrect ? "MISSION ACCOMPLISHED" : "MISSION RESULT"}</p>
             <h1>{allCorrect ? `You completed ${mission?.title ?? "the mission"}.` : "Your run is complete. Keep learning."}</h1>
-            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
+            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>MISSION TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
