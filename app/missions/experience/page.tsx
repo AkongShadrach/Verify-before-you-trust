@@ -8,9 +8,9 @@ import styles from "./experience.module.css";
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
 
 const gameAvatars = [
-  { id: "alex", name: "Alex", style: "Calm strategist", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
-  { id: "jordan", name: "Jordan", style: "Sharp observer", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
-  { id: "sam", name: "Sam", style: "Bold problem-solver", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "alex", name: "Alex", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "jordan", name: "Jordan", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "sam", name: "Sam", style: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=500&h=650&q=85" },
 ];
 
 const introLines = [
@@ -99,13 +99,14 @@ export default function InteractiveExperiencePage() {
           <div className={styles.avatarPicker}>
             <p className={styles.kicker}>YOUR IN-GAME IDENTITY</p>
             <h1>Choose the face that represents you.</h1>
-            <p className={styles.avatarIntro}>This is your character inside the cyber adventure, separate from your account profile photo. Your choice will stay consistent across missions on this device.</p>
+            <p className={styles.avatarIntro}>Every great cyber defender has a style. Choose your identity and enter the mission. This is your game character, separate from your account profile photo, and it will stay consistent across missions on this device.</p>
             <div className={styles.avatarGrid}>
               {gameAvatars.map((avatar) => (
                 <button key={avatar.id} type="button" className={`${styles.avatarOption} ${avatarId === avatar.id ? styles.avatarOptionSelected : ""}`} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
                   <span className={styles.avatarPortrait} style={{ backgroundImage: `url(${avatar.image})` }} />
                   <span className={styles.avatarName}>{avatar.name}</span>
                   <span className={styles.avatarStyle}>{avatar.style}</span>
+                  <span className={styles.avatarMotto}>“{avatar.motto}”</span>
                   {avatarId === avatar.id && <span className={styles.avatarChosen}>SELECTED</span>}
                 </button>
               ))}
@@ -128,6 +129,7 @@ export default function InteractiveExperiencePage() {
               <div className={styles.photoPanel}>
                 <div className={styles.personPhoto} style={{ backgroundImage: `url(${selectedAvatar.image})` }} role="img" aria-label={`Selected player avatar: ${selectedAvatar.name}`} />
                 <span className={styles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span>
+                <span className={styles.playerIdentity}>{selectedAvatar.style}</span>
               </div>
             </div>
             <div className={styles.storyText} aria-live="polite">
