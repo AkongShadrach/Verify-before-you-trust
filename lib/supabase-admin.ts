@@ -9,12 +9,12 @@ export function createSupabaseAdminClient(): SupabaseClient<Database> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const secretKey = process.env.SUPABASE_SECRET_KEY;
 
-  const missingVariables = [
-    !url ? "NEXT_PUBLIC_SUPABASE_URL" : null,
-    !secretKey ? "SUPABASE_SECRET_KEY" : null,
-  ].filter((name): name is string => Boolean(name));
+  if (!url || !secretKey) {
+    const missingVariables = [
+      !url ? "NEXT_PUBLIC_SUPABASE_URL" : null,
+      !secretKey ? "SUPABASE_SECRET_KEY" : null,
+    ].filter(Boolean);
 
-  if (missingVariables.length > 0) {
     // Report variable names only. Never log or expose secret values.
     throw new Error(
       `Supabase server configuration is incomplete. Missing environment variable(s): ${missingVariables.join(", ")}.`
