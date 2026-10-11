@@ -190,16 +190,16 @@ export default function InteractiveExperiencePage() {
     setStage("decision");
   };
 
-  async function startChallenge() {
-    if (!currentChallenge || starting || submitting) return;
+  async function startChallengeFor(challenge: Challenge) {
+    if (starting || submitting) return false;
     if (!signedIn) {
       setStage("signin");
-      return;
+      return false;
     }
     setStarting(true);
     setError("");
     try {
-      const response = await fetch(`/api/challenges/${currentChallenge.id}`, {
+      const response = await fetch(`/api/challenges/${challenge.id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "start" }),
@@ -207,11 +207,18 @@ export default function InteractiveExperiencePage() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error ?? "Unable to enter this challenge.");
       setAttemptId(payload.attempt_id);
+      return true;
     } catch (startError) {
       setError(startError instanceof Error ? startError.message : "Unable to enter this challenge.");
+      return false;
     } finally {
       setStarting(false);
     }
+  }
+
+  async function startChallenge() {
+    if (!currentChallenge) return;
+    await startChallengeFor(currentChallenge);
   }
 
   async function submitAnswer() {
@@ -245,7 +252,7 @@ export default function InteractiveExperiencePage() {
     }
   }
 
-  function continueMission() {
+  async function continueMission() {
     if (!currentChallenge || !outcome) return;
     if (outcome.mission_completed) {
       setStage("complete");
@@ -255,12 +262,25 @@ export default function InteractiveExperiencePage() {
       setStage("complete");
       return;
     }
-    setCurrentIndex((value) => value + 1);
+
+    const nextIndex = currentIndex + 1;
+    const nextChallenge = challenges[nextIndex];
+    if (!nextChallenge) {
+      setStage("complete");
+      return;
+    }
+
+    setCurrentIndex(nextIndex);
     setAttemptId(null);
     setSelectedIndex(null);
     setOutcome(null);
     setError("");
+    setStage("decision");
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Move directly into the next challenge so the player does not
+    // have to press a second "Enter challenge" button between questions.
+    await startChallengeFor(nextChallenge);
   }
 
   function retryMission() {
