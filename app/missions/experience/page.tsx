@@ -492,7 +492,7 @@ export default function InteractiveExperiencePage() {
             {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
               <div className={`${styles.timerBar} ${secondsRemaining !== null && secondsRemaining <= 10 ? styles.timerUrgent : ""} ${secondsRemaining === 0 ? styles.timerExpired : ""}`} role="timer" aria-label={`Time remaining: ${formattedTime}`}>
                 <span className={styles.timerLabel}>TIME REMAINING</span><strong>{formattedTime}</strong>
-                <span className={styles.timerTrack} aria-hidden="true"><span style={{ width: `${Math.min(100, (secondsRemaining / currentChallenge.time_limit_seconds) * 100)}%` }} /></span>
+                <span className={styles.timerTrack} aria-hidden="true"><span style={{ width: `${Math.min(100, (Math.max(0, secondsRemaining ?? 0) / currentChallenge.time_limit_seconds) * 100)}%` }} /></span>
                 {secondsRemaining === 0 && <span className={styles.timerNotice} role="status">Time expired. Submit your decision to record the outcome.</span>}
               </div>
             )}
