@@ -56,6 +56,91 @@ function optionText(option: Option) {
   return option.label ?? option.text ?? "Answer";
 }
 
+type EpisodeStoryProfile = {
+  headings: [string, string, string, string];
+  lines: [string, string, string, string];
+  takeaway: string;
+};
+
+const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
+  "the-friendly-stranger": {
+    headings: ["A stranger opens the conversation.", "Trust is being built quickly.", "Small requests can test your boundaries.", "Choose what earns your trust."],
+    lines: ["A friendly stranger starts a conversation online and quickly seems unusually interested in you.", "The contact builds rapport before asking for help, information, or a small favour.", "You must judge the request by evidence, not friendliness or a convincing profile.", "Your objective: set safe boundaries and verify claims before sharing anything valuable."],
+    takeaway: "Friendliness is not proof of identity. Keep personal details private, question unusual requests, and verify a person's claims independently."
+  },
+  "the-urgency-game": {
+    headings: ["A deadline appears.", "Pressure changes your thinking.", "The clock is part of the trap.", "Take back control of the decision."],
+    lines: ["A message arrives with an offer or warning that supposedly expires today.", "The sender pushes you to act before you can check the details.", "Fear of loss and urgency are being used to bypass careful judgment.", "Your objective: slow down, verify the request independently, and refuse unsafe pressure."],
+    takeaway: "Urgency is a tactic, not evidence. Pause and verify independently before sending money, sharing codes, or opening links."
+  },
+  "the-phishing-trap": {
+    headings: ["The message looks official.", "The details tell another story.", "A link is not proof of safety.", "Inspect before you click."],
+    lines: ["A convincing message claims that an account needs attention.", "The branding may look familiar, but the sender, destination, or wording deserves scrutiny.", "A link can lead somewhere different from the service it appears to represent.", "Your objective: inspect the evidence and reach the service through an independently found official channel."],
+    takeaway: "A familiar logo or urgent warning can be copied. Check the sender and destination, and use an official channel you find independently."
+  },
+  "trust-me-im-from-your-bank": {
+    headings: ["A caller claims to be your bank.", "Confidence does not prove identity.", "Your security codes stay yours.", "Verify the caller independently."],
+    lines: ["Someone calls and claims to be protecting your bank account.", "The caller sounds authoritative and may insist that immediate action is necessary.", "Requests for an OTP, PIN, password, or unusual USSD action are serious warning signs.", "Your objective: end the unsolicited interaction and contact your bank through a trusted official channel."],
+    takeaway: "Caller ID, logos, and confident language do not establish identity. Never disclose PINs or OTPs; contact your bank using independently verified details."
+  },
+  "the-missing-otp": {
+    headings: ["A code arrives unexpectedly.", "Someone asks you to forward it.", "That code may unlock your account.", "Keep the code private."],
+    lines: ["A login or verification code arrives even though you did not request one.", "A person then claims the code was sent by mistake and asks you to share it.", "The request may be an attempt to complete an account takeover.", "Your objective: refuse to share the code and check your account through its official service."],
+    takeaway: "Never share an OTP or verification code. An unexpected code can signal an attempted login, so review account activity and secure access independently."
+  },
+  "the-account-under-siege": {
+    headings: ["An account warning appears.", "One password may protect many doors.", "Recovery choices matter.", "Secure the account at its source."],
+    lines: ["You receive an alert about a login you do not recognise.", "A reused password or compromised credential may put more than one account at risk.", "You need to separate genuine account signals from follow-up messages designed to exploit the alert.", "Your objective: verify the alert through the official service and strengthen affected account access."],
+    takeaway: "Use unique passwords and multifactor authentication. Verify security alerts directly in the official account, not through links in unexpected messages."
+  },
+  "the-device-is-the-door": {
+    headings: ["Your phone holds the keys.", "One device can connect many accounts.", "Physical access is digital access.", "Protect the doorway."],
+    lines: ["Your phone contains messages, payment apps, recovery channels, and personal information.", "A lost, borrowed, or unlocked device can expose more than the device itself.", "Screen locks, updates, app permissions, and account sessions all affect the risk.", "Your objective: identify the most important protections and reduce access to sensitive accounts."],
+    takeaway: "Secure your device with a strong screen lock, updates, careful app permissions, and account protections. A phone is often the recovery key to many services."
+  },
+  "the-code-they-need": {
+    headings: ["A verification code is requested.", "The request changes the risk.", "A code can complete a takeover.", "Keep authentication in your control."],
+    lines: ["A person or message asks you to read out or forward a login code.", "They may claim to be support, a friend, or someone fixing a technical problem.", "The code is intended to prove control of an account, so giving it away can defeat that protection.", "Your objective: reject the request and verify the situation through the service itself."],
+    takeaway: "Treat authentication codes like keys. Do not share them with callers, supposed support agents, or anyone who contacts you unexpectedly."
+  },
+  "the-session-hijack": {
+    headings: ["You are already signed in.", "An open session can be stolen.", "A password is not the only target.", "Check and protect active sessions."],
+    lines: ["You notice an unfamiliar prompt or activity while your account is already open.", "Some attacks aim to capture a session or trick you into approving access, rather than guessing a password.", "Untrusted downloads, deceptive pages, and unexpected approval requests can put an active session at risk.", "Your objective: review active sessions, revoke unfamiliar access, and use trusted security steps."],
+    takeaway: "Protect active sessions as well as passwords. Revoke unknown sessions, avoid untrusted downloads, and review unexpected access approvals."
+  },
+  "lock-it-down": {
+    headings: ["Several warning signs converge.", "Protect the account and the device.", "Act in the right order.", "Finish with stronger defenses."],
+    lines: ["A series of account and device warning signs now needs a coordinated response.", "You must decide what to verify first, what access to revoke, and how to avoid a second scam.", "Rushed changes on an untrusted device can expose new credentials or destroy useful context.", "Your objective: verify the incident, secure trusted access, and leave the account harder to compromise."],
+    takeaway: "When an account may be compromised, use a trusted device, verify through official channels, secure access, and review sessions and recovery options."
+  },
+  "the-payment-that-never-came": {
+    headings: ["A customer says the payment is complete.", "A screenshot is not settlement.", "Check the account, not the claim.", "Verify before releasing the goods."],
+    lines: ["A customer shows a payment notification or screenshot and asks to leave with the goods.", "The evidence may be delayed, edited, or unrelated to your account.", "The reliable check is the transaction record in your own official bank or payment service.", "Your objective: confirm the funds through your own account before treating the payment as complete."],
+    takeaway: "Do not rely on screenshots or messages as proof of payment. Confirm the transaction in your own official account before releasing goods or services."
+  },
+  "the-pos-switch": {
+    headings: ["A POS transaction feels routine.", "A small switch can redirect the money.", "Watch the amount and destination.", "Confirm the transaction yourself."],
+    lines: ["You are making or receiving a payment at a busy point of sale.", "A device, amount, recipient, or transaction prompt may be changed while attention is elsewhere.", "Rushing or trusting a displayed success message can hide a mismatch.", "Your objective: verify the amount, recipient, and final transaction record before proceeding."],
+    takeaway: "At a POS terminal, confirm the amount and recipient, protect your PIN, and check the final transaction status through the appropriate account or receipt."
+  },
+  "the-payment-link": {
+    headings: ["A payment link arrives.", "The destination may be disguised.", "A secure-looking page can still deceive.", "Verify the destination first."],
+    lines: ["Someone sends a link to collect a payment, refund, delivery fee, or account charge.", "The message may imitate a familiar service while sending you to a different domain.", "Entering card details, passwords, or OTPs on the wrong page can expose your account.", "Your objective: verify the request and destination before entering sensitive information or paying."],
+    takeaway: "Do not trust a payment link just because it looks polished. Verify the request and domain independently, and never disclose banking PINs or OTPs."
+  },
+  "the-investment-hook": {
+    headings: ["An opportunity promises fast returns.", "Guarantees are a warning sign.", "Pressure can replace due diligence.", "Check before you commit money."],
+    lines: ["An investment pitch promises unusually high or guaranteed returns.", "The promoter may use testimonials, screenshots, or a limited-time offer to build confidence.", "Those claims do not establish licensing, legitimacy, or the ability to withdraw funds.", "Your objective: independently check the provider, risks, and terms before committing money."],
+    takeaway: "Guaranteed profits and pressure to recruit or pay quickly are warning signs. Independently verify the provider and never invest money you cannot afford to lose."
+  },
+  "follow-the-money": {
+    headings: ["Several payment clues appear.", "Each record tells only part of the story.", "Verify the trail before acting.", "Make a decision supported by evidence."],
+    lines: ["A suspicious financial situation includes messages, payment claims, and transaction references.", "No single screenshot or confident explanation may tell the full story.", "You need to compare independent records and avoid sending more money to recover a supposed loss.", "Your objective: establish what the evidence supports and choose the safest next step."],
+    takeaway: "Compare transaction records with independent evidence. Do not pay extra fees to unlock refunds or recover funds without verifying the provider through official channels."
+  }
+};
+
+
 export default function InteractiveExperiencePage() {
   const supabase = useMemo(() => createClient(), []);
   const [stage, setStage] = useState<"avatar" | "intro" | "decision" | "outcome" | "complete" | "signin">("avatar");
@@ -180,22 +265,25 @@ export default function InteractiveExperiencePage() {
   const otpMission = missionSlug === "the-missing-otp";
   const missionLabel = mission?.title?.toUpperCase() ?? "YOUR NEXT EPISODE";
   const missionNumberLabel = mission ? String(mission.mission_number).padStart(2, "0") : "01";
-  const introHeading = urgencyMission
-    ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
-    : phishingMission
-      ? (lineIndex === 0 ? "It looks official." : lineIndex === 1 ? "Details reveal the trap." : lineIndex === 2 ? "The link is the lure." : "Your decisions matter.")
-      : bankImpersonationMission
-        ? (lineIndex === 0 ? "The caller claims authority." : lineIndex === 1 ? "A bank logo proves nothing." : lineIndex === 2 ? "Your codes belong to you." : "Verify the person, not the claim.")
-        : otpMission
-          ? (lineIndex === 0 ? "A code arrives unexpectedly." : lineIndex === 1 ? "Someone asks you to share it." : lineIndex === 2 ? "That code can unlock your account." : "Keep the code private.")
-          : lineIndex === 0
-            ? (challenges[0]?.title ?? mission?.title ?? "Your next security decision")
-            : lineIndex === 1
-              ? (mission?.title ?? seasonTitle)
-              : lineIndex === 2
-                ? "Examine the evidence before you act."
-                : "Your decisions matter.";
-  const missionTakeaway = urgencyMission
+  const episodeStory = episodeStoryProfiles[missionSlug] ?? null;
+  const introHeading = episodeStory
+    ? episodeStory.headings[Math.min(lineIndex, episodeStory.headings.length - 1)]
+    : urgencyMission
+      ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
+      : phishingMission
+        ? (lineIndex === 0 ? "It looks official." : lineIndex === 1 ? "Details reveal the trap." : lineIndex === 2 ? "The link is the lure." : "Your decisions matter.")
+        : bankImpersonationMission
+          ? (lineIndex === 0 ? "The caller claims authority." : lineIndex === 1 ? "A bank logo proves nothing." : lineIndex === 2 ? "Your codes belong to you." : "Verify the person, not the claim.")
+          : otpMission
+            ? (lineIndex === 0 ? "A code arrives unexpectedly." : lineIndex === 1 ? "Someone asks you to share it." : lineIndex === 2 ? "That code can unlock your account." : "Keep the code private.")
+            : lineIndex === 0
+              ? (challenges[0]?.title ?? mission?.title ?? "Your next security decision")
+              : lineIndex === 1
+                ? (mission?.title ?? seasonTitle)
+                : lineIndex === 2
+                  ? "Examine the evidence before you act."
+                  : "Your decisions matter.";
+  const missionTakeaway = episodeStory?.takeaway ?? (urgencyMission
     ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
     : phishingMission
       ? "A message can look official and still be dangerous. Inspect the details and verify through an independently found official channel."
@@ -203,8 +291,8 @@ export default function InteractiveExperiencePage() {
         ? "A bank's name, logo, or caller ID does not prove identity. End unsolicited calls and contact the institution using an official channel you find independently."
         : otpMission
           ? "Never share an OTP or registration code with another person. If a code arrives unexpectedly, secure the account and check activity through the official service."
-          : (mission?.briefing?.trim() || "Pause before acting, examine the evidence, and verify through an independently found official channel. Do not share codes, money, or sensitive information until you have confirmed who is asking and why.");
-  const introLines = urgencyMission
+          : (mission?.briefing?.trim() || "Pause before acting, examine the evidence, and verify through an independently found official channel. Do not share codes, money, or sensitive information until you have confirmed who is asking and why."));
+  const introLines = episodeStory?.lines ?? (urgencyMission
     ? [
         "A message arrives with an offer that expires today.",
         "The sender wants you to act before you have time to think.",
@@ -237,7 +325,7 @@ export default function InteractiveExperiencePage() {
               mission?.briefing?.trim() || `${seasonTitle} will test how you respond to a suspicious situation.`,
               challenges[0]?.scenario_text?.trim() || `Your first challenge is ${challenges[0]?.title ?? "to identify the warning signs"}. Examine the details before you decide.`,
               `Your objective: complete ${mission?.title ?? "this episode"} by making evidence-based security decisions.`,
-            ];
+            ]);
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
 
