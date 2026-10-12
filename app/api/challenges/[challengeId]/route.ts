@@ -439,10 +439,13 @@ export async function POST(
       // request that loses the attempt-finalization race from consuming the
       // daily bonus without awarding it to a completed attempt.
       const { data: dailyBonusClaimed, error: dailyBonusError } = await admin.rpc(
-        "claim_challenge_daily_bonus",
+        "claim_and_apply_challenge_daily_bonus",
         {
           p_user_id: user.id,
           p_activity_date: today,
+          p_attempt_id: attempt.id,
+          p_bonus_xp: 50,
+          p_updated_at: completedAt,
         },
       );
 
@@ -450,15 +453,6 @@ export async function POST(
       if (dailyBonusClaimed === true) {
         firstChallengeBonus = 50;
         xpEarned += firstChallengeBonus;
-
-        const { error: attemptXpError } = await admin
-          .from("challenge_attempts")
-          .update({ xp_earned: xpEarned })
-          .eq("id", attempt.id)
-          .eq("user_id", user.id)
-          .eq("status", "completed");
-
-        if (attemptXpError) throw new Error(attemptXpError.message);
       }
     }
 
@@ -505,7 +499,9 @@ export async function POST(
       "apply_challenge_stats_delta",
       {
         p_user_id: user.id,
-        p_xp_delta: xpEarned,
+        // The daily bonus RPC already applied its XP atomically with the
+        // claim; add only the remaining challenge/streak XP here.
+        p_xp_delta: xpEarned - firstChallengeBonus,
         p_is_correct: isCorrect,
         p_current_streak: nextStreak,
         p_completed_at: completedAt,
