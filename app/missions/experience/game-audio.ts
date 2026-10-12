@@ -10,24 +10,21 @@ function getContext() {
   if (typeof window === "undefined") return null;
   const AudioContextConstructor = window.AudioContext;
   if (!AudioContextConstructor) return null;
-  if (!context) context = new AudioContextConstructor();
-  if (context.state === "suspended") void context.resume().catch(() => undefined);
+  if (!context || context.state === "closed") context = new AudioContextConstructor();
   return context;
 }
 
-export function unlockGameAudio() {
+export async function unlockGameAudio() {
   enabled = true;
   const audio = getContext();
   if (!audio) return;
-  const gain = audio.createGain();
-  gain.gain.value = 0.0001;
-  gain.connect(audio.destination);
-  const oscillator = audio.createOscillator();
-  oscillator.frequency.value = 220;
-  oscillator.connect(gain);
-  oscillator.start();
-  oscillator.stop(audio.currentTime + 0.025);
-  window.setTimeout(() => gain.disconnect(), 80);
+  try {
+    if (audio.state !== "running") await audio.resume();
+  } catch {
+    // The browser may still block audio; the user can tap the sound control again.
+  }
+  // Give immediate, audible feedback so the player can confirm audio is enabled.
+  playGameSound("unlock");
 }
 
 export function setGameAudioEnabled(value: boolean) {
@@ -69,7 +66,7 @@ export function playGameAmbience(kind: "cinematic" | "gameplay") {
 
   const gain = audio.createGain();
   gain.gain.setValueAtTime(0.0001, audio.currentTime);
-  gain.gain.setTargetAtTime(kind === "cinematic" ? 0.035 : 0.012, audio.currentTime, 0.65);
+  gain.gain.setTargetAtTime(kind === "cinematic" ? 0.12 : 0.055, audio.currentTime, 0.65);
   gain.connect(audio.destination);
 
   const frequencies = kind === "cinematic" ? [55, 82.41, 110, 164.81] : [65.41, 98, 130.81];
@@ -110,7 +107,7 @@ export function playGameSound(event: SoundEvent) {
   const duration = durations[event];
   const master = audio.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(event === "incorrect" ? 0.045 : 0.07, now + 0.025);
+  master.gain.exponentialRampToValueAtTime(event === "incorrect" ? 0.12 : 0.18, now + 0.025);
   master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   master.connect(audio.destination);
 
