@@ -228,7 +228,6 @@ export default function InteractiveExperiencePage() {
 
   useEffect(() => {
     if (stage !== "decision" || !attemptId || !challengeStartedAt || !currentChallenge?.time_limit_seconds) {
-      setSecondsRemaining(null);
       return;
     }
     const limitSeconds = currentChallenge.time_limit_seconds;
