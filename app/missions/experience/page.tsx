@@ -250,6 +250,7 @@ export default function InteractiveExperiencePage() {
   const formattedTime = secondsRemaining === null ? null : `${Math.floor(secondsRemaining / 60).toString().padStart(2, "0")}:${(secondsRemaining % 60).toString().padStart(2, "0")}`;
   const isLast = currentIndex === challenges.length - 1;
   const allCorrect = challenges.length > 0 && correctIds.size >= challenges.length;
+  const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
 
   const chooseAvatar = (id: string) => {
     setAvatarId(id);
@@ -538,15 +539,15 @@ export default function InteractiveExperiencePage() {
         {mission && stage === "complete" && (
           <div className={styles.completeScene}>
             <div className={styles.completeBadge}>{allCorrect ? <Trophy size={34}/> : <ShieldCheck size={34}/>}</div>
-            <p className={styles.kicker}>{allCorrect ? "EPISODE COMPLETED" : "EPISODE RESULT"}</p>
-            <h1>{allCorrect ? `You completed ${mission?.title ?? "the mission"}.` : "Your run is complete. Keep learning."}</h1>
-            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
+            <p className={styles.kicker}>{allAnswered ? (allCorrect ? "EPISODE MASTERED" : "EPISODE COMPLETED") : "EPISODE RESULT"}</p>
+            <h1>{allAnswered ? (allCorrect ? `You mastered ${mission?.title ?? "the mission"}.` : `You completed ${mission?.title ?? "the mission"}.`) : "Your run is complete. Keep learning."}</h1>
+            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : allAnswered ? "Your answers have been recorded and the next episode can be unlocked. Review the security insights, and retry any missed challenges whenever you are ready." : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
             <div className={styles.outcomeActions}>
               {!allCorrect && <button className={styles.secondaryButton} onClick={retryMission}><RotateCcw size={16}/> Retry missed challenges</button>}
-              {allCorrect && <Link href="/missions" className={styles.primaryButton}>Continue to Mission Center <ArrowRight size={18}/></Link>}
+              {allAnswered && <Link href="/missions" className={styles.primaryButton}>Continue to Mission Center <ArrowRight size={18}/></Link>}
               <Link href="/security-hub" className={styles.secondaryButton}>Security Hub</Link>
               <Link href="/missions" className={styles.secondaryButton}>Mission Center</Link>
               <button className={styles.secondaryButton} onClick={restartStory}><RotateCcw size={16}/> Replay story</button>
