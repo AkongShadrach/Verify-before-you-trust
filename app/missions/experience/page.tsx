@@ -40,6 +40,7 @@ type Outcome = {
   correct: boolean;
   timed_out: boolean;
   xp_earned: number;
+  mission_completion_xp?: number;
   explanation: string | null;
   current_level: number;
   current_streak: number;
@@ -330,7 +331,7 @@ export default function InteractiveExperiencePage() {
       const result = payload as Outcome;
       setOutcome(result);
       setLastResult(result);
-      setSessionXp((value) => value + Math.max(0, result.xp_earned ?? 0));
+      setSessionXp((value) => value + Math.max(0, result.xp_earned ?? 0) + Math.max(0, result.mission_completion_xp ?? 0));
       setStage("outcome");
       setAnsweredIds((previous) => new Set(previous).add(currentChallenge.id));
       if (result.correct) setCorrectIds((previous) => new Set(previous).add(currentChallenge.id));
@@ -531,7 +532,7 @@ export default function InteractiveExperiencePage() {
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
-            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{outcome.xp_earned > 0 ? `+${outcome.xp_earned} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
+            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
         )}
