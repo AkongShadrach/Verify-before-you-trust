@@ -14177,22 +14177,21 @@ button.security-area-card:focus-visible {
   }
 }
 
-/* Sticky navigation compatibility: preserve the established placement
-   used by Security Hub, Profile, and Missions. */
+/* Shared sticky navigation for Security Hub, Profile, Assessment,
+   Practical, and Mission Center. Keep one offset so all four views behave
+   consistently below the sticky logo/header on mobile. */
 .security-command-nav {
   position: -webkit-sticky;
   position: sticky;
+  top: 82px;
+  scroll-margin-top: 92px;
   align-self: flex-start;
   flex-shrink: 0;
   isolation: isolate;
 }
-
-/* Only the Assessment and Practical health pages receive the targeted
-   sticky adjustment. Keep other Security Hub navigation placement unchanged. */
 @media (max-width: 760px) {
-  .assessment-health-experience .security-command-nav,
-  .practical-health-experience .security-command-nav {
-    top: 82px;
-    scroll-margin-top: 92px;
+  .security-command-nav {
+    top: 122px;
+    scroll-margin-top: 132px;
   }
 }
