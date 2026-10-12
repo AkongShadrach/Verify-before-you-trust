@@ -10,7 +10,15 @@ export function createSupabaseAdminClient(): SupabaseClient<Database> {
   const secretKey = process.env.SUPABASE_SECRET_KEY;
 
   if (!url || !secretKey) {
-    throw new Error("Supabase server configuration is incomplete.");
+    const missingVariables = [
+      !url ? "NEXT_PUBLIC_SUPABASE_URL" : null,
+      !secretKey ? "SUPABASE_SECRET_KEY" : null,
+    ].filter(Boolean);
+
+    // Report variable names only. Never log or expose secret values.
+    throw new Error(
+      `Supabase server configuration is incomplete. Missing environment variable(s): ${missingVariables.join(", ")}.`
+    );
   }
 
   adminClient = createClient<Database>(url, secretKey, {

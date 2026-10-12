@@ -5,6 +5,11 @@ import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// The generated Supabase function types lag behind the deployed database migrations.
+// Keep RPC arguments runtime-checked by Postgres while allowing newly deployed RPCs to compile.
+const callAdminRpc = (admin: ReturnType<typeof createSupabaseAdminClient>, name: string, args: Record<string, unknown>) =>
+  (admin.rpc as unknown as (functionName: string, parameters: Record<string, unknown>) => Promise<{ data: any; error: any }>)(name, args);
+
 type ChallengeOption = string | { label?: string; text?: string; [key: string]: unknown };
 
 type Challenge = {
@@ -103,41 +108,45 @@ async function isMissionUnlocked(
   if (error) throw new Error(error.message);
   if (!mission) return false;
 
-  const { data: campaign } = await admin
+  const { data: campaign, error: campaignError } = await admin
     .from("challenge_campaigns")
     .select("id,sort_order")
     .eq("id", mission.campaign_id)
     .eq("active", true)
     .maybeSingle();
 
+  if (campaignError) throw new Error(campaignError.message);
   if (!campaign) return false;
 
   if (campaign.sort_order > 1) {
-    const { data: previousCampaign } = await admin
+    const { data: previousCampaign, error: previousCampaignError } = await admin
       .from("challenge_campaigns")
       .select("id")
       .eq("active", true)
       .eq("sort_order", campaign.sort_order - 1)
       .maybeSingle();
 
+    if (previousCampaignError) throw new Error(previousCampaignError.message);
     if (!previousCampaign) return false;
 
-    const { data: previousMissions } = await admin
+    const { data: previousMissions, error: previousMissionsError } = await admin
       .from("challenge_missions")
       .select("id")
       .eq("campaign_id", previousCampaign.id)
       .eq("active", true);
 
+    if (previousMissionsError) throw new Error(previousMissionsError.message);
     const previousIds = (previousMissions ?? []).map((item) => item.id);
     if (!previousIds.length) return false;
 
-    const { data: completedPrevious } = await admin
+    const { data: completedPrevious, error: completedPreviousError } = await admin
       .from("challenge_mission_progress")
       .select("mission_id")
       .eq("user_id", userId)
       .eq("status", "completed")
       .in("mission_id", previousIds);
 
+    if (completedPreviousError) throw new Error(completedPreviousError.message);
     if ((completedPrevious ?? []).length < previousIds.length) return false;
   }
 
@@ -236,7 +245,7 @@ export async function POST(
         return jsonError("Complete the previous mission before starting this one.", 403);
       }
 
-      const { data: existing } = await admin
+      const { data: existing, error: existingError } = await admin
         .from("challenge_attempts")
         .select("id,status,started_at,completed_at")
         .eq("user_id", user.id)
@@ -245,6 +254,8 @@ export async function POST(
         .order("started_at", { ascending: false })
         .limit(1)
         .maybeSingle();
+
+      if (existingError) throw new Error(existingError.message);
 
       if (existing) {
         const startedAt = new Date(existing.started_at).getTime();
@@ -261,12 +272,14 @@ export async function POST(
           });
         }
 
-        await admin
+        const { error: abandonError } = await admin
           .from("challenge_attempts")
           .update({ status: "abandoned", completed_at: new Date().toISOString() })
           .eq("id", existing.id)
           .eq("user_id", user.id)
           .eq("status", "started");
+
+        if (abandonError) throw new Error(abandonError.message);
       }
 
       const { data: attempt, error } = await admin
@@ -334,7 +347,7 @@ export async function POST(
 
     const isCorrect = !timedOut && selectedChoiceIndex === challenge.correct_choice_index;
 
-    const { data: previousCompleted } = await admin
+    const { data: previousCompleted, error: previousCompletedError } = await admin
       .from("challenge_attempts")
       .select("id")
       .eq("user_id", user.id)
@@ -343,17 +356,12 @@ export async function POST(
       .eq("is_correct", true)
       .limit(1);
 
+    if (previousCompletedError) throw new Error(previousCompletedError.message);
     const alreadyEarnedXp = (previousCompleted?.length ?? 0) > 0;
 
     let xpEarned = 0;
     let streakBonus = 0;
     let firstChallengeBonus = 0;
-
-    const { data: stats } = await admin
-      .from("challenge_user_stats")
-      .select("total_xp,total_attempts,correct_attempts,current_streak,best_streak,last_challenge_at")
-      .eq("user_id", user.id)
-      .maybeSingle();
 
     const now = new Date();
     const requestedTimeZone = typeof body.client_timezone === "string" ? body.client_timezone : "UTC";
@@ -368,25 +376,32 @@ export async function POST(
     const today = getDayKey(now, timeZone);
 
     const streakWindowStart = new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000).toISOString();
-    const { data: recentCompletedAttempts } = await admin
+    const { data: recentCompletedAttempts, error: recentCompletedAttemptsError } = await admin
       .from("challenge_attempts")
-      .select("completed_at")
+      .select("completed_at,is_correct")
       .eq("user_id", user.id)
       .eq("status", "completed")
       .not("completed_at", "is", null)
       .gte("completed_at", streakWindowStart);
+
+    if (recentCompletedAttemptsError) throw new Error(recentCompletedAttemptsError.message);
 
     const activeDays = new Set(
       (recentCompletedAttempts ?? [])
         .filter((item) => item.completed_at)
         .map((item) => getDayKey(item.completed_at as string, timeZone)),
     );
-    const hadActivityToday = activeDays.has(today);
+    // The daily XP bonus belongs to the first correct challenge of the day.
+    // An earlier wrong answer should count toward activity/streaks, but must not
+    // consume eligibility for the first-correct-answer bonus.
+    const hadCorrectActivityToday = (recentCompletedAttempts ?? []).some(
+      (item) => item.is_correct === true && item.completed_at && getDayKey(item.completed_at as string, timeZone) === today,
+    );
 
     if (isCorrect && !alreadyEarnedXp) {
       xpEarned = challenge.base_xp + challenge.bonus_xp;
 
-      const { data: recentAttempts } = await admin
+      const { data: recentAttempts, error: recentAttemptsError } = await admin
         .from("challenge_attempts")
         .select("is_correct,completed_at")
         .eq("user_id", user.id)
@@ -394,99 +409,80 @@ export async function POST(
         .order("completed_at", { ascending: false })
         .limit(4);
 
+      if (recentAttemptsError) throw new Error(recentAttemptsError.message);
       const priorCorrectCount = (recentAttempts ?? []).filter((item) => item.is_correct === true).length;
       if (priorCorrectCount >= 4) {
         streakBonus = 100;
         xpEarned += streakBonus;
       }
 
-      if (!hadActivityToday) {
-        firstChallengeBonus = 50;
-        xpEarned += firstChallengeBonus;
-      }
+      // The daily bonus is claimed only after this attempt wins the
+      // conditional finalization below, so a losing concurrent submission
+      // cannot consume the user's daily claim.
     }
 
     const completedAt = now.toISOString();
 
-    const { error: updateError } = await admin
-      .from("challenge_attempts")
-      .update({
-        status: "completed",
-        selected_choice_index: selectedChoiceIndex,
-        is_correct: isCorrect,
-        score_percent: isCorrect ? 100 : 0,
-        xp_earned: xpEarned,
-        completed_at: completedAt,
-      })
-      .eq("id", attempt.id)
-      .eq("user_id", user.id)
-      .eq("status", "started");
-
-    if (updateError) {
-      console.error("Challenge attempt finalization failed:", updateError);
-      throw new Error(updateError.message);
-    }
-
-    const { data: finalizedAttempt, error: finalizedAttemptError } = await admin
-      .from("challenge_attempts")
-      .select("id,status")
-      .eq("id", attempt.id)
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (finalizedAttemptError) {
-      console.error("Challenge attempt verification failed:", finalizedAttemptError);
-      throw new Error(finalizedAttemptError.message);
-    }
-
-    if (!finalizedAttempt || finalizedAttempt.status !== "completed") {
-      return jsonError("This challenge could not be finalized. Please try again.", 409);
-    }
-
-    const { error: answerError } = await admin
-      .from("challenge_answers")
-      .insert({
-        attempt_id: attempt.id,
-        user_id: user.id,
-        selected_choice_index: selectedChoiceIndex,
-        answered_at: completedAt,
-        is_correct: isCorrect,
-        xp_earned: xpEarned,
-      });
-
-    if (answerError) throw new Error(answerError.message);
-
     activeDays.add(today);
-    let nextStreak = 1;
-    const cursor = new Date(now);
+    let nextStreak = 0;
+
+    // Count consecutive calendar days in the player's selected timezone.
+    const [todayYear, todayMonth, todayDate] = today.split("-").map(Number);
     for (let offset = 0; offset < 8; offset += 1) {
-      const dayKey = getDayKey(cursor, timeZone);
+      const calendarDate = new Date(Date.UTC(todayYear, todayMonth - 1, todayDate - offset));
+      const dayKey = [
+        calendarDate.getUTCFullYear(),
+        String(calendarDate.getUTCMonth() + 1).padStart(2, "0"),
+        String(calendarDate.getUTCDate()).padStart(2, "0"),
+      ].join("-");
+
       if (!activeDays.has(dayKey)) break;
       nextStreak = offset + 1;
-      cursor.setUTCDate(cursor.getUTCDate() - 1);
+    }
+    nextStreak = Math.max(1, nextStreak);
+
+    // Attempt finalization, answer persistence, daily bonus claim, and XP/stat
+    // updates run in one Postgres transaction. Any failure rolls all of them back.
+    const shouldClaimDailyBonus =
+      isCorrect && !alreadyEarnedXp && !hadCorrectActivityToday;
+    const { data: submissionResult, error: submissionError } = await callAdminRpc(
+      admin,
+      "finalize_challenge_submission",
+      {
+        p_user_id: user.id,
+        p_attempt_id: attempt.id,
+        p_challenge_id: challenge.id,
+        p_selected_choice_index: selectedChoiceIndex,
+        p_is_correct: isCorrect,
+        p_base_xp: Math.max(0, xpEarned - streakBonus),
+        p_streak_bonus: streakBonus,
+        p_claim_daily_bonus: shouldClaimDailyBonus,
+        p_activity_date: today,
+        p_current_streak: nextStreak,
+        p_completed_at: completedAt,
+      },
+    );
+
+    if (submissionError) throw new Error(submissionError.message);
+    const submission = Array.isArray(submissionResult) ? submissionResult[0] : submissionResult;
+    if (!submission?.finalized) {
+      return jsonError("This challenge attempt has already been submitted.", 409);
     }
 
-    const correctAttempts = (stats?.correct_attempts ?? 0) + (isCorrect ? 1 : 0);
-    const totalAttempts = (stats?.total_attempts ?? 0) + 1;
-    const totalXp = Number(stats?.total_xp ?? 0) + xpEarned;
-    const bestStreak = Math.max(stats?.best_streak ?? 0, nextStreak);
+    xpEarned = Number(submission.xp_earned ?? 0);
+    firstChallengeBonus = Number(submission.daily_bonus ?? 0);
+    const updatedStats = submission.stats as {
+      correct_attempts?: number;
+      total_attempts?: number;
+      total_xp?: number | string;
+      best_streak?: number;
+    } | null;
+    if (!updatedStats) throw new Error("Challenge statistics could not be updated.");
 
-    const { error: statsError } = await admin
-      .from("challenge_user_stats")
-      .upsert({
-        user_id: user.id,
-        total_xp: totalXp,
-        total_attempts: totalAttempts,
-        correct_attempts: correctAttempts,
-        accuracy_percent: totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
-        current_streak: nextStreak,
-        best_streak: bestStreak,
-        level: levelForXp(totalXp),
-        last_challenge_at: completedAt,
-        updated_at: completedAt,
-      });
-
-    if (statsError) throw new Error(statsError.message);
+    const correctAttempts = Number(updatedStats.correct_attempts ?? 0);
+    const totalAttempts = Number(updatedStats.total_attempts ?? 0);
+    const totalXp = Number(updatedStats.total_xp ?? 0);
+    const bestStreak = Number(updatedStats.best_streak ?? nextStreak);
 
     let missionCompleted = false;
     let missionCompletionXp = 0;
@@ -495,56 +491,58 @@ export async function POST(
     let missionXpEarned = 0;
     const badgesAwarded: string[] = [];
 
-    const { data: firstBadge } = await admin
-      .from("challenge_badges")
-      .select("id,name")
-      .eq("slug", "first-verification")
-      .eq("active", true)
-      .maybeSingle();
-
-    if (firstBadge && totalAttempts === 1) {
-      const { error: firstBadgeError } = await admin
-        .from("challenge_user_badges")
-        .upsert({ user_id: user.id, badge_id: firstBadge.id, earned_at: completedAt });
-
-      if (!firstBadgeError) badgesAwarded.push(firstBadge.name);
-    }
-
-    if (nextStreak >= 7) {
-      const { data: streakBadge } = await admin
+    const awardBadgeOnce = async (slug: string) => {
+      const { data: badge, error: badgeLookupError } = await admin
         .from("challenge_badges")
         .select("id,name")
-        .eq("slug", "seven-day-defender")
+        .eq("slug", slug)
         .eq("active", true)
         .maybeSingle();
 
-      if (streakBadge) {
-        const { error: streakBadgeError } = await admin
-          .from("challenge_user_badges")
-          .upsert({ user_id: user.id, badge_id: streakBadge.id, earned_at: completedAt });
+      if (badgeLookupError) throw new Error(badgeLookupError.message);
+      if (!badge) return;
 
-        if (!streakBadgeError) badgesAwarded.push(streakBadge.name);
-      }
-    }
+      const { data: insertedBadge, error: badgeAwardError } = await admin
+        .from("challenge_user_badges")
+        .upsert(
+          { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
+          { onConflict: "user_id,badge_id", ignoreDuplicates: true },
+        )
+        .select("badge_id")
+        .maybeSingle();
+
+      if (badgeAwardError) throw new Error(badgeAwardError.message);
+      // Only report a badge when this request actually inserted it.
+      if (insertedBadge) badgesAwarded.push(badge.name);
+    };
+
+    // Keep the first-verification badge recoverable if an earlier award attempt
+    // failed after the first attempt was recorded. The unique key prevents repeats.
+    if (totalAttempts >= 1) await awardBadgeOnce("first-verification");
+    if (nextStreak >= 7) await awardBadgeOnce("seven-day-defender");
 
     if (challenge.mission_id) {
-      const { data: mission } = await admin
+      const { data: mission, error: missionError } = await admin
         .from("challenge_missions")
         .select("id,campaign_id,challenge_count,completion_xp,completion_badge_id")
         .eq("id", challenge.mission_id)
         .eq("active", true)
         .maybeSingle();
 
+      if (missionError) throw new Error(missionError.message);
+
       if (mission) {
-        const { data: missionChallenges } = await admin
+        const { data: missionChallenges, error: missionChallengesError } = await admin
           .from("challenge_definitions")
           .select("id")
           .eq("mission_id", mission.id)
           .eq("active", true);
 
+        if (missionChallengesError) throw new Error(missionChallengesError.message);
+
         const missionChallengeIds = (missionChallenges ?? []).map((item) => item.id);
 
-        const { data: completedMissionAttempts } = await admin
+        const { data: completedMissionAttempts, error: completedMissionAttemptsError } = await admin
           .from("challenge_attempts")
           .select("challenge_id,is_correct,xp_earned")
           .eq("user_id", user.id)
@@ -556,13 +554,17 @@ export async function POST(
               : ["00000000-0000-0000-0000-000000000000"]
           );
 
+        if (completedMissionAttemptsError) throw new Error(completedMissionAttemptsError.message);
+
+        // Episode progression tracks whether every active challenge was attempted.
+        // Accuracy and XP remain separate: only correct answers earn challenge XP.
         const completedUnique = new Set(
-          (completedMissionAttempts ?? [])
-            .filter((item) => item.is_correct === true)
-            .map((item) => item.challenge_id)
+          (completedMissionAttempts ?? []).map((item) => item.challenge_id)
         );
         const completedChallenges = completedUnique.size;
-        const totalChallenges = mission.challenge_count || missionChallengeIds.length;
+        // Prefer the live active challenge count so a stale challenge_count cannot
+        // block progression or misreport the episode total.
+        const totalChallenges = missionChallengeIds.length || mission.challenge_count;
         const missionXp = (completedMissionAttempts ?? [])
           .filter((item) => item.is_correct === true)
           .reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0);
@@ -575,19 +577,46 @@ export async function POST(
         missionXpEarned = boundedMissionXp;
         const missionIsComplete = completedChallenges >= totalChallenges;
 
-        const { data: existingProgress } = await admin
+        const { data: existingProgress, error: existingProgressError } = await admin
           .from("challenge_mission_progress")
           .select("status,started_at")
           .eq("user_id", user.id)
           .eq("mission_id", mission.id)
           .maybeSingle();
 
+        if (existingProgressError) throw new Error(existingProgressError.message);
+
         if (missionIsComplete && existingProgress?.status !== "completed") {
-          const { data: completionUpdate } = await admin
+          // Ensure a progress row exists before claiming completion. Without this
+          // insert, a player whose first recorded attempt completes the mission
+          // could finish all challenges but never transition progress or receive
+          // the completion reward. The composite primary key makes concurrent
+          // initial inserts safe; the conditional update below remains the winner guard.
+          if (!existingProgress) {
+            const { error: progressInsertError } = await admin
+              .from("challenge_mission_progress")
+              .upsert(
+                {
+                  user_id: user.id,
+                  mission_id: mission.id,
+                  status: "in_progress",
+                  completed_challenges: completedChallenges,
+                  total_challenges: totalChallenges,
+                  xp_earned: boundedMissionXp,
+                  started_at: completedAt,
+                  updated_at: completedAt,
+                },
+                { onConflict: "user_id,mission_id", ignoreDuplicates: true },
+              );
+
+            if (progressInsertError) throw new Error(progressInsertError.message);
+          }
+
+          // Claim the completion transition atomically. Only one request can change
+          // an existing in-progress row to completed and award the completion bonus.
+          const { data: completionUpdate, error: completionUpdateError } = await admin
             .from("challenge_mission_progress")
-            .upsert({
-              user_id: user.id,
-              mission_id: mission.id,
+            .update({
               status: "completed",
               completed_challenges: completedChallenges,
               total_challenges: totalChallenges,
@@ -596,102 +625,126 @@ export async function POST(
               completed_at: completedAt,
               updated_at: completedAt,
             })
+            .eq("user_id", user.id)
+            .eq("mission_id", mission.id)
+            .neq("status", "completed")
             .select("mission_id,status")
-            .single();
+            .maybeSingle();
+
+          if (completionUpdateError) {
+            throw new Error(completionUpdateError.message);
+          }
 
           if (completionUpdate?.status === "completed") {
             missionCompleted = true;
-            missionCompletionXp = 0;
+            // The completion bonus is awarded only on the transition into
+            // completed status (the surrounding condition prevents repeat awards).
+            missionCompletionXp = Math.max(0, Number(mission.completion_xp ?? 0));
 
-            if (missionCompletionXp > 0) {
-              const finalXp = totalXp + missionCompletionXp;
-              await admin
-                .from("challenge_user_stats")
-                .upsert({
-                  user_id: user.id,
-                  total_xp: finalXp,
-                  total_attempts: totalAttempts,
-                  correct_attempts: correctAttempts,
-                  accuracy_percent:
-                    totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
-                  current_streak: nextStreak,
-                  best_streak: bestStreak,
-                  level: levelForXp(finalXp),
-                  last_challenge_at: completedAt,
-                  updated_at: completedAt,
-                });
-            }
+            // Claiming the reward and applying its XP happen in one database
+            // transaction. A unique (user, mission) claim prevents repeat awards.
+            const { data: rewardClaimed, error: rewardError } = await callAdminRpc(
+              admin,
+              "claim_mission_completion_reward",
+              {
+                p_user_id: user.id,
+                p_mission_id: mission.id,
+                p_xp_delta: missionCompletionXp,
+                p_updated_at: completedAt,
+              },
+            );
 
-            if (mission.completion_badge_id) {
-              const { data: missionBadge } = await admin
-                .from("challenge_badges")
-                .select("id,name")
-                .eq("id", mission.completion_badge_id)
+            if (rewardError) throw new Error(rewardError.message);
+            if (rewardClaimed !== true) missionCompletionXp = 0;
+
+            // Award badges through the shared idempotent recovery path below.
+          }
+        } else if (missionIsComplete && existingProgress?.status === "completed") {
+          // Recovery path: if a prior request marked the mission complete but
+          // failed before claiming its reward, a later submission can safely retry.
+          const completionReward = Math.max(0, Number(mission.completion_xp ?? 0));
+          const { data: rewardClaimed, error: rewardError } = await callAdminRpc(
+            admin,
+            "claim_mission_completion_reward",
+            {
+              p_user_id: user.id,
+              p_mission_id: mission.id,
+              p_xp_delta: completionReward,
+              p_updated_at: completedAt,
+            },
+          );
+
+          if (rewardError) throw new Error(rewardError.message);
+          if (rewardClaimed === true) missionCompletionXp = completionReward;
+        }
+
+        // Badge awards are retried for any fully completed mission, including
+        // retries after a previous request failed between completion and award.
+        // The unique (user_id, badge_id) constraint makes each insert idempotent.
+        if (missionIsComplete) {
+          const awardBadgeOnce = async (badgeId: string) => {
+            const { data: badge, error: badgeLookupError } = await admin
+              .from("challenge_badges")
+              .select("id,name")
+              .eq("id", badgeId)
+              .eq("active", true)
+              .maybeSingle();
+            if (badgeLookupError) throw new Error(badgeLookupError.message);
+            if (!badge) return;
+
+            const { data: inserted, error: badgeError } = await admin
+              .from("challenge_user_badges")
+              .upsert(
+                { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
+                { onConflict: "user_id,badge_id", ignoreDuplicates: true },
+              )
+              .select("badge_id")
+              .maybeSingle();
+            if (badgeError) throw new Error(badgeError.message);
+            if (inserted) badgesAwarded.push(badge.name);
+          };
+
+          if (mission.completion_badge_id) {
+            await awardBadgeOnce(mission.completion_badge_id);
+          }
+
+          const { data: allMissions, error: allMissionsError } = await admin
+            .from("challenge_missions")
+            .select("id")
+            .eq("campaign_id", mission.campaign_id)
+            .eq("active", true);
+          if (allMissionsError) throw new Error(allMissionsError.message);
+
+          const allMissionIds = (allMissions ?? []).map((item) => item.id);
+          if (allMissionIds.length) {
+            const { data: completedProgress, error: completedProgressError } = await admin
+              .from("challenge_mission_progress")
+              .select("mission_id")
+              .eq("user_id", user.id)
+              .eq("status", "completed")
+              .in("mission_id", allMissionIds);
+            if (completedProgressError) throw new Error(completedProgressError.message);
+
+            const completedIds = new Set((completedProgress ?? []).map((item) => item.mission_id));
+            if (allMissionIds.every((id) => completedIds.has(id))) {
+              const { data: campaign, error: campaignError } = await admin
+                .from("challenge_campaigns")
+                .select("completion_badge_id")
+                .eq("id", mission.campaign_id)
                 .eq("active", true)
                 .maybeSingle();
-
-              if (missionBadge) {
-                const { error: badgeError } = await admin
-                  .from("challenge_user_badges")
-                  .upsert({
-                    user_id: user.id,
-                    badge_id: missionBadge.id,
-                    earned_at: completedAt,
-                  });
-
-                if (!badgeError) badgesAwarded.push(missionBadge.name);
-              }
-            }
-
-            const { data: allMissions } = await admin
-              .from("challenge_missions")
-              .select("id")
-              .eq("campaign_id", mission.campaign_id)
-              .eq("active", true);
-
-            const allMissionIds = (allMissions ?? []).map((item) => item.id);
-
-            if (allMissionIds.length) {
-              const { data: completedProgress } = await admin
-                .from("challenge_mission_progress")
-                .select("mission_id")
-                .eq("user_id", user.id)
-                .eq("status", "completed")
-                .in("mission_id", allMissionIds);
-
-              if ((completedProgress ?? []).length >= allMissionIds.length) {
-                const { data: campaign } = await admin
-                  .from("challenge_campaigns")
-                  .select("completion_badge_id")
-                  .eq("id", mission.campaign_id)
-                  .eq("active", true)
-                  .maybeSingle();
-
-                if (campaign?.completion_badge_id) {
-                  const { data: campaignBadge } = await admin
-                    .from("challenge_badges")
-                    .select("id,name")
-                    .eq("id", campaign.completion_badge_id)
-                    .eq("active", true)
-                    .maybeSingle();
-
-                  if (campaignBadge) {
-                    const { error: campaignBadgeError } = await admin
-                      .from("challenge_user_badges")
-                      .upsert({
-                        user_id: user.id,
-                        badge_id: campaignBadge.id,
-                        earned_at: completedAt,
-                      });
-
-                    if (!campaignBadgeError) badgesAwarded.push(campaignBadge.name);
-                  }
-                }
+              if (campaignError) throw new Error(campaignError.message);
+              if (campaign?.completion_badge_id) {
+                await awardBadgeOnce(campaign.completion_badge_id);
               }
             }
           }
-        } else {
-          await admin
+        }
+
+        if (!missionIsComplete && existingProgress?.status !== "completed") {
+          // Do not downgrade an already completed episode when a player retries
+          // a challenge after finishing it.
+          const { error: progressUpdateError } = await admin
             .from("challenge_mission_progress")
             .upsert({
               user_id: user.id,
@@ -703,6 +756,8 @@ export async function POST(
               started_at: existingProgress?.started_at ?? completedAt,
               updated_at: completedAt,
             });
+
+          if (progressUpdateError) throw new Error(progressUpdateError.message);
         }
       }
     }

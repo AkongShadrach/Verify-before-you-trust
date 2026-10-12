@@ -1,0 +1,898 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, RotateCcw, CheckCircle2, XCircle, Trophy, Zap, LockKeyhole } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+import styles from "./experience.module.css";
+import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience, unlockGameAudio } from "./game-audio";
+
+const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
+const gameAvatars = [
+  { id: "alex", name: "Alex", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "jordan", name: "Jordan", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "sam", name: "Sam", style: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=500&h=650&q=85" },
+];
+
+
+type Option = string | { label?: string; text?: string };
+type Challenge = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  challenge_type: string;
+  scenario_text: string | null;
+  options: Option[] | null;
+  base_xp: number;
+  bonus_xp: number;
+  mission_order: number;
+  time_limit_seconds: number | null;
+};
+type Mission = {
+  id: string;
+  title: string;
+  briefing: string | null;
+  mission_number: number;
+  campaign_id: string;
+  challenge_count: number;
+  completion_xp: number;
+};
+type Outcome = {
+  correct: boolean;
+  timed_out: boolean;
+  xp_earned: number;
+  mission_completion_xp?: number;
+  explanation: string | null;
+  current_level: number;
+  current_streak: number;
+  mission_completed: boolean;
+  mission_score?: number;
+  mission_total?: number;
+  badges_awarded?: string[];
+};
+
+function optionText(option: Option) {
+  if (typeof option === "string") return option;
+  return option.label ?? option.text ?? "Answer";
+}
+
+type EpisodeStoryProfile = {
+  headings: [string, string, string, string];
+  lines: [string, string, string, string];
+  takeaway: string;
+};
+
+const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
+  "the-friendly-stranger": {
+    headings: ["A stranger opens the conversation.", "Trust is being built quickly.", "Small requests can test your boundaries.", "Choose what earns your trust."],
+    lines: ["A friendly stranger starts a conversation online and quickly seems unusually interested in you.", "The contact builds rapport before asking for help, information, or a small favour.", "You must judge the request by evidence, not friendliness or a convincing profile.", "Your objective: set safe boundaries and verify claims before sharing anything valuable."],
+    takeaway: "Friendliness is not proof of identity. Keep personal details private, question unusual requests, and verify a person's claims independently."
+  },
+  "the-urgency-game": {
+    headings: ["A deadline appears.", "Pressure changes your thinking.", "The clock is part of the trap.", "Take back control of the decision."],
+    lines: ["A message arrives with an offer or warning that supposedly expires today.", "The sender pushes you to act before you can check the details.", "Fear of loss and urgency are being used to bypass careful judgment.", "Your objective: slow down, verify the request independently, and refuse unsafe pressure."],
+    takeaway: "Urgency is a tactic, not evidence. Pause and verify independently before sending money, sharing codes, or opening links."
+  },
+  "the-phishing-trap": {
+    headings: ["The message looks official.", "The details tell another story.", "A link is not proof of safety.", "Inspect before you click."],
+    lines: ["A convincing message claims that an account needs attention.", "The branding may look familiar, but the sender, destination, or wording deserves scrutiny.", "A link can lead somewhere different from the service it appears to represent.", "Your objective: inspect the evidence and reach the service through an independently found official channel."],
+    takeaway: "A familiar logo or urgent warning can be copied. Check the sender and destination, and use an official channel you find independently."
+  },
+  "trust-me-im-from-your-bank": {
+    headings: ["A caller claims to be your bank.", "Confidence does not prove identity.", "Your security codes stay yours.", "Verify the caller independently."],
+    lines: ["Someone calls and claims to be protecting your bank account.", "The caller sounds authoritative and may insist that immediate action is necessary.", "Requests for an OTP, PIN, password, or unusual USSD action are serious warning signs.", "Your objective: end the unsolicited interaction and contact your bank through a trusted official channel."],
+    takeaway: "Caller ID, logos, and confident language do not establish identity. Never disclose PINs or OTPs; contact your bank using independently verified details."
+  },
+  "the-missing-otp": {
+    headings: ["A code arrives unexpectedly.", "Someone asks you to forward it.", "That code may unlock your account.", "Keep the code private."],
+    lines: ["A login or verification code arrives even though you did not request one.", "A person then claims the code was sent by mistake and asks you to share it.", "The request may be an attempt to complete an account takeover.", "Your objective: refuse to share the code and check your account through its official service."],
+    takeaway: "Never share an OTP or verification code. An unexpected code can signal an attempted login, so review account activity and secure access independently."
+  },
+  "the-account-under-siege": {
+    headings: ["An account warning appears.", "One password may protect many doors.", "Recovery choices matter.", "Secure the account at its source."],
+    lines: ["You receive an alert about a login you do not recognise.", "A reused password or compromised credential may put more than one account at risk.", "You need to separate genuine account signals from follow-up messages designed to exploit the alert.", "Your objective: verify the alert through the official service and strengthen affected account access."],
+    takeaway: "Use unique passwords and multifactor authentication. Verify security alerts directly in the official account, not through links in unexpected messages."
+  },
+  "the-device-is-the-door": {
+    headings: ["Your phone holds the keys.", "One device can connect many accounts.", "Physical access is digital access.", "Protect the doorway."],
+    lines: ["Your phone contains messages, payment apps, recovery channels, and personal information.", "A lost, borrowed, or unlocked device can expose more than the device itself.", "Screen locks, updates, app permissions, and account sessions all affect the risk.", "Your objective: identify the most important protections and reduce access to sensitive accounts."],
+    takeaway: "Secure your device with a strong screen lock, updates, careful app permissions, and account protections. A phone is often the recovery key to many services."
+  },
+  "the-code-they-need": {
+    headings: ["A verification code is requested.", "The request changes the risk.", "A code can complete a takeover.", "Keep authentication in your control."],
+    lines: ["A person or message asks you to read out or forward a login code.", "They may claim to be support, a friend, or someone fixing a technical problem.", "The code is intended to prove control of an account, so giving it away can defeat that protection.", "Your objective: reject the request and verify the situation through the service itself."],
+    takeaway: "Treat authentication codes like keys. Do not share them with callers, supposed support agents, or anyone who contacts you unexpectedly."
+  },
+  "the-session-hijack": {
+    headings: ["You are already signed in.", "An open session can be stolen.", "A password is not the only target.", "Check and protect active sessions."],
+    lines: ["You notice an unfamiliar prompt or activity while your account is already open.", "Some attacks aim to capture a session or trick you into approving access, rather than guessing a password.", "Untrusted downloads, deceptive pages, and unexpected approval requests can put an active session at risk.", "Your objective: review active sessions, revoke unfamiliar access, and use trusted security steps."],
+    takeaway: "Protect active sessions as well as passwords. Revoke unknown sessions, avoid untrusted downloads, and review unexpected access approvals."
+  },
+  "lock-it-down": {
+    headings: ["Several warning signs converge.", "Protect the account and the device.", "Act in the right order.", "Finish with stronger defenses."],
+    lines: ["A series of account and device warning signs now needs a coordinated response.", "You must decide what to verify first, what access to revoke, and how to avoid a second scam.", "Rushed changes on an untrusted device can expose new credentials or destroy useful context.", "Your objective: verify the incident, secure trusted access, and leave the account harder to compromise."],
+    takeaway: "When an account may be compromised, use a trusted device, verify through official channels, secure access, and review sessions and recovery options."
+  },
+  "the-payment-that-never-came": {
+    headings: ["A customer says the payment is complete.", "A screenshot is not settlement.", "Check the account, not the claim.", "Verify before releasing the goods."],
+    lines: ["A customer shows a payment notification or screenshot and asks to leave with the goods.", "The evidence may be delayed, edited, or unrelated to your account.", "The reliable check is the transaction record in your own official bank or payment service.", "Your objective: confirm the funds through your own account before treating the payment as complete."],
+    takeaway: "Do not rely on screenshots or messages as proof of payment. Confirm the transaction in your own official account before releasing goods or services."
+  },
+  "the-pos-switch": {
+    headings: ["A POS transaction feels routine.", "A small switch can redirect the money.", "Watch the amount and destination.", "Confirm the transaction yourself."],
+    lines: ["You are making or receiving a payment at a busy point of sale.", "A device, amount, recipient, or transaction prompt may be changed while attention is elsewhere.", "Rushing or trusting a displayed success message can hide a mismatch.", "Your objective: verify the amount, recipient, and final transaction record before proceeding."],
+    takeaway: "At a POS terminal, confirm the amount and recipient, protect your PIN, and check the final transaction status through the appropriate account or receipt."
+  },
+  "the-payment-link": {
+    headings: ["A payment link arrives.", "The destination may be disguised.", "A secure-looking page can still deceive.", "Verify the destination first."],
+    lines: ["Someone sends a link to collect a payment, refund, delivery fee, or account charge.", "The message may imitate a familiar service while sending you to a different domain.", "Entering card details, passwords, or OTPs on the wrong page can expose your account.", "Your objective: verify the request and destination before entering sensitive information or paying."],
+    takeaway: "Do not trust a payment link just because it looks polished. Verify the request and domain independently, and never disclose banking PINs or OTPs."
+  },
+  "the-investment-hook": {
+    headings: ["An opportunity promises fast returns.", "Guarantees are a warning sign.", "Pressure can replace due diligence.", "Check before you commit money."],
+    lines: ["An investment pitch promises unusually high or guaranteed returns.", "The promoter may use testimonials, screenshots, or a limited-time offer to build confidence.", "Those claims do not establish licensing, legitimacy, or the ability to withdraw funds.", "Your objective: independently check the provider, risks, and terms before committing money."],
+    takeaway: "Guaranteed profits and pressure to recruit or pay quickly are warning signs. Independently verify the provider and never invest money you cannot afford to lose."
+  },
+  "follow-the-money": {
+    headings: ["Several payment clues appear.", "Each record tells only part of the story.", "Verify the trail before acting.", "Make a decision supported by evidence."],
+    lines: ["A suspicious financial situation includes messages, payment claims, and transaction references.", "No single screenshot or confident explanation may tell the full story.", "You need to compare independent records and avoid sending more money to recover a supposed loss.", "Your objective: establish what the evidence supports and choose the safest next step."],
+    takeaway: "Compare transaction records with independent evidence. Do not pay extra fees to unlock refunds or recover funds without verifying the provider through official channels."
+  },
+  "the-document-request": {
+    headings: ["A request for your identity arrives.", "The reason deserves scrutiny.", "Sensitive data can be reused.", "Verify the need before sharing."],
+    lines: ["A message asks you to send an identity document or personal identification number to complete a routine process.", "The requester may use official language, but you still need to establish who will receive the data and why it is necessary.", "Identity documents and national identification details can be misused for impersonation or fraud.", "Your objective: independently verify the organisation and share only information that is genuinely required through a trusted channel."],
+    takeaway: "Treat NIN, BVN, identity documents, and personal records as sensitive. Verify the organisation, purpose, and channel before sharing, and disclose only what is necessary."
+  },
+  "the-digital-trail": {
+    headings: ["Small details begin to connect.", "Public clues can reveal a pattern.", "Context changes what a detail means.", "Limit what strangers can assemble."],
+    lines: ["A stranger seems to know details about your routine, contacts, or interests.", "Those clues may have been gathered from posts, profiles, comments, and public records over time.", "Individually harmless details can combine into a useful profile for impersonation or targeted scams.", "Your objective: identify exposed information and reduce what an unknown person can learn about you."],
+    takeaway: "Review public profiles and old posts from the perspective of a stranger. Remove unnecessary exposure and avoid publishing information that reveals routines, recovery details, or security answers."
+  },
+  "the-verification-trap": {
+    headings: ["A routine check asks for more.", "Verification can be impersonated.", "The requested data may be the real target.", "Check through a separate channel."],
+    lines: ["A service claims that your identity or account must be verified immediately.", "The request asks for information or documents that seem excessive for the stated purpose.", "Attackers can imitate a legitimate verification process to collect data or authentication secrets.", "Your objective: contact the service through an independently located official channel and confirm exactly what is required."],
+    takeaway: "A request labelled verification is not automatically legitimate. Confirm the request independently and never disclose passwords, PINs, or OTPs as proof of identity."
+  },
+  "the-impersonation-file": {
+    headings: ["Someone appears to be you.", "Personal details make the story convincing.", "A familiar profile is not proof.", "Verify the person behind the account."],
+    lines: ["A message or profile uses your name, photo, workplace, or other details to appear genuine.", "The impersonator may contact friends, colleagues, or services and ask for money or access.", "Copied personal information can make a false identity look convincing without proving who controls it.", "Your objective: preserve relevant evidence, warn affected contacts through trusted channels, and report the impersonation to the platform."],
+    takeaway: "If someone impersonates you, preserve URLs and timestamps, report the profile, and alert affected contacts using a separate trusted channel. Do not engage with suspicious requests."
+  },
+  "protect-your-identity": {
+    headings: ["The clues form a personal profile.", "Reduce the information exposed.", "Secure the accounts tied to you.", "Make identity protection routine."],
+    lines: ["Several small exposures could now be combined to impersonate you or target your accounts.", "You need to decide what to remove, what to secure, and which suspicious requests deserve a response.", "Protecting identity includes account security, careful disclosure, and monitoring for misuse.", "Your objective: reduce unnecessary exposure and establish practical habits that protect your identity over time."],
+    takeaway: "Limit personal data sharing, use unique passwords and multifactor authentication, and act quickly if you suspect identity misuse. Verify any recovery or reporting service independently."
+  },
+  "the-download-you-didnt-verify": {
+    headings: ["A useful app appears outside the store.", "The installer asks for trust first.", "Malware can imitate legitimate tools.", "Verify before installing."],
+    lines: ["A message offers an APK or installer that promises a prize, delivery update, banking fix, or urgent service.", "The sender asks you to install it and grant permissions before you can verify the source.", "An untrusted app can steal information, intercept activity, or misuse device access.", "Your objective: refuse the unverified install and obtain software only from a trusted official source."],
+    takeaway: "Do not install APKs from unsolicited messages or unknown websites. Verify the publisher and source, keep device protections enabled, and review permissions before installing."
+  },
+  "permissions-with-a-price": {
+    headings: ["An app asks for broad access.", "The permission does not fit the job.", "Excess access increases exposure.", "Grant only what is necessary."],
+    lines: ["A simple app requests access to contacts, messages, accessibility, files, or other sensitive functions.", "Some permissions may be unrelated to the feature the app claims to provide.", "Excessive access can expose data or allow misuse if the app is malicious or compromised.", "Your objective: evaluate the permission against the app's real purpose and deny access that is not necessary."],
+    takeaway: "Review permissions in context. Deny unnecessary access, remove suspicious apps, and revisit permissions periodically rather than accepting every prompt."
+  },
+  "the-lost-phone": {
+    headings: ["Your phone is missing.", "Your accounts may still be exposed.", "Act through trusted recovery tools.", "Protect access while you search."],
+    lines: ["You realise your phone is lost, and it may contain messages, payment apps, and account sessions.", "Waiting can give someone time to access sensitive information, especially if the device was unlocked.", "You need to secure your accounts and SIM while using official device-finding and recovery services.", "Your objective: protect account access, contact your mobile provider where appropriate, and use trusted tools to locate or secure the device."],
+    takeaway: "Use official device-finding tools, lock or erase a missing device when appropriate, secure important accounts, and contact your mobile provider if your SIM may be at risk."
+  },
+  "the-connection-trap": {
+    headings: ["A connection offers quick convenience.", "The accessory or network is unknown.", "Data can travel through the wrong path.", "Choose a trusted connection."],
+    lines: ["You are offered a public Wi-Fi network, unfamiliar cable, or charging point while away from home.", "The name or appearance does not prove that the connection is safe.", "A hostile network or accessory may expose traffic or attempt unwanted data access.", "Your objective: use a trusted connection and avoid sensitive activity on connections you cannot verify."],
+    takeaway: "Prefer trusted networks and your own charger or power adapter. Avoid sensitive account activity on unknown Wi-Fi, and disable unnecessary sharing and automatic connection features."
+  },
+  "when-the-phone-turns-strange": {
+    headings: ["Your phone starts behaving differently.", "One symptom is not a diagnosis.", "Check before making risky changes.", "Respond safely and methodically."],
+    lines: ["Your phone shows unusual pop-ups, unfamiliar apps, unexpected data use, or account alerts.", "Some symptoms have ordinary causes, but a combination of unexplained changes deserves investigation.", "Randomly installing cleaner apps or following unsolicited support instructions can make the problem worse.", "Your objective: preserve relevant details, review trusted device settings, remove suspicious access, and seek official support when needed."],
+    takeaway: "Investigate unusual device behaviour calmly. Review installed apps and permissions, update the system, secure accounts from a trusted device, and use official support rather than unknown repair links."
+  }
+  ,
+  "the-link-looks-right": {
+    headings: ["A familiar link appears.", "Appearances can be copied.", "Inspect the destination first.", "Trust the verified address."],
+    lines: ["A message arrives with a link that looks like a service you use every day.", "Scammers can imitate logos, page layouts, and familiar words while sending you to a different destination.", "Pause before opening it. Check the full domain through a trusted route, and avoid signing in from an unexpected message.", "Your objective: reach the service by typing its known address or using its official app, then check for the claimed alert there."],
+    takeaway: "A familiar-looking link is not proof of safety. Verify the domain independently and access important accounts through a known, trusted route."
+  },
+  "the-domain-check": {
+    headings: ["One letter changes the destination.", "Read beyond the brand name.", "Use an independent route.", "Verify before you sign in."],
+    lines: ["A website name resembles a trusted bank or delivery company, but something feels slightly different.", "Lookalike domains may add words, swap characters, or use an unfamiliar ending to appear legitimate.", "Do not rely on the logo or padlock alone. Compare the domain with the address published by the organisation through an independent source.", "Your objective: leave the suspicious page and open the official service using a saved bookmark or verified address."],
+    takeaway: "Check the complete domain, not just the brand name. HTTPS protects the connection to a site; it does not prove the site is genuine."
+  },
+  "the-browser-warning": {
+    headings: ["Your browser raises an alert.", "The warning is there for a reason.", "Do not force your way through.", "Choose the safer route."],
+    lines: ["A page you were sent to displays a browser warning about security or a potentially deceptive site.", "An attacker may pressure you to ignore the warning, claiming it is just a temporary problem.", "Do not enter passwords, payment details, or recovery codes, and do not bypass the warning just to complete the task.", "Your objective: close the page and contact the organisation through its official app, known address, or verified support channel."],
+    takeaway: "Treat browser security warnings seriously. Stop, close the page, and verify the destination independently instead of bypassing the alert."
+  },
+  "the-qr-detour": {
+    headings: ["A QR code promises convenience.", "The destination stays hidden at first.", "Preview before proceeding.", "Verify the service yourself."],
+    lines: ["A poster, package, or message asks you to scan a QR code to pay, claim a prize, or resolve an account issue.", "A QR code can conceal a malicious or misleading destination just as an ordinary link can.", "Preview the destination before opening it. Be especially cautious if it asks for urgent payment, credentials, or an app download.", "Your objective: confirm the request with the organisation and use its official website or app rather than an unverified QR destination."],
+    takeaway: "QR codes are links in another form. Preview the address, question unexpected payment requests, and verify through a trusted channel."
+  },
+  "the-safe-connection": {
+    headings: ["You need to connect while away.", "Convenience can expose sensitive activity.", "Choose a trusted connection.", "Protect the account as well."],
+    lines: ["You are in a public place and need to check email or make an important transaction.", "An unfamiliar Wi-Fi network may be operated by someone trying to observe or redirect your activity.", "Prefer mobile data or a trusted network for sensitive actions. Avoid unexpected network sign-in pages and keep your device updated.", "Your objective: use a trusted connection, access the service through its official app or address, and enable multifactor authentication."],
+    takeaway: "Use trusted connectivity for sensitive activity. HTTPS and multifactor authentication help, but they do not make every public network or pop-up trustworthy."
+  },
+  "the-wallet-door": {
+    headings: ["Your wallet is the doorway.", "The wrong approval can be costly.", "Inspect the request carefully.", "Keep control of your assets."],
+    lines: ["A crypto site asks you to connect your wallet before you can view a reward or complete a transaction.", "Connecting a wallet is not the same as sending funds, but follow-up signature or token approval requests can grant meaningful permissions.", "Confirm the website independently and read what the wallet is asking you to sign. Never share your recovery phrase with a site or support agent.", "Your objective: reject unclear requests and use the wallet's trusted interface to review permissions and transaction details."],
+    takeaway: "Verify crypto sites and inspect every signature or approval. A recovery phrase must remain private; legitimate support does not need it."
+  },
+  "the-recovery-phrase": {
+    headings: ["Someone offers to restore your wallet.", "They ask for your recovery phrase.", "That phrase controls access.", "Keep it offline and private."],
+    lines: ["A message claims your wallet will be frozen unless you validate it by entering your recovery phrase.", "Anyone who obtains the phrase may be able to take control of the wallet and its assets.", "Do not type the phrase into a website, share it in chat, or send it to supposed support staff.", "Your objective: dismiss the request, use the wallet's official documentation, and secure the phrase in a private offline location."],
+    takeaway: "Never disclose a wallet recovery phrase. Treat requests to enter or send it online as a critical warning sign."
+  },
+  "the-approval-trap": {
+    headings: ["A transaction asks for approval.", "The wording may hide broad access.", "Read before signing.", "Revoke access when appropriate."],
+    lines: ["A decentralised application asks you to approve a token or sign a message to continue.", "Some approvals can allow a contract to move tokens later; a signature may also have consequences beyond a simple login.", "Check the asset, amount, spender, network, and purpose using trusted wallet details. Reject anything you cannot explain.", "Your objective: approve only what is necessary and review existing token permissions through a reputable, independently verified tool."],
+    takeaway: "Do not sign blindly. Understand the spender and scope of an approval, limit permissions where possible, and review or revoke unnecessary access."
+  },
+  "the-network-switch": {
+    headings: ["The network selection looks familiar.", "A wrong network can mislead you.", "Check every transaction detail.", "Confirm before sending."],
+    lines: ["A crypto transfer screen offers multiple networks and a recipient address.", "Choosing an incompatible network or a fake network prompt can cause delays, confusion, or irreversible loss.", "Confirm the recipient, asset, network, and fees with the recipient through a trusted channel. Do not trust a copied address without checking it.", "Your objective: verify all details and, when appropriate, make a small test transfer before sending a larger amount."],
+    takeaway: "Crypto transfers may be irreversible. Verify the recipient address, asset, network, and fees before confirming."
+  },
+  "the-irreversible-choice": {
+    headings: ["The transfer is ready to send.", "There may be no undo button.", "Slow down the final check.", "Only confirm when certain."],
+    lines: ["Someone pressures you to send crypto immediately to unlock an investment, avoid a penalty, or recover funds.", "Urgency is a common manipulation tactic, and blockchain transfers generally cannot be reversed by a bank-style dispute.", "Stop and independently verify the person, platform, wallet address, and reason for payment. Do not send more money to recover a supposed loss.", "Your objective: refuse the pressure, consult a trusted person if uncertain, and confirm only a legitimate transfer you fully understand."],
+    takeaway: "Treat urgency around crypto payments as a warning. Verify independently and remember that confirmed transfers are often irreversible."
+  },
+  "the-first-response": {
+    headings: ["You suspect an account is compromised.", "Act from a trusted device.", "Contain access first.", "Keep a clear record."],
+    lines: ["An unfamiliar login alert or activity suggests someone may have accessed your account.", "Panic can lead to clicking fake support links or deleting useful evidence.", "Use a trusted device and the official service to secure the account, change the password, end unknown sessions, and strengthen multifactor authentication.", "Your objective: record the alert details and time, secure related accounts, and contact official support if access or money is at risk."],
+    takeaway: "Respond calmly from a trusted device. Secure access, terminate unknown sessions, preserve relevant alerts, and use official support channels."
+  },
+  "contain-the-damage": {
+    headings: ["Suspicious activity is still happening.", "Limit further access safely.", "Secure connected accounts.", "Escalate without delay."],
+    lines: ["You discover suspicious activity spreading across email, social accounts, or financial services.", "A compromised email account can be used to reset passwords elsewhere, so connected accounts may also be at risk.", "From a trusted device, secure the primary email first where appropriate, end unfamiliar sessions, revoke suspicious app access, and notify your bank quickly if transactions are involved.", "Your objective: limit further damage, avoid interacting with the attacker, and follow the affected providers' official recovery steps."],
+    takeaway: "Contain a suspected compromise by securing key accounts, ending unknown sessions, reviewing app access, and alerting financial providers promptly when needed."
+  },
+  "secure-the-account": {
+    headings: ["Access is back in your hands.", "Make the recovery last.", "Remove hidden persistence.", "Strengthen the account."],
+    lines: ["You have regained access, but that does not guarantee an attacker has lost every route back in.", "Unknown sessions, recovery details, forwarding rules, linked apps, or changed contact information may preserve access.", "Review account recovery methods, logged-in devices, forwarding settings, connected applications, and recent security events.", "Your objective: set a unique password, enable multifactor authentication, update recovery details, and save backup codes securely."],
+    takeaway: "After recovery, review sessions, recovery options, forwarding rules, and connected apps. Use a unique password and multifactor authentication."
+  },
+  "the-evidence-trail": {
+    headings: ["The incident leaves clues.", "Preserve before you clean up.", "Record facts, not guesses.", "Share evidence securely."],
+    lines: ["You need to explain what happened to a service provider, bank, employer, or investigator.", "Deleting messages, resetting devices too early, or editing screenshots can remove context needed to understand the incident.", "Keep original messages, timestamps, transaction references, alerts, and relevant screenshots. Do not forward suspicious links by opening them or alter original records.", "Your objective: store copies securely, note what you observed and when, and provide them only to the appropriate official support or response team."],
+    takeaway: "Preserve original evidence and timelines, distinguish observations from assumptions, and share records only through appropriate secure channels."
+  },
+  "back-from-the-breach": {
+    headings: ["Recovery is more than a new password.", "Check what changed during the incident.", "Rebuild trust step by step.", "Turn the lesson into protection."],
+    lines: ["The immediate threat appears contained, and you are ready to return to normal activity.", "An attacker may have changed recovery settings, accessed sensitive data, or used the account to contact other people.", "Review account activity, notify affected contacts when appropriate, check financial records, and follow official guidance for any exposed personal data.", "Your objective: document the incident, close remaining access paths, and adopt safeguards that reduce the chance of a repeat."],
+    takeaway: "After an incident, verify recovery settings and recent activity, notify affected parties where necessary, preserve records, and improve safeguards."
+  },
+  "the-invoice-trap": {
+    headings: ["An invoice arrives unexpectedly.", "Familiar details can be copied.", "Confirm the payment change.", "Protect the business funds."],
+    lines: ["Your business receives an invoice or a notice that a supplier's bank details have changed.", "A convincing logo, correct names, or a familiar email thread does not prove the request is genuine.", "Verify the invoice and any changed account details using a known phone number or established contact, not the contact details in the new message.", "Your objective: pause payment until the supplier independently confirms the change and follow your organisation's payment approval process."],
+    takeaway: "Independently confirm new invoices and bank-detail changes through a previously trusted contact channel before sending money."
+  },
+  "the-executive-impersonation": {
+    headings: ["A senior person makes an urgent request.", "Authority can be used as pressure.", "Follow the same controls.", "Verify before acting."],
+    lines: ["A message that appears to come from a director asks you to make a confidential or urgent payment.", "Attackers may imitate executives and discourage questions by invoking rank, secrecy, or a deadline.", "Do not bypass approval procedures. Verify the request through a separate, established channel and involve the appropriate colleague when required.", "Your objective: confirm the requester's identity and purpose before sharing sensitive information or authorising a transaction."],
+    takeaway: "Urgency and seniority are not proof of identity. Keep payment controls in place and verify unusual requests independently."
+  },
+  "the-shared-account": {
+    headings: ["A team shares one login.", "Convenience hides responsibility.", "Give each person accountable access.", "Review access regularly."],
+    lines: ["Several staff members use the same account because it seems easier than managing individual access.", "Shared credentials make it difficult to identify actions, remove one person's access, or spot misuse.", "Where possible, create named user accounts, apply least-privilege permissions, enable multifactor authentication, and use an approved password manager for credentials that must be shared.", "Your objective: replace unnecessary shared logins with accountable access and promptly remove access that is no longer needed."],
+    takeaway: "Prefer individual accounts, least-privilege access, multifactor authentication, and regular access reviews over shared passwords."
+  },
+  "the-data-exit": {
+    headings: ["A file is about to leave the team.", "Small transfers can expose sensitive data.", "Check destination and permission.", "Share only what is necessary."],
+    lines: ["A colleague or external contact asks you to send a customer list, payroll sheet, or internal document to a new destination.", "The request may be legitimate, mistaken, or an attempt to move confidential information outside approved systems.", "Confirm the recipient and business purpose, use an approved sharing method, check access settings, and remove unnecessary personal or confidential details.", "Your objective: share the minimum necessary information with an authorised recipient and follow your organisation's data-handling policy."],
+    takeaway: "Before sharing business data, verify the recipient and purpose, minimise the information, and use approved access-controlled channels."
+  },
+  "the-business-under-attack": {
+    headings: ["Several warning signs appear together.", "Coordinate instead of improvising.", "Protect people and operations.", "Learn from the incident."],
+    lines: ["Staff report suspicious emails, account alerts, or unusual requests around the same time.", "Treating each report in isolation may delay a coordinated response or cause evidence to be lost.", "Report the signs through the organisation's established incident channel, avoid forwarding dangerous links, and follow the response lead's instructions.", "Your objective: contain the incident safely, preserve relevant records, communicate through trusted channels, and document lessons for improvement."],
+    takeaway: "Coordinate incident response, preserve evidence, use trusted communications, and follow established business continuity and reporting procedures."
+  },
+  "the-oversharing-habit": {
+    headings: ["A harmless post reveals more than expected.", "Details can combine into a profile.", "Pause before publishing.", "Share with intention."],
+    lines: ["A public post reveals your birthday, workplace, travel plans, or the names of people close to you.", "Separate details can be combined to guess security answers, impersonate you, or target you with believable scams.", "Review the audience and remove details that are not needed. Avoid posting live travel plans, identity documents, or account-recovery clues.", "Your objective: share deliberately, limit the audience, and keep private information out of public posts."],
+    takeaway: "Think about how public details can be combined. Limit audiences and avoid sharing identity or account-recovery information unnecessarily."
+  },
+  "the-app-data-grab": {
+    headings: ["An app asks for broad permissions.", "Access should match its purpose.", "Review what it can reach.", "Keep only what makes sense."],
+    lines: ["A simple app requests access to contacts, location, microphone, photos, or other data unrelated to its main function.", "Excessive permissions can expose personal information, even when an app's appearance seems ordinary.", "Check the developer and privacy information, deny permissions that are not necessary, and install apps only from trusted sources.", "Your objective: remove unnecessary access and uninstall apps you do not trust or no longer use."],
+    takeaway: "Grant only permissions that are necessary for an app's purpose, review them periodically, and remove apps you no longer trust."
+  },
+  "the-public-profile": {
+    headings: ["Your profile is open to everyone.", "Public details invite targeted contact.", "Review visibility settings.", "Keep sensitive details private."],
+    lines: ["Your social profile reveals your phone number, routine, workplace, family links, or other identifying information.", "Scammers can use public details to impersonate people you know or make fraudulent messages seem credible.", "Review profile visibility, friend or follower lists, tagging settings, and contact information. Remove details strangers do not need to know.", "Your objective: reduce unnecessary exposure while keeping the information you genuinely want public."],
+    takeaway: "Review profile and contact visibility, limit unnecessary personal details, and be cautious with unexpected messages that cite public information."
+  },
+  "the-data-broker": {
+    headings: ["A service knows details about you.", "Information may travel between services.", "Limit unnecessary collection.", "Use your rights and settings."],
+    lines: ["You discover that a people-search site or online service lists personal details you did not expect to be public.", "Information can be collected from public records, apps, websites, and other sources, then combined or republished.", "Review the service's privacy and removal process, tighten account settings, and avoid giving additional information to unverified sites that promise instant removal.", "Your objective: document the exposure, use legitimate opt-out or removal routes where available, and reduce future data sharing."],
+    takeaway: "Use legitimate privacy controls and removal processes where available, and be wary of services that demand more sensitive data to fix an exposure."
+  },
+  "the-privacy-reset": {
+    headings: ["It is time to review your digital footprint.", "Small settings make a difference.", "Start with the highest risks.", "Make privacy a routine."],
+    lines: ["You want to reduce what apps, accounts, and strangers can learn about you online.", "Privacy is not one switch; account visibility, app permissions, location access, and old accounts all matter.", "Review public profiles, location permissions, connected apps, active sessions, and unused accounts. Strengthen important accounts with unique passwords and multifactor authentication.", "Your objective: make a short review routine and revisit it whenever you install an app, change a device, or notice unexpected activity."],
+    takeaway: "Build a regular privacy check: review sharing, permissions, sessions, connected apps, and unused accounts."
+  },
+  "the-first-impression": {
+    headings: ["A message looks professional.", "Polish is easy to imitate.", "Check the source, not the style.", "Verify the claim independently."],
+    lines: ["You receive a polished message offering a job, grant, prize, delivery, or account update.", "Professional language, logos, and testimonials can be copied; they are not proof that the sender or offer is genuine.", "Check the sender and domain, look for independent confirmation, and be cautious if the offer demands fees, credentials, or personal documents immediately.", "Your objective: verify the organisation through a trusted independent source before responding or sharing information."],
+    takeaway: "Judge a message by verifiable evidence, not appearance. Independently confirm the organisation and be wary of upfront fees or urgent data requests."
+  },
+  "the-money-moment": {
+    headings: ["The request reaches your wallet.", "Pressure can rush a costly choice.", "Pause and check the facts.", "Pay only after verification."],
+    lines: ["Someone asks you to pay a fee to unlock a prize, secure a job, receive a grant, or recover lost money.", "Fraudsters often create urgency or promise a larger payout to make the first payment feel harmless.", "Verify the offer and organisation independently, speak with a trusted person, and never share a PIN, OTP, or banking password to receive funds.", "Your objective: refuse unexplained upfront payments and confirm every payment request before authorising it."],
+    takeaway: "Verify the offer before paying. Do not disclose PINs or OTPs, and be suspicious of fees demanded to release prizes, jobs, grants, or recovered funds."
+  },
+  "the-access-point": {
+    headings: ["Someone asks for access.", "Access can expose more than one file.", "Confirm identity and necessity.", "Grant the minimum required."],
+    lines: ["A person asks for a login code, account invitation, remote access, or permission to view a file.", "A small-looking access request can expose an entire account, device, or organisation.", "Confirm the person's identity and reason through a trusted channel. Never share one-time codes or passwords, and use limited, revocable permissions when access is legitimate.", "Your objective: grant only necessary access to verified people and review or remove it when the task ends."],
+    takeaway: "Verify who is asking and why. Never share authentication codes, and use the least access needed with a clear end point."
+  },
+  "the-identity-test": {
+    headings: ["A stranger claims to be someone you know.", "Names and photos can be copied.", "Use a second channel.", "Confirm before sharing."],
+    lines: ["A familiar name or profile asks for money, sensitive documents, or urgent help.", "An account may be impersonated or compromised even when the profile picture and conversation history look real.", "Contact the person using a previously known number or another established channel. Ask a question that does not reveal private information, and do not rely solely on the incoming account.", "Your objective: confirm the person's identity independently before sending money, codes, or personal information."],
+    takeaway: "Verify unexpected requests for money or sensitive information through a separate, previously trusted channel."
+  },
+  "the-recovery-choice": {
+    headings: ["You need to recover an account.", "Fake recovery help can worsen the loss.", "Use the official process.", "Secure the account afterward."],
+    lines: ["You are locked out of an account and find a message offering quick recovery for a fee or asking for your verification code.", "Impersonated support services often target people at their most vulnerable and may steal more information or money.", "Start from the service's official app or typed address. Never give support agents your password, OTP, or wallet recovery phrase.", "Your objective: complete the official recovery process, review sessions and recovery details afterward, and report suspicious recovery offers."],
+    takeaway: "Recover accounts only through official channels. Never pay unverified recovery agents or disclose passwords, OTPs, or wallet recovery phrases."
+  }
+};
+
+
+export default function InteractiveExperiencePage() {
+  const supabase = useMemo(() => createClient(), []);
+  const [stage, setStage] = useState<"avatar" | "intro" | "decision" | "outcome" | "complete" | "signin">("avatar");
+  const [avatarId, setAvatarId] = useState("alex");
+  const [missionSlug, setMissionSlug] = useState("the-friendly-stranger");
+  const [lineIndex, setLineIndex] = useState(0);
+  const [challenges, setChallenges] = useState<Challenge[]>([]);
+  const [mission, setMission] = useState<Mission | null>(null);
+  const [seasonNumber, setSeasonNumber] = useState(1);
+  const [seasonTitle, setSeasonTitle] = useState("The Art of Deception");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [challengeStartedAt, setChallengeStartedAt] = useState<string | null>(null);
+  const [secondsRemaining, setSecondsRemaining] = useState<number | null>(null);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [soundOn, setSoundOn] = useState(true);
+  const [signedIn, setSignedIn] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [starting, setStarting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [sessionXp, setSessionXp] = useState(0);
+  const [correctIds, setCorrectIds] = useState<Set<string>>(new Set());
+  const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
+  const [lastResult, setLastResult] = useState<Outcome | null>(null);
+  const [retryMode, setRetryMode] = useState(false);
+
+  useEffect(() => {
+    setGameAudioEnabled(soundOn);
+    if (!soundOn) {
+      stopGameAmbience();
+      return;
+    }
+
+    if (stage === "avatar" || stage === "intro") {
+      playGameAmbience("cinematic");
+    } else if (stage === "decision" || stage === "outcome" || stage === "complete" || stage === "signin") {
+      playGameAmbience("gameplay");
+    } else {
+      stopGameAmbience();
+    }
+  }, [soundOn, stage]);
+
+  // Stop audio only when the player leaves this experience route, not whenever
+  // a question or feedback screen changes.
+  useEffect(() => () => stopGameAmbience(), []);
+
+  useEffect(() => {
+    if (!soundOn) return;
+    if (stage === "outcome" && outcome) {
+      playGameSound(outcome.correct ? "correct" : "incorrect");
+      if ((outcome.xp_earned ?? 0) + (outcome.mission_completion_xp ?? 0) > 0) {
+        const rewardTimer = window.setTimeout(() => playGameSound("xp"), 280);
+        return () => window.clearTimeout(rewardTimer);
+      }
+    }
+    if (stage === "complete") playGameSound("complete");
+  }, [soundOn, stage, outcome]);
+
+  // Always show the submitted answer from the top of its full, scrollable result screen.
+  useLayoutEffect(() => {
+    if (stage !== "outcome" && stage !== "complete") return;
+    // Both answer feedback and episode completion should start at their headline.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [stage, outcome]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadMission() {
+      try {
+        const requestedMissionSlug = new URLSearchParams(window.location.search).get("mission") || "the-friendly-stranger";
+        const isUrgencyMission = requestedMissionSlug === "the-urgency-game";
+        setMissionSlug(requestedMissionSlug);
+        const [{ data: authData }, { data: missionData, error: missionError }, { data: seasonData }] = await Promise.all([
+          supabase.auth.getUser(),
+          supabase.from("challenge_missions")
+            .select("id,title,briefing,mission_number,campaign_id,challenge_count,completion_xp")
+            .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
+          supabase.from("challenge_campaigns").select("id,title,slug").eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true }),
+        ]);
+        if (!active) return;
+        const user = authData.user ?? null;
+        setSignedIn(Boolean(user));
+        if (missionError) throw new Error(missionError.message);
+        if (!missionData) throw new Error("This mission is not available right now.");
+        const missionRow = missionData as Mission;
+        setMission(missionRow);
+        const seasonIndex = (seasonData ?? []).findIndex((item) => item.id === missionRow.campaign_id);
+        setSeasonNumber(seasonIndex >= 0 ? seasonIndex + 1 : 1);
+        setSeasonTitle(seasonIndex >= 0 ? (seasonData?.[seasonIndex]?.title ?? "The Art of Deception") : "The Art of Deception");
+
+        const { data: challengeData, error: challengeError } = await supabase.from("challenge_definitions")
+          .select("id,slug,title,description,challenge_type,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
+          .eq("mission_id", missionRow.id).eq("active", true).order("mission_order", { ascending: true });
+        if (challengeError) throw new Error(challengeError.message);
+        const normalized = ((challengeData ?? []) as Challenge[]).filter(
+          (item) => Array.isArray(item.options) && item.options.length > 0,
+        );
+        if (!normalized.length) throw new Error("This episode has no active challenges.");
+        if (!active) return;
+        setChallenges(normalized);
+
+        let savedAvatar: string | null = null;
+        try {
+          savedAvatar = window.localStorage.getItem(GAME_AVATAR_KEY);
+          if (savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) {
+            setAvatarId(savedAvatar);
+            setStage("intro");
+          }
+        } catch { /* local identity is optional */ }
+
+        if (user) {
+          const { data: attempts } = await supabase.from("challenge_attempts")
+            .select("challenge_id,is_correct,status")
+            .eq("user_id", user.id).eq("status", "completed")
+            .in("challenge_id", normalized.map((item) => item.id));
+          if (!active) return;
+          const answered = new Set((attempts ?? []).map((item) => item.challenge_id as string));
+          const correct = new Set((attempts ?? []).filter((item) => item.is_correct === true).map((item) => item.challenge_id as string));
+          setAnsweredIds(answered);
+          setCorrectIds(correct);
+          const firstUnanswered = normalized.findIndex((item) => !answered.has(item.id));
+          if (correct.size === normalized.length) {
+            setCurrentIndex(normalized.length - 1);
+            setStage((savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) ? "complete" : "avatar");
+          } else if (firstUnanswered >= 0) {
+            setCurrentIndex(firstUnanswered);
+          } else if (answered.size >= normalized.length) {
+            setCurrentIndex(normalized.length - 1);
+            setStage((savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) ? "complete" : "avatar");
+          }
+        }
+      } catch (loadError) {
+        if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadMission();
+    return () => { active = false; };
+  }, [supabase]);
+
+  useEffect(() => {
+    if (stage !== "intro" || lineIndex >= introLines.length) return;
+    const timer = window.setTimeout(() => setLineIndex((value) => value + 1), 2500);
+    return () => window.clearTimeout(timer);
+  }, [stage, lineIndex]);
+
+  const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
+  const urgencyMission = missionSlug === "the-urgency-game";
+  const phishingMission = missionSlug === "the-phishing-trap";
+  const bankImpersonationMission = missionSlug === "trust-me-im-from-your-bank";
+  const otpMission = missionSlug === "the-missing-otp";
+  const missionLabel = mission?.title?.toUpperCase() ?? "YOUR NEXT EPISODE";
+  const missionNumberLabel = mission ? String(mission.mission_number).padStart(2, "0") : "01";
+  const episodeStory = episodeStoryProfiles[missionSlug] ?? null;
+  const introHeading = episodeStory
+    ? episodeStory.headings[Math.min(lineIndex, episodeStory.headings.length - 1)]
+    : urgencyMission
+      ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
+      : phishingMission
+        ? (lineIndex === 0 ? "It looks official." : lineIndex === 1 ? "Details reveal the trap." : lineIndex === 2 ? "The link is the lure." : "Your decisions matter.")
+        : bankImpersonationMission
+          ? (lineIndex === 0 ? "The caller claims authority." : lineIndex === 1 ? "A bank logo proves nothing." : lineIndex === 2 ? "Your codes belong to you." : "Verify the person, not the claim.")
+          : otpMission
+            ? (lineIndex === 0 ? "A code arrives unexpectedly." : lineIndex === 1 ? "Someone asks you to share it." : lineIndex === 2 ? "That code can unlock your account." : "Keep the code private.")
+            : lineIndex === 0
+              ? (challenges[0]?.title ?? mission?.title ?? "Your next security decision")
+              : lineIndex === 1
+                ? (mission?.title ?? seasonTitle)
+                : lineIndex === 2
+                  ? "Examine the evidence before you act."
+                  : "Your decisions matter.";
+  const missionTakeaway = episodeStory?.takeaway ?? (urgencyMission
+    ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
+    : phishingMission
+      ? "A message can look official and still be dangerous. Inspect the details and verify through an independently found official channel."
+      : bankImpersonationMission
+        ? "A bank's name, logo, or caller ID does not prove identity. End unsolicited calls and contact the institution using an official channel you find independently."
+        : otpMission
+          ? "Never share an OTP or registration code with another person. If a code arrives unexpectedly, secure the account and check activity through the official service."
+          : (mission?.briefing?.trim() || "Pause before acting, examine the evidence, and verify through an independently found official channel. Do not share codes, money, or sensitive information until you have confirmed who is asking and why."));
+  const introLines = episodeStory?.lines ?? (urgencyMission
+    ? [
+        "A message arrives with an offer that expires today.",
+        "The sender wants you to act before you have time to think.",
+        "A deadline, a payment request, and fear of missing out begin to stack up.",
+        "Your mission: slow the pressure down and verify before you act.",
+      ]
+    : phishingMission
+      ? [
+          "A message looks official. That is exactly why you should look closer.",
+          "A familiar logo, a convincing warning, and a link are designed to earn your trust.",
+          "The danger is hidden in the details the sender hopes you will ignore.",
+          "Your mission: inspect the message, verify the source, and never trust the link by default.",
+        ]
+      : bankImpersonationMission
+        ? [
+            "An incoming call claims to be from your bank's security team.",
+            "The caller sounds confident and says urgent action is needed to protect your account.",
+            "They may ask for an OTP, PIN, or USSD action to take control of the situation.",
+            "Your mission: refuse to share secrets and verify through a trusted official channel.",
+          ]
+        : otpMission
+          ? [
+              "A login code arrives even though you did not request one.",
+              "Soon after, someone says the code was sent by mistake and asks you to forward it.",
+              "The code may be the final step in an attempt to take over your account.",
+              "Your mission: keep the code private and secure your account independently.",
+            ]
+          : [
+              `Episode ${missionNumberLabel}: ${mission?.title ?? "Your next security challenge"}.`,
+              mission?.briefing?.trim() || `${seasonTitle} will test how you respond to a suspicious situation.`,
+              challenges[0]?.scenario_text?.trim() || `Your first challenge is ${challenges[0]?.title ?? "to identify the warning signs"}. Examine the details before you decide.`,
+              `Your objective: complete ${mission?.title ?? "this episode"} by making evidence-based security decisions.`,
+            ]);
+  const currentChallenge = challenges[currentIndex] ?? null;
+  const currentOptions = (currentChallenge?.options ?? []).map(optionText);
+
+  useEffect(() => {
+    if (stage !== "decision" || !attemptId || !challengeStartedAt || !currentChallenge?.time_limit_seconds) {
+      return;
+    }
+    const limitSeconds = currentChallenge.time_limit_seconds;
+    const updateRemaining = () => {
+      const elapsed = (Date.now() - new Date(challengeStartedAt).getTime()) / 1000;
+      setSecondsRemaining(Math.max(0, Math.ceil(limitSeconds - elapsed)));
+    };
+    updateRemaining();
+    const timer = window.setInterval(updateRemaining, 250);
+    return () => window.clearInterval(timer);
+  }, [stage, attemptId, challengeStartedAt, currentChallenge?.id, currentChallenge?.time_limit_seconds]);
+
+  const formattedTime = secondsRemaining === null ? null : `${Math.floor(secondsRemaining / 60).toString().padStart(2, "0")}:${(secondsRemaining % 60).toString().padStart(2, "0")}`;
+  const isLast = currentIndex === challenges.length - 1;
+  const allCorrect = challenges.length > 0 && correctIds.size >= challenges.length;
+  const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
+
+  const chooseAvatar = (id: string) => {
+    setAvatarId(id);
+    try { window.localStorage.setItem(GAME_AVATAR_KEY, id); } catch {}
+    setLineIndex(0);
+    setCurrentIndex(0);
+    setSelectedIndex(null);
+    setOutcome(null);
+    setError("");
+    setGameAudioEnabled(soundOn);
+    // Keep the cinematic intro soundtrack continuous from avatar selection
+    // into the story introduction. Do not interrupt it with an episode stinger.
+    setStage("intro");
+  };
+
+  const beginDecision = () => {
+    if (!signedIn) {
+      setStage("signin");
+      return;
+    }
+    if (allCorrect || (challenges.length > 0 && answeredIds.size >= challenges.length)) {
+      setStage("complete");
+      return;
+    }
+    setError("");
+    setSelectedIndex(null);
+    setOutcome(null);
+    playGameSound("enterChallenge");
+    setStage("decision");
+  };
+
+  async function startChallengeFor(challenge: Challenge) {
+    if (starting || submitting) return false;
+    if (!signedIn) {
+      setStage("signin");
+      return false;
+    }
+    setStarting(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/challenges/${challenge.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "start" }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to enter this challenge.");
+      setAttemptId(payload.attempt_id);
+      setChallengeStartedAt(typeof payload.started_at === "string" ? payload.started_at : new Date().toISOString());
+      return true;
+    } catch (startError) {
+      setError(startError instanceof Error ? startError.message : "Unable to enter this challenge.");
+      return false;
+    } finally {
+      setStarting(false);
+    }
+  }
+
+  async function startChallenge() {
+    if (!currentChallenge) return;
+    await startChallengeFor(currentChallenge);
+  }
+
+  async function submitAnswer() {
+    if (!currentChallenge || !attemptId || selectedIndex === null || submitting || outcome) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/challenges/${currentChallenge.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submit",
+          attempt_id: attemptId,
+          selected_choice_index: selectedIndex,
+          client_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to submit your decision.");
+      const result = payload as Outcome;
+      setOutcome(result);
+      setLastResult(result);
+      setSessionXp((value) => value + Math.max(0, result.xp_earned ?? 0) + Math.max(0, result.mission_completion_xp ?? 0));
+      setStage("outcome");
+      setAnsweredIds((previous) => new Set(previous).add(currentChallenge.id));
+      if (result.correct) setCorrectIds((previous) => new Set(previous).add(currentChallenge.id));
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Unable to submit your decision.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function continueMission() {
+    if (!currentChallenge || !outcome) return;
+    if (outcome.mission_completed) {
+      setStage("complete");
+      return;
+    }
+    if (isLast && !retryMode) {
+      setStage("complete");
+      return;
+    }
+
+    const nextIndex = retryMode
+      ? challenges.findIndex((item, index) => index > currentIndex && !correctIds.has(item.id))
+      : currentIndex + 1;
+
+    if (nextIndex < 0) {
+      setRetryMode(false);
+      setStage("complete");
+      return;
+    }
+    const nextChallenge = challenges[nextIndex];
+    if (!nextChallenge) {
+      setStage("complete");
+      return;
+    }
+
+    setCurrentIndex(nextIndex);
+    setAttemptId(null);
+    setChallengeStartedAt(null);
+    setSecondsRemaining(null);
+    setSelectedIndex(null);
+    setOutcome(null);
+    setError("");
+    playGameSound("enterChallenge");
+    setStage("decision");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // The enter-challenge stinger plays first. Scene music resumes as soon
+    // as the challenge screen is ready and the stinger has finished.
+    await startChallengeFor(nextChallenge);
+  }
+
+  async function retryMission() {
+    const firstUnpassed = challenges.findIndex((item) => !correctIds.has(item.id));
+    if (firstUnpassed < 0) {
+      setStage("complete");
+      return;
+    }
+
+    setRetryMode(true);
+    setCurrentIndex(firstUnpassed);
+    setAttemptId(null);
+    setChallengeStartedAt(null);
+    setSecondsRemaining(null);
+    setSelectedIndex(null);
+    setOutcome(null);
+    setLastResult(null);
+    setError("");
+    playGameSound("enterChallenge");
+    setStage("decision");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    await startChallengeFor(challenges[firstUnpassed]);
+  }
+
+  function restartStory() {
+    setLineIndex(0);
+    setCurrentIndex(0);
+    setSelectedIndex(null);
+    setAttemptId(null);
+    setOutcome(null);
+    setLastResult(null);
+    setSessionXp(0);
+    setError("");
+    setStage("intro");
+  }
+
+  if (loading) {
+    return <main className={styles.page}><section className={styles.stage}><div className={styles.completeScene}><p className={styles.kicker}>LOADING MISSION</p><h1>Preparing your story...</h1></div></section></main>;
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.topbar}>
+        <Link href="/missions" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
+        <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>VERIFY BEFORE YOU TRUST<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
+        <button className={styles.soundButton} onClick={() => { if (!soundOn) unlockGameAudio(); else setGameAudioEnabled(false); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
+      </header>
+
+      <section className={styles.stage}>
+        <div className={styles.sceneGlow} aria-hidden="true" />
+        <div className={styles.sceneGrid} aria-hidden="true" />
+        <div className={styles.missionTag}><span className={styles.liveDot} /> SEASON {String(seasonNumber).padStart(2, "0")} · {seasonTitle.toUpperCase()} <b>EPISODE {missionNumberLabel}</b></div>
+
+        {error && !mission && <div className={styles.completeScene}><p className={styles.kicker}>MISSION UNAVAILABLE</p><h1>We could not load the mission.</h1><p className={styles.completeLead}>{error}</p><Link href="/missions" className={styles.primaryButton}>Return to Mission Center <ArrowRight size={18}/></Link></div>}
+
+        {mission && stage === "avatar" && (
+          <div className={styles.avatarPicker}>
+            <p className={styles.kicker}>YOUR IN-GAME IDENTITY</p>
+            <h1>Choose the face that represents you.</h1>
+            <p className={styles.avatarIntro}>Choose your cyber identity before entering {missionLabel}. This character is separate from your account profile and stays on this device.</p>
+            <div className={styles.avatarGrid}>
+              {gameAvatars.map((avatar) => (
+                <button key={avatar.id} type="button" className={`${styles.avatarOption} ${avatarId === avatar.id ? styles.avatarOptionSelected : ""}`} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
+                  <span className={styles.avatarPortrait} style={{ backgroundImage: `url(${avatar.image})` }} />
+                  <span className={styles.avatarName}>{avatar.name}</span><span className={styles.avatarStyle}>{avatar.style}</span>
+                  <span className={styles.avatarMotto}>“{avatar.motto}”</span>
+                  {avatarId === avatar.id && <span className={styles.avatarChosen}>SELECTED</span>}
+                </button>
+              ))}
+            </div>
+            <button type="button" className={styles.primaryButton} onClick={() => chooseAvatar(avatarId)}>Use this character <ArrowRight size={18} /></button>
+            <p className={styles.avatarNote}>You can change your game identity later.</p>
+          </div>
+        )}
+
+        {mission && stage === "intro" && (
+          <div className={styles.introScene}>
+            <div className={styles.photoScene}>
+              <div className={`${styles.photoPanel} ${styles.scammerPanel}`}>
+                <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
+                <span className={styles.maskHood} aria-hidden="true" /><span className={styles.hackerLaptop} aria-hidden="true"><span /></span>
+                <span className={styles.characterLabel}>UNKNOWN CONTACT</span><span className={styles.scammerFlag}>UNVERIFIED</span>
+              </div>
+              <div className={styles.photoDivider} aria-hidden="true" />
+              <div className={styles.photoPanel}><div className={styles.personPhoto} style={{ backgroundImage: `url(${selectedAvatar.image})` }} role="img" aria-label={`Selected player avatar: ${selectedAvatar.name}`} /><span className={styles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span><span className={styles.playerIdentity}>{selectedAvatar.style}</span></div>
+            </div>
+            <div className={styles.storyText} aria-live="polite">
+              <p className={styles.kicker}>{missionLabel}</p>
+              <h1>{introHeading}</h1>
+              <p className={styles.storyLine}>{introLines[Math.min(lineIndex, introLines.length - 1)]}</p>
+              <div className={styles.lineProgress} aria-label={`Introduction ${Math.min(lineIndex + 1, introLines.length)} of ${introLines.length}`}>{introLines.map((_, i) => <span key={i} className={i <= lineIndex ? styles.lineActive : ""} />)}</div>
+            </div>
+            <div className={styles.introActions}>
+              <button className={styles.skipButton} onClick={() => setStage("avatar")}><RotateCcw size={15} /> Change identity</button>
+              <button className={styles.skipButton} onClick={beginDecision}>Skip introduction <ArrowRight size={16} /></button>
+              {lineIndex >= 4 && <button className={styles.primaryButton} onClick={beginDecision}>Enter Episode {missionNumberLabel} <ArrowRight size={18} /></button>}
+            </div>
+          </div>
+        )}
+
+        {mission && stage === "signin" && (
+          <div className={styles.completeScene}>
+            <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
+            <h1>Sign in to enter Episode {missionNumberLabel}.</h1>
+            <p className={styles.completeLead}>Your challenge answers, XP, streaks, and mission progress are saved to your account. Sign in first, then return to this story.</p>
+            <div className={styles.outcomeActions}><Link href={`/login?next=${encodeURIComponent(`/missions/experience?mission=${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
+          </div>
+        )}
+
+        {mission && stage === "decision" && currentChallenge && (
+          <div className={styles.decisionScene}>
+            <div className={styles.chapter}><span>EPISODE {missionNumberLabel} · {missionLabel}</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
+            {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
+              <div className={`${styles.timerBar} ${secondsRemaining !== null && secondsRemaining <= 10 ? styles.timerUrgent : ""} ${secondsRemaining === 0 ? styles.timerExpired : ""}`} role="timer" aria-label={`Time remaining: ${formattedTime}`}>
+                <span className={styles.timerLabel}>TIME REMAINING</span><strong>{formattedTime}</strong>
+                <span className={styles.timerTrack} aria-hidden="true"><span style={{ width: `${Math.min(100, (Math.max(0, secondsRemaining ?? 0) / currentChallenge.time_limit_seconds) * 100)}%` }} /></span>
+                {secondsRemaining === 0 && <span className={styles.timerNotice} role="status">Time expired. Submit your decision to record the outcome.</span>}
+              </div>
+            )}
+            <div className={styles.missionProgress}><span style={{ width: `${((currentIndex + 1) / challenges.length) * 100}%` }} /></div>
+            <div className={styles.messageCard}>
+              <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
+              <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Episode {missionNumberLabel} · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>
+              <p>{currentChallenge.scenario_text}</p>
+              <div className={styles.messageFooter}><span>Scenario loaded from Mission Center</span><span className={styles.typingDots}><i /><i /><i /></span></div>
+            </div>
+            {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
+              <div className={[styles.timerBar, styles.timerBarSticky, secondsRemaining !== null && secondsRemaining <= 10 ? styles.timerUrgent : "", secondsRemaining === 0 ? styles.timerExpired : ""].filter(Boolean).join(" ")} role="timer" aria-label={`Time remaining while choosing: ${formattedTime}`}>
+                <span className={styles.timerLabel}>TIME REMAINING</span><strong>{formattedTime}</strong>
+                <span className={styles.timerTrack} aria-hidden="true"><span style={{ width: `${Math.min(100, (Math.max(0, secondsRemaining ?? 0) / currentChallenge.time_limit_seconds) * 100)}%` }} /></span>
+                {secondsRemaining === 0 && <span className={styles.timerNotice} role="status">Time expired. Submit your decision to record the outcome.</span>}
+              </div>
+            )}
+            <div className={styles.question}><span className={styles.kicker}>YOUR DECISION</span><h1>{currentChallenge.title}</h1>{currentChallenge.description && <p>{currentChallenge.description}</p>}</div>
+            {!attemptId ? (
+              <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting}>{starting ? "Preparing challenge..." : "Enter challenge"} <ArrowRight size={18}/></button></div>
+            ) : (
+              <>
+                <div className={styles.choiceList}>{currentOptions.map((option, index) => <button key={`${currentChallenge.id}-${index}`} type="button" className={`${styles.choice} ${selectedIndex === index ? styles.choiceSelected : ""}`} disabled={submitting} onClick={() => setSelectedIndex(index)}><span className={styles.choiceLetter}>{String.fromCharCode(65 + index)}</span><span>{option}</span><span className={styles.choiceArrow}><ArrowRight size={17}/></span></button>)}</div>
+                <button className={styles.primaryButton} disabled={selectedIndex === null || submitting} onClick={() => void submitAnswer()}>{submitting ? "Submitting decision..." : "Submit my decision"} <ShieldCheck size={18}/></button>
+              </>
+            )}
+            {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
+          </div>
+        )}
+
+        {mission && stage === "outcome" && currentChallenge && outcome && (
+          <div className={styles.outcomeScene}>
+            <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
+            <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
+            <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
+            <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
+            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
+            <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
+          </div>
+        )}
+
+        {mission && stage === "complete" && (
+          <div className={styles.completeScene}>
+            <div className={styles.completeBadge}>{allCorrect ? <Trophy size={34}/> : <ShieldCheck size={34}/>}</div>
+            <p className={styles.kicker}>{allAnswered ? (allCorrect ? "EPISODE MASTERED" : "EPISODE COMPLETED") : "EPISODE RESULT"}</p>
+            <h1>{allAnswered ? (allCorrect ? `You mastered ${mission?.title ?? "the mission"}.` : `You completed ${mission?.title ?? "the mission"}.`) : "Your run is complete. Keep learning."}</h1>
+            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : allAnswered ? "Your answers have been recorded and the next episode can be unlocked. Review the security insights, and retry any missed challenges whenever you are ready." : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
+            <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
+            <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
+            {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
+            <div className={styles.outcomeActions}>
+              {!allCorrect && <button className={styles.secondaryButton} onClick={retryMission}><RotateCcw size={16}/> Retry missed challenges</button>}
+              {allAnswered && <Link href="/missions" className={styles.primaryButton}>Continue to Mission Center <ArrowRight size={18}/></Link>}
+              <Link href="/security-hub" className={styles.secondaryButton}>Security Hub</Link>
+              <Link href="/missions" className={styles.secondaryButton}>Mission Center</Link>
+              <button className={styles.secondaryButton} onClick={restartStory}><RotateCcw size={16}/> Replay story</button>
+            </div>
+            <p className={styles.prototypeNote}>Your challenge answers and XP are saved to your account. The selected game identity is stored on this device.</p>
+          </div>
+        )}
+      </section>
+      <footer className={styles.footer}><span>TRAIN YOUR INSTINCTS. VERIFY BEFORE YOU TRUST.</span><span>EPISODE {missionNumberLabel} · PROGRESS SAVED TO YOUR ACCOUNT</span></footer>
+    </main>
+  );
+}
