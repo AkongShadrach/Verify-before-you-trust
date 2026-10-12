@@ -591,7 +591,8 @@ export default function InteractiveExperiencePage() {
     setOutcome(null);
     setError("");
     setGameAudioEnabled(soundOn);
-    playGameSound("startEpisode");
+    // Keep the cinematic intro soundtrack continuous from avatar selection
+    // into the story introduction. Do not interrupt it with an episode stinger.
     setStage("intro");
   };
 
