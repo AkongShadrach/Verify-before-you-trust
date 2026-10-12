@@ -67,6 +67,8 @@ export default function InteractiveExperiencePage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [challengeStartedAt, setChallengeStartedAt] = useState<string | null>(null);
+  const [secondsRemaining, setSecondsRemaining] = useState<number | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [soundOn, setSoundOn] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
@@ -223,6 +225,23 @@ export default function InteractiveExperiencePage() {
             ];
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
+
+  useEffect(() => {
+    if (stage !== "decision" || !attemptId || !challengeStartedAt || !currentChallenge?.time_limit_seconds) {
+      setSecondsRemaining(null);
+      return;
+    }
+    const limitSeconds = currentChallenge.time_limit_seconds;
+    const updateRemaining = () => {
+      const elapsed = (Date.now() - new Date(challengeStartedAt).getTime()) / 1000;
+      setSecondsRemaining(Math.max(0, Math.ceil(limitSeconds - elapsed)));
+    };
+    updateRemaining();
+    const timer = window.setInterval(updateRemaining, 250);
+    return () => window.clearInterval(timer);
+  }, [stage, attemptId, challengeStartedAt, currentChallenge?.id, currentChallenge?.time_limit_seconds]);
+
+  const formattedTime = secondsRemaining === null ? null : `${Math.floor(secondsRemaining / 60).toString().padStart(2, "0")}:${(secondsRemaining % 60).toString().padStart(2, "0")}`;
   const isLast = currentIndex === challenges.length - 1;
   const allCorrect = challenges.length > 0 && correctIds.size >= challenges.length;
 
@@ -269,6 +288,7 @@ export default function InteractiveExperiencePage() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error ?? "Unable to enter this challenge.");
       setAttemptId(payload.attempt_id);
+      setChallengeStartedAt(typeof payload.started_at === "string" ? payload.started_at : new Date().toISOString());
       return true;
     } catch (startError) {
       setError(startError instanceof Error ? startError.message : "Unable to enter this challenge.");
@@ -460,6 +480,13 @@ export default function InteractiveExperiencePage() {
         {mission && stage === "decision" && currentChallenge && (
           <div className={styles.decisionScene}>
             <div className={styles.chapter}><span>EPISODE {missionNumberLabel} · {missionLabel}</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
+            {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
+              <div className={`${styles.timerBar} ${secondsRemaining !== null && secondsRemaining <= 10 ? styles.timerUrgent : ""} ${secondsRemaining === 0 ? styles.timerExpired : ""}`} role="timer" aria-label={`Time remaining: ${formattedTime}`}>
+                <span className={styles.timerLabel}>TIME REMAINING</span><strong>{formattedTime}</strong>
+                <span className={styles.timerTrack} aria-hidden="true"><span style={{ width: `${Math.min(100, (secondsRemaining / currentChallenge.time_limit_seconds) * 100)}%` }} /></span>
+                {secondsRemaining === 0 && <span className={styles.timerNotice} role="status">Time expired. Submit your decision to record the outcome.</span>}
+              </div>
+            )}
             <div className={styles.missionProgress}><span style={{ width: `${((currentIndex + 1) / challenges.length) * 100}%` }} /></div>
             <div className={styles.messageCard}>
               <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
