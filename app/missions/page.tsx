@@ -71,7 +71,7 @@ export default function MissionsIndex() {
           mission: nextMission,
           campaign,
           campaignNumber: campaignIndex + 1,
-          href: ["the-friendly-stranger", "the-urgency-game", "the-phishing-trap", "trust-me-im-from-your-bank"].includes(nextMission.slug) ? `/missions/experience?mission=${nextMission.slug}` : `/missions/${nextMission.slug}`,
+          href: ["the-friendly-stranger", "the-urgency-game", "the-phishing-trap", "trust-me-im-from-your-bank", "the-missing-otp"].includes(nextMission.slug) ? `/missions/experience?mission=${nextMission.slug}` : `/missions/${nextMission.slug}`,
           label: !hasStarted
             ? "START GAME"
             : campaignIndex > 0 && nextMission.mission_number === campaignMissions[0].mission_number
@@ -125,7 +125,7 @@ export default function MissionsIndex() {
             <div className={styles.missionList}>
               {campaignMissions.map((mission,index)=>{const saved=progress.find(item=>item.mission_id===mission.id);const previous=campaignMissions[index-1];const previousComplete=!previous||progress.find(item=>item.mission_id===previous.id)?.status==="completed";const missionUnlocked=unlocked&&previousComplete;const status=saved?.status==="completed"?"completed":!missionUnlocked?"locked":saved?.status==="in_progress"?"in_progress":"available";
                 const missionContent=<><div className={styles.number}>{status==="locked"?<LockKeyhole size={20}/>:status==="completed"?<CheckCircle2 size={22}/>:String(mission.mission_number).padStart(2,"0")}</div><div className={styles.missionBody}><div className={styles.label}>MISSION {mission.mission_number} · {status==="locked"?"LOCKED":status==="completed"?"COMPLETED":status==="in_progress"?"IN PROGRESS":mission.difficulty.toUpperCase()}</div><h3>{mission.title}</h3><p>{mission.briefing}</p><div className={styles.meta}><span><Target size={14}/> {saved?.completed_challenges??0}/{mission.challenge_count} challenges</span><span><Zap size={14}/> {mission.completion_xp} XP</span></div></div>{status!=="locked"&&<ArrowRight className={styles.arrow} size={22}/>}</>;
-                return status==="locked"?<div className={`${styles.mission} ${styles.locked}`} key={mission.id}>{missionContent}</div>:<Link href={["the-friendly-stranger", "the-urgency-game", "the-phishing-trap", "trust-me-im-from-your-bank"].includes(mission.slug)?`/missions/experience?mission=${mission.slug}`:`/missions/${mission.slug}`} className={styles.mission} key={mission.id}>{missionContent}</Link>;})}
+                return status==="locked"?<div className={`${styles.mission} ${styles.locked}`} key={mission.id}>{missionContent}</div>:<Link href={["the-friendly-stranger", "the-urgency-game", "the-phishing-trap", "trust-me-im-from-your-bank", "the-missing-otp"].includes(mission.slug)?`/missions/experience?mission=${mission.slug}`:`/missions/${mission.slug}`} className={styles.mission} key={mission.id}>{missionContent}</Link>;})}
             </div>
           </section>)}
         </div>
