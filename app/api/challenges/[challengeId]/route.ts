@@ -635,15 +635,24 @@ export async function POST(
                 .maybeSingle();
 
               if (missionBadge) {
-                const { error: badgeError } = await admin
+                const { data: existingMissionBadge } = await admin
                   .from("challenge_user_badges")
-                  .upsert({
-                    user_id: user.id,
-                    badge_id: missionBadge.id,
-                    earned_at: completedAt,
-                  });
+                  .select("badge_id")
+                  .eq("user_id", user.id)
+                  .eq("badge_id", missionBadge.id)
+                  .maybeSingle();
 
-                if (!badgeError) badgesAwarded.push(missionBadge.name);
+                if (!existingMissionBadge) {
+                  const { error: badgeError } = await admin
+                    .from("challenge_user_badges")
+                    .upsert({
+                      user_id: user.id,
+                      badge_id: missionBadge.id,
+                      earned_at: completedAt,
+                    });
+
+                  if (!badgeError) badgesAwarded.push(missionBadge.name);
+                }
               }
             }
 
@@ -680,15 +689,24 @@ export async function POST(
                     .maybeSingle();
 
                   if (campaignBadge) {
-                    const { error: campaignBadgeError } = await admin
+                    const { data: existingCampaignBadge } = await admin
                       .from("challenge_user_badges")
-                      .upsert({
-                        user_id: user.id,
-                        badge_id: campaignBadge.id,
-                        earned_at: completedAt,
-                      });
+                      .select("badge_id")
+                      .eq("user_id", user.id)
+                      .eq("badge_id", campaignBadge.id)
+                      .maybeSingle();
 
-                    if (!campaignBadgeError) badgesAwarded.push(campaignBadge.name);
+                    if (!existingCampaignBadge) {
+                      const { error: campaignBadgeError } = await admin
+                        .from("challenge_user_badges")
+                        .upsert({
+                          user_id: user.id,
+                          badge_id: campaignBadge.id,
+                          earned_at: completedAt,
+                        });
+
+                      if (!campaignBadgeError) badgesAwarded.push(campaignBadge.name);
+                    }
                   }
                 }
               }
