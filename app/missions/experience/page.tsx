@@ -707,11 +707,12 @@ export default function InteractiveExperiencePage() {
     setSelectedIndex(null);
     setOutcome(null);
     setError("");
+    playGameSound("enterChallenge");
     setStage("decision");
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    // Move directly into the next challenge so the player does not
-    // have to press a second "Enter challenge" button between questions.
+    // The enter-challenge stinger plays first. Scene music resumes as soon
+    // as the challenge screen is ready and the stinger has finished.
     await startChallengeFor(nextChallenge);
   }
 
@@ -731,6 +732,7 @@ export default function InteractiveExperiencePage() {
     setOutcome(null);
     setLastResult(null);
     setError("");
+    playGameSound("enterChallenge");
     setStage("decision");
     window.scrollTo({ top: 0, behavior: "smooth" });
     await startChallengeFor(challenges[firstUnpassed]);
