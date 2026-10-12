@@ -84,7 +84,8 @@ export default function InteractiveExperiencePage() {
 
   // Always show the submitted answer from the top of its full, scrollable result screen.
   useLayoutEffect(() => {
-    if (stage !== "outcome") return;
+    if (stage !== "outcome" && stage !== "complete") return;
+    // Both answer feedback and episode completion should start at their headline.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [stage, outcome]);
 
