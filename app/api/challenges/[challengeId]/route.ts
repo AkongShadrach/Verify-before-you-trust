@@ -103,41 +103,45 @@ async function isMissionUnlocked(
   if (error) throw new Error(error.message);
   if (!mission) return false;
 
-  const { data: campaign } = await admin
+  const { data: campaign, error: campaignError } = await admin
     .from("challenge_campaigns")
     .select("id,sort_order")
     .eq("id", mission.campaign_id)
     .eq("active", true)
     .maybeSingle();
 
+  if (campaignError) throw new Error(campaignError.message);
   if (!campaign) return false;
 
   if (campaign.sort_order > 1) {
-    const { data: previousCampaign } = await admin
+    const { data: previousCampaign, error: previousCampaignError } = await admin
       .from("challenge_campaigns")
       .select("id")
       .eq("active", true)
       .eq("sort_order", campaign.sort_order - 1)
       .maybeSingle();
 
+    if (previousCampaignError) throw new Error(previousCampaignError.message);
     if (!previousCampaign) return false;
 
-    const { data: previousMissions } = await admin
+    const { data: previousMissions, error: previousMissionsError } = await admin
       .from("challenge_missions")
       .select("id")
       .eq("campaign_id", previousCampaign.id)
       .eq("active", true);
 
+    if (previousMissionsError) throw new Error(previousMissionsError.message);
     const previousIds = (previousMissions ?? []).map((item) => item.id);
     if (!previousIds.length) return false;
 
-    const { data: completedPrevious } = await admin
+    const { data: completedPrevious, error: completedPreviousError } = await admin
       .from("challenge_mission_progress")
       .select("mission_id")
       .eq("user_id", userId)
       .eq("status", "completed")
       .in("mission_id", previousIds);
 
+    if (completedPreviousError) throw new Error(completedPreviousError.message);
     if ((completedPrevious ?? []).length < previousIds.length) return false;
   }
 
