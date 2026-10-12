@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, RotateCcw, CheckCircle2, XCircle, Trophy, Zap, LockKeyhole } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
@@ -81,6 +81,12 @@ export default function InteractiveExperiencePage() {
   const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
   const [retryMode, setRetryMode] = useState(false);
+
+  // Always show the submitted answer from the top of its full, scrollable result screen.
+  useLayoutEffect(() => {
+    if (stage !== "outcome") return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [stage, outcome]);
 
   useEffect(() => {
     let active = true;
@@ -384,6 +390,8 @@ export default function InteractiveExperiencePage() {
     setRetryMode(true);
     setCurrentIndex(firstUnpassed);
     setAttemptId(null);
+    setChallengeStartedAt(null);
+    setSecondsRemaining(null);
     setSelectedIndex(null);
     setOutcome(null);
     setLastResult(null);
@@ -515,18 +523,18 @@ export default function InteractiveExperiencePage() {
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
             <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{outcome.xp_earned > 0 ? `+${outcome.xp_earned} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
-            <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View mission result" : "Continue mission"} <ArrowRight size={18}/></button></div>
+            <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
         )}
 
         {mission && stage === "complete" && (
           <div className={styles.completeScene}>
             <div className={styles.completeBadge}>{allCorrect ? <Trophy size={34}/> : <ShieldCheck size={34}/>}</div>
-            <p className={styles.kicker}>{allCorrect ? "MISSION ACCOMPLISHED" : "MISSION RESULT"}</p>
+            <p className={styles.kicker}>{allCorrect ? "EPISODE COMPLETED" : "EPISODE RESULT"}</p>
             <h1>{allCorrect ? `You completed ${mission?.title ?? "the mission"}.` : "Your run is complete. Keep learning."}</h1>
             <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
-            <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>MISSION TAKEAWAY</span><p>{missionTakeaway}</p></div>
+            <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
             <div className={styles.outcomeActions}>
               {!allCorrect && <button className={styles.secondaryButton} onClick={retryMission}><RotateCcw size={16}/> Retry missed challenges</button>}
