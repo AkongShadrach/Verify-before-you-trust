@@ -388,7 +388,6 @@ export async function POST(
         .filter((item) => item.completed_at)
         .map((item) => getDayKey(item.completed_at as string, timeZone)),
     );
-    const hadActivityToday = activeDays.has(today);
     // The daily XP bonus belongs to the first correct challenge of the day.
     // An earlier wrong answer should count toward activity/streaks, but must not
     // consume eligibility for the first-correct-answer bonus.
