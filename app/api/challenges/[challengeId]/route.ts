@@ -449,14 +449,28 @@ export async function POST(
     if (answerError) throw new Error(answerError.message);
 
     activeDays.add(today);
-    let nextStreak = 1;
-    const cursor = new Date(now);
+    let nextStreak = 0;
+
+    // Count consecutive calendar days in the player's selected timezone.
+    // Shift the YYYY-MM-DD calendar date in UTC rather than subtracting 24 hours
+    // from a timestamp, which can cross the wrong local date around DST/timezone
+    // boundaries.
+    const [todayYear, todayMonth, todayDate] = today.split("-").map(Number);
     for (let offset = 0; offset < 8; offset += 1) {
-      const dayKey = getDayKey(cursor, timeZone);
+      const calendarDate = new Date(Date.UTC(todayYear, todayMonth - 1, todayDate - offset));
+      const dayKey = [
+        calendarDate.getUTCFullYear(),
+        String(calendarDate.getUTCMonth() + 1).padStart(2, "0"),
+        String(calendarDate.getUTCDate()).padStart(2, "0"),
+      ].join("-");
+
       if (!activeDays.has(dayKey)) break;
       nextStreak = offset + 1;
-      cursor.setUTCDate(cursor.getUTCDate() - 1);
     }
+
+    // Every completed attempt contributes activity today, so a streak is at
+    // least one after this submission even if historical activity is empty.
+    nextStreak = Math.max(1, nextStreak);
 
     // Apply XP and attempt counters with one atomic database operation so concurrent
     // submissions for different challenges cannot overwrite each other's totals.
