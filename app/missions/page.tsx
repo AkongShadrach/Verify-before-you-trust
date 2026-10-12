@@ -24,7 +24,7 @@ export default function MissionsIndex() {
     async function load() {
       const [{ data: authData }, { data: campaignData }, { data: missionData }] = await Promise.all([
         supabase.auth.getUser(),
-        supabase.from("challenge_campaigns").select("id,slug,title,subtitle,description,difficulty,completion_xp,cover_icon").eq("active", true).neq("slug", "the-digital-evidence-trail").order("sort_order", { ascending: true }).order("title", { ascending: true }),
+        supabase.from("challenge_campaigns").select("id,slug,title,subtitle,description,difficulty,completion_xp,cover_icon").eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true }),
         supabase.from("challenge_missions").select("id,campaign_id,slug,mission_number,title,briefing,difficulty,challenge_count,completion_xp").eq("active", true).order("mission_number"),
       ]);
 
