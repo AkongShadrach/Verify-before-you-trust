@@ -750,7 +750,7 @@ export default function InteractiveExperiencePage() {
       <header className={styles.topbar}>
         <Link href="/missions" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
         <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>VERIFY BEFORE YOU TRUST<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
-        <button className={styles.soundButton} onClick={() => { if (!soundOn) unlockGameAudio(); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
+        <button className={styles.soundButton} onClick={async () => { if (!soundOn) await unlockGameAudio(); else setGameAudioEnabled(false); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
       </header>
 
       <section className={styles.stage}>
