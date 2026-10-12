@@ -31,6 +31,7 @@ type Challenge = {
 type Mission = {
   id: string;
   title: string;
+  briefing: string | null;
   mission_number: number;
   campaign_id: string;
   challenge_count: number;
@@ -100,7 +101,7 @@ export default function InteractiveExperiencePage() {
         const [{ data: authData }, { data: missionData, error: missionError }, { data: seasonData }] = await Promise.all([
           supabase.auth.getUser(),
           supabase.from("challenge_missions")
-            .select("id,title,mission_number,campaign_id,challenge_count,completion_xp")
+            .select("id,title,briefing,mission_number,campaign_id,challenge_count,completion_xp")
             .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
           supabase.from("challenge_campaigns").select("id,title").eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true }),
         ]);
@@ -187,7 +188,13 @@ export default function InteractiveExperiencePage() {
         ? (lineIndex === 0 ? "The caller claims authority." : lineIndex === 1 ? "A bank logo proves nothing." : lineIndex === 2 ? "Your codes belong to you." : "Verify the person, not the claim.")
         : otpMission
           ? (lineIndex === 0 ? "A code arrives unexpectedly." : lineIndex === 1 ? "Someone asks you to share it." : lineIndex === 2 ? "That code can unlock your account." : "Keep the code private.")
-          : (lineIndex === 0 ? "A new threat emerges." : lineIndex === 1 ? `${seasonTitle} tests your instincts.` : lineIndex === 2 ? "Details matter more than appearances." : "Verify before you trust.");
+          : lineIndex === 0
+            ? (challenges[0]?.title ?? mission?.title ?? "Your next security decision")
+            : lineIndex === 1
+              ? (mission?.title ?? seasonTitle)
+              : lineIndex === 2
+                ? "Examine the evidence before you act."
+                : "Your decisions matter.";
   const missionTakeaway = urgencyMission
     ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
     : phishingMission
@@ -196,7 +203,7 @@ export default function InteractiveExperiencePage() {
         ? "A bank's name, logo, or caller ID does not prove identity. End unsolicited calls and contact the institution using an official channel you find independently."
         : otpMission
           ? "Never share an OTP or registration code with another person. If a code arrives unexpectedly, secure the account and check activity through the official service."
-          : "Pause before acting, examine the evidence, and verify through an independently found official channel. Do not share codes, money, or sensitive information until you have confirmed who is asking and why.";
+          : (mission?.briefing?.trim() || "Pause before acting, examine the evidence, and verify through an independently found official channel. Do not share codes, money, or sensitive information until you have confirmed who is asking and why.");
   const introLines = urgencyMission
     ? [
         "A message arrives with an offer that expires today.",
@@ -226,10 +233,10 @@ export default function InteractiveExperiencePage() {
               "Your mission: keep the code private and secure your account independently.",
             ]
           : [
-              `Welcome to ${seasonTitle}. Your next episode is ${mission?.title ?? "a new security challenge"}.`,
-              "The situation may look ordinary, but important details deserve a closer look.",
-              "Your task is to identify the warning signs before you make a decision.",
-              "Your objective: pause, verify independently, and protect what matters.",
+              `Episode ${missionNumberLabel}: ${mission?.title ?? "Your next security challenge"}.`,
+              mission?.briefing?.trim() || `${seasonTitle} will test how you respond to a suspicious situation.`,
+              challenges[0]?.scenario_text?.trim() || `Your first challenge is ${challenges[0]?.title ?? "to identify the warning signs"}. Examine the details before you decide.`,
+              `Your objective: complete ${mission?.title ?? "this episode"} by making evidence-based security decisions.`,
             ];
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
