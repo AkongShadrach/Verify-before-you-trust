@@ -32,6 +32,7 @@ type Mission = {
   id: string;
   title: string;
   mission_number: number;
+  campaign_id: string;
   challenge_count: number;
   completion_xp: number;
 };
@@ -61,6 +62,7 @@ export default function InteractiveExperiencePage() {
   const [lineIndex, setLineIndex] = useState(0);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [mission, setMission] = useState<Mission | null>(null);
+  const [seasonNumber, setSeasonNumber] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -84,11 +86,12 @@ export default function InteractiveExperiencePage() {
         const requestedMissionSlug = new URLSearchParams(window.location.search).get("mission") || "the-friendly-stranger";
         const isUrgencyMission = requestedMissionSlug === "the-urgency-game";
         setMissionSlug(requestedMissionSlug);
-        const [{ data: authData }, { data: missionData, error: missionError }] = await Promise.all([
+        const [{ data: authData }, { data: missionData, error: missionError }, { data: seasonData }] = await Promise.all([
           supabase.auth.getUser(),
           supabase.from("challenge_missions")
-            .select("id,title,mission_number,challenge_count,completion_xp")
+            .select("id,title,mission_number,campaign_id,challenge_count,completion_xp")
             .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
+          supabase.from("challenge_campaigns").select("id").eq("active", true).order("sort_order", { ascending: true }),
         ]);
         if (!active) return;
         const user = authData.user ?? null;
@@ -97,6 +100,8 @@ export default function InteractiveExperiencePage() {
         if (!missionData) throw new Error("This mission is not available right now.");
         const missionRow = missionData as Mission;
         setMission(missionRow);
+        const seasonIndex = (seasonData ?? []).findIndex((item) => item.id === missionRow.campaign_id);
+        setSeasonNumber(seasonIndex >= 0 ? seasonIndex + 1 : 1);
 
         const { data: challengeData, error: challengeError } = await supabase.from("challenge_definitions")
           .select("id,slug,title,description,challenge_type,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
@@ -105,7 +110,7 @@ export default function InteractiveExperiencePage() {
         const normalized = ((challengeData ?? []) as Challenge[]).filter(
           (item) => Array.isArray(item.options) && item.options.length > 0,
         );
-        if (!normalized.length) throw new Error("This mission has no active challenges.");
+        if (!normalized.length) throw new Error("This episode has no active challenges.");
         if (!active) return;
         setChallenges(normalized);
 
@@ -392,7 +397,7 @@ export default function InteractiveExperiencePage() {
       <section className={styles.stage}>
         <div className={styles.sceneGlow} aria-hidden="true" />
         <div className={styles.sceneGrid} aria-hidden="true" />
-        <div className={styles.missionTag}><span className={styles.liveDot} /> CAMPAIGN 01 <b>MISSION {missionNumberLabel}</b></div>
+        <div className={styles.missionTag}><span className={styles.liveDot} /> SEASON {String(seasonNumber).padStart(2, "0")} <b>EPISODE {missionNumberLabel}</b></div>
 
         {error && !mission && <div className={styles.completeScene}><p className={styles.kicker}>MISSION UNAVAILABLE</p><h1>We could not load the mission.</h1><p className={styles.completeLead}>{error}</p><Link href="/missions" className={styles.primaryButton}>Return to Mission Center <ArrowRight size={18}/></Link></div>}
 
@@ -436,7 +441,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.introActions}>
               <button className={styles.skipButton} onClick={() => setStage("avatar")}><RotateCcw size={15} /> Change identity</button>
               <button className={styles.skipButton} onClick={beginDecision}>Skip introduction <ArrowRight size={16} /></button>
-              {lineIndex >= 4 && <button className={styles.primaryButton} onClick={beginDecision}>Enter Mission {missionNumberLabel} <ArrowRight size={18} /></button>}
+              {lineIndex >= 4 && <button className={styles.primaryButton} onClick={beginDecision}>Enter Episode {missionNumberLabel} <ArrowRight size={18} /></button>}
             </div>
           </div>
         )}
@@ -444,7 +449,7 @@ export default function InteractiveExperiencePage() {
         {mission && stage === "signin" && (
           <div className={styles.completeScene}>
             <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
-            <h1>Sign in to enter Mission {missionNumberLabel}.</h1>
+            <h1>Sign in to enter Episode {missionNumberLabel}.</h1>
             <p className={styles.completeLead}>Your challenge answers, XP, streaks, and mission progress are saved to your account. Sign in first, then return to this story.</p>
             <div className={styles.outcomeActions}><Link href={`/login?next=${encodeURIComponent(`/missions/experience?mission=${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
           </div>
@@ -452,11 +457,11 @@ export default function InteractiveExperiencePage() {
 
         {mission && stage === "decision" && currentChallenge && (
           <div className={styles.decisionScene}>
-            <div className={styles.chapter}><span>MISSION {missionNumberLabel} · {missionLabel}</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
+            <div className={styles.chapter}><span>EPISODE {missionNumberLabel} · {missionLabel}</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
             <div className={styles.missionProgress}><span style={{ width: `${((currentIndex + 1) / challenges.length) * 100}%` }} /></div>
             <div className={styles.messageCard}>
-              <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049404913-2005c02245fa?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
-              <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Mission {missionNumberLabel} · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>
+              <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
+              <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Episode {missionNumberLabel} · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>
               <p>{currentChallenge.scenario_text}</p>
               <div className={styles.messageFooter}><span>Scenario loaded from Mission Center</span><span className={styles.typingDots}><i /><i /><i /></span></div>
             </div>
@@ -504,7 +509,7 @@ export default function InteractiveExperiencePage() {
           </div>
         )}
       </section>
-      <footer className={styles.footer}><span>TRAIN YOUR INSTINCTS. VERIFY BEFORE YOU TRUST.</span><span>MISSION {missionNumberLabel} · PROGRESS SAVED TO YOUR ACCOUNT</span></footer>
+      <footer className={styles.footer}><span>TRAIN YOUR INSTINCTS. VERIFY BEFORE YOU TRUST.</span><span>EPISODE {missionNumberLabel} · PROGRESS SAVED TO YOUR ACCOUNT</span></footer>
     </main>
   );
 }
