@@ -14177,9 +14177,8 @@ button.security-area-card:focus-visible {
   }
 }
 
-/* Shared sticky navigation for Security Hub, Profile, Assessment,
-   Practical, and Mission Center. Keep one offset so all four views behave
-   consistently below the sticky logo/header on mobile. */
+/* Shared sticky navigation baseline. Preserve the original placement
+   used by Security Hub, Profile, and Mission Center. */
 .security-command-nav {
   position: -webkit-sticky;
   position: sticky;
@@ -14191,7 +14190,18 @@ button.security-area-card:focus-visible {
 }
 @media (max-width: 760px) {
   .security-command-nav {
-    top: 122px;
-    scroll-margin-top: 132px;
+    top: 78px;
+    scroll-margin-top: 88px;
+  }
+}
+
+/* Targeted override: Assessment and Practical only.
+   This is deliberately placed after the shared rules so unrelated pages
+   retain the original 78px mobile offset. */
+@media (max-width: 760px) {
+  .assessment-health-experience .security-command-nav,
+  .practical-health-experience .security-command-nav {
+    top: 96px;
+    scroll-margin-top: 106px;
   }
 }
