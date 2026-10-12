@@ -14176,3 +14176,19 @@ button.security-area-card:focus-visible {
     flex-basis:17px;
   }
 }
+
+/* Sticky section navigation compatibility fix for Assessment and Practical pages.
+   Explicitly opt into WebKit sticky positioning and prevent flex/grid stretching
+   from disabling the expected scroll behavior. */
+.security-command-nav {
+  position: -webkit-sticky;
+  position: sticky;
+  align-self: flex-start;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+@media (max-width: 760px) {
+  .security-command-nav {
+    top: 78px;
+  }
+}
