@@ -4,6 +4,7 @@ type SoundEvent = "correct" | "incorrect" | "xp" | "complete" | "unlock";
 
 let context: AudioContext | null = null;
 let ambienceNodes: { oscillators: OscillatorNode[]; gain: GainNode; timer?: number } | null = null;
+let cinematicTrack: HTMLAudioElement | null = null;
 let enabled = false;
 
 function getContext() {
@@ -15,11 +16,22 @@ function getContext() {
   return context;
 }
 
+function getCinematicTrack() {
+  if (typeof window === "undefined") return null;
+  if (!cinematicTrack) {
+    cinematicTrack = new Audio("/war-cinematic.mp3");
+    cinematicTrack.preload = "auto";
+    cinematicTrack.loop = true;
+    cinematicTrack.volume = 0.78;
+  }
+  return cinematicTrack;
+}
+
 export function unlockGameAudio() {
   enabled = true;
   const audio = getContext();
   if (!audio) return;
-  // Start/resume synchronously inside the user's tap to satisfy mobile autoplay policies.
+  // Resume synchronously inside the user's tap for mobile browser audio policies.
   if (audio.state !== "running") void audio.resume().catch(() => undefined);
   const now = audio.currentTime;
   const oscillator = audio.createOscillator();
@@ -42,6 +54,12 @@ export function setGameAudioEnabled(value: boolean) {
 }
 
 export function stopGameAmbience() {
+  const track = cinematicTrack;
+  if (track) {
+    track.pause();
+    try { track.currentTime = 0; } catch {}
+  }
+
   const audio = context;
   const current = ambienceNodes;
   ambienceNodes = null;
@@ -58,8 +76,41 @@ export function stopGameAmbience() {
 }
 
 export function playGameAmbience(kind: "cinematic" | "gameplay") {
+  if (!enabled) return;
+
+  if (kind === "cinematic") {
+    // Use the uploaded soundtrack for the cinematic introduction.
+    const previous = ambienceNodes;
+    ambienceNodes = null;
+    if (previous && context) {
+      const now = context.currentTime;
+      previous.gain.gain.cancelScheduledValues(now);
+      previous.gain.gain.setTargetAtTime(0.0001, now, 0.18);
+      window.setTimeout(() => {
+        previous.oscillators.forEach((oscillator) => {
+          try { oscillator.stop(); oscillator.disconnect(); } catch {}
+        });
+        previous.gain.disconnect();
+      }, 850);
+    }
+    const track = getCinematicTrack();
+    if (track) {
+      track.volume = 0.78;
+      if (track.paused) void track.play().catch(() => {
+        // Playback can be blocked until the player taps Sound on again.
+      });
+    }
+    return;
+  }
+
+  // Stop the cinematic soundtrack before switching to gameplay ambience.
+  if (cinematicTrack) {
+    cinematicTrack.pause();
+    try { cinematicTrack.currentTime = 0; } catch {}
+  }
+
   const audio = getContext();
-  if (!enabled || !audio) return;
+  if (!audio) return;
   if (ambienceNodes) {
     const now = audio.currentTime;
     ambienceNodes.gain.gain.setTargetAtTime(0.0001, now, 0.18);
@@ -75,10 +126,10 @@ export function playGameAmbience(kind: "cinematic" | "gameplay") {
 
   const gain = audio.createGain();
   gain.gain.setValueAtTime(0.0001, audio.currentTime);
-  gain.gain.setTargetAtTime(kind === "cinematic" ? 0.42 : 0.28, audio.currentTime, 0.65);
+  gain.gain.setTargetAtTime(0.28, audio.currentTime, 0.65);
   gain.connect(audio.destination);
 
-  const frequencies = kind === "cinematic" ? [55, 82.41, 110, 164.81] : [65.41, 98, 130.81];
+  const frequencies = [65.41, 98, 130.81];
   const oscillators = frequencies.map((frequency, index) => {
     const oscillator = audio.createOscillator();
     const voiceGain = audio.createGain();
