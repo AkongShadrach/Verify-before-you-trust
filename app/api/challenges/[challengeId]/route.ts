@@ -525,49 +525,35 @@ export async function POST(
     let missionXpEarned = 0;
     const badgesAwarded: string[] = [];
 
-    const { data: firstBadge } = await admin
-      .from("challenge_badges")
-      .select("id,name")
-      .eq("slug", "first-verification")
-      .eq("active", true)
-      .maybeSingle();
+    const awardBadgeOnce = async (slug: string) => {
+      const { data: badge, error: badgeLookupError } = await admin
+        .from("challenge_badges")
+        .select("id,name")
+        .eq("slug", slug)
+        .eq("active", true)
+        .maybeSingle();
 
-    if (firstBadge && totalAttempts === 1) {
-      const { data: firstBadgeAward, error: firstBadgeError } = await admin
+      if (badgeLookupError) throw new Error(badgeLookupError.message);
+      if (!badge) return;
+
+      const { data: insertedBadge, error: badgeAwardError } = await admin
         .from("challenge_user_badges")
         .upsert(
-          { user_id: user.id, badge_id: firstBadge.id, earned_at: completedAt },
+          { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
           { onConflict: "user_id,badge_id", ignoreDuplicates: true },
         )
         .select("badge_id")
         .maybeSingle();
 
-      // Ignore duplicate awards and report a badge only when this request inserted it.
-      if (!firstBadgeError && firstBadgeAward) badgesAwarded.push(firstBadge.name);
-    }
+      if (badgeAwardError) throw new Error(badgeAwardError.message);
+      // Only report a badge when this request actually inserted it.
+      if (insertedBadge) badgesAwarded.push(badge.name);
+    };
 
-    if (nextStreak >= 7) {
-      const { data: streakBadge } = await admin
-        .from("challenge_badges")
-        .select("id,name")
-        .eq("slug", "seven-day-defender")
-        .eq("active", true)
-        .maybeSingle();
-
-      if (streakBadge) {
-        const { data: streakBadgeAward, error: streakBadgeError } = await admin
-          .from("challenge_user_badges")
-          .upsert(
-            { user_id: user.id, badge_id: streakBadge.id, earned_at: completedAt },
-            { onConflict: "user_id,badge_id", ignoreDuplicates: true },
-          )
-          .select("badge_id")
-          .maybeSingle();
-
-        // A previously earned streak badge is not re-awarded or re-announced.
-        if (!streakBadgeError && streakBadgeAward) badgesAwarded.push(streakBadge.name);
-      }
-    }
+    // Keep the first-verification badge recoverable if an earlier award attempt
+    // failed after the first attempt was recorded. The unique key prevents repeats.
+    if (totalAttempts >= 1) await awardBadgeOnce("first-verification");
+    if (nextStreak >= 7) await awardBadgeOnce("seven-day-defender");
 
     if (challenge.mission_id) {
       const { data: mission } = await admin
@@ -782,7 +768,7 @@ export async function POST(
         if (!missionIsComplete && existingProgress?.status !== "completed") {
           // Do not downgrade an already completed episode when a player retries
           // a challenge after finishing it.
-          await admin
+          const { error: progressUpdateError } = await admin
             .from("challenge_mission_progress")
             .upsert({
               user_id: user.id,
@@ -794,6 +780,8 @@ export async function POST(
               started_at: existingProgress?.started_at ?? completedAt,
               updated_at: completedAt,
             });
+
+          if (progressUpdateError) throw new Error(progressUpdateError.message);
         }
       }
     }
