@@ -263,6 +263,81 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
     headings: ["Recovery is more than a new password.", "Check what changed during the incident.", "Rebuild trust step by step.", "Turn the lesson into protection."],
     lines: ["The immediate threat appears contained, and you are ready to return to normal activity.", "An attacker may have changed recovery settings, accessed sensitive data, or used the account to contact other people.", "Review account activity, notify affected contacts when appropriate, check financial records, and follow official guidance for any exposed personal data.", "Your objective: document the incident, close remaining access paths, and adopt safeguards that reduce the chance of a repeat."],
     takeaway: "After an incident, verify recovery settings and recent activity, notify affected parties where necessary, preserve records, and improve safeguards."
+  },
+  "the-invoice-trap": {
+    headings: ["An invoice arrives unexpectedly.", "Familiar details can be copied.", "Confirm the payment change.", "Protect the business funds."],
+    lines: ["Your business receives an invoice or a notice that a supplier's bank details have changed.", "A convincing logo, correct names, or a familiar email thread does not prove the request is genuine.", "Verify the invoice and any changed account details using a known phone number or established contact, not the contact details in the new message.", "Your objective: pause payment until the supplier independently confirms the change and follow your organisation's payment approval process."],
+    takeaway: "Independently confirm new invoices and bank-detail changes through a previously trusted contact channel before sending money."
+  },
+  "the-executive-impersonation": {
+    headings: ["A senior person makes an urgent request.", "Authority can be used as pressure.", "Follow the same controls.", "Verify before acting."],
+    lines: ["A message that appears to come from a director asks you to make a confidential or urgent payment.", "Attackers may imitate executives and discourage questions by invoking rank, secrecy, or a deadline.", "Do not bypass approval procedures. Verify the request through a separate, established channel and involve the appropriate colleague when required.", "Your objective: confirm the requester's identity and purpose before sharing sensitive information or authorising a transaction."],
+    takeaway: "Urgency and seniority are not proof of identity. Keep payment controls in place and verify unusual requests independently."
+  },
+  "the-shared-account": {
+    headings: ["A team shares one login.", "Convenience hides responsibility.", "Give each person accountable access.", "Review access regularly."],
+    lines: ["Several staff members use the same account because it seems easier than managing individual access.", "Shared credentials make it difficult to identify actions, remove one person's access, or spot misuse.", "Where possible, create named user accounts, apply least-privilege permissions, enable multifactor authentication, and use an approved password manager for credentials that must be shared.", "Your objective: replace unnecessary shared logins with accountable access and promptly remove access that is no longer needed."],
+    takeaway: "Prefer individual accounts, least-privilege access, multifactor authentication, and regular access reviews over shared passwords."
+  },
+  "the-data-exit": {
+    headings: ["A file is about to leave the team.", "Small transfers can expose sensitive data.", "Check destination and permission.", "Share only what is necessary."],
+    lines: ["A colleague or external contact asks you to send a customer list, payroll sheet, or internal document to a new destination.", "The request may be legitimate, mistaken, or an attempt to move confidential information outside approved systems.", "Confirm the recipient and business purpose, use an approved sharing method, check access settings, and remove unnecessary personal or confidential details.", "Your objective: share the minimum necessary information with an authorised recipient and follow your organisation's data-handling policy."],
+    takeaway: "Before sharing business data, verify the recipient and purpose, minimise the information, and use approved access-controlled channels."
+  },
+  "the-business-under-attack": {
+    headings: ["Several warning signs appear together.", "Coordinate instead of improvising.", "Protect people and operations.", "Learn from the incident."],
+    lines: ["Staff report suspicious emails, account alerts, or unusual requests around the same time.", "Treating each report in isolation may delay a coordinated response or cause evidence to be lost.", "Report the signs through the organisation's established incident channel, avoid forwarding dangerous links, and follow the response lead's instructions.", "Your objective: contain the incident safely, preserve relevant records, communicate through trusted channels, and document lessons for improvement."],
+    takeaway: "Coordinate incident response, preserve evidence, use trusted communications, and follow established business continuity and reporting procedures."
+  },
+  "the-oversharing-habit": {
+    headings: ["A harmless post reveals more than expected.", "Details can combine into a profile.", "Pause before publishing.", "Share with intention."],
+    lines: ["A public post reveals your birthday, workplace, travel plans, or the names of people close to you.", "Separate details can be combined to guess security answers, impersonate you, or target you with believable scams.", "Review the audience and remove details that are not needed. Avoid posting live travel plans, identity documents, or account-recovery clues.", "Your objective: share deliberately, limit the audience, and keep private information out of public posts."],
+    takeaway: "Think about how public details can be combined. Limit audiences and avoid sharing identity or account-recovery information unnecessarily."
+  },
+  "the-app-data-grab": {
+    headings: ["An app asks for broad permissions.", "Access should match its purpose.", "Review what it can reach.", "Keep only what makes sense."],
+    lines: ["A simple app requests access to contacts, location, microphone, photos, or other data unrelated to its main function.", "Excessive permissions can expose personal information, even when an app's appearance seems ordinary.", "Check the developer and privacy information, deny permissions that are not necessary, and install apps only from trusted sources.", "Your objective: remove unnecessary access and uninstall apps you do not trust or no longer use."],
+    takeaway: "Grant only permissions that are necessary for an app's purpose, review them periodically, and remove apps you no longer trust."
+  },
+  "the-public-profile": {
+    headings: ["Your profile is open to everyone.", "Public details invite targeted contact.", "Review visibility settings.", "Keep sensitive details private."],
+    lines: ["Your social profile reveals your phone number, routine, workplace, family links, or other identifying information.", "Scammers can use public details to impersonate people you know or make fraudulent messages seem credible.", "Review profile visibility, friend or follower lists, tagging settings, and contact information. Remove details strangers do not need to know.", "Your objective: reduce unnecessary exposure while keeping the information you genuinely want public."],
+    takeaway: "Review profile and contact visibility, limit unnecessary personal details, and be cautious with unexpected messages that cite public information."
+  },
+  "the-data-broker": {
+    headings: ["A service knows details about you.", "Information may travel between services.", "Limit unnecessary collection.", "Use your rights and settings."],
+    lines: ["You discover that a people-search site or online service lists personal details you did not expect to be public.", "Information can be collected from public records, apps, websites, and other sources, then combined or republished.", "Review the service's privacy and removal process, tighten account settings, and avoid giving additional information to unverified sites that promise instant removal.", "Your objective: document the exposure, use legitimate opt-out or removal routes where available, and reduce future data sharing."],
+    takeaway: "Use legitimate privacy controls and removal processes where available, and be wary of services that demand more sensitive data to fix an exposure."
+  },
+  "the-privacy-reset": {
+    headings: ["It is time to review your digital footprint.", "Small settings make a difference.", "Start with the highest risks.", "Make privacy a routine."],
+    lines: ["You want to reduce what apps, accounts, and strangers can learn about you online.", "Privacy is not one switch; account visibility, app permissions, location access, and old accounts all matter.", "Review public profiles, location permissions, connected apps, active sessions, and unused accounts. Strengthen important accounts with unique passwords and multifactor authentication.", "Your objective: make a short review routine and revisit it whenever you install an app, change a device, or notice unexpected activity."],
+    takeaway: "Build a regular privacy check: review sharing, permissions, sessions, connected apps, and unused accounts."
+  },
+  "the-first-impression": {
+    headings: ["A message looks professional.", "Polish is easy to imitate.", "Check the source, not the style.", "Verify the claim independently."],
+    lines: ["You receive a polished message offering a job, grant, prize, delivery, or account update.", "Professional language, logos, and testimonials can be copied; they are not proof that the sender or offer is genuine.", "Check the sender and domain, look for independent confirmation, and be cautious if the offer demands fees, credentials, or personal documents immediately.", "Your objective: verify the organisation through a trusted independent source before responding or sharing information."],
+    takeaway: "Judge a message by verifiable evidence, not appearance. Independently confirm the organisation and be wary of upfront fees or urgent data requests."
+  },
+  "the-money-moment": {
+    headings: ["The request reaches your wallet.", "Pressure can rush a costly choice.", "Pause and check the facts.", "Pay only after verification."],
+    lines: ["Someone asks you to pay a fee to unlock a prize, secure a job, receive a grant, or recover lost money.", "Fraudsters often create urgency or promise a larger payout to make the first payment feel harmless.", "Verify the offer and organisation independently, speak with a trusted person, and never share a PIN, OTP, or banking password to receive funds.", "Your objective: refuse unexplained upfront payments and confirm every payment request before authorising it."],
+    takeaway: "Verify the offer before paying. Do not disclose PINs or OTPs, and be suspicious of fees demanded to release prizes, jobs, grants, or recovered funds."
+  },
+  "the-access-point": {
+    headings: ["Someone asks for access.", "Access can expose more than one file.", "Confirm identity and necessity.", "Grant the minimum required."],
+    lines: ["A person asks for a login code, account invitation, remote access, or permission to view a file.", "A small-looking access request can expose an entire account, device, or organisation.", "Confirm the person's identity and reason through a trusted channel. Never share one-time codes or passwords, and use limited, revocable permissions when access is legitimate.", "Your objective: grant only necessary access to verified people and review or remove it when the task ends."],
+    takeaway: "Verify who is asking and why. Never share authentication codes, and use the least access needed with a clear end point."
+  },
+  "the-identity-test": {
+    headings: ["A stranger claims to be someone you know.", "Names and photos can be copied.", "Use a second channel.", "Confirm before sharing."],
+    lines: ["A familiar name or profile asks for money, sensitive documents, or urgent help.", "An account may be impersonated or compromised even when the profile picture and conversation history look real.", "Contact the person using a previously known number or another established channel. Ask a question that does not reveal private information, and do not rely solely on the incoming account.", "Your objective: confirm the person's identity independently before sending money, codes, or personal information."],
+    takeaway: "Verify unexpected requests for money or sensitive information through a separate, previously trusted channel."
+  },
+  "the-recovery-choice": {
+    headings: ["You need to recover an account.", "Fake recovery help can worsen the loss.", "Use the official process.", "Secure the account afterward."],
+    lines: ["You are locked out of an account and find a message offering quick recovery for a fee or asking for your verification code.", "Impersonated support services often target people at their most vulnerable and may steal more information or money.", "Start from the service's official app or typed address. Never give support agents your password, OTP, or wallet recovery phrase.", "Your objective: complete the official recovery process, review sessions and recovery details afterward, and report suspicious recovery offers."],
+    takeaway: "Recover accounts only through official channels. Never pay unverified recovery agents or disclose passwords, OTPs, or wallet recovery phrases."
   }
 };
 
