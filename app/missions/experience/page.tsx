@@ -420,7 +420,7 @@ export default function InteractiveExperiencePage() {
           <div className={styles.introScene}>
             <div className={styles.photoScene}>
               <div className={`${styles.photoPanel} ${styles.scammerPanel}`}>
-                <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049404913-2005c02245fa?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
+                <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
                 <span className={styles.maskHood} aria-hidden="true" /><span className={styles.hackerLaptop} aria-hidden="true"><span /></span>
                 <span className={styles.characterLabel}>UNKNOWN CONTACT</span><span className={styles.scammerFlag}>UNVERIFIED</span>
               </div>
