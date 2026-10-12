@@ -590,6 +590,8 @@ export default function InteractiveExperiencePage() {
     setSelectedIndex(null);
     setOutcome(null);
     setError("");
+    setGameAudioEnabled(soundOn);
+    playGameSound("startEpisode");
     setStage("intro");
   };
 
@@ -605,6 +607,7 @@ export default function InteractiveExperiencePage() {
     setError("");
     setSelectedIndex(null);
     setOutcome(null);
+    playGameSound("enterChallenge");
     setStage("decision");
   };
 
