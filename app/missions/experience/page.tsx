@@ -377,15 +377,19 @@ export default function InteractiveExperiencePage() {
       stopGameAmbience();
       return;
     }
+
     if (stage === "intro") {
       playGameAmbience("cinematic");
-    } else if (stage === "decision") {
+    } else if (stage === "decision" || stage === "outcome" || stage === "complete" || stage === "signin") {
       playGameAmbience("gameplay");
     } else {
       stopGameAmbience();
     }
-    return () => stopGameAmbience();
   }, [soundOn, stage]);
+
+  // Stop audio only when the player leaves this experience route, not whenever
+  // a question or feedback screen changes.
+  useEffect(() => () => stopGameAmbience(), []);
 
   useEffect(() => {
     if (!soundOn) return;
