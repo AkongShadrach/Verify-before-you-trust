@@ -14177,9 +14177,8 @@ button.security-area-card:focus-visible {
   }
 }
 
-/* Sticky section navigation compatibility fix for Assessment and Practical pages.
-   Keep the command bar below the full sticky logo/header on phones so it
-   cannot slide underneath the branding row while scrolling. */
+/* Sticky navigation compatibility: preserve the established placement
+   used by Security Hub, Profile, and Missions. */
 .security-command-nav {
   position: -webkit-sticky;
   position: sticky;
@@ -14187,9 +14186,13 @@ button.security-area-card:focus-visible {
   flex-shrink: 0;
   isolation: isolate;
 }
+
+/* Only the Assessment and Practical health pages receive the targeted
+   sticky adjustment. Keep other Security Hub navigation placement unchanged. */
 @media (max-width: 760px) {
-  .security-command-nav {
-    top: 122px;
-    scroll-margin-top: 132px;
+  .assessment-health-experience .security-command-nav,
+  .practical-health-experience .security-command-nav {
+    top: 82px;
+    scroll-margin-top: 92px;
   }
 }
