@@ -556,13 +556,15 @@ export async function POST(
               : ["00000000-0000-0000-0000-000000000000"]
           );
 
+        // Episode progression tracks whether every active challenge was attempted.
+        // Accuracy and XP remain separate: only correct answers earn challenge XP.
         const completedUnique = new Set(
-          (completedMissionAttempts ?? [])
-            .filter((item) => item.is_correct === true)
-            .map((item) => item.challenge_id)
+          (completedMissionAttempts ?? []).map((item) => item.challenge_id)
         );
         const completedChallenges = completedUnique.size;
-        const totalChallenges = mission.challenge_count || missionChallengeIds.length;
+        // Prefer the live active challenge count so a stale challenge_count cannot
+        // block progression or misreport the episode total.
+        const totalChallenges = missionChallengeIds.length || mission.challenge_count;
         const missionXp = (completedMissionAttempts ?? [])
           .filter((item) => item.is_correct === true)
           .reduce((sum, item) => sum + Number(item.xp_earned ?? 0), 0);
