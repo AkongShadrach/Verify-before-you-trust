@@ -238,3 +238,7 @@
 .timerExpired .timerTrack>span{background:#ff7777}
 .timerNotice{grid-column:1/-1;color:#ffb6b6;font-size:12px;line-height:1.45;font-weight:700}
 @media(max-width:600px){.timerBar{margin-bottom:13px;padding:11px 12px}.timerLabel{font-size:9px}.timerNotice{font-size:11px}}
+
+/* Keep a second copy of the countdown visible while the player scrolls through answer choices. */
+.timerBarSticky{position:sticky;top:8px;z-index:12;margin-top:12px;box-shadow:0 8px 22px rgba(0,0,0,.24);backdrop-filter:blur(12px)}
+@media(max-width:600px){.timerBarSticky{top:6px;margin-top:10px}}
