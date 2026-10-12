@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, RotateCcw, CheckCircle2, XCircle, Trophy, Zap, LockKeyhole } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import styles from "./experience.module.css";
+import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience, unlockGameAudio } from "./game-audio";
 
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
 const gameAvatars = [
@@ -370,6 +371,34 @@ export default function InteractiveExperiencePage() {
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
   const [retryMode, setRetryMode] = useState(false);
 
+  useEffect(() => {
+    setGameAudioEnabled(soundOn);
+    if (!soundOn) {
+      stopGameAmbience();
+      return;
+    }
+    if (stage === "intro") {
+      playGameAmbience("cinematic");
+    } else if (stage === "decision") {
+      playGameAmbience("gameplay");
+    } else {
+      stopGameAmbience();
+    }
+    return () => stopGameAmbience();
+  }, [soundOn, stage]);
+
+  useEffect(() => {
+    if (!soundOn) return;
+    if (stage === "outcome" && outcome) {
+      playGameSound(outcome.correct ? "correct" : "incorrect");
+      if ((outcome.xp_earned ?? 0) + (outcome.mission_completion_xp ?? 0) > 0) {
+        const rewardTimer = window.setTimeout(() => playGameSound("xp"), 280);
+        return () => window.clearTimeout(rewardTimer);
+      }
+    }
+    if (stage === "complete") playGameSound("complete");
+  }, [soundOn, stage, outcome]);
+
   // Always show the submitted answer from the top of its full, scrollable result screen.
   useLayoutEffect(() => {
     if (stage !== "outcome" && stage !== "complete") return;
@@ -721,7 +750,7 @@ export default function InteractiveExperiencePage() {
       <header className={styles.topbar}>
         <Link href="/missions" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
         <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>VERIFY BEFORE YOU TRUST<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
-        <button className={styles.soundButton} onClick={() => setSoundOn((value) => !value)} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
+        <button className={styles.soundButton} onClick={() => { if (!soundOn) unlockGameAudio(); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
       </header>
 
       <section className={styles.stage}>
