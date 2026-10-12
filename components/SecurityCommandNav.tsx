@@ -19,7 +19,7 @@ export default function SecurityCommandNav({ active }: { active: ActiveView }) {
       <div className="security-command-nav-inner">
         {items.map(({ key, label, href, icon: Icon }) => (
           <Link key={key} href={href} className={active === key ? "active" : ""} aria-current={active === key ? "page" : undefined}>
-            <Icon size={17} strokeWidth={2.1} aria-hidden="true" />
+            <Icon className={`security-command-nav-icon security-command-nav-icon-${key}`} size={22} strokeWidth={2.25} aria-hidden="true" />
             <span>{label}</span>
           </Link>
         ))}
