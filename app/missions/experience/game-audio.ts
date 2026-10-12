@@ -8,23 +8,32 @@ let enabled = false;
 
 function getContext() {
   if (typeof window === "undefined") return null;
-  const AudioContextConstructor = window.AudioContext;
+  const browserWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
+  const AudioContextConstructor = window.AudioContext ?? browserWindow.webkitAudioContext;
   if (!AudioContextConstructor) return null;
   if (!context || context.state === "closed") context = new AudioContextConstructor();
   return context;
 }
 
-export async function unlockGameAudio() {
+export function unlockGameAudio() {
   enabled = true;
   const audio = getContext();
   if (!audio) return;
-  try {
-    if (audio.state !== "running") await audio.resume();
-  } catch {
-    // The browser may still block audio; the user can tap the sound control again.
-  }
-  // Give immediate, audible feedback so the player can confirm audio is enabled.
-  playGameSound("unlock");
+  // Start/resume synchronously inside the user's tap to satisfy mobile autoplay policies.
+  if (audio.state !== "running") void audio.resume().catch(() => undefined);
+  const now = audio.currentTime;
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(880, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.28, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.34);
+  oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
 }
 
 export function setGameAudioEnabled(value: boolean) {
