@@ -137,6 +137,56 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
     headings: ["Several payment clues appear.", "Each record tells only part of the story.", "Verify the trail before acting.", "Make a decision supported by evidence."],
     lines: ["A suspicious financial situation includes messages, payment claims, and transaction references.", "No single screenshot or confident explanation may tell the full story.", "You need to compare independent records and avoid sending more money to recover a supposed loss.", "Your objective: establish what the evidence supports and choose the safest next step."],
     takeaway: "Compare transaction records with independent evidence. Do not pay extra fees to unlock refunds or recover funds without verifying the provider through official channels."
+  },
+  "the-document-request": {
+    headings: ["A request for your identity arrives.", "The reason deserves scrutiny.", "Sensitive data can be reused.", "Verify the need before sharing."],
+    lines: ["A message asks you to send an identity document or personal identification number to complete a routine process.", "The requester may use official language, but you still need to establish who will receive the data and why it is necessary.", "Identity documents and national identification details can be misused for impersonation or fraud.", "Your objective: independently verify the organisation and share only information that is genuinely required through a trusted channel."],
+    takeaway: "Treat NIN, BVN, identity documents, and personal records as sensitive. Verify the organisation, purpose, and channel before sharing, and disclose only what is necessary."
+  },
+  "the-digital-trail": {
+    headings: ["Small details begin to connect.", "Public clues can reveal a pattern.", "Context changes what a detail means.", "Limit what strangers can assemble."],
+    lines: ["A stranger seems to know details about your routine, contacts, or interests.", "Those clues may have been gathered from posts, profiles, comments, and public records over time.", "Individually harmless details can combine into a useful profile for impersonation or targeted scams.", "Your objective: identify exposed information and reduce what an unknown person can learn about you."],
+    takeaway: "Review public profiles and old posts from the perspective of a stranger. Remove unnecessary exposure and avoid publishing information that reveals routines, recovery details, or security answers."
+  },
+  "the-verification-trap": {
+    headings: ["A routine check asks for more.", "Verification can be impersonated.", "The requested data may be the real target.", "Check through a separate channel."],
+    lines: ["A service claims that your identity or account must be verified immediately.", "The request asks for information or documents that seem excessive for the stated purpose.", "Attackers can imitate a legitimate verification process to collect data or authentication secrets.", "Your objective: contact the service through an independently located official channel and confirm exactly what is required."],
+    takeaway: "A request labelled verification is not automatically legitimate. Confirm the request independently and never disclose passwords, PINs, or OTPs as proof of identity."
+  },
+  "the-impersonation-file": {
+    headings: ["Someone appears to be you.", "Personal details make the story convincing.", "A familiar profile is not proof.", "Verify the person behind the account."],
+    lines: ["A message or profile uses your name, photo, workplace, or other details to appear genuine.", "The impersonator may contact friends, colleagues, or services and ask for money or access.", "Copied personal information can make a false identity look convincing without proving who controls it.", "Your objective: preserve relevant evidence, warn affected contacts through trusted channels, and report the impersonation to the platform."],
+    takeaway: "If someone impersonates you, preserve URLs and timestamps, report the profile, and alert affected contacts using a separate trusted channel. Do not engage with suspicious requests."
+  },
+  "protect-your-identity": {
+    headings: ["The clues form a personal profile.", "Reduce the information exposed.", "Secure the accounts tied to you.", "Make identity protection routine."],
+    lines: ["Several small exposures could now be combined to impersonate you or target your accounts.", "You need to decide what to remove, what to secure, and which suspicious requests deserve a response.", "Protecting identity includes account security, careful disclosure, and monitoring for misuse.", "Your objective: reduce unnecessary exposure and establish practical habits that protect your identity over time."],
+    takeaway: "Limit personal data sharing, use unique passwords and multifactor authentication, and act quickly if you suspect identity misuse. Verify any recovery or reporting service independently."
+  },
+  "the-download-you-didnt-verify": {
+    headings: ["A useful app appears outside the store.", "The installer asks for trust first.", "Malware can imitate legitimate tools.", "Verify before installing."],
+    lines: ["A message offers an APK or installer that promises a prize, delivery update, banking fix, or urgent service.", "The sender asks you to install it and grant permissions before you can verify the source.", "An untrusted app can steal information, intercept activity, or misuse device access.", "Your objective: refuse the unverified install and obtain software only from a trusted official source."],
+    takeaway: "Do not install APKs from unsolicited messages or unknown websites. Verify the publisher and source, keep device protections enabled, and review permissions before installing."
+  },
+  "permissions-with-a-price": {
+    headings: ["An app asks for broad access.", "The permission does not fit the job.", "Excess access increases exposure.", "Grant only what is necessary."],
+    lines: ["A simple app requests access to contacts, messages, accessibility, files, or other sensitive functions.", "Some permissions may be unrelated to the feature the app claims to provide.", "Excessive access can expose data or allow misuse if the app is malicious or compromised.", "Your objective: evaluate the permission against the app's real purpose and deny access that is not necessary."],
+    takeaway: "Review permissions in context. Deny unnecessary access, remove suspicious apps, and revisit permissions periodically rather than accepting every prompt."
+  },
+  "the-lost-phone": {
+    headings: ["Your phone is missing.", "Your accounts may still be exposed.", "Act through trusted recovery tools.", "Protect access while you search."],
+    lines: ["You realise your phone is lost, and it may contain messages, payment apps, and account sessions.", "Waiting can give someone time to access sensitive information, especially if the device was unlocked.", "You need to secure your accounts and SIM while using official device-finding and recovery services.", "Your objective: protect account access, contact your mobile provider where appropriate, and use trusted tools to locate or secure the device."],
+    takeaway: "Use official device-finding tools, lock or erase a missing device when appropriate, secure important accounts, and contact your mobile provider if your SIM may be at risk."
+  },
+  "the-connection-trap": {
+    headings: ["A connection offers quick convenience.", "The accessory or network is unknown.", "Data can travel through the wrong path.", "Choose a trusted connection."],
+    lines: ["You are offered a public Wi-Fi network, unfamiliar cable, or charging point while away from home.", "The name or appearance does not prove that the connection is safe.", "A hostile network or accessory may expose traffic or attempt unwanted data access.", "Your objective: use a trusted connection and avoid sensitive activity on connections you cannot verify."],
+    takeaway: "Prefer trusted networks and your own charger or power adapter. Avoid sensitive account activity on unknown Wi-Fi, and disable unnecessary sharing and automatic connection features."
+  },
+  "when-the-phone-turns-strange": {
+    headings: ["Your phone starts behaving differently.", "One symptom is not a diagnosis.", "Check before making risky changes.", "Respond safely and methodically."],
+    lines: ["Your phone shows unusual pop-ups, unfamiliar apps, unexpected data use, or account alerts.", "Some symptoms have ordinary causes, but a combination of unexplained changes deserves investigation.", "Randomly installing cleaner apps or following unsolicited support instructions can make the problem worse.", "Your objective: preserve relevant details, review trusted device settings, remove suspicious access, and seek official support when needed."],
+    takeaway: "Investigate unusual device behaviour calmly. Review installed apps and permissions, update the system, secure accounts from a trusted device, and use official support rather than unknown repair links."
   }
 };
 
