@@ -672,15 +672,20 @@ export async function POST(
             // completed status (the surrounding condition prevents repeat awards).
             missionCompletionXp = Math.max(0, Number(mission.completion_xp ?? 0));
 
-            if (missionCompletionXp > 0) {
-              const { error: bonusXpError } = await admin.rpc("apply_challenge_bonus_xp", {
+            // Claiming the reward and applying its XP happen in one database
+            // transaction. A unique (user, mission) claim prevents repeat awards.
+            const { data: rewardClaimed, error: rewardError } = await admin.rpc(
+              "claim_mission_completion_reward",
+              {
                 p_user_id: user.id,
+                p_mission_id: mission.id,
                 p_xp_delta: missionCompletionXp,
                 p_updated_at: completedAt,
-              });
+              },
+            );
 
-              if (bonusXpError) throw new Error(bonusXpError.message);
-            }
+            if (rewardError) throw new Error(rewardError.message);
+            if (rewardClaimed !== true) missionCompletionXp = 0;
 
             if (mission.completion_badge_id) {
               const { data: missionBadge } = await admin
@@ -768,6 +773,22 @@ export async function POST(
               }
             }
           }
+        } else if (missionIsComplete && existingProgress?.status === "completed") {
+          // Recovery path: if a prior request marked the mission complete but
+          // failed before claiming its reward, a later submission can safely retry.
+          const completionReward = Math.max(0, Number(mission.completion_xp ?? 0));
+          const { data: rewardClaimed, error: rewardError } = await admin.rpc(
+            "claim_mission_completion_reward",
+            {
+              p_user_id: user.id,
+              p_mission_id: mission.id,
+              p_xp_delta: completionReward,
+              p_updated_at: completedAt,
+            },
+          );
+
+          if (rewardError) throw new Error(rewardError.message);
+          if (rewardClaimed === true) missionCompletionXp = completionReward;
         } else if (!missionIsComplete) {
           // Do not downgrade an already completed episode when a player retries
           // a challenge after finishing it.
