@@ -5,6 +5,11 @@ import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// The generated Supabase function types lag behind the deployed database migrations.
+// Keep RPC arguments runtime-checked by Postgres while allowing newly deployed RPCs to compile.
+const callAdminRpc = (admin: ReturnType<typeof createSupabaseAdminClient>, name: string, args: Record<string, unknown>) =>
+  (admin.rpc as unknown as (functionName: string, parameters: Record<string, unknown>) => Promise<{ data: any; error: any }>)(name, args);
+
 type ChallengeOption = string | { label?: string; text?: string; [key: string]: unknown };
 
 type Challenge = {
@@ -440,7 +445,8 @@ export async function POST(
     // updates run in one Postgres transaction. Any failure rolls all of them back.
     const shouldClaimDailyBonus =
       isCorrect && !alreadyEarnedXp && !hadCorrectActivityToday;
-    const { data: submissionResult, error: submissionError } = await admin.rpc(
+    const { data: submissionResult, error: submissionError } = await callAdminRpc(
+      admin,
       "finalize_challenge_submission",
       {
         p_user_id: user.id,
@@ -637,7 +643,8 @@ export async function POST(
 
             // Claiming the reward and applying its XP happen in one database
             // transaction. A unique (user, mission) claim prevents repeat awards.
-            const { data: rewardClaimed, error: rewardError } = await admin.rpc(
+            const { data: rewardClaimed, error: rewardError } = await callAdminRpc(
+              admin,
               "claim_mission_completion_reward",
               {
                 p_user_id: user.id,
@@ -656,7 +663,8 @@ export async function POST(
           // Recovery path: if a prior request marked the mission complete but
           // failed before claiming its reward, a later submission can safely retry.
           const completionReward = Math.max(0, Number(mission.completion_xp ?? 0));
-          const { data: rewardClaimed, error: rewardError } = await admin.rpc(
+          const { data: rewardClaimed, error: rewardError } = await callAdminRpc(
+            admin,
             "claim_mission_completion_reward",
             {
               p_user_id: user.id,
