@@ -389,7 +389,7 @@ export default function InteractiveExperiencePage() {
           supabase.from("challenge_missions")
             .select("id,title,briefing,mission_number,campaign_id,challenge_count,completion_xp")
             .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
-          supabase.from("challenge_campaigns").select("id,title").eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true }),
+          supabase.from("challenge_campaigns").select("id,title,slug").eq("active", true).neq("slug", "the-digital-evidence-trail").order("sort_order", { ascending: true }).order("title", { ascending: true }),
         ]);
         if (!active) return;
         const user = authData.user ?? null;
