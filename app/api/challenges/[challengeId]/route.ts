@@ -400,24 +400,9 @@ export async function POST(
         xpEarned += streakBonus;
       }
 
-      if (!hadActivityToday) {
-        // Claim the daily bonus with a database uniqueness guard. Concurrent
-        // correct submissions can observe no earlier activity, but only one
-        // can claim the user's bonus for this calendar date.
-        const { data: dailyBonusClaimed, error: dailyBonusError } = await admin.rpc(
-          "claim_challenge_daily_bonus",
-          {
-            p_user_id: user.id,
-            p_activity_date: today,
-          },
-        );
-
-        if (dailyBonusError) throw new Error(dailyBonusError.message);
-        if (dailyBonusClaimed === true) {
-          firstChallengeBonus = 50;
-          xpEarned += firstChallengeBonus;
-        }
-      }
+      // The daily bonus is claimed only after this attempt wins the
+      // conditional finalization below, so a losing concurrent submission
+      // cannot consume the user's daily claim.
     }
 
     const completedAt = now.toISOString();
@@ -447,6 +432,34 @@ export async function POST(
 
     if (!finalizedAttempt || finalizedAttempt.status !== "completed") {
       return jsonError("This challenge attempt has already been submitted.", 409);
+    }
+
+    if (isCorrect && !alreadyEarnedXp && !hadActivityToday) {
+      // Claim only after the attempt is finalized. This prevents a concurrent
+      // request that loses the attempt-finalization race from consuming the
+      // daily bonus without awarding it to a completed attempt.
+      const { data: dailyBonusClaimed, error: dailyBonusError } = await admin.rpc(
+        "claim_challenge_daily_bonus",
+        {
+          p_user_id: user.id,
+          p_activity_date: today,
+        },
+      );
+
+      if (dailyBonusError) throw new Error(dailyBonusError.message);
+      if (dailyBonusClaimed === true) {
+        firstChallengeBonus = 50;
+        xpEarned += firstChallengeBonus;
+
+        const { error: attemptXpError } = await admin
+          .from("challenge_attempts")
+          .update({ xp_earned: xpEarned })
+          .eq("id", attempt.id)
+          .eq("user_id", user.id)
+          .eq("status", "completed");
+
+        if (attemptXpError) throw new Error(attemptXpError.message);
+      }
     }
 
     const { error: answerError } = await admin
