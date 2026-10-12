@@ -589,11 +589,11 @@ export async function POST(
           .maybeSingle();
 
         if (missionIsComplete && existingProgress?.status !== "completed") {
-          const { data: completionUpdate } = await admin
+          // Claim the completion transition atomically. Only one request can change
+          // an existing in-progress row to completed and award the completion bonus.
+          const { data: completionUpdate, error: completionUpdateError } = await admin
             .from("challenge_mission_progress")
-            .upsert({
-              user_id: user.id,
-              mission_id: mission.id,
+            .update({
               status: "completed",
               completed_challenges: completedChallenges,
               total_challenges: totalChallenges,
@@ -602,8 +602,15 @@ export async function POST(
               completed_at: completedAt,
               updated_at: completedAt,
             })
+            .eq("user_id", user.id)
+            .eq("mission_id", mission.id)
+            .neq("status", "completed")
             .select("mission_id,status")
-            .single();
+            .maybeSingle();
+
+          if (completionUpdateError) {
+            throw new Error(completionUpdateError.message);
+          }
 
           if (completionUpdate?.status === "completed") {
             missionCompleted = true;
