@@ -375,7 +375,7 @@ export async function POST(
     const streakWindowStart = new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000).toISOString();
     const { data: recentCompletedAttempts, error: recentCompletedAttemptsError } = await admin
       .from("challenge_attempts")
-      .select("completed_at")
+      .select("completed_at,is_correct")
       .eq("user_id", user.id)
       .eq("status", "completed")
       .not("completed_at", "is", null)
@@ -389,6 +389,12 @@ export async function POST(
         .map((item) => getDayKey(item.completed_at as string, timeZone)),
     );
     const hadActivityToday = activeDays.has(today);
+    // The daily XP bonus belongs to the first correct challenge of the day.
+    // An earlier wrong answer should count toward activity/streaks, but must not
+    // consume eligibility for the first-correct-answer bonus.
+    const hadCorrectActivityToday = (recentCompletedAttempts ?? []).some(
+      (item) => item.is_correct === true && item.completed_at && getDayKey(item.completed_at as string, timeZone) === today,
+    );
 
     if (isCorrect && !alreadyEarnedXp) {
       xpEarned = challenge.base_xp + challenge.bonus_xp;
@@ -442,7 +448,7 @@ export async function POST(
       return jsonError("This challenge attempt has already been submitted.", 409);
     }
 
-    if (isCorrect && !alreadyEarnedXp && !hadActivityToday) {
+    if (isCorrect && !alreadyEarnedXp && !hadCorrectActivityToday) {
       // Claim only after the attempt is finalized. This prevents a concurrent
       // request that loses the attempt-finalization race from consuming the
       // daily bonus without awarding it to a completed attempt.
