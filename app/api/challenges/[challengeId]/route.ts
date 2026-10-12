@@ -687,91 +687,7 @@ export async function POST(
             if (rewardError) throw new Error(rewardError.message);
             if (rewardClaimed !== true) missionCompletionXp = 0;
 
-            if (mission.completion_badge_id) {
-              const { data: missionBadge } = await admin
-                .from("challenge_badges")
-                .select("id,name")
-                .eq("id", mission.completion_badge_id)
-                .eq("active", true)
-                .maybeSingle();
-
-              if (missionBadge) {
-                const { data: existingMissionBadge } = await admin
-                  .from("challenge_user_badges")
-                  .select("badge_id")
-                  .eq("user_id", user.id)
-                  .eq("badge_id", missionBadge.id)
-                  .maybeSingle();
-
-                if (!existingMissionBadge) {
-                  const { error: badgeError } = await admin
-                    .from("challenge_user_badges")
-                    .upsert({
-                      user_id: user.id,
-                      badge_id: missionBadge.id,
-                      earned_at: completedAt,
-                    });
-
-                  if (!badgeError) badgesAwarded.push(missionBadge.name);
-                }
-              }
-            }
-
-            const { data: allMissions } = await admin
-              .from("challenge_missions")
-              .select("id")
-              .eq("campaign_id", mission.campaign_id)
-              .eq("active", true);
-
-            const allMissionIds = (allMissions ?? []).map((item) => item.id);
-
-            if (allMissionIds.length) {
-              const { data: completedProgress } = await admin
-                .from("challenge_mission_progress")
-                .select("mission_id")
-                .eq("user_id", user.id)
-                .eq("status", "completed")
-                .in("mission_id", allMissionIds);
-
-              if ((completedProgress ?? []).length >= allMissionIds.length) {
-                const { data: campaign } = await admin
-                  .from("challenge_campaigns")
-                  .select("completion_badge_id")
-                  .eq("id", mission.campaign_id)
-                  .eq("active", true)
-                  .maybeSingle();
-
-                if (campaign?.completion_badge_id) {
-                  const { data: campaignBadge } = await admin
-                    .from("challenge_badges")
-                    .select("id,name")
-                    .eq("id", campaign.completion_badge_id)
-                    .eq("active", true)
-                    .maybeSingle();
-
-                  if (campaignBadge) {
-                    const { data: existingCampaignBadge } = await admin
-                      .from("challenge_user_badges")
-                      .select("badge_id")
-                      .eq("user_id", user.id)
-                      .eq("badge_id", campaignBadge.id)
-                      .maybeSingle();
-
-                    if (!existingCampaignBadge) {
-                      const { error: campaignBadgeError } = await admin
-                        .from("challenge_user_badges")
-                        .upsert({
-                          user_id: user.id,
-                          badge_id: campaignBadge.id,
-                          earned_at: completedAt,
-                        });
-
-                      if (!campaignBadgeError) badgesAwarded.push(campaignBadge.name);
-                    }
-                  }
-                }
-              }
-            }
+            // Award badges through the shared idempotent recovery path below.
           }
         } else if (missionIsComplete && existingProgress?.status === "completed") {
           // Recovery path: if a prior request marked the mission complete but
@@ -789,7 +705,72 @@ export async function POST(
 
           if (rewardError) throw new Error(rewardError.message);
           if (rewardClaimed === true) missionCompletionXp = completionReward;
-        } else if (!missionIsComplete) {
+        }
+
+        // Badge awards are retried for any fully completed mission, including
+        // retries after a previous request failed between completion and award.
+        // The unique (user_id, badge_id) constraint makes each insert idempotent.
+        if (missionIsComplete) {
+          const awardBadgeOnce = async (badgeId: string) => {
+            const { data: badge, error: badgeLookupError } = await admin
+              .from("challenge_badges")
+              .select("id,name")
+              .eq("id", badgeId)
+              .eq("active", true)
+              .maybeSingle();
+            if (badgeLookupError) throw new Error(badgeLookupError.message);
+            if (!badge) return;
+
+            const { data: inserted, error: badgeError } = await admin
+              .from("challenge_user_badges")
+              .upsert(
+                { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
+                { onConflict: "user_id,badge_id", ignoreDuplicates: true },
+              )
+              .select("badge_id")
+              .maybeSingle();
+            if (badgeError) throw new Error(badgeError.message);
+            if (inserted) badgesAwarded.push(badge.name);
+          };
+
+          if (mission.completion_badge_id) {
+            await awardBadgeOnce(mission.completion_badge_id);
+          }
+
+          const { data: allMissions, error: allMissionsError } = await admin
+            .from("challenge_missions")
+            .select("id")
+            .eq("campaign_id", mission.campaign_id)
+            .eq("active", true);
+          if (allMissionsError) throw new Error(allMissionsError.message);
+
+          const allMissionIds = (allMissions ?? []).map((item) => item.id);
+          if (allMissionIds.length) {
+            const { data: completedProgress, error: completedProgressError } = await admin
+              .from("challenge_mission_progress")
+              .select("mission_id")
+              .eq("user_id", user.id)
+              .eq("status", "completed")
+              .in("mission_id", allMissionIds);
+            if (completedProgressError) throw new Error(completedProgressError.message);
+
+            const completedIds = new Set((completedProgress ?? []).map((item) => item.mission_id));
+            if (allMissionIds.every((id) => completedIds.has(id))) {
+              const { data: campaign, error: campaignError } = await admin
+                .from("challenge_campaigns")
+                .select("completion_badge_id")
+                .eq("id", mission.campaign_id)
+                .eq("active", true)
+                .maybeSingle();
+              if (campaignError) throw new Error(campaignError.message);
+              if (campaign?.completion_badge_id) {
+                await awardBadgeOnce(campaign.completion_badge_id);
+              }
+            }
+          }
+        }
+
+        if (!missionIsComplete && existingProgress?.status !== "completed") {
           // Do not downgrade an already completed episode when a player retries
           // a challenge after finishing it.
           await admin
