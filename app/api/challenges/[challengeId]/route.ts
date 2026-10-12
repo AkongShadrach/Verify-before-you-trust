@@ -692,7 +692,9 @@ export async function POST(
               }
             }
           }
-        } else {
+        } else if (!missionIsComplete) {
+          // Do not downgrade an already completed episode when a player retries
+          // a challenge after finishing it.
           await admin
             .from("challenge_mission_progress")
             .upsert({
