@@ -9,6 +9,7 @@ let gameplayTrack: HTMLAudioElement | null = null;
 let activeTrack: "cinematic" | "gameplay" | null = null;
 let enabled = false;
 const effectTracks = new Set<HTMLAudioElement>();
+let pendingAmbience: "cinematic" | "gameplay" | null = null;
 
 function getContext() {
   if (typeof window === "undefined") return null;
@@ -73,6 +74,7 @@ export function setGameAudioEnabled(value: boolean) {
 }
 
 export function stopGameAmbience() {
+  pendingAmbience = null;
   [introTrack, gameplayTrack].forEach((track) => {
     if (!track) return;
     track.pause();
@@ -97,6 +99,13 @@ export function stopGameAmbience() {
 
 export function playGameAmbience(kind: "cinematic" | "gameplay") {
   if (!enabled) return;
+
+  // If an entry stinger is playing, queue the next scene's music until it ends.
+  if (effectTracks.size > 0) {
+    pendingAmbience = kind;
+    return;
+  }
+  pendingAmbience = null;
 
   // Keep the selected soundtrack alive across React stage changes. In
   // particular, never restart the war track between a question, its outcome,
@@ -146,15 +155,32 @@ export function playGameSound(event: SoundEvent) {
   };
   const effectFile = effectFiles[event];
   if (effectFile && typeof window !== "undefined") {
+    // Give the short, important event sound the foreground. Entry stingers
+    // hand back to the scene music when they finish; answer sounds intentionally
+    // leave the music paused until the player chooses to continue.
+    [introTrack, gameplayTrack].forEach((background) => {
+      if (background && !background.paused) background.pause();
+    });
+    if (event === "correct" || event === "incorrect") pendingAmbience = null;
+
     const track = new Audio(effectFile);
     track.preload = "auto";
-    track.volume = event === "incorrect" ? 0.72 : 0.78;
+    track.volume = event === "incorrect" ? 0.9 : 0.92;
     effectTracks.add(track);
+    let cleaned = false;
     const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
       effectTracks.delete(track);
       track.pause();
       track.removeAttribute("src");
       track.load();
+
+      if (effectTracks.size === 0 && pendingAmbience && enabled) {
+        const nextAmbience = pendingAmbience;
+        pendingAmbience = null;
+        playGameAmbience(nextAmbience);
+      }
     };
     track.addEventListener("ended", cleanup, { once: true });
     track.addEventListener("error", cleanup, { once: true });
