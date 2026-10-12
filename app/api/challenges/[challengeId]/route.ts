@@ -458,27 +458,28 @@ export async function POST(
       cursor.setUTCDate(cursor.getUTCDate() - 1);
     }
 
-    const correctAttempts = (stats?.correct_attempts ?? 0) + (isCorrect ? 1 : 0);
-    const totalAttempts = (stats?.total_attempts ?? 0) + 1;
-    const totalXp = Number(stats?.total_xp ?? 0) + xpEarned;
-    const bestStreak = Math.max(stats?.best_streak ?? 0, nextStreak);
-
-    const { error: statsError } = await admin
-      .from("challenge_user_stats")
-      .upsert({
-        user_id: user.id,
-        total_xp: totalXp,
-        total_attempts: totalAttempts,
-        correct_attempts: correctAttempts,
-        accuracy_percent: totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
-        current_streak: nextStreak,
-        best_streak: bestStreak,
-        level: levelForXp(totalXp),
-        last_challenge_at: completedAt,
-        updated_at: completedAt,
-      });
+    // Apply XP and attempt counters with one atomic database operation so concurrent
+    // submissions for different challenges cannot overwrite each other's totals.
+    const { data: updatedStatsRows, error: statsError } = await admin.rpc(
+      "apply_challenge_stats_delta",
+      {
+        p_user_id: user.id,
+        p_xp_delta: xpEarned,
+        p_is_correct: isCorrect,
+        p_current_streak: nextStreak,
+        p_completed_at: completedAt,
+      },
+    );
 
     if (statsError) throw new Error(statsError.message);
+
+    const updatedStats = Array.isArray(updatedStatsRows) ? updatedStatsRows[0] : updatedStatsRows;
+    if (!updatedStats) throw new Error("Challenge statistics could not be updated.");
+
+    const correctAttempts = Number(updatedStats.correct_attempts ?? 0);
+    const totalAttempts = Number(updatedStats.total_attempts ?? 0);
+    const totalXp = Number(updatedStats.total_xp ?? 0);
+    const bestStreak = Number(updatedStats.best_streak ?? nextStreak);
 
     let missionCompleted = false;
     let missionCompletionXp = 0;
@@ -619,22 +620,13 @@ export async function POST(
             missionCompletionXp = Math.max(0, Number(mission.completion_xp ?? 0));
 
             if (missionCompletionXp > 0) {
-              const finalXp = totalXp + missionCompletionXp;
-              await admin
-                .from("challenge_user_stats")
-                .upsert({
-                  user_id: user.id,
-                  total_xp: finalXp,
-                  total_attempts: totalAttempts,
-                  correct_attempts: correctAttempts,
-                  accuracy_percent:
-                    totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0,
-                  current_streak: nextStreak,
-                  best_streak: bestStreak,
-                  level: levelForXp(finalXp),
-                  last_challenge_at: completedAt,
-                  updated_at: completedAt,
-                });
+              const { error: bonusXpError } = await admin.rpc("apply_challenge_bonus_xp", {
+                p_user_id: user.id,
+                p_xp_delta: missionCompletionXp,
+                p_updated_at: completedAt,
+              });
+
+              if (bonusXpError) throw new Error(bonusXpError.message);
             }
 
             if (mission.completion_badge_id) {
