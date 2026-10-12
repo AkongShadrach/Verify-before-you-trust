@@ -408,7 +408,9 @@ export async function POST(
 
     const completedAt = now.toISOString();
 
-    const { error: updateError } = await admin
+    // The conditional UPDATE is the single-winner guard for concurrent submissions.
+    // RETURNING yields a row only for the request that changed "started" to "completed".
+    const { data: finalizedAttempt, error: updateError } = await admin
       .from("challenge_attempts")
       .update({
         status: "completed",
@@ -420,27 +422,17 @@ export async function POST(
       })
       .eq("id", attempt.id)
       .eq("user_id", user.id)
-      .eq("status", "started");
+      .eq("status", "started")
+      .select("id,status")
+      .maybeSingle();
 
     if (updateError) {
       console.error("Challenge attempt finalization failed:", updateError);
       throw new Error(updateError.message);
     }
 
-    const { data: finalizedAttempt, error: finalizedAttemptError } = await admin
-      .from("challenge_attempts")
-      .select("id,status")
-      .eq("id", attempt.id)
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (finalizedAttemptError) {
-      console.error("Challenge attempt verification failed:", finalizedAttemptError);
-      throw new Error(finalizedAttemptError.message);
-    }
-
     if (!finalizedAttempt || finalizedAttempt.status !== "completed") {
-      return jsonError("This challenge could not be finalized. Please try again.", 409);
+      return jsonError("This challenge attempt has already been submitted.", 409);
     }
 
     const { error: answerError } = await admin
@@ -503,11 +495,17 @@ export async function POST(
       .maybeSingle();
 
     if (firstBadge && totalAttempts === 1) {
-      const { error: firstBadgeError } = await admin
+      const { data: firstBadgeAward, error: firstBadgeError } = await admin
         .from("challenge_user_badges")
-        .upsert({ user_id: user.id, badge_id: firstBadge.id, earned_at: completedAt });
+        .upsert(
+          { user_id: user.id, badge_id: firstBadge.id, earned_at: completedAt },
+          { onConflict: "user_id,badge_id", ignoreDuplicates: true },
+        )
+        .select("badge_id")
+        .maybeSingle();
 
-      if (!firstBadgeError) badgesAwarded.push(firstBadge.name);
+      // Ignore duplicate awards and report a badge only when this request inserted it.
+      if (!firstBadgeError && firstBadgeAward) badgesAwarded.push(firstBadge.name);
     }
 
     if (nextStreak >= 7) {
@@ -519,11 +517,17 @@ export async function POST(
         .maybeSingle();
 
       if (streakBadge) {
-        const { error: streakBadgeError } = await admin
+        const { data: streakBadgeAward, error: streakBadgeError } = await admin
           .from("challenge_user_badges")
-          .upsert({ user_id: user.id, badge_id: streakBadge.id, earned_at: completedAt });
+          .upsert(
+            { user_id: user.id, badge_id: streakBadge.id, earned_at: completedAt },
+            { onConflict: "user_id,badge_id", ignoreDuplicates: true },
+          )
+          .select("badge_id")
+          .maybeSingle();
 
-        if (!streakBadgeError) badgesAwarded.push(streakBadge.name);
+        // A previously earned streak badge is not re-awarded or re-announced.
+        if (!streakBadgeError && streakBadgeAward) badgesAwarded.push(streakBadge.name);
       }
     }
 
