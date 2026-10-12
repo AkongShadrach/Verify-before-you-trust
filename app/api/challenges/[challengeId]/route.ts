@@ -358,14 +358,6 @@ export async function POST(
     let streakBonus = 0;
     let firstChallengeBonus = 0;
 
-    const { data: stats, error: statsReadError } = await admin
-      .from("challenge_user_stats")
-      .select("total_xp,total_attempts,correct_attempts,current_streak,best_streak,last_challenge_at")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (statsReadError) throw new Error(statsReadError.message);
-
     const now = new Date();
     const requestedTimeZone = typeof body.client_timezone === "string" ? body.client_timezone : "UTC";
     const timeZone = (() => {
