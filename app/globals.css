@@ -14178,8 +14178,8 @@ button.security-area-card:focus-visible {
 }
 
 /* Sticky section navigation compatibility fix for Assessment and Practical pages.
-   Explicitly opt into WebKit sticky positioning and prevent flex/grid stretching
-   from disabling the expected scroll behavior. */
+   Keep the command bar below the full sticky logo/header on phones so it
+   cannot slide underneath the branding row while scrolling. */
 .security-command-nav {
   position: -webkit-sticky;
   position: sticky;
@@ -14189,6 +14189,7 @@ button.security-area-card:focus-visible {
 }
 @media (max-width: 760px) {
   .security-command-nav {
-    top: 78px;
+    top: 122px;
+    scroll-margin-top: 132px;
   }
 }
