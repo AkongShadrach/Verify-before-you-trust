@@ -603,7 +603,9 @@ export async function POST(
 
           if (completionUpdate?.status === "completed") {
             missionCompleted = true;
-            missionCompletionXp = 0;
+            // The completion bonus is awarded only on the transition into
+            // completed status (the surrounding condition prevents repeat awards).
+            missionCompletionXp = Math.max(0, Number(mission.completion_xp ?? 0));
 
             if (missionCompletionXp > 0) {
               const finalXp = totalXp + missionCompletionXp;
