@@ -503,13 +503,20 @@ export default function InteractiveExperiencePage() {
               <p>{currentChallenge.scenario_text}</p>
               <div className={styles.messageFooter}><span>Scenario loaded from Mission Center</span><span className={styles.typingDots}><i /><i /><i /></span></div>
             </div>
+            {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
+              <div className={[styles.timerBar, styles.timerBarSticky, secondsRemaining !== null && secondsRemaining <= 10 ? styles.timerUrgent : "", secondsRemaining === 0 ? styles.timerExpired : ""].filter(Boolean).join(" ")} role="timer" aria-label={`Time remaining while choosing: ${formattedTime}`}>
+                <span className={styles.timerLabel}>TIME REMAINING</span><strong>{formattedTime}</strong>
+                <span className={styles.timerTrack} aria-hidden="true"><span style={{ width: `${Math.min(100, (Math.max(0, secondsRemaining ?? 0) / currentChallenge.time_limit_seconds) * 100)}%` }} /></span>
+                {secondsRemaining === 0 && <span className={styles.timerNotice} role="status">Time expired. Submit your decision to record the outcome.</span>}
+              </div>
+            )}
             <div className={styles.question}><span className={styles.kicker}>YOUR DECISION</span><h1>{currentChallenge.title}</h1>{currentChallenge.description && <p>{currentChallenge.description}</p>}</div>
             {!attemptId ? (
               <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting}>{starting ? "Preparing challenge..." : "Enter challenge"} <ArrowRight size={18}/></button></div>
             ) : (
               <>
                 <div className={styles.choiceList}>{currentOptions.map((option, index) => <button key={`${currentChallenge.id}-${index}`} type="button" className={`${styles.choice} ${selectedIndex === index ? styles.choiceSelected : ""}`} disabled={submitting} onClick={() => setSelectedIndex(index)}><span className={styles.choiceLetter}>{String.fromCharCode(65 + index)}</span><span>{option}</span><span className={styles.choiceArrow}><ArrowRight size={17}/></span></button>)}</div>
-                <button className={styles.primaryButton} disabled={selectedIndex === null || submitting} onClick={() => void submitAnswer()}>{submitting ? "Recording decision..." : "Lock in decision"} <ShieldCheck size={18}/></button>
+                <button className={styles.primaryButton} disabled={selectedIndex === null || submitting} onClick={() => void submitAnswer()}>{submitting ? "Submitting decision..." : "Submit my decision"} <ShieldCheck size={18}/></button>
               </>
             )}
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
