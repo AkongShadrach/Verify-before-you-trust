@@ -169,3 +169,31 @@
     font-size:12px;
   }
 }
+
+
+/* Improve the anonymous scammer's silhouette on small screens and dark displays */
+.scammerPanel{
+  background:radial-gradient(ellipse at 50% 30%,#294b58 0%,#152f3a 48%,#0a202b 100%);
+  border-color:rgba(139,205,199,.48);
+  box-shadow:inset 0 0 0 1px rgba(170,225,219,.08),0 0 24px rgba(41,118,128,.12);
+}
+.scammerPanel .personPhoto{
+  filter:brightness(1.22) contrast(1.12) saturate(.9);
+  background-position:center 38%;
+}
+.scammerPanel:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(115deg,rgba(119,190,202,.24) 0%,rgba(64,111,127,.08) 28%,transparent 52%,rgba(70,234,182,.07) 82%,transparent 100%);
+}
+.scammerPanel:after{
+  background:linear-gradient(180deg,rgba(3,17,23,.01) 0%,rgba(3,17,23,0) 45%,rgba(3,17,23,.72) 100%);
+}
+.scammerFlag{z-index:3}
+@media(max-width:600px){
+  .scammerPanel .personPhoto{background-position:center 36%;filter:brightness(1.28) contrast(1.1) saturate(.92)}
+  .scammerPanel:before{background:linear-gradient(115deg,rgba(119,190,202,.27),rgba(64,111,127,.06) 45%,transparent 70%)}
+}
