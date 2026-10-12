@@ -401,8 +401,22 @@ export async function POST(
       }
 
       if (!hadActivityToday) {
-        firstChallengeBonus = 50;
-        xpEarned += firstChallengeBonus;
+        // Claim the daily bonus with a database uniqueness guard. Concurrent
+        // correct submissions can observe no earlier activity, but only one
+        // can claim the user's bonus for this calendar date.
+        const { data: dailyBonusClaimed, error: dailyBonusError } = await admin.rpc(
+          "claim_challenge_daily_bonus",
+          {
+            p_user_id: user.id,
+            p_activity_date: today,
+          },
+        );
+
+        if (dailyBonusError) throw new Error(dailyBonusError.message);
+        if (dailyBonusClaimed === true) {
+          firstChallengeBonus = 50;
+          xpEarned += firstChallengeBonus;
+        }
       }
     }
 
