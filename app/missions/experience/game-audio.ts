@@ -1,6 +1,6 @@
 "use client";
 
-type SoundEvent = "correct" | "incorrect" | "xp" | "complete" | "unlock";
+type SoundEvent = "correct" | "incorrect" | "xp" | "complete" | "unlock" | "startEpisode" | "enterChallenge";
 
 let context: AudioContext | null = null;
 let ambienceNodes: { oscillators: OscillatorNode[]; gain: GainNode; timer?: number } | null = null;
@@ -8,6 +8,7 @@ let introTrack: HTMLAudioElement | null = null;
 let gameplayTrack: HTMLAudioElement | null = null;
 let activeTrack: "cinematic" | "gameplay" | null = null;
 let enabled = false;
+const effectTracks = new Set<HTMLAudioElement>();
 
 function getContext() {
   if (typeof window === "undefined") return null;
@@ -61,7 +62,14 @@ export function unlockGameAudio() {
 
 export function setGameAudioEnabled(value: boolean) {
   enabled = value;
-  if (!value) stopGameAmbience();
+  if (!value) {
+    stopGameAmbience();
+    effectTracks.forEach((track) => {
+      track.pause();
+      try { track.currentTime = 0; } catch {}
+    });
+    effectTracks.clear();
+  }
 }
 
 export function stopGameAmbience() {
@@ -128,8 +136,34 @@ export function playGameAmbience(kind: "cinematic" | "gameplay") {
 }
 
 export function playGameSound(event: SoundEvent) {
+  if (!enabled) return;
+
+  const effectFiles: Partial<Record<SoundEvent, string>> = {
+    correct: "/correct_answer.mp3",
+    incorrect: "/wrong_answer.mp3",
+    startEpisode: "/start_episod.mp3",
+    enterChallenge: "/enter_challenge.mp3",
+  };
+  const effectFile = effectFiles[event];
+  if (effectFile && typeof window !== "undefined") {
+    const track = new Audio(effectFile);
+    track.preload = "auto";
+    track.volume = event === "incorrect" ? 0.72 : 0.78;
+    effectTracks.add(track);
+    const cleanup = () => {
+      effectTracks.delete(track);
+      track.pause();
+      track.removeAttribute("src");
+      track.load();
+    };
+    track.addEventListener("ended", cleanup, { once: true });
+    track.addEventListener("error", cleanup, { once: true });
+    void track.play().catch(cleanup);
+    return;
+  }
+
   const audio = getContext();
-  if (!enabled || !audio) return;
+  if (!audio) return;
 
   const now = audio.currentTime;
   const notes: Record<SoundEvent, number[]> = {
