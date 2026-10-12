@@ -14092,12 +14092,16 @@ button.security-area-card:focus-visible {
 }
 
 
-/* SECURITY COMMAND CENTER NAV */
+/* SECURITY COMMAND CENTER NAV
+   Keep the section navigation pinned below the global sticky logo header
+   while scrolling through Security Hub pages. */
 .security-command-nav{
   width:min(calc(100% - 1.25rem),1180px);
   margin:0 auto 1rem;
-  position:relative;
-  z-index:20;
+  position:sticky;
+  top:82px;
+  z-index:90;
+  scroll-margin-top:92px;
 }
 .security-command-nav-inner{
   display:grid;
@@ -14139,7 +14143,7 @@ button.security-area-card:focus-visible {
 }
 .security-command-nav a.active svg{color:#46eab6}
 @media(max-width:760px){
-  .security-command-nav{width:calc(100% - .5rem);margin-bottom:.75rem}
+  .security-command-nav{width:calc(100% - .5rem);margin-bottom:.75rem;top:78px}
   .security-command-nav-inner{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;scrollbar-width:none}
   .security-command-nav-inner::-webkit-scrollbar{display:none}
   .security-command-nav a{min-width:92px;min-height:2.9rem;font-size:.66rem;padding:.55rem .42rem}
