@@ -236,7 +236,7 @@ export async function POST(
         return jsonError("Complete the previous mission before starting this one.", 403);
       }
 
-      const { data: existing } = await admin
+      const { data: existing, error: existingError } = await admin
         .from("challenge_attempts")
         .select("id,status,started_at,completed_at")
         .eq("user_id", user.id)
@@ -245,6 +245,8 @@ export async function POST(
         .order("started_at", { ascending: false })
         .limit(1)
         .maybeSingle();
+
+      if (existingError) throw new Error(existingError.message);
 
       if (existing) {
         const startedAt = new Date(existing.started_at).getTime();
@@ -334,7 +336,7 @@ export async function POST(
 
     const isCorrect = !timedOut && selectedChoiceIndex === challenge.correct_choice_index;
 
-    const { data: previousCompleted } = await admin
+    const { data: previousCompleted, error: previousCompletedError } = await admin
       .from("challenge_attempts")
       .select("id")
       .eq("user_id", user.id)
@@ -343,17 +345,20 @@ export async function POST(
       .eq("is_correct", true)
       .limit(1);
 
+    if (previousCompletedError) throw new Error(previousCompletedError.message);
     const alreadyEarnedXp = (previousCompleted?.length ?? 0) > 0;
 
     let xpEarned = 0;
     let streakBonus = 0;
     let firstChallengeBonus = 0;
 
-    const { data: stats } = await admin
+    const { data: stats, error: statsReadError } = await admin
       .from("challenge_user_stats")
       .select("total_xp,total_attempts,correct_attempts,current_streak,best_streak,last_challenge_at")
       .eq("user_id", user.id)
       .maybeSingle();
+
+    if (statsReadError) throw new Error(statsReadError.message);
 
     const now = new Date();
     const requestedTimeZone = typeof body.client_timezone === "string" ? body.client_timezone : "UTC";
@@ -368,13 +373,15 @@ export async function POST(
     const today = getDayKey(now, timeZone);
 
     const streakWindowStart = new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000).toISOString();
-    const { data: recentCompletedAttempts } = await admin
+    const { data: recentCompletedAttempts, error: recentCompletedAttemptsError } = await admin
       .from("challenge_attempts")
       .select("completed_at")
       .eq("user_id", user.id)
       .eq("status", "completed")
       .not("completed_at", "is", null)
       .gte("completed_at", streakWindowStart);
+
+    if (recentCompletedAttemptsError) throw new Error(recentCompletedAttemptsError.message);
 
     const activeDays = new Set(
       (recentCompletedAttempts ?? [])
@@ -386,7 +393,7 @@ export async function POST(
     if (isCorrect && !alreadyEarnedXp) {
       xpEarned = challenge.base_xp + challenge.bonus_xp;
 
-      const { data: recentAttempts } = await admin
+      const { data: recentAttempts, error: recentAttemptsError } = await admin
         .from("challenge_attempts")
         .select("is_correct,completed_at")
         .eq("user_id", user.id)
@@ -394,6 +401,7 @@ export async function POST(
         .order("completed_at", { ascending: false })
         .limit(4);
 
+      if (recentAttemptsError) throw new Error(recentAttemptsError.message);
       const priorCorrectCount = (recentAttempts ?? []).filter((item) => item.is_correct === true).length;
       if (priorCorrectCount >= 4) {
         streakBonus = 100;
@@ -556,23 +564,27 @@ export async function POST(
     if (nextStreak >= 7) await awardBadgeOnce("seven-day-defender");
 
     if (challenge.mission_id) {
-      const { data: mission } = await admin
+      const { data: mission, error: missionError } = await admin
         .from("challenge_missions")
         .select("id,campaign_id,challenge_count,completion_xp,completion_badge_id")
         .eq("id", challenge.mission_id)
         .eq("active", true)
         .maybeSingle();
 
+      if (missionError) throw new Error(missionError.message);
+
       if (mission) {
-        const { data: missionChallenges } = await admin
+        const { data: missionChallenges, error: missionChallengesError } = await admin
           .from("challenge_definitions")
           .select("id")
           .eq("mission_id", mission.id)
           .eq("active", true);
 
+        if (missionChallengesError) throw new Error(missionChallengesError.message);
+
         const missionChallengeIds = (missionChallenges ?? []).map((item) => item.id);
 
-        const { data: completedMissionAttempts } = await admin
+        const { data: completedMissionAttempts, error: completedMissionAttemptsError } = await admin
           .from("challenge_attempts")
           .select("challenge_id,is_correct,xp_earned")
           .eq("user_id", user.id)
@@ -583,6 +595,8 @@ export async function POST(
               ? missionChallengeIds
               : ["00000000-0000-0000-0000-000000000000"]
           );
+
+        if (completedMissionAttemptsError) throw new Error(completedMissionAttemptsError.message);
 
         // Episode progression tracks whether every active challenge was attempted.
         // Accuracy and XP remain separate: only correct answers earn challenge XP.
@@ -605,12 +619,14 @@ export async function POST(
         missionXpEarned = boundedMissionXp;
         const missionIsComplete = completedChallenges >= totalChallenges;
 
-        const { data: existingProgress } = await admin
+        const { data: existingProgress, error: existingProgressError } = await admin
           .from("challenge_mission_progress")
           .select("status,started_at")
           .eq("user_id", user.id)
           .eq("mission_id", mission.id)
           .maybeSingle();
+
+        if (existingProgressError) throw new Error(existingProgressError.message);
 
         if (missionIsComplete && existingProgress?.status !== "completed") {
           // Ensure a progress row exists before claiming completion. Without this
