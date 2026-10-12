@@ -618,6 +618,31 @@ export async function POST(
           .maybeSingle();
 
         if (missionIsComplete && existingProgress?.status !== "completed") {
+          // Ensure a progress row exists before claiming completion. Without this
+          // insert, a player whose first recorded attempt completes the mission
+          // could finish all challenges but never transition progress or receive
+          // the completion reward. The composite primary key makes concurrent
+          // initial inserts safe; the conditional update below remains the winner guard.
+          if (!existingProgress) {
+            const { error: progressInsertError } = await admin
+              .from("challenge_mission_progress")
+              .upsert(
+                {
+                  user_id: user.id,
+                  mission_id: mission.id,
+                  status: "in_progress",
+                  completed_challenges: completedChallenges,
+                  total_challenges: totalChallenges,
+                  xp_earned: boundedMissionXp,
+                  started_at: completedAt,
+                  updated_at: completedAt,
+                },
+                { onConflict: "user_id,mission_id", ignoreDuplicates: true },
+              );
+
+            if (progressInsertError) throw new Error(progressInsertError.message);
+          }
+
           // Claim the completion transition atomically. Only one request can change
           // an existing in-progress row to completed and award the completion bonus.
           const { data: completionUpdate, error: completionUpdateError } = await admin
