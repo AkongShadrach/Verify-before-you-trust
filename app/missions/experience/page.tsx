@@ -140,7 +140,7 @@ export default function InteractiveExperiencePage() {
           }
         }
       } catch (loadError) {
-        if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load Mission 1.");
+        if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
       } finally {
         if (active) setLoading(false);
       }
@@ -158,18 +158,28 @@ export default function InteractiveExperiencePage() {
   const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
   const urgencyMission = missionSlug === "the-urgency-game";
   const phishingMission = missionSlug === "the-phishing-trap";
-  const missionLabel = urgencyMission ? "THE URGENCY GAME" : "THE FRIENDLY STRANGER";
+  const bankImpersonationMission = missionSlug === "trust-me-im-from-your-bank";
+  const otpMission = missionSlug === "the-missing-otp";
+  const missionLabel = urgencyMission ? "THE URGENCY GAME" : phishingMission ? "THE PHISHING TRAP" : bankImpersonationMission ? "TRUST ME, I'M FROM YOUR BANK" : otpMission ? "THE MISSING OTP" : "THE FRIENDLY STRANGER";
   const missionNumberLabel = mission ? String(mission.mission_number).padStart(2, "0") : "01";
   const introHeading = urgencyMission
     ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
     : phishingMission
       ? (lineIndex === 0 ? "It looks official." : lineIndex === 1 ? "Details reveal the trap." : lineIndex === 2 ? "The link is the lure." : "Your decisions matter.")
-      : (lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter.");
+      : bankImpersonationMission
+        ? (lineIndex === 0 ? "The caller claims authority." : lineIndex === 1 ? "A bank logo proves nothing." : lineIndex === 2 ? "Your codes belong to you." : "Verify the person, not the claim.")
+        : otpMission
+          ? (lineIndex === 0 ? "A code arrives unexpectedly." : lineIndex === 1 ? "Someone asks you to share it." : lineIndex === 2 ? "That code can unlock your account." : "Keep the code private.")
+          : (lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter.");
   const missionTakeaway = urgencyMission
     ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
     : phishingMission
       ? "A message can look official and still be dangerous. Inspect the details and verify through an independently found official channel."
-      : "Slow down. Verify independently. Never let pressure choose for you.";
+      : bankImpersonationMission
+        ? "A bank's name, logo, or caller ID does not prove identity. End unsolicited calls and contact the institution using an official channel you find independently."
+        : otpMission
+          ? "Never share an OTP or registration code with another person. If a code arrives unexpectedly, secure the account and check activity through the official service."
+          : "Slow down. Verify independently. Never let pressure choose for you.";
   const introLines = urgencyMission
     ? [
         "A message arrives with an offer that expires today.",
@@ -177,19 +187,33 @@ export default function InteractiveExperiencePage() {
         "A deadline, a payment request, and fear of missing out begin to stack up.",
         "Your mission: slow the pressure down and verify before you act.",
       ]
-    : missionSlug === "the-phishing-trap"
+    : phishingMission
       ? [
           "A message looks official. That is exactly why you should look closer.",
           "A familiar logo, a convincing warning, and a link are designed to earn your trust.",
           "The danger is hidden in the details the sender hopes you will ignore.",
           "Your mission: inspect the message, verify the source, and never trust the link by default.",
         ]
-      : [
-          "A familiar WhatsApp contact suddenly asks for urgent help.",
-          "The profile looks right, but the person may not be who they claim.",
-          "Money, a new number, and pressure to act make the situation riskier.",
-          "Your mission: verify independently before trust turns into a mistake.",
-        ];
+      : bankImpersonationMission
+        ? [
+            "An incoming call claims to be from your bank's security team.",
+            "The caller sounds confident and says urgent action is needed to protect your account.",
+            "They may ask for an OTP, PIN, or USSD action to take control of the situation.",
+            "Your mission: refuse to share secrets and verify through a trusted official channel.",
+          ]
+        : otpMission
+          ? [
+              "A login code arrives even though you did not request one.",
+              "Soon after, someone says the code was sent by mistake and asks you to forward it.",
+              "The code may be the final step in an attempt to take over your account.",
+              "Your mission: keep the code private and secure your account independently.",
+            ]
+          : [
+              "A familiar WhatsApp contact suddenly asks for urgent help.",
+              "The profile looks right, but the person may not be who they claim.",
+              "Money, a new number, and pressure to act make the situation riskier.",
+              "Your mission: verify independently before trust turns into a mistake.",
+            ];
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
   const isLast = currentIndex === challenges.length - 1;
@@ -420,7 +444,7 @@ export default function InteractiveExperiencePage() {
         {mission && stage === "signin" && (
           <div className={styles.completeScene}>
             <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
-            <h1>Sign in to enter Mission 1.</h1>
+            <h1>Sign in to enter Mission {missionNumberLabel}.</h1>
             <p className={styles.completeLead}>Your challenge answers, XP, streaks, and mission progress are saved to your account. Sign in first, then return to this story.</p>
             <div className={styles.outcomeActions}><Link href={`/login?next=${encodeURIComponent(`/missions/experience?mission=${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
           </div>
@@ -465,7 +489,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.completeBadge}>{allCorrect ? <Trophy size={34}/> : <ShieldCheck size={34}/>}</div>
             <p className={styles.kicker}>{allCorrect ? "MISSION ACCOMPLISHED" : "MISSION RESULT"}</p>
             <h1>{allCorrect ? `You completed ${mission?.title ?? "the mission"}.` : "Your run is complete. Keep learning."}</h1>
-            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
+            <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>MISSION TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
