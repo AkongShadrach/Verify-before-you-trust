@@ -4,7 +4,9 @@ type SoundEvent = "correct" | "incorrect" | "xp" | "complete" | "unlock";
 
 let context: AudioContext | null = null;
 let ambienceNodes: { oscillators: OscillatorNode[]; gain: GainNode; timer?: number } | null = null;
-let cinematicTrack: HTMLAudioElement | null = null;
+let introTrack: HTMLAudioElement | null = null;
+let gameplayTrack: HTMLAudioElement | null = null;
+let activeTrack: "cinematic" | "gameplay" | null = null;
 let enabled = false;
 
 function getContext() {
@@ -16,15 +18,24 @@ function getContext() {
   return context;
 }
 
-function getCinematicTrack() {
+function getTrack(kind: "cinematic" | "gameplay") {
   if (typeof window === "undefined") return null;
-  if (!cinematicTrack) {
-    cinematicTrack = new Audio("/war-cinematic.mp3");
-    cinematicTrack.preload = "auto";
-    cinematicTrack.loop = true;
-    cinematicTrack.volume = 0.78;
+  if (kind === "cinematic") {
+    if (!introTrack) {
+      introTrack = new Audio("/epic-intro.mp3");
+      introTrack.preload = "auto";
+      introTrack.loop = true;
+      introTrack.volume = 0.78;
+    }
+    return introTrack;
   }
-  return cinematicTrack;
+  if (!gameplayTrack) {
+    gameplayTrack = new Audio("/war-cinematic.mp3");
+    gameplayTrack.preload = "auto";
+    gameplayTrack.loop = true;
+    gameplayTrack.volume = 0.62;
+  }
+  return gameplayTrack;
 }
 
 export function unlockGameAudio() {
@@ -54,11 +65,12 @@ export function setGameAudioEnabled(value: boolean) {
 }
 
 export function stopGameAmbience() {
-  const track = cinematicTrack;
-  if (track) {
+  [introTrack, gameplayTrack].forEach((track) => {
+    if (!track) return;
     track.pause();
     try { track.currentTime = 0; } catch {}
-  }
+  });
+  activeTrack = null;
 
   const audio = context;
   const current = ambienceNodes;
@@ -78,44 +90,25 @@ export function stopGameAmbience() {
 export function playGameAmbience(kind: "cinematic" | "gameplay") {
   if (!enabled) return;
 
-  if (kind === "cinematic") {
-    // Use the uploaded soundtrack for the cinematic introduction.
-    const previous = ambienceNodes;
-    ambienceNodes = null;
-    if (previous && context) {
-      const now = context.currentTime;
-      previous.gain.gain.cancelScheduledValues(now);
-      previous.gain.gain.setTargetAtTime(0.0001, now, 0.18);
-      window.setTimeout(() => {
-        previous.oscillators.forEach((oscillator) => {
-          try { oscillator.stop(); oscillator.disconnect(); } catch {}
-        });
-        previous.gain.disconnect();
-      }, 850);
-    }
-    const track = getCinematicTrack();
-    if (track) {
-      track.volume = 0.78;
-      if (track.paused) void track.play().catch(() => {
-        // Playback can be blocked until the player taps Sound on again.
-      });
-    }
-    return;
-  }
+  // Keep the selected soundtrack alive across React stage changes. In
+  // particular, never restart the war track between a question, its outcome,
+  // the XP feedback, and the episode completion screen.
+  const desiredTrack = getTrack(kind);
+  if (!desiredTrack) return;
+  if (activeTrack === kind && !desiredTrack.paused) return;
 
-  // Stop the cinematic soundtrack before switching to gameplay ambience.
-  if (cinematicTrack) {
-    cinematicTrack.pause();
-    try { cinematicTrack.currentTime = 0; } catch {}
-  }
+  [introTrack, gameplayTrack].forEach((track) => {
+    if (!track || track === desiredTrack) return;
+    track.pause();
+    try { track.currentTime = 0; } catch {}
+  });
 
-  const audio = getContext();
-  if (!audio) return;
-  if (ambienceNodes) {
-    const now = audio.currentTime;
-    ambienceNodes.gain.gain.setTargetAtTime(0.0001, now, 0.18);
-    const previous = ambienceNodes;
-    ambienceNodes = null;
+  const previous = ambienceNodes;
+  ambienceNodes = null;
+  if (previous && context) {
+    const now = context.currentTime;
+    previous.gain.gain.cancelScheduledValues(now);
+    previous.gain.gain.setTargetAtTime(0.0001, now, 0.18);
     window.setTimeout(() => {
       previous.oscillators.forEach((oscillator) => {
         try { oscillator.stop(); oscillator.disconnect(); } catch {}
@@ -124,25 +117,14 @@ export function playGameAmbience(kind: "cinematic" | "gameplay") {
     }, 850);
   }
 
-  const gain = audio.createGain();
-  gain.gain.setValueAtTime(0.0001, audio.currentTime);
-  gain.gain.setTargetAtTime(0.28, audio.currentTime, 0.65);
-  gain.connect(audio.destination);
-
-  const frequencies = [65.41, 98, 130.81];
-  const oscillators = frequencies.map((frequency, index) => {
-    const oscillator = audio.createOscillator();
-    const voiceGain = audio.createGain();
-    oscillator.type = index === 0 ? "sine" : "triangle";
-    oscillator.frequency.value = frequency;
-    oscillator.detune.value = index % 2 === 0 ? -4 : 4;
-    voiceGain.gain.value = index === 0 ? 0.72 : 0.34;
-    oscillator.connect(voiceGain);
-    voiceGain.connect(gain);
-    oscillator.start();
-    return oscillator;
-  });
-  ambienceNodes = { oscillators, gain };
+  desiredTrack.volume = kind === "cinematic" ? 0.78 : 0.62;
+  activeTrack = kind;
+  if (desiredTrack.paused) {
+    void desiredTrack.play().catch(() => {
+      // Mobile browsers may require another direct tap on the Sound control.
+      activeTrack = null;
+    });
+  }
 }
 
 export function playGameSound(event: SoundEvent) {
