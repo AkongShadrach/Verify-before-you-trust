@@ -27,7 +27,7 @@ export function unlockGameAudio() {
   oscillator.type = "sine";
   oscillator.frequency.setValueAtTime(880, now);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.28, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.9, now + 0.025);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
   oscillator.connect(gain);
   gain.connect(audio.destination);
@@ -75,7 +75,7 @@ export function playGameAmbience(kind: "cinematic" | "gameplay") {
 
   const gain = audio.createGain();
   gain.gain.setValueAtTime(0.0001, audio.currentTime);
-  gain.gain.setTargetAtTime(kind === "cinematic" ? 0.12 : 0.055, audio.currentTime, 0.65);
+  gain.gain.setTargetAtTime(kind === "cinematic" ? 0.42 : 0.28, audio.currentTime, 0.65);
   gain.connect(audio.destination);
 
   const frequencies = kind === "cinematic" ? [55, 82.41, 110, 164.81] : [65.41, 98, 130.81];
@@ -85,7 +85,7 @@ export function playGameAmbience(kind: "cinematic" | "gameplay") {
     oscillator.type = index === 0 ? "sine" : "triangle";
     oscillator.frequency.value = frequency;
     oscillator.detune.value = index % 2 === 0 ? -4 : 4;
-    voiceGain.gain.value = index === 0 ? 0.52 : 0.16;
+    voiceGain.gain.value = index === 0 ? 0.72 : 0.34;
     oscillator.connect(voiceGain);
     voiceGain.connect(gain);
     oscillator.start();
@@ -116,7 +116,7 @@ export function playGameSound(event: SoundEvent) {
   const duration = durations[event];
   const master = audio.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(event === "incorrect" ? 0.12 : 0.18, now + 0.025);
+  master.gain.exponentialRampToValueAtTime(event === "incorrect" ? 0.72 : 0.9, now + 0.025);
   master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   master.connect(audio.destination);
 
@@ -126,7 +126,7 @@ export function playGameSound(event: SoundEvent) {
     oscillator.type = event === "incorrect" ? "sine" : "triangle";
     oscillator.frequency.setValueAtTime(frequency, now + index * 0.065);
     voiceGain.gain.setValueAtTime(0.0001, now);
-    voiceGain.gain.setTargetAtTime(0.42 / notes[event].length, now + index * 0.065, 0.018);
+    voiceGain.gain.setTargetAtTime(0.72 / notes[event].length, now + index * 0.065, 0.018);
     voiceGain.gain.setTargetAtTime(0.0001, now + index * 0.065 + duration * 0.52, 0.045);
     oscillator.connect(voiceGain);
     voiceGain.connect(master);
