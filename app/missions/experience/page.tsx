@@ -362,6 +362,8 @@ export default function InteractiveExperiencePage() {
 
     setCurrentIndex(nextIndex);
     setAttemptId(null);
+    setChallengeStartedAt(null);
+    setSecondsRemaining(null);
     setSelectedIndex(null);
     setOutcome(null);
     setError("");
