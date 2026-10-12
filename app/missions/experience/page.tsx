@@ -167,7 +167,7 @@ export default function InteractiveExperiencePage() {
   const phishingMission = missionSlug === "the-phishing-trap";
   const bankImpersonationMission = missionSlug === "trust-me-im-from-your-bank";
   const otpMission = missionSlug === "the-missing-otp";
-  const missionLabel = urgencyMission ? "THE URGENCY GAME" : phishingMission ? "THE PHISHING TRAP" : bankImpersonationMission ? "TRUST ME, I'M FROM YOUR BANK" : otpMission ? "THE MISSING OTP" : "THE FRIENDLY STRANGER";
+  const missionLabel = mission?.title?.toUpperCase() ?? "YOUR NEXT EPISODE";
   const missionNumberLabel = mission ? String(mission.mission_number).padStart(2, "0") : "01";
   const introHeading = urgencyMission
     ? (lineIndex === 0 ? "A deadline appears." : lineIndex === 1 ? "Pressure changes your thinking." : lineIndex === 2 ? "The clock is part of the trap." : "Your decisions matter.")
@@ -177,7 +177,7 @@ export default function InteractiveExperiencePage() {
         ? (lineIndex === 0 ? "The caller claims authority." : lineIndex === 1 ? "A bank logo proves nothing." : lineIndex === 2 ? "Your codes belong to you." : "Verify the person, not the claim.")
         : otpMission
           ? (lineIndex === 0 ? "A code arrives unexpectedly." : lineIndex === 1 ? "Someone asks you to share it." : lineIndex === 2 ? "That code can unlock your account." : "Keep the code private.")
-          : (lineIndex === 0 ? "A message arrives." : lineIndex === 1 ? "Familiar does not mean safe." : lineIndex === 2 ? "Pressure changes everything." : "Your decisions matter.");
+          : (lineIndex === 0 ? "A new threat emerges." : lineIndex === 1 ? `${seasonTitle} tests your instincts.` : lineIndex === 2 ? "Details matter more than appearances." : "Verify before you trust.");
   const missionTakeaway = urgencyMission
     ? "Urgency is a tactic. Slow down, verify independently, and never let a deadline make the decision for you."
     : phishingMission
@@ -186,7 +186,7 @@ export default function InteractiveExperiencePage() {
         ? "A bank's name, logo, or caller ID does not prove identity. End unsolicited calls and contact the institution using an official channel you find independently."
         : otpMission
           ? "Never share an OTP or registration code with another person. If a code arrives unexpectedly, secure the account and check activity through the official service."
-          : "Slow down. Verify independently. Never let pressure choose for you.";
+          : "Pause before acting, examine the evidence, and verify through an independently found official channel. Do not share codes, money, or sensitive information until you have confirmed who is asking and why.";
   const introLines = urgencyMission
     ? [
         "A message arrives with an offer that expires today.",
@@ -216,10 +216,10 @@ export default function InteractiveExperiencePage() {
               "Your mission: keep the code private and secure your account independently.",
             ]
           : [
-              "A familiar WhatsApp contact suddenly asks for urgent help.",
-              "The profile looks right, but the person may not be who they claim.",
-              "Money, a new number, and pressure to act make the situation riskier.",
-              "Your mission: verify independently before trust turns into a mistake.",
+              `Welcome to ${seasonTitle}. Your next episode is ${mission?.title ?? "a new security challenge"}.`,
+              "The situation may look ordinary, but important details deserve a closer look.",
+              "Your task is to identify the warning signs before you make a decision.",
+              "Your objective: pause, verify independently, and protect what matters.",
             ];
   const currentChallenge = challenges[currentIndex] ?? null;
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
