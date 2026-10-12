@@ -188,6 +188,82 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
     lines: ["Your phone shows unusual pop-ups, unfamiliar apps, unexpected data use, or account alerts.", "Some symptoms have ordinary causes, but a combination of unexplained changes deserves investigation.", "Randomly installing cleaner apps or following unsolicited support instructions can make the problem worse.", "Your objective: preserve relevant details, review trusted device settings, remove suspicious access, and seek official support when needed."],
     takeaway: "Investigate unusual device behaviour calmly. Review installed apps and permissions, update the system, secure accounts from a trusted device, and use official support rather than unknown repair links."
   }
+  ,
+  "the-link-looks-right": {
+    headings: ["A familiar link appears.", "Appearances can be copied.", "Inspect the destination first.", "Trust the verified address."],
+    lines: ["A message arrives with a link that looks like a service you use every day.", "Scammers can imitate logos, page layouts, and familiar words while sending you to a different destination.", "Pause before opening it. Check the full domain through a trusted route, and avoid signing in from an unexpected message.", "Your objective: reach the service by typing its known address or using its official app, then check for the claimed alert there."],
+    takeaway: "A familiar-looking link is not proof of safety. Verify the domain independently and access important accounts through a known, trusted route."
+  },
+  "the-domain-check": {
+    headings: ["One letter changes the destination.", "Read beyond the brand name.", "Use an independent route.", "Verify before you sign in."],
+    lines: ["A website name resembles a trusted bank or delivery company, but something feels slightly different.", "Lookalike domains may add words, swap characters, or use an unfamiliar ending to appear legitimate.", "Do not rely on the logo or padlock alone. Compare the domain with the address published by the organisation through an independent source.", "Your objective: leave the suspicious page and open the official service using a saved bookmark or verified address."],
+    takeaway: "Check the complete domain, not just the brand name. HTTPS protects the connection to a site; it does not prove the site is genuine."
+  },
+  "the-browser-warning": {
+    headings: ["Your browser raises an alert.", "The warning is there for a reason.", "Do not force your way through.", "Choose the safer route."],
+    lines: ["A page you were sent to displays a browser warning about security or a potentially deceptive site.", "An attacker may pressure you to ignore the warning, claiming it is just a temporary problem.", "Do not enter passwords, payment details, or recovery codes, and do not bypass the warning just to complete the task.", "Your objective: close the page and contact the organisation through its official app, known address, or verified support channel."],
+    takeaway: "Treat browser security warnings seriously. Stop, close the page, and verify the destination independently instead of bypassing the alert."
+  },
+  "the-qr-detour": {
+    headings: ["A QR code promises convenience.", "The destination stays hidden at first.", "Preview before proceeding.", "Verify the service yourself."],
+    lines: ["A poster, package, or message asks you to scan a QR code to pay, claim a prize, or resolve an account issue.", "A QR code can conceal a malicious or misleading destination just as an ordinary link can.", "Preview the destination before opening it. Be especially cautious if it asks for urgent payment, credentials, or an app download.", "Your objective: confirm the request with the organisation and use its official website or app rather than an unverified QR destination."],
+    takeaway: "QR codes are links in another form. Preview the address, question unexpected payment requests, and verify through a trusted channel."
+  },
+  "the-safe-connection": {
+    headings: ["You need to connect while away.", "Convenience can expose sensitive activity.", "Choose a trusted connection.", "Protect the account as well."],
+    lines: ["You are in a public place and need to check email or make an important transaction.", "An unfamiliar Wi-Fi network may be operated by someone trying to observe or redirect your activity.", "Prefer mobile data or a trusted network for sensitive actions. Avoid unexpected network sign-in pages and keep your device updated.", "Your objective: use a trusted connection, access the service through its official app or address, and enable multifactor authentication."],
+    takeaway: "Use trusted connectivity for sensitive activity. HTTPS and multifactor authentication help, but they do not make every public network or pop-up trustworthy."
+  },
+  "the-wallet-door": {
+    headings: ["Your wallet is the doorway.", "The wrong approval can be costly.", "Inspect the request carefully.", "Keep control of your assets."],
+    lines: ["A crypto site asks you to connect your wallet before you can view a reward or complete a transaction.", "Connecting a wallet is not the same as sending funds, but follow-up signature or token approval requests can grant meaningful permissions.", "Confirm the website independently and read what the wallet is asking you to sign. Never share your recovery phrase with a site or support agent.", "Your objective: reject unclear requests and use the wallet's trusted interface to review permissions and transaction details."],
+    takeaway: "Verify crypto sites and inspect every signature or approval. A recovery phrase must remain private; legitimate support does not need it."
+  },
+  "the-recovery-phrase": {
+    headings: ["Someone offers to restore your wallet.", "They ask for your recovery phrase.", "That phrase controls access.", "Keep it offline and private."],
+    lines: ["A message claims your wallet will be frozen unless you validate it by entering your recovery phrase.", "Anyone who obtains the phrase may be able to take control of the wallet and its assets.", "Do not type the phrase into a website, share it in chat, or send it to supposed support staff.", "Your objective: dismiss the request, use the wallet's official documentation, and secure the phrase in a private offline location."],
+    takeaway: "Never disclose a wallet recovery phrase. Treat requests to enter or send it online as a critical warning sign."
+  },
+  "the-approval-trap": {
+    headings: ["A transaction asks for approval.", "The wording may hide broad access.", "Read before signing.", "Revoke access when appropriate."],
+    lines: ["A decentralised application asks you to approve a token or sign a message to continue.", "Some approvals can allow a contract to move tokens later; a signature may also have consequences beyond a simple login.", "Check the asset, amount, spender, network, and purpose using trusted wallet details. Reject anything you cannot explain.", "Your objective: approve only what is necessary and review existing token permissions through a reputable, independently verified tool."],
+    takeaway: "Do not sign blindly. Understand the spender and scope of an approval, limit permissions where possible, and review or revoke unnecessary access."
+  },
+  "the-network-switch": {
+    headings: ["The network selection looks familiar.", "A wrong network can mislead you.", "Check every transaction detail.", "Confirm before sending."],
+    lines: ["A crypto transfer screen offers multiple networks and a recipient address.", "Choosing an incompatible network or a fake network prompt can cause delays, confusion, or irreversible loss.", "Confirm the recipient, asset, network, and fees with the recipient through a trusted channel. Do not trust a copied address without checking it.", "Your objective: verify all details and, when appropriate, make a small test transfer before sending a larger amount."],
+    takeaway: "Crypto transfers may be irreversible. Verify the recipient address, asset, network, and fees before confirming."
+  },
+  "the-irreversible-choice": {
+    headings: ["The transfer is ready to send.", "There may be no undo button.", "Slow down the final check.", "Only confirm when certain."],
+    lines: ["Someone pressures you to send crypto immediately to unlock an investment, avoid a penalty, or recover funds.", "Urgency is a common manipulation tactic, and blockchain transfers generally cannot be reversed by a bank-style dispute.", "Stop and independently verify the person, platform, wallet address, and reason for payment. Do not send more money to recover a supposed loss.", "Your objective: refuse the pressure, consult a trusted person if uncertain, and confirm only a legitimate transfer you fully understand."],
+    takeaway: "Treat urgency around crypto payments as a warning. Verify independently and remember that confirmed transfers are often irreversible."
+  },
+  "the-first-response": {
+    headings: ["You suspect an account is compromised.", "Act from a trusted device.", "Contain access first.", "Keep a clear record."],
+    lines: ["An unfamiliar login alert or activity suggests someone may have accessed your account.", "Panic can lead to clicking fake support links or deleting useful evidence.", "Use a trusted device and the official service to secure the account, change the password, end unknown sessions, and strengthen multifactor authentication.", "Your objective: record the alert details and time, secure related accounts, and contact official support if access or money is at risk."],
+    takeaway: "Respond calmly from a trusted device. Secure access, terminate unknown sessions, preserve relevant alerts, and use official support channels."
+  },
+  "contain-the-damage": {
+    headings: ["Suspicious activity is still happening.", "Limit further access safely.", "Secure connected accounts.", "Escalate without delay."],
+    lines: ["You discover suspicious activity spreading across email, social accounts, or financial services.", "A compromised email account can be used to reset passwords elsewhere, so connected accounts may also be at risk.", "From a trusted device, secure the primary email first where appropriate, end unfamiliar sessions, revoke suspicious app access, and notify your bank quickly if transactions are involved.", "Your objective: limit further damage, avoid interacting with the attacker, and follow the affected providers' official recovery steps."],
+    takeaway: "Contain a suspected compromise by securing key accounts, ending unknown sessions, reviewing app access, and alerting financial providers promptly when needed."
+  },
+  "secure-the-account": {
+    headings: ["Access is back in your hands.", "Make the recovery last.", "Remove hidden persistence.", "Strengthen the account."],
+    lines: ["You have regained access, but that does not guarantee an attacker has lost every route back in.", "Unknown sessions, recovery details, forwarding rules, linked apps, or changed contact information may preserve access.", "Review account recovery methods, logged-in devices, forwarding settings, connected applications, and recent security events.", "Your objective: set a unique password, enable multifactor authentication, update recovery details, and save backup codes securely."],
+    takeaway: "After recovery, review sessions, recovery options, forwarding rules, and connected apps. Use a unique password and multifactor authentication."
+  },
+  "the-evidence-trail": {
+    headings: ["The incident leaves clues.", "Preserve before you clean up.", "Record facts, not guesses.", "Share evidence securely."],
+    lines: ["You need to explain what happened to a service provider, bank, employer, or investigator.", "Deleting messages, resetting devices too early, or editing screenshots can remove context needed to understand the incident.", "Keep original messages, timestamps, transaction references, alerts, and relevant screenshots. Do not forward suspicious links by opening them or alter original records.", "Your objective: store copies securely, note what you observed and when, and provide them only to the appropriate official support or response team."],
+    takeaway: "Preserve original evidence and timelines, distinguish observations from assumptions, and share records only through appropriate secure channels."
+  },
+  "back-from-the-breach": {
+    headings: ["Recovery is more than a new password.", "Check what changed during the incident.", "Rebuild trust step by step.", "Turn the lesson into protection."],
+    lines: ["The immediate threat appears contained, and you are ready to return to normal activity.", "An attacker may have changed recovery settings, accessed sensitive data, or used the account to contact other people.", "Review account activity, notify affected contacts when appropriate, check financial records, and follow official guidance for any exposed personal data.", "Your objective: document the incident, close remaining access paths, and adopt safeguards that reduce the chance of a repeat."],
+    takeaway: "After an incident, verify recovery settings and recent activity, notify affected parties where necessary, preserve records, and improve safeguards."
+  }
 };
 
 
