@@ -426,75 +426,10 @@ export async function POST(
 
     const completedAt = now.toISOString();
 
-    // The conditional UPDATE is the single-winner guard for concurrent submissions.
-    // RETURNING yields a row only for the request that changed "started" to "completed".
-    const { data: finalizedAttempt, error: updateError } = await admin
-      .from("challenge_attempts")
-      .update({
-        status: "completed",
-        selected_choice_index: selectedChoiceIndex,
-        is_correct: isCorrect,
-        score_percent: isCorrect ? 100 : 0,
-        xp_earned: xpEarned,
-        completed_at: completedAt,
-      })
-      .eq("id", attempt.id)
-      .eq("user_id", user.id)
-      .eq("status", "started")
-      .select("id,status")
-      .maybeSingle();
-
-    if (updateError) {
-      console.error("Challenge attempt finalization failed:", updateError);
-      throw new Error(updateError.message);
-    }
-
-    if (!finalizedAttempt || finalizedAttempt.status !== "completed") {
-      return jsonError("This challenge attempt has already been submitted.", 409);
-    }
-
-    if (isCorrect && !alreadyEarnedXp && !hadCorrectActivityToday) {
-      // Claim only after the attempt is finalized. This prevents a concurrent
-      // request that loses the attempt-finalization race from consuming the
-      // daily bonus without awarding it to a completed attempt.
-      const { data: dailyBonusClaimed, error: dailyBonusError } = await admin.rpc(
-        "claim_and_apply_challenge_daily_bonus",
-        {
-          p_user_id: user.id,
-          p_activity_date: today,
-          p_attempt_id: attempt.id,
-          p_bonus_xp: 50,
-          p_updated_at: completedAt,
-        },
-      );
-
-      if (dailyBonusError) throw new Error(dailyBonusError.message);
-      if (dailyBonusClaimed === true) {
-        firstChallengeBonus = 50;
-        xpEarned += firstChallengeBonus;
-      }
-    }
-
-    const { error: answerError } = await admin
-      .from("challenge_answers")
-      .insert({
-        attempt_id: attempt.id,
-        user_id: user.id,
-        selected_choice_index: selectedChoiceIndex,
-        answered_at: completedAt,
-        is_correct: isCorrect,
-        xp_earned: xpEarned,
-      });
-
-    if (answerError) throw new Error(answerError.message);
-
     activeDays.add(today);
     let nextStreak = 0;
 
     // Count consecutive calendar days in the player's selected timezone.
-    // Shift the YYYY-MM-DD calendar date in UTC rather than subtracting 24 hours
-    // from a timestamp, which can cross the wrong local date around DST/timezone
-    // boundaries.
     const [todayYear, todayMonth, todayDate] = today.split("-").map(Number);
     for (let offset = 0; offset < 8; offset += 1) {
       const calendarDate = new Date(Date.UTC(todayYear, todayMonth - 1, todayDate - offset));
@@ -507,29 +442,43 @@ export async function POST(
       if (!activeDays.has(dayKey)) break;
       nextStreak = offset + 1;
     }
-
-    // Every completed attempt contributes activity today, so a streak is at
-    // least one after this submission even if historical activity is empty.
     nextStreak = Math.max(1, nextStreak);
 
-    // Apply XP and attempt counters with one atomic database operation so concurrent
-    // submissions for different challenges cannot overwrite each other's totals.
-    const { data: updatedStatsRows, error: statsError } = await admin.rpc(
-      "apply_challenge_stats_delta",
+    // Attempt finalization, answer persistence, daily bonus claim, and XP/stat
+    // updates run in one Postgres transaction. Any failure rolls all of them back.
+    const shouldClaimDailyBonus =
+      isCorrect && !alreadyEarnedXp && !hadCorrectActivityToday;
+    const { data: submissionResult, error: submissionError } = await admin.rpc(
+      "finalize_challenge_submission",
       {
         p_user_id: user.id,
-        // The daily bonus RPC already applied its XP atomically with the
-        // claim; add only the remaining challenge/streak XP here.
-        p_xp_delta: xpEarned - firstChallengeBonus,
+        p_attempt_id: attempt.id,
+        p_challenge_id: challenge.id,
+        p_selected_choice_index: selectedChoiceIndex,
         p_is_correct: isCorrect,
+        p_base_xp: Math.max(0, xpEarned - streakBonus),
+        p_streak_bonus: streakBonus,
+        p_claim_daily_bonus: shouldClaimDailyBonus,
+        p_activity_date: today,
         p_current_streak: nextStreak,
         p_completed_at: completedAt,
       },
     );
 
-    if (statsError) throw new Error(statsError.message);
+    if (submissionError) throw new Error(submissionError.message);
+    const submission = Array.isArray(submissionResult) ? submissionResult[0] : submissionResult;
+    if (!submission?.finalized) {
+      return jsonError("This challenge attempt has already been submitted.", 409);
+    }
 
-    const updatedStats = Array.isArray(updatedStatsRows) ? updatedStatsRows[0] : updatedStatsRows;
+    xpEarned = Number(submission.xp_earned ?? 0);
+    firstChallengeBonus = Number(submission.daily_bonus ?? 0);
+    const updatedStats = submission.stats as {
+      correct_attempts?: number;
+      total_attempts?: number;
+      total_xp?: number | string;
+      best_streak?: number;
+    } | null;
     if (!updatedStats) throw new Error("Challenge statistics could not be updated.");
 
     const correctAttempts = Number(updatedStats.correct_attempts ?? 0);
