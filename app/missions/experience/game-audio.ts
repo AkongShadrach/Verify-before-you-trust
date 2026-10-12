@@ -172,6 +172,8 @@ export function playGameSound(event: SoundEvent) {
     xp: [783.99, 987.77, 1174.66],
     complete: [523.25, 659.25, 783.99, 1046.5],
     unlock: [440, 659.25, 880, 1318.51],
+    startEpisode: [],
+    enterChallenge: [],
   };
   const durations: Record<SoundEvent, number> = {
     correct: 0.24,
@@ -179,6 +181,8 @@ export function playGameSound(event: SoundEvent) {
     xp: 0.3,
     complete: 0.55,
     unlock: 0.62,
+    startEpisode: 0,
+    enterChallenge: 0,
   };
   const duration = durations[event];
   const master = audio.createGain();
