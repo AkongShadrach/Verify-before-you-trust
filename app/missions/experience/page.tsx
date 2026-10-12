@@ -63,6 +63,7 @@ export default function InteractiveExperiencePage() {
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [mission, setMission] = useState<Mission | null>(null);
   const [seasonNumber, setSeasonNumber] = useState(1);
+  const [seasonTitle, setSeasonTitle] = useState("The Art of Deception");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -91,7 +92,7 @@ export default function InteractiveExperiencePage() {
           supabase.from("challenge_missions")
             .select("id,title,mission_number,campaign_id,challenge_count,completion_xp")
             .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
-          supabase.from("challenge_campaigns").select("id").eq("active", true).order("sort_order", { ascending: true }),
+          supabase.from("challenge_campaigns").select("id,title").eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true }),
         ]);
         if (!active) return;
         const user = authData.user ?? null;
@@ -102,6 +103,7 @@ export default function InteractiveExperiencePage() {
         setMission(missionRow);
         const seasonIndex = (seasonData ?? []).findIndex((item) => item.id === missionRow.campaign_id);
         setSeasonNumber(seasonIndex >= 0 ? seasonIndex + 1 : 1);
+        setSeasonTitle(seasonIndex >= 0 ? (seasonData?.[seasonIndex]?.title ?? "The Art of Deception") : "The Art of Deception");
 
         const { data: challengeData, error: challengeError } = await supabase.from("challenge_definitions")
           .select("id,slug,title,description,challenge_type,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
@@ -397,7 +399,7 @@ export default function InteractiveExperiencePage() {
       <section className={styles.stage}>
         <div className={styles.sceneGlow} aria-hidden="true" />
         <div className={styles.sceneGrid} aria-hidden="true" />
-        <div className={styles.missionTag}><span className={styles.liveDot} /> SEASON {String(seasonNumber).padStart(2, "0")} <b>EPISODE {missionNumberLabel}</b></div>
+        <div className={styles.missionTag}><span className={styles.liveDot} /> SEASON {String(seasonNumber).padStart(2, "0")} · {seasonTitle.toUpperCase()} <b>EPISODE {missionNumberLabel}</b></div>
 
         {error && !mission && <div className={styles.completeScene}><p className={styles.kicker}>MISSION UNAVAILABLE</p><h1>We could not load the mission.</h1><p className={styles.completeLead}>{error}</p><Link href="/missions" className={styles.primaryButton}>Return to Mission Center <ArrowRight size={18}/></Link></div>}
 
