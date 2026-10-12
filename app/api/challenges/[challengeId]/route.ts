@@ -267,12 +267,14 @@ export async function POST(
           });
         }
 
-        await admin
+        const { error: abandonError } = await admin
           .from("challenge_attempts")
           .update({ status: "abandoned", completed_at: new Date().toISOString() })
           .eq("id", existing.id)
           .eq("user_id", user.id)
           .eq("status", "started");
+
+        if (abandonError) throw new Error(abandonError.message);
       }
 
       const { data: attempt, error } = await admin
