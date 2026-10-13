@@ -221,6 +221,21 @@ export default function About() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="company-registration-heading" style={{paddingTop:"0",paddingBottom:"64px"}}>
+        <div style={{maxWidth:"960px",margin:"0 auto",padding:"clamp(22px,4vw,36px)",border:"1px solid var(--line)",borderRadius:"22px",background:"var(--surface, var(--white))",boxShadow:"var(--shadow-sm)"}}>
+          <div className="eyebrow">LEGAL IDENTITY</div>
+          <h2 id="company-registration-heading" style={{marginTop:"8px"}}>Our Company Registration</h2>
+          <p style={{lineHeight:1.8}}>VERIFY BEFORE YOU TRUST LTD is a company registered in Nigeria. We develop and operate digital resources focused on cybersecurity awareness, digital safety education, verification guidance and related technology services.</p>
+          <dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"16px",margin:"22px 0"}}>
+            <div style={{padding:"14px 16px",borderRadius:"12px",background:"var(--page, rgba(18,97,141,.05))"}}><dt style={{fontSize:".78rem",fontWeight:800,letterSpacing:".05em",textTransform:"uppercase",color:"var(--muted)"}}>Registered company name</dt><dd style={{margin:"6px 0 0",fontWeight:850}}>VERIFY BEFORE YOU TRUST LTD</dd></div>
+            <div style={{padding:"14px 16px",borderRadius:"12px",background:"var(--page, rgba(18,97,141,.05))"}}><dt style={{fontSize:".78rem",fontWeight:800,letterSpacing:".05em",textTransform:"uppercase",color:"var(--muted)"}}>Registration authority</dt><dd style={{margin:"6px 0 0",fontWeight:850}}>Corporate Affairs Commission (CAC), Nigeria</dd></div>
+            <div style={{padding:"14px 16px",borderRadius:"12px",background:"var(--page, rgba(18,97,141,.05))"}}><dt style={{fontSize:".78rem",fontWeight:800,letterSpacing:".05em",textTransform:"uppercase",color:"var(--muted)"}}>RC number</dt><dd style={{margin:"6px 0 0",fontWeight:850}}>9925172</dd></div>
+          </dl>
+          <p style={{fontSize:".9rem",lineHeight:1.7,color:"var(--muted)"}}>We encourage visitors and partners to verify our company details independently through the official CAC search portal. Company registration identifies the legal entity; it does not imply that the CAC endorses or certifies every service offered on this website.</p>
+          <a className="button primary" href="https://icrp.cac.gov.ng/public-search/" target="_blank" rel="noreferrer" style={{marginTop:"10px"}}>Verify Our Company Registration ↗</a>
+        </div>
+      </section>
+
       <section className="about-final-cta">
         <div className="section">
           <div className="about-final-cta-inner">
