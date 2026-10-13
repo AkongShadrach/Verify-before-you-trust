@@ -20,10 +20,8 @@ export const metadata = {
     siteName: "VERIFY BEFORE YOU TRUST",
     images: [
       {
-        url: "/profile-logo.png",
-        width: 1200,
-        height: 1200,
-        alt: "VERIFY BEFORE YOU TRUST",
+        url: "/logo-icon.png",
+        alt: "VERIFY BEFORE YOU TRUST site logo",
       },
     ],
     type: "website",
@@ -32,7 +30,7 @@ export const metadata = {
     card: "summary",
     title: "Verify Before You Trust",
     description: "Cybersecurity Awareness, Guidance & Response",
-    images: ["/profile-logo.png"],
+    images: ["/logo-icon.png"],
   },
   icons: {
     icon: [
