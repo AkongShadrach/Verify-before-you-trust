@@ -17,6 +17,16 @@ const securityHeaders = [
 const config: NextConfig = {
   reactStrictMode: true,
 
+  async redirects() {
+    return [
+      {
+        source: "/missions",
+        destination: "/adventure",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
