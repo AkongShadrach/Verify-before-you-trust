@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Award, CheckCircle2, Gamepad2, LockKeyhole, ShieldAlert, Target, Zap } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import styles from "./missions.module.css";
+import ChallengeFriend from "@/components/ChallengeFriend";
 
 type Campaign = { id: string; slug: string; title: string; subtitle: string | null; description: string | null; difficulty: string; completion_xp: number; cover_icon: string };
 type Mission = { id: string; campaign_id: string; slug: string; mission_number: number; title: string; briefing: string | null; difficulty: string; challenge_count: number; completion_xp: number };
@@ -114,6 +115,7 @@ export default function MissionsIndex() {
         </div>}
       </div></section>
       <section className={styles.content}>
+        <ChallengeFriend compact />
         <div className={styles.intro}><div><div className={styles.label}>STORY PROTOCOL</div><h2>One season at a time. One decision at a time.</h2><p>{signedIn?"Complete every episode in a season to unlock the next season. Your decisions, XP and achievements stay with your Security Profile.":"Sign in to save progress. Seasons unlock in order, with each episode testing a different part of your security judgment."}</p></div>
           <div className={styles.rule}><strong>{signedIn?"Unlock rule":"Start here"}</strong><span>{signedIn?"Finish every episode in the current season before the next season opens.":"Your first campaign is open. Sign in when you want your progress saved."}</span></div></div>
         <div className={styles.campaignList}>
