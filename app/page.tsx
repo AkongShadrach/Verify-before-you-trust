@@ -72,13 +72,6 @@ export default function Home() {
         </div>
       </section>
       <div className="trust">Practical · Beginner-friendly · Nigeria + Africa aware · Safety-first · Human escalation</div>
-      <section aria-label="Company registration" style={{maxWidth:"1040px",margin:"0 auto",padding:"20px 24px 8px"}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"12px",flexWrap:"wrap",textAlign:"center",padding:"16px 20px",border:"1px solid var(--line)",borderRadius:"16px",background:"var(--surface, var(--white))"}}>
-          <span aria-hidden="true" style={{fontSize:"1.25rem"}}>✓</span>
-          <span><strong>Registered Nigerian Company</strong><span style={{display:"block",fontSize:".88rem",color:"var(--muted)",marginTop:"3px"}}>VERIFY BEFORE YOU TRUST LTD · CAC RC No. 9925172</span></span>
-          <a href="https://icrp.cac.gov.ng/public-search/" target="_blank" rel="noreferrer" style={{fontWeight:800,color:"var(--blue2)",textDecoration:"underline",textUnderlineOffset:"3px"}}>Verify registration ↗</a>
-        </div>
-      </section>
       <section className="section homepage-mission-section">
         <div className="section-intro homepage-mission-copy" style={{maxWidth:"900px",marginInline:"auto",textAlign:"center",display:"block"}}>
           <div className="eyebrow">WHY THIS MATTERS</div>
