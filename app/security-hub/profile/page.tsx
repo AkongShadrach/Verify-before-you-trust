@@ -3,7 +3,7 @@
 import Link from "next/link";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
-import { Award, BadgeCheck, Brain, CheckCircle2, ChevronRight, Coins, Flame, Flag, LockKeyhole, ShieldCheck, Target, TrendingUp, UserRound } from "lucide-react";
+import { Award, BadgeCheck, Brain, CheckCircle2, ChevronRight, Coins, Flame, Flag, LockKeyhole, ShieldCheck, Target, TrendingUp, UserRound, Pencil, CalendarDays } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 
 type Stats = { total_xp:number; total_attempts:number; correct_attempts:number; accuracy_percent:number; current_streak:number; best_streak:number; level:number };
@@ -52,7 +52,7 @@ function formatDate(value:string) {
 
 export default function SecurityProfile() {
   const [loading,setLoading] = useState(true);
-  const [signedIn,setSignedIn] = useState(false);
+  const [signedIn,setSignedIn] = useState(false);\n  const [profile,setProfile] = useState<{display_name:string|null;username:string|null;avatar_url:string|null;created_at:string|null}|null>(null);\n  const [presence,setPresence] = useState(true);
   const [stats,setStats] = useState<Stats|null>(null);
   const [assessment,setAssessment] = useState<Assessment|null>(null);
   const [practical,setPractical] = useState<Practical|null>(null);
@@ -152,12 +152,12 @@ export default function SecurityProfile() {
             </div>
           </div>
           <div className="profile-identity-card">
-            <div className="profile-identity-avatar"><ShieldCheck size={42}/><span className="profile-online-dot" /></div>
+            <div className="profile-identity-avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Your profile avatar" /> : <div className="profile-avatar-fallback"><ShieldCheck size={42}/></div>}<span className={"profile-online-dot "+(presence?"is-online":"is-offline")} /><span className={"profile-presence-label "+(presence?"is-online":"is-offline")}>{presence?"Online":"Offline"}</span></div>
             <div className="profile-identity-details">
               <div className="profile-identity-name-row"><h1>Security Defender</h1><Link href="/security-hub/settings" className="profile-edit-link" aria-label="Edit profile"><UserRound size={18}/></Link></div>
               <p className="profile-identity-handle">@securitydefender</p>
               <div className="profile-level-badge"><ShieldCheck size={18}/><span>LEVEL {level} · {levelNames[level]??"Security Beginner"}</span></div>
-              <div className="profile-identity-meta"><span><Award size={16}/> Your cybersecurity journey</span></div>
+              <div className="profile-identity-meta"><span><CalendarDays size={16}/> Joined {profile?.created_at ? formatDate(profile.created_at) : "Date unavailable"}</span></div>
             </div>
           </div>
           <div className="profile-xp-card">
@@ -290,6 +290,14 @@ export default function SecurityProfile() {
         .profile-hero:before{width:30rem;height:30rem;right:-12rem;top:-18rem;box-shadow:0 0 0 4rem rgba(96,210,255,.025),0 0 0 8rem rgba(96,210,255,.018)}
         .profile-hero:after{width:22rem;height:22rem;left:-12rem;bottom:-16rem;box-shadow:0 0 0 3rem rgba(0,255,190,.025)}
         .profile-hero-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:2.35rem 1.25rem 3rem}
+        .profile-identity-avatar{position:relative;overflow:visible}
+        .profile-identity-avatar>img,.profile-avatar-fallback{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;overflow:hidden}
+        .profile-online-dot{z-index:2;right:-.05rem;bottom:.15rem;width:1.05rem;height:1.05rem;border:3px solid #073249}
+        .profile-online-dot.is-online{background:#00e5a0;box-shadow:0 0 0 3px rgba(0,229,160,.14),0 0 12px rgba(0,229,160,.7)}
+        .profile-online-dot.is-offline{background:#8294a0;box-shadow:0 0 0 3px rgba(130,148,160,.12)}
+        .profile-presence-label{position:absolute;left:50%;bottom:-1.35rem;transform:translateX(-50%);font-size:.62rem;font-weight:900;white-space:nowrap}
+        .profile-presence-label.is-online{color:#48efb9}.profile-presence-label.is-offline{color:#a9bdc7}
+        .profile-identity-meta span{display:inline-flex;align-items:center;gap:.4rem}
         .profile-identity-card{display:grid;grid-template-columns:7.4rem minmax(0,1fr);align-items:center;gap:1.1rem;padding:1.15rem 1.25rem;border:1px solid rgba(91,211,245,.3);border-radius:1.2rem;background:linear-gradient(120deg,rgba(10,66,91,.96),rgba(4,39,61,.96));box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.14)}
         .profile-identity-avatar{position:relative;display:grid;place-items:center;width:7rem;height:7rem;border-radius:50%;border:3px solid #f4c54c;color:#73dfff;background:radial-gradient(circle at 35% 25%,rgba(94,220,255,.22),rgba(3,29,48,.95) 70%);box-shadow:0 0 0 4px rgba(244,197,76,.12);box-sizing:border-box}
         .profile-online-dot{position:absolute;right:.05rem;bottom:.2rem;width:1rem;height:1rem;border:3px solid #073249;border-radius:50%;background:#00e5a0}
