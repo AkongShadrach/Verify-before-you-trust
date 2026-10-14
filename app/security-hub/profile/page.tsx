@@ -145,7 +145,17 @@ export default function SecurityProfile() {
       <SecurityCommandNav active="profile" />
       <section className="profile-hero">
         <div className="profile-hero-inner">
-          <div className="eyebrow">SECURITY PROFILE</div>
+          <div className="profile-heading-row">
+            <div>
+              <div className="eyebrow">YOUR CYBERSECURITY JOURNEY</div>
+              <p className="profile-heading-note">Your progress, achievements and safer digital decisions — all in one place.</p>
+            </div>
+            <Link className="profile-settings-link" href="/security-hub/settings">
+              <UserRound size={17} aria-hidden="true" />
+              <span>Profile & settings</span>
+              <ChevronRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
           <div className="identity-row">
             <div className="profile-avatar"><ShieldCheck size={30}/></div>
             <div className="identity-copy">
@@ -282,6 +292,12 @@ export default function SecurityProfile() {
         .profile-hero:before{width:30rem;height:30rem;right:-12rem;top:-18rem;box-shadow:0 0 0 4rem rgba(96,210,255,.025),0 0 0 8rem rgba(96,210,255,.018)}
         .profile-hero:after{width:22rem;height:22rem;left:-12rem;bottom:-16rem;box-shadow:0 0 0 3rem rgba(0,255,190,.025)}
         .profile-hero-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:2.35rem 1.25rem 3rem}
+        .profile-heading-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+        .profile-heading-row .eyebrow{margin-bottom:.35rem}
+        .profile-heading-note{margin:0;color:#c2dce7;font-size:.92rem;max-width:36rem}
+        .profile-settings-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem .9rem;border:1px solid rgba(247,201,74,.48);border-radius:999px;background:rgba(3,28,45,.42);color:#fff;font-size:.82rem;font-weight:800;white-space:nowrap;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+        .profile-settings-link:hover{background:rgba(247,201,74,.13);border-color:#f7c94a;transform:translateY(-1px)}
+        .profile-settings-link:focus-visible{outline:3px solid rgba(247,201,74,.45);outline-offset:3px}
         .profile-hero .eyebrow{color:#f7c94a}.identity-row{display:flex;align-items:center;gap:1rem;margin:1rem 0 1.55rem}
         .profile-avatar{width:4.5rem;height:4.5rem;display:grid;place-items:center;flex:0 0 auto;border-radius:1.35rem;background:rgba(255,255,255,.08);border:1px solid rgba(126,220,255,.3);box-shadow:0 0 28px rgba(48,198,255,.09),inset 0 1px rgba(255,255,255,.15);color:#fff}
         .identity-kicker{font-size:.68rem;font-weight:950;letter-spacing:.15em;color:#b9dbe7}.identity-copy h1{margin:.18rem 0;color:#fff!important;font-size:clamp(2.15rem,5vw,3.45rem);line-height:1.03;letter-spacing:-.055em;text-shadow:0 3px 22px rgba(0,0,0,.22)}
@@ -443,7 +459,7 @@ export default function SecurityProfile() {
         .layer-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(90px,.8fr) auto auto;gap:.75rem;align-items:center}
         .layer-row>span:first-child{min-width:0}.layer-row>span:first-child>span{display:flex;align-items:baseline;gap:.25rem;flex-wrap:wrap}.layer-row small{font-size:.62rem;color:#7fa0ae;font-weight:750}.layer-meter{height:.46rem;border-radius:999px;background:rgba(137,185,203,.16);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}.layer-meter i{display:block;height:100%;border-radius:inherit;background:#55d9ff;box-shadow:0 0 10px rgba(85,217,255,.22)}.practical-layer .layer-meter i{background:#b38cff;box-shadow:0 0 10px rgba(179,140,255,.22)}.mission-layer .layer-meter i{background:#3ce5b2;box-shadow:0 0 10px rgba(60,229,178,.22)}
         .record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;position:relative;z-index:1}.record-grid .record-stat{min-width:0;min-height:112px;padding:.72rem .5rem;border:1px solid rgba(116,213,240,.18);border-radius:.8rem;background:rgba(255,255,255,.055);display:grid;grid-template-rows:2.45rem 1.65rem 2rem;align-content:center;justify-items:center;row-gap:.18rem;text-align:center;backdrop-filter:blur(8px)}.record-icon{width:2.35rem;height:2.35rem;display:grid;place-items:center;border-radius:.7rem;border:1px solid rgba(244,189,37,.28);background:rgba(244,189,37,.1);color:#ffd45d;box-sizing:border-box}.streak-record .record-icon{color:#ff9148;border-color:rgba(255,126,58,.3);background:rgba(255,108,38,.1)}.mission-record .record-icon{color:#64d8ff;border-color:rgba(72,204,255,.3);background:rgba(39,183,238,.1)}.record-stat>strong{font-size:1.18rem;line-height:1.65rem;color:#fff;white-space:nowrap;align-self:center}.record-stat>span:last-child{font-size:.62rem;line-height:1rem;color:#aac2cc;margin:0;align-self:start;max-width:100%}.record-stat>span:last-child em{font-style:normal;display:block}.record-stat>div span{font-size:.62rem;color:#aac2cc;margin-top:.12rem}
-        @media(max-width:650px){.layer-row{grid-template-columns:minmax(0,1fr) auto auto}.layer-meter{grid-column:1/-1;width:100%}.layer-row>span:first-child>span{display:block}.layer-row small{display:block;margin-top:.1rem}.record-grid .record-stat{min-height:116px;padding:.65rem .3rem;grid-template-rows:2.25rem 1.55rem 2.2rem;row-gap:.15rem}.record-icon{width:2.15rem;height:2.15rem}.record-icon svg{width:16px;height:16px}.record-stat>strong{font-size:1.08rem;line-height:1.55rem}.record-stat>span:last-child{font-size:.58rem;line-height:.85rem}.record-stat>span:last-child em{display:block}}
+        @media(max-width:650px){.profile-heading-row{align-items:flex-start;flex-direction:column}.profile-settings-link{align-self:flex-start}.profile-heading-note{font-size:.86rem}.layer-row{grid-template-columns:minmax(0,1fr) auto auto}.layer-meter{grid-column:1/-1;width:100%}.layer-row>span:first-child>span{display:block}.layer-row small{display:block;margin-top:.1rem}.record-grid .record-stat{min-height:116px;padding:.65rem .3rem;grid-template-rows:2.25rem 1.55rem 2.2rem;row-gap:.15rem}.record-icon{width:2.15rem;height:2.15rem}.record-icon svg{width:16px;height:16px}.record-stat>strong{font-size:1.08rem;line-height:1.55rem}.record-stat>span:last-child{font-size:.58rem;line-height:.85rem}.record-stat>span:last-child em{display:block}}
 
         /* Security Record: strict vertical stat stack */
         .profile-page .record-grid .record-stat{
