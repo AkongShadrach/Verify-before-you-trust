@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Swords, Gamepad2, Share2, Copy, MessageCircle, Check } from "lucide-react";
+import { Gamepad2, Share2, Copy, MessageCircle, Check } from "lucide-react";
 
 type ChallengeFriendProps = { compact?: boolean };
 
@@ -44,7 +44,7 @@ export default function ChallengeFriend({ compact = false }: ChallengeFriendProp
         </div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 17 }}>
-        <button type="button" onClick={shareChallenge} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 46, padding: "12px 17px", border: "1px solid #f2be4a", borderRadius: 12, background: "linear-gradient(135deg,#f6d36f,#d99a27)", color: "#172126", fontSize: 13, fontWeight: 900, cursor: "pointer" }}><Swords size={18}/> CHALLENGE A FRIEND <Share2 size={16}/></button>
+        <button type="button" onClick={shareChallenge} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 46, padding: "12px 17px", border: "1px solid #f2be4a", borderRadius: 12, background: "linear-gradient(135deg,#f6d36f,#d99a27)", color: "#172126", fontSize: 13, fontWeight: 900, cursor: "pointer" }}><span aria-hidden="true" style={{ fontSize: 25, lineHeight: 1 }}>⚔️</span> CHALLENGE A FRIEND <Share2 size={16}/></button>
         <a href={`https://wa.me/?text=${encodeURIComponent(invitation)}`} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 46, padding: "11px 14px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.06)", color: "#f5f7f6", fontSize: 13, fontWeight: 800, textDecoration: "none" }}><MessageCircle size={17}/> WhatsApp</a>
         <button type="button" onClick={copyChallenge} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 46, padding: "11px 14px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.06)", color: "#f5f7f6", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{copied ? <Check size={17}/> : <Copy size={17}/>} {copied ? "Invitation copied!" : "Copy invitation"}</button>
       </div>
