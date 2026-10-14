@@ -52,7 +52,9 @@ function formatDate(value:string) {
 
 export default function SecurityProfile() {
   const [loading,setLoading] = useState(true);
-  const [signedIn,setSignedIn] = useState(false);\n  const [profile,setProfile] = useState<{display_name:string|null;username:string|null;avatar_url:string|null;created_at:string|null}|null>(null);\n  const [presence,setPresence] = useState(true);
+  const [signedIn,setSignedIn] = useState(false);
+  const [profile,setProfile] = useState<{display_name:string|null;username:string|null;avatar_url:string|null;created_at:string|null}|null>(null);
+  const [presence,setPresence] = useState(true);
   const [stats,setStats] = useState<Stats|null>(null);
   const [assessment,setAssessment] = useState<Assessment|null>(null);
   const [practical,setPractical] = useState<Practical|null>(null);
