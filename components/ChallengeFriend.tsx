@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Swords, Share2, Copy, MessageCircle, Check } from "lucide-react";
+import { Swords, Gamepad2, Share2, Copy, MessageCircle, Check } from "lucide-react";
 
 type ChallengeFriendProps = { compact?: boolean };
 
@@ -36,7 +36,7 @@ export default function ChallengeFriend({ compact = false }: ChallengeFriendProp
   return (
     <section aria-label="Challenge a friend" style={{ margin: compact ? "14px 0" : "22px 0", padding: compact ? "18px" : "24px", borderRadius: 18, border: "1px solid rgba(242,190,74,.42)", background: "linear-gradient(135deg, #10232b 0%, #07171e 72%, #1b2a2b 100%)", color: "#f5f7f6", boxShadow: "0 12px 32px rgba(0,0,0,.16)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 13 }}>
-        <div aria-hidden="true" style={{ flex: "0 0 auto", width: 48, height: 48, display: "grid", placeItems: "center", borderRadius: 14, color: "#f2be4a", background: "rgba(242,190,74,.13)", border: "1px solid rgba(242,190,74,.28)" }}><Swords size={27} strokeWidth={2.2}/></div>
+        <div aria-hidden="true" style={{ flex: "0 0 auto", width: 48, height: 48, display: "grid", placeItems: "center", borderRadius: 14, color: "#f2be4a", background: "rgba(242,190,74,.13)", border: "1px solid rgba(242,190,74,.28)" }}><Gamepad2 size={27} strokeWidth={2.2}/></div>
         <div style={{ minWidth: 0, flex: 1 }}>
           <p style={{ margin: 0, color: "#f2be4a", fontSize: 11, fontWeight: 900, letterSpacing: ".13em", textTransform: "uppercase" }}>Bring on the challenge</p>
           <h2 style={{ margin: "5px 0 4px", fontSize: compact ? 19 : 22, lineHeight: 1.2, color: "#fff" }}>⚔️ Challenge a Friend</h2>
