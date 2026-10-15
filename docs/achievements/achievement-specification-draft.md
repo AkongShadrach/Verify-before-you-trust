@@ -80,3 +80,32 @@ Before creating a database migration:
 3. Check current production schema (including whether `updated_at` exists on `challenge_badges`) and inspect existing slugs/earned-badge foreign keys.
 4. Use a reversible, idempotent migration that preserves earned records and avoids duplicate names/slugs.
 5. Implement and test each unlock condition on `game-development`; do not merge to `main` or mutate production until reviewed and approved.
+
+## Implementation audit update (2026-10-15)
+
+Read-only review of `app/api/challenges/[challengeId]/route.ts` on `game-development` found these existing trigger paths:
+
+- `first-verification`: explicitly attempted when persisted total attempts are at least 1.
+- `three-day-defender`: explicitly attempted when the computed activity streak is at least 3.
+- `seven-day-defender`: explicitly attempted when the computed activity streak is at least 7.
+- Mission completion: based on every active challenge in a mission having a completed attempt; configured `completion_badge_id` is then eligible for award.
+- Campaign completion: based on completion of all active missions in the campaign; configured campaign badge is eligible for award.
+- The route also calls `evaluate_challenge_achievements(p_user_id, p_earned_at)` for additional rule evaluation.
+
+### Production RPC blocker — do not deploy badge additions yet
+
+A read-only lookup of `pg_proc` in the production project found `finalize_challenge_submission` and `claim_mission_completion_reward`, but did **not** find these functions that the route calls:
+
+- `award_challenge_badge_once`
+- `evaluate_challenge_achievements`
+
+The route's badge awarding/evaluation path therefore needs reconciliation with the production database and the migration history before achievement seeding or production release. This finding is not proof of the current deployed runtime behavior by itself, but it is a concrete schema/function mismatch to resolve. No production data was changed.
+
+The production `challenge_badges` table currently has no `updated_at` column. Do not use that column in migrations targeting this table.
+
+### Still unconfirmed
+
+- Exact XP rewards for new achievements.
+- Which challenge IDs constitute each specialist achievement and the minimum correct-answer threshold.
+- Which mission IDs/sequence define the advanced and high-difficulty achievements.
+- Whether campaign completion is the final trigger for `Season Conqueror`, or whether Season 1 has a separate completion source.
