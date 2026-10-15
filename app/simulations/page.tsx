@@ -65,7 +65,8 @@ export default function Simulations() {
   const [requestedScenarioSlugs, setRequestedScenarioSlugs] = useState<string[]>([]);
   const [returnTo, setReturnTo] = useState<string | null>(null);
   const [learningModuleSlug, setLearningModuleSlug] = useState<string | null>(null);
-  const [scenarios, setScenarios] = useState<Scenario[]>([]);\n  const [challengeLibrary, setChallengeLibrary] = useState<ChallengeCatalogItem[]>([]);
+  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [challengeLibrary, setChallengeLibrary] = useState<ChallengeCatalogItem[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0); const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
