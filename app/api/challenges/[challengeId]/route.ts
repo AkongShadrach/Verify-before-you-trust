@@ -747,6 +747,21 @@ export async function POST(
       }
     }
 
+    // Evaluate achievement thresholds from persisted attempts and mission progress.
+    // The database evaluator and award RPC are idempotent, so retries cannot pay XP twice.
+    if (nextStreak >= 3) await awardBadgeOnce("three-day-defender");
+    const { data: evaluatedAchievements, error: achievementEvaluationError } = await callAdminRpc(
+      admin,
+      "evaluate_challenge_achievements",
+      { p_user_id: user.id, p_earned_at: completedAt },
+    );
+    if (achievementEvaluationError) throw new Error(achievementEvaluationError.message);
+    if (Array.isArray(evaluatedAchievements)) {
+      badgesAwarded.push(...evaluatedAchievements.filter((name: unknown): name is string => typeof name === "string"));
+    } else if (Array.isArray(evaluatedAchievements?.evaluate_challenge_achievements)) {
+      badgesAwarded.push(...evaluatedAchievements.evaluate_challenge_achievements.filter((name: unknown): name is string => typeof name === "string"));
+    }
+
     // Badge XP is awarded after the submission RPC, so the RPC's stats snapshot
     // can be stale. Re-read persisted XP after all mission and badge rewards before
     // returning the level shown to the player.
