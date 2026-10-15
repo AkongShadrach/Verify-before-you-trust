@@ -5,6 +5,7 @@ import SecurityCommandNav from "@/components/SecurityCommandNav";
 import { useEffect, useMemo, useState } from "react";
 import { Award, BadgeCheck, Brain, CheckCircle2, ChevronRight, Coins, Flame, Flag, LockKeyhole, ShieldCheck, Target, TrendingUp, UserRound, Pencil, CalendarDays } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
+import { GAME_LEVEL_NAMES, getGameLevelProgress } from "@/lib/game-levels";
 
 type Stats = { total_xp:number; total_attempts:number; correct_attempts:number; accuracy_percent:number; current_streak:number; best_streak:number; level:number };
 type Assessment = { score:number; created_at:string; risk_level:string };
@@ -14,11 +15,6 @@ type BadgeRow = BadgeDefinition & { earned_at:string };
 type Campaign = { id:string; slug:string; title:string; difficulty:string; completion_xp:number; sort_order:number };
 type Mission = { id:string; campaign_id:string; mission_number:number; title:string; slug:string; challenge_count:number; completion_xp:number };
 type Progress = { mission_id:string; status:string; completed_challenges:number; total_challenges:number; xp_earned:number };
-
-const levelNames:Record<number,string> = {
-  1:"Security Beginner", 2:"Security Learner", 3:"Security Defender", 4:"Security Protector",
-  5:"Security Guardian", 6:"Security Champion", 7:"Trust Guardian",
-};
 
 function IconForBadge({icon}:{icon:string|null}) {
   const icons:Record<string,typeof Award> = {
@@ -129,13 +125,8 @@ export default function SecurityProfile() {
     return currentCampaignMissions.find(m=>!completed.has(m.id))??currentCampaignMissions[currentCampaignMissions.length-1];
   },[currentCampaign,currentCampaignMissions,progress]);
 
-  const level=stats?.level??1;
-  const levelThresholds=[0,500,1200,2000,3000,4500,6500];
-  const currentThreshold=levelThresholds[Math.max(0,Math.min(level-1,levelThresholds.length-1))]??0;
-  const nextThreshold=level>=7?null:levelThresholds[level];
-  const levelProgress=nextThreshold!==null
-    ?Math.max(0,Math.min(100,Math.round(((stats?.total_xp??0)-currentThreshold)/(nextThreshold-currentThreshold)*100)))
-    :100;
+  const {level,nextThreshold,progress:levelProgress}=getGameLevelProgress(totalXp);
+
 
   const readinessSources=[assessment?.score??null,practical?.score??null,stats?.accuracy_percent??null].filter((value):value is number=>value!==null);
   const readiness=readinessSources.length?Math.round(readinessSources.reduce((sum,value)=>sum+value,0)/readinessSources.length):null;
@@ -159,7 +150,7 @@ export default function SecurityProfile() {
             </div>
           </div>
                     <div className="profile-combined-card">
-            <div className="profile-combined-level"><span className="profile-combined-star"><Award size={34} fill="currentColor"/></span><strong>LEVEL {level} · {levelNames[level]??"Security Beginner"}</strong></div>
+            <div className="profile-combined-level"><span className="profile-combined-star"><Award size={34} fill="currentColor"/></span><strong>LEVEL {level} · {GAME_LEVEL_NAMES[level]??"Security Beginner"}</strong></div>
             <div className="profile-combined-xp">
               <div className="profile-xp-main">
                 <div className="eyebrow">TOTAL XP</div>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
+import { getGameLevel } from "@/lib/game-levels";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,16 +33,6 @@ type Challenge = {
   mission_id: string | null;
   mission_order: number | null;
   time_limit_seconds: number | null;
-};
-
-const levelForXp = (xp: number) => {
-  if (xp >= 6500) return 7;
-  if (xp >= 4500) return 6;
-  if (xp >= 3000) return 5;
-  if (xp >= 2000) return 4;
-  if (xp >= 1200) return 3;
-  if (xp >= 500) return 2;
-  return 1;
 };
 
 const getDayKey = (value: string | Date, timeZone = "UTC") => {
@@ -777,7 +768,7 @@ export async function POST(
         },
         already_earned_xp: alreadyEarnedXp,
         explanation: challenge.explanation,
-        current_level: levelForXp(totalXp + missionCompletionXp),
+        current_level: getGameLevel(totalXp + missionCompletionXp),
         current_streak: nextStreak,
         mission_completed: missionCompleted,
         mission_completion_xp: missionCompletionXp,
