@@ -28,6 +28,22 @@ type Scenario = {
   explanation: string; learning_objective: string; warning_signs: string[]; sort_order: number;
 };
 
+type ChallengeCatalogItem = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  challenge_type: string;
+  difficulty: string;
+  security_area_id: string | null;
+  security_topic_id: string | null;
+  mission_id: string | null;
+  mission_order: number | null;
+  securityArea: string;
+  missionSlug: string | null;
+  missionTitle: string | null;
+};
+
 type AnswerResult = { scenarioId: string; correct: boolean; securityArea: string; skills: string[] };
 
 function difficultyLabel(value: string) {
@@ -49,7 +65,7 @@ export default function Simulations() {
   const [requestedScenarioSlugs, setRequestedScenarioSlugs] = useState<string[]>([]);
   const [returnTo, setReturnTo] = useState<string | null>(null);
   const [learningModuleSlug, setLearningModuleSlug] = useState<string | null>(null);
-  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [scenarios, setScenarios] = useState<Scenario[]>([]);\n  const [challengeLibrary, setChallengeLibrary] = useState<ChallengeCatalogItem[]>([]);
   const [areas, setAreas] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0); const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -99,6 +115,41 @@ export default function Simulations() {
           return { id: row.id, slug: row.slug, title: row.title, category: row.category, practical_category: typeof row.practical_category === "string" ? row.practical_category : row.category, skills, security_area_id: row.security_area_id, securityArea, region: row.region, difficulty: row.difficulty, scenario_text: row.scenario_text, choices, best_choice_index: row.best_choice_index, explanation: row.explanation, learning_objective: row.learning_objective, warning_signs: warningSigns, sort_order: row.sort_order };
         }).filter((scenario) => scenario.choices.length > 0 && scenario.best_choice_index >= 0 && scenario.best_choice_index < scenario.choices.length);
         setScenarios(normalizedScenarios);
+
+        // Challenges use their own attempt/XP engine, so load them for browsing
+        // without mixing them into the simulation answer flow.
+        const [{ data: challengeData, error: challengeError }, { data: missionData, error: missionError }] = await Promise.all([
+          supabase.from("challenge_definitions")
+            .select("id, slug, title, description, challenge_type, difficulty, security_area_id, security_topic_id, mission_id, mission_order, active")
+            .eq("active", true)
+            .order("slug", { ascending: true }),
+          supabase.from("challenge_missions")
+            .select("id, slug, title"),
+        ]);
+        if (challengeError) {
+          console.warn("Challenge library lookup:", challengeError.message);
+        } else {
+          if (missionError) console.warn("Challenge mission lookup:", missionError.message);
+          const missionsById = new Map((missionData ?? []).map((mission) => [mission.id, mission]));
+          setChallengeLibrary((challengeData ?? []).filter((row) => row.active === true).map((row) => {
+            const mission = row.mission_id ? missionsById.get(row.mission_id) : undefined;
+            return {
+              id: row.id,
+              slug: row.slug,
+              title: row.title,
+              description: typeof row.description === "string" ? row.description : null,
+              challenge_type: typeof row.challenge_type === "string" ? row.challenge_type : "Challenge",
+              difficulty: typeof row.difficulty === "string" ? row.difficulty : "beginner",
+              security_area_id: typeof row.security_area_id === "string" ? row.security_area_id : null,
+              security_topic_id: typeof row.security_topic_id === "string" ? row.security_topic_id : null,
+              mission_id: typeof row.mission_id === "string" ? row.mission_id : null,
+              mission_order: typeof row.mission_order === "number" ? row.mission_order : null,
+              securityArea: typeof row.security_area_id === "string" ? (names[row.security_area_id] ?? "Uncategorized") : "Uncategorized",
+              missionSlug: mission?.slug ?? null,
+              missionTitle: mission?.title ?? null,
+            };
+          }));
+        }
         if (requestedSlugs.length) {
           setSelectedArea("All areas");
           setCurrentIndex(0);
@@ -126,6 +177,11 @@ export default function Simulations() {
         : scopedScenarios.filter((scenario) => scenario.securityArea === selectedArea),
     [scopedScenarios, selectedArea],
   );
+  const visibleChallenges = useMemo(() => {
+    if (selectedArea === "All areas") return challengeLibrary;
+    const selectedAreaId = areas.find((area) => area.name === selectedArea)?.id;
+    return challengeLibrary.filter((challenge) => challenge.security_area_id === selectedAreaId);
+  }, [challengeLibrary, selectedArea, areas]);
   const currentScenario = visibleScenarios[currentIndex];
   const percentage = useMemo(() => visibleScenarios.length ? Math.round((score / visibleScenarios.length) * 100) : 0, [score, visibleScenarios.length]);
   const practicalCategories = useMemo(() => {
@@ -301,6 +357,35 @@ export default function Simulations() {
     <div className="assessment-area-notice" role="status">
       <span className="assessment-area-notice-icon" aria-hidden="true">▮▮▮</span>
       <strong>{visibleScenarios.length} scenario{visibleScenarios.length === 1 ? "" : "s"} in {selectedArea}</strong>
+    </div>
+
+    <div className="simulation-section" style={{ marginBottom: "1.5rem" }}>
+      <details>
+        <summary style={{ cursor: "pointer", fontWeight: 700, padding: "0.9rem 0" }}>
+          Challenge Library · {visibleChallenges.length} challenge{visibleChallenges.length === 1 ? "" : "s"} in {selectedArea}
+        </summary>
+        <p>These challenges use the separate mission and challenge engine. Open a challenge through its assigned mission so your answers, XP and progress are recorded correctly.</p>
+        {visibleChallenges.length ? (
+          <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>
+            {visibleChallenges.map((challenge) => (
+              <article key={challenge.id} className="simulation-card" style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                  <span className="tag">Challenge · {challenge.securityArea}</span>
+                  <span className="tag">{difficultyLabel(challenge.difficulty)}</span>
+                </div>
+                <h3 style={{ margin: 0 }}>{challenge.title}</h3>
+                {challenge.description && <p style={{ margin: 0 }}>{challenge.description}</p>}
+                <small>{challenge.missionTitle ? `Mission: ${challenge.missionTitle}` : "Mission assignment unavailable"}</small>
+                {challenge.missionSlug ? (
+                  <div><Link className="button secondary" href={`/missions/${challenge.missionSlug}`}>Open mission <ArrowRight size={16} aria-hidden="true" /></Link></div>
+                ) : (
+                  <small>This challenge has no available mission route yet.</small>
+                )}
+              </article>
+            ))}
+          </div>
+        ) : <p>No active challenges are assigned to this security area.</p>}
+      </details>
     </div>
 
     <div className="assessment-scope-note">
