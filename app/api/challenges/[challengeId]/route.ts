@@ -747,6 +747,18 @@ export async function POST(
       }
     }
 
+    // Badge XP is awarded after the submission RPC, so the RPC's stats snapshot
+    // can be stale. Re-read persisted XP after all mission and badge rewards before
+    // returning the level shown to the player.
+    const { data: finalStats, error: finalStatsError } = await admin
+      .from("challenge_user_stats")
+      .select("total_xp")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (finalStatsError) throw new Error(finalStatsError.message);
+    const finalTotalXp = Number(finalStats?.total_xp ?? totalXp + missionCompletionXp);
+
     return NextResponse.json(
       {
         action: "submitted",
@@ -762,7 +774,7 @@ export async function POST(
         },
         already_earned_xp: alreadyEarnedXp,
         explanation: challenge.explanation,
-        current_level: getGameLevel(totalXp + missionCompletionXp),
+        current_level: getGameLevel(finalTotalXp),
         current_streak: nextStreak,
         mission_completed: missionCompleted,
         mission_completion_xp: missionCompletionXp,
