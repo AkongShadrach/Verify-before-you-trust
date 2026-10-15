@@ -71,6 +71,10 @@ export default function SecurityProfile() {
       const {data:auth}=await supabase.auth.getUser();
       if(!auth.user){setLoading(false);return;}
       setSignedIn(true);
+      setJoinedAt(auth.user.created_at ?? null);
+      const {data:profileRow}=await supabase.from("profiles").select("display_name,username,avatar_url,created_at").eq("id",auth.user.id).maybeSingle();
+      setProfile(profileRow as {display_name:string|null;username:string|null;avatar_url:string|null;created_at:string|null}|null);
+      if(profileRow?.created_at) setJoinedAt(profileRow.created_at);
 
       const [
         {data:statsRow},{data:badgeRows},{data:badgeDefinitions},
