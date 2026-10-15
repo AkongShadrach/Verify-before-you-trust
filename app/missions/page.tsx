@@ -104,7 +104,7 @@ export default function MissionsIndex() {
     <main className={styles.shell}>
       <SecurityCommandNav active="missions" />
       <section className={styles.hero}><div className={styles.heroInner}>
-        <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Journey</h1>
+        <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Adventure</h1>
         <p>Progress through story-driven seasons that turn cybersecurity knowledge into decisions you can make under pressure.</p>
         <div className={styles.meta}><span><Target size={15}/> {campaigns.length} seasons</span><span><Zap size={15}/> {missions.length} episodes</span><span><Award size={15}/> {campaigns.reduce((sum,c)=>sum+c.completion_xp,0).toLocaleString()} season XP</span></div>
         {continueTarget ? <div className={styles.heroActions}>
