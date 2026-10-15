@@ -101,12 +101,12 @@ begin
          where a.user_id = p_user_id and a.status = 'completed' and a.is_correct = true
            and (
              (v_badge.requirement->>'category' = 'fraud_prevention'
-               and concat_ws(' ', sa.slug, sa.name, st.slug, st.name, d.title, d.description)
-                   ~* '(fraud|payment|bank|transfer|impersonat|scam|phish|otp)')
+               and concat_ws(' ', sa.slug, sa.name, st.slug, st.name)
+                   ~* '(fraud|payment|bank|transfer|impersonat|scam|phish|otp|transaction|wallet)')
              or
              (v_badge.requirement->>'category' = 'account_security'
-               and concat_ws(' ', sa.slug, sa.name, st.slug, st.name, d.title, d.description)
-                   ~* '(account|password|authenticat|mfa|device|privacy|crypto|wallet|recovery|security)')
+               and concat_ws(' ', sa.slug, sa.name, st.slug, st.name)
+                   ~* '(account|password|authenticat|mfa|device|privacy|crypto|wallet|recovery|security|credential|session)')
            );
       when 'topic_correct_count' then
         select count(distinct a.challenge_id)::integer into v_count
