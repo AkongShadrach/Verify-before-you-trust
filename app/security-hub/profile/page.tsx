@@ -158,25 +158,19 @@ export default function SecurityProfile() {
               <p className="profile-heading-note">Your progress, achievements and safer digital decisions — all in one place.</p>
             </div>
           </div>
-          <div className="profile-identity-card">
-            <div className="profile-identity-avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Your profile avatar" /> : <div className="profile-avatar-fallback"><ShieldCheck size={42}/></div>}<span className={"profile-online-dot "+(presence?"is-online":"is-offline")} /><span className={"profile-presence-label "+(presence?"is-online":"is-offline")}>{presence?"Online":"Offline"}</span></div>
-            <div className="profile-identity-details">
-              <div className="profile-identity-name-row"><h1>{profile?.display_name || profile?.username || "Your Profile"}</h1><Link href="/security-hub/settings/account" className="profile-edit-link" aria-label="Edit profile and username" title="Edit profile"><Pencil size={18}/></Link></div>
-              <p className="profile-identity-handle">{profile?.username ? "@"+profile.username : "Add a username in settings"}</p>
-              <div className="profile-level-badge"><ShieldCheck size={18}/><span>LEVEL {level} · {levelNames[level]??"Security Beginner"}</span></div>
-              <div className="profile-identity-meta"><span><CalendarDays size={16}/> Joined {joinedAt ? formatDate(joinedAt) : "Date unavailable"}</span></div>
+                    <div className="profile-combined-card">
+            <div className="profile-combined-level"><span className="profile-combined-star"><Award size={34} fill="currentColor"/></span><strong>LEVEL {level} · {levelNames[level]??"Security Beginner"}</strong></div>
+            <div className="profile-combined-xp">
+              <div className="profile-xp-main">
+                <div className="eyebrow">TOTAL XP</div>
+                <strong>{totalXp.toLocaleString("en-NG")} XP</strong>
+                <div className="profile-xp-progress"><span style={{width:levelProgress+"%"}}/></div>
+                <div className="profile-xp-labels"><span>Level {level}</span><span>{nextThreshold!==null?Math.max(0,nextThreshold-totalXp)+" XP to Level "+(level+1):"Maximum level reached"}</span></div>
+              </div>
+              <div className="profile-xp-emblem"><Award size={38}/><small>LEVEL {level}</small></div>
             </div>
-          </div>
-          <div className="profile-xp-card">
-            <div className="profile-xp-main">
-              <div className="eyebrow">TOTAL XP</div>
-              <strong>{totalXp.toLocaleString("en-NG")} XP</strong>
-              <div className="profile-xp-progress"><span style={{width:levelProgress+"%"}} /></div>
-              <div className="profile-xp-labels"><span>Level {level}</span><span>{nextThreshold!==null?Math.max(0,nextThreshold-totalXp)+" XP to Level "+(level+1):"Maximum level reached"}</span></div>
-            </div>
-            <div className="profile-xp-emblem"><Award size={38}/><small>LEVEL {level}</small></div>
-          </div>
-        </div>
+            <div className="profile-combined-joined"><CalendarDays size={24}/><span>JOINED {joinedAt ? formatDate(joinedAt) : "DATE UNAVAILABLE"}</span></div>
+          </div>        </div>
       </section>
 
       <section className="profile-shell">
@@ -308,6 +302,17 @@ export default function SecurityProfile() {
         body:has(.profile-page) .header-account-avatar,body:has(.profile-page) .mobile-account-avatar{display:none!important}
         .profile-identity-name-row{display:flex;align-items:center;gap:.65rem;flex-wrap:nowrap}
         .profile-edit-link{flex:0 0 auto;visibility:visible;opacity:1;position:relative;z-index:3}
+        .profile-combined-card{position:relative;display:grid;gap:0;margin-top:1.2rem;padding:1.15rem 1.25rem;border:1px solid rgba(39,190,225,.72);border-radius:1.45rem;background:linear-gradient(145deg,rgba(3,52,75,.98),rgba(2,34,55,.98));box-shadow:inset 0 1px rgba(255,255,255,.045),0 14px 34px rgba(0,0,0,.16)}
+        .profile-combined-level{display:flex;align-items:center;gap:.9rem;min-height:5rem;padding:.45rem .6rem;border:1px solid rgba(244,189,37,.85);border-radius:1.05rem;background:linear-gradient(110deg,rgba(244,189,37,.1),rgba(244,189,37,.025));color:#ffd34f}
+        .profile-combined-level strong{font-size:clamp(.92rem,2.8vw,1.35rem);font-weight:950;letter-spacing:.035em;line-height:1.3}
+        .profile-combined-star{display:grid;place-items:center;flex:0 0 4.3rem;width:4.3rem;height:4.3rem;border:4px solid #f7c83e;border-radius:50%;background:radial-gradient(circle,rgba(244,189,37,.2),rgba(3,39,58,.95));box-shadow:0 0 0 5px rgba(244,189,37,.08),0 0 18px rgba(244,189,37,.15)}
+        .profile-combined-xp{display:grid;grid-template-columns:minmax(0,1fr) 5rem;align-items:center;gap:1rem;margin-top:1rem;padding:1.05rem 0 1.2rem;border-top:1px solid rgba(69,190,220,.28);border-bottom:1px solid rgba(69,190,220,.28)}
+        .profile-combined-xp .profile-xp-main>.eyebrow{color:#ffd34f;font-size:.78rem}.profile-combined-xp .profile-xp-main>strong{display:block;margin:.2rem 0 .65rem;color:#f7fbff;font-size:clamp(2rem,5vw,3rem);font-weight:950;letter-spacing:-.035em;line-height:1.15}
+        .profile-combined-xp .profile-xp-progress{height:.72rem;overflow:hidden;border:0;border-radius:999px;background:rgba(0,18,31,.6)}.profile-combined-xp .profile-xp-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f0b923,#ffdb66)}
+        .profile-combined-xp .profile-xp-labels{display:flex;justify-content:space-between;gap:.6rem;margin-top:.55rem;color:#bdd2dc;font-size:.78rem}.profile-combined-xp .profile-xp-labels span:last-child{text-align:right}
+        .profile-combined-xp .profile-xp-emblem{width:5rem;height:5.2rem;border:2px solid #f5c84e;border-radius:1rem;color:#ffd45d;background:linear-gradient(145deg,rgba(244,189,37,.12),rgba(244,189,37,.025))}
+        .profile-combined-joined{display:flex;justify-content:center;align-items:center;gap:.85rem;padding:.95rem .25rem .15rem;color:#c4d8e1;font-size:clamp(.82rem,2.7vw,1.05rem);font-weight:750;letter-spacing:.035em}.profile-combined-joined svg{flex:0 0 auto;color:#c4e5f3}
+        @media(max-width:650px){.profile-combined-card{padding:.9rem;border-radius:1.2rem;margin-top:1.05rem}.profile-combined-level{gap:.65rem;min-height:4.3rem;padding:.4rem}.profile-combined-star{flex-basis:3.55rem;width:3.55rem;height:3.55rem;border-width:3px}.profile-combined-star svg{width:27px;height:27px}.profile-combined-level strong{font-size:.84rem}.profile-combined-xp{grid-template-columns:minmax(0,1fr) 3.8rem;gap:.6rem;padding:.9rem 0 1rem}.profile-combined-xp .profile-xp-main>strong{font-size:2rem}.profile-combined-xp .profile-xp-emblem{width:3.65rem;height:4rem}.profile-combined-xp .profile-xp-emblem svg{width:28px;height:28px}.profile-combined-xp .profile-xp-emblem small{font-size:.48rem}.profile-combined-xp .profile-xp-labels{font-size:.66rem}.profile-combined-joined{gap:.55rem;font-size:.76rem;padding-top:.8rem}}
         .profile-identity-card{display:grid;grid-template-columns:7.4rem minmax(0,1fr);align-items:center;gap:1.1rem;padding:1.15rem 1.25rem;border:1px solid rgba(91,211,245,.3);border-radius:1.2rem;background:linear-gradient(120deg,rgba(10,66,91,.96),rgba(4,39,61,.96));box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.14)}
         .profile-identity-avatar{position:relative;display:grid;place-items:center;width:7rem;height:7rem;border-radius:50%;border:3px solid #f4c54c;color:#73dfff;background:radial-gradient(circle at 35% 25%,rgba(94,220,255,.22),rgba(3,29,48,.95) 70%);box-shadow:0 0 0 4px rgba(244,197,76,.12);box-sizing:border-box}
         .profile-online-dot{position:absolute;right:.05rem;bottom:.2rem;width:1rem;height:1rem;border:3px solid #073249;border-radius:50%;background:#00e5a0}
