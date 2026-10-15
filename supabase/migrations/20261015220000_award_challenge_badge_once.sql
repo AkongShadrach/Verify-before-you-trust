@@ -16,7 +16,6 @@ as $function$
 declare
   v_badge_xp integer;
   v_inserted_badge_id uuid;
-  v_total_xp bigint;
 begin
   if p_user_id is null or p_badge_id is null then
     raise exception 'User ID and badge ID are required';
@@ -43,7 +42,7 @@ begin
   end if;
 
   -- Apply badge XP only for the transaction that inserted the earned-badge row.
-  insert into public.challenge_user_stats (
+  insert into public.challenge_user_stats as stats (
     user_id, total_xp, total_attempts, correct_attempts,
     accuracy_percent, current_streak, best_streak, level,
     last_challenge_at, updated_at
@@ -65,25 +64,25 @@ begin
     coalesce(p_earned_at, now())
   )
   on conflict (user_id) do update
-  set total_xp = greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+  set total_xp = greatest(0, coalesce(stats.total_xp, 0)
                             + greatest(0, coalesce(v_badge_xp, 0))),
       level = case
-        when greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+        when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 6500 then 7
-        when greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+        when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 4500 then 6
-        when greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+        when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 3000 then 5
-        when greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+        when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 2000 then 4
-        when greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+        when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 1200 then 3
-        when greatest(0, coalesce(public.challenge_user_stats.total_xp, 0)
+        when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 500 then 2
         else 1
       end,
       last_challenge_at = greatest(
-        coalesce(public.challenge_user_stats.last_challenge_at, coalesce(p_earned_at, now())),
+        coalesce(stats.last_challenge_at, coalesce(p_earned_at, now())),
         coalesce(p_earned_at, now())
       ),
       updated_at = coalesce(p_earned_at, now());
