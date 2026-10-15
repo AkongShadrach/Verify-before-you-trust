@@ -493,18 +493,15 @@ export async function POST(
       if (badgeLookupError) throw new Error(badgeLookupError.message);
       if (!badge) return;
 
-      const { data: insertedBadge, error: badgeAwardError } = await admin
-        .from("challenge_user_badges")
-        .upsert(
-          { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
-          { onConflict: "user_id,badge_id", ignoreDuplicates: true },
-        )
-        .select("badge_id")
-        .maybeSingle();
+      const { data: badgeAwarded, error: badgeAwardError } = await callAdminRpc(
+        admin,
+        "award_challenge_badge_once",
+        { p_user_id: user.id, p_badge_id: badge.id, p_earned_at: completedAt },
+      );
 
       if (badgeAwardError) throw new Error(badgeAwardError.message);
-      // Only report a badge when this request actually inserted it.
-      if (insertedBadge) badgesAwarded.push(badge.name);
+      // The database function atomically inserts the badge and awards its XP once.
+      if (badgeAwarded === true) badgesAwarded.push(badge.name);
     };
 
     // Keep the first-verification badge recoverable if an earlier award attempt
@@ -683,16 +680,13 @@ export async function POST(
             if (badgeLookupError) throw new Error(badgeLookupError.message);
             if (!badge) return;
 
-            const { data: inserted, error: badgeError } = await admin
-              .from("challenge_user_badges")
-              .upsert(
-                { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
-                { onConflict: "user_id,badge_id", ignoreDuplicates: true },
-              )
-              .select("badge_id")
-              .maybeSingle();
+            const { data: badgeAwarded, error: badgeError } = await callAdminRpc(
+              admin,
+              "award_challenge_badge_once",
+              { p_user_id: user.id, p_badge_id: badge.id, p_earned_at: completedAt },
+            );
             if (badgeError) throw new Error(badgeError.message);
-            if (inserted) badgesAwarded.push(badge.name);
+            if (badgeAwarded === true) badgesAwarded.push(badge.name);
           };
 
           if (mission.completion_badge_id) {
