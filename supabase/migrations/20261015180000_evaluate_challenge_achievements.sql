@@ -109,25 +109,29 @@ begin
                    ~* '(account|password|authenticat|mfa|device|privacy|crypto|wallet|recovery|security|credential|session)')
            );
       when 'topic_correct_count' then
+        -- Classify from normalized taxonomy slugs, not free-text scenario copy.
+        -- This prevents incidental words in a scenario from unlocking unrelated badges.
         select count(distinct a.challenge_id)::integer into v_count
           from public.challenge_attempts a
           join public.challenge_definitions d on d.id = a.challenge_id
           left join public.security_areas sa on sa.id = d.security_area_id
           left join public.security_topics st on st.id = d.security_topic_id
-         where a.user_id = p_user_id and a.status = 'completed' and a.is_correct = true
+         where a.user_id = p_user_id
+           and a.status = 'completed'
+           and a.is_correct = true
            and (
              case v_badge.requirement->>'topic'
-               when 'phishing' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(phish|suspicious message|email scam)'
-               when 'social_engineering' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(social.engineer|manipulat|urgency|stranger)'
-               when 'payments' then concat_ws(' ', sa.slug, sa.name, st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(payment|transfer|pos|bank|invoice|wallet)'
-               when 'impersonation' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(impersonat|spoof|pretend|fake support|bank agent)'
-               when 'evidence_preservation' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(evidence|report|preserv|screenshot|incident)'
-               when 'account_recovery' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(recovery|passphrase|seed phrase|backup code)'
-               when 'passwords' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(password|passphrase|credential)'
-               when 'mfa' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(mfa|multi.factor|two.factor|authenticator|otp)'
-               when 'device_security' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(device|phone|laptop|malware|tracking|imei)'
-               when 'privacy' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(privacy|personal data|tracking|location|identity)'
-               when 'crypto_security' then concat_ws(' ', st.slug, st.name, d.slug, d.title, d.description, d.scenario_text) ~* '(crypto|wallet|blockchain|seed phrase|recovery phrase)'
+               when 'phishing' then st.slug in ('phishing','crypto-phishing')
+               when 'social_engineering' then st.slug in ('social-engineering','urgency-pressure','fake-support')
+               when 'payments' then st.slug in ('payment-verification','transfer-safety','pos-safety','banking-scams','payment-evidence','marketplace-payments','payment-fraud','supplier-vendor-payment-verification','payment-controls','invoice-supplier-fraud')
+               when 'impersonation' then st.slug in ('impersonation','fake-support','identity-verification','sensitive-identity-requests')
+               when 'evidence_preservation' then st.slug in ('payment-evidence','evidence-preservation','reporting-escalation','first-response')
+               when 'account_recovery' then st.slug in ('account-recovery','account-data-recovery','backups-data-recovery','recovery-phrases-private-keys')
+               when 'passwords' then st.slug in ('password-credential-security')
+               when 'mfa' then st.slug in ('mfa-authentication','otp-authentication-secrets','business-mfa')
+               when 'device_security' then sa.slug = 'device-mobile-security'
+               when 'privacy' then sa.slug = 'privacy-personal-data'
+               when 'crypto_security' then sa.slug = 'crypto-digital-asset-security'
                else false
              end
            );
