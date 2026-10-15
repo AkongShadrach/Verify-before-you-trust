@@ -1,0 +1,82 @@
+# Verify Before You Trust — Achievement Specification (Draft)
+
+**Status:** Draft for review; not yet a production migration.
+**Target branch:** `game-development`
+**Scope:** 30 unique achievement records in five categories.
+**Important:** XP rewards and several detailed trigger rules are intentionally marked **TBD** rather than invented. Confirm them before implementing the database seed/migration.
+
+## Naming rules
+- Achievement display names must be unique across all 30 records.
+- Achievement slugs must be unique and stable; never derive identity from a mutable display name.
+- `Trust Guardian` remains the Level 7 player rank and is not an achievement.
+- The campaign-completion achievement is named `Season Conqueror` to avoid duplicating `Scam Slayer`.
+- `Recovery Hero` is retained in Account Security. `Scam Interceptor` is used in Fraud Prevention to avoid duplicating `Transaction Tracker`/the recovery-related entry.
+- This draft does not modify or deactivate existing production records.
+
+## A. Scam Detection — 7
+
+| # | Name | Proposed slug | Unlock condition |
+|---:|---|---|---|
+| 1 | Scam Slayer | `scam-slayer-detection` | Correctly identify scams in the designated scam-detection challenge set. Exact threshold: TBD. |
+| 2 | Phish Finder | `phish-finder` | Correctly identify phishing attempts in designated challenges. Threshold: TBD. |
+| 3 | Impersonator Exposed | `impersonator-exposed` | Correctly detect impersonation attempts. Threshold: TBD. |
+| 4 | Bait Breaker | `bait-breaker` | Correctly identify deceptive offers and scam bait. Threshold: TBD. |
+| 5 | Link Detective | `link-detective` | Correctly classify suspicious or malicious links. Threshold: TBD. |
+| 6 | Spoof Spotter | `spoof-spotter` | Correctly detect spoofed identities or communications. Threshold: TBD. |
+| 7 | Red Flag Hunter | `red-flag-hunter` | Correctly identify scam warning signs. Threshold: TBD. |
+
+## B. Fraud Prevention — 7
+
+| # | Name | Proposed slug | Unlock condition |
+|---:|---|---|---|
+| 8 | Fraud Fighter | `fraud-fighter` | Complete designated fraud-prevention challenges. Exact set/threshold: TBD. |
+| 9 | Payment Protector | `payment-protector` | Correctly identify suspicious payment requests. Threshold: TBD. |
+| 10 | OTP Guardian | `otp-guardian` | Correctly respond to designated OTP-threat scenarios. Exact set/threshold: TBD. |
+| 11 | Money Shield | `money-shield` | Successfully complete designated financial-fraud scenarios. Exact set: TBD. |
+| 12 | Wallet Watcher | `wallet-watcher` | Correctly identify suspicious cryptocurrency wallets or transactions. Threshold: TBD. |
+| 13 | Impersonation Exposer | `impersonation-exposer` | Detect people or organisations being impersonated in fraud scenarios. Threshold: TBD. |
+| 14 | Scam Interceptor | `scam-interceptor` | Correctly identify and stop a designated fraudulent activity before loss. Exact scenario/threshold: TBD. |
+
+## C. Account Security — 8
+
+| # | Name | Proposed slug | Unlock condition |
+|---:|---|---|---|
+| 15 | Account Fortress | `account-fortress` | Complete account-protection challenges. Exact set/threshold: TBD. |
+| 16 | Password Pro | `password-pro` | Identify weak passwords and select stronger alternatives in designated challenges. Threshold: TBD. |
+| 17 | MFA Master | `mfa-master` | Correctly apply multi-factor authentication in designated challenges. Threshold: TBD. |
+| 18 | Recovery Hero | `recovery-hero` | Successfully handle designated account-recovery scenarios. Exact set/threshold: TBD. |
+| 19 | Session Sentinel | `session-sentinel` | Identify suspicious sessions and unauthorised access. Threshold: TBD. |
+| 20 | Privacy Protector | `privacy-protector` | Make safe privacy and account-permission decisions. Threshold: TBD. |
+| 21 | Access Defender | `access-defender` | Recognise and prevent unauthorised account access. Threshold: TBD. |
+| 22 | Credential Guardian | `credential-guardian` | Protect login credentials from theft or exposure in designated challenges. Threshold: TBD. |
+
+## D. Consistency and Participation — 4
+
+| # | Name | Proposed slug | Unlock condition |
+|---:|---|---|---|
+| 23 | Challenge Regular | `challenge-regular` | Complete 10 eligible challenges. |
+| 24 | Steady Learner | `steady-learner` | Complete 25 eligible challenges. |
+| 25 | 3-Day Defender | `three-day-defender` | Complete at least one eligible challenge on three consecutive calendar days, using one consistent timezone rule. |
+| 26 | 7-Day Defender | `seven-day-defender` | Complete at least one eligible challenge on seven consecutive calendar days, using the same timezone rule. |
+
+## E. Season and Mission Completion — 4
+
+| # | Name | Proposed slug | Unlock condition |
+|---:|---|---|---|
+| 27 | Season Conqueror | `season-conqueror` | Complete Season 1. Confirm the authoritative season/campaign completion signal before implementation. |
+| 28 | Master of Deception | `master-of-deception` | Complete the designated advanced security missions. Exact mission IDs: TBD. |
+| 29 | Scam Survivor | `scam-survivor` | Complete the designated high-difficulty challenge sequence. Exact sequence: TBD. |
+| 30 | Deception Destroyer | `deception-destroyer` | Complete the designated advanced scam-detection mission sequence. Exact mission IDs: TBD. |
+
+## XP rewards
+
+**TBD for all 30 achievements.** Preserve existing approved XP values where they exist; do not invent replacements. Confirm whether achievement XP is awarded once, how it interacts with challenge/missions XP, and whether existing earned-badge records must be backfilled.
+
+## Implementation gates
+
+Before creating a database migration:
+1. Compare this draft with the original agreed requirements and existing award logic.
+2. Confirm the exact challenge IDs, mission IDs, category-specific thresholds, and XP rewards for the TBD entries.
+3. Check current production schema (including whether `updated_at` exists on `challenge_badges`) and inspect existing slugs/earned-badge foreign keys.
+4. Use a reversible, idempotent migration that preserves earned records and avoids duplicate names/slugs.
+5. Implement and test each unlock condition on `game-development`; do not merge to `main` or mutate production until reviewed and approved.
