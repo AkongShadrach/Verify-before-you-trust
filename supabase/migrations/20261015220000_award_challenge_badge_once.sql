@@ -2,6 +2,7 @@
 -- A badge row and its XP reward are committed in the same transaction.
 -- The unique (user_id, badge_id) key makes retries/concurrent requests award XP once.
 -- This migration is for the development branch only; do not apply to production until release approval.
+-- Keep the level thresholds aligned with lib/game-levels.ts (levels 1–20).
 
 create or replace function public.award_challenge_badge_once(
   p_user_id uuid,
@@ -60,13 +61,39 @@ begin
       when greatest(0, coalesce(v_badge_xp, 0)) >= 500 then 2
       else 1
     end,
-    coalesce(p_earned_at, now()),
+    null,
     coalesce(p_earned_at, now())
   )
   on conflict (user_id) do update
   set total_xp = greatest(0, coalesce(stats.total_xp, 0)
                             + greatest(0, coalesce(v_badge_xp, 0))),
       level = case
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 160000 then 20
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 132000 then 19
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 110000 then 18
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 92000 then 17
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 76000 then 16
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 62000 then 15
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 50000 then 14
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 40000 then 13
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 32000 then 12
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 25000 then 11
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 19000 then 10
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 14000 then 9
+        when greatest(0, coalesce(stats.total_xp, 0)
+                          + greatest(0, coalesce(v_badge_xp, 0))) >= 10000 then 8
         when greatest(0, coalesce(stats.total_xp, 0)
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 6500 then 7
         when greatest(0, coalesce(stats.total_xp, 0)
@@ -81,11 +108,7 @@ begin
                           + greatest(0, coalesce(v_badge_xp, 0))) >= 500 then 2
         else 1
       end,
-      last_challenge_at = greatest(
-        coalesce(stats.last_challenge_at, coalesce(p_earned_at, now())),
-        coalesce(p_earned_at, now())
-      ),
-      updated_at = coalesce(p_earned_at, now());
+      updated_at = now();
 
   return true;
 end;
