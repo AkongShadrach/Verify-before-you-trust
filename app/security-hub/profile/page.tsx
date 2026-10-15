@@ -161,8 +161,8 @@ export default function SecurityProfile() {
           <div className="profile-identity-card">
             <div className="profile-identity-avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Your profile avatar" /> : <div className="profile-avatar-fallback"><ShieldCheck size={42}/></div>}<span className={"profile-online-dot "+(presence?"is-online":"is-offline")} /><span className={"profile-presence-label "+(presence?"is-online":"is-offline")}>{presence?"Online":"Offline"}</span></div>
             <div className="profile-identity-details">
-              <div className="profile-identity-name-row"><h1>Security Defender</h1><Link href="/security-hub/settings" className="profile-edit-link" aria-label="Edit profile"><UserRound size={18}/></Link></div>
-              <p className="profile-identity-handle">@securitydefender</p>
+              <div className="profile-identity-name-row"><h1>{profile?.display_name || profile?.username || "Your Profile"}</h1><Link href="/security-hub/settings/account" className="profile-edit-link" aria-label="Edit profile and username" title="Edit profile"><Pencil size={18}/></Link></div>
+              <p className="profile-identity-handle">{profile?.username ? "@"+profile.username : "Add a username in settings"}</p>
               <div className="profile-level-badge"><ShieldCheck size={18}/><span>LEVEL {level} · {levelNames[level]??"Security Beginner"}</span></div>
               <div className="profile-identity-meta"><span><CalendarDays size={16}/> Joined {joinedAt ? formatDate(joinedAt) : "Date unavailable"}</span></div>
             </div>
