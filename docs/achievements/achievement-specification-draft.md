@@ -129,3 +129,23 @@ Two development-only database migrations have now been committed:
 - `20261015223000_evaluate_challenge_achievements.sql`: requirement-based evaluator for `challenge_count`, `streak`, `mission_slug`, and `campaign_slug`.
 
 These migrations are committed to `game-development` only and have **not** been executed against production or a test database. They have not yet been validated by running Postgres integration tests. The evaluator deliberately does not invent category-specific challenge mappings; the specialist achievements remain blocked until their requirement JSON, scenario/challenge IDs, and XP rewards are agreed and configured. The award RPC must be reviewed and tested with concurrent requests before release.
+
+
+### Existing-definition reconciliation (2026-10-15)
+
+A fresh read-only query of production `challenge_badges` confirmed that the 30-item collection must be treated as **30 total achievements**, not 30 new rows added on top of the existing eight. Two exact display-name collisions already exist:
+- `OTP Guardian` (`otp-guardian`, existing mission-specific badge, 100 XP).
+- `7-Day Defender` (`seven-day-defender`, existing streak badge, 200 XP).
+
+Implementation must reuse these existing records as members of the 30-achievement set rather than insert duplicate names or slugs. Preserve their IDs, earned-user links, and current XP rewards. The OTP Guardian definition's current mission-specific trigger (`the-missing-otp`) is a valid candidate for its designated OTP-threat achievement, subject to confirming that the mission content matches the agreed unlock rule. The existing 7-Day Defender definition already matches the consecutive-day streak concept, but the route's streak calculation and timezone/calendar-day semantics still need validation.
+
+The remaining six existing production records also need explicit disposition in the 30-item inventory before seeding. Do not simply add 30 rows or deactivate old badges: map each existing record to an approved slot, rename/reconfigure only after reviewing its earned-history implications, and preserve every existing earned record. In particular, campaign completion currently uses `trust-guardian` for Campaign 01; the development-only rename migration changes that display name/slug to `Season Conqueror` but retains its row ID. Review the slug change against any code or external references before release.
+
+### Evaluator review notes
+
+- The generic evaluator supports `challenge_count`, `streak`, `mission_slug`, and `campaign_slug` only. It cannot yet award the 22 specialist achievements by challenge IDs, correctness counts, difficulty, or ordered mission sequence.
+- `challenge_count` currently counts distinct challenges with `status = 'completed'`; it does not require a correct answer. That is appropriate only for participation milestones, not scam-detection or fraud-prevention achievements.
+- `streak` reads `challenge_user_stats.current_streak`; validate how that value is computed, especially timezone and consecutive calendar days, before relying on it for the 3-Day and 7-Day achievements.
+- The evaluator and award function have not been executed in a test database. The award function was corrected to use all 20 level thresholds and to avoid updating `last_challenge_at`, but schema/function behavior still requires automated database tests.
+- Badge XP is applied after challenge submission in a separate RPC call. The badge row and badge XP are atomic with each other, but not part of the original challenge-submission transaction. Verify recovery behavior when an award RPC fails after the attempt is completed, and confirm the route can safely retry without double-paying challenge or badge XP.
+- No production database rows or functions were changed during this audit.
