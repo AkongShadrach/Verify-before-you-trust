@@ -109,3 +109,14 @@ The production `challenge_badges` table currently has no `updated_at` column. Do
 - Which challenge IDs constitute each specialist achievement and the minimum correct-answer threshold.
 - Which mission IDs/sequence define the advanced and high-difficulty achievements.
 - Whether campaign completion is the final trigger for `Season Conqueror`, or whether Season 1 has a separate completion source.
+
+### Corrected production-vs-development comparison (2026-10-15)
+
+A direct comparison of `app/api/challenges/[challengeId]/route.ts` resolved the apparent missing-RPC mystery:
+
+- **Production/default branch `main`** uses direct, idempotent upserts into `challenge_user_badges`; it does not call `award_challenge_badge_once` or `evaluate_challenge_achievements`.
+- **`game-development`** calls those two RPCs instead.
+
+So the production function catalogue is consistent with the code currently on `main`; this is not evidence of a production outage. The risk is that the development branch depends on RPCs that have not been found in production and need matching migration definitions on the development branch before that branch can be safely deployed.
+
+**Implementation direction:** preserve the proven idempotent badge insertion behavior, and ensure the new evaluator/award RPCs are introduced in versioned migrations together with the route change. The award function must award XP exactly once and preserve the `(user_id, badge_id)` uniqueness guarantee. Do not deploy the development route by itself.
