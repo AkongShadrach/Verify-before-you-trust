@@ -83,3 +83,103 @@ where b.active = true
 group by b.slug, mapped.challenge_slug
 having count(d.id) = 0 or not coalesce(bool_or(d.active), false)
 order by b.slug, mapped.challenge_slug;
+
+
+-- 7) Compare the live catalogue with the canonical 30-name target.
+-- READ ONLY. This reports gaps; it does not rename, deactivate, insert, or delete rows.
+with canonical_targets(slug, name, category) as (
+  values
+    ('scam-slayer-detection', 'Scam Slayer', 'scam_detection'),
+    ('phish-finder', 'Phish Finder', 'scam_detection'),
+    ('impersonator-exposed', 'Impersonator Exposed', 'scam_detection'),
+    ('bait-breaker', 'Bait Breaker', 'scam_detection'),
+    ('link-detective', 'Link Detective', 'scam_detection'),
+    ('spoof-spotter', 'Spoof Spotter', 'scam_detection'),
+    ('red-flag-hunter', 'Red Flag Hunter', 'scam_detection'),
+    ('fraud-fighter', 'Fraud Fighter', 'fraud_prevention'),
+    ('payment-protector', 'Payment Protector', 'fraud_prevention'),
+    ('otp-guardian', 'OTP Guardian', 'fraud_prevention'),
+    ('money-shield', 'Money Shield', 'fraud_prevention'),
+    ('wallet-watcher', 'Wallet Watcher', 'fraud_prevention'),
+    ('impersonation-exposer', 'Impersonation Exposer', 'fraud_prevention'),
+    ('scam-interceptor', 'Scam Interceptor', 'fraud_prevention'),
+    ('account-fortress', 'Account Fortress', 'account_security'),
+    ('password-pro', 'Password Pro', 'account_security'),
+    ('mfa-master', 'MFA Master', 'account_security'),
+    ('recovery-hero', 'Recovery Hero', 'account_security'),
+    ('session-sentinel', 'Session Sentinel', 'account_security'),
+    ('privacy-protector', 'Privacy Protector', 'account_security'),
+    ('access-defender', 'Access Defender', 'account_security'),
+    ('credential-guardian', 'Credential Guardian', 'account_security'),
+    ('challenge-regular', 'Challenge Regular', 'consistency_participation'),
+    ('steady-learner', 'Steady Learner', 'consistency_participation'),
+    ('three-day-defender', '3-Day Defender', 'consistency_participation'),
+    ('seven-day-defender', '7-Day Defender', 'consistency_participation'),
+    ('season-conqueror', 'Season Conqueror', 'season_mission_completion'),
+    ('master-of-deception', 'Master of Deception', 'season_mission_completion'),
+    ('scam-survivor', 'Scam Survivor', 'season_mission_completion'),
+    ('deception-destroyer', 'Deception Destroyer', 'season_mission_completion')
+)
+select
+  t.slug as canonical_slug,
+  t.name as canonical_name,
+  t.category as canonical_category,
+  b.id as existing_badge_id,
+  b.name as current_name,
+  b.category as current_category,
+  b.active as currently_active,
+  case
+    when b.id is null then 'MISSING_CANONICAL_ROW'
+    when b.name is distinct from t.name then 'NAME_MISMATCH'
+    when b.category is distinct from t.category then 'CATEGORY_MISMATCH'
+    when b.active is distinct from true then 'INACTIVE_CANONICAL_ROW'
+    else 'MATCH'
+  end as status
+from canonical_targets t
+left join public.challenge_badges b on b.slug = t.slug
+order by t.category, t.name;
+
+-- 8) List active definitions outside the canonical 30-target set.
+-- This is expected to expose legacy/provisional records until a reviewed
+-- migration deactivates them. Do not deactivate based on this report alone.
+with canonical_slugs(slug) as (
+  values
+    ('scam-slayer-detection'), ('phish-finder'), ('impersonator-exposed'),
+    ('bait-breaker'), ('link-detective'), ('spoof-spotter'), ('red-flag-hunter'),
+    ('fraud-fighter'), ('payment-protector'), ('otp-guardian'), ('money-shield'),
+    ('wallet-watcher'), ('impersonation-exposer'), ('scam-interceptor'),
+    ('account-fortress'), ('password-pro'), ('mfa-master'), ('recovery-hero'),
+    ('session-sentinel'), ('privacy-protector'), ('access-defender'),
+    ('credential-guardian'), ('challenge-regular'), ('steady-learner'),
+    ('three-day-defender'), ('seven-day-defender'), ('season-conqueror'),
+    ('master-of-deception'), ('scam-survivor'), ('deception-destroyer')
+)
+select
+  b.id, b.slug, b.name, b.category, b.requirement, b.xp_reward,
+  count(ub.user_id)::integer as earned_row_count
+from public.challenge_badges b
+left join public.challenge_user_badges ub on ub.badge_id = b.id
+where b.active = true
+  and not exists (select 1 from canonical_slugs c where c.slug = b.slug)
+group by b.id, b.slug, b.name, b.category, b.requirement, b.xp_reward
+order by b.sort_order, b.slug;
+
+-- 9) Canonical target totals (expected: 30 overall; category counts 7/7/8/4/4).
+with canonical_targets(category) as (
+  values
+    ('scam_detection'), ('scam_detection'), ('scam_detection'), ('scam_detection'),
+    ('scam_detection'), ('scam_detection'), ('scam_detection'),
+    ('fraud_prevention'), ('fraud_prevention'), ('fraud_prevention'), ('fraud_prevention'),
+    ('fraud_prevention'), ('fraud_prevention'), ('fraud_prevention'),
+    ('account_security'), ('account_security'), ('account_security'), ('account_security'),
+    ('account_security'), ('account_security'), ('account_security'), ('account_security'),
+    ('consistency_participation'), ('consistency_participation'),
+    ('consistency_participation'), ('consistency_participation'),
+    ('season_mission_completion'), ('season_mission_completion'),
+    ('season_mission_completion'), ('season_mission_completion')
+)
+select category, count(*)::integer as canonical_target_count
+from canonical_targets
+group by category
+union all
+select 'TOTAL', count(*)::integer from canonical_targets;
