@@ -149,3 +149,25 @@ The remaining six existing production records also need explicit disposition in 
 - The evaluator and award function have not been executed in a test database. The award function was corrected to use all 20 level thresholds and to avoid updating `last_challenge_at`, but schema/function behavior still requires automated database tests.
 - Badge XP is applied after challenge submission in a separate RPC call. The badge row and badge XP are atomic with each other, but not part of the original challenge-submission transaction. Verify recovery behavior when an award RPC fails after the attempt is completed, and confirm the route can safely retry without double-paying challenge or badge XP.
 - No production database rows or functions were changed during this audit.
+
+
+## Migration design decision — canonical records and legacy records (2026-10-16)
+
+The production audit confirms only eight badge definitions are active. The existing expansion seed adds 22 records, but their provisional names/slugs do not match the agreed canonical catalogue. The safe target should therefore be **30 canonical active definitions**, not “whatever 30 rows happen to exist after the old seed”.
+
+### Required final-state rules
+
+1. Canonical active names/slugs must match the 30-row table in this document exactly.
+2. Reuse existing rows only when the existing unlock requirement proves the same achievement meaning. Currently the defensible matches are:
+   - OTP Guardian (otp-guardian, existing mission_slug = the-missing-otp) — preserve the existing ID, 100 XP and earned rows; review mission suitability before release.
+   - 7-Day Defender (seven-day-defender, existing streak requirement of 7) — preserve ID, 200 XP and earned rows.
+   - Season Conqueror (season-conqueror, existing campaign requirement for the-art-of-deception) — preserve ID, 500 XP and earned rows.
+3. Do **not** relabel First Verification, Friendly Stranger, Urgency Defender, Phishing Spotter, or Bank Impersonation Defender as specialist achievements. Their existing requirements do not prove the new specialist skill.
+4. Keep all historical rows and earned links for auditability. Once canonical replacements are seeded and the profile treatment of legacy awards is verified, superseded rows may be made inactive in a separately reviewed migration. Do not delete earned history.
+5. XP rewards for new canonical records remain TBD. Do not carry over arbitrary provisional seed rewards or apply a migration until the owner approves an XP table.
+6. Specialist triggers must use reviewed explicit challenge sets; the current 3-correct-challenge threshold is still provisional. Completion achievements need explicit mission/campaign identifiers and agreed eligibility semantics.
+7. A release preflight must assert: exactly 30 active canonical badges; no duplicate active display names/slugs; all requirement types supported; all mapped challenge slugs active; and no change to existing badge UUIDs or earned rows for the three reused records.
+
+### Blocker
+
+A fully executable migration cannot safely be finalized until the new-record XP table and legacy badge presentation/deactivation behavior are decided. The current migrations are draft artifacts and must not be applied to production.
