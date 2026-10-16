@@ -1,8 +1,7 @@
 -- Keep achievement titles distinct from player rank/level names.
 -- The Trust Guardian achievement represents completing Campaign 01; Trust Guardian is also a player rank.
 update public.challenge_badges
-set name = 'Deception Campaign Finisher',
-    updated_at = now()
+set name = 'Deception Campaign Finisher'
 where name = 'Trust Guardian'
   and description ilike '%complete all five missions in Campaign 01%';
 
