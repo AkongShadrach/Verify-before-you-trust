@@ -1,0 +1,59 @@
+# Specialist Achievement Mapping Draft
+
+**Branch:** `game-development`  
+**Status:** Proposed mapping based on a read-only catalogue query; not a database migration.  
+**Important:** Slugs below identify active challenge definitions. Before implementation, verify each challenge's scenario and answer key, and confirm the selected challenge set with the product owner. Award specialist achievements only for correct completed attempts (`challenge_attempts.status = 'completed' AND is_correct = true`), not merely completed attempts.
+
+## A. Scam Detection — proposed challenge mapping
+
+Use a first-pass rule of **3 distinct mapped challenges answered correctly** for each achievement, unless the user approves a different threshold. Distinct challenge IDs count once even if replayed. This is a proposal, not a previously approved XP/threshold decision.
+
+| Achievement | Proposed challenge slugs | Rationale / review note |
+|---|---|---|
+| Scam Slayer | `mission01-familiar-profile`, `friendly-stranger-second-v1`, `friendly-stranger-third-v1`, `mission02-reward-deadline`, `urgency-second-v1`, `mission02-grant-deadline`, `urgency-third-v1` | Broad scam detection across familiar-contact, urgency and grant scams. Confirm all mapped challenge answer keys represent scam identification. |
+| Phish Finder | `mission03-delivery-fee-link`, `phishing-second-v1`, `phishing-third-v1`, `mission03-grant-registration-link`, `mission04-account-verification-notice` | Phishing, delivery-fee and account-verification lures. `mission04-account-verification-notice` is in the bank mission; ensure it is a phishing decision, not merely mission completion. |
+| Impersonator Exposed | `m04-impersonation-cloned-profile`, `m04-impersonation-community-leader`, `m04-impersonation-fake-relative`, `m04-impersonation-manager-request`, `m04-impersonation-perfect-copy`, `m04-verification-profile-check` | Focused on false identity, cloned profiles and impersonation. |
+| Bait Breaker | `m03-investment-guaranteed`, `m03-investment-celebrity`, `m03-investment-dashboard`, `m03-investment-recruitment`, `mission02-grant-deadline`, `mission03-grant-registration-link` | Deceptive offers, guaranteed returns, fake recruitment and grant bait. Confirm each mapped scenario includes a deceptive bait element. |
+| Link Detective | `mission03-delivery-fee-link`, `mission03-grant-registration-link`, `mission03-bank-alert-link`, `m03-payment-link-support`, `m03-payment-link-amount`, `m03-payment-link-qr`, `m06-qr-sticker` | Suspicious links, domain/link lures and QR redirection. QR-payment scenarios may be better classified under payment verification; inspect content before final inclusion. |
+| Spoof Spotter | `mission04-bank-whatsapp-account`, `mission04-bank-support-agent`, `m04-verification-bank-update`, `mission04-ussd-security-alert`, `m04-impersonation-perfect-copy`, `m04-impersonation-cloned-profile` | Fake bank channels, spoofed support and copied identities. Overlaps with impersonation by design; avoid counting a challenge toward this achievement unless its core learning objective is spoofing. |
+| Red Flag Hunter | `mission02-reward-deadline`, `urgency-second-v1`, `mission02-grant-deadline`, `urgency-third-v1`, `m03-investment-guaranteed`, `m03-payment-overpayment`, `m03-money-third-party-account` | Urgency, guaranteed returns, overpayment and third-party account warning signs. Validate that each scenario explicitly teaches red-flag recognition. |
+
+## Cross-category candidate mapping
+
+These candidates were found in the active challenge catalogue and can support the remaining specialist categories after the Scam Detection mapping is reviewed.
+
+| Achievement | Candidate challenge slugs | Review note |
+|---|---|---|
+| Fraud Fighter | `m03-payment-fake-alert`, `m03-payment-screenshot`, `m03-pos-fake-reversal`, `m03-pos-transfer-mismatch`, `m03-payment-wrong-recipient`, `m03-payment-overpayment` | Broad financial-fraud prevention; agree whether a general threshold or mission completion is intended. |
+| Payment Protector | `m03-payment-screenshot`, `m03-payment-fake-alert`, `m03-payment-link-amount`, `m03-payment-link-qr`, `m03-payment-wrong-recipient`, `m03-pos-transfer-mismatch`, `m03-pos-fake-reversal` | Payment proof, destination, amount and POS verification. |
+| OTP Guardian | `mission05-bank-otp-call`, `mission05-login-code-request`, `mission05-whatsapp-registration-code`, `otp-second-v1`, `otp-third-v1`, `m03-code-screen-share` | Existing production achievement already uses the `the-missing-otp` mission; preserve its row and 100 XP pending trigger validation. |
+| Money Shield | `m03-money-emergency-transfer`, `m03-money-third-party-account`, `m03-investment-guaranteed`, `m03-investment-celebrity`, `m03-investment-recruitment`, `m03-payment-overpayment` | Broad financial-loss prevention. |
+| Wallet Watcher | `m07-browser-wallet`, `m07-compromise`, `m07-new-device`, `m07-wallet-password`, `m07-address-check`, `m07-explorer`, `m07-network-mismatch`, `m07-fake-rpc` | Wallet, address and network verification. |
+| Impersonation Exposer | `m04-impersonation-cloned-profile`, `m04-impersonation-community-leader`, `m04-impersonation-fake-relative`, `m04-impersonation-manager-request`, `m04-impersonation-perfect-copy`, `mission04-bank-whatsapp-account` | Similar to Impersonator Exposed. The two achievement names overlap semantically; confirm whether both should remain separate and how their challenge sets differ. |
+| Scam Interceptor | `m03-money-safe-account`, `m03-payment-link-support`, `m07-fake-support`, `m08-second-scam`, `mission04-bank-support-agent` | Fake support / intervention scenarios; confirm that the mapped action actually prevents a scam before loss. |
+| Account Fortress | `m02-02-password-manager`, `m02-05-breach-notice`, `m05-lock-backup`, `m05-lock-checkup`, `m08-security-email` | General account-hardening decisions. |
+| Password Pro | `m02-01-reused-password`, `gauntlet-access-password-v1`, `m02-02-password-manager`, `m08-new-credential` | Password reuse, manager and safer credential choices. |
+| MFA Master | `m03-code-authenticator`, `m03-code-push`, `m08-mfa-reset`, `gauntlet-access-approval-v1`, `m06-qr-login` | MFA setup, approval fatigue and unsafe reset prompts. |
+| Recovery Hero | `m02-04-recovery-email`, `m04-verification-recovery-alert`, `m05-lock-backup`, `m08-recovery-channel` | Account recovery; distinguish legitimate recovery from recovery scams. |
+| Session Sentinel | `m02-03-login-alert`, `m04-session-force-signout`, `m04-session-security-alert`, `m04-session-unknown-device`, `m08-session-reset`, `m08-session-review` | Suspicious sessions and unknown devices. |
+| Privacy Protector | `privacy-reset-account-cleanup-v1`, `m06-sensitive-action`, `m04-session-public-computer`, `m06-shared-exit` | Privacy settings, shared devices and sensitive actions. |
+| Access Defender | `m08-login`, `m08-security-email`, `m04-session-unknown-device`, `m04-session-security-alert`, `m08-session-reset` | Account takeover and unauthorised access. |
+| Credential Guardian | `m02-01-reused-password`, `m02-05-breach-notice`, `m08-new-credential`, `m03-code-screen-share`, `mission05-login-code-request` | Credential exposure, reuse and secret-code theft. |
+
+## Completion achievements still need explicit definitions
+
+- **Challenge Regular:** 10 distinct eligible completed challenge IDs; decide whether incorrect completed attempts count (recommended yes for participation).
+- **Steady Learner:** 25 distinct eligible completed challenge IDs; same eligibility rule as Challenge Regular.
+- **3-Day Defender / 7-Day Defender:** use a single timezone and calendar-day definition, and test gaps, retries and concurrent submissions. Existing 7-Day Defender record has 200 XP and should be reused.
+- **Season Conqueror:** use the authoritative Season 1/campaign completion source. Existing campaign completion record has 500 XP and three earned users; preserve the row ID and earned links if renaming.
+- **Master of Deception / Scam Survivor / Deception Destroyer:** exact advanced mission IDs and sequence still require explicit approval; do not infer from difficulty labels alone.
+
+## Trigger implementation requirements
+
+1. Store stable challenge slugs or IDs in the badge requirement JSON, not fuzzy title matching.
+2. For specialist achievements, count only distinct mapped challenge IDs with completed **correct** attempts.
+3. Define a threshold per achievement; do not grant all achievements after one correct mapped answer unless explicitly intended.
+4. Avoid unintended overlap: a challenge may support multiple achievements only when it genuinely assesses both skills.
+5. Keep XP rewards unchanged for existing records; new XP values remain unapproved and must not be invented.
+6. Test first award, retry, wrong answer, duplicate submission, concurrent submissions, missing stats row, inactive challenge, and failed award RPC recovery.
+7. Do not apply migrations to production until the mapping and XP table are reviewed and the user explicitly approves release.
