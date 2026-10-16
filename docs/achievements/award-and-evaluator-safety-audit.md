@@ -93,3 +93,18 @@ The 20 thresholds in `lib/game-levels.ts` are:
 `0, 500, 1200, 2000, 3000, 4500, 6500, 10000, 14000, 19000, 25000, 32000, 40000, 50000, 62000, 76000, 92000, 110000, 132000, 160000`.
 
 A static comparison of the two CASE expressions in `award_challenge_badge_once` found the same upper-bound thresholds in descending order, and the initial-insert path now includes Level 8 through Level 20. This is a source-level comparison only; boundary and database execution tests remain outstanding.
+
+
+## Follow-up read-only database inspection (2026-10-16)
+
+The production database was queried read-only for the challenge submission RPCs and their helper functions.
+
+- `public.finalize_challenge_submission(...)` exists in production and returns JSONB. Its body changes a started attempt to completed, records the answer, awards correct-answer XP/daily bonus, and delegates stats updates to `public.apply_challenge_stats_delta(...)`. The attempt update is guarded by attempt ID, user ID, challenge ID, and `status = 'started'`, which prevents a second finalization of the same attempt.
+- `public.apply_challenge_stats_delta(...)` exists in production, but its currently inspected function body calculates stored levels only through level 7 (6,500 XP).
+- The development migration `20261015090000_expand_challenge_levels_to_20.sql` adds `challenge_level_for_xp` plus a trigger that synchronizes `challenge_user_stats.level` from total XP through level 20. This is an important migration dependency: the development migration must be applied before release if the 20-level progression is expected to remain consistent for normal challenge XP as well as badge XP.
+- Repository-wide tree/search did not find a migration defining `finalize_challenge_submission` or `apply_challenge_stats_delta`. They are present in production, but their source migration is not currently represented in the inspected development migration files. Before release, locate their original migration/source of truth or explicitly document that they are pre-existing managed database functions. Do not recreate them from a partial production definition without a reviewed migration.
+- No production writes were performed. No migrations or automated tests were run.
+
+### Additional release check
+
+In a disposable database, apply the migration chain in order and verify: (1) the trigger upgrades levels consistently at every threshold through level 20; (2) challenge finalization updates XP and stats exactly once; and (3) badge awards do not alter challenge attempt counters or activity timestamps. The trigger and badge RPC both touch the stored level, so test them together rather than in isolation.
