@@ -77,3 +77,10 @@ A read-only inspection of the live challenge catalogue checked scenario text, fo
 2. Four older records (`friendly-stranger-second-v1`, `friendly-stranger-third-v1`, `phishing-second-v1`, `phishing-third-v1`, `urgency-second-v1`, `urgency-third-v1`) reuse generic choices and explanations across different scenarios. Keep them as provisional/low-priority candidates until content quality is improved; do not count them as uniquely strong evidence of skill merely because their indexes are populated.
 3. Some previously proposed slugs were not included in this validation result or could not be confirmed from the returned rows. They remain unverified and must not be treated as approved mappings.
 4. No database rows were changed. This document remains a draft; thresholds, XP rewards and final overlap rules remain unapproved.
+
+
+## Production slug-existence check (read-only, 2026-10-16)
+
+A read-only query against the production `challenge_definitions` table checked every slug currently used by the 16 explicit specialist sets in migration `20261015170000_expand_achievements_to_30.sql`. **All mapped slugs returned at least one definition and an active definition; the query returned no missing/inactive rows.** This verifies catalogue presence only; it does not validate scenario suitability, answer-key correctness, duplicate slugs, or the draft threshold.
+
+Important alignment issue: the seed migration's generic display names and requirements still do not fully match the agreed 30-name catalogue. The later display-name reconciliation is provisional and can re-label old earned badges without changing their historical meaning. Do not run the migration chain until the 30 canonical names, requirement semantics, XP rewards, and legacy-history treatment are reconciled and approved.
