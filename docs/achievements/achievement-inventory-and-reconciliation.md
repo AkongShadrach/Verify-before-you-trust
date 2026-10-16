@@ -118,3 +118,20 @@ The migration has therefore been revised on `game-development`:
 - Other legacy names and slugs are preserved for now.
 - The canonical 30-name catalogue is **not yet fully reconciled**. Do not run the migration chain or release the 30-achievement set until the legacy badge strategy and the remaining names/requirements are reviewed.
 - No database migration was executed and no production data was changed.
+
+
+## Canonical target vs current seed — reconciliation blocker (2026-10-16)
+
+The current expansion seed does **not** implement the canonical 30 names/slugs in the target table above. It inserts 22 provisional records such as `scam-pattern-reader`, `phishing-proof`, `payment-sentinel`, and `account-locksmith`; the later reconciliation migration deliberately no longer renames these to canonical names because that would re-purpose historical records. As a result, the current migration chain must not be considered a completed 30-achievement implementation.
+
+### Safe reconciliation approach proposed for review
+
+1. Keep the eight original badge records and their earned rows intact as legacy history; do not change their meanings to specialist achievements.
+2. Create canonical records for all 30 agreed names with the stable slugs in the target table, using explicit and reviewed requirements.
+3. After the canonical records are ready, mark superseded legacy/provisional definitions inactive rather than deleting them. Preserve their UUIDs and earned links so historical awards remain auditable. Confirm how inactive earned badges should appear in the profile UI before rollout.
+4. Do not silently carry over XP values from provisional seeds. Preserve existing earned rewards and decide XP for newly created canonical records before applying any migration.
+5. Test migration order, duplicate names/slugs, exact active count (30), evaluator compatibility, existing earned rows, and profile rendering in a disposable database.
+
+### Current status
+
+This is a proposed plan, not approval to deactivate records or set XP values. No migration has been run. The next implementation should first add a non-destructive preflight SQL/report that lists each current badge (ID, slug, name, active state, requirement, XP, earned count) against the 30 canonical targets, so the exact migration can be reviewed before execution.
