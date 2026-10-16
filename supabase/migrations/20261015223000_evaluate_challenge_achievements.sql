@@ -20,7 +20,7 @@ declare
   v_total_completed integer := 0;
   v_correct_challenges integer := 0;
   v_mission_count integer := 0;
-  v_max_streak integer := 0;
+  v_current_streak integer := 0;
   v_count integer := 0;
   v_campaign_id uuid;
   v_campaign_complete boolean;
@@ -47,17 +47,15 @@ begin
   from public.challenge_mission_progress mp
   where mp.user_id = p_user_id and mp.status = 'completed';
 
-  -- Canonical UTC calendar-day streak, based on persisted completed attempts.
-  with active_days as (
-    select distinct (a.completed_at at time zone 'UTC')::date as day
-    from public.challenge_attempts a
-    where a.user_id = p_user_id and a.status = 'completed' and a.completed_at is not null
-  ), groups as (
-    select day, day - (row_number() over (order by day))::integer as grp
-    from active_days
-  )
-  select coalesce(max(n), 0)::integer into v_max_streak
-  from (select count(*)::integer as n from groups group by grp) streaks;
+  -- Use the persisted streak maintained by the challenge submission flow.
+  -- This keeps evaluator decisions aligned with the route's timezone-aware streak
+  -- calculation instead of independently recalculating UTC calendar-day streaks.
+  select coalesce(s.current_streak, 0)::integer
+    into v_current_streak
+  from public.challenge_user_stats s
+  where s.user_id = p_user_id;
+
+  v_current_streak := coalesce(v_current_streak, 0);
 
   for v_badge in
     select b.id, b.name, b.requirement
@@ -111,7 +109,7 @@ begin
       end if;
 
     elsif v_requirement_type = 'streak' and v_threshold is not null then
-      if v_max_streak >= v_threshold then
+      if v_current_streak >= v_threshold then
         v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
       end if;
 
