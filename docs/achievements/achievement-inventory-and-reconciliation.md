@@ -97,3 +97,13 @@ The seed migration plus display-name reconciliation migration were compared as o
 Do not apply the current seed/reconciliation migrations. First revise the migration set so all 30 active display names match the agreed list exactly, with unique slugs and no duplicate display names; preserve existing row IDs, earned records, and XP for any reused legacy rows; and replace generic category/mission-count requirements with the explicit challenge/mission mappings needed for each achievement. The migration must not silently re-purpose a legacy earned badge if its historical unlock no longer supports the new description. Keep all changes on `game-development` until a complete catalogue diff and disposable-database test pass are reviewed.
 
 This audit is based on source-level comparison only. No migration was executed and no production data was changed.
+
+
+## Name/category reconciliation migration update (2026-10-16)
+
+A development-only reconciliation migration was revised to assign the 30 agreed display names across the existing eight rows plus the 22 seeded definitions, preserving existing row IDs and earned-badge links. The migration also sets canonical slugs for six reused legacy rows and assigns the five agreed categories.
+
+- Commit: `a820032b1362716e186e1a7a827c0654a5336a7d`
+- File: `supabase/migrations/20261015200000_reconcile_achievement_display_names.sql`
+
+**Important limitation:** this is a source edit, not an approved production migration. The legacy row-to-name assignments are provisional and require review because a renamed row's historical earned record may not prove the new specialist skill. This edit does not yet fix the achievement trigger requirements or approve any new XP values. The current seed/evaluator combination still uses generic topic/category/mission-count requirements for some achievements; exact challenge-set matching, streak consistency, duplicate-name validation after applying the full migration chain, and disposable-database tests remain release blockers. No migrations were executed and no production data was changed.
