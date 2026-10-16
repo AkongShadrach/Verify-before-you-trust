@@ -1,0 +1,76 @@
+# Achievement Award and Evaluator Safety Audit
+
+**Branch:** `game-development`  
+**Status:** Static/read-only code review; not a test report.  
+**Production:** No database writes or migrations performed.
+
+## Reviewed files
+
+- `app/api/challenges/[challengeId]/route.ts`
+- `supabase/migrations/20261015220000_award_challenge_badge_once.sql`
+- `supabase/migrations/20261015223000_evaluate_challenge_achievements.sql`
+- `lib/game-levels.ts`
+
+## Positive safeguards observed
+
+1. Challenge finalization is delegated to `finalize_challenge_submission`, intended to persist the attempt, daily bonus claim and stats in one transaction.
+2. The route rejects an attempt that is already completed and validates selected answer indexes against the option count.
+3. Badge awards use a unique `(user_id, badge_id)` conflict target; the badge-award RPC applies XP only when it inserted a new earned-badge row.
+4. The badge-award RPC is restricted to `service_role` and sets `search_path = public`.
+5. The route re-reads persisted XP after mission and badge awards before returning the displayed player level.
+6. The award migration's initial-stat insert and update paths now use all 20 thresholds defined in `lib/game-levels.ts`.
+
+## Risks and gaps that block release
+
+### 1. No automated validation yet
+The migrations have not been applied to a disposable test database, and no Postgres integration tests or gameplay tests have been run. Static review cannot establish that the SQL compiles against the actual schema or that concurrency behavior is correct.
+
+### 2. Challenge submission and badge awards are separate transactions
+The challenge finalization RPC commits before the route awards badges. If an award RPC fails, the API can return an error after the challenge has already been persisted. The route includes recovery paths on subsequent submissions, but recovery is not immediate if the player stops playing. Consider a durable pending-award/outbox design or a safe retry mechanism before release.
+
+### 3. The award RPC's idempotency depends on the database constraint
+The award function relies on a unique constraint/index for `challenge_user_badges(user_id, badge_id)`. Verify that exact constraint exists in the target schema and test two concurrent award requests. Do not assume the migration's conflict target will work until schema-checked.
+
+### 4. Existing earned rows do not reconcile historical XP
+If an earned-badge row already exists, the award RPC returns `false` without adding XP. This prevents duplicate payment, but it also means it cannot repair a historical case where the badge row exists and its XP was never applied. Any historical repair needs a separate audited reconciliation process; do not make the award RPC pay existing rows again.
+
+### 5. Specialist achievements are not implemented by the generic evaluator
+The evaluator supports only `challenge_count`, `streak`, `mission_slug`, and `campaign_slug`. It does not yet evaluate mapped challenge IDs, correct-answer thresholds, challenge difficulty, or ordered mission sequences. The 22 specialist achievements must not be seeded with unsupported requirement types and assumed to work.
+
+### 6. Streak eligibility semantics need explicit approval and tests
+The route counts completed attempts (including wrong answers) as activity days, using a client-supplied timezone with UTC fallback. This can be valid for a participation streak, but it must be an explicit product rule. Test timezone changes, invalid timezones, attempts around midnight, missed days, duplicate submissions and concurrent submissions. Ensure badge evaluator and displayed streak use the same definition.
+
+### 7. Evaluator correctness and idempotency
+The generic evaluator calls the award RPC inside a loop. It should be tested with no stats row, inactive badges, malformed/unknown requirement types, repeated invocation, and simultaneous invocations. Unknown requirement types currently do not award, which is safer than guessing but can silently leave a badge unreachable.
+
+### 8. XP/level invariants
+Badge XP updates total XP and level but intentionally does not update challenge-attempt counters, accuracy, streaks or `last_challenge_at`. Test that the UI and all downstream systems expect those semantics. Verify the level at each threshold and one XP below/at/above each threshold against `getGameLevel`.
+
+## Required disposable-database test matrix
+
+- First badge award with no stats row.
+- First badge award with an existing stats row at each level boundary.
+- Repeat award for the same user/badge.
+- Two concurrent awards for the same user/badge.
+- Two different badge awards concurrently for one user.
+- Badge inactive or nonexistent.
+- Existing earned row with deliberately mismatched stats XP (verify no silent double payment).
+- First challenge correct; first challenge incorrect; retry correct after wrong.
+- Duplicate submission of one attempt.
+- Concurrent submissions of two attempts for the same challenge.
+- Mission completion reward and badge retry after a simulated failure between steps.
+- Campaign completion with inactive missions, no missions, incomplete missions and all missions completed.
+- Participation count with repeated challenge retries and wrong answers.
+- Streak across timezone midnight, daylight-saving transitions, invalid timezone, one missed day, and duplicate attempts on a day.
+- Unknown/malformed requirement JSON.
+- All 20 XP level thresholds.
+
+## Release gates
+
+1. Run the migrations against a disposable Supabase/Postgres environment with the actual schema.
+2. Add automated SQL tests for award uniqueness, XP consistency, evaluator behavior and level boundaries.
+3. Test the challenge route end-to-end, including simulated RPC failure and retry recovery.
+4. Complete the 30-item definition reconciliation and specialist mappings.
+5. Review and approve the final migration set before any production execution or merge.
+
+No production data has been changed by this audit.
