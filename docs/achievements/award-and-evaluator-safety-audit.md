@@ -125,3 +125,13 @@ Static comparison of the achievement migrations found release-blocking issues:
 5. **The 3-day streak uses two definitions.** The earlier evaluator calculates a maximum UTC consecutive-day streak from completed attempts; the route also awards the three-day achievement using the player's selected timezone and a current-streak value. These may disagree around midnight/timezone changes. Define one canonical rule and test it.
 
 No migrations were applied, no data was changed, and no automated tests were run. These are static findings from reading the migration files.
+
+
+## Evaluator consolidation update (2026-10-16)
+
+Updated `supabase/migrations/20261015223000_evaluate_challenge_achievements.sql` on `game-development` to restore support for the specialist requirement types previously present in the earlier evaluator, while retaining generic `mission_slug` and `campaign_slug` requirements. Added support for `correct_challenges`, `mission_count`, `campaign_completion`, `category_correct_count`, and `topic_correct_count`; the specialist counts use distinct challenge IDs with completed correct attempts.
+
+- Commit: `93b9a9bec02609dc818fbebfeb1efc0ea9a595e3`
+- This is a code/migration-file edit only. It has not been applied to any database.
+- Static text inspection confirms the migration contains the specialist requirement branches, but SQL compilation and runtime behavior have not been tested.
+- Remaining blockers: validate exact taxonomy slugs against the live catalogue; replace broad regex category matching with explicit approved mappings; reconcile the final 30 names and requirements; unify UTC vs player-timezone streak semantics; test in a disposable database before release.
