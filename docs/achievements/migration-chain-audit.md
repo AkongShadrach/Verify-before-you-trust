@@ -65,3 +65,15 @@ The profile page on this branch has a separate “LEGACY ACHIEVEMENTS” section
 - No production write or XP change.
 - No merge to `main`.
 - No automated build, SQL integration test, or gameplay test run.
+
+
+### 7. The achievement evaluator is also defined twice
+
+- `20261015180000_evaluate_challenge_achievements.sql` defines `evaluate_challenge_achievements(uuid, timestamptz)`.
+- `20261015223000_evaluate_challenge_achievements.sql` defines the same signature again and is the later consolidated version.
+
+The earlier definition calculates streaks independently in UTC and contains a generic `campaign_completion` branch that counts completed active campaigns. The later definition uses the persisted streak and deliberately fails closed for generic `campaign_completion`. In a fresh ordered migration run, the later function replaces the earlier one; only that final definition should be treated as authoritative. The earlier migration remains in history for now, so verify the complete ordered result and do not deploy only a subset of these migrations.
+
+### 8. One legacy campaign-name migration is an intermediate rename
+
+`20261015120000_distinguish_achievement_names_from_levels.sql` first renames the campaign badge to `Deception Campaign Finisher`; the later campaign-name migrations rename that same row to `Season Conqueror`. This intermediate value is not the intended final display name. It is harmless only if the complete migration sequence runs in order; a partial deployment could leave the unintended label. Confirm deployment history before consolidating or rewriting migration files.
