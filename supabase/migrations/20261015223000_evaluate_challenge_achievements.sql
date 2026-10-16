@@ -17,6 +17,7 @@ declare
   v_requirement_value text;
   v_threshold integer;
   v_progress bigint;
+  v_total_completed integer := 0;
   v_correct_challenges integer := 0;
   v_mission_count integer := 0;
   v_max_streak integer := 0;
@@ -32,7 +33,7 @@ begin
 
   -- Snapshot distinct challenge and mission progress once per evaluation.
   select count(distinct a.challenge_id)::integer
-    into v_progress
+    into v_total_completed
   from public.challenge_attempts a
   where a.user_id = p_user_id and a.status = 'completed';
 
@@ -82,7 +83,7 @@ begin
 
     if v_requirement_type = 'challenge_count' and v_threshold is not null then
       -- Count distinct challenges with completed attempts, not repeated retries.
-      if v_progress >= v_threshold then
+      if v_total_completed >= v_threshold then
         v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
       end if;
 
