@@ -53,6 +53,19 @@ begin
     greatest(0, coalesce(v_badge_xp, 0)),
     0, 0, 0, 0, 0,
     case
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 160000 then 20
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 132000 then 19
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 110000 then 18
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 92000 then 17
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 76000 then 16
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 62000 then 15
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 50000 then 14
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 40000 then 13
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 32000 then 12
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 25000 then 11
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 19000 then 10
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 14000 then 9
+      when greatest(0, coalesce(v_badge_xp, 0)) >= 10000 then 8
       when greatest(0, coalesce(v_badge_xp, 0)) >= 6500 then 7
       when greatest(0, coalesce(v_badge_xp, 0)) >= 4500 then 6
       when greatest(0, coalesce(v_badge_xp, 0)) >= 3000 then 5
