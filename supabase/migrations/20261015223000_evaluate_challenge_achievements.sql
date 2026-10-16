@@ -118,26 +118,12 @@ begin
         v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
       end if;
 
-    elsif v_requirement_type = 'campaign_completion' and v_threshold is not null then
-      select count(*)::integer into v_count
-      from public.challenge_campaigns c
-      where c.active = true
-        and exists (
-          select 1 from public.challenge_missions m
-          where m.campaign_id = c.id and m.active = true
-        )
-        and not exists (
-          select 1 from public.challenge_missions m
-          where m.campaign_id = c.id and m.active = true
-            and not exists (
-              select 1 from public.challenge_mission_progress mp
-              where mp.user_id = p_user_id and mp.mission_id = m.id and mp.status = 'completed'
-            )
-        );
-
-      if v_count >= v_threshold then
-        v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
-      end if;
+    elsif v_requirement_type = 'campaign_completion' then
+      -- Fail closed: a numeric count does not identify which campaign must be
+      -- completed. Use the explicit campaign_slug requirement for a named
+      -- campaign, or add a reviewed campaign-set requirement before enabling
+      -- multi-campaign achievements. Do not award from this ambiguous rule.
+      null;
 
     elsif v_requirement_type = 'category_correct_count' and v_threshold is not null then
       select count(distinct a.challenge_id)::integer into v_count
