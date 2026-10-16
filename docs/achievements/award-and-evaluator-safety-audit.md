@@ -156,3 +156,12 @@ The review also found a concrete evaluator bug: the function stored the user's c
 - Fix commit: `a754a28c5ffe893d916fe6d41972a5ce28d81e10`
 - This is a migration-file change on `game-development` only.
 - No database writes or migration execution occurred. SQL compilation and runtime tests remain outstanding.
+
+
+## Explicit challenge-set requirement support (2026-10-16)
+
+Added a new evaluator requirement type, `challenge_slugs_correct_count`, to `20261015223000_evaluate_challenge_achievements.sql`. It reads an explicit JSON array named `challenge_slugs`, counts distinct mapped challenge IDs with completed correct attempts, and compares that count to the configured `value` threshold. Replaying the same challenge does not increase the count.
+
+- Commit: `3c3f0b59e54a9b92d67f3a609bf63657b739c0cc`
+- This change adds evaluator capability only; existing seed definitions have not yet been converted to the new requirement type.
+- SQL compilation/runtime, malformed JSON behavior and award idempotency remain untested. A complete migration-chain test is still required.
