@@ -107,3 +107,14 @@ A development-only reconciliation migration was revised to assign the 30 agreed 
 - File: `supabase/migrations/20261015200000_reconcile_achievement_display_names.sql`
 
 **Important limitation:** this is a source edit, not an approved production migration. The legacy row-to-name assignments are provisional and require review because a renamed row's historical earned record may not prove the new specialist skill. This edit does not yet fix the achievement trigger requirements or approve any new XP values. The current seed/evaluator combination still uses generic topic/category/mission-count requirements for some achievements; exact challenge-set matching, streak consistency, duplicate-name validation after applying the full migration chain, and disposable-database tests remain release blockers. No migrations were executed and no production data was changed.
+
+
+## Safety decision — legacy earned-history preservation (2026-10-16)
+
+The previous draft of `20261015200000_reconcile_achievement_display_names.sql` reassigned several existing badge rows to new achievement meanings (for example, changing a first-verification unlock into Scam Slayer). Although the UUID and earned-user link remained unchanged, the old unlock condition did not prove the new specialist skill. That could misrepresent achievements already earned.
+
+The migration has therefore been revised on `game-development`:
+- Only the existing Campaign 01 completion badge is renamed to **Season Conqueror**, because its existing `campaign_slug = the-art-of-deception` requirement matches the intended meaning.
+- Other legacy names and slugs are preserved for now.
+- The canonical 30-name catalogue is **not yet fully reconciled**. Do not run the migration chain or release the 30-achievement set until the legacy badge strategy and the remaining names/requirements are reviewed.
+- No database migration was executed and no production data was changed.
