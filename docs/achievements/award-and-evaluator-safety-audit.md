@@ -135,3 +135,24 @@ Updated `supabase/migrations/20261015223000_evaluate_challenge_achievements.sql`
 - This is a code/migration-file edit only. It has not been applied to any database.
 - Static text inspection confirms the migration contains the specialist requirement branches, but SQL compilation and runtime behavior have not been tested.
 - Remaining blockers: validate exact taxonomy slugs against the live catalogue; replace broad regex category matching with explicit approved mappings; reconcile the final 30 names and requirements; unify UTC vs player-timezone streak semantics; test in a disposable database before release.
+
+
+## Taxonomy validation and evaluator count bug (2026-10-16)
+
+A read-only query of production `security_areas` and `security_topics` confirmed the following exact slugs used by the current taxonomy:
+
+- Scam area: `scam-phishing-social-engineering`
+- Account area: `account-security`
+- Payment area: `financial-payment-security`
+- Device area: `device-mobile-security`
+- Privacy area: `privacy-personal-data`
+- Crypto area: `crypto-digital-asset-security`
+- Relevant topic slugs include `phishing`, `crypto-phishing`, `social-engineering`, `urgency-pressure`, `fake-support`, `payment-verification`, `transfer-safety`, `pos-safety`, `banking-scams`, `payment-evidence`, `marketplace-payments`, `payment-fraud`, `supplier-vendor-payment-verification`, `payment-controls`, `invoice-supplier-fraud`, `impersonation`, `identity-verification`, `sensitive-identity-requests`, `evidence-preservation`, `reporting-escalation`, `first-response`, `account-recovery`, `account-data-recovery`, `backups-data-recovery`, `recovery-phrases-private-keys`, `password-credential-security`, `mfa-authentication`, `otp-authentication-secrets`, and `business-mfa`.
+
+This confirms the aliases in the evaluator's topic CASE are present in the current taxonomy. It does **not** establish that every challenge is correctly assigned to those topics, nor that the broad regex used for category-level achievements is sufficiently precise. Category matching still needs to be replaced with approved, explicit mapping rules and tested against actual challenge assignments.
+
+The review also found a concrete evaluator bug: the function stored the user's completed-challenge count in `v_progress`, then reset `v_progress` to zero at the start of each badge loop. That made `challenge_count` achievements unreachable. The evaluator now stores the snapshot in a dedicated `v_total_completed` variable and uses that value for `challenge_count`.
+
+- Fix commit: `a754a28c5ffe893d916fe6d41972a5ce28d81e10`
+- This is a migration-file change on `game-development` only.
+- No database writes or migration execution occurred. SQL compilation and runtime tests remain outstanding.
