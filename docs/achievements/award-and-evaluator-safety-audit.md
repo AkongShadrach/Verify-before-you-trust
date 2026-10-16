@@ -74,3 +74,22 @@ Badge XP updates total XP and level but intentionally does not update challenge-
 5. Review and approve the final migration set before any production execution or merge.
 
 No production data has been changed by this audit.
+
+
+## Production schema check (read-only, 2026-10-16)
+
+A fresh read-only inspection of production constraints confirmed:
+
+- `challenge_user_badges` has primary key `(user_id, badge_id)`. This supports the award function's idempotency conflict target and enforces one earned row per user/badge.
+- `challenge_user_stats` has primary key `(user_id)`, so the award function's stats upsert conflict target is supported.
+- `challenge_badges.slug` is unique.
+- `challenge_mission_progress` has primary key `(user_id, mission_id)`.
+
+These confirm the relevant conflict targets against the current production schema, but do not substitute for testing the new RPCs against the exact schema on a disposable database.
+
+## Static level-threshold parity check
+
+The 20 thresholds in `lib/game-levels.ts` are:
+`0, 500, 1200, 2000, 3000, 4500, 6500, 10000, 14000, 19000, 25000, 32000, 40000, 50000, 62000, 76000, 92000, 110000, 132000, 160000`.
+
+A static comparison of the two CASE expressions in `award_challenge_badge_once` found the same upper-bound thresholds in descending order, and the initial-insert path now includes Level 8 through Level 20. This is a source-level comparison only; boundary and database execution tests remain outstanding.
