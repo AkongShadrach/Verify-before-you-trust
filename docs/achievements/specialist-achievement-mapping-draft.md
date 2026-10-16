@@ -57,3 +57,23 @@ These candidates were found in the active challenge catalogue and can support th
 5. Keep XP rewards unchanged for existing records; new XP values remain unapproved and must not be invented.
 6. Test first award, retry, wrong answer, duplicate submission, concurrent submissions, missing stats row, inactive challenge, and failed award RPC recovery.
 7. Do not apply migrations to production until the mapping and XP table are reviewed and the user explicitly approves release.
+
+
+## Answer-key and learning-objective validation pass (read-only)
+
+A read-only inspection of the live challenge catalogue checked scenario text, four-option answer sets, configured correct-choice indexes and explanations for the initial Scam Detection mapping.
+
+### Confirmed suitable on content reviewed
+- **Scam Slayer:** `mission01-familiar-profile`, `friendly-stranger-second-v1`, `friendly-stranger-third-v1`, `mission02-reward-deadline`, `mission02-grant-deadline`, and `urgency-second-v1` / `urgency-third-v1` all describe a recognizable scam or pressure pattern and a safe verification response. However, the two older friendly-stranger records and two older urgency records reuse generic option wording and a generic explanation; they are valid catalogue rows but weaker learning items. Prefer the more specific mission records when a mapping threshold allows.
+- **Phish Finder:** `mission03-delivery-fee-link`, `mission03-grant-registration-link`, `mission03-bank-alert-link`, `mission04-account-verification-notice`, `phishing-second-v1`, and `phishing-third-v1` have phishing-style scenarios and a configured answer key. The two older `phishing-*-v1` records reuse generic choices/explanations; treat them as lower-quality candidates until improved.
+- **Impersonator Exposed:** the reviewed cloned-profile, community-leader, fake-relative, manager-request and perfect-copy scenarios have explicit identity-verification decisions and scenario-specific explanations. `m04-verification-profile-check` also fits organization impersonation, but is less directly about a cloned identity.
+- **Bait Breaker:** `m03-investment-guaranteed`, `m03-investment-celebrity`, `m03-investment-dashboard`, and `m03-investment-recruitment` are strong, scenario-specific candidates about deceptive investment offers. The grant-deadline scenarios fit offer bait, but overlap with urgency and phishing; use only if the achievement's intended breadth explicitly includes grant scams.
+- **Link Detective:** the inspected delivery-fee, bank-alert, payment-support, changed-amount, QR-code-switch and QR-sticker scenarios have configured answers, but the changed-amount and QR payment scenarios primarily test payment verification, not link inspection. Prefer `m03-payment-link-domain` (“The One-Letter Difference”) and `m03-payment-link-lookalike` (“The Lookalike Checkout”) as stronger direct link/domain-detection candidates. Keep QR cases only if the achievement intentionally covers QR destinations.
+- **Spoof Spotter:** the bank WhatsApp, bank support-agent, bank-update and USSD-alert scenarios are valid fake-channel / claimed-identity checks. The cloned-profile and perfect-copy challenges overlap more directly with Impersonator Exposed; avoid relying on them for Spoof Spotter when distinct bank-channel examples can meet the threshold.
+- **Red Flag Hunter:** the reward deadline, grant deadline, guaranteed return, overpayment and third-party-account scenarios all contain explicit pressure or financial-risk indicators. The grant and reward scenarios overlap with Scam Slayer and Bait Breaker, so the final mapping should minimize unnecessary overlap.
+
+### Important limitations
+1. The query confirmed configured answer indexes and the displayed option content for reviewed rows; it did not execute the game's answer-scoring code or test every answer index against gameplay. This is content review, not automated validation.
+2. Four older records (`friendly-stranger-second-v1`, `friendly-stranger-third-v1`, `phishing-second-v1`, `phishing-third-v1`, `urgency-second-v1`, `urgency-third-v1`) reuse generic choices and explanations across different scenarios. Keep them as provisional/low-priority candidates until content quality is improved; do not count them as uniquely strong evidence of skill merely because their indexes are populated.
+3. Some previously proposed slugs were not included in this validation result or could not be confirmed from the returned rows. They remain unverified and must not be treated as approved mappings.
+4. No database rows were changed. This document remains a draft; thresholds, XP rewards and final overlap rules remain unapproved.
