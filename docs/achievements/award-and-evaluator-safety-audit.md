@@ -108,3 +108,20 @@ The production database was queried read-only for the challenge submission RPCs 
 ### Additional release check
 
 In a disposable database, apply the migration chain in order and verify: (1) the trigger upgrades levels consistently at every threshold through level 20; (2) challenge finalization updates XP and stats exactly once; and (3) badge awards do not alter challenge attempt counters or activity timestamps. The trigger and badge RPC both touch the stored level, so test them together rather than in isolation.
+
+
+## Critical follow-up: migration-chain conflict and catalogue reconciliation (2026-10-16)
+
+Static comparison of the achievement migrations found release-blocking issues:
+
+1. **The final evaluator migration regresses specialist support.** Migration `20261015180000_evaluate_challenge_achievements.sql` supports `correct_challenges`, `topic_correct_count`, `category_correct_count`, `mission_count`, and `campaign_completion` in addition to basic progress types. The later migration `20261015223000_evaluate_challenge_achievements.sql` replaces that same function but only supports `challenge_count`, `streak`, `mission_slug`, and `campaign_slug`. Because the later migration runs last, specialist achievement requirements become unreachable. The final evaluator must merge the necessary behavior instead of overwriting it with the reduced implementation.
+
+2. **The intended achievement names do not fully match the final migration data.** The reconciliation migration renames a number of definitions to the agreed names, but several catalogue decisions remain mismatched or absent compared with the current 30-name plan. The final seed + reconciliation result must be audited as one combined catalogue, not reviewed migration-by-migration.
+
+3. **Requirement taxonomy needs validation against the actual schema.** Specialist evaluator matching depends on exact `security_topics.slug` and `security_areas.slug` values. Several aliases are hard-coded. Validate every mapped slug against active production taxonomy and ensure each achievement's description matches the challenges counted. Do not assume similar names imply matching slugs.
+
+4. **Campaign completion semantics differ between evaluator versions.** The earlier evaluator's `campaign_completion` counts campaigns completed by a player; the later generic evaluator's `campaign_slug` evaluates a specific campaign. Keep the intended Season 1 achievement tied to the exact `the-art-of-deception` campaign and ensure the final evaluator does not accidentally award it for any other campaign.
+
+5. **The 3-day streak uses two definitions.** The earlier evaluator calculates a maximum UTC consecutive-day streak from completed attempts; the route also awards the three-day achievement using the player's selected timezone and a current-streak value. These may disagree around midnight/timezone changes. Define one canonical rule and test it.
+
+No migrations were applied, no data was changed, and no automated tests were run. These are static findings from reading the migration files.
