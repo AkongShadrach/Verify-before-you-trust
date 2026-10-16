@@ -131,7 +131,10 @@ export default function SecurityProfile() {
   const readinessSources=[assessment?.score??null,practical?.score??null,stats?.accuracy_percent??null].filter((value):value is number=>value!==null);
   const readiness=readinessSources.length?Math.round(readinessSources.reduce((sum,value)=>sum+value,0)/readinessSources.length):null;
   const earnedBadgeIds=useMemo(()=>new Set(badges.map(b=>b.id)),[badges]);
-  const badgeCompletion=allBadges.length?Math.round(badges.length/allBadges.length*100):0;
+  const activeBadgeIds=useMemo(()=>new Set(allBadges.map(b=>b.id)),[allBadges]);
+  const legacyEarnedBadges=useMemo(()=>badges.filter(b=>!activeBadgeIds.has(b.id)),[badges,activeBadgeIds]);
+  const activeEarnedCount=allBadges.filter(b=>earnedBadgeIds.has(b.id)).length;
+  const badgeCompletion=allBadges.length?Math.round(activeEarnedCount/allBadges.length*100):0;
 
   if(loading)return <main className="profile-page">
       <SecurityCommandNav active="profile" /><div className="profile-loading">Loading your Security Profile...</div></main>;
@@ -248,7 +251,7 @@ export default function SecurityProfile() {
         <section className="section-block">
           <div className="section-heading">
             <div><div className="eyebrow">ACHIEVEMENTS</div><h2>Security achievements</h2></div>
-            <span className="section-count">{badges.length} / {allBadges.length} earned</span>
+            <span className="section-count">{activeEarnedCount} / {allBadges.length} earned</span>
           </div>
           <div className="achievement-progress"><span style={{width:badgeCompletion+"%"}}/></div>
           <div className="badge-grid">
@@ -261,6 +264,16 @@ export default function SecurityProfile() {
               </div>;
             })}
           </div>
+          {legacyEarnedBadges.length>0&&<div className="legacy-achievements">
+            <div className="eyebrow">LEGACY ACHIEVEMENTS</div>
+            <p>Previously earned achievements are preserved here for your history. They are not included in the current active achievement collection.</p>
+            <div className="legacy-badge-list">
+              {legacyEarnedBadges.map(b=><div className="legacy-badge-row" key={b.id}>
+                <span className="badge-icon"><IconForBadge icon={b.icon}/></span>
+                <div><strong>{b.name}</strong><small>{b.description}</small><em>Earned {b.earned_at?formatDate(b.earned_at):"date unavailable"}</em></div>
+              </div>)}
+            </div>
+          </div>}
         </section>
 
         <section className="record-card">
@@ -276,6 +289,16 @@ export default function SecurityProfile() {
       </section>
 
       <style>{`
+        .legacy-achievements{margin-top:1.25rem;padding:1rem;border:1px solid rgba(125,211,238,.22);border-radius:1rem;background:rgba(2,24,39,.42)}
+        .legacy-achievements>.eyebrow{color:#f4bd25;font-size:.72rem;font-weight:900;letter-spacing:.12em}
+        .legacy-achievements>p{margin:.45rem 0 1rem;color:#a9c1cc;font-size:.84rem;line-height:1.55}
+        .legacy-badge-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.65rem}
+        .legacy-badge-row{display:flex;align-items:flex-start;gap:.75rem;padding:.8rem;border:1px solid rgba(125,211,238,.15);border-radius:.8rem;background:rgba(10,49,72,.45)}
+        .legacy-badge-row .badge-icon{display:grid;place-items:center;flex:0 0 2.5rem;width:2.5rem;height:2.5rem;border-radius:.7rem;color:#f4bd25;background:rgba(244,189,37,.09)}
+        .legacy-badge-row>div{min-width:0;display:grid;gap:.25rem}
+        .legacy-badge-row strong{color:#eaf7fc;font-size:.88rem}
+        .legacy-badge-row small{color:#a9c1cc;line-height:1.45}
+        .legacy-badge-row em{color:#f4bd25;font-size:.72rem;font-style:normal;font-weight:750}
         .profile-page{--bg:#031b2b;--glass:rgba(10,49,72,.72);--line:rgba(125,211,238,.22);--text:#f3f8fb;--muted:#a9c1cc;--gold:#f4bd25;min-height:100vh;color:var(--text);background:radial-gradient(circle at 8% 8%,rgba(22,126,165,.28),transparent 24rem),radial-gradient(circle at 92% 22%,rgba(0,255,203,.11),transparent 20rem),radial-gradient(circle at 80% 78%,rgba(87,83,210,.13),transparent 22rem),linear-gradient(145deg,#021522 0%,#04304a 48%,#031a36 100%)}
         .profile-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 82% 18%,rgba(43,206,255,.18),transparent 20rem),radial-gradient(circle at 8% 105%,rgba(0,255,193,.14),transparent 23rem),linear-gradient(135deg,#03243a 0%,#064b6b 52%,#075d75 100%);box-shadow:inset 0 -1px rgba(255,255,255,.08)}
         .profile-hero:before,.profile-hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;border:1px solid rgba(96,210,255,.1)}
