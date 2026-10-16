@@ -92,6 +92,24 @@ begin
         v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
       end if;
 
+    elsif v_requirement_type = 'challenge_slugs_correct_count' and v_threshold is not null
+      and jsonb_typeof(v_badge.requirement -> 'challenge_slugs') = 'array' then
+      -- Count distinct mapped challenge IDs answered correctly. A retry cannot
+      -- inflate progress, and challenges outside the approved slug list do not count.
+      select count(distinct a.challenge_id)::integer into v_count
+      from public.challenge_attempts a
+      join public.challenge_definitions d on d.id = a.challenge_id
+      where a.user_id = p_user_id
+        and a.status = 'completed'
+        and a.is_correct = true
+        and d.slug in (
+          select jsonb_array_elements_text(v_badge.requirement -> 'challenge_slugs')
+        );
+
+      if v_count >= v_threshold then
+        v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
+      end if;
+
     elsif v_requirement_type = 'streak' and v_threshold is not null then
       if v_max_streak >= v_threshold then
         v_awarded := public.award_challenge_badge_once(p_user_id, v_badge.id, p_earned_at);
