@@ -74,3 +74,26 @@ The target is 30 achievements total, but the existing eight do not all map clean
 - Validate consecutive-day streak behavior and timezone before enabling 3-Day Defender and 7-Day Defender.
 - Validate campaign/season completion against the authoritative active mission set.
 - Implement only on `game-development`; no production migration until reviewed, tested and explicitly approved.
+
+
+## Combined migration-chain audit (2026-10-16)
+
+The seed migration plus display-name reconciliation migration were compared as one proposed result. The seed creates 22 new slugs alongside the eight existing production rows (30 intended rows total), but the resulting display names do **not** equal the approved 30-name list. The current proposed result contains duplicate/incorrect identity assignments and several target names are absent.
+
+### Confirmed name/identity mismatches
+
+- The existing `phishing-spotter` row remains **Phishing Spotter**, while the new `phishing-proof` row becomes **Phish Finder**. This is not necessarily a duplicate display name, but it leaves a strong existing candidate unmapped and may create two near-identical phishing achievements.
+- `scam-interceptor` is renamed to **Fraud Fighter**, even though **Scam Interceptor** is a separately agreed target achievement. This loses the target name and incorrectly conflates two distinct slots.
+- `evidence-preserver` is renamed to **Transaction Tracker**, which is not in the current agreed 30-name list; **Wallet Watcher** is missing.
+- `mission-complete-three` is renamed to **Scam Survivor**, but its current requirement is only `mission_count >= 3`; this does not prove completion of the designated high-difficulty challenge sequence.
+- `mission-complete-ten` is renamed to **Deception Destroyer**, but its current requirement is only `mission_count >= 10`; this does not prove completion of the designated advanced scam-detection mission sequence.
+- `master-of-deception` uses generic `campaign_completion`, which can award for any qualifying active campaign, not specifically the designated advanced security missions.
+- `secure-by-habit` becomes **Session Sentinel**, but its requirement is a broad account-security category count of 15; it does not specifically require identifying suspicious sessions.
+- The target names **Scam Slayer**, **Impersonator Exposed**, **Link Detective**, **Spoof Spotter**, and **Wallet Watcher** are not represented by their intended distinct definitions in the current seed/reconciliation result. **Season Conqueror** is separately handled by the campaign-row migration.
+- The new definitions assign XP rewards (75–300 XP) despite the specification stating new achievement rewards are TBD/unapproved. Those values must not be treated as approved.
+
+### Next implementation gate
+
+Do not apply the current seed/reconciliation migrations. First revise the migration set so all 30 active display names match the agreed list exactly, with unique slugs and no duplicate display names; preserve existing row IDs, earned records, and XP for any reused legacy rows; and replace generic category/mission-count requirements with the explicit challenge/mission mappings needed for each achievement. The migration must not silently re-purpose a legacy earned badge if its historical unlock no longer supports the new description. Keep all changes on `game-development` until a complete catalogue diff and disposable-database test pass are reviewed.
+
+This audit is based on source-level comparison only. No migration was executed and no production data was changed.
