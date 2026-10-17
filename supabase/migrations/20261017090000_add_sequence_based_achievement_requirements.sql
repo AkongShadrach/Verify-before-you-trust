@@ -84,7 +84,9 @@ begin
       join public.challenge_definitions d on d.id=a.challenge_id
       where a.user_id=p_user_id and a.status='completed'
         and d.slug in (select jsonb_array_elements_text(v_badge.requirement->'challenge_slugs'));
-      select (v_count = jsonb_array_length(v_badge.requirement->'challenge_slugs')) into v_complete;
+      select (v_count = (select count(distinct slug)::integer
+        from jsonb_array_elements_text(v_badge.requirement->'challenge_slugs') as required(slug)))
+        into v_complete;
       if coalesce(v_complete,false) then
         v_awarded := public.award_challenge_badge_once(p_user_id,v_badge.id,p_earned_at);
       end if;
@@ -105,7 +107,9 @@ begin
         and mp.user_id=p_user_id and mp.status='completed'
       where m.active=true
         and m.slug in (select jsonb_array_elements_text(v_badge.requirement->'mission_slugs'));
-      select (v_count = jsonb_array_length(v_badge.requirement->'mission_slugs')) into v_complete;
+      select (v_count = (select count(distinct slug)::integer
+        from jsonb_array_elements_text(v_badge.requirement->'mission_slugs') as required(slug)))
+        into v_complete;
       if coalesce(v_complete,false) then
         v_awarded := public.award_challenge_badge_once(p_user_id,v_badge.id,p_earned_at);
       end if;
