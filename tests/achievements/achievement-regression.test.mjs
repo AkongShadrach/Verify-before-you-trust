@@ -10,7 +10,7 @@ const evaluatorSql = readMigration("20261017090000_add_sequence_based_achievemen
 const sequenceConfigSql = readMigration("20261017093000_configure_advanced_achievement_sequences.sql");
 
 test("badge award is idempotent and XP is only granted after a new earned row", () => {
-  assert.match(awardSql, /on conflict \(user_id, badge_id\) do nothing\\s+returning badge_id into v_inserted_badge_id/i);
+  assert.match(awardSql, /on conflict \(user_id, badge_id\) do nothing\s+returning badge_id into v_inserted_badge_id/i);
   assert.match(awardSql, /if v_inserted_badge_id is null then\s+return false;/i);
   assert.match(awardSql, /if not found then\s+return false;/i);
   assert.match(awardSql, /on conflict \(user_id\) do update/i);
