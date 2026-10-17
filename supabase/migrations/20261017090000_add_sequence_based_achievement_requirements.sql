@@ -166,6 +166,9 @@ begin
         v_awarded := public.award_challenge_badge_once(p_user_id,v_badge.id,p_earned_at);
       end if;
     elsif v_type='campaign_slug' and v_value<>'' then
+      -- Reset per badge: SELECT INTO with no row sets FOUND=false but does not
+      -- reliably protect later logic from a previously retained campaign ID.
+      v_campaign_id := null;
       select c.id into v_campaign_id from public.challenge_campaigns c
       where c.slug=v_value and c.active=true limit 1;
       if v_campaign_id is not null then
