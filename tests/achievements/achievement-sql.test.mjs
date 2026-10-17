@@ -65,7 +65,7 @@ test('canonical catalogue defines the agreed 30 achievements', async () => {
     'scam-slayer-detection', 'phish-finder', 'impersonator-exposed', 'bait-breaker',
     'link-detective', 'spoof-spotter', 'red-flag-hunter', 'fraud-fighter',
     'payment-protector', 'money-shield', 'wallet-watcher', 'impersonation-exposer',
-    'scam-interceptor', 'account-fortress', 'password-pro', 'mfa-master',
+    'scam-interceptor', 'otp-guardian', 'account-fortress', 'password-pro', 'mfa-master',
     'recovery-hero', 'session-sentinel', 'privacy-protector', 'access-defender',
     'credential-guardian', 'challenge-regular', 'steady-learner', 'three-day-defender',
     'seven-day-defender', 'season-conqueror', 'master-of-deception', 'scam-survivor',
