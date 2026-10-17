@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+
+const evaluatorPromise = read('../../supabase/migrations/20261017090000_add_sequence_based_achievement_requirements.sql');
+const awardPromise = read('../../supabase/migrations/20261015220000_award_challenge_badge_once.sql');
+const sequenceConfigPromise = read('../../supabase/migrations/20261017093000_configure_advanced_achievement_sequences.sql');
+const cataloguePromise = read('../../supabase/migrations/20261016120000_canonicalize_30_achievement_catalogue.sql');
+const levelsPromise = read('../../lib/game-levels.ts');
+
+test('evaluator explicitly supports required completed challenge sequences', async () => {
+  const sql = await evaluatorPromise;
+  assert.match(sql, /v_type\s*=\s*'challenge_slugs_completed_all'/);
+  assert.match(sql, /a\.status\s*=\s*'completed'/);
+  assert.match(sql, /count\(distinct slug\)::integer/);
+  assert.match(sql, /v_awarded\s*:=\s*public\.award_challenge_badge_once/);
+});
+
+test('evaluator requires all listed active missions for mission sequences', async () => {
+  const sql = await evaluatorPromise;
+  assert.match(sql, /v_type\s*=\s*'mission_slugs_all'/);
+  assert.match(sql, /m\.active\s*=\s*true/);
+  assert.match(sql, /mp\.status\s*=\s*'completed'/);
+  assert.match(sql, /count\(distinct slug\)::integer/);
+});
+
+test('campaign lookup resets its ID before resolving each campaign slug', async () => {
+  const sql = await evaluatorPromise;
+  assert.match(sql, /v_campaign_id\s*:=\s*null;\s*select c\.id into v_campaign_id/s);
+});
+
+test('badge awards are idempotent and XP is only applied after a new badge insert', async () => {
+  const sql = await awardPromise;
+  assert.match(sql, /on conflict \(user_id, badge_id\) do nothing/i);
+  assert.match(sql, /if v_inserted_badge_id is null then\s*return false;/i);
+  assert.match(sql, /if v_inserted_badge_id is null then[\s\S]*?return false;[\s\S]*?insert into public\.challenge_user_stats/i);
+  assert.match(sql, /grant execute on function public\.award_challenge_badge_once\(uuid, uuid, timestamptz\) to service_role/i);
+});
+
+test('advanced achievement configuration validates all three target rows and every update', async () => {
+  const sql = await sequenceConfigPromise;
+  assert.match(sql, /if v_count <> 3 then/i);
+  for (const slug of ['master-of-deception', 'scam-survivor', 'deception-destroyer']) {
+    assert.ok(sql.includes(slug), `missing expected achievement slug: ${slug}`);
+  }
+  assert.equal((sql.match(/get diagnostics v_count = row_count;/gi) || []).length, 3);
+  assert.equal((sql.match(/if v_count <> 1 then/gi) || []).length, 3);
+});
+
+test('database XP level thresholds match the shared game-level thresholds', async () => {
+  const awardSql = await awardPromise;
+  const levels = await levelsPromise;
+  const sqlThresholds = [...awardSql.matchAll(/>=\s*(\d+)\s+then\s+\d+/g)].map((m) => Number(m[1]));
+  const tsThresholds = [...levels.matchAll(/\b(\d{1,6})\b/g)].map((m) => Number(m[1]));
+  const expected = [160000, 132000, 110000, 92000, 76000, 62000, 50000, 40000, 32000, 25000, 19000, 14000, 10000, 6500, 4500, 3000, 2000, 1200, 500];
+  assert.ok(expected.every((threshold) => sqlThresholds.includes(threshold)), 'SQL is missing one or more level thresholds');
+  assert.ok(expected.every((threshold) => tsThresholds.includes(threshold)), 'TypeScript is missing one or more shared level thresholds');
+});
+
+test('canonical catalogue defines the agreed 30 achievements', async () => {
+  const sql = await cataloguePromise;
+  const expectedSlugs = [
+    'scam-slayer-detection', 'phish-finder', 'impersonator-exposed', 'bait-breaker',
+    'link-detective', 'spoof-spotter', 'red-flag-hunter', 'fraud-fighter',
+    'payment-protector', 'money-shield', 'wallet-watcher', 'impersonation-exposer',
+    'scam-interceptor', 'account-fortress', 'password-pro', 'mfa-master',
+    'recovery-hero', 'session-sentinel', 'privacy-protector', 'access-defender',
+    'credential-guardian', 'challenge-regular', 'steady-learner', 'three-day-defender',
+    'seven-day-defender', 'season-conqueror', 'master-of-deception', 'scam-survivor',
+    'deception-destroyer'
+  ];
+  for (const slug of expectedSlugs) {
+    assert.ok(sql.includes(`'${slug}'`), `catalogue migration is missing slug: ${slug}`);
+  }
+});
