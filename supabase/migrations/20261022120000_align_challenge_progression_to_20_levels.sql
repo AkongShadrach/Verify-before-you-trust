@@ -61,7 +61,7 @@ begin
       / (greatest(0, coalesce(challenge_user_stats.total_attempts, 0)) + 1)
     ) * 100)::integer,
     current_streak = greatest(0, coalesce(p_current_streak, 0)),
-    best_streak = greatest(coalesce(challenge_user_stats.best_streak, 0), greatest(0, coalesce(p_current_streak, 0)),
+    best_streak = greatest(coalesce(challenge_user_stats.best_streak, 0), greatest(0, coalesce(p_current_streak, 0))),
     level = case
       when greatest(0, coalesce(challenge_user_stats.total_xp, 0) + coalesce(p_xp_delta, 0)) >= 160000 then 20
       when greatest(0, coalesce(challenge_user_stats.total_xp, 0) + coalesce(p_xp_delta, 0)) >= 132000 then 19
