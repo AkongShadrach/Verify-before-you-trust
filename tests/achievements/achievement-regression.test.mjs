@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const readMigration = (name) =>
-  readFileSync(new URL(`../supabase/migrations/${name}`, import.meta.url), "utf8");
+  readFileSync(new URL(`../../supabase/migrations/${name}`, import.meta.url), "utf8");
 
 const awardSql = readMigration("20261015220000_award_challenge_badge_once.sql");
 const evaluatorSql = readMigration("20261017090000_add_sequence_based_achievement_requirements.sql");
