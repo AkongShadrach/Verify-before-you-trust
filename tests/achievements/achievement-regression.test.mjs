@@ -34,3 +34,29 @@ test("advanced achievement configuration is guarded and updates each target exac
     assert.match(sequenceConfigSql, /get diagnostics v_count = row_count;\s+if v_count <> 1 then\s+raise exception/i);
   }
 });
+
+test("sequence awards use the current user's completed records only", () => {
+  assert.match(evaluatorSql, /where a\.user_id=p_user_id and a\.status='completed'\s+and d\.slug in \(select jsonb_array_elements_text\(v_badge\.requirement->'challenge_slugs'\)\)/i);
+  assert.match(evaluatorSql, /where m\.active=true\s+and m\.slug in \(select jsonb_array_elements_text\(v_badge\.requirement->'mission_slugs'\)\)/i);
+  assert.match(evaluatorSql, /mp\.user_id=p_user_id and mp\.status='completed'/i);
+});
+
+test("sequence awards require every unique configured slug and reject empty lists", () => {
+  assert.match(evaluatorSql, /jsonb_array_length\(v_badge\.requirement->'challenge_slugs'\) > 0/i);
+  assert.match(evaluatorSql, /jsonb_array_length\(v_badge\.requirement->'mission_slugs'\) > 0/i);
+  assert.match(evaluatorSql, /count\(distinct d\.slug\)::integer/i);
+  assert.match(evaluatorSql, /count\(distinct m\.slug\)::integer/i);
+});
+
+test("already-earned badges are skipped before evaluating requirements", () => {
+  assert.match(evaluatorSql, /not exists \(select 1 from public\.challenge_user_badges ub\s+where ub\.user_id=p_user_id and ub\.badge_id=b\.id\)/i);
+});
+
+test("advanced sequence migration maps only the three approved achievement slugs", () => {
+  const expected = ["master-of-deception", "scam-survivor", "deception-destroyer"];
+  for (const slug of expected) {
+    assert.match(sequenceConfigSql, new RegExp("where slug = '" + slug + "'"));
+  }
+  assert.equal((sequenceConfigSql.match(/set requirement = jsonb_build_object\(/g) || []).length, 3);
+});
+
