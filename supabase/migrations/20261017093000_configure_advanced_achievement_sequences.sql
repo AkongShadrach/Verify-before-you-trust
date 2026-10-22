@@ -16,6 +16,40 @@ begin
     raise exception 'Expected exactly three advanced achievement rows, found %', v_count;
   end if;
 
+  -- Fail closed if any configured sequence points to a missing or inactive record.
+  -- This prevents an achievement from becoming permanently unreachable after migration.
+  if exists (
+    select required.slug
+    from unnest(array[
+      'the-impersonation-file',
+      'protect-your-identity',
+      'the-first-response',
+      'contain-the-damage',
+      'secure-the-account',
+      'the-investment-hook',
+      'follow-the-money'
+    ]) as required(slug)
+    left join public.challenge_missions m on m.slug = required.slug and m.active = true
+    where m.id is null
+  ) then
+    raise exception 'Advanced achievement sequence references a missing or inactive mission';
+  end if;
+
+  if exists (
+    select required.slug
+    from unnest(array[
+      'gauntlet-money-investment-v1',
+      'gauntlet-money-pos-v1',
+      'gauntlet-money-refund-v1',
+      'gauntlet-contact-support-v1',
+      'gauntlet-recovery-second-scam-v1'
+    ]) as required(slug)
+    left join public.challenge_definitions d on d.slug = required.slug and d.active = true
+    where d.id is null
+  ) then
+    raise exception 'Scam Survivor sequence references a missing or inactive challenge';
+  end if;
+
   -- Require every designated advanced security mission, not any five missions.
   update public.challenge_badges
   set requirement = jsonb_build_object(
