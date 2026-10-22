@@ -224,3 +224,36 @@ where b.active = true
   )
 order by b.slug;
 
+-- 12) Flag invalid XP rewards on active badges. Expected result: zero rows.
+select b.slug, b.name, b.xp_reward
+from public.challenge_badges b
+where b.active = true
+  and (b.xp_reward is null or b.xp_reward < 0)
+order by b.slug;
+
+-- 13) Flag active canonical badges with missing or unsupported requirement types.
+-- This does not claim semantic correctness; it detects evaluator-unreachable rows.
+with canonical_slugs(slug) as (
+  values
+    ('scam-slayer-detection'), ('phish-finder'), ('impersonator-exposed'),
+    ('bait-breaker'), ('link-detective'), ('spoof-spotter'), ('red-flag-hunter'),
+    ('fraud-fighter'), ('payment-protector'), ('otp-guardian'), ('money-shield'),
+    ('wallet-watcher'), ('impersonation-exposer'), ('scam-interceptor'),
+    ('account-fortress'), ('password-pro'), ('mfa-master'), ('recovery-hero'),
+    ('session-sentinel'), ('privacy-protector'), ('access-defender'),
+    ('credential-guardian'), ('challenge-regular'), ('steady-learner'),
+    ('three-day-defender'), ('seven-day-defender'), ('season-conqueror'),
+    ('master-of-deception'), ('scam-survivor'), ('deception-destroyer')
+)
+select b.slug, b.name, b.requirement ->> 'type' as requirement_type
+from public.challenge_badges b
+join canonical_slugs c on c.slug = b.slug
+where b.active = true
+  and coalesce(b.requirement ->> 'type', '') not in (
+    'challenge_count', 'correct_challenges', 'challenge_slugs_correct_count',
+    'challenge_slugs_completed_all', 'streak', 'mission_count', 'mission_slugs_all',
+    'campaign_completion', 'category_correct_count', 'topic_correct_count',
+    'mission_slug', 'campaign_slug'
+  )
+order by b.slug;
+
