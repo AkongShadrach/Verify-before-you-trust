@@ -257,11 +257,11 @@ export default function SecurityProfile() {
           </div>
           <div className="achievement-progress"><span style={{width:badgeCompletion+"%"}}/></div>
           <div className="badge-grid">
-            {allBadges.map(b=>{
+            {allBadges.map((b,index)=>{
               const earned=earnedBadgeIds.has(b.id);
               const earnedBadge=badges.find(item=>item.id===b.id);
               return <div className={"badge-card "+(earned?"earned":"locked")} key={b.id}>
-                <span className="badge-icon">{earned?<IconForBadge icon={b.icon}/>:<LockKeyhole size={19}/>}</span>
+                <span className="badge-icon" aria-label={"Achievement "+(index+1)}><span className="achievement-order">{index+1}</span>{earned?<IconForBadge icon={b.icon}/>:<LockKeyhole size={19}/>}</span>
                 <div><strong>{b.name}</strong><small>{b.description}</small><em>{earned?"Earned "+(earnedBadge?.earned_at?formatDate(earnedBadge.earned_at):""):b.xp_reward+" XP reward"}</em></div>
               </div>;
             })}
