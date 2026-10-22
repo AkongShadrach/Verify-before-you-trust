@@ -92,3 +92,13 @@ test('read-only reconciliation preflight validates mission mappings and malforme
   assert.match(sql, /Flag empty or malformed explicit sequence requirements/i);
   assert.match(sql, /jsonb_array_length/i);
 });
+
+
+test('read-only reconciliation preflight flags invalid XP and unreachable canonical requirements', async () => {
+  const sql = await preflightPromise;
+  assert.match(sql, /Flag invalid XP rewards on active badges/i);
+  assert.match(sql, /b\.xp_reward is null or b\.xp_reward < 0/i);
+  assert.match(sql, /Flag active canonical badges with missing or unsupported requirement types/i);
+  assert.match(sql, /'challenge_slugs_completed_all'/);
+  assert.match(sql, /'mission_slugs_all'/);
+});
