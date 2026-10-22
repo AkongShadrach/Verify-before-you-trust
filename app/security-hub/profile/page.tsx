@@ -136,6 +136,11 @@ export default function SecurityProfile() {
   const legacyEarnedBadges=useMemo(()=>badges.filter(b=>!activeBadgeIds.has(b.id)),[badges,activeBadgeIds]);
   const activeEarnedCount=allBadges.filter(b=>earnedBadgeIds.has(b.id)).length;
   const badgeCompletion=allBadges.length?Math.round(activeEarnedCount/allBadges.length*100):0;
+  const orderedBadges = useMemo(()=>[...allBadges].sort((a,b)=>{
+    const aEarned=earnedBadgeIds.has(a.id), bEarned=earnedBadgeIds.has(b.id);
+    if(aEarned!==bEarned) return aEarned ? -1 : 1;
+    return 0;
+  }),[allBadges,earnedBadgeIds]);
 
   if(loading)return <main className="profile-page">
       <SecurityCommandNav active="profile" /><div className="profile-loading">Loading your Security Profile...</div></main>;
@@ -257,7 +262,7 @@ export default function SecurityProfile() {
           </div>
           <div className="achievement-progress"><span style={{width:badgeCompletion+"%"}}/></div>
           <div className="badge-grid">
-            {allBadges.map((b,index)=>{
+            {orderedBadges.map((b,index)=>{
               const earned=earnedBadgeIds.has(b.id);
               const earnedBadge=badges.find(item=>item.id===b.id);
               return <div className={"badge-card "+(earned?"earned":"locked")} key={b.id}>
