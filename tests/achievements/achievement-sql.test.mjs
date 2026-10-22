@@ -117,17 +117,21 @@ test('Transaction Tracker evaluates transaction verification rather than recover
 });
 
 
+
 test('canonical challenge-count achievements use non-empty, unique challenge mappings with reachable thresholds', async () => {
   const sql = await cataloguePromise;
-  const rows = sql.split('\\n').filter((line) => line.trim().startsWith("('") && line.includes('"type":"challenge_slugs_correct_count"'));
+  const rows = sql.split("\n").filter((line) =>
+    line.trim().startsWith("('") && line.includes('"type":"challenge_slugs_correct_count"')
+  );
   assert.ok(rows.length >= 15, 'expected the mapped challenge-count achievement rows');
+
   for (const row of rows) {
-    const slug = row.match(/^\\s*\\('([^']+)'/)?.[1];
-    const requirementText = row.match(/'(\\{[^']*"type":"challenge_slugs_correct_count"[^']*\\})'\\s*,\\s*(\\d+)\\s*,\\s*(?:true|false)/)?.[1];
-    const thresholdText = row.match(/"(?:value)":(\\d+)\\}.*?,\\s*(\\d+)\\s*,\\s*(?:true|false)/);
+    const slug = row.match(/^\s*\('([^']+)'/)?.[1];
+    const requirementText = row.match(/'({"type":"challenge_slugs_correct_count"[^']*})'\s*,\s*0\s*,\s*false/)?.[1];
     assert.ok(slug, 'each mapped achievement row needs a slug');
     assert.ok(requirementText, `${slug}: requirement JSON should be readable`);
-    const requirement = JSON.parse(requirementText.replaceAll("''", "'"));
+
+    const requirement = JSON.parse(requirementText);
     assert.ok(Array.isArray(requirement.challenge_slugs), `${slug}: challenge_slugs must be an array`);
     assert.ok(requirement.challenge_slugs.length > 0, `${slug}: challenge mapping must not be empty`);
     assert.equal(new Set(requirement.challenge_slugs).size, requirement.challenge_slugs.length, `${slug}: challenge mapping contains duplicates`);
