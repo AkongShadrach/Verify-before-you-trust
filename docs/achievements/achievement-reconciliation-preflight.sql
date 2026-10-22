@@ -60,7 +60,9 @@ where b.active = true
     'category_correct_count',
     'topic_correct_count',
     'mission_slug',
-    'campaign_slug'
+    'campaign_slug',
+    'challenge_slugs_completed_all',
+    'mission_slugs_all'
   )
 order by b.sort_order, b.slug;
 
