@@ -9,6 +9,7 @@ const awardPromise = read('../../supabase/migrations/20261015220000_award_challe
 const sequenceConfigPromise = read('../../supabase/migrations/20261017093000_configure_advanced_achievement_sequences.sql');
 const cataloguePromise = read('../../supabase/migrations/20261016120000_canonicalize_30_achievement_catalogue.sql');
 const levelsPromise = read('../../lib/game-levels.ts');
+const preflightPromise = read('../../docs/achievements/achievement-reconciliation-preflight.sql');
 
 test('evaluator explicitly supports required completed challenge sequences', async () => {
   const sql = await evaluatorPromise;
@@ -74,4 +75,11 @@ test('canonical catalogue defines the agreed 30 achievements', async () => {
   for (const slug of expectedSlugs) {
     assert.ok(sql.includes(`'${slug}'`), `catalogue migration is missing slug: ${slug}`);
   }
+});
+
+
+test('read-only reconciliation preflight recognizes sequence-based achievement types', async () => {
+  const sql = await preflightPromise;
+  assert.match(sql, /'challenge_slugs_completed_all'/);
+  assert.match(sql, /'mission_slugs_all'/);
 });
