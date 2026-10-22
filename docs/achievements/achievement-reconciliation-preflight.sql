@@ -185,3 +185,42 @@ from canonical_targets
 group by category
 union all
 select 'TOTAL', count(*)::integer from canonical_targets;
+
+-- 10) Validate every explicitly mapped mission slug in active badge definitions.
+-- Reports missing/inactive missions; this is a preflight only, not a write.
+select
+  b.slug as badge_slug,
+  mapped.mission_slug,
+  count(m.id)::integer as matching_mission_count,
+  coalesce(bool_or(m.active), false) as has_active_mission
+from public.challenge_badges b
+cross join lateral jsonb_array_elements_text(
+  case
+    when jsonb_typeof(b.requirement -> 'mission_slugs') = 'array'
+      then b.requirement -> 'mission_slugs'
+    else '[]'::jsonb
+  end
+) as mapped(mission_slug)
+left join public.challenge_missions m on m.slug = mapped.mission_slug
+where b.active = true
+group by b.slug, mapped.mission_slug
+having count(m.id) = 0 or not coalesce(bool_or(m.active), false)
+order by b.slug, mapped.mission_slug;
+
+-- 11) Flag empty or malformed explicit sequence requirements on active badges.
+select b.slug, b.name, b.requirement
+from public.challenge_badges b
+where b.active = true
+  and (
+    (b.requirement ->> 'type' = 'challenge_slugs_completed_all'
+      and (jsonb_typeof(b.requirement -> 'challenge_slugs') is distinct from 'array'
+        or jsonb_array_length(case when jsonb_typeof(b.requirement -> 'challenge_slugs') = 'array'
+          then b.requirement -> 'challenge_slugs' else '[]'::jsonb end) = 0))
+    or
+    (b.requirement ->> 'type' = 'mission_slugs_all'
+      and (jsonb_typeof(b.requirement -> 'mission_slugs') is distinct from 'array'
+        or jsonb_array_length(case when jsonb_typeof(b.requirement -> 'mission_slugs') = 'array'
+          then b.requirement -> 'mission_slugs' else '[]'::jsonb end) = 0))
+  )
+order by b.slug;
+
