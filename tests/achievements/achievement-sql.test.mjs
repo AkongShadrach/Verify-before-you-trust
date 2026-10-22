@@ -106,7 +106,7 @@ test('read-only reconciliation preflight flags invalid XP and unreachable canoni
 
 test('Transaction Tracker evaluates transaction verification rather than recovery challenges', async () => {
   const sql = await cataloguePromise;
-  const line = sql.split('\\n').find((entry) => entry.includes("('transaction-tracker',"));
+  const line = sql.split('\n').find((entry) => entry.includes("('transaction-tracker',"));
   assert.ok(line, 'Transaction Tracker must be defined');
   for (const slug of ['m07-address-check', 'm07-explorer', 'm07-network-mismatch', 'm03-payment-wrong-recipient', 'm03-payment-fake-alert', 'm03-payment-screenshot']) {
     assert.ok(line.includes(slug), `Transaction Tracker missing verification challenge: ${slug}`);
