@@ -126,7 +126,6 @@ export default function SecurityProfile() {
   },[currentCampaign,currentCampaignMissions,progress]);
 
   const {level,nextThreshold,progress:levelProgress}=getGameLevelProgress(totalXp);
-  const overallLevelProgress = Math.min(100, Math.round((totalXp / 160000) * 100));
 
 
   const readinessSources=[assessment?.score??null,practical?.score??null,stats?.accuracy_percent??null].filter((value):value is number=>value!==null);
@@ -164,8 +163,7 @@ export default function SecurityProfile() {
               <div className="profile-xp-main">
                 <div className="eyebrow">TOTAL XP</div>
                 <strong>{totalXp.toLocaleString("en-NG")} XP</strong>
-                <div className="profile-xp-progress" role="progressbar" aria-label="Overall progress to Level 20" aria-valuemin={0} aria-valuemax={160000} aria-valuenow={Math.min(totalXp,160000)}><span style={{width:overallLevelProgress+"%"}}/></div>
-                <div className="profile-xp-labels"><span>{overallLevelProgress}% of journey</span><span>Level 20 · 160,000 XP</span></div>
+                <div className="profile-xp-progress" role="progressbar" aria-label={"Progress to Level "+(level+1)} aria-valuemin={0} aria-valuemax={nextThreshold!==null?nextThreshold-(levelThresholds[level]??0):1} aria-valuenow={nextThreshold!==null?Math.max(0,totalXp-(levelThresholds[level]??0)):1}><span style={{width:levelProgress+"%"}}/></div>
                 <div className="profile-xp-labels"><span>Level {level}</span><span>{nextThreshold!==null?Math.max(0,nextThreshold-totalXp)+" XP to Level "+(level+1):"Maximum level reached"}</span></div>
               </div>
               <div className="profile-xp-emblem"><Award size={38}/><small>LEVEL {level}</small></div>
