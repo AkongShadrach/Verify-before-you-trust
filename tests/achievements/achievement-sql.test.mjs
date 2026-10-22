@@ -83,3 +83,12 @@ test('read-only reconciliation preflight recognizes sequence-based achievement t
   assert.match(sql, /'challenge_slugs_completed_all'/);
   assert.match(sql, /'mission_slugs_all'/);
 });
+
+
+test('read-only reconciliation preflight validates mission mappings and malformed sequences', async () => {
+  const sql = await preflightPromise;
+  assert.match(sql, /left join public\.challenge_missions m on m\.slug = mapped\.mission_slug/i);
+  assert.match(sql, /has_active_mission/i);
+  assert.match(sql, /Flag empty or malformed explicit sequence requirements/i);
+  assert.match(sql, /jsonb_array_length/i);
+});
