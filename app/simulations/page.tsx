@@ -30,6 +30,15 @@ type Scenario = {
 
 type AnswerResult = { scenarioId: string; correct: boolean; securityArea: string; skills: string[] };
 
+function difficultyLabel(value: string) {
+  switch (value) {
+    case "beginner": return "Beginner";
+    case "intermediate": return "Intermediate";
+    case "advanced": return "Advanced";
+    default: return value;
+  }
+}
+
 function scoreMessage(score: number, total: number) {
   const percentage = total ? Math.round((score / total) * 100) : 0;
   if (percentage >= 90) return { title: "Excellent security instincts.", text: "You consistently recognized the safest response. Keep applying the same verification habits in real situations.", level: "Excellent" };
