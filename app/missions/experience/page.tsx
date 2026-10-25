@@ -57,6 +57,71 @@ function optionText(option: Option) {
   return option.label ?? option.text ?? "Answer";
 }
 
+type EvidenceClue = { id: string; number: string; title: string; prompt: string; detail: string };
+
+const genericEvidenceClues: EvidenceClue[] = [
+  { id: "source", number: "01", title: "Inspect the source", prompt: "Who is contacting you?", detail: "A familiar name, profile photo, logo, or caller ID can be copied. Verify the person through a separate channel you already trust." },
+  { id: "pressure", number: "02", title: "Read the pressure", prompt: "Are they rushing or frightening you?", detail: "Urgency, secrecy, threats, and emotional pressure are tactics that can push people to act before checking." },
+  { id: "request", number: "03", title: "Examine the request", prompt: "What do they want you to do?", detail: "Requests for money, OTPs, PINs, passwords, personal data, links, or account approvals deserve independent verification." },
+];
+
+const episodeEvidence: Record<string, EvidenceClue[]> = {
+  "the-friendly-stranger": [
+    { id: "identity", number: "01", title: "Check the identity", prompt: "Do you know who this person really is?", detail: "A convincing profile and friendly conversation do not prove identity. Verify through a trusted channel before sharing personal information." },
+    { id: "personal", number: "02", title: "Protect personal details", prompt: "Are they asking questions that feel too personal?", detail: "Scammers may build rapport to collect details they can use for impersonation, password guessing, or manipulation." },
+    { id: "favour", number: "03", title: "Question the favour", prompt: "Are they asking for money or access?", detail: "Unexpected financial help, codes, links, or account access requests should be independently verified, even when the person seems friendly." },
+  ],
+  "the-urgency-game": [
+    { id: "deadline", number: "01", title: "Check the deadline", prompt: "Is the time limit independently confirmed?", detail: "Threats of immediate loss or account closure are common pressure tactics. Open the official app or website yourself to check." },
+    { id: "sender", number: "02", title: "Verify the sender", prompt: "Does the sender's identity check out?", detail: "Display names and caller IDs can be spoofed. Use contact details from a source you already trust, not the message." },
+    { id: "action", number: "03", title: "Inspect the demanded action", prompt: "What are you being pushed to do?", detail: "Pause before paying, sharing a code, opening a link, or approving access. Verify the claim independently first." },
+  ],
+  "the-phishing-trap": [
+    { id: "sender", number: "01", title: "Inspect the sender", prompt: "Does the address or account really match?", detail: "Look closely for misspellings, unusual domains, and unexpected sender addresses. Display names and logos can be copied." },
+    { id: "destination", number: "02", title: "Check the destination", prompt: "Where will the link actually take you?", detail: "Do not trust a link because it looks familiar. Avoid opening it and navigate to the official service using an address you find independently." },
+    { id: "claim", number: "03", title: "Verify the claim", prompt: "Is there a real account problem?", detail: "Check account alerts inside the official app or website. Do not enter credentials through an unexpected message link." },
+  ],
+  "the-payment-that-never-came": [
+    { id: "proof", number: "01", title: "Question the screenshot", prompt: "Is an image being used as proof?", detail: "Screenshots and payment notifications can be edited, delayed, or unrelated to your account. They are not proof that funds settled." },
+    { id: "account", number: "02", title: "Check your own account", prompt: "Can you see the funds yourself?", detail: "Open your official bank or payment app directly and verify the transaction and available balance." },
+    { id: "details", number: "03", title: "Match transaction details", prompt: "Do amount and reference details match?", detail: "Confirm the amount, recipient, transaction status, and reference in your own account before releasing goods or services." },
+  ],
+  "the-pos-switch": [
+    { id: "amount", number: "01", title: "Confirm the amount", prompt: "Does the displayed amount match?", detail: "Check the amount on the terminal before authorising the transaction and keep your PIN private." },
+    { id: "recipient", number: "02", title: "Check the destination", prompt: "Is the correct recipient selected?", detail: "Busy environments can distract people. Confirm the recipient or merchant details before proceeding." },
+    { id: "status", number: "03", title: "Verify the final status", prompt: "Did the transaction actually succeed?", detail: "Check the transaction record or account notification through the appropriate official service. Do not rely only on someone's claim." },
+  ],
+  "trust-me-im-from-your-bank": [
+    { id: "caller", number: "01", title: "Verify the caller", prompt: "Can you independently confirm the identity?", detail: "Caller ID and confident language do not prove that someone works for your bank. End the call and contact the bank through an official channel." },
+    { id: "secret", number: "02", title: "Protect account secrets", prompt: "Are they asking for a PIN or OTP?", detail: "Never disclose your PIN, password, or one-time verification code to a caller, including someone claiming to be bank staff." },
+    { id: "action", number: "03", title: "Question the action", prompt: "Are they asking you to approve or transfer?", detail: "Do not follow unexpected USSD instructions, transfer money, or approve access. Check with your bank independently." },
+  ],
+  "the-missing-otp": [
+    { id: "unexpected", number: "01", title: "Notice the unexpected code", prompt: "Did you request this code?", detail: "A code you did not request may indicate someone is trying to sign in or reset an account." },
+    { id: "requester", number: "02", title: "Question the requester", prompt: "Who wants you to forward the code?", detail: "A person claiming the code arrived by mistake may be trying to complete their own login or takeover attempt." },
+    { id: "account", number: "03", title: "Secure the account", prompt: "Can you check activity directly?", detail: "Never share the code. Open the official service directly, review account activity, and change credentials if needed." },
+  ],
+  "the-account-under-siege": [
+    { id: "alert", number: "01", title: "Verify the alert", prompt: "Is the login visible in the official account?", detail: "Avoid links in unexpected alerts. Open the service directly and review its security or recent-activity page." },
+    { id: "device", number: "02", title: "Check the device and session", prompt: "Do you recognise this access?", detail: "Review unfamiliar devices, sessions, and locations. Revoke access you cannot verify." },
+    { id: "recovery", number: "03", title: "Protect recovery options", prompt: "Could another account be exposed too?", detail: "Use unique passwords and multifactor authentication, and review recovery email addresses and phone numbers." },
+  ],
+  "the-payment-link": [
+    { id: "destination", number: "01", title: "Inspect the payment destination", prompt: "Is the service or domain genuine?", detail: "Unexpected payment links can lead to imitation pages. Navigate to the service independently instead of using the supplied link." },
+    { id: "recipient", number: "02", title: "Confirm the recipient", prompt: "Who will receive the money?", detail: "Check recipient details and payment purpose through a separate trusted channel before authorising anything." },
+    { id: "pressure", number: "03", title: "Ignore artificial pressure", prompt: "Are they demanding immediate payment?", detail: "Urgency is not evidence. Pause and verify the request before entering payment details or approving a transaction." },
+  ],
+  "the-recovery-phrase": [
+    { id: "requester", number: "01", title: "Identify who is asking", prompt: "Does anyone need your recovery phrase?", detail: "Legitimate support staff should not ask you to reveal a wallet recovery phrase or private key." },
+    { id: "site", number: "02", title: "Verify the wallet interface", prompt: "Did you reach the official wallet service?", detail: "Fake support pages and wallet prompts can steal recovery phrases. Use the official app or a trusted bookmark." },
+    { id: "consequence", number: "03", title: "Understand the consequence", prompt: "What access would the phrase grant?", detail: "Anyone who obtains the recovery phrase may control the wallet. Never type it into an unexpected website or share it with another person." },
+  ],
+};
+
+function getEpisodeEvidence(slug: string): EvidenceClue[] {
+  return episodeEvidence[slug] ?? genericEvidenceClues;
+}
+
 type EpisodeStoryProfile = {
   headings: [string, string, string, string];
   lines: [string, string, string, string];
@@ -871,11 +936,7 @@ export default function InteractiveExperiencePage() {
                       <span className={styles.evidenceCounter}>{inspectedEvidence.size}/2 clues</span>
                     </div>
                     <div className={styles.evidenceClueGrid}>
-                      {[
-                        { id: "source", number: "01", title: "Inspect the source", prompt: "Who is contacting you?", detail: "A familiar name, profile photo, logo, or caller ID can be copied. Verify the person through a separate channel you already trust." },
-                        { id: "pressure", number: "02", title: "Read the pressure", prompt: "Are they rushing or frightening you?", detail: "Urgency, secrecy, threats, and emotional pressure are tactics that can push people to act before checking." },
-                        { id: "request", number: "03", title: "Examine the request", prompt: "What do they want you to do?", detail: "Requests for money, OTPs, PINs, passwords, personal data, links, or account approvals deserve independent verification." },
-                      ].map((clue) => {
+                      {getEpisodeEvidence(mission.slug).map((clue) => {
                         const inspected = inspectedEvidence.has(clue.id);
                         return <button key={clue.id} type="button" className={`${styles.evidenceClue} ${inspected ? styles.evidenceClueInspected : ""}`} aria-expanded={inspected} onClick={() => inspectEvidence(clue.id)}>
                           <span className={styles.evidenceClueTop}><span className={styles.evidenceNumber}>{clue.number}</span><span className={styles.evidenceStatus}>{inspected ? "INSPECTED ✓" : "TAP TO INSPECT"}</span></span>
