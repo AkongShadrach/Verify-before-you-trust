@@ -1206,7 +1206,7 @@ export default function InteractiveExperiencePage() {
                     <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect every clue to unlock the challenge."}</p>
                   </section>
                 )}
-                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 3 clues to continue" : "Begin Challenge"} <ArrowRight size={18}/></button></div>
+                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect ${evidenceClueCount} clues to continue" : "Begin Challenge"} <ArrowRight size={18}/></button></div>
               </>
             ) : (
               <>
