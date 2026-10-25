@@ -627,6 +627,10 @@ export default function InteractiveExperiencePage() {
         const requestedMissionSlug = new URLSearchParams(window.location.search).get("mission") || "the-friendly-stranger";
         const isUrgencyMission = requestedMissionSlug === "the-urgency-game";
         setMissionSlug(requestedMissionSlug);
+        // Evidence belongs to a specific episode. Clear it whenever the route
+        // loads a different mission so clues from one story cannot unlock another.
+        setInspectedEvidence(new Set());
+        setInvestigationComplete(false);
         const [{ data: authData }, { data: missionData, error: missionError }, { data: seasonData }] = await Promise.all([
           supabase.auth.getUser(),
           supabase.from("challenge_missions")
