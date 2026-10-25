@@ -313,3 +313,14 @@
 .actionChecklist li{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-top:1px solid rgba(123,174,178,.14)}
 .actionChecklist li>span{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:rgba(218,170,42,.12);color:#f2c94c;font-size:10px;font-weight:900}
 .actionChecklist li p{margin:2px 0 0;color:#d3e7e1;font-size:12px;line-height:1.65}
+
+
+/* Answer-dependent story consequence cards for localized episodes. */
+.branchConsequence{margin:14px 0 18px;padding:17px 18px;border:1px solid rgba(120,190,180,.25);border-radius:15px;text-align:left;background:linear-gradient(145deg,rgba(13,47,53,.94),rgba(8,27,36,.96));box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.branchSafer{border-color:rgba(89,224,176,.38);background:linear-gradient(145deg,rgba(10,65,53,.55),rgba(8,27,36,.96))}
+.branchRisky{border-color:rgba(238,177,76,.38);background:linear-gradient(145deg,rgba(79,48,25,.42),rgba(8,27,36,.96))}
+.branchEyebrow{display:block;color:#e9c64f;font-size:9px;font-weight:900;letter-spacing:.15em}
+.branchConsequence h2{margin:8px 0;color:#f0fffb;font-size:clamp(17px,2.4vw,21px);line-height:1.35}
+.branchConsequence p{margin:0;color:#d3e7e1;font-size:12px;line-height:1.7}
+.branchConsequence small{display:block;margin-top:12px;padding-top:10px;border-top:1px solid rgba(123,174,178,.16);color:#a9c8c0;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.6}
+@media(max-width:650px){.branchConsequence{padding:14px;margin:12px 0 16px}.branchConsequence p{font-size:12px}}
