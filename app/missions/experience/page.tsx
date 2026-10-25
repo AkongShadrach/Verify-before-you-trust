@@ -248,6 +248,19 @@ const localActionChecklists: Record<string, LocalActionChecklist> = {
   "the-recovery-phrase": { title: "Protect your crypto recovery phrase", steps: ["Never share the phrase or enter it into a support chat or website.", "Use only your genuine wallet app and trusted wallet-provider guidance.", "If the phrase was exposed, treat the wallet as compromised and seek trusted, wallet-specific steps to protect remaining assets."] },
 };
 
+const episodeOpeningScenes: Record<string, string> = {
+  "the-friendly-stranger": "A new notification appears. Someone you do not know well has been messaging warmly, and now they want to take the conversation somewhere more private.",
+  "the-urgency-game": "A message arrives with a deadline and a warning that you could lose something important if you wait.",
+  "the-phishing-trap": "A familiar-looking service appears in your messages. Its notice sounds routine, but it wants you to follow a link before you have checked the sender.",
+  "trust-me-im-from-your-bank": "Your phone rings. The caller sounds confident and says they are contacting you to protect your bank account.",
+  "the-missing-otp": "Your phone lights up with a verification code you did not request. Moments later, someone asks you to send it to them.",
+  "the-account-under-siege": "A security alert reports activity you do not recognise. Other messages begin arriving, and you need to separate useful signals from possible deception.",
+  "the-payment-that-never-came": "At a Lagos shop, a customer turns a phone toward you and shows a transfer receipt. They are ready to leave with the goods.",
+  "the-pos-switch": "A transaction is taking place at a busy counter. People are waiting, and you need to make sure the amount and recipient are correct.",
+  "the-payment-link": "A payment request lands on your phone. The message looks polished and asks you to act before you have checked where the link leads.",
+  "the-recovery-phrase": "Someone offers to help restore access to a crypto wallet. Before they can help, they insist that you provide the wallet's recovery phrase."
+};
+
 const episodeSettings: Record<string, EpisodeSetting> = {
   "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help." },
   "the-urgency-game": { city: "Abuja", country: "Nigeria", context: "A message claims an important opportunity or account will disappear unless you act immediately." },
@@ -1046,6 +1059,7 @@ export default function InteractiveExperiencePage() {
               <p className={styles.kicker}>{missionLabel}</p>
               <p className={styles.fictionalStoryLabel}>FICTIONAL ADVENTURE <span aria-hidden="true">·</span> REAL-WORLD SECURITY LESSONS</p>
               {episodeSettings[missionSlug] && <div className={styles.fieldSetting}><span className={styles.fieldSettingPin} aria-hidden="true">●</span><span><strong>ADVENTURE LOCATION · {episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong><small>{episodeSettings[missionSlug].context}</small></span></div>}
+              {episodeOpeningScenes[missionSlug] && <div className={styles.openingScene}><span className={styles.openingSceneLabel}>SCENE OPENS</span><p>{episodeOpeningScenes[missionSlug]}</p></div>}
               <h1>{introHeading}</h1>
               <p className={styles.storyLine}>{introLines[Math.min(lineIndex, introLines.length - 1)]}</p>
               <div className={styles.introNavigator} aria-label="Introduction navigation"><button type="button" className={styles.introNavArrow} onClick={() => setLineIndex((value) => Math.max(0, value - 1))} disabled={lineIndex === 0} aria-label="Previous introduction section"><ArrowLeft size={21} /><span>BACK</span></button><div className={styles.lineProgress} role="group" aria-label={`Introduction section ${lineIndex + 1} of ${introLines.length}`}>{introLines.map((_, i) => <button key={i} type="button" className={`${styles.lineSegment} ${i <= lineIndex ? styles.lineActive : ""}`} aria-label={`Go to introduction section ${i + 1} of ${introLines.length}`} aria-current={i === lineIndex ? "step" : undefined} onClick={() => setLineIndex(i)} />)}</div><button type="button" className={styles.introNavArrow} onClick={() => setLineIndex((value) => Math.min(introLines.length - 1, value + 1))} disabled={lineIndex >= introLines.length - 1} aria-label="Next introduction section"><span>NEXT</span><ArrowRight size={21} /></button></div><p className={styles.introNavHint}>Use BACK and NEXT to move through the story, or tap a segment to jump to it.</p>
