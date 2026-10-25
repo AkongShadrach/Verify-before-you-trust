@@ -115,6 +115,26 @@ const episodeEvidence: Record<string, EvidenceClue[]> = {
     { id: "requester", number: "01", title: "Identify who is asking", prompt: "Does anyone need your recovery phrase?", detail: "Legitimate support staff should not ask you to reveal a wallet recovery phrase or private key." },
     { id: "site", number: "02", title: "Verify the wallet interface", prompt: "Did you reach the official wallet service?", detail: "Fake support pages and wallet prompts can steal recovery phrases. Use the official app or a trusted bookmark." },
     { id: "consequence", number: "03", title: "Understand the consequence", prompt: "What access would the phrase grant?", detail: "Anyone who obtains the recovery phrase may control the wallet. Never type it into an unexpected website or share it with another person." },
+  ],,
+  "the-device-is-the-door": [
+    { id: "device-access", number: "01", title: "Check who can unlock it", prompt: "Could another person access your phone?", detail: "A shared or weak screen lock can expose messages, saved sessions, and recovery options. Use a strong lock and keep it private." },
+    { id: "signed-in", number: "02", title: "Review signed-in accounts", prompt: "Which accounts remain open on the device?", detail: "A phone may keep email, banking, and social accounts signed in. From a trusted device, review sessions and revoke unfamiliar access." },
+    { id: "recovery", number: "03", title: "Protect account recovery", prompt: "Could the phone reset other accounts?", detail: "Email and SMS access can help reset other accounts. Secure the device and review recovery methods on important services." },
+  ],
+  "the-code-they-need": [
+    { id: "code-origin", number: "01", title: "Check why the code arrived", prompt: "Did you initiate this login or reset?", detail: "An unexpected code can mean someone is trying to access or recover an account. Do not assume it was sent by mistake." },
+    { id: "requester", number: "02", title: "Question the requester", prompt: "Why does someone else need your code?", detail: "A person asking you to read or forward a code may be trying to complete their own login or recovery attempt." },
+    { id: "account", number: "03", title: "Check the account directly", prompt: "Can you verify activity in the official service?", detail: "Keep the code private, open the service directly, and review recent activity. Secure the account if you did not initiate the action." },
+  ],
+  "the-session-hijack": [
+    { id: "session", number: "01", title: "Inspect active sessions", prompt: "Do you recognise every signed-in device?", detail: "An attacker may use an already-authenticated session. Review devices and session activity inside the genuine service." },
+    { id: "permissions", number: "02", title: "Review connected apps", prompt: "Does any app have access you did not approve?", detail: "Connected apps and access grants can retain permissions. Revoke anything unfamiliar or no longer needed." },
+    { id: "revoke", number: "03", title: "Close unknown access", prompt: "Can you end sessions you do not trust?", detail: "Sign out unfamiliar sessions, change exposed credentials, and use multifactor authentication where available." },
+  ],
+  "lock-it-down": [
+    { id: "trusted-device", number: "01", title: "Choose a trusted device", prompt: "Could the current device be compromised?", detail: "If you suspect a device is unsafe, avoid entering new credentials there. Use a trusted device to begin account recovery." },
+    { id: "official-route", number: "02", title: "Use the official recovery route", prompt: "Are you following a verified process?", detail: "Avoid recovery links from unexpected messages. Navigate to the service yourself and follow its official account recovery instructions." },
+    { id: "review", number: "03", title: "Review access after recovery", prompt: "Have unfamiliar sessions and recovery details been checked?", detail: "After regaining access, revoke unfamiliar sessions and check recovery email addresses, phone numbers, connected apps, and recent activity." },
   ],
 };
 
