@@ -932,7 +932,7 @@ export default function InteractiveExperiencePage() {
                 {currentIndex === 0 && (
                   <section className={styles.evidenceScan} aria-labelledby="evidence-scan-title">
                     <div className={styles.evidenceScanHeader}>
-                      <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect at least two clues. Good investigators look beyond the first impression.</p></div>
+                      <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect all three clues. Good investigators look beyond the first impression.</p></div>
                       <span className={styles.evidenceCounter}>{Math.min(inspectedEvidence.size, 3)}/3 clues</span>
                     </div>
                     <div className={styles.evidenceClueGrid}>
