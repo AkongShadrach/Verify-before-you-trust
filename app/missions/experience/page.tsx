@@ -355,6 +355,8 @@ export default function InteractiveExperiencePage() {
   const [seasonTitle, setSeasonTitle] = useState("The Art of Deception");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [inspectedEvidence, setInspectedEvidence] = useState<Set<string>>(new Set());
+  const [investigationComplete, setInvestigationComplete] = useState(false);
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [challengeStartedAt, setChallengeStartedAt] = useState<string | null>(null);
   const [secondsRemaining, setSecondsRemaining] = useState<number | null>(null);
@@ -582,7 +584,16 @@ export default function InteractiveExperiencePage() {
   const allCorrect = challenges.length > 0 && correctIds.size >= challenges.length;
   const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
 
+  const inspectEvidence = (clueId: string) => {
+    const next = new Set(inspectedEvidence);
+    next.add(clueId);
+    setInspectedEvidence(next);
+    if (next.size >= 2) setInvestigationComplete(true);
+  };
+
   const chooseAvatar = (id: string) => {
+    setInspectedEvidence(new Set());
+    setInvestigationComplete(false);
     setAvatarId(id);
     try { window.localStorage.setItem(GAME_AVATAR_KEY, id); } catch {}
     setLineIndex(0);
@@ -740,6 +751,8 @@ export default function InteractiveExperiencePage() {
   }
 
   function restartStory() {
+    setInspectedEvidence(new Set());
+    setInvestigationComplete(false);
     setLineIndex(0);
     setCurrentIndex(0);
     setSelectedIndex(null);
@@ -850,7 +863,32 @@ export default function InteractiveExperiencePage() {
             )}
             <div className={styles.question}><span className={styles.kicker}>YOUR DECISION</span><h1>{currentChallenge.title}</h1>{currentChallenge.description && <p>{currentChallenge.description}</p>}</div>
             {!attemptId ? (
-              <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting}>{starting ? "Preparing challenge..." : "Enter challenge"} <ArrowRight size={18}/></button></div>
+              <>
+                {currentIndex === 0 && !investigationComplete && (
+                  <section className={styles.evidenceScan} aria-labelledby="evidence-scan-title">
+                    <div className={styles.evidenceScanHeader}>
+                      <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect at least two clues. Good investigators look beyond the first impression.</p></div>
+                      <span className={styles.evidenceCounter}>{inspectedEvidence.size}/2 clues</span>
+                    </div>
+                    <div className={styles.evidenceClueGrid}>
+                      {[
+                        { id: "source", number: "01", title: "Inspect the source", prompt: "Who is contacting you?", detail: "A familiar name, profile photo, logo, or caller ID can be copied. Verify the person through a separate channel you already trust." },
+                        { id: "pressure", number: "02", title: "Read the pressure", prompt: "Are they rushing or frightening you?", detail: "Urgency, secrecy, threats, and emotional pressure are tactics that can push people to act before checking." },
+                        { id: "request", number: "03", title: "Examine the request", prompt: "What do they want you to do?", detail: "Requests for money, OTPs, PINs, passwords, personal data, links, or account approvals deserve independent verification." },
+                      ].map((clue) => {
+                        const inspected = inspectedEvidence.has(clue.id);
+                        return <button key={clue.id} type="button" className={`${styles.evidenceClue} ${inspected ? styles.evidenceClueInspected : ""}`} aria-expanded={inspected} onClick={() => inspectEvidence(clue.id)}>
+                          <span className={styles.evidenceClueTop}><span className={styles.evidenceNumber}>{clue.number}</span><span className={styles.evidenceStatus}>{inspected ? "INSPECTED ✓" : "TAP TO INSPECT"}</span></span>
+                          <strong>{clue.title}</strong><span className={styles.evidencePrompt}>{clue.prompt}</span>
+                          {inspected && <span className={styles.evidenceDetail}>{clue.detail}</span>}
+                        </button>;
+                      })}
+                    </div>
+                    <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect any two clues to unlock the challenge."}</p>
+                  </section>
+                )}
+                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 2 clues to continue" : "Enter challenge"} <ArrowRight size={18}/></button></div>
+              </>
             ) : (
               <>
                 <div className={styles.choiceList}>{currentOptions.map((option, index) => <button key={`${currentChallenge.id}-${index}`} type="button" className={`${styles.choice} ${selectedIndex === index ? styles.choiceSelected : ""}`} disabled={submitting} onClick={() => setSelectedIndex(index)}><span className={styles.choiceLetter}>{String.fromCharCode(65 + index)}</span><span>{option}</span><span className={styles.choiceArrow}><ArrowRight size={17}/></span></button>)}</div>
