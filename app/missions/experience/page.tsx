@@ -1090,6 +1090,10 @@ export default function InteractiveExperiencePage() {
                         </button>;
                       })}
                     </div>
+                    <div className={styles.evidenceProgressTrack} role="progressbar" aria-label="Evidence investigation progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(inspectedEvidence.size, 3)}>
+                      <span style={{ width: `${(Math.min(inspectedEvidence.size, 3) / 3) * 100}%` }} />
+                    </div>
+                    <div className={styles.evidenceProgressMeta}><span>{investigationComplete ? "INVESTIGATION COMPLETE" : "INVESTIGATION PROGRESS"}</span><strong>{Math.min(inspectedEvidence.size, 3)} OF 3 CLUES</strong></div>
                     <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect all three clues to unlock the challenge."}</p>
                   </section>
                 )}
