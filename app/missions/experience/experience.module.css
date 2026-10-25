@@ -333,3 +333,15 @@
 .evidenceProgressMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a9c8c0;font-size:9px;font-weight:900;letter-spacing:.1em}
 .evidenceProgressMeta strong{color:#f2c94c;font-size:9px}
 @media(prefers-reduced-motion:reduce){.evidenceProgressTrack>span{transition:none}}
+
+
+.evidenceRecap{margin:14px 0 20px;padding:clamp(15px,3vw,21px);border:1px solid rgba(92,220,188,.24);border-radius:15px;background:linear-gradient(145deg,rgba(10,38,45,.78),rgba(8,27,36,.92));text-align:left}
+.evidenceRecapHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9ed8cb;font-size:9px;font-weight:900;letter-spacing:.14em}
+.evidenceRecapHeading strong{display:inline-flex;align-items:center;gap:5px;color:#74e2bd;font-size:9px}
+.evidenceRecap h2{margin:9px 0 12px;color:#f0fffb;font-size:clamp(16px,2.3vw,20px);line-height:1.35}
+.evidenceRecap ul{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.evidenceRecap li{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-top:1px solid rgba(123,174,178,.13)}
+.evidenceRecap li>span{display:grid;place-items:center;flex:0 0 28px;height:28px;border:1px solid rgba(92,220,188,.22);border-radius:8px;color:#8de4cc;font-size:10px;font-weight:900}
+.evidenceRecap li strong{display:block;color:#e9f8f4;font-size:12px}
+.evidenceRecap li p{margin:4px 0 0;color:#a9c8c0;font-size:11px;line-height:1.55}
+@media(max-width:650px){.evidenceRecap{padding:14px;margin:12px 0 16px}.evidenceRecapHeading{align-items:flex-start}}
