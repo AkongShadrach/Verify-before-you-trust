@@ -118,6 +118,22 @@ const episodeEvidence: Record<string, EvidenceClue[]> = {
   ],
 };
 
+type EpisodeSetting = { city: string; country: string; context: string };
+
+// Nigerian field settings establish a grounded story world without stereotyping any location.
+const episodeSettings: Record<string, EpisodeSetting> = {
+  "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help." },
+  "the-urgency-game": { city: "Abuja", country: "Nigeria", context: "A message claims an important opportunity or account will disappear unless you act immediately." },
+  "the-phishing-trap": { city: "Ibadan", country: "Nigeria", context: "A message imitates a familiar online service and asks you to follow a link." },
+  "trust-me-im-from-your-bank": { city: "Port Harcourt", country: "Nigeria", context: "An unsolicited caller claims to be protecting your bank account and pushes you to take action." },
+  "the-missing-otp": { city: "Enugu", country: "Nigeria", context: "An unexpected verification code arrives, followed by a request to forward it." },
+  "the-payment-that-never-came": { city: "Lagos", country: "Nigeria", context: "A customer presents a payment screenshot and wants to collect goods before the funds are confirmed." },
+  "the-pos-switch": { city: "Calabar", country: "Nigeria", context: "A busy point-of-sale transaction requires careful checks of the amount, recipient, and final status." },
+  "the-payment-link": { city: "Kano", country: "Nigeria", context: "A payment link arrives with a request to pay quickly; the destination and recipient need independent checks." },
+  "the-recovery-phrase": { city: "Accra", country: "Ghana", context: "A crypto wallet user is approached by someone claiming they need a recovery phrase to help." },
+  "the-account-under-siege": { city: "Nairobi", country: "Kenya", context: "An account security alert needs to be checked through the service itself, not an unexpected link." },
+};
+
 function getEpisodeEvidence(slug: string): EvidenceClue[] {
   return episodeEvidence[slug] ?? genericEvidenceClues;
 }
@@ -881,6 +897,7 @@ export default function InteractiveExperiencePage() {
             </div>
             <div className={styles.storyText} aria-live="polite">
               <p className={styles.kicker}>{missionLabel}</p>
+              {episodeSettings[missionSlug] && <div className={styles.fieldSetting}><span className={styles.fieldSettingPin} aria-hidden="true">●</span><span><strong>FIELD LOCATION · {episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong><small>{episodeSettings[missionSlug].context}</small></span></div>}
               <h1>{introHeading}</h1>
               <p className={styles.storyLine}>{introLines[Math.min(lineIndex, introLines.length - 1)]}</p>
               <div className={styles.lineProgress} aria-label={`Introduction ${Math.min(lineIndex + 1, introLines.length)} of ${introLines.length}`}>{introLines.map((_, i) => <span key={i} className={i <= lineIndex ? styles.lineActive : ""} />)}</div>
