@@ -324,3 +324,11 @@
 .branchConsequence p{margin:0;color:#d3e7e1;font-size:12px;line-height:1.7}
 .branchConsequence small{display:block;margin-top:12px;padding-top:10px;border-top:1px solid rgba(123,174,178,.16);color:#a9c8c0;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.6}
 @media(max-width:650px){.branchConsequence{padding:14px;margin:12px 0 16px}.branchConsequence p{font-size:12px}}
+
+
+/* Clear, accessible progress feedback for the required evidence investigation. */
+.evidenceProgressTrack{height:7px;margin:14px 0 8px;overflow:hidden;border:1px solid rgba(130,190,180,.18);border-radius:999px;background:rgba(4,20,27,.82)}
+.evidenceProgressTrack>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3ccca0,#f2c94c);transition:width .28s ease}
+.evidenceProgressMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a9c8c0;font-size:9px;font-weight:900;letter-spacing:.1em}
+.evidenceProgressMeta strong{color:#f2c94c;font-size:9px}
+@media(prefers-reduced-motion:reduce){.evidenceProgressTrack>span{transition:none}}
