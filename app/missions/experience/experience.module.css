@@ -263,6 +263,7 @@
 .evidenceClue strong{font-size:13px;line-height:1.35}
 .evidencePrompt{color:#a7c7c3;font-size:11px;line-height:1.45}
 .evidenceDetail{display:block;padding-top:9px;border-top:1px solid rgba(123,174,178,.18);color:#d2e8e3;font-size:11px;line-height:1.55}
+.evidenceDetail[hidden]{display:none!important}
 .evidenceInstruction{margin:13px 0 0;color:#82aaa4;font-size:11px;line-height:1.5;font-weight:700}
 @media(max-width:650px){
  .evidenceScan{padding:15px;border-radius:16px}
