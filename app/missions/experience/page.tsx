@@ -864,7 +864,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.question}><span className={styles.kicker}>YOUR DECISION</span><h1>{currentChallenge.title}</h1>{currentChallenge.description && <p>{currentChallenge.description}</p>}</div>
             {!attemptId ? (
               <>
-                {currentIndex === 0 && !investigationComplete && (
+                {currentIndex === 0 && (
                   <section className={styles.evidenceScan} aria-labelledby="evidence-scan-title">
                     <div className={styles.evidenceScanHeader}>
                       <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect at least two clues. Good investigators look beyond the first impression.</p></div>
