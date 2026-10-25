@@ -147,22 +147,22 @@ type EpisodeStoryProfile = {
 const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
   "the-friendly-stranger": {
     headings: ["A stranger opens the conversation.", "Trust is being built quickly.", "Small requests can test your boundaries.", "Choose what earns your trust."],
-    lines: ["A friendly stranger starts a conversation online and quickly seems unusually interested in you.", "The contact builds rapport before asking for help, information, or a small favour.", "You must judge the request by evidence, not friendliness or a convincing profile.", "Your objective: set safe boundaries and verify claims before sharing anything valuable."],
+    lines: ["In Lagos, you meet someone through social media who quickly wants to move the conversation into private messages.", "After building rapport, the person asks for personal details and hints that they urgently need a small favour.", "A familiar profile photo and warm conversation do not prove identity or make the request safe.", "Your objective: protect personal information, set boundaries, and verify claims through an independent channel."],
     takeaway: "Friendliness is not proof of identity. Keep personal details private, question unusual requests, and verify a person's claims independently."
   },
   "the-urgency-game": {
     headings: ["A deadline appears.", "Pressure changes your thinking.", "The clock is part of the trap.", "Take back control of the decision."],
-    lines: ["A message arrives with an offer or warning that supposedly expires today.", "The sender pushes you to act before you can check the details.", "Fear of loss and urgency are being used to bypass careful judgment.", "Your objective: slow down, verify the request independently, and refuse unsafe pressure."],
+    lines: ["In Abuja, a message claims you must confirm an opportunity or resolve an account issue before the end of the day.", "The sender warns that you will lose access or miss out unless you click a link immediately.", "The deadline has not been independently confirmed; fear of loss may be driving the request.", "Your objective: pause, open the relevant official service yourself, and verify the claim before acting."],
     takeaway: "Urgency is a tactic, not evidence. Pause and verify independently before sending money, sharing codes, or opening links."
   },
   "the-phishing-trap": {
     headings: ["The message looks official.", "The details tell another story.", "A link is not proof of safety.", "Inspect before you click."],
-    lines: ["A convincing message claims that an account needs attention.", "The branding may look familiar, but the sender, destination, or wording deserves scrutiny.", "A link can lead somewhere different from the service it appears to represent.", "Your objective: inspect the evidence and reach the service through an independently found official channel."],
+    lines: ["In Ibadan, you receive a message using familiar branding and claiming that your online account needs attention.", "The message urges you to follow a link, but the sender and full destination have not been verified.", "A copied logo or convincing page can hide a lookalike website designed to collect your login details.", "Your objective: avoid the message link and reach the service through its official app or an independently verified address."],
     takeaway: "A familiar logo or urgent warning can be copied. Check the sender and destination, and use an official channel you find independently."
   },
   "trust-me-im-from-your-bank": {
     headings: ["A caller claims to be your bank.", "Confidence does not prove identity.", "Your security codes stay yours.", "Verify the caller independently."],
-    lines: ["Someone calls and claims to be protecting your bank account.", "The caller sounds authoritative and may insist that immediate action is necessary.", "Requests for an OTP, PIN, password, or unusual USSD action are serious warning signs.", "Your objective: end the unsolicited interaction and contact your bank through a trusted official channel."],
+    lines: ["In Port Harcourt, you receive an unexpected call from someone claiming to be from your bank's fraud team.", "The caller says your account is at risk and asks you to act while they stay on the line.", "They may request an OTP, PIN, password, or unfamiliar USSD action; these are serious warning signs.", "Your objective: end the call and contact your bank through an independently verified official channel."],
     takeaway: "Caller ID, logos, and confident language do not establish identity. Never disclose PINs or OTPs; contact your bank using independently verified details."
   },
   "the-missing-otp": {
@@ -197,12 +197,12 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
   },
   "the-payment-that-never-came": {
     headings: ["A customer says the payment is complete.", "A screenshot is not settlement.", "Check the account, not the claim.", "Verify before releasing the goods."],
-    lines: ["A customer shows a payment notification or screenshot and asks to leave with the goods.", "The evidence may be delayed, edited, or unrelated to your account.", "The reliable check is the transaction record in your own official bank or payment service.", "Your objective: confirm the funds through your own account before treating the payment as complete."],
+    lines: ["In a Lagos shop, a customer shows a transfer screenshot and asks to collect the goods immediately.", "The screenshot looks convincing, but it may be edited, delayed, or refer to another transaction.", "The reliable evidence is the transaction record in your own official bank or payment app—not the customer's screen.", "Your objective: confirm the funds and transaction details in your own account before releasing the goods."],
     takeaway: "Do not rely on screenshots or messages as proof of payment. Confirm the transaction in your own official account before releasing goods or services."
   },
   "the-pos-switch": {
     headings: ["A POS transaction feels routine.", "A small switch can redirect the money.", "Watch the amount and destination.", "Confirm the transaction yourself."],
-    lines: ["You are making or receiving a payment at a busy point of sale.", "A device, amount, recipient, or transaction prompt may be changed while attention is elsewhere.", "Rushing or trusting a displayed success message can hide a mismatch.", "Your objective: verify the amount, recipient, and final transaction record before proceeding."],
+    lines: ["In Calabar, you are paying a merchant or handling a customer transaction at a busy point-of-sale counter.", "Queues and distractions can draw attention away from the amount, recipient, or transaction status.", "Never share your PIN or assume a screen message alone proves the correct transaction was completed.", "Your objective: confirm the amount and recipient, protect your PIN, and check the final transaction record."],
     takeaway: "At a POS terminal, confirm the amount and recipient, protect your PIN, and check the final transaction status through the appropriate account or receipt."
   },
   "the-payment-link": {
