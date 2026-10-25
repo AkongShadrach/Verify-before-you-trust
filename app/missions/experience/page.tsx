@@ -145,6 +145,22 @@ const localDecisionDebriefs: Record<string, LocalDecisionDebrief> = {
     safer: "You checked the amount and recipient and protected your PIN before relying on the final transaction record.",
     risky: "A mismatch or rushed confirmation can send money to the wrong place or hide a failed transaction. Protect your PIN and verify the amount, recipient, and status."
   },
+  "the-missing-otp": {
+    safer: "You kept the unexpected verification code private and chose to review your account through the official service.",
+    risky: "Forwarding an OTP can let someone complete a login or account reset as you. Never share the code; secure the account directly and review recent activity."
+  },
+  "the-account-under-siege": {
+    safer: "You checked the alert in the official service and reviewed unfamiliar sessions instead of trusting an unexpected link.",
+    risky: "Ignoring a genuine alert or following a fake alert link can leave an account exposed. Open the service directly, review sessions, and secure any unfamiliar access."
+  },
+  "the-payment-link": {
+    safer: "You checked the destination and recipient independently before entering payment details or authorising a transfer.",
+    risky: "A fake payment page can capture card or login details, while a misleading recipient can divert funds. Stop and verify through the official service."
+  },
+  "the-recovery-phrase": {
+    safer: "You kept the wallet recovery phrase private and refused to disclose it to a supposed helper or website.",
+    risky: "Anyone with the recovery phrase may gain control of the wallet. Never share or enter it on a support page; if exposed, seek trusted wallet-specific recovery guidance immediately."
+  },
 };
 
 
@@ -187,6 +203,30 @@ const branchConsequences: Record<string, BranchConsequence> = {
     saferScene: "You check the amount, recipient, and final status while keeping your PIN private. You have a clearer record if anything looks wrong.",
     riskyTitle: "A mismatch can go unnoticed",
     riskyScene: "A rushed approval can hide an incorrect amount or destination. Check the transaction record promptly and contact your provider if anything does not match."
+  },
+  "the-missing-otp": {
+    saferTitle: "The code stays yours",
+    saferScene: "You do not forward the unexpected code. You open the service directly and check whether anyone has attempted to access your account.",
+    riskyTitle: "A code can open the door",
+    riskyScene: "Sharing the OTP may help someone complete a login or reset. Do not share further codes; secure the account through the official app or website."
+  },
+  "the-account-under-siege": {
+    saferTitle: "You take control of account security",
+    saferScene: "You review active sessions through the genuine service and remove access you do not recognise.",
+    riskyTitle: "Unverified access remains a risk",
+    riskyScene: "A suspicious session may remain active if the alert is ignored. Open the service directly, review sessions, and update credentials if compromise is suspected."
+  },
+  "the-payment-link": {
+    saferTitle: "Payment waits for verification",
+    saferScene: "You check the destination and recipient through an independent official route before paying.",
+    riskyTitle: "The link gets an opening",
+    riskyScene: "Entering details on an imitation page may expose payment or login information. Stop using the link and contact the service through its official channel."
+  },
+  "the-recovery-phrase": {
+    saferTitle: "Your wallet remains under your control",
+    saferScene: "You keep the recovery phrase private. A legitimate helper does not need you to reveal this secret.",
+    riskyTitle: "Wallet control may be exposed",
+    riskyScene: "If the phrase is shared, someone may take control of the wallet. Never share it; if it was exposed, use trusted wallet-specific guidance to protect remaining assets."
   }
 };
 
@@ -202,6 +242,10 @@ const localActionChecklists: Record<string, LocalActionChecklist> = {
   "trust-me-im-from-your-bank": { title: "When someone calls claiming to be your bank", steps: ["Never disclose your PIN, password, or OTP to the caller.", "End the unsolicited call; use the number on your card or the bank's official app.", "If you shared details, contact the bank immediately to secure the account and review transactions."] },
   "the-payment-that-never-came": { title: "Before releasing goods after a transfer", steps: ["Open your own banking or payment app directly.", "Confirm the transaction status, amount, and recipient in your account history.", "If the funds are missing or pending, hold the goods and contact your provider through official support."] },
   "the-pos-switch": { title: "Before confirming a POS transaction", steps: ["Check the amount and recipient on the terminal before approving.", "Cover the keypad and never share your PIN with anyone.", "Keep the receipt and verify the final transaction status through your own bank or payment service."] },
+  "the-missing-otp": { title: "When an unexpected OTP arrives", steps: ["Never forward the code, even if someone says it arrived by mistake.", "Open the relevant service directly and review recent account activity.", "If you did not initiate the action, change your password and contact official support."] },
+  "the-account-under-siege": { title: "When an account security alert arrives", steps: ["Do not use the alert's link; open the service directly.", "Review recent logins and sign out unfamiliar sessions.", "Change exposed credentials, enable multifactor authentication, and check recovery options."] },
+  "the-payment-link": { title: "Before paying through a link", steps: ["Inspect the destination and do not enter details on an unexpected page.", "Confirm the recipient and reason for payment through a separate trusted channel.", "Open the provider's official app or website yourself and verify the transaction there."] },
+  "the-recovery-phrase": { title: "Protect your crypto recovery phrase", steps: ["Never share the phrase or enter it into a support chat or website.", "Use only your genuine wallet app and trusted wallet-provider guidance.", "If the phrase was exposed, treat the wallet as compromised and seek trusted, wallet-specific steps to protect remaining assets."] },
 };
 
 const episodeSettings: Record<string, EpisodeSetting> = {
