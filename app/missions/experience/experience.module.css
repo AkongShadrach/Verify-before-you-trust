@@ -303,3 +303,13 @@
 .localDebrief{margin:12px 0 0;padding:14px 16px;border:1px solid rgba(91,218,183,.26);border-left:3px solid #e0b52f;border-radius:12px;background:linear-gradient(110deg,rgba(12,54,55,.8),rgba(8,34,43,.86))}
 .localDebrief>span{display:block;color:#e9c64f;font-size:9px;font-weight:900;letter-spacing:.14em}
 .localDebrief p{margin:7px 0 0;color:#d3e7e1;font-size:12px;line-height:1.65}
+
+
+/* Practical take-home checklist makes each supported episode actionable offline. */
+.actionChecklist{margin:14px 0 22px;padding:clamp(16px,3vw,22px);border:1px solid rgba(218,170,42,.27);border-radius:15px;background:linear-gradient(145deg,rgba(43,39,22,.28),rgba(9,35,43,.86));text-align:left}
+.actionChecklistLabel{color:#e9c64f;font-size:9px;font-weight:900;letter-spacing:.15em}
+.actionChecklist h2{margin:8px 0 14px;color:#f0fffb;font-size:clamp(17px,2.5vw,21px);line-height:1.35}
+.actionChecklist ol{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.actionChecklist li{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-top:1px solid rgba(123,174,178,.14)}
+.actionChecklist li>span{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:rgba(218,170,42,.12);color:#f2c94c;font-size:10px;font-weight:900}
+.actionChecklist li p{margin:2px 0 0;color:#d3e7e1;font-size:12px;line-height:1.65}
