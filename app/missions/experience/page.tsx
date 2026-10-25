@@ -1225,7 +1225,7 @@ export default function InteractiveExperiencePage() {
             <section className={styles.evidenceRecap} aria-label="Evidence reviewed in this episode">
               <div className={styles.evidenceRecapHeading}><span>INVESTIGATION RECAP</span><strong><CheckCircle2 size={15} /> 3 CLUES REVIEWED</strong></div>
               <h2>What helped you read the situation</h2>
-              <ul>{getEpisodeEvidence(missionSlug).map((clue) => <li key={clue.id}><span>{clue.number}</span><div><strong>{clue.title}</strong><p>{clue.prompt}</p></div></li>)}</ul>
+              <ul>{getEpisodeEvidence(missionSlug).map((clue) => <li key={clue.id}><span>{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
             </section>
             {localDecisionDebriefs[missionSlug] && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? localDecisionDebriefs[missionSlug].safer : localDecisionDebriefs[missionSlug].risky}</p></div>}
             {branchConsequences[missionSlug] && <section className={`${styles.branchConsequence} ${outcome.correct ? styles.branchSafer : styles.branchRisky}`} aria-live="polite" aria-label="Story consequence">
