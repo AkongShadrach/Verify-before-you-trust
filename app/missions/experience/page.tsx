@@ -1021,6 +1021,7 @@ export default function InteractiveExperiencePage() {
             <p className={styles.kicker}>YOUR IN-GAME IDENTITY</p>
             <h1>Choose the face that represents you.</h1>
             <p className={styles.avatarIntro}>Choose your cyber identity before entering {missionLabel}. This character is separate from your account profile and stays on this device.</p>
+            {episodeSettings[missionSlug] && <div className={styles.fieldSetting}><span className={styles.fieldSettingPin} aria-hidden="true">●</span><span><strong>ADVENTURE LOCATION · {episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong><small>{episodeSettings[missionSlug].context}</small></span></div>}
             <div className={styles.avatarGrid}>
               {gameAvatars.map((avatar) => (
                 <button key={avatar.id} type="button" className={`${styles.avatarOption} ${avatarId === avatar.id ? styles.avatarOptionSelected : ""}`} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
@@ -1049,7 +1050,7 @@ export default function InteractiveExperiencePage() {
             </div>
             <div className={styles.storyText} aria-live="polite">
               <p className={styles.kicker}>{missionLabel}</p>
-              {episodeSettings[missionSlug] && <div className={styles.fieldSetting}><span className={styles.fieldSettingPin} aria-hidden="true">●</span><span><strong>FIELD LOCATION · {episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong><small>{episodeSettings[missionSlug].context}</small></span></div>}
+              {episodeSettings[missionSlug] && <div className={styles.fieldSetting}><span className={styles.fieldSettingPin} aria-hidden="true">●</span><span><strong>ADVENTURE LOCATION · {episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong><small>{episodeSettings[missionSlug].context}</small></span></div>}
               <h1>{introHeading}</h1>
               <p className={styles.storyLine}>{introLines[Math.min(lineIndex, introLines.length - 1)]}</p>
               <div className={styles.lineProgress} aria-label={`Introduction ${Math.min(lineIndex + 1, introLines.length)} of ${introLines.length}`}>{introLines.map((_, i) => <span key={i} className={i <= lineIndex ? styles.lineActive : ""} />)}</div>
