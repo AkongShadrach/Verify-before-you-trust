@@ -1108,14 +1108,14 @@ export default function InteractiveExperiencePage() {
                     <div className={styles.evidenceClueGrid}>
                       {getEpisodeEvidence(missionSlug).map((clue) => {
                         const inspected = inspectedEvidence.has(clue.id);
-                        return <button key={clue.id} type="button" className={`${styles.evidenceClue} ${inspected ? styles.evidenceClueInspected : ""}`} aria-label={`${clue.title}. ${inspected ? "Evidence inspected." : "Inspect this evidence clue."}`} aria-expanded={inspected} onClick={() => inspectEvidence(clue.id)}>
+                        return <button key={clue.id} type="button" className={`${styles.evidenceClue} ${inspected ? styles.evidenceClueInspected : ""}`} aria-label={`${clue.title}. ${inspected ? "Evidence inspected." : "Inspect this evidence clue."}`} aria-expanded={inspected} aria-controls={`evidence-detail-${clue.id}`} onClick={() => inspectEvidence(clue.id)}>
                           <span className={styles.evidenceClueTop}><span className={styles.evidenceNumber}>{clue.number}</span><span className={styles.evidenceStatus}>{inspected ? "INSPECTED ✓" : "TAP TO INSPECT"}</span></span>
                           <strong>{clue.title}</strong><span className={styles.evidencePrompt}>{clue.prompt}</span>
-                          {inspected && <span className={styles.evidenceDetail} role="status" aria-live="polite">{clue.detail}</span>}
+                          <span id={`evidence-detail-${clue.id}`} className={styles.evidenceDetail} role="status" aria-live="polite" hidden={!inspected}>{clue.detail}</span>
                         </button>;
                       })}
                     </div>
-                    <div className={styles.evidenceProgressTrack} role="progressbar" aria-label="Evidence investigation progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(inspectedEvidence.size, 3)}>
+                    <div className={styles.evidenceProgressTrack} role="progressbar" aria-label="Evidence investigation progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(inspectedEvidence.size, 3)} aria-valuetext={`${Math.min(inspectedEvidence.size, 3)} of 3 clues inspected`}>
                       <span style={{ width: `${(Math.min(inspectedEvidence.size, 3) / 3) * 100}%` }} />
                     </div>
                     <div className={styles.evidenceProgressMeta}><span>{investigationComplete ? "INVESTIGATION COMPLETE" : "INVESTIGATION PROGRESS"}</span><strong>{Math.min(inspectedEvidence.size, 3)} OF 3 CLUES</strong></div>
