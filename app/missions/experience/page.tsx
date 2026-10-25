@@ -793,10 +793,16 @@ export default function InteractiveExperiencePage() {
   const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
 
   const inspectEvidence = (clueId: string) => {
+    if (inspectedEvidence.has(clueId)) return;
     const next = new Set(inspectedEvidence);
     next.add(clueId);
     setInspectedEvidence(next);
-    if (next.size >= 3) setInvestigationComplete(true);
+    if (next.size >= 3) {
+      setInvestigationComplete(true);
+      playGameSound("complete");
+    } else {
+      playGameSound("unlock");
+    }
   };
 
   const chooseAvatar = (id: string) => {
