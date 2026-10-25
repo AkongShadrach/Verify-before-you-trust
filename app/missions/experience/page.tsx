@@ -1084,12 +1084,12 @@ export default function InteractiveExperiencePage() {
             )}
             <div className={styles.missionProgress}><span style={{ width: `${((currentIndex + 1) / challenges.length) * 100}%` }} /></div>
             {episodeSettings[missionSlug] && <aside className={styles.fieldBriefing} aria-label="Local scenario briefing"><div className={styles.fieldBriefingTop}><span>FIELD BRIEFING</span><strong>{episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong></div><p>{episodeSettings[missionSlug].context}</p></aside>}
-            <div className={styles.messageCard}>
+            {attemptId && <div className={styles.messageCard}>
               <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
               <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Episode {missionNumberLabel} · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>
               <p>{currentChallenge.scenario_text}</p>
               <div className={styles.messageFooter}><span>Scenario loaded from Mission Center</span><span className={styles.typingDots}><i /><i /><i /></span></div>
-            </div>
+            </div>}
             {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
               <div className={[styles.timerBar, styles.timerBarSticky, secondsRemaining !== null && secondsRemaining <= 10 ? styles.timerUrgent : "", secondsRemaining === 0 ? styles.timerExpired : ""].filter(Boolean).join(" ")} role="timer" aria-label={`Time remaining while choosing: ${formattedTime}`}>
                 <span className={styles.timerLabel}>TIME REMAINING</span><strong>{formattedTime}</strong>
@@ -1097,7 +1097,7 @@ export default function InteractiveExperiencePage() {
                 {secondsRemaining === 0 && <span className={styles.timerNotice} role="status">Time expired. Submit your decision to record the outcome.</span>}
               </div>
             )}
-            <div className={styles.question}><span className={styles.kicker}>YOUR DECISION</span><h1>{currentChallenge.title}</h1>{currentChallenge.description && <p>{currentChallenge.description}</p>}</div>
+            {attemptId && <div className={styles.question}><span className={styles.kicker}>YOUR DECISION</span><h1>{currentChallenge.title}</h1>{currentChallenge.description && <p>{currentChallenge.description}</p>}</div>}
             {!attemptId ? (
               <>
                 {currentIndex === 0 && (
@@ -1123,7 +1123,7 @@ export default function InteractiveExperiencePage() {
                     <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect all three clues to unlock the challenge."}</p>
                   </section>
                 )}
-                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 3 clues to continue" : "Enter challenge"} <ArrowRight size={18}/></button></div>
+                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 3 clues to continue" : "Begin Challenge"} <ArrowRight size={18}/></button></div>
               </>
             ) : (
               <>
