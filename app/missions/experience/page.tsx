@@ -227,6 +227,30 @@ const branchConsequences: Record<string, BranchConsequence> = {
     saferScene: "You keep the recovery phrase private. A legitimate helper does not need you to reveal this secret.",
     riskyTitle: "Wallet control may be exposed",
     riskyScene: "If the phrase is shared, someone may take control of the wallet. Never share it; if it was exposed, use trusted wallet-specific guidance to protect remaining assets."
+  },
+  "the-device-is-the-door": {
+    saferTitle: "The device becomes harder to misuse",
+    saferScene: "You secure the phone and review its access to sensitive accounts, reducing the chance that casual or unauthorised access becomes an account compromise.",
+    riskyTitle: "One unlocked device exposes more",
+    riskyScene: "An accessible device may expose messages and account recovery routes. Lock it, review signed-in sessions from a trusted device, and secure affected accounts."
+  },
+  "the-code-they-need": {
+    saferTitle: "Authentication stays in your hands",
+    saferScene: "You refuse to hand over the code and verify the request through the service itself, keeping the account's authentication step under your control.",
+    riskyTitle: "The code may complete the attack",
+    riskyScene: "A shared code may let someone finish a login or recovery process. Stop sharing codes and review account activity through the official service."
+  },
+  "the-session-hijack": {
+    saferTitle: "You close the unknown doorway",
+    saferScene: "You review active sessions and revoke access you cannot verify, reducing the chance that an intruder can continue using an already-authenticated session.",
+    riskyTitle: "The intruder may stay signed in",
+    riskyScene: "Changing a password alone may not end every active session. Open the genuine service, revoke unfamiliar sessions, and review connected apps and access approvals."
+  },
+  "lock-it-down": {
+    saferTitle: "You secure access in the right order",
+    saferScene: "You verify the incident, use a trusted device, and prioritise access recovery and session review before returning to normal activity.",
+    riskyTitle: "A rushed response can leave gaps",
+    riskyScene: "Unverified links or changes on a compromised device can expose new credentials. Pause, use a trusted device, and follow the service's official recovery process."
   }
 };
 
