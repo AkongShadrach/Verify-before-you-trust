@@ -286,7 +286,7 @@
 
 
 /* Local field setting badge for grounded Nigerian and African episode stories. */
-.fieldSetting{display:flex;align-items:flex-start;gap:10px;margin:0 0 15px;padding:12px 14px;border:1px solid rgba(218,170,42,.32);border-radius:13px;background:linear-gradient(110deg,rgba(211,157,26,.1),rgba(12,47,51,.62));color:#f3f8e9}
+.fictionalStoryLabel{margin:-4px auto 16px;color:#77b6a7;font-size:9px;font-weight:900;letter-spacing:.13em;line-height:1.6;text-align:center}.fictionalStoryLabel span{color:#e7bd45;padding:0 3px}.fieldSetting{display:flex;align-items:flex-start;gap:10px;margin:0 0 15px;padding:12px 14px;border:1px solid rgba(218,170,42,.32);border-radius:13px;background:linear-gradient(110deg,rgba(211,157,26,.1),rgba(12,47,51,.62));color:#f3f8e9}
 .fieldSettingPin{flex-shrink:0;margin-top:2px;color:#e6b52e;font-size:12px}
 .fieldSetting strong{display:block;color:#f2c94c;font-size:10px;font-weight:900;letter-spacing:.12em;line-height:1.5}
 .fieldSetting small{display:block;margin-top:4px;color:#c1d8d2;font-size:12px;line-height:1.55}
