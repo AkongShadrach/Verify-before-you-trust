@@ -297,3 +297,9 @@
 .fieldBriefingTop span{color:#a9c8c0;font-size:9px;font-weight:900;letter-spacing:.15em}
 .fieldBriefingTop strong{color:#f2c94c;font-size:10px;font-weight:900;letter-spacing:.1em}
 .fieldBriefing p{margin:7px 0 0;color:#d1e4df;font-size:12px;line-height:1.6}
+
+
+/* Local impact debrief adds a grounded consequence after each supported decision. */
+.localDebrief{margin:12px 0 0;padding:14px 16px;border:1px solid rgba(91,218,183,.26);border-left:3px solid #e0b52f;border-radius:12px;background:linear-gradient(110deg,rgba(12,54,55,.8),rgba(8,34,43,.86))}
+.localDebrief>span{display:block;color:#e9c64f;font-size:9px;font-weight:900;letter-spacing:.14em}
+.localDebrief p{margin:7px 0 0;color:#d3e7e1;font-size:12px;line-height:1.65}
