@@ -150,6 +150,17 @@ const localDecisionDebriefs: Record<string, LocalDecisionDebrief> = {
 type EpisodeSetting = { city: string; country: string; context: string };
 
 // Nigerian field settings establish a grounded story world without stereotyping any location.
+type LocalActionChecklist = { title: string; steps: string[] };
+
+const localActionChecklists: Record<string, LocalActionChecklist> = {
+  "the-friendly-stranger": { title: "Before you trust a new online contact", steps: ["Keep your address, financial details, passwords, and verification codes private.", "Verify identity through a separate channel if the person makes an important claim.", "Do not send money or intimate material because of pressure, affection, or promises."] },
+  "the-urgency-game": { title: "When a message says act now", steps: ["Pause; do not use the message's link or phone number to verify its claim.", "Open the official app or type a trusted website address yourself.", "Ask a trusted person or official support channel to confirm the deadline before paying or approving anything."] },
+  "the-phishing-trap": { title: "Before opening an unexpected link", steps: ["Check the full sender address and destination without signing in.", "Open the service through its official app or a known bookmark instead.", "If you entered a password, change it from the genuine site and review active sessions."] },
+  "trust-me-im-from-your-bank": { title: "When someone calls claiming to be your bank", steps: ["Never disclose your PIN, password, or OTP to the caller.", "End the unsolicited call; use the number on your card or the bank's official app.", "If you shared details, contact the bank immediately to secure the account and review transactions."] },
+  "the-payment-that-never-came": { title: "Before releasing goods after a transfer", steps: ["Open your own banking or payment app directly.", "Confirm the transaction status, amount, and recipient in your account history.", "If the funds are missing or pending, hold the goods and contact your provider through official support."] },
+  "the-pos-switch": { title: "Before confirming a POS transaction", steps: ["Check the amount and recipient on the terminal before approving.", "Cover the keypad and never share your PIN with anyone.", "Keep the receipt and verify the final transaction status through your own bank or payment service."] },
+};
+
 const episodeSettings: Record<string, EpisodeSetting> = {
   "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help." },
   "the-urgency-game": { city: "Abuja", country: "Nigeria", context: "A message claims an important opportunity or account will disappear unless you act immediately." },
@@ -1014,6 +1025,7 @@ export default function InteractiveExperiencePage() {
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
             {localDecisionDebriefs[missionSlug] && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? localDecisionDebriefs[missionSlug].safer : localDecisionDebriefs[missionSlug].risky}</p></div>}
+            {localActionChecklists[missionSlug] && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{localActionChecklists[missionSlug].title}</h2><ol>{localActionChecklists[missionSlug].steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
             <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
