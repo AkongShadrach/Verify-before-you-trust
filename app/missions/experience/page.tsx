@@ -1052,7 +1052,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.introActions}>
               <button className={styles.skipButton} onClick={() => setStage("avatar")}><RotateCcw size={15} /> Change identity</button>
               <button className={styles.skipButton} onClick={beginDecision}>Skip introduction <ArrowRight size={16} /></button>
-              {lineIndex >= 4 && <button className={styles.primaryButton} onClick={beginDecision}>Enter Episode {missionNumberLabel} <ArrowRight size={18} /></button>}
+              {lineIndex >= introLines.length - 1 && <button className={styles.primaryButton} onClick={beginDecision}>Enter Episode {missionNumberLabel} <ArrowRight size={18} /></button>}
             </div>
           </div>
         )}
