@@ -118,6 +118,35 @@ const episodeEvidence: Record<string, EvidenceClue[]> = {
   ],
 };
 
+type LocalDecisionDebrief = { safer: string; risky: string };
+
+const localDecisionDebriefs: Record<string, LocalDecisionDebrief> = {
+  "the-friendly-stranger": {
+    safer: "You kept control of your personal information and chose to verify the new contact independently before deepening trust.",
+    risky: "Sharing personal details or acting on a stranger's request can enable impersonation, manipulation, or later fraud. Pause and verify identity through a separate trusted channel."
+  },
+  "the-urgency-game": {
+    safer: "You resisted the deadline pressure and chose to check the claim through an official channel you reached yourself.",
+    risky: "Acting under artificial pressure can lead to rushed payments, stolen credentials, or unsafe approvals. Stop and confirm the deadline independently."
+  },
+  "the-phishing-trap": {
+    safer: "You avoided trusting the message at face value and chose a known official route to check the account.",
+    risky: "Following an unverified link may expose passwords, payment details, or recovery codes. Close the page and open the service through its official app or a verified address."
+  },
+  "trust-me-im-from-your-bank": {
+    safer: "You kept your credentials private and chose to contact the bank using independently verified contact details.",
+    risky: "Sharing a PIN or OTP, or following unexpected USSD instructions, can put your funds at risk. End the call and contact your bank through an official channel."
+  },
+  "the-payment-that-never-came": {
+    safer: "You checked your own account rather than relying on a screenshot, helping prevent goods from leaving before payment is confirmed.",
+    risky: "A screenshot is not proof that funds have arrived. Check the transaction in your own official banking or payment app before releasing goods."
+  },
+  "the-pos-switch": {
+    safer: "You checked the amount and recipient and protected your PIN before relying on the final transaction record.",
+    risky: "A mismatch or rushed confirmation can send money to the wrong place or hide a failed transaction. Protect your PIN and verify the amount, recipient, and status."
+  },
+};
+
 type EpisodeSetting = { city: string; country: string; context: string };
 
 // Nigerian field settings establish a grounded story world without stereotyping any location.
@@ -984,6 +1013,7 @@ export default function InteractiveExperiencePage() {
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
+            {localDecisionDebriefs[missionSlug] && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? localDecisionDebriefs[missionSlug].safer : localDecisionDebriefs[missionSlug].risky}</p></div>}
             <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
