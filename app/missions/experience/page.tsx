@@ -161,6 +161,22 @@ const localDecisionDebriefs: Record<string, LocalDecisionDebrief> = {
     safer: "You kept the wallet recovery phrase private and refused to disclose it to a supposed helper or website.",
     risky: "Anyone with the recovery phrase may gain control of the wallet. Never share or enter it on a support page; if exposed, seek trusted wallet-specific recovery guidance immediately."
   },
+  "the-device-is-the-door": {
+    safer: "You secured the device and checked which sensitive accounts it could access, reducing the chance that someone nearby could use an unlocked phone to reach private information.",
+    risky: "An accessible phone may expose messages, recovery options, and signed-in accounts. Lock the device, review sessions from a trusted device, and secure accounts that may have been exposed."
+  },
+  "the-code-they-need": {
+    safer: "You kept the authentication code private and checked the request through the service itself rather than trusting the person asking for it.",
+    risky: "Sharing an authentication code can let someone complete a login or recovery attempt. Stop sharing codes and review account activity through the official service."
+  },
+  "the-session-hijack": {
+    safer: "You reviewed active sessions and revoked access you could not recognise, helping prevent an unknown user from continuing to use an authenticated session.",
+    risky: "An intruder may remain signed in even after a password change. Review active sessions, revoke unfamiliar access, and check connected apps and permissions."
+  },
+  "lock-it-down": {
+    safer: "You verified the incident and used a trusted device to secure access in a deliberate order instead of reacting to an unverified message.",
+    risky: "Rushed recovery steps or links on a compromised device can expose new credentials. Use a trusted device and follow the service's official recovery process."
+  },
 };
 
 
@@ -270,6 +286,10 @@ const localActionChecklists: Record<string, LocalActionChecklist> = {
   "the-account-under-siege": { title: "When an account security alert arrives", steps: ["Do not use the alert's link; open the service directly.", "Review recent logins and sign out unfamiliar sessions.", "Change exposed credentials, enable multifactor authentication, and check recovery options."] },
   "the-payment-link": { title: "Before paying through a link", steps: ["Inspect the destination and do not enter details on an unexpected page.", "Confirm the recipient and reason for payment through a separate trusted channel.", "Open the provider's official app or website yourself and verify the transaction there."] },
   "the-recovery-phrase": { title: "Protect your crypto recovery phrase", steps: ["Never share the phrase or enter it into a support chat or website.", "Use only your genuine wallet app and trusted wallet-provider guidance.", "If the phrase was exposed, treat the wallet as compromised and seek trusted, wallet-specific steps to protect remaining assets."] },
+  "the-device-is-the-door": { title: "When your phone may be exposed", steps: ["Lock the device and change its screen lock if someone may know it.", "From a trusted device, review important account sessions and sign out unfamiliar access.", "Secure exposed accounts and review recovery details and multifactor authentication."] },
+  "the-code-they-need": { title: "When someone asks for an authentication code", steps: ["Never share an OTP or login/recovery code with another person.", "Open the relevant service directly and review recent account activity.", "If you shared a code, secure the account immediately and contact official support."] },
+  "the-session-hijack": { title: "When you suspect a session has been hijacked", steps: ["Open the service using its official app or a trusted address.", "Revoke unfamiliar sessions and review connected apps or access approvals.", "Change exposed credentials and enable multifactor authentication where available."] },
+  "lock-it-down": { title: "Responding to a possible account compromise", steps: ["Use a trusted device and avoid recovery links in unexpected messages.", "Follow the service's official recovery steps and revoke unfamiliar sessions.", "Review recovery email/phone details, connected apps, and recent transactions or activity."] },
 };
 
 const episodeOpeningScenes: Record<string, string> = {
