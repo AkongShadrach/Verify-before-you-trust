@@ -653,7 +653,7 @@ export default function InteractiveExperiencePage() {
     const next = new Set(inspectedEvidence);
     next.add(clueId);
     setInspectedEvidence(next);
-    if (next.size >= 2) setInvestigationComplete(true);
+    if (next.size >= 3) setInvestigationComplete(true);
   };
 
   const chooseAvatar = (id: string) => {
@@ -933,7 +933,7 @@ export default function InteractiveExperiencePage() {
                   <section className={styles.evidenceScan} aria-labelledby="evidence-scan-title">
                     <div className={styles.evidenceScanHeader}>
                       <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect at least two clues. Good investigators look beyond the first impression.</p></div>
-                      <span className={styles.evidenceCounter}>{inspectedEvidence.size}/2 clues</span>
+                      <span className={styles.evidenceCounter}>{Math.min(inspectedEvidence.size, 3)}/3 clues</span>
                     </div>
                     <div className={styles.evidenceClueGrid}>
                       {getEpisodeEvidence(missionSlug).map((clue) => {
@@ -945,10 +945,10 @@ export default function InteractiveExperiencePage() {
                         </button>;
                       })}
                     </div>
-                    <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect any two clues to unlock the challenge."}</p>
+                    <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect all three clues to unlock the challenge."}</p>
                   </section>
                 )}
-                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 2 clues to continue" : "Enter challenge"} <ArrowRight size={18}/></button></div>
+                <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 3 clues to continue" : "Enter challenge"} <ArrowRight size={18}/></button></div>
               </>
             ) : (
               <>
