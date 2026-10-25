@@ -322,7 +322,11 @@ const episodeOpeningScenes: Record<string, string> = {
   "the-payment-that-never-came": "At a Lagos shop, a customer turns a phone toward you and shows a transfer receipt. They are ready to leave with the goods.",
   "the-pos-switch": "A transaction is taking place at a busy counter. People are waiting, and you need to make sure the amount and recipient are correct.",
   "the-payment-link": "A payment request lands on your phone. The message looks polished and asks you to act before you have checked where the link leads.",
-  "the-recovery-phrase": "Someone offers to help restore access to a crypto wallet. Before they can help, they insist that you provide the wallet's recovery phrase."
+  "the-recovery-phrase": "Someone offers to help restore access to a crypto wallet. Before they can help, they insist that you provide the wallet's recovery phrase.",
+  "the-device-is-the-door": "At a community workspace in Port Harcourt, you leave your phone on a shared table while stepping away. When you return, a notification shows that an account setting has changed.",
+  "the-code-they-need": "In Accra, a message arrives with a sign-in code you did not request. A person claiming to be support says they need the code to stop an unauthorised login.",
+  "the-session-hijack": "While checking messages in Nairobi, you notice an unfamiliar device in your account's active sessions. Your password still works, but you cannot explain the extra session.",
+  "lock-it-down": "After spotting suspicious activity in an account, you need to secure access without following unexpected links or entering new credentials on a device you no longer trust."
 };
 
 const episodeSettings: Record<string, EpisodeSetting> = {
@@ -336,6 +340,10 @@ const episodeSettings: Record<string, EpisodeSetting> = {
   "the-payment-link": { city: "Kano", country: "Nigeria", context: "A payment link arrives with a request to pay quickly; the destination and recipient need independent checks." },
   "the-recovery-phrase": { city: "Accra", country: "Ghana", context: "A crypto wallet user is approached by someone claiming they need a recovery phrase to help." },
   "the-account-under-siege": { city: "Nairobi", country: "Kenya", context: "An account security alert needs to be checked through the service itself, not an unexpected link." },
+  "the-device-is-the-door": { city: "Port Harcourt", country: "Nigeria", context: "A phone left accessible in a shared space may expose signed-in accounts and recovery methods." },
+  "the-code-they-need": { city: "Accra", country: "Ghana", context: "An unexpected sign-in code is followed by a request to disclose it to someone claiming to be support." },
+  "the-session-hijack": { city: "Nairobi", country: "Kenya", context: "An unfamiliar active session may indicate that someone has access to an account without the owner's knowledge." },
+  "lock-it-down": { city: "Abuja", country: "Nigeria", context: "A suspected account compromise requires a careful recovery process through trusted devices and official service channels." },
 };
 
 function getEpisodeEvidence(slug: string): EvidenceClue[] {
