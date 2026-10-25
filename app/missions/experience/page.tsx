@@ -715,12 +715,6 @@ export default function InteractiveExperiencePage() {
     return () => { active = false; };
   }, [supabase]);
 
-  useEffect(() => {
-    if (stage !== "intro" || lineIndex >= introLines.length) return;
-    const timer = window.setTimeout(() => setLineIndex((value) => value + 1), 2500);
-    return () => window.clearTimeout(timer);
-  }, [stage, lineIndex]);
-
   const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
   const urgencyMission = missionSlug === "the-urgency-game";
   const phishingMission = missionSlug === "the-phishing-trap";
@@ -1053,7 +1047,7 @@ export default function InteractiveExperiencePage() {
               {episodeSettings[missionSlug] && <div className={styles.fieldSetting}><span className={styles.fieldSettingPin} aria-hidden="true">●</span><span><strong>ADVENTURE LOCATION · {episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong><small>{episodeSettings[missionSlug].context}</small></span></div>}
               <h1>{introHeading}</h1>
               <p className={styles.storyLine}>{introLines[Math.min(lineIndex, introLines.length - 1)]}</p>
-              <div className={styles.lineProgress} aria-label={`Introduction ${Math.min(lineIndex + 1, introLines.length)} of ${introLines.length}`}>{introLines.map((_, i) => <span key={i} className={i <= lineIndex ? styles.lineActive : ""} />)}</div>
+              <div className={styles.lineProgress} role="group" aria-label={`Introduction section ${lineIndex + 1} of ${introLines.length}`}>{introLines.map((_, i) => <button key={i} type="button" className={`${styles.lineSegment} ${i <= lineIndex ? styles.lineActive : ""}`} aria-label={`Go to introduction section ${i + 1} of ${introLines.length}`} aria-current={i === lineIndex ? "step" : undefined} onClick={() => setLineIndex(i)} />)}</div>
             </div>
             <div className={styles.introActions}>
               <button className={styles.skipButton} onClick={() => setStage("avatar")}><RotateCcw size={15} /> Change identity</button>
