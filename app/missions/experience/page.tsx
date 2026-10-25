@@ -115,7 +115,7 @@ const episodeEvidence: Record<string, EvidenceClue[]> = {
     { id: "requester", number: "01", title: "Identify who is asking", prompt: "Does anyone need your recovery phrase?", detail: "Legitimate support staff should not ask you to reveal a wallet recovery phrase or private key." },
     { id: "site", number: "02", title: "Verify the wallet interface", prompt: "Did you reach the official wallet service?", detail: "Fake support pages and wallet prompts can steal recovery phrases. Use the official app or a trusted bookmark." },
     { id: "consequence", number: "03", title: "Understand the consequence", prompt: "What access would the phrase grant?", detail: "Anyone who obtains the recovery phrase may control the wallet. Never type it into an unexpected website or share it with another person." },
-  ],,
+  ],
   "the-device-is-the-door": [
     { id: "device-access", number: "01", title: "Check who can unlock it", prompt: "Could another person access your phone?", detail: "A shared or weak screen lock can expose messages, saved sessions, and recovery options. Use a strong lock and keep it private." },
     { id: "signed-in", number: "02", title: "Review signed-in accounts", prompt: "Which accounts remain open on the device?", detail: "A phone may keep email, banking, and social accounts signed in. From a trusted device, review sessions and revoke unfamiliar access." },
