@@ -890,12 +890,14 @@ export default function InteractiveExperiencePage() {
   const allCorrect = challenges.length > 0 && correctIds.size >= challenges.length;
   const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
 
+  const evidenceClueCount = getEpisodeEvidence(missionSlug).length;
+
   const inspectEvidence = (clueId: string) => {
     if (inspectedEvidence.has(clueId)) return;
     const next = new Set(inspectedEvidence);
     next.add(clueId);
     setInspectedEvidence(next);
-    if (next.size >= 3) {
+    if (next.size >= evidenceClueCount) {
       setInvestigationComplete(true);
       playGameSound("complete");
     } else {
@@ -1184,8 +1186,8 @@ export default function InteractiveExperiencePage() {
                 {currentIndex === 0 && (
                   <section className={styles.evidenceScan} aria-labelledby="evidence-scan-title">
                     <div className={styles.evidenceScanHeader}>
-                      <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect all three clues. Good investigators look beyond the first impression.</p></div>
-                      <span className={styles.evidenceCounter}>{Math.min(inspectedEvidence.size, 3)}/3 clues</span>
+                      <div><span className={styles.evidenceEyebrow}>INVESTIGATION MODE</span><h2 id="evidence-scan-title">Scan the evidence first</h2><p>Before the challenge begins, inspect every clue. Good investigators look beyond the first impression.</p></div>
+                      <span className={styles.evidenceCounter}>{Math.min(inspectedEvidence.size, evidenceClueCount)}/{evidenceClueCount} clues</span>
                     </div>
                     <div className={styles.evidenceClueGrid}>
                       {getEpisodeEvidence(missionSlug).map((clue) => {
@@ -1197,11 +1199,11 @@ export default function InteractiveExperiencePage() {
                         </button>;
                       })}
                     </div>
-                    <div className={styles.evidenceProgressTrack} role="progressbar" aria-label="Evidence investigation progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(inspectedEvidence.size, 3)} aria-valuetext={`${Math.min(inspectedEvidence.size, 3)} of 3 clues inspected`}>
-                      <span style={{ width: `${(Math.min(inspectedEvidence.size, 3) / 3) * 100}%` }} />
+                    <div className={styles.evidenceProgressTrack} role="progressbar" aria-label="Evidence investigation progress" aria-valuemin={0} aria-valuemax={evidenceClueCount} aria-valuenow={Math.min(inspectedEvidence.size, evidenceClueCount)} aria-valuetext={`${Math.min(inspectedEvidence.size, evidenceClueCount)} of ${evidenceClueCount} clues inspected`}>
+                      <span style={{ width: `${(Math.min(inspectedEvidence.size, evidenceClueCount) / evidenceClueCount) * 100}%` }} />
                     </div>
-                    <div className={styles.evidenceProgressMeta}><span>{investigationComplete ? "INVESTIGATION COMPLETE" : "INVESTIGATION PROGRESS"}</span><strong>{Math.min(inspectedEvidence.size, 3)} OF 3 CLUES</strong></div>
-                    <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect all three clues to unlock the challenge."}</p>
+                    <div className={styles.evidenceProgressMeta}><span>{investigationComplete ? "INVESTIGATION COMPLETE" : "INVESTIGATION PROGRESS"}</span><strong>{Math.min(inspectedEvidence.size, evidenceClueCount)} OF {evidenceClueCount} CLUES</strong></div>
+                    <p className={styles.evidenceInstruction} role="status">{investigationComplete ? "Evidence scan complete. You can now enter the challenge." : "Inspect every clue to unlock the challenge."}</p>
                   </section>
                 )}
                 <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={() => void startChallenge()} disabled={starting || (currentIndex === 0 && !investigationComplete)}>{starting ? "Preparing challenge..." : currentIndex === 0 && !investigationComplete ? "Inspect 3 clues to continue" : "Begin Challenge"} <ArrowRight size={18}/></button></div>
