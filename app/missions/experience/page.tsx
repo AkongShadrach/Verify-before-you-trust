@@ -147,6 +147,49 @@ const localDecisionDebriefs: Record<string, LocalDecisionDebrief> = {
   },
 };
 
+
+type BranchConsequence = { saferTitle: string; saferScene: string; riskyTitle: string; riskyScene: string };
+
+// These are narrative consequences of the submitted answer, not changes to server-side challenge order.
+const branchConsequences: Record<string, BranchConsequence> = {
+  "the-friendly-stranger": {
+    saferTitle: "Trust stays earned",
+    saferScene: "You keep the conversation at a safe distance while you verify the person's identity. No private details or money leave your control.",
+    riskyTitle: "The stranger learns more",
+    riskyScene: "The conversation can escalate into requests for money, intimate material, or account details. Stop sharing, preserve suspicious messages, and verify the person's identity independently."
+  },
+  "the-urgency-game": {
+    saferTitle: "The clock loses its power",
+    saferScene: "You check the claim using the official service. The sender no longer controls the pace of your decision.",
+    riskyTitle: "Pressure drives the next move",
+    riskyScene: "A rushed click, payment, or approval may expose your account. Stop interacting with the message and check the service directly before taking another step."
+  },
+  "the-phishing-trap": {
+    saferTitle: "You reach the real service",
+    saferScene: "By using a trusted route, you avoid handing credentials to an imitation page and can assess the account safely.",
+    riskyTitle: "The imitation gets an opening",
+    riskyScene: "Credentials entered on a fake page may be captured. Do not continue there; open the genuine service independently and change exposed credentials."
+  },
+  "trust-me-im-from-your-bank": {
+    saferTitle: "The caller loses control",
+    saferScene: "You end the unsolicited call and contact the bank using verified details. Your PIN and OTP remain yours alone.",
+    riskyTitle: "The caller gains leverage",
+    riskyScene: "Disclosing a code or following a transfer instruction can expose funds. Contact the bank immediately through an official channel if you shared anything."
+  },
+  "the-payment-that-never-came": {
+    saferTitle: "The goods stay protected",
+    saferScene: "You wait for the transaction to appear in your own account. The screenshot alone does not persuade you to release the goods.",
+    riskyTitle: "The sale moves ahead without proof",
+    riskyScene: "If the transfer is fake or incomplete, goods may be lost without payment. Pause the handover and confirm the transaction through your own payment provider."
+  },
+  "the-pos-switch": {
+    saferTitle: "The transaction stays in view",
+    saferScene: "You check the amount, recipient, and final status while keeping your PIN private. You have a clearer record if anything looks wrong.",
+    riskyTitle: "A mismatch can go unnoticed",
+    riskyScene: "A rushed approval can hide an incorrect amount or destination. Check the transaction record promptly and contact your provider if anything does not match."
+  }
+};
+
 type EpisodeSetting = { city: string; country: string; context: string };
 
 // Nigerian field settings establish a grounded story world without stereotyping any location.
@@ -1025,6 +1068,12 @@ export default function InteractiveExperiencePage() {
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
             {localDecisionDebriefs[missionSlug] && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? localDecisionDebriefs[missionSlug].safer : localDecisionDebriefs[missionSlug].risky}</p></div>}
+            {branchConsequences[missionSlug] && <section className={`${styles.branchConsequence} ${outcome.correct ? styles.branchSafer : styles.branchRisky}`} aria-live="polite" aria-label="Story consequence">
+              <span className={styles.branchEyebrow}>YOUR CHOICE · STORY CONSEQUENCE</span>
+              <h2>{outcome.correct ? branchConsequences[missionSlug].saferTitle : branchConsequences[missionSlug].riskyTitle}</h2>
+              <p>{outcome.correct ? branchConsequences[missionSlug].saferScene : branchConsequences[missionSlug].riskyScene}</p>
+              <small>{outcome.correct ? "SAFER PATH" : "RISK PATH"} · Your next challenge remains available either way.</small>
+            </section>}
             {localActionChecklists[missionSlug] && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{localActionChecklists[missionSlug].title}</h2><ol>{localActionChecklists[missionSlug].steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
             <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
