@@ -10,9 +10,9 @@ import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience,
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
 const gameAvatars = [
   // Keep Akong first in selection order, using Alex's former portrait; Alex receives Akong's former portrait.
-  { id: "akong", name: "Akong", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg" },
-  { id: "alex", name: "Alex", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "/character/alex.jpg" },
-  { id: "julia", name: "Julia", style: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "/character/julia.jpg" },
+  { id: "akong", name: "Akong", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg", fullBodyImage: "/character/akong-fullbody.png" },
+  { id: "alex", name: "Alex", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "/character/alex.jpg", fullBodyImage: "/character/alex-fullbody.png" },
+  { id: "julia", name: "Julia", style: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "/character/julia.jpg", fullBodyImage: "/character/julia-fullbody.png" },
 ];
 
 
@@ -1425,7 +1425,7 @@ export default function InteractiveExperiencePage() {
                 <span className={styles.characterLabel}>UNKNOWN CONTACT</span><span className={styles.scammerFlag}>UNVERIFIED</span>
               </div>
               <div className={styles.photoDivider} aria-hidden="true" />
-              <div className={styles.photoPanel}><div className={styles.personPhoto} style={{ backgroundImage: `url(${selectedAvatar.image})` }} role="img" aria-label={`Selected player avatar: ${selectedAvatar.name}`} /><span className={styles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span><span className={styles.playerIdentity}>{selectedAvatar.style}</span></div>
+              <div className={`${styles.photoPanel} ${styles.playerCharacterPanel}`}><div className={`${styles.personPhoto} ${styles.fullBodyPersonPhoto}`} style={{ backgroundImage: `url(${selectedAvatar.fullBodyImage})` }} role="img" aria-label={`Full-body character: ${selectedAvatar.name}`} /><span className={styles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span><span className={styles.playerIdentity}>{selectedAvatar.style}</span></div>
             </div>
             <div className={styles.storyText} aria-live="polite">
               <p className={styles.kicker}>{missionLabel}</p>
