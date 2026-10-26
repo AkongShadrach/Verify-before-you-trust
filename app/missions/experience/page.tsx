@@ -1266,6 +1266,15 @@ export default function InteractiveExperiencePage() {
             <div className={styles.completionProgress}><div><span>CHALLENGE CLEAR RATE</span><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong></div><div className={styles.completionProgressTrack} role="progressbar" aria-label="Challenges passed in this episode" aria-valuemin={0} aria-valuemax={challenges.length} aria-valuenow={correctIds.size}><span style={{width:`${challenges.length ? Math.min(100, correctIds.size / challenges.length * 100) : 0}%`}} /></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
+            <section className={styles.nextObjective} aria-label="Next step in your security adventure">
+              <div className={styles.nextObjectiveIcon}>{allAnswered ? <ArrowRight size={21}/> : <Target size={21}/>}</div>
+              <div className={styles.nextObjectiveCopy}>
+                <span>{allAnswered ? "NEXT OBJECTIVE" : "RECOMMENDED NEXT STEP"}</span>
+                <strong>{allAnswered ? "Return to Mission Center" : "Strengthen your field skills"}</strong>
+                <p>{allAnswered ? "See your current episode status and continue with the next episode available to your profile. Season unlock rules still apply." : "Retry the challenges you missed, review the security takeaway, and improve your result."}</p>
+              </div>
+              {allAnswered && <Link href="/missions" className={styles.nextObjectiveLink} aria-label="Open Mission Center to continue your adventure">OPEN <ArrowRight size={16}/></Link>}
+            </section>
             <div className={styles.outcomeActions}>
               {!allCorrect && <button className={styles.secondaryButton} onClick={retryMission}><RotateCcw size={16}/> Retry missed challenges</button>}
               {allAnswered && <Link href="/missions" className={styles.primaryButton}>Continue to Mission Center <ArrowRight size={18}/></Link>}
