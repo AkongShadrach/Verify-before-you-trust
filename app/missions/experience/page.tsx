@@ -444,11 +444,23 @@ function getEpisodeEvidence(slug: string): EvidenceClue[] {
   ];
 }
 
+function getChallengeSecurityInsight(challenge: Challenge | null, explanation?: string | null): string {
+  const suppliedExplanation = explanation?.trim();
+  if (suppliedExplanation) return suppliedExplanation;
+
+  // Keep the fallback tied to the active challenge even when the evaluator
+  // did not return an explanation; never substitute a lesson from another threat.
+  const title = challenge?.title?.trim();
+  return title
+    ? `For “${title},” verify the specific claim or action through a trusted, independent source before proceeding.`
+    : "Verify the specific claim or action through a trusted, independent source before proceeding.";
+}
+
 function getChallengeDecisionDebrief(challenge: Challenge | null, slug: string, correct: boolean, explanation?: string | null): string {
   const story = episodeStoryProfiles[slug];
   const scenario = challenge?.scenario_text?.trim() || challenge?.description?.trim() || challenge?.title?.trim();
-  // Prefer the evaluator explanation; for challenges without one, use a neutral rule that fits any threat instead of borrowing an unrelated episode takeaway.
-  const lesson = explanation?.trim() || (challenge ? "Verify the specific claim through a trusted, independent channel before acting." : story?.takeaway || "Verify the specific claim independently before acting.");
+  // Prefer the evaluator explanation; otherwise use the active challenge's security insight.
+  const lesson = getChallengeSecurityInsight(challenge, explanation) || (!challenge ? story?.takeaway : undefined) || "Verify the specific claim independently before acting.";
   if (correct) {
     return scenario
       ? `For “${challenge?.title ?? "this challenge"},” your decision addressed the risk in the scenario: ${scenario} Key lesson: ${lesson}`
@@ -1360,7 +1372,7 @@ export default function InteractiveExperiencePage() {
             <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
-            <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
+            <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{getChallengeSecurityInsight(currentChallenge, outcome.explanation)}</p></div>
             <section className={styles.evidenceRecap} aria-label="Evidence reviewed for this challenge">
               <div className={styles.evidenceRecapHeading}><span>CHALLENGE INVESTIGATION RECAP</span><strong><CheckCircle2 size={15} /> {getChallengeEvidence(currentChallenge, missionSlug).length} CLUES REVIEWED</strong></div>
               <h2>Evidence relevant to this decision</h2>
