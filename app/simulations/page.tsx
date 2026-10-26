@@ -31,7 +31,12 @@ type Scenario = {
 type AnswerResult = { scenarioId: string; correct: boolean; securityArea: string; skills: string[] };
 
 function difficultyLabel(value: string) {
-  switch (value) { case "beginner": return "Beginner"; case "intermediate": return "Intermediate"; case "advanced": return "Advanced"; default: return value; }
+  switch (value) {
+    case "beginner": return "Beginner";
+    case "intermediate": return "Intermediate";
+    case "advanced": return "Advanced";
+    default: return value;
+  }
 }
 
 function scoreMessage(score: number, total: number) {
@@ -99,6 +104,7 @@ export default function Simulations() {
           return { id: row.id, slug: row.slug, title: row.title, category: row.category, practical_category: typeof row.practical_category === "string" ? row.practical_category : row.category, skills, security_area_id: row.security_area_id, securityArea, region: row.region, difficulty: row.difficulty, scenario_text: row.scenario_text, choices, best_choice_index: row.best_choice_index, explanation: row.explanation, learning_objective: row.learning_objective, warning_signs: warningSigns, sort_order: row.sort_order };
         }).filter((scenario) => scenario.choices.length > 0 && scenario.best_choice_index >= 0 && scenario.best_choice_index < scenario.choices.length);
         setScenarios(normalizedScenarios);
+
         if (requestedSlugs.length) {
           setSelectedArea("All areas");
           setCurrentIndex(0);
