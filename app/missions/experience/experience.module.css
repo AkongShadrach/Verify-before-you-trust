@@ -600,3 +600,39 @@
 @media(prefers-reduced-motion:reduce){
   .decisionFeedback,.feedbackSignal,.feedbackXp,.decisionFeedback:after{animation:none!important}
 }
+
+
+/* Cinematic hand-off between each live challenge and its investigation debrief. */
+.decisionScene,.outcomeScene{
+  animation:missionSceneArrival .42s cubic-bezier(.2,.75,.25,1) both;
+  transform-origin:50% 12%;
+}
+.decisionScene .chapter,.outcomeScene .outcomeHUD{
+  animation:missionHeaderArrival .48s .04s cubic-bezier(.2,.75,.25,1) both;
+}
+.decisionScene .timerBar,.decisionScene .evidencePanel,.decisionScene .challengeCard,
+.decisionScene .decisionCard,.decisionScene .optionsGrid,.decisionScene .choiceGrid,
+.outcomeScene .decisionFeedback,.outcomeScene .outcomeIcon,.outcomeScene .evidenceRecap,
+.outcomeScene .localDebrief,.outcomeScene .branchConsequence,.outcomeScene .actionChecklist{
+  animation-delay:.07s;
+}
+.decisionScene .chapter{position:relative}
+.decisionScene .chapter:after{
+  content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(70,234,182,.65),transparent);
+  transform:scaleX(0);transform-origin:left;
+  animation:chapterSignalSweep .72s .12s ease-out both;
+}
+@keyframes missionSceneArrival{
+  from{opacity:0;transform:translateY(10px) scale(.992);filter:brightness(.88)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}
+}
+@keyframes missionHeaderArrival{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes chapterSignalSweep{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+  .decisionScene,.outcomeScene,.decisionScene .chapter,.outcomeScene .outcomeHUD,
+  .decisionScene .chapter:after{animation:none!important;filter:none!important;transform:none!important}
+}
