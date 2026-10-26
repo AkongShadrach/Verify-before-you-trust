@@ -349,10 +349,9 @@ const episodeSettings: Record<string, EpisodeSetting> = {
 function getChallengeEvidence(challenge: Challenge | null, slug: string): EvidenceClue[] {
   if (!challenge) return getEpisodeEvidence(slug);
 
-  const scenario = challenge.scenario_text?.trim() || challenge.description?.trim() || "";
-  if (!scenario) return getEpisodeEvidence(slug);
-
-  const story = episodeStoryProfiles[slug];
+  // Even legacy challenge records without scenario_text must get clues anchored
+  // to their own title, rather than silently inheriting another episode's clues.
+  const scenario = challenge.scenario_text?.trim() || challenge.description?.trim() || challenge.title.trim();
   // Challenge evidence must not inherit an episode-wide lesson that may describe a different threat.
   const lesson = "Use a trusted, independent source to verify the specific claim or action in this scenario before proceeding.";
   return [
