@@ -347,7 +347,42 @@ const episodeSettings: Record<string, EpisodeSetting> = {
 };
 
 function getEpisodeEvidence(slug: string): EvidenceClue[] {
-  return episodeEvidence[slug] ?? genericEvidenceClues;
+  const configuredClues = episodeEvidence[slug];
+  if (configuredClues?.length) return configuredClues;
+
+  // Every episode with a story profile gets evidence grounded in its own scenario,
+  // rather than silently reusing clues about unrelated threats (for example, OTPs
+  // in an APK-installation episode).
+  const story = episodeStoryProfiles[slug];
+  if (story) {
+    return [
+      {
+        id: "scenario-signal",
+        number: "01",
+        title: "Inspect the scenario",
+        prompt: story.lines[0],
+        detail: `${story.lines[0]} Look for observable details that support or contradict the claim before taking action.`,
+      },
+      {
+        id: "risk-indicator",
+        number: "02",
+        title: "Identify the risk indicator",
+        prompt: story.lines[1],
+        detail: `${story.lines[1]} Consider how this detail could be used to mislead you, expose information, or cause harm in this specific situation.`,
+      },
+      {
+        id: "verification-step",
+        number: "03",
+        title: "Verify before acting",
+        prompt: story.lines[2],
+        detail: story.takeaway,
+      },
+    ];
+  }
+
+  // Explicitly avoid presenting evidence from a different episode as if it
+  // belongs here. This fallback is only for legacy episodes without a profile.
+  return genericEvidenceClues;
 }
 
 type EpisodeStoryProfile = {
