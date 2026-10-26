@@ -444,6 +444,22 @@ function getEpisodeEvidence(slug: string): EvidenceClue[] {
   ];
 }
 
+function getChallengeActionChecklist(challenge: Challenge | null, slug: string, challengeCount: number): LocalActionChecklist | undefined {
+  // Hand-authored episode guidance remains authoritative for single-challenge episodes.
+  if (challengeCount === 1 && localActionChecklists[slug]) return localActionChecklists[slug];
+  if (!challenge) return undefined;
+
+  const title = challenge.title.trim() || "this challenge";
+  return {
+    title: `Before acting on “${title}”`,
+    steps: [
+      "Pause and identify the exact claim, request, or action this challenge presents. Separate what you observed from what someone wants you to believe.",
+      "Verify the claim through an official source or trusted channel you reach independently—not through details supplied only by the requester.",
+      "If you have already acted, stop further risky activity and use the affected service's official support or recovery process to check and secure what may be exposed."
+    ],
+  };
+}
+
 function getChallengeSecurityInsight(challenge: Challenge | null, explanation?: string | null): string {
   const suppliedExplanation = explanation?.trim();
   if (suppliedExplanation) return suppliedExplanation;
@@ -1391,7 +1407,7 @@ export default function InteractiveExperiencePage() {
               <p>{getChallengeDecisionDebrief(currentChallenge, missionSlug, outcome.correct, outcome.explanation)}</p>
               <small>{outcome.correct ? "SAFER DECISION" : "RISK TO REVIEW"} · Feedback reflects this challenge's recorded result.</small>
             </section>}
-            {localActionChecklists[missionSlug] && challenges.length === 1 && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{localActionChecklists[missionSlug].title}</h2><ol>{localActionChecklists[missionSlug].steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
+            {getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length) && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length)!.title}</h2><ol>{getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length)!.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
             <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
