@@ -56,3 +56,14 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 .startGame small{font-size:.7rem;color:#c5dce3;font-weight:700}
 .startGame svg:first-child{color:#46eab6}
 @media(max-width:600px){.heroActions{margin-top:20px}.startGame{width:100%;justify-content:space-between;padding:13px 15px}.startGame strong{font-size:.78rem}}
+
+
+.unlockCelebration{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:0 0 15px;padding:14px 16px;border:1px solid rgba(64,224,164,.38);border-radius:16px;background:linear-gradient(110deg,rgba(0,225,151,.13),rgba(7,69,70,.24));box-shadow:inset 0 1px rgba(255,255,255,.06);animation:unlockReveal .45s ease both}
+.unlockIcon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;color:#64f0c2;background:rgba(0,225,151,.12);border:1px solid rgba(64,224,164,.3)}
+.unlockCopy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.unlockCopy strong{color:#70f0c6;font-size:.68rem;letter-spacing:.09em;line-height:1.4}
+.unlockCopy small{color:#c0d9d9;font-size:.8rem;line-height:1.5}
+.unlockArrow{margin-left:auto;flex:0 0 auto;color:#64f0c2}
+@keyframes unlockReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.unlockCelebration{align-items:flex-start;padding:12px;gap:10px}.unlockIcon{width:36px;height:36px;flex-basis:36px}.unlockCopy strong{font-size:.61rem}.unlockCopy small{font-size:.75rem}.unlockArrow{display:none}}
+@media(prefers-reduced-motion:reduce){.unlockCelebration{animation:none}}
