@@ -9,8 +9,9 @@ import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience,
 
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
 const gameAvatars = [
-  { id: "akong", name: "Akong", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
-  { id: "alex", name: "Alex", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
+  // Keep Akong first in selection order, using Alex's former portrait; Alex receives Akong's former portrait.
+  { id: "akong", name: "Akong", style: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=650&q=85" },
+  { id: "alex", name: "Alex", style: "The Scam Spotter", motto: "Every red flag tells a story.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=650&q=85" },
   { id: "julia", name: "Julia", style: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=500&h=650&q=85" },
 ];
 
