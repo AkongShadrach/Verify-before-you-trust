@@ -450,6 +450,46 @@ function getChallengeActionChecklist(challenge: Challenge | null, slug: string, 
   if (!challenge) return undefined;
 
   const title = challenge.title.trim() || "this challenge";
+  const scenarioText = `${challenge.title} ${challenge.scenario_text || ""} ${challenge.description || ""}`.toLowerCase();
+
+  // Use concrete, threat-matched steps for common challenge types, including
+  // multi-challenge episodes; fall back to safe universal steps when uncertain.
+  if (/otp|one.time|verification code|authentication code|sign.in code|recovery code/.test(scenarioText)) {
+    return { title: `Before sharing a code in “${title}”`, steps: [
+      "Never read, forward, or paste a login, one-time, or recovery code to another person.",
+      "Open the relevant service directly and check whether you initiated the sign-in or recovery attempt.",
+      "If you shared the code or see activity you did not initiate, secure the account through its official recovery process."
+    ] };
+  }
+  if (/payment|transfer|bank|pos transaction|recipient|funds|invoice|wallet transaction/.test(scenarioText)) {
+    return { title: `Before authorising a payment in “${title}”`, steps: [
+      "Confirm the recipient, amount, and purpose using details you verify independently.",
+      "Check the transaction in your own official banking or payment app; do not rely only on screenshots or another person's claim.",
+      "If details do not match or the status is unclear, pause the payment and contact the provider through an official channel."
+    ] };
+  }
+  if (/link|phish|website|url|login page|sign in page|domain/.test(scenarioText)) {
+    return { title: `Before using a link in “${title}”`, steps: [
+      "Do not enter credentials or payment details on an unexpected page.",
+      "Reach the service through its official app, a known bookmark, or an address you verify independently.",
+      "If you already entered sensitive details, secure the account through the genuine service and review recent activity."
+    ] };
+  }
+  if (/password|passphrase|recovery phrase|private key|crypto wallet|seed phrase/.test(scenarioText)) {
+    return { title: `Before sharing secrets in “${title}”`, steps: [
+      "Keep passwords, private keys, recovery phrases, and backup codes private—even from people claiming to be support.",
+      "Use only the genuine service or wallet interface reached independently.",
+      "If a secret was exposed, treat the related account or wallet as at risk and follow official, service-specific recovery guidance."
+    ] };
+  }
+  if (/account|session|device|phone|login|logged in|security alert|access/.test(scenarioText)) {
+    return { title: `Before restoring access in “${title}”`, steps: [
+      "Open the service directly rather than following unexpected recovery or security-alert links.",
+      "Review recent activity, active sessions, recovery details, and connected apps; revoke access you do not recognise.",
+      "Use a trusted device and the service's official recovery process if you suspect an account or device is compromised."
+    ] };
+  }
+
   return {
     title: `Before acting on “${title}”`,
     steps: [
