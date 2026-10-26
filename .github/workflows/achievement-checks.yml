@@ -3,6 +3,7 @@ name: Achievement checks
 on:
   push:
     branches:
+      - main
       - game-development
     paths:
       - 'tests/achievements/**'
@@ -12,6 +13,7 @@ on:
       - '.github/workflows/achievement-checks.yml'
   pull_request:
     branches:
+      - main
       - game-development
     paths:
       - 'tests/achievements/**'
