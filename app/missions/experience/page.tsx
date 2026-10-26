@@ -958,7 +958,7 @@ export default function InteractiveExperiencePage() {
 
     if (stage === "avatar" || stage === "intro") {
       playGameAmbience("cinematic");
-    } else if (stage === "decision" || stage === "outcome" || stage === "complete" || stage === "signin") {
+    } else if (stage === "investigation" || stage === "decision" || stage === "outcome" || stage === "complete" || stage === "signin") {
       playGameAmbience("gameplay");
     } else {
       stopGameAmbience();
