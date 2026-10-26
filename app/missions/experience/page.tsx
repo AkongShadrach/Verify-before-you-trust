@@ -1344,13 +1344,13 @@ export default function InteractiveExperiencePage() {
     setChallengeStartedAt(null);
     setSecondsRemaining(null);
     setSelectedIndex(null);
+    setInspectedEvidence(new Set());
+    setInvestigationComplete(false);
     setOutcome(null);
     setLastResult(null);
     setError("");
-    playGameSound("enterChallenge");
-    setStage("decision");
+    setStage("investigation");
     window.scrollTo({ top: 0, behavior: "smooth" });
-    await startChallengeFor(challenges[firstUnpassed]);
   }
 
   function restartStory() {
@@ -1444,7 +1444,7 @@ export default function InteractiveExperiencePage() {
           </div>
         )}
 
-        {mission && stage === "decision" && currentChallenge && (
+        {mission && (stage === "decision" || stage === "investigation") && currentChallenge && (
           <div className={styles.decisionScene}>
             <div className={styles.chapter}><span>EPISODE {missionNumberLabel} · {missionLabel}</span><span>{String(currentIndex + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span></div>
             {attemptId && currentChallenge.time_limit_seconds !== null && currentChallenge.time_limit_seconds > 0 && formattedTime !== null && (
