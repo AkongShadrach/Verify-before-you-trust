@@ -1143,6 +1143,7 @@ export default function InteractiveExperiencePage() {
   const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
 
   const currentEvidence = getChallengeEvidence(currentChallenge, missionSlug);
+  const currentActionChecklist = getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length);
   const evidenceClueCount = currentEvidence.length;
 
   const inspectEvidence = (clueId: string) => {
@@ -1485,9 +1486,9 @@ export default function InteractiveExperiencePage() {
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{getChallengeSecurityInsight(currentChallenge, outcome.explanation)}</p></div>
             <section className={styles.evidenceRecap} aria-label="Evidence reviewed for this challenge">
-              <div className={styles.evidenceRecapHeading}><span>CHALLENGE INVESTIGATION RECAP</span><strong><CheckCircle2 size={15} /> {getChallengeEvidence(currentChallenge, missionSlug).length} CLUES REVIEWED</strong></div>
+              <div className={styles.evidenceRecapHeading}><span>CHALLENGE INVESTIGATION RECAP</span><strong><CheckCircle2 size={15} /> {currentEvidence.length} CLUES REVIEWED</strong></div>
               <h2>Evidence relevant to this decision</h2>
-              <ul>{getChallengeEvidence(currentChallenge, missionSlug).map((clue) => <li key={clue.id}><span aria-hidden="true">{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
+              <ul>{currentEvidence.map((clue) => <li key={clue.id}><span aria-hidden="true">{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
             </section>
             <div className={styles.localDebrief}><span>{outcome.correct ? "CHALLENGE DEBRIEF" : "RISK TO ADDRESS"}</span><p>{getChallengeDecisionDebrief(currentChallenge, missionSlug, outcome.correct, outcome.explanation)}</p></div>
             {branchConsequences[missionSlug] && challenges.length === 1 && <section className={`${styles.branchConsequence} ${outcome.correct ? styles.branchSafer : styles.branchRisky}`} aria-live="polite" aria-label="Story consequence">
@@ -1502,7 +1503,7 @@ export default function InteractiveExperiencePage() {
               <p>{getChallengeConsequence(currentChallenge, outcome.correct)}</p>
               <small>{outcome.correct ? "SAFER DECISION" : "RISK TO REVIEW"} · Feedback reflects this challenge's recorded result.</small>
             </section>}
-            {getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length) && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length)!.title}</h2><ol>{getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length)!.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
+            {currentActionChecklist && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{currentActionChecklist.title}</h2><ol>{currentActionChecklist.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
             <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
