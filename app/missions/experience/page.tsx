@@ -1160,7 +1160,7 @@ export default function InteractiveExperiencePage() {
   const currentOptions = (currentChallenge?.options ?? []).map(optionText);
 
   useEffect(() => {
-    if (stage !== "decision" || !attemptId || !challengeStartedAt || !currentChallenge?.time_limit_seconds) {
+    if ((stage !== "decision" && stage !== "investigation") || !attemptId || !challengeStartedAt || !currentChallenge?.time_limit_seconds) {
       return;
     }
     const limitSeconds = currentChallenge.time_limit_seconds;
