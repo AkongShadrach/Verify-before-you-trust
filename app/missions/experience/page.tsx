@@ -890,7 +890,7 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
     headings: ["You need to recover an account.", "Fake recovery help can worsen the loss.", "Use the official process.", "Secure the account afterward."],
     lines: ["You are locked out of an account and find a message offering quick recovery for a fee or asking for your verification code.", "Impersonated support services often target people at their most vulnerable and may steal more information or money.", "Start from the service's official app or typed address. Never give support agents your password, OTP, or wallet recovery phrase.", "Your objective: complete the official recovery process, review sessions and recovery details afterward, and report suspicious recovery offers."],
     takeaway: "Recover accounts only through official channels. Never pay unverified recovery agents or disclose passwords, OTPs, or wallet recovery phrases."
-  }
+  },
   "the-suspicious-login": {
     headings: ["An alert arrives.", "Check the account itself.", "Signals need context.", "Secure what the evidence supports."],
     lines: ["You receive an unexpected sign-in alert and need to establish whether it reflects real account activity.", "The alert's link and the sender's appearance are not proof that the message is genuine.", "Check the service's own security history, assess unfamiliar devices carefully, and remember that IP-based locations can be approximate.", "Your objective: verify the alert independently, protect account access, and avoid accusations unsupported by evidence."],
