@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
+import { getGameLevel } from "@/lib/game-levels";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,16 +33,6 @@ type Challenge = {
   mission_id: string | null;
   mission_order: number | null;
   time_limit_seconds: number | null;
-};
-
-const levelForXp = (xp: number) => {
-  if (xp >= 6500) return 7;
-  if (xp >= 4500) return 6;
-  if (xp >= 3000) return 5;
-  if (xp >= 2000) return 4;
-  if (xp >= 1200) return 3;
-  if (xp >= 500) return 2;
-  return 1;
 };
 
 const getDayKey = (value: string | Date, timeZone = "UTC") => {
@@ -502,18 +493,15 @@ export async function POST(
       if (badgeLookupError) throw new Error(badgeLookupError.message);
       if (!badge) return;
 
-      const { data: insertedBadge, error: badgeAwardError } = await admin
-        .from("challenge_user_badges")
-        .upsert(
-          { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
-          { onConflict: "user_id,badge_id", ignoreDuplicates: true },
-        )
-        .select("badge_id")
-        .maybeSingle();
+      const { data: badgeAwarded, error: badgeAwardError } = await callAdminRpc(
+        admin,
+        "award_challenge_badge_once",
+        { p_user_id: user.id, p_badge_id: badge.id, p_earned_at: completedAt },
+      );
 
       if (badgeAwardError) throw new Error(badgeAwardError.message);
-      // Only report a badge when this request actually inserted it.
-      if (insertedBadge) badgesAwarded.push(badge.name);
+      // The database function atomically inserts the badge and awards its XP once.
+      if (badgeAwarded === true) badgesAwarded.push(badge.name);
     };
 
     // Keep the first-verification badge recoverable if an earlier award attempt
@@ -692,16 +680,13 @@ export async function POST(
             if (badgeLookupError) throw new Error(badgeLookupError.message);
             if (!badge) return;
 
-            const { data: inserted, error: badgeError } = await admin
-              .from("challenge_user_badges")
-              .upsert(
-                { user_id: user.id, badge_id: badge.id, earned_at: completedAt },
-                { onConflict: "user_id,badge_id", ignoreDuplicates: true },
-              )
-              .select("badge_id")
-              .maybeSingle();
+            const { data: badgeAwarded, error: badgeError } = await callAdminRpc(
+              admin,
+              "award_challenge_badge_once",
+              { p_user_id: user.id, p_badge_id: badge.id, p_earned_at: completedAt },
+            );
             if (badgeError) throw new Error(badgeError.message);
-            if (inserted) badgesAwarded.push(badge.name);
+            if (badgeAwarded === true) badgesAwarded.push(badge.name);
           };
 
           if (mission.completion_badge_id) {
@@ -762,6 +747,33 @@ export async function POST(
       }
     }
 
+    // Evaluate achievement thresholds from persisted attempts and mission progress.
+    // The database evaluator and award RPC are idempotent, so retries cannot pay XP twice.
+    if (nextStreak >= 3) await awardBadgeOnce("three-day-defender");
+    const { data: evaluatedAchievements, error: achievementEvaluationError } = await callAdminRpc(
+      admin,
+      "evaluate_challenge_achievements",
+      { p_user_id: user.id, p_earned_at: completedAt },
+    );
+    if (achievementEvaluationError) throw new Error(achievementEvaluationError.message);
+    if (Array.isArray(evaluatedAchievements)) {
+      badgesAwarded.push(...evaluatedAchievements.filter((name: unknown): name is string => typeof name === "string"));
+    } else if (Array.isArray(evaluatedAchievements?.evaluate_challenge_achievements)) {
+      badgesAwarded.push(...evaluatedAchievements.evaluate_challenge_achievements.filter((name: unknown): name is string => typeof name === "string"));
+    }
+
+    // Badge XP is awarded after the submission RPC, so the RPC's stats snapshot
+    // can be stale. Re-read persisted XP after all mission and badge rewards before
+    // returning the level shown to the player.
+    const { data: finalStats, error: finalStatsError } = await admin
+      .from("challenge_user_stats")
+      .select("total_xp")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (finalStatsError) throw new Error(finalStatsError.message);
+    const finalTotalXp = Number(finalStats?.total_xp ?? totalXp + missionCompletionXp);
+
     return NextResponse.json(
       {
         action: "submitted",
@@ -777,7 +789,7 @@ export async function POST(
         },
         already_earned_xp: alreadyEarnedXp,
         explanation: challenge.explanation,
-        current_level: levelForXp(totalXp + missionCompletionXp),
+        current_level: getGameLevel(finalTotalXp),
         current_streak: nextStreak,
         mission_completed: missionCompleted,
         mission_completion_xp: missionCompletionXp,

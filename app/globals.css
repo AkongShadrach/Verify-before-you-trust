@@ -14151,6 +14151,7 @@ button.security-area-card:focus-visible {
   height:17px;
   flex:0 0 17px;
 }
+
 .security-command-nav a:hover{
   color:#fff;
   background:rgba(255,255,255,.055);
@@ -14168,40 +14169,5 @@ button.security-area-card:focus-visible {
   .security-command-nav-inner{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;scrollbar-width:none}
   .security-command-nav-inner::-webkit-scrollbar{display:none}
   .security-command-nav a{min-width:92px;min-height:2.9rem;font-size:.66rem;padding:.55rem .42rem}
-  .security-command-nav a svg{width:17px;height:17px;flex-basis:17px}
-  .security-command-nav .security-command-nav-icon-hub,
-  .security-command-nav .security-command-nav-icon-assessment{
-    width:17px;
-    height:17px;
-    flex-basis:17px;
-  }
-}
-
-/* Shared sticky navigation baseline. Preserve the original placement
-   used by Security Hub, Profile, and Mission Center. */
-.security-command-nav {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 82px;
-  scroll-margin-top: 92px;
-  align-self: flex-start;
-  flex-shrink: 0;
-  isolation: isolate;
-}
-@media (max-width: 760px) {
-  .security-command-nav {
-    top: 78px;
-    scroll-margin-top: 88px;
-  }
-}
-
-/* Targeted override: Assessment and Practical only.
-   This is deliberately placed after the shared rules so unrelated pages
-   retain the original 78px mobile offset. */
-@media (max-width: 760px) {
-  .assessment-health-experience .security-command-nav,
-  .practical-health-experience .security-command-nav {
-    top: 96px;
-    scroll-margin-top: 106px;
-  }
+  .security-command-nav a svg{width:15px;height:15px}
 }
