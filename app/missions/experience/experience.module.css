@@ -346,3 +346,35 @@
 .evidenceRecap li small{display:block;margin-top:4px;color:#8fd8c6;font-size:10px;line-height:1.5}
 .evidenceRecap li p{margin:5px 0 0;color:#a9c8c0;font-size:11px;line-height:1.6}
 @media(max-width:650px){.evidenceRecap{padding:14px;margin:12px 0 16px}.evidenceRecapHeading{align-items:flex-start}}
+
+
+/* Animated post-decision debrief: restrained motion keeps the recap feeling like a game scene. */
+.outcomeScene{position:relative;isolation:isolate;overflow:hidden}
+.outcomeAtmosphere{position:absolute;z-index:-1;inset:-24px -14px auto;height:190px;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
+.outcomeAtmosphere span{position:absolute;top:18px;width:34%;height:2px;background:linear-gradient(90deg,transparent,rgba(70,234,182,.78),transparent);filter:drop-shadow(0 0 8px rgba(70,234,182,.65));animation:outcomeDrift 5.5s linear infinite}
+.outcomeAtmosphere span:nth-child(1){left:-38%;top:35px;animation-delay:-1.2s}
+.outcomeAtmosphere span:nth-child(2){left:-42%;top:78px;animation-delay:-3.5s;animation-duration:7s;background:linear-gradient(90deg,transparent,rgba(242,201,76,.65),transparent)}
+.outcomeAtmosphere span:nth-child(3){left:-35%;top:119px;animation-delay:-2.3s;animation-duration:6.2s}
+.outcomeAtmosphere i{position:absolute;top:12px;bottom:10px;width:1px;background:linear-gradient(180deg,transparent,rgba(70,234,182,.22),transparent);animation:outcomePulse 2.8s ease-in-out infinite}
+.outcomeAtmosphere i:nth-of-type(1){left:18%}
+.outcomeAtmosphere i:nth-of-type(2){right:18%;animation-delay:-1.4s}
+.outcomeHUD{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 13px;overflow:hidden;border:1px solid rgba(94,214,190,.27);border-radius:11px;background:linear-gradient(100deg,rgba(8,35,43,.94),rgba(12,53,53,.75));color:#8fbeb5;font-size:9px;font-weight:900;letter-spacing:.13em;box-shadow:0 8px 26px rgba(0,0,0,.12);animation:fadeUp .45s ease both}
+.hudSafe{color:#70f0c6}.hudRisk{color:#ffd17c}
+.hudSweep{position:absolute;left:-35%;top:0;bottom:0;width:25%;background:linear-gradient(90deg,transparent,rgba(106,245,206,.1),transparent);transform:skewX(-20deg);animation:outcomeSweep 4.2s ease-in-out infinite}
+.evidenceRecap{position:relative;overflow:hidden;animation:debriefReveal .55s .08s both}
+.evidenceRecap:before{content:"";position:absolute;top:0;left:-55%;width:35%;height:2px;background:linear-gradient(90deg,transparent,#66eac1,transparent);animation:outcomeSweep 5s ease-in-out infinite}
+.evidenceRecap li{animation:fadeUp .42s ease both}
+.evidenceRecap li:nth-child(2){animation-delay:.08s}.evidenceRecap li:nth-child(3){animation-delay:.16s}
+.branchConsequence,.localDebrief,.actionChecklist,.reward{animation:debriefReveal .48s ease both}
+.branchConsequence{animation-delay:.08s}.actionChecklist{animation-delay:.14s}.reward{animation-delay:.18s}
+.reward{position:relative;overflow:hidden}
+.reward:after{content:"";position:absolute;top:-40%;bottom:-40%;left:-30%;width:20%;background:linear-gradient(90deg,transparent,rgba(108,245,202,.12),transparent);transform:skewX(-18deg);animation:outcomeSweep 4.8s ease-in-out infinite}
+@keyframes outcomeDrift{0%{transform:translateX(0);opacity:0}12%{opacity:.9}85%{opacity:.65}100%{transform:translateX(470%);opacity:0}}
+@keyframes outcomeSweep{0%,15%{transform:translateX(0) skewX(-20deg);opacity:0}30%{opacity:1}75%{opacity:.65}100%{transform:translateX(650%) skewX(-20deg);opacity:0}}
+@keyframes outcomePulse{0%,100%{opacity:.12;transform:scaleY(.65)}50%{opacity:.65;transform:scaleY(1)}}
+@keyframes debriefReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .outcomeAtmosphere span,.outcomeAtmosphere i,.hudSweep,.evidenceRecap:before,.evidenceRecap li,.branchConsequence,.localDebrief,.actionChecklist,.reward{animation:none!important}
+ .evidenceRecap{animation:none}
+}
+@media(max-width:600px){.outcomeHUD{font-size:8px;padding:9px 10px}.outcomeAtmosphere{inset:-18px -8px auto;height:145px}}
