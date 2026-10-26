@@ -670,3 +670,15 @@
 @keyframes completionBadgePop{from{opacity:0;transform:scale(.7) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @media(max-width:480px){.completionStatus{font-size:8px;letter-spacing:.09em;gap:6px}.completionMilestone{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}.completionMilestoneIcon{width:34px;height:34px}.completionMilestone p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.completionAtmosphere span,.completionAtmosphere i,.completionAtmosphere b,.completeScene .completeBadge,.completeScene .finalStats>div,.completionMilestone{animation:none!important}.completionProgressTrack>span{transition:none}}
+
+/* Clear next-step navigation from the episode report without bypassing unlock rules. */
+.nextObjective{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:13px;margin:0 auto 20px;padding:15px 16px;text-align:left;border:1px solid rgba(101,245,194,.32);border-radius:14px;background:linear-gradient(110deg,rgba(9,43,47,.9),rgba(7,24,36,.96));box-shadow:0 0 25px rgba(101,245,194,.06);animation:completionReveal .55s .15s both}
+.nextObjectiveIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(101,245,194,.32);background:rgba(101,245,194,.09);color:#65f5c2}
+.nextObjectiveCopy{min-width:0}
+.nextObjectiveCopy>span{display:block;color:#65f5c2;font-size:9px;font-weight:950;letter-spacing:.15em}
+.nextObjectiveCopy>strong{display:block;margin-top:5px;color:#effffb;font-size:14px;line-height:1.4}
+.nextObjectiveCopy>p{margin:5px 0 0;color:#a9cfc5;font-size:11px;line-height:1.65}
+.nextObjectiveLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:1px solid rgba(101,245,194,.4);border-radius:9px;background:rgba(101,245,194,.1);color:#bffff0;font-size:10px;font-weight:950;letter-spacing:.08em;text-decoration:none;white-space:nowrap;transition:background .2s ease,transform .2s ease}
+.nextObjectiveLink:hover{background:rgba(101,245,194,.18);transform:translateX(2px)}
+@media(max-width:480px){.nextObjective{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}.nextObjectiveIcon{width:34px;height:34px}.nextObjectiveCopy>strong{font-size:12px}.nextObjectiveCopy>p{font-size:10px}.nextObjectiveLink{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.nextObjective{animation:none!important}.nextObjectiveLink{transition:none}}
