@@ -698,11 +698,15 @@ export default function InteractiveExperiencePage() {
     if (stage === "complete") playGameSound("complete");
   }, [soundOn, stage, outcome]);
 
-  // Always show the submitted answer from the top of its full, scrollable result screen.
+  // Stage changes should always begin at the top, including Enter Episode.
+  // Blur the clicked control and repeat after layout so browser focus restoration
+  // cannot pull the player back down toward the footer.
   useLayoutEffect(() => {
-    if (stage !== "outcome" && stage !== "complete") return;
-    // Both answer feedback and episode completion should start at their headline.
+    if (stage !== "decision" && stage !== "outcome" && stage !== "complete" && stage !== "intro" && stage !== "signin") return;
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+    return () => window.cancelAnimationFrame(frame);
   }, [stage, outcome]);
 
   useEffect(() => {
@@ -1220,6 +1224,8 @@ export default function InteractiveExperiencePage() {
 
         {mission && stage === "outcome" && currentChallenge && outcome && (
           <div className={styles.outcomeScene}>
+            <div className={styles.outcomeAtmosphere} aria-hidden="true"><span /><span /><span /><i /><i /></div>
+            <div className={styles.outcomeHUD} aria-hidden="true"><span>THREAT ANALYSIS</span><span className={outcome.correct ? styles.hudSafe : styles.hudRisk}>● {outcome.correct ? "RISK CONTAINED" : "RISK DETECTED"}</span><span className={styles.hudSweep} /></div>
             <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
