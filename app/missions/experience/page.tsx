@@ -310,6 +310,11 @@ const localActionChecklists: Record<string, LocalActionChecklist> = {
   "the-code-they-need": { title: "When someone asks for an authentication code", steps: ["Never share an OTP or login/recovery code with another person.", "Open the relevant service directly and review recent account activity.", "If you shared a code, secure the account immediately and contact official support."] },
   "the-session-hijack": { title: "When you suspect a session has been hijacked", steps: ["Open the service using its official app or a trusted address.", "Revoke unfamiliar sessions and review connected apps or access approvals.", "Change exposed credentials and enable multifactor authentication where available."] },
   "lock-it-down": { title: "Responding to a possible account compromise", steps: ["Use a trusted device and avoid recovery links in unexpected messages.", "Follow the service's official recovery steps and revoke unfamiliar sessions.", "Review recovery email/phone details, connected apps, and recent transactions or activity."] },
+  "the-suspicious-login": { title: "When you receive an unexpected login alert", steps: ["Do not use the alert's link; open the service through its official app or a known address.", "Review recent sign-ins and unfamiliar devices in the account's own security page.", "If activity is suspicious, revoke unknown sessions, secure credentials and recovery options, and contact official support."] },
+  "follow-the-digital-trail": { title: "When investigating digital activity", steps: ["Preserve original records and note timestamps and where each record came from.", "Separate what the records show from assumptions or forwarded accusations.", "Use official account records and verified reporting channels; do not publicly accuse someone without reliable evidence."] },
+  "preserve-the-evidence": { title: "Preserving digital evidence safely", steps: ["Keep the original message or record when safe and capture sender details, timestamps, and relevant context.", "Do not click suspicious links or interact with a potentially malicious app; use a trusted device if needed.", "Share only necessary information through verified support or appropriate authorities, never in public groups."] },
+  "contain-the-breach": { title: "When an account may be compromised", steps: ["Use a trusted device and access the service through its official app or known address.", "Revoke unfamiliar sessions, secure credentials and recovery methods, and review connected apps.", "Contact your bank or service provider promptly through a verified channel if money or access is at risk."] },
+  "the-incident-report": { title: "Writing a useful incident report", steps: ["Record the timeline, evidence sources, known impact, and response actions accurately.", "Clearly label assumptions and unknowns; do not accuse a person without reliable evidence.", "Document recovery checks and assign follow-up actions while protecting personal and security-sensitive information."] },
 };
 
 const episodeOpeningScenes: Record<string, string> = {
@@ -344,6 +349,11 @@ const episodeSettings: Record<string, EpisodeSetting> = {
   "the-code-they-need": { city: "Accra", country: "Ghana", context: "An unexpected sign-in code is followed by a request to disclose it to someone claiming to be support." },
   "the-session-hijack": { city: "Nairobi", country: "Kenya", context: "An unfamiliar active session may indicate that someone has access to an account without the owner's knowledge." },
   "lock-it-down": { city: "Abuja", country: "Nigeria", context: "A suspected account compromise requires a careful recovery process through trusted devices and official service channels." },
+  "the-suspicious-login": { city: "Lagos", country: "Nigeria", context: "Unexpected sign-in alerts and account security records need independent verification." },
+  "follow-the-digital-trail": { city: "Abuja", country: "Nigeria", context: "A sequence of account records must be compared carefully without assuming who caused the activity." },
+  "preserve-the-evidence": { city: "Port Harcourt", country: "Nigeria", context: "Suspicious messages, transactions, and device events need safe, accurate preservation." },
+  "contain-the-breach": { city: "Kano", country: "Nigeria", context: "Possible account compromise requires safe containment and recovery through trusted channels." },
+  "the-incident-report": { city: "Enugu", country: "Nigeria", context: "An incident report must separate confirmed facts from assumptions and document follow-up actions." },
 };
 
 function getChallengeEvidence(challenge: Challenge | null, slug: string): EvidenceClue[] {
@@ -881,6 +891,31 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
     lines: ["You are locked out of an account and find a message offering quick recovery for a fee or asking for your verification code.", "Impersonated support services often target people at their most vulnerable and may steal more information or money.", "Start from the service's official app or typed address. Never give support agents your password, OTP, or wallet recovery phrase.", "Your objective: complete the official recovery process, review sessions and recovery details afterward, and report suspicious recovery offers."],
     takeaway: "Recover accounts only through official channels. Never pay unverified recovery agents or disclose passwords, OTPs, or wallet recovery phrases."
   }
+  "the-suspicious-login": {
+    headings: ["An alert arrives.", "Check the account itself.", "Signals need context.", "Secure what the evidence supports."],
+    lines: ["You receive an unexpected sign-in alert and need to establish whether it reflects real account activity.", "The alert's link and the sender's appearance are not proof that the message is genuine.", "Check the service's own security history, assess unfamiliar devices carefully, and remember that IP-based locations can be approximate.", "Your objective: verify the alert independently, protect account access, and avoid accusations unsupported by evidence."],
+    takeaway: "Open the official service independently, review its security records, and treat location clues as context rather than proof of identity."
+  },
+  "follow-the-digital-trail": {
+    headings: ["The records form a timeline.", "Check where each detail came from.", "Facts are not the same as theories.", "Reach a supported conclusion."],
+    lines: ["Several alerts and account changes appear close together, and you need to reconstruct the sequence.", "Official account records, forwarded screenshots, and personal suspicions do not carry the same evidential weight.", "Preserve original records, record timestamps accurately, and separate observed facts from interpretations.", "Your objective: build a careful timeline and state only what the available evidence supports."],
+    takeaway: "Preserve original records, compare independent signals, and clearly label unverified claims. A timeline can support investigation without proving who was responsible."
+  },
+  "preserve-the-evidence": {
+    headings: ["A suspicious event needs documenting.", "Keep the original context.", "Protect people as well as records.", "Preserve and report safely."],
+    lines: ["A suspicious message, transaction, or device event may need to be reported to the relevant provider.", "Screenshots can help, but original messages, timestamps, sender details, and transaction references may provide important context.", "Do not click suspicious links or expose sensitive records in public groups; use a separate trusted device if the affected device may be compromised.", "Your objective: preserve relevant facts securely and share them only through verified reporting channels."],
+    takeaway: "Keep original records when safe, note timestamps and references accurately, avoid interacting with suspicious links or apps, and share evidence only with verified support or appropriate authorities."
+  },
+  "contain-the-breach": {
+    headings: ["Warning signs suggest possible compromise.", "Stop further unauthorised access.", "Recover from a trusted device.", "Confirm the account is secure."],
+    lines: ["An unfamiliar sign-in or unauthorised transaction suggests an account may be compromised.", "Use the service's official app or a known address instead of links in unexpected alerts.", "From a trusted device, revoke unfamiliar sessions, secure credentials and recovery settings, and contact the provider through a verified channel when money or access is at risk.", "Your objective: limit further damage and verify that sessions, recovery methods, and connected apps are secure."],
+    takeaway: "Use a trusted device and official channels, revoke unknown sessions, secure recovery settings, and contact the bank or provider promptly if financial activity is unauthorised."
+  },
+  "the-incident-report": {
+    headings: ["Build the record from facts.", "Order the events.", "Mark what remains unknown.", "Turn findings into safer practice."],
+    lines: ["You need to document a suspected account or device incident for a responsible support team or organisation.", "Timestamps, record sources, actions taken, and known impact help others understand what happened.", "Separate confirmed observations from assumptions, avoid unsupported accusations, and protect credentials and personal information.", "Your objective: produce a clear timeline, document containment and recovery, and identify follow-up actions without overstating certainty."],
+    takeaway: "A useful incident report records scope, timeline, evidence sources, actions, known impact, and unresolved questions. Use findings to improve controls and assign follow-up actions."
+  },
 };
 
 
