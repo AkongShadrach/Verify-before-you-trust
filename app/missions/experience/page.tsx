@@ -1289,13 +1289,10 @@ export default function InteractiveExperiencePage() {
     setInvestigationComplete(false);
     setOutcome(null);
     setError("");
-    playGameSound("enterChallenge");
-    setStage("decision");
+    // Every challenge must pass through its own evidence scan before the
+    // timer starts. Do not open the decision screen or create an attempt here.
+    setStage("investigation");
     window.scrollTo({ top: 0, behavior: "smooth" });
-
-    // The enter-challenge stinger plays first. Scene music resumes as soon
-    // as the challenge screen is ready and the stinger has finished.
-    await startChallengeFor(nextChallenge);
   }
 
   async function retryMission() {
