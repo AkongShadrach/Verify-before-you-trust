@@ -353,7 +353,8 @@ function getChallengeEvidence(challenge: Challenge | null, slug: string): Eviden
   if (!scenario) return getEpisodeEvidence(slug);
 
   const story = episodeStoryProfiles[slug];
-  const lesson = story?.takeaway || "Verify the claim independently before acting.";
+  // Challenge evidence must not inherit an episode-wide lesson that may describe a different threat.
+  const lesson = "Use a trusted, independent source to verify the specific claim or action in this scenario before proceeding.";
   return [
     {
       id: "challenge-scenario",
@@ -421,7 +422,8 @@ function getEpisodeEvidence(slug: string): EvidenceClue[] {
 function getChallengeDecisionDebrief(challenge: Challenge | null, slug: string, correct: boolean, explanation?: string | null): string {
   const story = episodeStoryProfiles[slug];
   const scenario = challenge?.scenario_text?.trim() || challenge?.description?.trim() || challenge?.title?.trim();
-  const lesson = explanation?.trim() || story?.takeaway || "Verify the specific claim independently before acting.";
+  // Prefer the evaluator explanation; for challenges without one, use a neutral rule that fits any threat instead of borrowing an unrelated episode takeaway.
+  const lesson = explanation?.trim() || (challenge ? "Verify the specific claim through a trusted, independent channel before acting." : story?.takeaway || "Verify the specific claim independently before acting.");
   if (correct) {
     return scenario
       ? `For “${challenge?.title ?? "this challenge"},” your decision addressed the risk in the scenario: ${scenario} Key lesson: ${lesson}`
