@@ -428,3 +428,72 @@
  .evidenceRecap,.outcomeHUD{animation:none}
 }
 @media(max-width:600px){.outcomeHUD{font-size:8px;padding:10px 11px;gap:8px}.outcomeAtmosphere{inset:-20px -10px auto;height:220px}.evidenceRecap li{padding:12px 5px}}
+
+
+/* Four-edge arcade energy on the full investigation debrief, while keeping every lesson readable. */
+.evidenceRecap,.localDebrief,.branchConsequence,.actionChecklist{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.evidenceRecap,.localDebrief,.branchConsequence,.actionChecklist{
+  box-shadow:0 0 0 1px rgba(75,255,207,.12),0 0 24px rgba(54,255,197,.08),inset 0 0 22px rgba(54,255,197,.035);
+}
+.evidenceRecap:after,.localDebrief:after,.branchConsequence:after,.actionChecklist:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  top:-55%;
+  bottom:-55%;
+  right:0;
+  width:3px;
+  background:linear-gradient(180deg,transparent,rgba(83,255,210,.12),#55ffd0,#e7ff9b,#55ffd0,rgba(83,255,210,.12),transparent);
+  filter:drop-shadow(0 0 7px rgba(85,255,208,.9));
+  animation:debriefVerticalSweep 3.3s ease-in-out infinite;
+}
+.evidenceRecap:before,.localDebrief:before,.branchConsequence:before,.actionChecklist:before{
+  z-index:0;
+  pointer-events:none;
+  animation:debriefHorizontalSweep 2.8s ease-in-out infinite;
+}
+.evidenceRecapHeading,.evidenceRecap h2,.evidenceRecap ul,
+.localDebrief>span,.localDebrief p,
+.branchConsequence>* ,.actionChecklist>*{
+  position:relative;
+  z-index:1;
+}
+.localDebrief:before,.branchConsequence:before,.actionChecklist:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-65%;
+  width:55%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#55ffd0,#e7ff9b,#55ffd0,transparent);
+  filter:drop-shadow(0 0 8px rgba(85,255,208,.9));
+}
+.localDebrief:after,.branchConsequence:after,.actionChecklist:after{
+  top:-60%;
+  bottom:-60%;
+}
+.localDebrief{border-right-color:rgba(83,255,203,.5);border-bottom-color:rgba(83,255,203,.36)}
+.branchConsequence{border-right-color:rgba(83,255,203,.45);border-bottom-color:rgba(83,255,203,.34)}
+.branchRisky{border-right-color:rgba(242,201,76,.55);border-bottom-color:rgba(242,201,76,.42)}
+.actionChecklist{border-right-color:rgba(83,255,203,.48);border-bottom-color:rgba(83,255,203,.35)}
+@keyframes debriefHorizontalSweep{
+  0%,12%{transform:translateX(0);opacity:.2}
+  32%{opacity:1}
+  88%,100%{transform:translateX(300%);opacity:.8}
+}
+@keyframes debriefVerticalSweep{
+  0%,10%{transform:translateY(-28%);opacity:.2}
+  35%{opacity:1}
+  90%,100%{transform:translateY(28%);opacity:.85}
+}
+@media(prefers-reduced-motion:reduce){
+  .evidenceRecap:before,.evidenceRecap:after,
+  .localDebrief:before,.localDebrief:after,
+  .branchConsequence:before,.branchConsequence:after,
+  .actionChecklist:before,.actionChecklist:after{animation:none!important}
+}
