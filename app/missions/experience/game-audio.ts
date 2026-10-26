@@ -176,10 +176,16 @@ export function playGameSound(event: SoundEvent) {
       track.removeAttribute("src");
       track.load();
 
-      if (effectTracks.size === 0 && pendingAmbience && enabled) {
-        const nextAmbience = pendingAmbience;
-        pendingAmbience = null;
-        playGameAmbience(nextAmbience);
+      if (effectTracks.size === 0 && enabled) {
+        if (pendingAmbience) {
+          const nextAmbience = pendingAmbience;
+          pendingAmbience = null;
+          playGameAmbience(nextAmbience);
+        } else if (activeTrack) {
+          // Answer celebrations briefly duck the soundtrack, then restore it
+          // automatically while the player reads the outcome and debrief.
+          playGameAmbience(activeTrack);
+        }
       }
     };
     track.addEventListener("ended", cleanup, { once: true });
