@@ -62,8 +62,8 @@ test("advanced sequence migration maps only the three approved achievement slugs
 
 
 test("advanced achievement sequence migration fails closed for missing or inactive content", () => {
-  assert.match(sequenceConfigSql, /left join public\.challenge_missions m on m\\.slug = required\\.slug and m\\.active = true/i);
-  assert.match(sequenceConfigSql, /left join public\.challenge_definitions d on d\\.slug = required\\.slug and d\\.active = true/i);
+  assert.match(sequenceConfigSql, /left join public\\.challenge_missions m on m\.slug = required\.slug and m\.active = true/i);
+  assert.match(sequenceConfigSql, /left join public\\.challenge_definitions d on d\\.slug = required\.slug and d\\.active = true/i);
   assert.match(sequenceConfigSql, /Advanced achievement sequence references a missing or inactive mission/i);
   assert.match(sequenceConfigSql, /Scam Survivor sequence references a missing or inactive challenge/i);
 });
