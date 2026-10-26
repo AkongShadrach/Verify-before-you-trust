@@ -923,7 +923,7 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
 export default function InteractiveExperiencePage() {
   const supabase = useMemo(() => createClient(), []);
   const [stage, setStage] = useState<"avatar" | "intro" | "investigation" | "decision" | "outcome" | "complete" | "signin">("avatar");
-  const [avatarId, setAvatarId] = useState("alex");
+  const [avatarId, setAvatarId] = useState("akong");
   const [missionSlug, setMissionSlug] = useState("the-friendly-stranger");
   const [lineIndex, setLineIndex] = useState(0);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
