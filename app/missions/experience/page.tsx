@@ -512,6 +512,44 @@ function getChallengeSecurityInsight(challenge: Challenge | null, explanation?: 
     : "Verify the specific claim or action through a trusted, independent source before proceeding.";
 }
 
+function getChallengeConsequence(challenge: Challenge | null, correct: boolean): string {
+  if (!challenge) {
+    return correct
+      ? "The safer decision reduces exposure, but continue to verify before taking further action."
+      : "The risk may remain unresolved. Pause further action and verify the situation independently.";
+  }
+
+  const scenario = `${challenge.title} ${challenge.scenario_text || ""} ${challenge.description || ""}`.toLowerCase();
+  if (/otp|one.time|verification code|authentication code|recovery code/.test(scenario)) {
+    return correct
+      ? "Keeping the code private blocks this request from using your verification step; check the account directly for activity you did not initiate."
+      : "Sharing or mishandling a code may let someone complete a sign-in or recovery attempt; keep it private and review account activity.";
+  }
+  if (/payment|transfer|bank|pos|recipient|funds|invoice/.test(scenario)) {
+    return correct
+      ? "Checking the transaction independently helps prevent an unauthorised, misdirected, or unconfirmed payment from being treated as complete."
+      : "Acting before confirming the recipient, amount, and status may lead to financial loss; pause and check through your own official payment service.";
+  }
+  if (/link|phish|website|url|login page|domain/.test(scenario)) {
+    return correct
+      ? "Avoiding the unverified page reduces the chance of exposing credentials or payment details; reach the service independently."
+      : "Using an unverified page may expose sensitive information; stop entering details and open the genuine service directly.";
+  }
+  if (/password|passphrase|recovery phrase|private key|crypto wallet|seed phrase/.test(scenario)) {
+    return correct
+      ? "Keeping the secret private helps preserve control of the account or wallet; use only the genuine service or wallet interface."
+      : "Exposing a password or wallet recovery secret can put access or assets at risk; follow trusted, service-specific recovery guidance.";
+  }
+  if (/account|session|device|phone|login|security alert|access/.test(scenario)) {
+    return correct
+      ? "Checking access through the genuine service helps you identify and close suspicious activity without trusting an unexpected message."
+      : "Unverified access or recovery actions may leave an intruder connected; use a trusted device to review sessions and secure the account.";
+  }
+  return correct
+    ? "Your decision reduces the risk in this situation. Keep verifying important claims through a trusted, independent source."
+    : "This choice may leave the risk unresolved. Pause before proceeding and verify the claim through a trusted, independent source.";
+}
+
 function getChallengeDecisionDebrief(challenge: Challenge | null, slug: string, correct: boolean, explanation?: string | null): string {
   const story = episodeStoryProfiles[slug];
   const scenario = challenge?.scenario_text?.trim() || challenge?.description?.trim() || challenge?.title?.trim();
@@ -1444,7 +1482,7 @@ export default function InteractiveExperiencePage() {
             {challenges.length > 1 && <section className={`${styles.branchConsequence} ${outcome.correct ? styles.branchSafer : styles.branchRisky}`} aria-live="polite" aria-label="Challenge outcome">
               <span className={styles.branchEyebrow}>CHALLENGE {currentIndex + 1} · DECISION OUTCOME</span>
               <h2>{outcome.correct ? "This decision reduced the risk." : "This decision left a risk to address."}</h2>
-              <p>{getChallengeDecisionDebrief(currentChallenge, missionSlug, outcome.correct, outcome.explanation)}</p>
+              <p>{getChallengeConsequence(currentChallenge, outcome.correct)}</p>
               <small>{outcome.correct ? "SAFER DECISION" : "RISK TO REVIEW"} · Feedback reflects this challenge's recorded result.</small>
             </section>}
             {getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length) && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length)!.title}</h2><ol>{getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length)!.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
