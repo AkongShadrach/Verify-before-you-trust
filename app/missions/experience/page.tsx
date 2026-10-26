@@ -1224,8 +1224,8 @@ export default function InteractiveExperiencePage() {
 
         {mission && stage === "outcome" && currentChallenge && outcome && (
           <div className={styles.outcomeScene}>
-            <div className={styles.outcomeAtmosphere} aria-hidden="true"><span /><span /><span /><i /><i /></div>
-            <div className={styles.outcomeHUD} aria-hidden="true"><span>THREAT ANALYSIS</span><span className={outcome.correct ? styles.hudSafe : styles.hudRisk}>● {outcome.correct ? "RISK CONTAINED" : "RISK DETECTED"}</span><span className={styles.hudSweep} /></div>
+            <div className={styles.outcomeAtmosphere} aria-hidden="true"><span /><span /><span /><i /><i /><b /><b /><b /></div>
+            <div className={styles.outcomeHUD} aria-hidden="true"><span className={styles.hudRadar}>◉</span><span>THREAT ANALYSIS <small>LIVE DEBRIEF</small></span><span className={outcome.correct ? styles.hudSafe : styles.hudRisk}>● {outcome.correct ? "RISK CONTAINED" : "RISK DETECTED"}</span><span className={styles.hudSweep} /></div>
             <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
