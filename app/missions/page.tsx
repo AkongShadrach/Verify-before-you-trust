@@ -122,6 +122,15 @@ export default function MissionsIndex() {
               <div className={styles.campaignTitle}><div className={styles.label}>SEASON {String(campaignIndex+1).padStart(2,"0")} · {completed===campaignMissions.length&&campaignMissions.length?"COMPLETED":unlocked&&campaignIndex===campaignStates.findIndex((item)=>item.unlocked&&!item.completed)?"CURRENT SEASON":unlocked?campaign.difficulty.toUpperCase():"LOCKED"}</div><h2>{campaign.title}</h2><p>{campaign.subtitle}</p></div>
               <div className={styles.campaignXP}><Zap size={15}/><strong>{campaign.completion_xp}</strong><span>XP</span></div></div>
             <div className={styles.campaignProgress}><div><span>{completed}/{campaignMissions.length} episodes completed</span><strong>{campaignMissions.reduce((sum,mission)=>sum+(progress.find(item=>item.mission_id===mission.id)?.xp_earned??0),0)} XP earned</strong></div><div className={styles.progressTrack}><span style={{width:`${campaignMissions.length?(completed/campaignMissions.length)*100:0}%`}}/></div></div>
+            {signedIn && campaignMissions.length > 0 && completed === campaignMissions.length && (() => {
+              const nextCampaign = campaignStates[campaignIndex + 1];
+              if (!nextCampaign?.unlocked) return null;
+              return <div className={styles.unlockCelebration} role="status">
+                <span className={styles.unlockIcon}><Award size={20} aria-hidden="true" /></span>
+                <span className={styles.unlockCopy}><strong>SEASON COMPLETE · NEXT SEASON UNLOCKED</strong><small>You completed every episode in {campaign.title}. {nextCampaign.campaign.title} is now available.</small></span>
+                <ArrowRight size={19} aria-hidden="true" className={styles.unlockArrow}/>
+              </div>;
+            })()}
             <div className={styles.missionList}>
               {campaignMissions.map((mission,index)=>{const saved=progress.find(item=>item.mission_id===mission.id);const previous=campaignMissions[index-1];const previousComplete=!previous||progress.find(item=>item.mission_id===previous.id)?.status==="completed";const missionUnlocked=unlocked&&previousComplete;const status=saved?.status==="completed"?"completed":!missionUnlocked?"locked":saved?.status==="in_progress"?"in_progress":"available";
                 const missionContent=<><div className={styles.number}>{status==="locked"?<LockKeyhole size={20}/>:status==="completed"?<CheckCircle2 size={22}/>:String(mission.mission_number).padStart(2,"0")}</div><div className={styles.missionBody}><div className={styles.label}>EPISODE {mission.mission_number} · {status==="locked"?"LOCKED":status==="completed"?"COMPLETED":status==="in_progress"?"IN PROGRESS":mission.difficulty.toUpperCase()}</div><h3>{mission.title}</h3><p>{mission.briefing}</p><div className={styles.meta}><span><Target size={14}/> {saved?.completed_challenges??0}/{mission.challenge_count} challenges</span><span><Zap size={14}/> {mission.completion_xp} XP</span></div></div>{status!=="locked"&&<ArrowRight className={styles.arrow} size={22}/>}</>;
