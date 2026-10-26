@@ -536,3 +536,67 @@
   .branchConsequence:before,.branchConsequence:after,
   .actionChecklist:before,.actionChecklist:after{animation:none!important}
 }
+
+
+/* Immediate answer verdict: make the choice and XP feel like one clear game beat. */
+.decisionFeedback{
+  position:relative;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  margin:0 auto 22px;
+  padding:15px 17px;
+  overflow:hidden;
+  text-align:left;
+  border:1px solid rgba(70,234,182,.42);
+  border-radius:15px;
+  background:linear-gradient(110deg,rgba(13,55,53,.96),rgba(8,31,41,.96));
+  box-shadow:0 0 30px rgba(70,234,182,.08),inset 0 0 24px rgba(70,234,182,.035);
+  animation:decisionFeedbackEnter .48s cubic-bezier(.2,.8,.2,1) both;
+}
+.decisionFeedback:after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 -45%;
+  width:35%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(225,255,246,.1),transparent);
+  transform:skewX(-18deg);
+  animation:feedbackLightPass 1.2s .12s ease-out both;
+}
+.feedbackRisk{border-color:rgba(242,192,120,.42);background:linear-gradient(110deg,rgba(64,43,25,.7),rgba(8,31,41,.96));box-shadow:0 0 28px rgba(242,192,120,.06)}
+.feedbackSignal{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:13px;
+  color:#05231f;background:#46eab6;font-size:23px;font-weight:950;
+  box-shadow:0 0 22px rgba(70,234,182,.22);
+  animation:feedbackSignalPop .42s .12s cubic-bezier(.18,.9,.3,1.35) both;
+}
+.feedbackRisk .feedbackSignal{color:#211507;background:#f2c078;box-shadow:0 0 20px rgba(242,192,120,.15)}
+.feedbackCopy{min-width:0}
+.feedbackCopy>span,.feedbackCopy>strong,.feedbackCopy>small{display:block}
+.feedbackCopy>span{color:#46eab6;font-size:9px;letter-spacing:.16em;font-weight:950}
+.feedbackRisk .feedbackCopy>span{color:#f2c078}
+.feedbackCopy>strong{margin-top:4px;color:#effffb;font-size:14px;line-height:1.35}
+.feedbackCopy>small{margin-top:5px;color:#a4c7c0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.feedbackXp{min-width:57px;text-align:center;padding:8px 10px;border:1px solid rgba(70,234,182,.28);border-radius:11px;background:rgba(70,234,182,.08);animation:xpRewardPop .55s .18s cubic-bezier(.18,.9,.3,1.3) both}
+.feedbackXp>span,.feedbackXp>strong{display:block}
+.feedbackXp>span{font-size:8px;letter-spacing:.16em;color:#8eb9ae;font-weight:900}
+.feedbackXp>strong{margin-top:3px;color:#65f5c2;font-size:19px;font-weight:950;text-shadow:0 0 16px rgba(70,234,182,.25);white-space:nowrap}
+@keyframes decisionFeedbackEnter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes feedbackSignalPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes xpRewardPop{0%{opacity:0;transform:translateY(8px) scale(.78)}70%{transform:translateY(-2px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes feedbackLightPass{0%{left:-45%;opacity:0}20%{opacity:1}100%{left:130%;opacity:0}}
+@media(max-width:480px){
+  .decisionFeedback{grid-template-columns:34px minmax(0,1fr) auto;gap:9px;padding:12px 10px}
+  .feedbackSignal{width:34px;height:34px;border-radius:10px;font-size:19px}
+  .feedbackCopy>span{font-size:8px;letter-spacing:.1em}
+  .feedbackCopy>strong{font-size:12px}
+  .feedbackCopy>small{font-size:10px}
+  .feedbackXp{min-width:46px;padding:7px 6px}
+  .feedbackXp>strong{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .decisionFeedback,.feedbackSignal,.feedbackXp,.decisionFeedback:after{animation:none!important}
+}
