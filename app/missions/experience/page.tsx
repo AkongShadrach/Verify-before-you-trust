@@ -1226,6 +1226,11 @@ export default function InteractiveExperiencePage() {
           <div className={styles.outcomeScene}>
             <div className={styles.outcomeAtmosphere} aria-hidden="true"><span /><span /><span /><i /><i /><b /><b /><b /></div>
             <div className={styles.outcomeHUD} aria-hidden="true"><span className={styles.hudRadar}>◉</span><span>THREAT ANALYSIS <small>LIVE DEBRIEF</small></span><span className={outcome.correct ? styles.hudSafe : styles.hudRisk}>● {outcome.correct ? "RISK CONTAINED" : "RISK DETECTED"}</span><span className={styles.hudSweep} /></div>
+            <section className={`${styles.decisionFeedback} ${outcome.correct ? styles.feedbackCorrect : styles.feedbackRisk}`} aria-live="polite" aria-atomic="true">
+              <span className={styles.feedbackSignal}>{outcome.correct ? "✓" : "!"}</span>
+              <div className={styles.feedbackCopy}><span>{outcome.correct ? "DECISION CONFIRMED" : outcome.timed_out ? "DECISION WINDOW CLOSED" : "SECURITY REVIEW"}</span><strong>{outcome.correct ? "You spotted the safer move." : "Review the signal you missed."}</strong><small>{selectedIndex !== null && currentOptions[selectedIndex] ? `Your choice: ${optionText(currentOptions[selectedIndex])}` : "Your response has been recorded."}</small></div>
+              <div className={styles.feedbackXp}><span>XP</span><strong>+{Math.max(0, outcome.xp_earned ?? 0) + Math.max(0, outcome.mission_completion_xp ?? 0)}</strong></div>
+            </section>
             <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
