@@ -682,3 +682,22 @@
 .nextObjectiveLink:hover{background:rgba(101,245,194,.18);transform:translateX(2px)}
 @media(max-width:480px){.nextObjective{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}.nextObjectiveIcon{width:34px;height:34px}.nextObjectiveCopy>strong{font-size:12px}.nextObjectiveCopy>p{font-size:10px}.nextObjectiveLink{grid-column:2;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.nextObjective{animation:none!important}.nextObjectiveLink{transition:none}}
+
+
+/* Cinematic environment pass: layered atmosphere, depth and restrained motion. */
+.stage::before{content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,rgba(30,115,113,.13),transparent 34%),radial-gradient(ellipse at 88% 72%,rgba(18,82,101,.16),transparent 38%),linear-gradient(180deg,rgba(4,18,27,.08),rgba(4,18,27,.34));}
+.sceneGlow{width:min(78vw,780px);height:min(78vw,780px);top:0;filter:blur(8px);animation:cinematicBreathe 9s ease-in-out infinite alternate;}
+.sceneGrid{opacity:.12;background-size:56px 56px;transform:perspective(900px) rotateX(2deg);transform-origin:center top;}
+.missionTag{box-shadow:0 8px 28px rgba(0,0,0,.14);backdrop-filter:blur(8px);}
+.openingScene{position:relative;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.12);backdrop-filter:blur(7px);}
+.openingScene::after{content:"";position:absolute;top:0;bottom:0;left:0;width:1px;background:linear-gradient(transparent,rgba(70,234,182,.85),transparent);opacity:.65;}
+.fieldSetting,.fieldBriefing{box-shadow:0 14px 36px rgba(0,0,0,.12);backdrop-filter:blur(8px);}
+.avatarOption{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 12px 30px rgba(0,0,0,.12);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;}
+.avatarOption::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 48%,rgba(3,18,25,.34));opacity:.7;transition:opacity .24s ease;}
+.avatarOption:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.24);}
+.avatarOptionSelected{box-shadow:0 0 0 1px rgba(70,234,182,.55),0 18px 42px rgba(12,112,91,.15);}
+.avatarPortrait{transition:transform .45s ease,filter .3s ease;filter:saturate(.9) contrast(1.03);}
+.avatarOption:hover .avatarPortrait,.avatarOptionSelected .avatarPortrait{transform:scale(1.035);filter:saturate(1.08) contrast(1.04);}
+.photoPanel .personPhoto{filter:saturate(.92) contrast(1.04);}
+@keyframes cinematicBreathe{from{opacity:.72;transform:translateX(-50%) scale(.96)}to{opacity:1;transform:translateX(-50%) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.sceneGlow{animation:none}.avatarOption,.avatarPortrait,.avatarOption::after{transition:none}}
