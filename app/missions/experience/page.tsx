@@ -346,6 +346,39 @@ const episodeSettings: Record<string, EpisodeSetting> = {
   "lock-it-down": { city: "Abuja", country: "Nigeria", context: "A suspected account compromise requires a careful recovery process through trusted devices and official service channels." },
 };
 
+function getChallengeEvidence(challenge: Challenge | null, slug: string): EvidenceClue[] {
+  if (!challenge) return getEpisodeEvidence(slug);
+
+  const scenario = challenge.scenario_text?.trim() || challenge.description?.trim() || "";
+  if (!scenario) return getEpisodeEvidence(slug);
+
+  const story = episodeStoryProfiles[slug];
+  const lesson = story?.takeaway || "Verify the claim independently before acting.";
+  return [
+    {
+      id: "challenge-scenario",
+      number: "01",
+      title: "Read this challenge's scenario",
+      prompt: challenge.title,
+      detail: scenario,
+    },
+    {
+      id: "challenge-risk",
+      number: "02",
+      title: "Identify the specific risk",
+      prompt: challenge.description?.trim() || challenge.title,
+      detail: `Focus on the risk described in this challenge: ${scenario} Do not assume warning signs from a different type of scam apply here.`,
+    },
+    {
+      id: "challenge-verification",
+      number: "03",
+      title: "Choose a verification step",
+      prompt: "What can you check independently before acting?",
+      detail: lesson,
+    },
+  ];
+}
+
 function getEpisodeEvidence(slug: string): EvidenceClue[] {
   const configuredClues = episodeEvidence[slug];
   if (configuredClues?.length) return configuredClues;
@@ -1286,10 +1319,10 @@ export default function InteractiveExperiencePage() {
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
             <h1>{outcome.correct ? "You made the safer decision." : "That decision created risk."}</h1>
             <div className={styles.lessonCard}><div className={styles.lessonLabel}>SECURITY INSIGHT</div><p>{outcome.explanation ?? "Pause and verify independently before acting on an unexpected request."}</p></div>
-            <section className={styles.evidenceRecap} aria-label="Evidence reviewed in this episode">
-              <div className={styles.evidenceRecapHeading}><span>INVESTIGATION RECAP</span><strong><CheckCircle2 size={15} /> {getEpisodeEvidence(missionSlug).length} CLUES REVIEWED</strong></div>
-              <h2>What helped you read the situation</h2>
-              <ul>{getEpisodeEvidence(missionSlug).map((clue) => <li key={clue.id}><span aria-hidden="true">{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
+            <section className={styles.evidenceRecap} aria-label="Evidence reviewed for this challenge">
+              <div className={styles.evidenceRecapHeading}><span>CHALLENGE INVESTIGATION RECAP</span><strong><CheckCircle2 size={15} /> {getChallengeEvidence(currentChallenge, missionSlug).length} CLUES REVIEWED</strong></div>
+              <h2>Evidence relevant to this decision</h2>
+              <ul>{getChallengeEvidence(currentChallenge, missionSlug).map((clue) => <li key={clue.id}><span aria-hidden="true">{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
             </section>
             {getLocalDecisionDebrief(missionSlug) && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? getLocalDecisionDebrief(missionSlug)!.safer : getLocalDecisionDebrief(missionSlug)!.risky}</p></div>}
             {branchConsequences[missionSlug] && challenges.length === 1 && <section className={`${styles.branchConsequence} ${outcome.correct ? styles.branchSafer : styles.branchRisky}`} aria-live="polite" aria-label="Story consequence">
