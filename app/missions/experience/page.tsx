@@ -414,9 +414,35 @@ function getEpisodeEvidence(slug: string): EvidenceClue[] {
     ];
   }
 
-  // Explicitly avoid presenting evidence from a different episode as if it
-  // belongs here. This fallback is only for legacy episodes without a profile.
-  return genericEvidenceClues;
+  // For legacy episodes without a hand-authored profile, derive neutral evidence
+  // prompts from that episode's own opening scene/context instead of borrowing
+  // clues about unrelated threats from the generic OTP/password set.
+  const scenario = episodeOpeningScenes[slug];
+  const context = episodeSettings[slug]?.context || scenario || "This situation contains a claim or request that needs checking.";
+  const opening = scenario || context;
+  return [
+    {
+      id: "scenario-signal",
+      number: "01",
+      title: "Inspect what is actually happening",
+      prompt: opening,
+      detail: `${opening} Separate what you can observe from what someone is asking you to believe.`,
+    },
+    {
+      id: "risk-indicator",
+      number: "02",
+      title: "Identify the specific risk",
+      prompt: context,
+      detail: `${context} Identify what could go wrong if you act before checking the facts.`,
+    },
+    {
+      id: "independent-check",
+      number: "03",
+      title: "Verify before acting",
+      prompt: "What can you confirm independently?",
+      detail: "Use a trusted source or channel separate from the original claim. Do not rely on pressure, appearances, or the requester's own proof alone.",
+    },
+  ];
 }
 
 function getChallengeDecisionDebrief(challenge: Challenge | null, slug: string, correct: boolean, explanation?: string | null): string {
