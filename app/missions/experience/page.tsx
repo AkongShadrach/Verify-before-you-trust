@@ -385,6 +385,22 @@ function getEpisodeEvidence(slug: string): EvidenceClue[] {
   return genericEvidenceClues;
 }
 
+function getLocalDecisionDebrief(slug: string): LocalDecisionDebrief | undefined {
+  const configured = localDecisionDebriefs[slug];
+  if (configured) return configured;
+
+  // Keep the decision feedback present for profiled episodes, even when they
+  // do not yet have hand-authored debrief copy. Use that episode's own lesson,
+  // never a generic OTP/password lesson from another scenario.
+  const story = episodeStoryProfiles[slug];
+  if (!story) return undefined;
+
+  return {
+    safer: `You chose the safer path for this situation. ${story.takeaway}`,
+    risky: `This choice may leave the scenario's risk unresolved. ${story.takeaway}`,
+  };
+}
+
 type EpisodeStoryProfile = {
   headings: [string, string, string, string];
   lines: [string, string, string, string];
@@ -1275,7 +1291,7 @@ export default function InteractiveExperiencePage() {
               <h2>What helped you read the situation</h2>
               <ul>{getEpisodeEvidence(missionSlug).map((clue) => <li key={clue.id}><span aria-hidden="true">{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
             </section>
-            {localDecisionDebriefs[missionSlug] && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? localDecisionDebriefs[missionSlug].safer : localDecisionDebriefs[missionSlug].risky}</p></div>}
+            {getLocalDecisionDebrief(missionSlug) && <div className={styles.localDebrief}><span>{outcome.correct ? "LOCAL IMPACT" : "WHAT COULD HAPPEN"}</span><p>{outcome.correct ? getLocalDecisionDebrief(missionSlug)!.safer : getLocalDecisionDebrief(missionSlug)!.risky}</p></div>}
             {branchConsequences[missionSlug] && <section className={`${styles.branchConsequence} ${outcome.correct ? styles.branchSafer : styles.branchRisky}`} aria-live="polite" aria-label="Story consequence">
               <span className={styles.branchEyebrow}>YOUR CHOICE · STORY CONSEQUENCE</span>
               <h2>{outcome.correct ? branchConsequences[missionSlug].saferTitle : branchConsequences[missionSlug].riskyTitle}</h2>
