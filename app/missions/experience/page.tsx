@@ -1050,8 +1050,16 @@ export default function InteractiveExperiencePage() {
         let savedAvatar: string | null = null;
         try {
           savedAvatar = window.localStorage.getItem(GAME_AVATAR_KEY);
-          if (savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) {
-            setAvatarId(savedAvatar);
+          // Migrate selections saved before the character rename so returning
+          // players keep their chosen character instead of silently resetting.
+          const legacyAvatarIds: Record<string, string> = { jordan: "akong", sam: "julia" };
+          const migratedAvatar = savedAvatar ? (legacyAvatarIds[savedAvatar] ?? savedAvatar) : null;
+          if (migratedAvatar && gameAvatars.some((avatar) => avatar.id === migratedAvatar)) {
+            savedAvatar = migratedAvatar;
+            setAvatarId(migratedAvatar);
+            if (migratedAvatar !== window.localStorage.getItem(GAME_AVATAR_KEY)) {
+              window.localStorage.setItem(GAME_AVATAR_KEY, migratedAvatar);
+            }
             setStage("intro");
           }
         } catch { /* local identity is optional */ }
