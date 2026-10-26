@@ -3,6 +3,7 @@ name: Achievement checks
 on:
   push:
     branches:
+      - main
       - game-development
     paths:
       - 'tests/achievements/**'
