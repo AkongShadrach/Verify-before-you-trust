@@ -49,6 +49,7 @@ drop trigger if exists competition_invitation_accept_creates_match on public.com
 create trigger competition_invitation_accept_creates_match
 after update of status on public.competition_invitations
 for each row execute function public.create_competition_match_after_accept();
+revoke all on function public.create_competition_match_after_accept() from public, anon, authenticated;
 
 create or replace function public.get_my_competition_matches()
 returns table (
