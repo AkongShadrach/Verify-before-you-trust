@@ -36,7 +36,8 @@ export default function CommunityCompetitionsPage() {
   const [eventStart, setEventStart] = useState("");
   const [eventEnd, setEventEnd] = useState("");
   const [eventLeaders, setEventLeaders] = useState<EventLeader[]>([]);
-  const [selectedEvent, setSelectedEvent] = useState<CommunityEvent | null>(null);\n  const [eventResult, setEventResult] = useState<EventResult | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<CommunityEvent | null>(null);
+  const [eventResult, setEventResult] = useState<EventResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -161,6 +162,11 @@ export default function CommunityCompetitionsPage() {
     const { data, error: e } = await createClient().rpc("get_competition_community_event_leaderboard", { p_event_id: event.event_id });
     if (e) setError(e.message || "Competition standings could not be loaded.");
     else setEventLeaders((data ?? []) as EventLeader[]);
+    const resultResponse = await createClient().rpc("get_competition_community_event_results", { p_event_id: event.event_id });
+    if (!resultResponse.error) {
+      const row = Array.isArray(resultResponse.data) ? resultResponse.data[0] : resultResponse.data;
+      if (row) setEventResult(row as EventResult);
+    }
   }
 
   async function cancelEvent(event: CommunityEvent) {
