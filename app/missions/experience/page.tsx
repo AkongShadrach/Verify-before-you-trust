@@ -291,7 +291,7 @@ const branchConsequences: Record<string, BranchConsequence> = {
   }
 };
 
-type EpisodeSetting = { city: string; country: string; context: string };
+type EpisodeSetting = { city: string; country: string; context: string; photo?: string; photoCredit?: string };
 
 // Nigerian field settings establish a grounded story world without stereotyping any location.
 type LocalActionChecklist = { title: string; steps: string[] };
@@ -336,7 +336,7 @@ const episodeOpeningScenes: Record<string, string> = {
 };
 
 const episodeSettings: Record<string, EpisodeSetting> = {
-  "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help." },
+  "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help.", photo: "https://live.staticflickr.com/8613/16569516980_479638ffb1_o.jpg", photoCredit: "Lagos skyline photograph by Clara Sanchiz · CC BY-SA 2.0" },
   "the-urgency-game": { city: "Abuja", country: "Nigeria", context: "A message claims an important opportunity or account will disappear unless you act immediately." },
   "the-phishing-trap": { city: "Ibadan", country: "Nigeria", context: "A message imitates a familiar online service and asks you to follow a link." },
   "trust-me-im-from-your-bank": { city: "Port Harcourt", country: "Nigeria", context: "An unsolicited caller claims to be protecting your bank account and pushes you to take action." },
@@ -1418,6 +1418,11 @@ export default function InteractiveExperiencePage() {
 
         {mission && stage === "intro" && (
           <div className={styles.introScene}>
+            {episodeSettings[missionSlug]?.photo && <section className={styles.locationPhoto} aria-label={`Location photograph: ${episodeSettings[missionSlug].city}, ${episodeSettings[missionSlug].country}`}>
+              <div className={styles.locationPhotoImage} style={{ backgroundImage: `url("${episodeSettings[missionSlug].photo}")` }} role="img" aria-label={`Photograph of ${episodeSettings[missionSlug].city}, ${episodeSettings[missionSlug].country}`} />
+              <div className={styles.locationPhotoShade} />
+              <div className={styles.locationPhotoCaption}><span className={styles.locationPhotoEyebrow}>EPISODE LOCATION</span><strong>{episodeSettings[missionSlug].city}, {episodeSettings[missionSlug].country}</strong><p>{episodeSettings[missionSlug].context}</p><small>{episodeSettings[missionSlug].photoCredit}</small></div>
+            </section>}
             <div className={styles.photoScene}>
               <div className={`${styles.photoPanel} ${styles.scammerPanel}`}>
                 <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
