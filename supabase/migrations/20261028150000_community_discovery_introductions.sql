@@ -90,3 +90,5 @@ grant execute on function public.search_competition_communities(text) to authent
 grant execute on function public.request_community_introduction(uuid,text,uuid) to authenticated;
 grant execute on function public.get_my_community_introduction_requests() to authenticated;
 grant execute on function public.respond_community_introduction(uuid,boolean) to authenticated;
+
+alter table public.competition_communities alter column community_code set default ('VBYT-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8)));
