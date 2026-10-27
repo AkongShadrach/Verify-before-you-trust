@@ -53,9 +53,9 @@ export default function MissionScene({ title, briefing, scenario, challengeTitle
         </div>
         <div className={styles.characterStage} aria-label="Mission team">
           <div className={styles.characterShadow} />
-          <div className={styles.character characterAlex}><Image src="/character/alex-fullbody.png" alt="Alex, mission team member" width={150} height={270} priority={false} /></div>
-          <div className={styles.character characterAkong}><Image src="/character/akong-fullbody.png" alt="Akong, mission lead" width={170} height={300} priority={false} /></div>
-          <div className={styles.character characterJulia}><Image src="/character/julia-fullbody.png" alt="Julia, mission team member" width={145} height={265} priority={false} /></div>
+          <div className={`${styles.character} ${styles.characterAlex}`}><Image src="/character/alex-fullbody.png" alt="Alex, mission team member" width={150} height={270} priority={false} /></div>
+          <div className={`${styles.character} ${styles.characterAkong}`}><Image src="/character/akong-fullbody.png" alt="Akong, mission lead" width={170} height={300} priority={false} /></div>
+          <div className={`${styles.character} ${styles.characterJulia}`}><Image src="/character/julia-fullbody.png" alt="Julia, mission team member" width={145} height={265} priority={false} /></div>
         </div>
       </div>
       <div className={styles.sceneFooter}><span className={styles.liveDot} /> SCENE ADAPTS TO THE ACTIVE MISSION <span className={styles.footerDivider} /> STAY OBSERVANT</div>
