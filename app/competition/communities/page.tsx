@@ -243,7 +243,7 @@ export default function CommunityCompetitionsPage() {
         {loading ? <p className="community-empty">Loading your communities…</p> : communities.length === 0 ? <p className="community-empty">Your communities will appear here after you create one or join with a code.</p> :
           <div className="community-list">{communities.map(c=><article className="community-item" key={c.community_id}>
             <div className="community-type-icon">{c.community_type === "school" ? <GraduationCap size={20}/> : c.community_type === "organization" ? <Building2 size={20}/> : <Users size={20}/>}</div>
-            <div className="community-info"><strong>{c.name}</strong><small>{c.community_type} · {c.member_count} members · {c.role}</small>{c.description && <p>{c.description}</p>}<div className="community-code">Join code: <b>{c.join_code}</b><button type="button" onClick={()=>void copyCode(c.join_code)} aria-label="Copy join code"><Copy size={14}/></button></div></div>
+            <div className="community-info"><strong>{c.name}</strong><small>{c.community_type} · {c.member_count} {c.member_count === 1 ? "Member" : "Members"} · {c.role}</small>{c.description && <p>{c.description}</p>}<div className="community-code">Join code: <b>{c.join_code}</b><button type="button" onClick={()=>void copyCode(c.join_code)} aria-label="Copy join code"><Copy size={14}/></button></div></div>
             <button type="button" className="community-standings" onClick={()=>void showLeaderboard(c)}><Trophy size={15}/> Standings</button>
             <button type="button" className="community-standings" onClick={()=>void manageCommunity(c)}>Manage</button>
           </article>)}</div>}
