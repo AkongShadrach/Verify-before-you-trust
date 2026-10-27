@@ -195,6 +195,7 @@ export default function CommunityCompetitionsPage() {
         <p>Create a community for your school, organization, or group and compare cybersecurity progress with members.</p>
       </header>
 
+      <section className="community-card"><span className="community-label">DISCOVER AND CONNECT</span><h2>Find other communities</h2><p className="community-help">Search schools, organizations, and groups, then request an introduction before discussing a competition.</p><Link href="/competition/communities/discover" className="community-standings">Discover communities →</Link></section>
       <section className="community-card"><span className="community-label">COMMUNITY VS COMMUNITY</span><h2>Challenge another school or organization</h2><p className="community-help">Send competition invitations to other communities and compare team XP.</p><Link href="/competition/communities/intercommunity" className="community-standings">Open inter-community competitions →</Link></section>
 
       {message && <div className="community-alert success" role="status">{message}</div>}
