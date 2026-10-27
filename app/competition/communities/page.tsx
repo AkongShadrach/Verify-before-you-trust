@@ -241,7 +241,7 @@ export default function CommunityCompetitionsPage() {
         </article>)}</div>}
         {selectedEvent && <div className="community-event-board"><div className="community-heading"><h3>{selectedEvent.title} standings</h3><button className="community-close" onClick={()=>setSelectedEvent(null)}>Close</button></div>
           {eventLeaders.length === 0 ? <p className="community-empty">No standings to display yet. Participants are enrolled automatically when the competition is created.</p> : eventLeaders.map((p,i)=><div className="community-leader" key={p.user_id}><b className="community-rank">{i+1}</b><div><strong>{p.display_name?.trim() || (p.username ? "@"+p.username : "Security Player")}</strong><small>Level {p.level} · {p.total_xp.toLocaleString()} total XP</small></div><strong className="community-xp">+{p.xp_earned.toLocaleString()} XP</strong></div>)}
-          <p className="community-help">Competition ranking is based on XP gained since the competition began, not lifetime XP.</p>
+          <p className="community-help">Competition ranking is based on XP gained since the competition was created, not lifetime XP.</p>
         </div>}
         <h3 className="community-members-title">Members ({members.length})</h3>
         {members.length === 0 ? <p className="community-empty">No member list to show yet.</p> : <div className="community-list">{members.map(m=><div className="community-leader" key={m.user_id}>
