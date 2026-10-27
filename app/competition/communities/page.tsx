@@ -71,7 +71,7 @@ export default function CommunityCompetitionsPage() {
     const { data, error: e1 } = await createClient().rpc("create_competition_community", {
       p_name: name.trim(), p_description: description.trim(), p_community_type: type,
     });
-    if (e1) setError(e1.message || "Could not create the community.");
+    if (e1) setError(/already taken|duplicate key|competition_communities_name_normalized_unique|23505/i.test(e1.message || "") ? "This community name is already taken. Please choose another name." : (e1.message || "Could not create the community."));
     else {
       const row = Array.isArray(data) ? data[0] : data;
       setMessage(`Community created. Share this join code with members: ${row?.community_join_code ?? ""}`);
