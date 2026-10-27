@@ -195,6 +195,8 @@ export default function CommunityCompetitionsPage() {
         <p>Create a community for your school, organization, or group and compare cybersecurity progress with members.</p>
       </header>
 
+      <section className="community-card"><span className="community-label">COMMUNITY VS COMMUNITY</span><h2>Challenge another school or organization</h2><p className="community-help">Send competition invitations to other communities and compare team XP.</p><Link href="/competition/communities/intercommunity" className="community-standings">Open inter-community competitions →</Link></section>
+
       {message && <div className="community-alert success" role="status">{message}</div>}
       {error && <div className="community-alert failure" role="alert">{error}</div>}
 
