@@ -75,7 +75,7 @@ export default function InterCommunityCompetitionsPage() {
   const fmt = (date: string) => new Date(date).toLocaleString();
 
   return <main className="intercommunity-page">
-    <SecurityCommandNav />
+    <SecurityCommandNav active="competition" />
     <div className="intercommunity-shell">
       <Link className="intercommunity-back" href="/competition/communities"><ArrowLeft size={17}/> Back to communities</Link>
       <header className="intercommunity-hero">
