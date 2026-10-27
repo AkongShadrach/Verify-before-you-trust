@@ -741,3 +741,16 @@
 .locationPhotoCaption p{max-width:500px;margin:12px 0 10px;color:#edf7f4;font-size:clamp(13px,1.7vw,16px);line-height:1.65}
 .locationPhotoCaption small{color:rgba(237,247,244,.74);font-size:10px;line-height:1.5}
 @media(max-width:600px){.locationPhoto{min-height:300px;margin-bottom:18px;border-radius:15px}.locationPhotoImage{background-position:center}.locationPhotoShade{background:linear-gradient(0deg,rgba(3,17,23,.78) 0%,rgba(3,17,23,.34) 54%,rgba(3,17,23,.04) 100%)}.locationPhotoCaption{justify-content:flex-end;padding:20px 18px}.locationPhotoCaption strong{font-size:32px}.locationPhotoCaption p{font-size:13px;margin:9px 0}.locationPhotoCaption small{font-size:9px}}
+
+/* Compact city thumbnail keeps the location visible during investigation and decisions without adding a tall banner. */
+.fieldBriefingContent{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:14px}
+.fieldBriefingCopy{min-width:0}
+.fieldBriefingPhoto{width:104px;height:72px;justify-self:end;border:1px solid rgba(101,245,194,.3);border-radius:9px;background-color:#102a32;background-position:center 58%;background-size:cover;background-repeat:no-repeat;box-shadow:0 5px 16px rgba(0,0,0,.22);overflow:hidden}
+@media(max-width:480px){
+  .fieldBriefing{padding:10px 11px}
+  .fieldBriefingContent{grid-template-columns:minmax(0,1fr) 76px;gap:9px}
+  .fieldBriefingPhoto{width:76px;height:62px;border-radius:8px}
+  .fieldBriefingTop{align-items:flex-start;gap:5px}
+  .fieldBriefingTop strong{font-size:9px;letter-spacing:.06em}
+  .fieldBriefing p{font-size:11px;line-height:1.5;margin-top:5px}
+}
