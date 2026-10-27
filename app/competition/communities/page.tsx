@@ -16,7 +16,10 @@ type Community = {
   member_count: number;
   created_at: string;
 };
-type Member = { user_id: string; display_name: string | null; username: string | null; total_xp: number; level: number; current_streak: number };\ntype CommunityMember = { user_id: string; display_name: string | null; username: string | null; role: "owner" | "admin" | "member"; joined_at: string };
+type Member = { user_id: string; display_name: string | null; username: string | null; total_xp: number; level: number; current_streak: number };
+type CommunityMember = { user_id: string; display_name: string | null; username: string | null; role: "owner" | "admin" | "member"; joined_at: string };
+type CommunityEvent = { event_id: string; title: string; description: string; starts_at: string; ends_at: string; status: "scheduled" | "active" | "completed" | "cancelled"; created_by: string; participant_count: number };
+type EventLeader = { user_id: string; display_name: string | null; username: string | null; xp_earned: number; total_xp: number; level: number };
 
 export default function CommunityCompetitionsPage() {
   const [communities, setCommunities] = useState<Community[]>([]);
@@ -26,6 +29,13 @@ export default function CommunityCompetitionsPage() {
   const [joinCode, setJoinCode] = useState("");
   const [selected, setSelected] = useState<Community | null>(null);
   const [leaders, setLeaders] = useState<Member[]>([]);\n  const [managed, setManaged] = useState<Community | null>(null);\n  const [members, setMembers] = useState<CommunityMember[]>([]);
+  const [events, setEvents] = useState<CommunityEvent[]>([]);
+  const [eventTitle, setEventTitle] = useState("");
+  const [eventDescription, setEventDescription] = useState("");
+  const [eventStart, setEventStart] = useState("");
+  const [eventEnd, setEventEnd] = useState("");
+  const [eventLeaders, setEventLeaders] = useState<EventLeader[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<CommunityEvent | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -84,7 +94,7 @@ export default function CommunityCompetitionsPage() {
   }
 
   async function manageCommunity(community: Community) {
-    setManaged(community); setMembers([]); setError(""); setMessage("");
+    setManaged(community); setMembers([]); setEvents([]); setSelectedEvent(null); setEventLeaders([]); setError(""); setMessage("");
     const { data, error: e } = await createClient().rpc("get_competition_community_members", { p_community_id: community.community_id });
     if (e) setError(e.message || "Could not load community members.");
     else setMembers((data ?? []) as CommunityMember[]);
@@ -119,6 +129,42 @@ export default function CommunityCompetitionsPage() {
     const { error: e } = await createClient().rpc("remove_competition_community_member", { p_community_id: managed.community_id, p_member_id: member.user_id });
     if (e) setError(e.message || "Could not remove this member.");
     else { setMessage("Member removed."); await manageCommunity(managed); await load(); }
+    setBusy(false);
+  }
+
+  async function createEvent(e: React.FormEvent) {
+    e.preventDefault();
+    if (!managed) return;
+    setBusy(true); setError(""); setMessage("");
+    const { data, error: e1 } = await createClient().rpc("create_competition_community_event", {
+      p_community_id: managed.community_id,
+      p_title: eventTitle.trim(),
+      p_description: eventDescription.trim(),
+      p_starts_at: new Date(eventStart).toISOString(),
+      p_ends_at: new Date(eventEnd).toISOString(),
+    });
+    if (e1) setError(e1.message || "Could not create the competition.");
+    else {
+      setMessage("Community competition created.");
+      setEventTitle(""); setEventDescription(""); setEventStart(""); setEventEnd("");
+      await manageCommunity(managed);
+    }
+    setBusy(false);
+  }
+
+  async function showEventLeaderboard(event: CommunityEvent) {
+    setSelectedEvent(event); setEventLeaders([]); setError("");
+    const { data, error: e } = await createClient().rpc("get_competition_community_event_leaderboard", { p_event_id: event.event_id });
+    if (e) setError(e.message || "Competition standings could not be loaded.");
+    else setEventLeaders((data ?? []) as EventLeader[]);
+  }
+
+  async function cancelEvent(event: CommunityEvent) {
+    if (!window.confirm(`Cancel the scheduled competition “${event.title}”?`)) return;
+    setBusy(true); setError(""); setMessage("");
+    const { error: e } = await createClient().rpc("cancel_competition_community_event", { p_event_id: event.event_id });
+    if (e) setError(e.message || "Could not cancel this competition.");
+    else { setMessage("Competition cancelled."); if (managed) await manageCommunity(managed); }
     setBusy(false);
   }
 
@@ -174,6 +220,26 @@ export default function CommunityCompetitionsPage() {
           {managed.role !== "owner" && <button type="button" onClick={()=>void adminAction("leave")} disabled={busy}>Leave community</button>}
           {managed.role === "owner" && <button type="button" className="community-danger" onClick={()=>void adminAction("delete")} disabled={busy}>Delete community</button>}
         </div>
+        <h3 className="community-members-title">Organize a competition</h3>
+        {(managed.role === "owner" || managed.role === "admin") ? <form className="community-form" onSubmit={createEvent}>
+          <label>Competition title<input value={eventTitle} onChange={e=>setEventTitle(e.target.value)} minLength={3} maxLength={100} required placeholder="e.g. October Cyber Safety Challenge"/></label>
+          <label>Competition details<textarea value={eventDescription} onChange={e=>setEventDescription(e.target.value)} maxLength={1000} rows={2} placeholder="Explain the goal or rules (optional)"/></label>
+          <label>Starts at<input type="datetime-local" value={eventStart} onChange={e=>setEventStart(e.target.value)} required/></label>
+          <label>Ends at<input type="datetime-local" value={eventEnd} onChange={e=>setEventEnd(e.target.value)} required/></label>
+          <p className="community-help">Members of this community are enrolled automatically. Duration is limited to 30 days. Rankings use XP earned after the competition starts.</p>
+          <button type="submit" disabled={busy || !eventStart || !eventEnd || new Date(eventEnd) <= new Date(eventStart)}>{busy ? "Please wait…" : "Create competition"}</button>
+        </form> : <p className="community-empty">Only community owners and admins can organize competitions.</p>}
+        <h3 className="community-members-title">Community competitions ({events.length})</h3>
+        {events.length === 0 ? <p className="community-empty">No competitions have been organized yet.</p> : <div className="community-list">{events.map(ev=><article className="community-event" key={ev.event_id}>
+          <div className="community-event-top"><strong>{ev.title}</strong><span className={`community-event-status status-${ev.status}`}>{ev.status}</span></div>
+          {ev.description && <p>{ev.description}</p>}
+          <small>{new Date(ev.starts_at).toLocaleString()} – {new Date(ev.ends_at).toLocaleString()} · {ev.participant_count} enrolled</small>
+          <div className="community-admin-actions"><button type="button" onClick={()=>void showEventLeaderboard(ev)}>View standings</button>{ev.status === "scheduled" && (managed.role === "owner" || managed.role === "admin") && <button type="button" className="community-danger" disabled={busy} onClick={()=>void cancelEvent(ev)}>Cancel</button>}</div>
+        </article>)}</div>}
+        {selectedEvent && <div className="community-event-board"><div className="community-heading"><h3>{selectedEvent.title} standings</h3><button className="community-close" onClick={()=>setSelectedEvent(null)}>Close</button></div>
+          {eventLeaders.length === 0 ? <p className="community-empty">No standings to display yet. Participants are enrolled automatically when the competition is created.</p> : eventLeaders.map((p,i)=><div className="community-leader" key={p.user_id}><b className="community-rank">{i+1}</b><div><strong>{p.display_name?.trim() || (p.username ? "@"+p.username : "Security Player")}</strong><small>Level {p.level} · {p.total_xp.toLocaleString()} total XP</small></div><strong className="community-xp">+{p.xp_earned.toLocaleString()} XP</strong></div>)}
+          <p className="community-help">Competition ranking is based on XP gained since the competition began, not lifetime XP.</p>
+        </div>}
         <h3 className="community-members-title">Members ({members.length})</h3>
         {members.length === 0 ? <p className="community-empty">No member list to show yet.</p> : <div className="community-list">{members.map(m=><div className="community-leader" key={m.user_id}>
           <div><strong>{m.display_name?.trim() || (m.username ? "@"+m.username : "Security Player")}</strong><small>{m.role} · Joined {new Date(m.joined_at).toLocaleDateString()}</small></div>
@@ -189,7 +255,7 @@ export default function CommunityCompetitionsPage() {
     </div>
     <SecurityCommandNav active="competition"/>
     <style jsx global>{`
-      .community-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.community-shell{width:min(100%,850px);margin:0 auto}.community-back{display:inline-flex;align-items:center;gap:.45rem;margin:.25rem 0 1.1rem;color:#b9d0da;text-decoration:none;font-size:.88rem}.community-hero{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(99,208,238,.22);border-radius:1.2rem;background:linear-gradient(145deg,rgba(9,50,72,.95),rgba(5,26,42,.96))}.community-mark{display:grid;place-items:center;width:3.2rem;height:3.2rem;margin:0 auto .8rem;border-radius:1rem;color:#ffd76a;background:rgba(244,190,49,.13);border:1px solid rgba(244,190,49,.36)}.community-eyebrow,.community-label{font-size:.68rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.community-eyebrow{margin:0 0 .45rem}.community-hero h1{margin:0;color:#f4fbff;font-size:clamp(1.8rem,5vw,2.5rem)}.community-hero>p:last-child{max-width:38rem;margin:.7rem auto 0;color:#c1d5de;line-height:1.6}.community-card{margin-top:1rem;padding:1rem;border:1px solid rgba(111,191,217,.18);border-radius:1.1rem;background:rgba(8,29,44,.88)}.community-card h2{margin:.25rem 0 .85rem;color:#f3f9fc;font-size:1.25rem}.community-form{display:grid;gap:.8rem}.community-form label{display:grid;gap:.4rem;color:#d5e5eb;font-size:.8rem;font-weight:750}.community-form input,.community-form select,.community-form textarea,.community-join input{width:100%;box-sizing:border-box;border:1px solid rgba(117,205,230,.25);border-radius:.75rem;padding:.8rem .85rem;background:#071c2b;color:#effaff;font:inherit;font-size:.86rem;outline:none}.community-form input:focus,.community-form select:focus,.community-form textarea:focus,.community-join input:focus{border-color:#55d7f7}.community-form button,.community-join button{border:0;border-radius:.75rem;padding:.8rem 1rem;background:#55d7f7;color:#032333;font:inherit;font-weight:850;cursor:pointer}.community-join{display:flex;gap:.55rem}.community-join input{flex:1;min-width:0}.community-help{color:#bdd2dc;font-size:.78rem;line-height:1.5}.community-heading{display:flex;align-items:center;justify-content:space-between;gap:.7rem}.community-heading h2{margin:.2rem 0 0}.community-count{font-size:.72rem;color:#88e9c6}.community-empty{color:#bdd2dc;font-size:.84rem;line-height:1.55}.community-list{display:grid;gap:.65rem;margin-top:.8rem}.community-item{display:flex;align-items:flex-start;gap:.7rem;padding:.8rem;border:1px solid rgba(108,174,199,.16);border-radius:.85rem;background:rgba(255,255,255,.025)}.community-type-icon{display:grid;place-items:center;flex:0 0 2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(83,194,225,.1);color:#7cdef8}.community-info{flex:1;min-width:0}.community-info>strong,.community-leader strong{display:block;color:#f0f8fc;font-size:.88rem;overflow-wrap:anywhere}.community-info small,.community-leader small{display:block;color:#aac4cf;font-size:.7rem;margin-top:.25rem;text-transform:capitalize}.community-info p{color:#bdd2dc;font-size:.78rem;line-height:1.5}.community-code{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-top:.5rem;color:#b7d1db;font-size:.72rem}.community-code b{color:#ffe17c;letter-spacing:.08em}.community-code button,.community-close{display:inline-flex;align-items:center;gap:.25rem;border:1px solid rgba(117,205,230,.25);border-radius:.55rem;padding:.35rem .45rem;background:rgba(65,172,207,.08);color:#cdeaf4}.community-standings{display:inline-flex;align-items:center;gap:.3rem;border:1px solid rgba(117,205,230,.25);border-radius:.65rem;padding:.55rem;background:rgba(65,172,207,.08);color:#aeeeff;font:inherit;font-size:.72rem;font-weight:800;white-space:nowrap}.community-leader{display:grid;grid-template-columns:1.7rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.7rem;border:1px solid rgba(108,174,199,.14);border-radius:.75rem}.community-rank{color:#ffd76a;text-align:center}.community-xp{color:#ffe17c;font-size:.8rem;white-space:nowrap}.community-alert{margin-top:.8rem;border-radius:.75rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.45}.community-alert.success{color:#9af0c9;border:1px solid rgba(83,226,174,.25);background:rgba(83,226,174,.08)}.community-alert.failure{color:#ffb8b8;border:1px solid rgba(255,110,110,.25);background:rgba(255,110,110,.08)}.community-admin-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}.community-admin-actions button{border:1px solid rgba(117,205,230,.25);border-radius:.65rem;padding:.6rem .75rem;background:rgba(65,172,207,.08);color:#cdeaf4;font:inherit;font-size:.78rem;font-weight:800}.community-members-title{color:#f3f9fc;font-size:1rem;margin:1rem 0 .5rem}.community-danger{border:1px solid rgba(255,110,110,.35)!important;border-radius:.6rem;padding:.45rem .6rem;background:rgba(255,90,90,.09)!important;color:#ffb8b8!important;font:inherit;font-size:.72rem;font-weight:800}.community-page button:disabled{opacity:.55;cursor:wait}@media(max-width:520px){.community-page{padding:.8rem .7rem 7rem}.community-card{padding:.8rem}.community-join{flex-direction:column}.community-item{flex-wrap:wrap}.community-standings{margin-left:3.2rem}.community-leader{grid-template-columns:1.4rem minmax(0,1fr) auto}.community-xp{font-size:.72rem}}
+      .community-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.community-shell{width:min(100%,850px);margin:0 auto}.community-back{display:inline-flex;align-items:center;gap:.45rem;margin:.25rem 0 1.1rem;color:#b9d0da;text-decoration:none;font-size:.88rem}.community-hero{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(99,208,238,.22);border-radius:1.2rem;background:linear-gradient(145deg,rgba(9,50,72,.95),rgba(5,26,42,.96))}.community-mark{display:grid;place-items:center;width:3.2rem;height:3.2rem;margin:0 auto .8rem;border-radius:1rem;color:#ffd76a;background:rgba(244,190,49,.13);border:1px solid rgba(244,190,49,.36)}.community-eyebrow,.community-label{font-size:.68rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.community-eyebrow{margin:0 0 .45rem}.community-hero h1{margin:0;color:#f4fbff;font-size:clamp(1.8rem,5vw,2.5rem)}.community-hero>p:last-child{max-width:38rem;margin:.7rem auto 0;color:#c1d5de;line-height:1.6}.community-card{margin-top:1rem;padding:1rem;border:1px solid rgba(111,191,217,.18);border-radius:1.1rem;background:rgba(8,29,44,.88)}.community-card h2{margin:.25rem 0 .85rem;color:#f3f9fc;font-size:1.25rem}.community-form{display:grid;gap:.8rem}.community-form label{display:grid;gap:.4rem;color:#d5e5eb;font-size:.8rem;font-weight:750}.community-form input,.community-form select,.community-form textarea,.community-join input{width:100%;box-sizing:border-box;border:1px solid rgba(117,205,230,.25);border-radius:.75rem;padding:.8rem .85rem;background:#071c2b;color:#effaff;font:inherit;font-size:.86rem;outline:none}.community-form input:focus,.community-form select:focus,.community-form textarea:focus,.community-join input:focus{border-color:#55d7f7}.community-form button,.community-join button{border:0;border-radius:.75rem;padding:.8rem 1rem;background:#55d7f7;color:#032333;font:inherit;font-weight:850;cursor:pointer}.community-join{display:flex;gap:.55rem}.community-join input{flex:1;min-width:0}.community-help{color:#bdd2dc;font-size:.78rem;line-height:1.5}.community-heading{display:flex;align-items:center;justify-content:space-between;gap:.7rem}.community-heading h2{margin:.2rem 0 0}.community-count{font-size:.72rem;color:#88e9c6}.community-empty{color:#bdd2dc;font-size:.84rem;line-height:1.55}.community-list{display:grid;gap:.65rem;margin-top:.8rem}.community-item{display:flex;align-items:flex-start;gap:.7rem;padding:.8rem;border:1px solid rgba(108,174,199,.16);border-radius:.85rem;background:rgba(255,255,255,.025)}.community-type-icon{display:grid;place-items:center;flex:0 0 2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(83,194,225,.1);color:#7cdef8}.community-info{flex:1;min-width:0}.community-info>strong,.community-leader strong{display:block;color:#f0f8fc;font-size:.88rem;overflow-wrap:anywhere}.community-info small,.community-leader small{display:block;color:#aac4cf;font-size:.7rem;margin-top:.25rem;text-transform:capitalize}.community-info p{color:#bdd2dc;font-size:.78rem;line-height:1.5}.community-code{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-top:.5rem;color:#b7d1db;font-size:.72rem}.community-code b{color:#ffe17c;letter-spacing:.08em}.community-code button,.community-close{display:inline-flex;align-items:center;gap:.25rem;border:1px solid rgba(117,205,230,.25);border-radius:.55rem;padding:.35rem .45rem;background:rgba(65,172,207,.08);color:#cdeaf4}.community-standings{display:inline-flex;align-items:center;gap:.3rem;border:1px solid rgba(117,205,230,.25);border-radius:.65rem;padding:.55rem;background:rgba(65,172,207,.08);color:#aeeeff;font:inherit;font-size:.72rem;font-weight:800;white-space:nowrap}.community-leader{display:grid;grid-template-columns:1.7rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.7rem;border:1px solid rgba(108,174,199,.14);border-radius:.75rem}.community-rank{color:#ffd76a;text-align:center}.community-xp{color:#ffe17c;font-size:.8rem;white-space:nowrap}.community-alert{margin-top:.8rem;border-radius:.75rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.45}.community-alert.success{color:#9af0c9;border:1px solid rgba(83,226,174,.25);background:rgba(83,226,174,.08)}.community-alert.failure{color:#ffb8b8;border:1px solid rgba(255,110,110,.25);background:rgba(255,110,110,.08)}.community-event{padding:.8rem;border:1px solid rgba(108,174,199,.16);border-radius:.85rem;background:rgba(255,255,255,.025)}.community-event-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.community-event-top strong{color:#f0f8fc;font-size:.88rem}.community-event p{color:#bdd2dc;font-size:.8rem;line-height:1.5}.community-event small{color:#aac4cf;font-size:.72rem;line-height:1.5}.community-event-status{border-radius:1rem;padding:.25rem .5rem;font-size:.68rem;font-weight:800;text-transform:capitalize}.status-scheduled{color:#ffe17c;background:rgba(255,225,124,.1)}.status-active{color:#8ce9c0;background:rgba(140,233,192,.1)}.status-completed{color:#b7cbd5;background:rgba(183,203,213,.1)}.status-cancelled{color:#ffb8b8;background:rgba(255,184,184,.1)}.community-event-board{margin-top:.8rem;padding:.8rem;border:1px solid rgba(117,205,230,.2);border-radius:.8rem}.community-event-board h3{color:#f3f9fc;font-size:.95rem}.community-admin-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}.community-admin-actions button{border:1px solid rgba(117,205,230,.25);border-radius:.65rem;padding:.6rem .75rem;background:rgba(65,172,207,.08);color:#cdeaf4;font:inherit;font-size:.78rem;font-weight:800}.community-members-title{color:#f3f9fc;font-size:1rem;margin:1rem 0 .5rem}.community-danger{border:1px solid rgba(255,110,110,.35)!important;border-radius:.6rem;padding:.45rem .6rem;background:rgba(255,90,90,.09)!important;color:#ffb8b8!important;font:inherit;font-size:.72rem;font-weight:800}.community-page button:disabled{opacity:.55;cursor:wait}@media(max-width:520px){.community-page{padding:.8rem .7rem 7rem}.community-card{padding:.8rem}.community-join{flex-direction:column}.community-item{flex-wrap:wrap}.community-standings{margin-left:3.2rem}.community-leader{grid-template-columns:1.4rem minmax(0,1fr) auto}.community-xp{font-size:.72rem}}
     `}</style>
   </main>
   );
