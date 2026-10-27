@@ -101,6 +101,7 @@ export default function CompetitionPage() {
         </section>
         <section className="competition-cta"><div><h2 className="competition-cta-title">Challenge your friends</h2><p>Send a competition invitation, respond to challenges, and manage your matches.</p></div><Link href="/competition/invitations">Open invitations <ArrowLeft size={16}/></Link></section>
         <section className="competition-cta"><div><h2 className="competition-cta-title">My Competitions</h2><p>See active head-to-head matches, XP earned during each challenge, and completed results.</p></div><Link href="/competition/matches">View matches <ArrowLeft size={16}/></Link></section>
+        <section className="competition-cta"><div><h2 className="competition-cta-title">Community Competitions</h2><p>Create a school, organization, or group community and compare member XP standings.</p></div><Link href="/competition/communities">Explore communities <ArrowLeft size={16}/></Link></section>
         <section className="competition-cta"><div><h2 className="competition-cta-title">Ready to move up?</h2><p>Play missions, make smart decisions, and build your security record.</p></div><Link href="/missions">Play missions <ArrowLeft size={16}/></Link></section>
       </div>
       <SecurityCommandNav active="competition" />
