@@ -278,10 +278,10 @@
 
 
 /* Accessibility contrast fix: evidence card headings remain readable on dark mobile screens. */
-.evidenceClue strong{display:block;color:#f3fffc!important;font-size:14px;font-weight:900;line-height:1.4;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.evidenceClue strong{display:block;color:#f2c94c!important;font-size:14px;font-weight:900;line-height:1.4;text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .evidenceClue .evidencePrompt{display:block;color:#c0dcd6!important;font-size:12px;line-height:1.5}
 .evidenceClue .evidenceDetail{color:#e2f4ef!important}
-.evidenceClueInspected strong{color:#8ff5d3!important}
+.evidenceClueInspected strong{color:#f2c94c!important}
 @media(max-width:650px){.evidenceClue strong{font-size:14px}.evidenceClue .evidencePrompt{font-size:12px}}
 
 
