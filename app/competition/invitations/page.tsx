@@ -114,7 +114,7 @@ export default function CompetitionInvitationsPage() {
     if (updateError) setError("We couldn't update that invitation. Please refresh and try again.");
     else {
       setMessage(status === "accepted"
-        ? "Invitation accepted. Your challenge is confirmed; active match tracking is the next part of the competition build."
+        ? "Invitation accepted. Your seven-day competition is now active. Open My Competitions to track XP progress."
         : "Invitation declined.");
       await loadInvitations();
     }
