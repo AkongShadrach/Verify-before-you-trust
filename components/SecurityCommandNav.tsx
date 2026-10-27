@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Brain, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
 
-type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions";
+type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions" | "competition";
 
 const items = [
   { key: "hub" as const, label: "Security Hub", href: "/security-hub", icon: LayoutDashboard },
@@ -11,6 +11,7 @@ const items = [
   { key: "assessment" as const, label: "Assessment", href: "/security-hub/assessment", icon: Brain },
   { key: "practical" as const, label: "Practical", href: "/security-hub/practical", icon: Target },
   { key: "missions" as const, label: "Missions", href: "/missions", icon: Trophy },
+  { key: "competition" as const, label: "Competition", href: "/competition", icon: Trophy },
 ];
 
 export default function SecurityCommandNav({ active }: { active: ActiveView }) {
