@@ -7,6 +7,7 @@ import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
 
 type Community = { community_id: string; name: string; role: "owner" | "admin" | "member"; member_count: number };
+type Connection = { connection_id:string; community_a_id:string; community_a_name:string; community_b_id:string; community_b_name:string; status:string; };
 type InterCommunityMatch = {
   competition_id: string; my_community_id: string; my_community_name: string;
   opponent_community_id: string; opponent_community_name: string; title: string;
@@ -18,6 +19,7 @@ type InterCommunityMatch = {
 export default function InterCommunityCompetitionsPage() {
   const [communities, setCommunities] = useState<Community[]>([]);
   const [matches, setMatches] = useState<InterCommunityMatch[]>([]);
+  const [connections, setConnections] = useState<Connection[]>([]);
   const [myCommunity, setMyCommunity] = useState("");
   const [opponent, setOpponent] = useState("");
   const [title, setTitle] = useState("");
@@ -34,9 +36,10 @@ export default function InterCommunityCompetitionsPage() {
     const supabase = createClient();
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) { setCommunities([]); setMatches([]); setError("Sign in to organize or view community-versus-community competitions."); setLoading(false); return; }
-    const [communityResult, matchResult] = await Promise.all([
+    const [communityResult, matchResult, connectionResult] = await Promise.all([
       supabase.rpc("get_my_competition_communities"),
       supabase.rpc("get_my_intercommunity_competitions"),
+      supabase.rpc("get_my_competition_community_connections"),
     ]);
     if (communityResult.error) setError(communityResult.error.message || "Could not load your communities.");
     else {
@@ -46,6 +49,8 @@ export default function InterCommunityCompetitionsPage() {
     }
     if (matchResult.error) setError(matchResult.error.message || "Could not load inter-community competitions.");
     else setMatches((matchResult.data ?? []) as InterCommunityMatch[]);
+    if (connectionResult.error) setError(connectionResult.error.message || "Could not load approved community connections.");
+    else setConnections(((connectionResult.data ?? []) as Connection[]).filter(c => c.status === "approved"));
     setLoading(false);
   }, [myCommunity]);
 
@@ -72,6 +77,7 @@ export default function InterCommunityCompetitionsPage() {
   }
 
   const eligible = communities.filter(c => c.role === "owner" || c.role === "admin");
+  const connectedOpponents = connections.flatMap(c => c.community_a_id === myCommunity ? [{ id:c.community_b_id, name:c.community_b_name }] : c.community_b_id === myCommunity ? [{ id:c.community_a_id, name:c.community_a_name }] : []);
   const fmt = (date: string) => new Date(date).toLocaleString();
 
   return <main className="intercommunity-page">
@@ -90,14 +96,14 @@ export default function InterCommunityCompetitionsPage() {
         <h2>Challenge another community</h2>
         {eligible.length === 0 ? <p className="intercommunity-muted">You need to be an owner or admin of a community to send a competition invitation. Create a community or ask its owner to grant you an admin role.</p> : <form onSubmit={createInvitation} className="intercommunity-form">
           <label>Your community<select value={myCommunity} onChange={e=>setMyCommunity(e.target.value)} required><option value="">Choose a community</option>{eligible.map(c=><option key={c.community_id} value={c.community_id}>{c.name}</option>)}</select></label>
-          <label>Opponent community ID<input value={opponent} onChange={e=>setOpponent(e.target.value.trim())} required placeholder="Paste the other community's ID"/></label>
-          <p className="intercommunity-muted">For privacy, invitations currently use the community ID shared by its owner. Community discovery will be added as a follow-up.</p>
+          <label>Connected opponent community<select value={opponent} onChange={e=>setOpponent(e.target.value)} required><option value="">Choose an approved connection</option>{connectedOpponents.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+          {connectedOpponents.length===0&&<p className="intercommunity-muted">No approved community connections for this community yet. <Link href="/competition/communities/connections" className="intercommunity-link">Manage community connections</Link> before sending an official challenge.</p>}
           <label>Competition title<input value={title} onChange={e=>setTitle(e.target.value)} minLength={3} maxLength={100} required placeholder="e.g. Inter-School Cyber Safety Challenge"/></label>
           <label>Description and rules<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1000} rows={3} placeholder="Describe the competition goals and rules"/></label>
           <label>Starts at<input type="datetime-local" value={start} onChange={e=>setStart(e.target.value)} required/></label>
           <label>Ends at<input type="datetime-local" value={end} onChange={e=>setEnd(e.target.value)} required/></label>
           <p className="intercommunity-muted">The invited community's owner or admin must accept. Competitions can last up to 30 days. XP is measured against each participant's baseline when the invitation is accepted.</p>
-          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || opponent===myCommunity || !start || !end || new Date(end)<=new Date(start)}>{busy ? "Please wait…" : "Send competition invitation"}</button>
+          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || !connectedOpponents.some(c=>c.id===opponent) || opponent===myCommunity || !start || !end || new Date(end)<=new Date(start)}>{busy ? "Please wait…" : "Send competition invitation"}</button>
         </form>}
       </section>
       <section className="intercommunity-card">
@@ -122,7 +128,7 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-eyebrow{color:#69d8f5;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
       h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;color:#f5fbff;margin:.6rem 0}h2{font-size:1.2rem;color:#f2f9fc;margin:0 0 1rem}h3{color:#f4faff;margin:.45rem 0}
       .intercommunity-hero p,.intercommunity-match p{color:#bdd3dd;line-height:1.65}.intercommunity-muted{color:#b3cbd6;font-size:.88rem;line-height:1.6}
-      .intercommunity-form{display:grid;gap:.85rem}.intercommunity-form label{display:grid;gap:.4rem;color:#dcecf2;font-weight:750;font-size:.85rem}
+      .intercommunity-link{color:#69d8f5;font-weight:800}.intercommunity-form{display:grid;gap:.85rem}.intercommunity-form label{display:grid;gap:.4rem;color:#dcecf2;font-weight:750;font-size:.85rem}
       .intercommunity-form input,.intercommunity-form select,.intercommunity-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.8rem;background:#0a2534;color:#f5fbff;font:inherit;min-width:0}
       .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
       button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4;background:#4b2026}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
