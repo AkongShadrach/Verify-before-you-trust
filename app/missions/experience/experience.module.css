@@ -732,12 +732,12 @@
 
 /* Real-world location photograph shown at the start of the episode, before the character panels and story briefing. */
 .locationPhoto{position:relative;isolation:isolate;width:min(100%,1040px);min-height:clamp(250px,34vw,390px);margin:0 auto 24px;overflow:hidden;border:1px solid rgba(126,190,180,.28);border-radius:20px;background:#102a32;box-shadow:0 22px 54px rgba(0,0,0,.28)}
-.locationPhotoImage{position:absolute;inset:0;z-index:-2;background-position:center 48%;background-size:cover;background-repeat:no-repeat;transform:scale(1.01)}
-.locationPhotoShade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,17,23,.88) 0%,rgba(3,17,23,.58) 48%,rgba(3,17,23,.08) 100%),linear-gradient(0deg,rgba(3,17,23,.58),transparent 55%)}
+.locationPhotoImage{position:absolute;inset:0;z-index:-2;background-position:center 58%;background-size:cover;background-repeat:no-repeat;transform:scale(1.01);filter:brightness(1.22) saturate(1.14) contrast(1.04)}
+.locationPhotoShade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,17,23,.68) 0%,rgba(3,17,23,.34) 44%,rgba(3,17,23,.02) 100%),linear-gradient(0deg,rgba(3,17,23,.28),transparent 58%)}
 .locationPhotoCaption{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:inherit;max-width:620px;padding:clamp(22px,4vw,42px);text-align:left}
 .locationPhotoEyebrow{display:inline-flex;align-items:center;gap:8px;color:#46eab6;font-size:10px;font-weight:900;letter-spacing:.2em}
 .locationPhotoEyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#46eab6;box-shadow:0 0 12px rgba(70,234,182,.7)}
 .locationPhotoCaption strong{margin-top:10px;color:#fff;font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-.045em;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.25)}
 .locationPhotoCaption p{max-width:500px;margin:12px 0 10px;color:#edf7f4;font-size:clamp(13px,1.7vw,16px);line-height:1.65}
 .locationPhotoCaption small{color:rgba(237,247,244,.74);font-size:10px;line-height:1.5}
-@media(max-width:600px){.locationPhoto{min-height:300px;margin-bottom:18px;border-radius:15px}.locationPhotoImage{background-position:center}.locationPhotoShade{background:linear-gradient(0deg,rgba(3,17,23,.92) 0%,rgba(3,17,23,.56) 62%,rgba(3,17,23,.12) 100%)}.locationPhotoCaption{justify-content:flex-end;padding:20px 18px}.locationPhotoCaption strong{font-size:32px}.locationPhotoCaption p{font-size:13px;margin:9px 0}.locationPhotoCaption small{font-size:9px}}
+@media(max-width:600px){.locationPhoto{min-height:300px;margin-bottom:18px;border-radius:15px}.locationPhotoImage{background-position:center}.locationPhotoShade{background:linear-gradient(0deg,rgba(3,17,23,.78) 0%,rgba(3,17,23,.34) 54%,rgba(3,17,23,.04) 100%)}.locationPhotoCaption{justify-content:flex-end;padding:20px 18px}.locationPhotoCaption strong{font-size:32px}.locationPhotoCaption p{font-size:13px;margin:9px 0}.locationPhotoCaption small{font-size:9px}}
