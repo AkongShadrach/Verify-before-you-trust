@@ -29,7 +29,9 @@ export default function CommunityCompetitionsPage() {
   const [type, setType] = useState<"school" | "organization" | "group">("group");
   const [joinCode, setJoinCode] = useState("");
   const [selected, setSelected] = useState<Community | null>(null);
-  const [leaders, setLeaders] = useState<Member[]>([]);\n  const [managed, setManaged] = useState<Community | null>(null);\n  const [members, setMembers] = useState<CommunityMember[]>([]);
+  const [leaders, setLeaders] = useState<Member[]>([]);
+  const [managed, setManaged] = useState<Community | null>(null);
+  const [members, setMembers] = useState<CommunityMember[]>([]);
   const [events, setEvents] = useState<CommunityEvent[]>([]);
   const [eventTitle, setEventTitle] = useState("");
   const [eventDescription, setEventDescription] = useState("");
