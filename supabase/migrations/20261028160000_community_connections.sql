@@ -13,6 +13,8 @@ create table if not exists public.competition_community_connections (
  constraint community_connection_distinct check (community_a_id <> community_b_id),
  constraint community_connection_pair_unique unique (community_a_id, community_b_id)
 );
+alter table public.competition_community_connections add column if not exists requester_community_id uuid references public.competition_communities(id) on delete cascade;
+alter table public.competition_community_connections add column if not exists target_community_id uuid references public.competition_communities(id) on delete cascade;
 create index if not exists competition_community_connections_b_status_idx on public.competition_community_connections(community_b_id,status);
 create index if not exists competition_community_connections_a_status_idx on public.competition_community_connections(community_a_id,status);
 alter table public.competition_community_connections enable row level security;
