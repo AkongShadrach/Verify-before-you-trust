@@ -98,6 +98,9 @@ export default function CommunityCompetitionsPage() {
     const { data, error: e } = await createClient().rpc("get_competition_community_members", { p_community_id: community.community_id });
     if (e) setError(e.message || "Could not load community members.");
     else setMembers((data ?? []) as CommunityMember[]);
+    const eventResult = await createClient().rpc("get_competition_community_events", { p_community_id: community.community_id });
+    if (eventResult.error) setError(eventResult.error.message || "Could not load community competitions.");
+    else setEvents((eventResult.data ?? []) as CommunityEvent[]);
   }
 
   async function adminAction(action: "rotate" | "leave" | "delete", memberId?: string) {
