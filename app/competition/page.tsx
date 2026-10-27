@@ -99,6 +99,7 @@ export default function CompetitionPage() {
             </>}
           {updatedAt && <p className="competition-updated">Updated {updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>}
         </section>
+        <section className="competition-cta"><div><h2>Challenge your friends</h2><p>Send a competition invitation, respond to challenges, and manage your matches.</p></div><Link href="/competition/invitations">Open invitations <ArrowLeft size={16}/></Link></section>
         <section className="competition-cta"><div><h2>Ready to move up?</h2><p>Play missions, make smart decisions, and build your security record.</p></div><Link href="/missions">Play missions <ArrowLeft size={16}/></Link></section>
       </div>
       <SecurityCommandNav active="competition" />
