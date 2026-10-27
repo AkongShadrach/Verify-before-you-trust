@@ -1,0 +1,120 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Crown, Medal, RefreshCw, ShieldCheck, Trophy, UserRound } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
+
+type Player = {
+  user_id: string;
+  total_xp: number | null;
+  level: number | null;
+  current_streak: number | null;
+  profile?: { display_name?: string | null; username?: string | null; avatar_url?: string | null } | Array<{ display_name?: string | null; username?: string | null; avatar_url?: string | null }> | null;
+};
+
+function playerName(player: Player) {
+  const profile = Array.isArray(player.profile) ? player.profile[0] : player.profile;
+  return profile?.display_name?.trim() || (profile?.username ? `@${profile.username}` : "Security Player");
+}
+
+export default function CompetitionPage() {
+  const [players, setPlayers] = useState<Player[]>([]);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+
+  async function loadLeaderboard() {
+    setLoading(true);
+    setError(false);
+    const supabase = createClient();
+    const [{ data: auth }, result] = await Promise.all([
+      supabase.auth.getUser(),
+      supabase.from("challenge_user_stats")
+        .select("user_id,total_xp,level,current_streak,profile:profiles(display_name,username,avatar_url)")
+        .order("total_xp", { ascending: false })
+        .limit(50),
+    ]);
+    setUserId(auth.user?.id ?? null);
+    if (result.error) {
+      setError(true);
+      setPlayers([]);
+    } else {
+      setPlayers((result.data ?? []) as unknown as Player[]);
+      setUpdatedAt(new Date());
+    }
+    setLoading(false);
+  }
+
+  useEffect(() => { void loadLeaderboard(); }, []);
+
+  const currentPlayer = userId ? players.find((player) => player.user_id === userId) : undefined;
+  const currentRank = currentPlayer ? players.findIndex((player) => player.user_id === userId) + 1 : null;
+  const leaders = players.slice(0, 3);
+
+  return (
+    <main className="competition-page">
+      <div className="competition-shell">
+        <Link href="/security-hub" className="competition-back"><ArrowLeft size={17} /> Security Hub</Link>
+        <header className="competition-hero">
+          <div className="competition-mark"><Trophy size={26} /></div>
+          <p className="competition-eyebrow">VERIFY BEFORE YOU TRUST</p>
+          <h1>Competition Arena</h1>
+          <p className="competition-subtitle">Your security skills. Your progress. Your place on the board.</p>
+          <div className="competition-pills"><span><ShieldCheck size={15}/> Earn XP by playing</span><span><Trophy size={15}/> Climb the rankings</span></div>
+        </header>
+
+        {currentRank && <section className="competition-your-rank" aria-label="Your current ranking">
+          <div><span className="competition-label">YOUR CURRENT RANK</span><strong>#{currentRank}</strong><small>among the top {players.length} players shown</small></div>
+          <div><span className="competition-label">YOUR XP</span><strong>{(currentPlayer?.total_xp ?? 0).toLocaleString()}</strong><small>Level {currentPlayer?.level ?? 1}</small></div>
+        </section>}
+
+        <section className="competition-panel">
+          <div className="competition-panel-head">
+            <div><span className="competition-label">LIVE STANDINGS</span><h2>Top Players</h2></div>
+            <button className="competition-refresh" onClick={() => void loadLeaderboard()} disabled={loading} aria-label="Refresh leaderboard"><RefreshCw size={16} className={loading ? "competition-spin" : ""}/><span>Refresh</span></button>
+          </div>
+          {loading ? <div className="competition-state">Loading player standings…</div> :
+            error ? <div className="competition-state"><strong>Standings are temporarily unavailable.</strong><span>Please refresh in a moment. Your game progress is not affected.</span></div> :
+            players.length === 0 ? <div className="competition-state"><strong>The competition is ready for its first players.</strong><span>Complete game challenges to earn XP and appear here.</span><Link href="/missions">Explore missions</Link></div> :
+            <>
+              <div className="competition-podium">
+                {leaders.map((player, index) => <div className={`competition-podium-card place-${index + 1}`} key={player.user_id}>
+                  <div className="competition-podium-medal">{index === 0 ? <Crown size={19}/> : <Medal size={19}/>}</div>
+                  <span className="competition-podium-place">{["1ST PLACE", "2ND PLACE", "3RD PLACE"][index]}</span>
+                  <strong>{playerName(player)}</strong>
+                  <span className="competition-podium-xp">{(player.total_xp ?? 0).toLocaleString()} XP</span>
+                  <small>Level {player.level ?? 1}</small>
+                </div>)}
+              </div>
+              <div className="competition-table">
+                {players.map((player, index) => <div className={`competition-row ${player.user_id === userId ? "is-you" : ""}`} key={player.user_id}>
+                  <span className={`competition-rank ${index < 3 ? "top-rank" : ""}`}>{index + 1}</span>
+                  <span className="competition-avatar"><UserRound size={18}/></span>
+                  <span className="competition-player"><strong>{playerName(player)}{player.user_id === userId ? " (You)" : ""}</strong><small>Level {player.level ?? 1} · {(player.current_streak ?? 0)} day streak</small></span>
+                  <strong className="competition-xp">{(player.total_xp ?? 0).toLocaleString()} <small>XP</small></strong>
+                </div>)}
+              </div>
+              {currentPlayer && <p className="competition-note">You’re highlighted in the standings. Keep completing challenges to improve your rank.</p>}
+              {!currentPlayer && userId && <p className="competition-note">Complete your first challenge to enter the standings.</p>}
+            </>}
+          {updatedAt && <p className="competition-updated">Updated {updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>}
+        </section>
+        <section className="competition-cta"><div><h2>Ready to move up?</h2><p>Play missions, make smart decisions, and build your security record.</p></div><Link href="/missions">Play missions <ArrowLeft size={16}/></Link></section>
+      </div>
+      <SecurityCommandNav active="competition" />
+      <style jsx global>{`
+        .competition-page{min-height:100vh;padding:1.25rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}
+        .competition-shell{width:min(100%,920px);margin:0 auto}.competition-back{display:inline-flex;gap:.45rem;align-items:center;color:#a8c3d0;text-decoration:none;font-size:.88rem;margin:.25rem 0 1.2rem}
+        .competition-hero{position:relative;overflow:hidden;text-align:center;padding:1.6rem 1.1rem 1.5rem;border:1px solid rgba(99,208,238,.22);border-radius:1.25rem;background:linear-gradient(145deg,rgba(9,50,72,.95),rgba(5,26,42,.96));box-shadow:0 22px 60px rgba(0,0,0,.22)}
+        .competition-mark{width:3.5rem;height:3.5rem;display:grid;place-items:center;margin:0 auto .8rem;border-radius:1rem;background:rgba(244,190,49,.13);border:1px solid rgba(244,190,49,.36);color:#ffd76a}.competition-eyebrow,.competition-label{font-size:.69rem;letter-spacing:.13em;font-weight:800;color:#67d9ff}.competition-eyebrow{margin:0 0 .45rem}.competition-hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0;color:#f7fcff}.competition-subtitle{color:#b5ced8;margin:.7rem 0 1rem;font-size:.95rem}.competition-pills{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap}.competition-pills span{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .65rem;border:1px solid rgba(117,205,230,.18);border-radius:999px;background:rgba(255,255,255,.04);color:#cce0e8;font-size:.75rem}
+        .competition-your-rank{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0}.competition-your-rank>div{display:grid;gap:.25rem;padding:1rem;border-radius:1rem;background:linear-gradient(145deg,rgba(9,52,73,.9),rgba(4,30,46,.95));border:1px solid rgba(102,206,234,.22)}.competition-your-rank strong{font-size:1.8rem;color:#fff}.competition-your-rank small{color:#a8c5d0;font-size:.78rem}.competition-panel{margin-top:1rem;padding:1rem;border:1px solid rgba(111,191,217,.18);border-radius:1.2rem;background:rgba(8,29,44,.86)}.competition-panel-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem}.competition-panel-head h2{font-size:1.35rem;margin:.2rem 0 0}.competition-refresh{display:flex;align-items:center;gap:.4rem;border:1px solid rgba(105,207,237,.25);border-radius:.7rem;padding:.55rem .7rem;background:rgba(65,172,207,.08);color:#cdeaf4;font:inherit;font-size:.78rem;cursor:pointer}.competition-refresh:disabled{opacity:.65}.competition-spin{animation:competition-rotate 1s linear infinite}@keyframes competition-rotate{to{transform:rotate(360deg)}}
+        .competition-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-bottom:1.1rem}.competition-podium-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;min-width:0;padding:.8rem .35rem;border-radius:.85rem;border:1px solid rgba(112,188,212,.17);background:rgba(255,255,255,.035)}.competition-podium-card.place-1{background:linear-gradient(160deg,rgba(244,190,49,.14),rgba(255,255,255,.025));border-color:rgba(244,190,49,.4)}.competition-podium-medal{color:#f6ce5f}.place-2 .competition-podium-medal{color:#c7d6df}.place-3 .competition-podium-medal{color:#d99b69}.competition-podium-place{font-size:.56rem;letter-spacing:.08em;font-weight:850;color:#9dbac6}.competition-podium-card strong{font-size:.76rem;line-height:1.2;overflow-wrap:anywhere;color:#f4fbff}.competition-podium-xp{font-size:.78rem;color:#ffe17c;font-weight:800}.competition-podium-card small{font-size:.68rem;color:#a8c5d0}
+        .competition-table{display:grid;gap:.45rem}.competition-row{display:grid;grid-template-columns:2rem 2.25rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.72rem .55rem;border:1px solid rgba(108,174,199,.11);border-radius:.8rem;background:rgba(255,255,255,.025);min-width:0}.competition-row.is-you{border-color:rgba(72,217,180,.55);background:rgba(34,177,142,.09)}.competition-rank{text-align:center;font-weight:850;color:#8eabb8;font-size:.9rem}.competition-rank.top-rank{color:#ffd76a}.competition-avatar{width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:.7rem;background:rgba(83,194,225,.1);border:1px solid rgba(83,194,225,.18);color:#79dfff}.competition-player{display:grid;gap:.2rem;min-width:0}.competition-player strong{font-size:.82rem;overflow-wrap:anywhere;color:#edf8fc}.competition-player small{font-size:.68rem;color:#94b2bf}.competition-xp{font-size:.85rem;color:#f5d66f;white-space:nowrap}.competition-xp small{font-size:.62rem;color:#a8bdc7}.competition-state{display:grid;justify-items:center;text-align:center;gap:.55rem;padding:2.3rem 1rem;color:#abc4ce;font-size:.88rem}.competition-state strong{color:#f1f9fc;font-size:1rem}.competition-state a{color:#68d9ff;font-weight:800}.competition-note,.competition-updated{font-size:.72rem;color:#89aab7;text-align:center;margin:.9rem 0 0}.competition-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1rem 0;padding:1rem;border-radius:1rem;border:1px solid rgba(104,208,236,.18);background:linear-gradient(120deg,rgba(10,49,68,.88),rgba(6,28,43,.9))}.competition-cta h2{font-size:1.1rem;margin:0 0 .35rem}.competition-cta p{font-size:.8rem;color:#a9c5cf;margin:0}.competition-cta a{flex-shrink:0;display:flex;align-items:center;gap:.35rem;padding:.7rem .85rem;border-radius:.75rem;background:#55d7f7;color:#032333;text-decoration:none;font-weight:850;font-size:.8rem}.competition-cta a svg{transform:rotate(180deg)}
+        @media(max-width:520px){.competition-page{padding:.8rem .7rem 7rem}.competition-hero{padding:1.25rem .7rem}.competition-panel{padding:.75rem}.competition-podium{gap:.35rem}.competition-podium-card{padding:.7rem .25rem}.competition-podium-card strong{font-size:.69rem}.competition-row{grid-template-columns:1.55rem 1.9rem minmax(0,1fr) auto;gap:.4rem;padding:.65rem .35rem}.competition-avatar{width:1.8rem;height:1.8rem}.competition-player strong{font-size:.74rem}.competition-player small{font-size:.62rem}.competition-xp{font-size:.74rem}.competition-cta{align-items:flex-start;flex-direction:column}.competition-cta a{width:100%;justify-content:center}}
+      `}</style>
+    </main>
+  );
+}
