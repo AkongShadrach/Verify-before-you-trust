@@ -292,7 +292,7 @@ const branchConsequences: Record<string, BranchConsequence> = {
   }
 };
 
-type EpisodeSetting = { city: string; country: string; context: string };
+type EpisodeSetting = { city: string; country: string; context: string; photo?: string; photoCredit?: string };
 
 // Nigerian field settings establish a grounded story world without stereotyping any location.
 type LocalActionChecklist = { title: string; steps: string[] };
@@ -337,25 +337,25 @@ const episodeOpeningScenes: Record<string, string> = {
 };
 
 const episodeSettings: Record<string, EpisodeSetting> = {
-  "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help." },
-  "the-urgency-game": { city: "Abuja", country: "Nigeria", context: "A message claims an important opportunity or account will disappear unless you act immediately." },
-  "the-phishing-trap": { city: "Ibadan", country: "Nigeria", context: "A message imitates a familiar online service and asks you to follow a link." },
-  "trust-me-im-from-your-bank": { city: "Port Harcourt", country: "Nigeria", context: "An unsolicited caller claims to be protecting your bank account and pushes you to take action." },
-  "the-missing-otp": { city: "Enugu", country: "Nigeria", context: "An unexpected verification code arrives, followed by a request to forward it." },
-  "the-payment-that-never-came": { city: "Lagos", country: "Nigeria", context: "A customer presents a payment screenshot and wants to collect goods before the funds are confirmed." },
-  "the-pos-switch": { city: "Calabar", country: "Nigeria", context: "A busy point-of-sale transaction requires careful checks of the amount, recipient, and final status." },
-  "the-payment-link": { city: "Kano", country: "Nigeria", context: "A payment link arrives with a request to pay quickly; the destination and recipient need independent checks." },
-  "the-recovery-phrase": { city: "Accra", country: "Ghana", context: "A crypto wallet user is approached by someone claiming they need a recovery phrase to help." },
-  "the-account-under-siege": { city: "Nairobi", country: "Kenya", context: "An account security alert needs to be checked through the service itself, not an unexpected link." },
-  "the-device-is-the-door": { city: "Port Harcourt", country: "Nigeria", context: "A phone left accessible in a shared space may expose signed-in accounts and recovery methods." },
-  "the-code-they-need": { city: "Accra", country: "Ghana", context: "An unexpected sign-in code is followed by a request to disclose it to someone claiming to be support." },
-  "the-session-hijack": { city: "Nairobi", country: "Kenya", context: "An unfamiliar active session may indicate that someone has access to an account without the owner's knowledge." },
-  "lock-it-down": { city: "Abuja", country: "Nigeria", context: "A suspected account compromise requires a careful recovery process through trusted devices and official service channels." },
-  "the-suspicious-login": { city: "Lagos", country: "Nigeria", context: "Unexpected sign-in alerts and account security records need independent verification." },
-  "follow-the-digital-trail": { city: "Abuja", country: "Nigeria", context: "A sequence of account records must be compared carefully without assuming who caused the activity." },
-  "preserve-the-evidence": { city: "Port Harcourt", country: "Nigeria", context: "Suspicious messages, transactions, and device events need safe, accurate preservation." },
-  "contain-the-breach": { city: "Kano", country: "Nigeria", context: "Possible account compromise requires safe containment and recovery through trusted channels." },
-  "the-incident-report": { city: "Enugu", country: "Nigeria", context: "An incident report must separate confirmed facts from assumptions and document follow-up actions." },
+  "the-friendly-stranger": { city: "Lagos", country: "Nigeria", context: "A social connection begins online and quickly turns into a request for personal information or help.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lagos%20skyline%20with%20marina.jpg?width=1800", photoCredit: "Lagos Marina skyline · kopee15 · Public Domain Mark" },
+  "the-urgency-game": { city: "Abuja", country: "Nigeria", context: "A message claims an important opportunity or account will disappear unless you act immediately.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20business%20district%2C%20Abuja.jpg?width=1800", photoCredit: "Central business district, Abuja · Brogonee · CC BY-SA 4.0" },
+  "the-phishing-trap": { city: "Ibadan", country: "Nigeria", context: "A message imitates a familiar online service and asks you to follow a link.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline%2C%20Modern%20Ibadan.jpg?width=1800", photoCredit: "Ibadan skyline · Babyspagetti1 · CC BY-SA 4.0" },
+  "trust-me-im-from-your-bank": { city: "Port Harcourt", country: "Nigeria", context: "An unsolicited caller claims to be protecting your bank account and pushes you to take action.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20skyscraper%20at%20Aba%20Roads%2C%20Port%20Harcourt%2C%20Rivers%20State.jpg?width=1800", photoCredit: "Aba Road skyscraper, Port Harcourt · Andikan Efiok Eduok · CC BY-SA 4.0" },
+  "the-missing-otp": { city: "Enugu", country: "Nigeria", context: "An unexpected verification code arrives, followed by a request to forward it.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Enugu%20Zenith%20bank%20Roundabout.jpg?width=1800", photoCredit: "Enugu Zenith Bank Roundabout · MikeJanetta · CC BY 4.0" },
+  "the-payment-that-never-came": { city: "Lagos", country: "Nigeria", context: "A customer presents a payment screenshot and wants to collect goods before the funds are confirmed.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lagos%20skyline%20with%20marina.jpg?width=1800", photoCredit: "Lagos Marina skyline · kopee15 · Public Domain Mark" },
+  "the-pos-switch": { city: "Calabar", country: "Nigeria", context: "A busy point-of-sale transaction requires careful checks of the amount, recipient, and final status.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Calabar%20City%20Entrance%2C%20Cross%20River%20state.jpg?width=1800", photoCredit: "Calabar city entrance · Hadassah Photostorie group · CC BY-SA 4.0" },
+  "the-payment-link": { city: "Kano", country: "Nigeria", context: "A payment link arrives with a request to pay quickly; the destination and recipient need independent checks.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kwankwasiyya%20flyover%2C%20Kano%20State%2010.jpg?width=1800", photoCredit: "Kwankwasiyya flyover, Kano · Anasskoko · CC BY-SA 4.0" },
+  "the-recovery-phrase": { city: "Accra", country: "Ghana", context: "A crypto wallet user is approached by someone claiming they need a recovery phrase to help.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/World%20Trade%20Center%20Accra%20Ghana.jpg?width=1800", photoCredit: "World Trade Center, Accra · Amuzujoe · CC BY-SA 4.0" },
+  "the-account-under-siege": { city: "Nairobi", country: "Kenya", context: "An account security alert needs to be checked through the service itself, not an unexpected link.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Nairobiskyline.jpg?width=1800", photoCredit: "Nairobi skyline · Will Ochieng’ · CC BY 4.0" },
+  "the-device-is-the-door": { city: "Port Harcourt", country: "Nigeria", context: "A phone left accessible in a shared space may expose signed-in accounts and recovery methods.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20skyscraper%20at%20Aba%20Roads%2C%20Port%20Harcourt%2C%20Rivers%20State.jpg?width=1800", photoCredit: "Aba Road skyscraper, Port Harcourt · Andikan Efiok Eduok · CC BY-SA 4.0" },
+  "the-code-they-need": { city: "Accra", country: "Ghana", context: "An unexpected sign-in code is followed by a request to disclose it to someone claiming to be support.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/World%20Trade%20Center%20Accra%20Ghana.jpg?width=1800", photoCredit: "World Trade Center, Accra · Amuzujoe · CC BY-SA 4.0" },
+  "the-session-hijack": { city: "Nairobi", country: "Kenya", context: "An unfamiliar active session may indicate that someone has access to an account without the owner's knowledge.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Nairobiskyline.jpg?width=1800", photoCredit: "Nairobi skyline · Will Ochieng’ · CC BY 4.0" },
+  "lock-it-down": { city: "Abuja", country: "Nigeria", context: "A suspected account compromise requires a careful recovery process through trusted devices and official service channels.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20business%20district%2C%20Abuja.jpg?width=1800", photoCredit: "Central business district, Abuja · Brogonee · CC BY-SA 4.0" },
+  "the-suspicious-login": { city: "Lagos", country: "Nigeria", context: "Unexpected sign-in alerts and account security records need independent verification.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lagos%20skyline%20with%20marina.jpg?width=1800", photoCredit: "Lagos Marina skyline · kopee15 · Public Domain Mark" },
+  "follow-the-digital-trail": { city: "Abuja", country: "Nigeria", context: "A sequence of account records must be compared carefully without assuming who caused the activity.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Central%20business%20district%2C%20Abuja.jpg?width=1800", photoCredit: "Central business district, Abuja · Brogonee · CC BY-SA 4.0" },
+  "preserve-the-evidence": { city: "Port Harcourt", country: "Nigeria", context: "Suspicious messages, transactions, and device events need safe, accurate preservation.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20skyscraper%20at%20Aba%20Roads%2C%20Port%20Harcourt%2C%20Rivers%20State.jpg?width=1800", photoCredit: "Aba Road skyscraper, Port Harcourt · Andikan Efiok Eduok · CC BY-SA 4.0" },
+  "contain-the-breach": { city: "Kano", country: "Nigeria", context: "Possible account compromise requires safe containment and recovery through trusted channels.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kwankwasiyya%20flyover%2C%20Kano%20State%2010.jpg?width=1800", photoCredit: "Kwankwasiyya flyover, Kano · Anasskoko · CC BY-SA 4.0" },
+  "the-incident-report": { city: "Enugu", country: "Nigeria", context: "An incident report must separate confirmed facts from assumptions and document follow-up actions.", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Enugu%20Zenith%20bank%20Roundabout.jpg?width=1800", photoCredit: "Enugu Zenith Bank Roundabout · MikeJanetta · CC BY 4.0" },
 };
 
 function getChallengeEvidence(challenge: Challenge | null, slug: string): EvidenceClue[] {
@@ -1419,6 +1419,11 @@ export default function InteractiveExperiencePage() {
 
         {mission && stage === "intro" && (
           <div className={styles.introScene}>
+            {episodeSettings[missionSlug]?.photo && <section className={styles.locationPhoto} aria-label={`Location photograph: ${episodeSettings[missionSlug].city}, ${episodeSettings[missionSlug].country}`}>
+              <div className={styles.locationPhotoImage} style={{ backgroundImage: `url("${episodeSettings[missionSlug].photo}")` }} role="img" aria-label={`Photograph of ${episodeSettings[missionSlug].city}, ${episodeSettings[missionSlug].country}`} />
+              <div className={styles.locationPhotoShade} />
+              <div className={styles.locationPhotoCaption}><span className={styles.locationPhotoEyebrow}>EPISODE LOCATION</span><strong>{episodeSettings[missionSlug].city}, {episodeSettings[missionSlug].country}</strong><p>{episodeSettings[missionSlug].context}</p><small>{episodeSettings[missionSlug].photoCredit}</small></div>
+            </section>}
             <div className={styles.photoScene}>
               <div className={`${styles.photoPanel} ${styles.scammerPanel}`}>
                 <div className={`${styles.personPhoto} ${styles.scammerPhoto}`} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
@@ -1465,7 +1470,7 @@ export default function InteractiveExperiencePage() {
               </div>
             )}
             <div className={styles.missionProgress}><span style={{ width: `${((currentIndex + 1) / challenges.length) * 100}%` }} /></div>
-            {episodeSettings[missionSlug] && <aside className={styles.fieldBriefing} aria-label="Local scenario briefing"><div className={styles.fieldBriefingTop}><span>FIELD BRIEFING</span><strong>{episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong></div><p>{episodeSettings[missionSlug].context}</p></aside>}
+            {episodeSettings[missionSlug] && <aside className={styles.fieldBriefing} aria-label="Local scenario briefing"><div className={styles.fieldBriefingContent}><div className={styles.fieldBriefingCopy}><div className={styles.fieldBriefingTop}><span>FIELD BRIEFING</span><strong>{episodeSettings[missionSlug].city.toUpperCase()}, {episodeSettings[missionSlug].country.toUpperCase()}</strong></div><p>{episodeSettings[missionSlug].context}</p></div>{episodeSettings[missionSlug].photo && <div className={styles.fieldBriefingPhoto} style={{ backgroundImage: `url("${episodeSettings[missionSlug].photo}")` }} role="img" aria-label={`Location photograph: ${episodeSettings[missionSlug].city}, ${episodeSettings[missionSlug].country}`} />}</div></aside>}
             {attemptId && <div className={styles.messageCard}>
               <div className={styles.messageAvatar} role="img" aria-label="Unverified contact profile" style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=240)" }} />
               <div className={styles.messageMeta}><strong>{currentChallenge.title}</strong><span>Episode {missionNumberLabel} · Challenge {currentIndex + 1}</span></div><span className={styles.messageBadge}>LIVE CHALLENGE</span>

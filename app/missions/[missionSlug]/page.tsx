@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import styles from "./mission-player.module.css";
+import MissionScene from "./mission-scene";
 
 type Mission = {
   id: string;
@@ -443,6 +444,12 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
           <p>{mission.briefing}</p>
         </div></section>
         <section className={styles.content}>
+          <MissionScene
+            title={mission.title}
+            briefing={mission.briefing}
+            scenario={challenges[0]?.scenario_text}
+            challengeTitle={challenges[0]?.title}
+          />
           <div className={styles.authCard}>
             <LockKeyhole size={36} color="#0b3d5c" />
             <h2>Sign in to enter this mission</h2>
@@ -606,6 +613,8 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
           <div className={styles.progressTop}><span>Mission progress</span><span>{Math.min(answeredCount, challenges.length)} of {challenges.length} answered · {completedCount} correct</span></div>
           <div className={styles.progressTrack}><div className={styles.progressFill} style={{ width: `${Math.min(100, Math.max(progressPercent, Math.round((answeredCount / challenges.length) * 100)))}%` }} /></div>
         </div>
+
+        <MissionScene title={mission.title} briefing={mission.briefing} scenario={currentChallenge.scenario_text} challengeTitle={currentChallenge.title} />
 
         <div className={styles.challenge}>
           <div className={styles.challengeHeader}>
