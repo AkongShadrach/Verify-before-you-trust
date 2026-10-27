@@ -444,6 +444,12 @@ export default function MissionPlayer({ params, searchParams }: { params: Promis
           <p>{mission.briefing}</p>
         </div></section>
         <section className={styles.content}>
+          <MissionScene
+            title={mission.title}
+            briefing={mission.briefing}
+            scenario={challenges[0]?.scenario_text}
+            challengeTitle={challenges[0]?.title}
+          />
           <div className={styles.authCard}>
             <LockKeyhole size={36} color="#0b3d5c" />
             <h2>Sign in to enter this mission</h2>
