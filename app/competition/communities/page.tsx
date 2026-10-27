@@ -1,0 +1,142 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, Building2, Copy, GraduationCap, Users, Trophy } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
+
+type Community = {
+  community_id: string;
+  name: string;
+  description: string;
+  community_type: "school" | "organization" | "group";
+  join_code: string;
+  role: "owner" | "admin" | "member";
+  member_count: number;
+  created_at: string;
+};
+type Member = { user_id: string; display_name: string | null; username: string | null; total_xp: number; level: number; current_streak: number };
+
+export default function CommunityCompetitionsPage() {
+  const [communities, setCommunities] = useState<Community[]>([]);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [type, setType] = useState<"school" | "organization" | "group">("group");
+  const [joinCode, setJoinCode] = useState("");
+  const [selected, setSelected] = useState<Community | null>(null);
+  const [leaders, setLeaders] = useState<Member[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const supabase = createClient();
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) {
+      setCommunities([]);
+      setError("Sign in to create or join a community.");
+      setLoading(false);
+      return;
+    }
+    const { data, error: e } = await supabase.rpc("get_my_competition_communities");
+    if (e) setError("Communities could not be loaded. Please refresh and try again.");
+    else setCommunities((data ?? []) as Community[]);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+
+  async function createCommunity(e: React.FormEvent) {
+    e.preventDefault(); setError(""); setMessage(""); setBusy(true);
+    const { data, error: e1 } = await createClient().rpc("create_competition_community", {
+      p_name: name.trim(), p_description: description.trim(), p_community_type: type,
+    });
+    if (e1) setError(e1.message || "Could not create the community.");
+    else {
+      const row = Array.isArray(data) ? data[0] : data;
+      setMessage(`Community created. Share this join code with members: ${row?.community_join_code ?? ""}`);
+      setName(""); setDescription("");
+      await load();
+    }
+    setBusy(false);
+  }
+
+  async function joinCommunity(e: React.FormEvent) {
+    e.preventDefault(); setError(""); setMessage(""); setBusy(true);
+    const { data, error: e1 } = await createClient().rpc("join_competition_community", { p_join_code: joinCode.trim() });
+    if (e1) setError(e1.message || "Could not join that community.");
+    else {
+      const row = Array.isArray(data) ? data[0] : data;
+      setMessage(`You joined ${row?.community_name ?? "the community"}.`);
+      setJoinCode(""); await load();
+    }
+    setBusy(false);
+  }
+
+  async function showLeaderboard(community: Community) {
+    setSelected(community); setError(""); setLeaders([]);
+    const { data, error: e } = await createClient().rpc("get_competition_community_leaderboard", { p_community_id: community.community_id });
+    if (e) setError("Community standings could not be loaded.");
+    else setLeaders((data ?? []) as Member[]);
+  }
+
+  async function copyCode(code: string) {
+    try { await navigator.clipboard.writeText(code); setMessage("Join code copied."); }
+    catch { setMessage(`Share this join code: ${code}`); }
+  }
+
+  return (
+    <main className="community-page"><div className="community-shell">
+      <Link href="/competition" className="community-back"><ArrowLeft size={17}/> Competition Arena</Link>
+      <header className="community-hero">
+        <div className="community-mark"><Users size={25}/></div>
+        <p className="community-eyebrow">TEAM UP • LEARN • COMPETE</p>
+        <h1>Community Competitions</h1>
+        <p>Create a community for your school, organization, or group and compare cybersecurity progress with members.</p>
+      </header>
+
+      {message && <div className="community-alert success" role="status">{message}</div>}
+      {error && <div className="community-alert failure" role="alert">{error}</div>}
+
+      <section className="community-card">
+        <span className="community-label">START A COMMUNITY</span><h2>Create a community</h2>
+        <form onSubmit={createCommunity} className="community-form">
+          <label>Community name<input value={name} onChange={e=>setName(e.target.value)} minLength={3} maxLength={80} required placeholder="e.g. Yakurr Cyber Safety Club"/></label>
+          <label>Community type<select value={type} onChange={e=>setType(e.target.value as typeof type)}><option value="school">School</option><option value="organization">Organization</option><option value="group">Friends or community group</option></select></label>
+          <label>Description (optional)<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={500} rows={3} placeholder="What brings your members together?"/></label>
+          <button disabled={busy} type="submit">{busy ? "Please wait…" : "Create community"}</button>
+        </form>
+      </section>
+
+      <section className="community-card">
+        <span className="community-label">JOIN A COMMUNITY</span><h2>Have a join code?</h2>
+        <form onSubmit={joinCommunity} className="community-join"><input aria-label="Community join code" value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase())} maxLength={10} required placeholder="Enter community code"/><button disabled={busy} type="submit">{busy ? "Joining…" : "Join"}</button></form>
+        <p className="community-help">Community owners can share their join code with students, colleagues, or group members.</p>
+      </section>
+
+      <section className="community-card">
+        <div className="community-heading"><div><span className="community-label">YOUR TEAMS</span><h2>My communities</h2></div><span className="community-count">{communities.length} joined</span></div>
+        {loading ? <p className="community-empty">Loading your communities…</p> : communities.length === 0 ? <p className="community-empty">Your communities will appear here after you create one or join with a code.</p> :
+          <div className="community-list">{communities.map(c=><article className="community-item" key={c.community_id}>
+            <div className="community-type-icon">{c.community_type === "school" ? <GraduationCap size={20}/> : c.community_type === "organization" ? <Building2 size={20}/> : <Users size={20}/>}</div>
+            <div className="community-info"><strong>{c.name}</strong><small>{c.community_type} · {c.member_count} members · {c.role}</small>{c.description && <p>{c.description}</p>}<div className="community-code">Join code: <b>{c.join_code}</b><button type="button" onClick={()=>void copyCode(c.join_code)} aria-label="Copy join code"><Copy size={14}/></button></div></div>
+            <button type="button" className="community-standings" onClick={()=>void showLeaderboard(c)}><Trophy size={15}/> Standings</button>
+          </article>)}</div>}
+      </section>
+
+      {selected && <section className="community-card">
+        <div className="community-heading"><div><span className="community-label">COMMUNITY LEADERBOARD</span><h2>{selected.name}</h2></div><button className="community-close" onClick={()=>setSelected(null)}>Close</button></div>
+        {leaders.length === 0 ? <p className="community-empty">No member standings yet, or the leaderboard could not be loaded.</p> : <div className="community-list">{leaders.map((p,i)=><div className="community-leader" key={p.user_id}><b className="community-rank">{i+1}</b><div><strong>{p.display_name?.trim() || (p.username ? "@"+p.username : "Security Player")}</strong><small>Level {p.level} · {p.current_streak} day streak</small></div><strong className="community-xp">{p.total_xp.toLocaleString()} XP</strong></div>)}</div>}
+        <p className="community-help">Rankings use each member’s existing XP. They do not change regular XP or level progression.</p>
+      </section>}
+    </div>
+    <SecurityCommandNav active="competition"/>
+    <style jsx global>{`
+      .community-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.community-shell{width:min(100%,850px);margin:0 auto}.community-back{display:inline-flex;align-items:center;gap:.45rem;margin:.25rem 0 1.1rem;color:#b9d0da;text-decoration:none;font-size:.88rem}.community-hero{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(99,208,238,.22);border-radius:1.2rem;background:linear-gradient(145deg,rgba(9,50,72,.95),rgba(5,26,42,.96))}.community-mark{display:grid;place-items:center;width:3.2rem;height:3.2rem;margin:0 auto .8rem;border-radius:1rem;color:#ffd76a;background:rgba(244,190,49,.13);border:1px solid rgba(244,190,49,.36)}.community-eyebrow,.community-label{font-size:.68rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.community-eyebrow{margin:0 0 .45rem}.community-hero h1{margin:0;color:#f4fbff;font-size:clamp(1.8rem,5vw,2.5rem)}.community-hero>p:last-child{max-width:38rem;margin:.7rem auto 0;color:#c1d5de;line-height:1.6}.community-card{margin-top:1rem;padding:1rem;border:1px solid rgba(111,191,217,.18);border-radius:1.1rem;background:rgba(8,29,44,.88)}.community-card h2{margin:.25rem 0 .85rem;color:#f3f9fc;font-size:1.25rem}.community-form{display:grid;gap:.8rem}.community-form label{display:grid;gap:.4rem;color:#d5e5eb;font-size:.8rem;font-weight:750}.community-form input,.community-form select,.community-form textarea,.community-join input{width:100%;box-sizing:border-box;border:1px solid rgba(117,205,230,.25);border-radius:.75rem;padding:.8rem .85rem;background:#071c2b;color:#effaff;font:inherit;font-size:.86rem;outline:none}.community-form input:focus,.community-form select:focus,.community-form textarea:focus,.community-join input:focus{border-color:#55d7f7}.community-form button,.community-join button{border:0;border-radius:.75rem;padding:.8rem 1rem;background:#55d7f7;color:#032333;font:inherit;font-weight:850;cursor:pointer}.community-join{display:flex;gap:.55rem}.community-join input{flex:1;min-width:0}.community-help{color:#bdd2dc;font-size:.78rem;line-height:1.5}.community-heading{display:flex;align-items:center;justify-content:space-between;gap:.7rem}.community-heading h2{margin:.2rem 0 0}.community-count{font-size:.72rem;color:#88e9c6}.community-empty{color:#bdd2dc;font-size:.84rem;line-height:1.55}.community-list{display:grid;gap:.65rem;margin-top:.8rem}.community-item{display:flex;align-items:flex-start;gap:.7rem;padding:.8rem;border:1px solid rgba(108,174,199,.16);border-radius:.85rem;background:rgba(255,255,255,.025)}.community-type-icon{display:grid;place-items:center;flex:0 0 2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(83,194,225,.1);color:#7cdef8}.community-info{flex:1;min-width:0}.community-info>strong,.community-leader strong{display:block;color:#f0f8fc;font-size:.88rem;overflow-wrap:anywhere}.community-info small,.community-leader small{display:block;color:#aac4cf;font-size:.7rem;margin-top:.25rem;text-transform:capitalize}.community-info p{color:#bdd2dc;font-size:.78rem;line-height:1.5}.community-code{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-top:.5rem;color:#b7d1db;font-size:.72rem}.community-code b{color:#ffe17c;letter-spacing:.08em}.community-code button,.community-close{display:inline-flex;align-items:center;gap:.25rem;border:1px solid rgba(117,205,230,.25);border-radius:.55rem;padding:.35rem .45rem;background:rgba(65,172,207,.08);color:#cdeaf4}.community-standings{display:inline-flex;align-items:center;gap:.3rem;border:1px solid rgba(117,205,230,.25);border-radius:.65rem;padding:.55rem;background:rgba(65,172,207,.08);color:#aeeeff;font:inherit;font-size:.72rem;font-weight:800;white-space:nowrap}.community-leader{display:grid;grid-template-columns:1.7rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.7rem;border:1px solid rgba(108,174,199,.14);border-radius:.75rem}.community-rank{color:#ffd76a;text-align:center}.community-xp{color:#ffe17c;font-size:.8rem;white-space:nowrap}.community-alert{margin-top:.8rem;border-radius:.75rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.45}.community-alert.success{color:#9af0c9;border:1px solid rgba(83,226,174,.25);background:rgba(83,226,174,.08)}.community-alert.failure{color:#ffb8b8;border:1px solid rgba(255,110,110,.25);background:rgba(255,110,110,.08)}.community-page button:disabled{opacity:.55;cursor:wait}@media(max-width:520px){.community-page{padding:.8rem .7rem 7rem}.community-card{padding:.8rem}.community-join{flex-direction:column}.community-item{flex-wrap:wrap}.community-standings{margin-left:3.2rem}.community-leader{grid-template-columns:1.4rem minmax(0,1fr) auto}.community-xp{font-size:.72rem}}
+    `}</style>
+  </main>
+  );
+}
