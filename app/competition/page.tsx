@@ -11,12 +11,12 @@ type Player = {
   total_xp: number | null;
   level: number | null;
   current_streak: number | null;
-  profile?: { display_name?: string | null; username?: string | null; avatar_url?: string | null } | Array<{ display_name?: string | null; username?: string | null; avatar_url?: string | null }> | null;
+  display_name?: string | null;
+  username?: string | null;
 };
 
 function playerName(player: Player) {
-  const profile = Array.isArray(player.profile) ? player.profile[0] : player.profile;
-  return profile?.display_name?.trim() || (profile?.username ? `@${profile.username}` : "Security Player");
+  return player.display_name?.trim() || (player.username ? `@${player.username}` : "Security Player");
 }
 
 export default function CompetitionPage() {
@@ -32,10 +32,7 @@ export default function CompetitionPage() {
     const supabase = createClient();
     const [{ data: auth }, result] = await Promise.all([
       supabase.auth.getUser(),
-      supabase.from("challenge_user_stats")
-        .select("user_id,total_xp,level,current_streak,profile:profiles(display_name,username,avatar_url)")
-        .order("total_xp", { ascending: false })
-        .limit(50),
+      supabase.rpc("get_competition_leaderboard", { p_limit: 50 }),
     ]);
     setUserId(auth.user?.id ?? null);
     if (result.error) {
