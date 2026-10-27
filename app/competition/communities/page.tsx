@@ -94,7 +94,7 @@ export default function CommunityCompetitionsPage() {
   }
 
   async function showLeaderboard(community: Community) {
-    setSelected(community); setError(""); setLeaders([]);
+    setSelected(community); setError(""); setLeaders([]); window.setTimeout(() => document.getElementById("community-leaderboard-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
     const { data, error: e } = await createClient().rpc("get_competition_community_leaderboard", { p_community_id: community.community_id });
     if (e) setError("Community standings could not be loaded.");
     else setLeaders((data ?? []) as Member[]);
@@ -241,7 +241,7 @@ export default function CommunityCompetitionsPage() {
       <section id="my-communities-panel" className="community-card">
         <div className="community-heading"><div><span className="community-label">YOUR TEAMS</span><h2>My communities</h2></div><span className="community-count">{communities.length} joined</span></div>
         {loading ? <p className="community-empty">Loading your communities…</p> : communities.length === 0 ? <p className="community-empty">Your communities will appear here after you create one or join with a code.</p> :
-          <div className="community-list">{communities.map(c=><article className="community-item" key={c.community_id}>
+          <div className="community-list">{communities.map(c=><article className="community-item" id={`community-card-${c.community_id}`} key={c.community_id}>
             <div className="community-type-icon">{c.community_type === "school" ? <GraduationCap size={20}/> : c.community_type === "organization" ? <Building2 size={20}/> : <Users size={20}/>}</div>
             <div className="community-info"><strong>{c.name}</strong><small>{c.community_type} · {c.member_count} {c.member_count === 1 ? "Member" : "Members"} · {c.role}</small>{c.description && <p>{c.description}</p>}<div className="community-code">Join code: <b>{c.join_code}</b><button type="button" onClick={()=>void copyCode(c.join_code)} aria-label="Copy join code"><Copy size={14}/></button></div></div>
             <button type="button" className="community-standings" onClick={()=>void showLeaderboard(c)}><Trophy size={15}/> Standings</button>
@@ -293,8 +293,8 @@ export default function CommunityCompetitionsPage() {
         </div>)}</div>}
       </section>}
 
-      {selected && <section className="community-card">
-        <div className="community-heading"><div><span className="community-label">COMMUNITY LEADERBOARD</span><h2>{selected.name}</h2></div><button className="community-close" onClick={()=>setSelected(null)}>Close</button></div>
+      {selected && <section id="community-leaderboard-panel" className="community-card">
+        <div className="community-heading"><div><span className="community-label">COMMUNITY LEADERBOARD</span><h2>{selected.name}</h2></div><button className="community-close" onClick={()=>{const communityId=selected.community_id;setSelected(null);window.setTimeout(()=>document.getElementById(`community-card-${communityId}`)?.scrollIntoView({behavior:"smooth",block:"center"}),100)}}>Close</button></div>
         {leaders.length === 0 ? <p className="community-empty">No member standings yet, or the leaderboard could not be loaded.</p> : <div className="community-list">{leaders.map((p,i)=><div className="community-leader" key={p.user_id}><b className="community-rank">{i+1}</b><div><strong>{p.display_name?.trim() || (p.username ? "@"+p.username : "Security Player")}</strong><small>Level {p.level} · {p.current_streak} day streak</small></div><strong className="community-xp">{p.total_xp.toLocaleString()} XP</strong></div>)}</div>}
         <p className="community-help">Rankings use each member’s existing XP. They do not change regular XP or level progression.</p>
       </section>}
