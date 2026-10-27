@@ -74,7 +74,7 @@ export default function CompetitionMatchesPage() {
         </header>
         <div className="matches-toolbar"><div><strong>{active.length} active</strong><span>{completed.length} completed</span></div><button onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
         {error && <div className="matches-alert">{error}</div>}
-        {loading ? <div className="matches-empty">Loading your competitions…</div> : !matches.length && !error ? <div className="matches-empty"><Trophy size={25}/><strong>No accepted competitions yet</strong><span>When you accept a challenge—or a friend accepts yours—it will appear here.</span><Link href="/competition/invitations">Find a friend to challenge</Link></div> : null}
+        {loading ? <div className="matches-empty">Loading your competitions…</div> : !matches.length && !error ? <div className="matches-empty"><Trophy size={25}/><strong>No accepted competitions yet</strong><span>When you accept a challenge or a friend accepts yours, it will appear here.</span><Link href="/competition/invitations">Find a friend to challenge</Link></div> : null}
         {!loading && active.length > 0 && <section className="matches-section"><p className="matches-label">IN PROGRESS</p>{active.map(m => {
           const mine = Number(m.my_xp_earned || 0);
           const theirs = Number(m.opponent_xp_earned || 0);
