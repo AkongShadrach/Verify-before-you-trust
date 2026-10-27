@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, Swords, RefreshCw } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
+
+type Community = { community_id: string; name: string; role: "owner" | "admin" | "member"; member_count: number };
+type InterCommunityMatch = {
+  competition_id: string; my_community_id: string; my_community_name: string;
+  opponent_community_id: string; opponent_community_name: string; title: string;
+  description: string; starts_at: string; ends_at: string;
+  status: "pending" | "accepted" | "active" | "completed" | "declined" | "cancelled";
+  created_by_me: boolean; my_community_xp: number; opponent_xp: number;
+};
+
+export default function InterCommunityCompetitionsPage() {
+  const [communities, setCommunities] = useState<Community[]>([]);
+  const [matches, setMatches] = useState<InterCommunityMatch[]>([]);
+  const [myCommunity, setMyCommunity] = useState("");
+  const [opponent, setOpponent] = useState("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true); setError("");
+    const supabase = createClient();
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) { setCommunities([]); setMatches([]); setError("Sign in to organize or view community-versus-community competitions."); setLoading(false); return; }
+    const [communityResult, matchResult] = await Promise.all([
+      supabase.rpc("get_my_competition_communities"),
+      supabase.rpc("get_my_intercommunity_competitions"),
+    ]);
+    if (communityResult.error) setError(communityResult.error.message || "Could not load your communities.");
+    else {
+      const list = (communityResult.data ?? []) as Community[];
+      setCommunities(list);
+      if (!myCommunity && list.length) setMyCommunity(list[0].community_id);
+    }
+    if (matchResult.error) setError(matchResult.error.message || "Could not load inter-community competitions.");
+    else setMatches((matchResult.data ?? []) as InterCommunityMatch[]);
+    setLoading(false);
+  }, [myCommunity]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  async function createInvitation(e: React.FormEvent) {
+    e.preventDefault(); setBusy(true); setError(""); setMessage("");
+    const { error: rpcError } = await createClient().rpc("create_intercommunity_competition", {
+      p_my_community_id: myCommunity, p_opponent_community_id: opponent,
+      p_title: title.trim(), p_description: description.trim(),
+      p_starts_at: new Date(start).toISOString(), p_ends_at: new Date(end).toISOString(),
+    });
+    if (rpcError) setError(rpcError.message || "Could not send the competition invitation.");
+    else { setMessage("Competition invitation sent to the other community's owner and admins."); setTitle(""); setDescription(""); setStart(""); setEnd(""); await load(); }
+    setBusy(false);
+  }
+
+  async function respond(id: string, accept: boolean) {
+    setBusy(true); setError(""); setMessage("");
+    const { error: rpcError } = await createClient().rpc("respond_intercommunity_competition", { p_competition_id: id, p_accept: accept });
+    if (rpcError) setError(rpcError.message || "Could not respond to this invitation.");
+    else { setMessage(accept ? "Community competition accepted." : "Invitation declined."); await load(); }
+    setBusy(false);
+  }
+
+  const eligible = communities.filter(c => c.role === "owner" || c.role === "admin");
+  const fmt = (date: string) => new Date(date).toLocaleString();
+
+  return <main className="intercommunity-page">
+    <SecurityCommandNav />
+    <div className="intercommunity-shell">
+      <Link className="intercommunity-back" href="/competition/communities"><ArrowLeft size={17}/> Back to communities</Link>
+      <header className="intercommunity-hero">
+        <div className="intercommunity-icon"><Swords size={30}/></div>
+        <span className="intercommunity-eyebrow">COMMUNITY VS COMMUNITY</span>
+        <h1>Inter-Community Competitions</h1>
+        <p>Invite another school, organization, or group to compete. Compare the XP your communities earn during the competition.</p>
+      </header>
+      {error && <div className="intercommunity-alert error">{error}</div>}
+      {message && <div className="intercommunity-alert success">{message}</div>}
+      <section className="intercommunity-card">
+        <h2>Challenge another community</h2>
+        {eligible.length === 0 ? <p className="intercommunity-muted">You need to be an owner or admin of a community to send a competition invitation. Create a community or ask its owner to grant you an admin role.</p> : <form onSubmit={createInvitation} className="intercommunity-form">
+          <label>Your community<select value={myCommunity} onChange={e=>setMyCommunity(e.target.value)} required><option value="">Choose a community</option>{eligible.map(c=><option key={c.community_id} value={c.community_id}>{c.name}</option>)}</select></label>
+          <label>Opponent community ID<input value={opponent} onChange={e=>setOpponent(e.target.value.trim())} required placeholder="Paste the other community's ID"/></label>
+          <p className="intercommunity-muted">For privacy, invitations currently use the community ID shared by its owner. Community discovery will be added as a follow-up.</p>
+          <label>Competition title<input value={title} onChange={e=>setTitle(e.target.value)} minLength={3} maxLength={100} required placeholder="e.g. Inter-School Cyber Safety Challenge"/></label>
+          <label>Description and rules<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1000} rows={3} placeholder="Describe the competition goals and rules"/></label>
+          <label>Starts at<input type="datetime-local" value={start} onChange={e=>setStart(e.target.value)} required/></label>
+          <label>Ends at<input type="datetime-local" value={end} onChange={e=>setEnd(e.target.value)} required/></label>
+          <p className="intercommunity-muted">The invited community's owner or admin must accept. Competitions can last up to 30 days. XP is measured against each participant's baseline when the invitation is accepted.</p>
+          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || opponent===myCommunity || !start || !end || new Date(end)<=new Date(start)}>{busy ? "Please wait…" : "Send competition invitation"}</button>
+        </form>}
+      </section>
+      <section className="intercommunity-card">
+        <div className="intercommunity-card-head"><h2>Your community competitions</h2><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
+        {loading ? <p className="intercommunity-muted">Loading competitions…</p> : matches.length === 0 ? <p className="intercommunity-muted">No inter-community competitions yet. Invite another community to start one.</p> : <div className="intercommunity-list">{matches.map(m=><article className="intercommunity-match" key={m.competition_id}>
+          <div className="intercommunity-match-head"><div><span className="intercommunity-eyebrow">{m.my_community_name} vs {m.opponent_community_name}</span><h3>{m.title}</h3></div><span className={"intercommunity-status status-"+m.status}>{m.status}</span></div>
+          {m.description && <p>{m.description}</p>}
+          <p className="intercommunity-muted">{fmt(m.starts_at)} – {fmt(m.ends_at)}</p>
+          {m.status !== "pending" && m.status !== "declined" && m.status !== "cancelled" && <div className="intercommunity-score"><div><small>{m.my_community_name}</small><strong>{Number(m.my_community_xp).toLocaleString()} XP</strong></div><b>VS</b><div><small>{m.opponent_community_name}</small><strong>{Number(m.opponent_xp).toLocaleString()} XP</strong></div></div>}
+          {m.status === "pending" && !m.created_by_me && <div className="intercommunity-actions"><button disabled={busy} onClick={()=>void respond(m.competition_id,true)}>Accept invitation</button><button className="secondary" disabled={busy} onClick={()=>void respond(m.competition_id,false)}>Decline</button></div>}
+          {m.status === "pending" && m.created_by_me && <p className="intercommunity-muted">Awaiting the other community's response.</p>}
+          {m.status === "completed" && <strong className="intercommunity-result">{m.my_community_xp===m.opponent_xp ? "Draw" : m.my_community_xp>m.opponent_xp ? m.my_community_name+" wins!" : m.opponent_community_name+" wins!"}</strong>}
+        </article>)}</div>}
+      </section>
+    </div>
+    <style jsx>{`
+      .intercommunity-page{min-height:100vh;background:radial-gradient(ellipse at top,#0c3445 0%,#061c29 55%,#04131d 100%);color:#edf7fb;padding:1rem 1rem 4rem}
+      .intercommunity-shell{max-width:900px;margin:0 auto;display:grid;gap:1rem}
+      .intercommunity-back{display:inline-flex;align-items:center;gap:.45rem;color:#a8d8e8;text-decoration:none;font-weight:700;font-size:.9rem}
+      .intercommunity-hero,.intercommunity-card{border:1px solid rgba(106,190,219,.22);border-radius:1.25rem;background:rgba(6,29,43,.82);padding:clamp(1rem,4vw,2rem)}
+      .intercommunity-hero{text-align:center;padding-block:2rem}.intercommunity-icon{display:grid;place-items:center;margin:0 auto 1rem;width:4rem;height:4rem;border-radius:1rem;color:#ffdc79;background:rgba(255,220,121,.1);border:1px solid rgba(255,220,121,.3)}
+      .intercommunity-eyebrow{color:#69d8f5;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+      h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;color:#f5fbff;margin:.6rem 0}h2{font-size:1.2rem;color:#f2f9fc;margin:0 0 1rem}h3{color:#f4faff;margin:.45rem 0}
+      .intercommunity-hero p,.intercommunity-match p{color:#bdd3dd;line-height:1.65}.intercommunity-muted{color:#b3cbd6;font-size:.88rem;line-height:1.6}
+      .intercommunity-form{display:grid;gap:.85rem}.intercommunity-form label{display:grid;gap:.4rem;color:#dcecf2;font-weight:750;font-size:.85rem}
+      .intercommunity-form input,.intercommunity-form select,.intercommunity-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.8rem;background:#0a2534;color:#f5fbff;font:inherit;min-width:0}
+      .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
+      button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4;background:#4b2026}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
+      .intercommunity-card-head,.intercommunity-match-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.intercommunity-card-head button{font-size:.8rem;background:#173b4b;color:#d4edf5;border:1px solid #28566a}
+      .intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}
+      .intercommunity-status{font-size:.7rem;font-weight:900;text-transform:uppercase;border-radius:2rem;padding:.35rem .6rem;background:#173746;color:#c8e3ed;white-space:nowrap}.status-active{color:#9bf1ce}.status-completed{color:#ffdf80}.status-pending{color:#ffdf80}.status-declined,.status-cancelled{color:#ffb7b7}
+      .intercommunity-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;margin-top:1rem;padding:.8rem;border-radius:.8rem;background:rgba(50,126,153,.1);text-align:center}.intercommunity-score div{display:grid;gap:.3rem}.intercommunity-score small{color:#b5d1dc;font-size:.75rem}.intercommunity-score strong{color:#ffe17b}.intercommunity-score>b{color:#6dd9f3;font-size:.75rem}
+      .intercommunity-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}.intercommunity-actions .secondary{background:#173746;color:#d6e9f0;border:1px solid #315b6b}.intercommunity-result{display:block;color:#ffdf80;margin-top:.8rem}
+      @media(max-width:520px){.intercommunity-match-head{align-items:flex-start;flex-direction:column}.intercommunity-score{gap:.3rem;padding:.6rem}.intercommunity-score strong{font-size:.8rem}}
+    `}</style>
+  </main>;
+}
