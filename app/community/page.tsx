@@ -32,10 +32,46 @@ function CommunityContent() {
   function openComposer() { setErrorMessage(""); if (checkingAuth) return; if (!isLoggedIn) { router.push("/login?next=/community"); return; } if (accountStatus !== "active") { setErrorMessage(accountStatus === "suspended" ? "Your account is suspended from community participation." : "Your account is restricted from creating or editing community content."); return; } setShowComposer(true); }
   async function submitTopic(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setErrorMessage(""); if (accountStatus !== "active") { setErrorMessage(accountStatus === "suspended" ? "Your account is suspended from community participation." : "Your account is restricted from creating or editing community content."); return; } const cleanTitle = title.trim(); const cleanContent = content.trim(); if (cleanTitle.length < 5 || cleanContent.length < 10) { setErrorMessage("Add a clear title and at least 10 characters of useful discussion content."); return; } setSaving(true); const { data: { user } } = await supabase.auth.getUser(); if (!user) { setSaving(false); router.push("/login?next=/community"); return; } const { data, error } = await supabase.from("forum_topics").insert({ author_id: user.id, category, title: cleanTitle, excerpt: cleanContent.slice(0, 220), content: cleanContent, status: "published", is_pinned: false, view_count: 0 }).select("id").single(); setSaving(false); if (error || !data) { setErrorMessage(error?.message || "Could not publish your discussion."); return; } setTitle(""); setContent(""); setShowComposer(false); router.push(`/community/${data.id}`); }
   const participationBlocked = accountStatus === "restricted" || accountStatus === "suspended";
-  return <main><Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
+  return <main className="community-page"><Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
 
     <style jsx global>{`
       .community-quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;padding-top:.25rem;padding-bottom:.25rem}.community-quick-links>a{display:grid;gap:.35rem;align-content:start;min-width:0;padding:1rem;border:1px solid rgba(85,215,247,.2);border-radius:.9rem;background:linear-gradient(145deg,rgba(85,215,247,.055),rgba(255,255,255,.025));text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease}.community-quick-links>a:hover{transform:translateY(-2px);border-color:rgba(85,215,247,.55)}.community-quick-links>a>span{font-size:1.35rem}.community-quick-links>a strong{font-size:.88rem;overflow-wrap:anywhere}.community-quick-links>a small{font-size:.74rem;line-height:1.4;color:var(--muted,#657681)}@media(max-width:720px){.community-quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.community-quick-links>a{padding:.8rem}.community-quick-links>a strong{font-size:.82rem}}@media(prefers-reduced-motion:reduce){.community-quick-links>a{transition:none}.community-quick-links>a:hover{transform:none}}
+      .community-page{--community-ink:#f1f8fb;--community-muted:#b6cbd5;--community-line:rgba(145,204,222,.2);--community-panel:rgba(7,38,55,.88);min-height:100vh;padding-bottom:4rem;background:radial-gradient(ellipse at 50% -10%,rgba(18,121,154,.3),transparent 42rem),linear-gradient(180deg,#061522 0%,#09283a 48%,#061522 100%);color:var(--community-ink)}
+      .community-page .section{color:var(--community-ink)}
+      .community-page .section p,.community-page .section-heading p,.community-page .community-head p{color:var(--community-muted)!important}
+      .community-page h1,.community-page h2,.community-page h3,.community-page strong{color:#f2f9fc}
+      .community-page .section-heading small,.community-page .community-head small{color:#55d7ef;font-weight:850;letter-spacing:.12em}
+      .community-page .card,.community-page .result,.community-page .callout{color:var(--community-ink)!important;background:linear-gradient(145deg,rgba(12,55,75,.92),rgba(5,30,45,.96))!important;border:1px solid var(--community-line)!important;border-radius:1.15rem;box-shadow:0 16px 42px rgba(0,0,0,.16)}
+      .community-page .result{border-top:4px solid #e4b52e!important;padding:1.4rem}
+      .community-page .result p,.community-page .callout p{color:#c4d8e1!important}
+      .community-page .result strong,.community-page .callout strong{color:#fff}
+      .community-page input,.community-page select,.community-page textarea{background:#f5f9fb!important;color:#102c3b!important;border:1px solid #aac0cc!important;border-radius:.75rem}
+      .community-page input::placeholder,.community-page textarea::placeholder{color:#607782}
+      .community-page .community-competition-panel,.community-page .community-leaderboard-panel{background:linear-gradient(145deg,rgba(10,55,76,.94),rgba(5,29,44,.97))!important;border-color:rgba(244,190,49,.28)!important;border-radius:1.25rem;box-shadow:0 20px 55px rgba(0,0,0,.2)}
+      .community-page .community-competition-heading p,.community-page .community-leaderboard-heading p{color:#bcd1da!important}
+      .community-page .community-competition-ticker{border-color:rgba(85,215,247,.22)}
+      .community-page .community-competition-ticker-track span{color:#d9edf4}
+      .community-page .community-competition-card,.community-page .community-leaderboard-row{background:rgba(255,255,255,.045);border-color:rgba(145,204,222,.2)}
+      .community-page .community-competition-card h3,.community-page .community-leaderboard-player strong{color:#f5fbff}
+      .community-page .community-competition-card p,.community-page .community-competition-card>small,.community-page .community-leaderboard-player small{color:#b6cbd5}
+      .community-page .community-competition-empty{background:rgba(255,255,255,.035);border-color:rgba(85,215,247,.22)}
+      .community-page .community-competition-empty p{color:#b6cbd5}
+      .community-page .community-quick-links>a{background:linear-gradient(145deg,rgba(10,55,76,.9),rgba(5,29,44,.96));border-color:var(--community-line);color:#f1f8fb;border-radius:1rem;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+      .community-page .community-quick-links>a strong{color:#f1f8fb}
+      .community-page .community-quick-links>a small{color:#b6cbd5}
+      .community-page .community-quick-links>a:hover{border-color:rgba(85,215,247,.6)}
+      .community-page .grid>.card h3,.community-page .grid>.card a{color:#f3faff}
+      .community-page .grid>.card p{color:#b6cbd5!important}
+      .community-page .grid>.card:hover{border-color:rgba(85,215,247,.42)!important;transform:translateY(-2px)}
+      .community-page .notice{background:rgba(255,193,7,.1)!important;border:1px solid rgba(244,190,49,.28);border-radius:.85rem;color:#fff}
+      .community-page .notice p{color:#d2e0e7!important}
+      .community-page .section-heading{margin-bottom:1.2rem}
+      .community-page .community-head{gap:1.2rem;align-items:flex-start}
+      .community-page .community-head h2{color:#f2f9fc}
+      .community-page .button.secondary{background:rgba(255,255,255,.055);border-color:rgba(145,204,222,.28);color:#eaf7fb}
+      .community-page .button.secondary:hover{background:rgba(85,215,247,.1);border-color:rgba(85,215,247,.55)}
+      @media(max-width:700px){.community-page .section{padding-top:1.5rem;padding-bottom:1.5rem}.community-page .result{padding:1.15rem;border-radius:1rem}.community-page .community-head{flex-direction:column}.community-page .community-head .button{width:100%;justify-content:center}.community-page .community-competition-heading h2,.community-page .community-leaderboard-heading h2{font-size:1.3rem}}
+
       .community-competition-panel{display:grid;gap:1rem;border:1px solid rgba(244,190,49,.35);background:linear-gradient(135deg,rgba(244,190,49,.07),rgba(85,215,247,.055));overflow:hidden}
       .community-competition-heading{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.community-competition-heading small{color:var(--brand-gold);font-weight:850;letter-spacing:.1em}.community-competition-heading h2{margin:.35rem 0}.community-competition-heading p{margin:0;max-width:42rem;color:var(--muted,#657681);line-height:1.55}.community-live-dot{width:.7rem;height:.7rem;flex:0 0 auto;border-radius:50%;background:#36c98f;box-shadow:0 0 0 5px rgba(54,201,143,.13);margin:.6rem}
       .community-competition-ticker{overflow:hidden;border-block:1px solid rgba(85,215,247,.18);padding:.75rem 0;white-space:nowrap}.community-competition-ticker-track{display:flex;width:max-content;animation:communityTicker 42s linear infinite}.community-competition-ticker:hover .community-competition-ticker-track{animation-play-state:paused}.community-competition-ticker-track span{padding:0 1.5rem;color:var(--foreground,#16313e);font-size:.82rem}.community-competition-ticker-track b{color:#16865d;font-size:.7rem;letter-spacing:.04em}.community-competition-ticker-track i{color:var(--brand-gold);font-style:normal}
