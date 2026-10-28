@@ -229,6 +229,31 @@ function CommunityContent() {
       .community-page .notice{background:rgba(255,193,7,.1)!important;border:1px solid rgba(244,190,49,.28);border-radius:.85rem;color:#fff}
       .community-page .notice p{color:#d2e0e7!important}
       .community-page .section-heading{margin-bottom:1.2rem}
+       .community-page .community-recent-discussions {
+         margin-top:2.75rem;
+         padding:2.25rem 1.5rem 1.5rem;
+         border-top:3px solid #e5b52b;
+         border-radius:1.25rem;
+         background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+         box-shadow:0 -10px 28px rgba(0,0,0,.06);
+       }
+       .community-page .community-recent-discussions .section-heading { margin-bottom:1.5rem; }
+       .community-page .community-recent-discussions .section-heading small {
+         display:inline-block;
+         margin-bottom:.35rem;
+         color:#55d7ef!important;
+         font-size:.82rem;
+         letter-spacing:.13em;
+       }
+       .community-page .community-recent-discussions .section-heading h2 { margin-top:.45rem; }
+       @media(max-width:700px) {
+         .community-page .community-recent-discussions {
+           margin-top:2.5rem;
+           padding:1.75rem 1rem 1rem;
+           border-top-width:3px;
+           border-radius:1rem;
+         }
+       }
       .community-page .community-head{gap:1.2rem;align-items:flex-start}
       .community-page .community-head h2{color:#f2f9fc}
       .community-page .button.secondary{background:rgba(255,255,255,.055);border-color:rgba(145,204,222,.28);color:#eaf7fb}
@@ -277,9 +302,12 @@ function CommunityContent() {
       <div className="card" style={{ marginBottom: "1rem" }}><div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: ".75rem", alignItems: "center" }}><input aria-label="Search community discussions" value={search} onChange={(event) => updateFilters({ q: event.target.value, page: "1" })} placeholder="Search discussions..." /><button className="button secondary" type="button" onClick={() => updateFilters({ q: null, category: null, page: "1" })}>Clear</button></div><div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem", marginTop: ".8rem", alignItems: "center" }}>{(["All", ...categories.map((item) => item.title)] as string[]).map((item) => <button key={item} type="button" className={selectedCategory === item ? "button primary" : "button secondary"} style={{ padding: ".55rem .8rem", fontSize: ".85rem" }} onClick={() => updateFilters({ category: item, page: "1" })}>{item}</button>)}<label style={{ marginLeft: "auto", display: "flex", gap: ".45rem", alignItems: "center", fontSize: ".9rem" }}><span>Sort</span><select aria-label="Sort discussions" value={sort} onChange={(event) => updateFilters({ sort: event.target.value, page: "1" })}><option value="latest">Latest</option><option value="oldest">Oldest</option></select></label></div></div>
       {errorMessage && <div className="notice" role="alert" style={{ marginBottom: "1rem" }}>{errorMessage}</div>}
       {showComposer && <form ref={composerRef} id="new-community-discussion" className="card" onSubmit={submitTopic} style={{ marginBottom: "1.5rem" }}><small>NEW DISCUSSION</small><h3>Start a useful conversation</h3><p style={{ color: "#60707a" }}>Share what you know without exposing private or sensitive information.</p><label style={{ display: "grid", gap: ".4rem", marginTop: "1rem" }}><strong>Category</strong><select value={category} onChange={(event) => setCategory(event.target.value as typeof category)}>{categories.map((item) => <option key={item.title}>{item.title}</option>)}</select></label><label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}><strong>Title</strong><input ref={titleInputRef} value={title} onChange={(event) => setTitle(event.target.value)} maxLength={180} placeholder="What would you like to discuss?" /></label><label style={{ display: "grid", gap: ".4rem", marginTop: ".9rem" }}><strong>Your discussion</strong><textarea value={content} onChange={(event) => setContent(event.target.value)} maxLength={10000} rows={7} placeholder="Explain the situation, question or lesson..." /></label><div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: "1rem" }}><button className="button primary" disabled={saving}>{saving ? "Publishing..." : "Publish discussion"}</button><button className="button secondary" type="button" onClick={() => setShowComposer(false)}>Cancel</button></div></form>}
+      <div className="community-recent-discussions">
       <div className="section-heading"><small>RECENT DISCUSSIONS</small><h2>{totalTopics ? `Showing ${Math.min((page - 1) * pageSize + 1, totalTopics)}–${Math.min(page * pageSize, totalTopics)} of ${totalTopics}` : "No discussions found."}</h2><p>{totalTopics ? "Open a discussion to read the full post and join the conversation." : "Try another search or category, or start the first discussion."}</p></div>
       <div className="grid">{topics.map((topic) => <article className="card" key={topic.id}><div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "flex-start" }}><small>{topic.category}</small>{topic.is_pinned && <strong style={{ color: "var(--brand-gold)" }}>PINNED</strong>}</div><h3 style={{ marginTop: ".55rem" }}><Link href={`/community/${topic.id}`}>{topic.title}</Link></h3><p>{topic.excerpt || topic.content.slice(0, 220)}</p><div style={{ display: "flex", alignItems: "center", gap: ".6rem", marginTop: "1rem", color: "#64737c", fontSize: ".88rem" }}><Link href={`/community/profile/${topic.author_id}`} aria-label={`View ${topic.author?.display_name || topic.author?.username || "community member"}'s profile`}>{topic.author?.avatar_url ? <img src={topic.author.avatar_url} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover" }} /> : <span style={{ width: 34, height: 34, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--blue)", color: "white", fontWeight: 800 }}>{initials(topic.author)}</span>}</Link><Link href={`/community/profile/${topic.author_id}`}>{topic.author?.display_name || topic.author?.username || "Community member"}</Link><span>·</span><span>{formatDate(topic.created_at)}</span><span>·</span><span>{topic.replies} {topic.replies === 1 ? "reply" : "replies"}</span></div></article>)}</div>
       {totalPages > 1 && <nav aria-label="Community pagination" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: ".75rem", marginTop: "2rem", flexWrap: "wrap" }}><button className="button secondary" disabled={page <= 1} onClick={() => updateFilters({ page: String(page - 1) })}>Previous</button><span aria-live="polite">Page {Math.min(page, totalPages)} of {totalPages}</span><button className="button secondary" disabled={page >= totalPages} onClick={() => updateFilters({ page: String(page + 1) })}>Next</button></nav>}
+      </div>
+    </div>
     </section>
     <section className="section"><div className="section-heading"><small>COMMUNITY CATEGORIES</small><h2>Choose a conversation.</h2><p>Explore security topics and learn from other people's experiences.</p></div><div className="grid">{categories.map((item) => <button key={item.title} type="button" className="card" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => { updateFilters({ category: item.title, page: "1" }); window.scrollTo({ top: 700, behavior: "smooth" }); }}><h3>{item.title}</h3><p>{item.description}</p></button>)}</div></section>
     <section className="section narrow"><div className="callout"><strong>Community rule</strong><p>A claim can be confidently stated, widely shared or posted by someone who appears trustworthy and still require independent verification.</p><p><strong>VERIFY BEFORE YOU TRUST.</strong></p></div></section>
