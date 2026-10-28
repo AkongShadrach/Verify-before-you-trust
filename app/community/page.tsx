@@ -29,6 +29,10 @@ function CommunityContent() {
   async function submitTopic(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setErrorMessage(""); if (accountStatus !== "active") { setErrorMessage(accountStatus === "suspended" ? "Your account is suspended from community participation." : "Your account is restricted from creating or editing community content."); return; } const cleanTitle = title.trim(); const cleanContent = content.trim(); if (cleanTitle.length < 5 || cleanContent.length < 10) { setErrorMessage("Add a clear title and at least 10 characters of useful discussion content."); return; } setSaving(true); const { data: { user } } = await supabase.auth.getUser(); if (!user) { setSaving(false); router.push("/login?next=/community"); return; } const { data, error } = await supabase.from("forum_topics").insert({ author_id: user.id, category, title: cleanTitle, excerpt: cleanContent.slice(0, 220), content: cleanContent, status: "published", is_pinned: false, view_count: 0 }).select("id").single(); setSaving(false); if (error || !data) { setErrorMessage(error?.message || "Could not publish your discussion."); return; } setTitle(""); setContent(""); setShowComposer(false); router.push(`/community/${data.id}`); }
   const participationBlocked = accountStatus === "restricted" || accountStatus === "suspended";
   return <main className="community-page"><style>{`
+  .community-page {
+    background: linear-gradient(180deg, #f4f9fc 0%, #edf4f7 52%, #f8fafb 100%);
+    color: #172b38;
+  }
   .community-page .page-hero {
     position: relative;
     isolation: isolate;
@@ -36,7 +40,7 @@ function CommunityContent() {
     overflow: hidden;
     padding: clamp(3.25rem, 7vw, 5.5rem) max(24px, calc((100vw - 1240px) / 2)) 4rem;
     color: #ffffff;
-    background: linear-gradient(125deg, #0e5878 0%, #126d91 48%, #0d536d 100%) !important;
+    background: linear-gradient(125deg, #126b91 0%, #1683a8 48%, #176b86 100%) !important;
     border-radius: 0 0 34px 34px;
     box-shadow: 0 18px 40px rgba(11, 61, 92, .12);
   }
@@ -47,31 +51,78 @@ function CommunityContent() {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(circle at 88% 12%, rgba(255,255,255,.14), transparent 28%),
-      radial-gradient(circle at 12% 100%, rgba(244,180,0,.12), transparent 32%);
+      radial-gradient(circle at 88% 12%, rgba(255,255,255,.2), transparent 28%),
+      radial-gradient(circle at 12% 100%, rgba(244,180,0,.16), transparent 32%);
   }
-  .community-page .page-hero .eyebrow {
-    color: #ffd45c !important;
-    text-shadow: none;
-  }
-  .community-page .page-hero h1 {
-    color: #ffffff !important;
-    text-shadow: 0 2px 16px rgba(0, 25, 40, .12);
-  }
+  .community-page .page-hero .eyebrow { color: #ffe07a !important; text-shadow: none; }
+  .community-page .page-hero h1 { color: #fff !important; text-shadow: 0 2px 16px rgba(0,25,40,.10); }
   .community-page .page-hero p {
-    color: #e4f4fb !important;
+    color: #f0faff !important;
     font-size: clamp(1.05rem, 2vw, 1.2rem);
     line-height: 1.8;
     max-width: 760px;
+  }
+  .community-page .section { background: transparent; color: #172b38; }
+  .community-page .section-heading h2,
+  .community-page .community-head h2,
+  .community-page .section h2,
+  .community-page .section h3 { color: #12374c; }
+  .community-page .section p,
+  .community-page .section label,
+  .community-page .section .card p { color: #465e6c; }
+  .community-page .card,
+  .community-page .result,
+  .community-page .notice,
+  .community-page form.card {
+    background: linear-gradient(145deg, #ffffff 0%, #f7fbfd 100%) !important;
+    color: #172b38 !important;
+    border: 1px solid #d4e3ea;
+    box-shadow: 0 10px 28px rgba(11,61,92,.065);
+  }
+  .community-page .card h3,
+  .community-page .card h3 a,
+  .community-page .result strong,
+  .community-page form strong { color: #12374c; }
+  .community-page .result {
+    border-top: 4px solid #e7b52e;
+    border-radius: 22px;
+  }
+  .community-page .explain {
+    border-top-color: #d9e5eb;
+  }
+  .community-page .explain summary { color: #126b91; }
+  .community-page .callout {
+    background: linear-gradient(135deg, #fff8e2 0%, #fffdf6 100%);
+    border: 1px solid #f0d477;
+    border-left: 5px solid #e4ad1c;
+    color: #4d421e;
+  }
+  .community-page input,
+  .community-page textarea,
+  .community-page select {
+    background: #fff;
+    color: #172b38;
+    border-color: #c7d9e2;
+  }
+  .community-page input::placeholder,
+  .community-page textarea::placeholder { color: #718590; opacity: 1; }
+  .community-page .button.secondary {
+    background: #fff;
+    color: #124e6b;
+    border-color: #c7d9e2;
+  }
+  .community-page .button.primary {
+    background: linear-gradient(135deg, #0d5b7c, #147da0);
+    border-color: #0d5b7c;
+    color: #fff;
   }
   @media (max-width: 560px) {
     .community-page .page-hero {
       padding: 3.25rem 20px 3.5rem;
       border-radius: 0 0 26px 26px;
     }
-    .community-page .page-hero p {
-      color: #eaf6fb !important;
-    }
+    .community-page .page-hero p { color: #f0faff !important; }
+    .community-page .section { padding-top: 38px; padding-bottom: 38px; }
   }
 `}</style><Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
     <section className="section narrow"><div className="result"><strong>Community is for learning. It is not a place for blind trust.</strong><p>People can share experiences, warnings and questions here, but user-generated information should never automatically be treated as fact.</p><p>Never post passwords, OTPs, PINs, recovery phrases, private keys or unnecessary sensitive personal information.</p><Explain term="Community safety">If a discussion involves money, account access, identity, cryptocurrency, private information or another high-impact decision, verify the important claim through an independent and trusted source.</Explain></div></section>
