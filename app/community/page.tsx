@@ -123,6 +123,33 @@ function CommunityContent() {
     padding: 0;
     margin-top: 0;
     background: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+  }
+  .community-page .result details.explain > div,
+  .community-page .result details.explain[open] > div {
+    background: rgba(255,255,255,.08) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .community-page .result details.explain > div,
+  .community-page .result details.explain > div p,
+  .community-page .result details.explain > div span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .community-page .result details.explain summary {
+    color: #ffd45c !important;
+    -webkit-text-fill-color: #ffd45c !important;
+  }
+  .community-page .leaderboard-eyebrow,
+  .community-page .competition-arena-top-five,
+  .community-page .section .leaderboard-label {
+    color: #f4b400 !important;
+    -webkit-text-fill-color: #f4b400 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
   }
   .community-page .callout {
     background: linear-gradient(135deg, #fff8e2 0%, #fffdf6 100%);
