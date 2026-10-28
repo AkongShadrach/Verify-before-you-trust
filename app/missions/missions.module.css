@@ -86,8 +86,24 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 @media(max-width:600px){.progressOverview{padding:16px;border-radius:19px}.overviewHeading{align-items:flex-start}.savedIndicator{font-size:.6rem;padding:6px 8px}.overviewStats{grid-template-columns:1fr;gap:8px}.overviewStat{grid-template-columns:34px 1fr;grid-template-rows:auto auto;padding:12px}.statIcon{width:34px;height:34px}.overviewStat strong{font-size:1.3rem}.overviewStat>span:last-child{font-size:.68rem}.overviewFooter>span{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.overviewTrack span{transition:none}}
 
-/* Keep the signed-in profile control available on the Mission Center, matching Security Hub pages. */
+/* Mission Center account control: include its sizing here because the Security Hub
+   layout's scoped styles do not apply on the standalone Mission Center route. */
 .accountAvatarPosition{position:absolute;top:0;left:0;right:0;height:0;z-index:70;pointer-events:none}
-.accountAvatarPosition :global(.security-hub-account-bar){position:absolute;top:0;left:0;right:0;height:0;padding:0 18px;pointer-events:none}
-.accountAvatarPosition :global(.security-hub-account-menu){top:285px;right:0;pointer-events:auto}
+.accountAvatarPosition :global(.security-hub-account-bar){position:absolute;top:0;left:0;right:0;width:100%;height:0;padding:0 18px;pointer-events:none;background:transparent}
+.accountAvatarPosition :global(.security-hub-account-menu){position:absolute;top:285px;right:0;pointer-events:auto}
+.accountAvatarPosition :global(.security-hub-account-trigger){display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(244,180,0,.62);background:rgba(255,255,255,.88);color:#06344b;border-radius:999px;padding:4px 7px 4px 4px;cursor:pointer;box-shadow:0 8px 22px rgba(11,61,92,.08),0 0 0 4px rgba(244,180,0,.05)}
+.accountAvatarPosition :global(.security-hub-account-avatar){width:48px;height:48px;flex:0 0 48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#06344b;color:#fff;font-size:.95rem;font-weight:900}
+.accountAvatarPosition :global(.security-hub-account-avatar img){width:100%;height:100%;display:block;object-fit:cover}
+.accountAvatarPosition :global(.security-hub-account-chevron){flex:0 0 auto;transition:transform .18s ease}
+.accountAvatarPosition :global(.security-hub-account-chevron.open){transform:rotate(180deg)}
+.accountAvatarPosition :global(.security-hub-account-panel){position:absolute;right:0;top:calc(100% + 10px);width:min(285px,calc(100vw - 36px));padding:8px;border:1px solid #d5e2e8;border-radius:18px;background:#fff;color:#173746;box-shadow:0 18px 45px rgba(11,61,92,.16);z-index:80}
+.accountAvatarPosition :global(.security-hub-account-summary){display:flex;align-items:center;gap:11px;padding:9px 9px 12px;border-bottom:1px solid #d5e2e8;margin-bottom:5px;min-width:0}
+.accountAvatarPosition :global(.security-hub-account-summary-avatar){width:46px;height:46px;flex:0 0 46px;overflow:hidden;display:grid;place-items:center;border-radius:50%;background:#06344b;color:#fff;font-weight:900}
+.accountAvatarPosition :global(.security-hub-account-summary-avatar img){width:100%;height:100%;display:block;object-fit:cover}
+.accountAvatarPosition :global(.security-hub-account-summary div){min-width:0}
+.accountAvatarPosition :global(.security-hub-account-summary strong),.accountAvatarPosition :global(.security-hub-account-summary span),.accountAvatarPosition :global(.security-hub-account-summary small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accountAvatarPosition :global(.security-hub-account-summary strong){font-size:.88rem}
+.accountAvatarPosition :global(.security-hub-account-summary span),.accountAvatarPosition :global(.security-hub-account-summary small){margin-top:3px;color:#647b86;font-size:.72rem}
+.accountAvatarPosition :global(.security-hub-account-link){width:100%;min-height:45px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:inherit;font-size:.82rem;font-weight:750;text-decoration:none;text-align:left;cursor:pointer;box-sizing:border-box}
+.accountAvatarPosition :global(.security-hub-account-link:hover){background:#edf6f8}
 @media(max-width:560px){.accountAvatarPosition :global(.security-hub-account-menu){top:285px;right:0}}
