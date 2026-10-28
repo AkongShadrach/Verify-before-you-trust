@@ -88,6 +88,39 @@ function CommunityContent() {
       .community-page .grid>.card h3,.community-page .grid>.card a{color:#f3faff}
       .community-page .grid>.card p{color:#b6cbd5!important}
       .community-page .grid>.card:hover{border-color:rgba(85,215,247,.42)!important;transform:translateY(-2px)}
+       /* Published discussion cards are reading surfaces: use a bright, accessible paper-like card. */
+       .community-page #community-forum .grid > article.card {
+         background:#ffffff!important;
+         color:#172b36!important;
+         border:1px solid #d7e1e7!important;
+         border-radius:1.15rem!important;
+         box-shadow:0 12px 30px rgba(0,0,0,.12)!important;
+       }
+       .community-page #community-forum .grid > article.card h3,
+       .community-page #community-forum .grid > article.card h3 a {
+         color:#102b3a!important;
+         -webkit-text-fill-color:#102b3a!important;
+       }
+       .community-page #community-forum .grid > article.card p {
+         color:#344b58!important;
+         -webkit-text-fill-color:#344b58!important;
+       }
+       .community-page #community-forum .grid > article.card > div:first-child small {
+         color:#536b78!important;
+         -webkit-text-fill-color:#536b78!important;
+       }
+       .community-page #community-forum .grid > article.card > div:last-child,
+       .community-page #community-forum .grid > article.card > div:last-child span {
+         color:#526774!important;
+       }
+       .community-page #community-forum .grid > article.card > div:last-child a {
+         color:#174d68!important;
+         -webkit-text-fill-color:#174d68!important;
+       }
+       .community-page #community-forum .grid > article.card:hover {
+         border-color:#b6cbd6!important;
+         box-shadow:0 16px 34px rgba(0,0,0,.16)!important;
+       }
       .community-page .notice{background:rgba(255,193,7,.1)!important;border:1px solid rgba(244,190,49,.28);border-radius:.85rem;color:#fff}
       .community-page .notice p{color:#d2e0e7!important}
       .community-page .section-heading{margin-bottom:1.2rem}
