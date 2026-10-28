@@ -7,6 +7,7 @@ import { ArrowRight, Award, CheckCircle2, Gamepad2, LockKeyhole, ShieldAlert, Ta
 import { createClient } from "@/lib/browser-client";
 import styles from "./missions.module.css";
 import ChallengeFriend from "@/components/ChallengeFriend";
+import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Campaign = { id: string; slug: string; title: string; subtitle: string | null; description: string | null; difficulty: string; completion_xp: number; cover_icon: string };
 type Mission = { id: string; campaign_id: string; slug: string; mission_number: number; title: string; briefing: string | null; difficulty: string; challenge_count: number; completion_xp: number };
@@ -97,7 +98,7 @@ export default function MissionsIndex() {
   }), [campaigns, missions, progress, signedIn]);
 
   if (loading) return <main className={styles.shell}>
-      <SecurityCommandNav active="missions" /><section className={styles.content}>
+      <SecurityCommandNav active="missions" /><div className={styles.accountAvatarPosition}><SecurityHubAccountBar /></div><section className={styles.content}>
         <ChallengeFriend compact /><p>Loading missions...</p></section></main>;
 
   if (!campaigns.length) return <main className={styles.shell}><section className={styles.content}><div className={styles.card}><ShieldAlert size={34}/><h2>No episodes available yet</h2><p>New episodes are being prepared. Check back soon.</p></div></section></main>;
@@ -105,6 +106,7 @@ export default function MissionsIndex() {
   return (
     <main className={styles.shell}>
       <SecurityCommandNav active="missions" />
+      <div className={styles.accountAvatarPosition}><SecurityHubAccountBar /></div>
       <section className={styles.hero}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Adventure</h1>
         <p>Progress through story-driven seasons that turn cybersecurity knowledge into decisions you can make under pressure.</p>
