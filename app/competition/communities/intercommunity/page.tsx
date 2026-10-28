@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Swords, RefreshCw } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
 
@@ -168,7 +168,7 @@ export default function InterCommunityCompetitionsPage() {
     <div className="intercommunity-shell">
       <Link className="intercommunity-back" href="/competition/communities"><ArrowLeft size={17}/> Back to communities</Link>
       <header className="intercommunity-hero">
-        <div className="intercommunity-icon"><Swords size={30}/></div>
+        <div className="intercommunity-icon" aria-hidden="true"><span className="intercommunity-swords-emoji">⚔️</span></div>
         <span className="intercommunity-eyebrow">COMMUNITY VS COMMUNITY</span>
         <h1>Inter-Community Competitions</h1>
         <p>Invite another school, organization, or group to compete. Compare the XP your communities earn during the competition.</p>
@@ -207,7 +207,7 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-shell{max-width:900px;margin:0 auto;display:grid;gap:1rem}
       .intercommunity-back{display:inline-flex;align-items:center;gap:.45rem;color:#a8d8e8;text-decoration:none;font-weight:700;font-size:.9rem}
       .intercommunity-hero,.intercommunity-card{border:1px solid rgba(106,190,219,.22);border-radius:1.25rem;background:rgba(6,29,43,.82);padding:clamp(1rem,4vw,2rem)}
-      .intercommunity-hero{text-align:center;padding-block:2rem}.intercommunity-icon{display:grid;place-items:center;margin:0 auto 1rem;width:4rem;height:4rem;border-radius:1rem;color:#ffdc79;background:rgba(255,220,121,.1);border:1px solid rgba(255,220,121,.3)}
+      .intercommunity-hero{text-align:center;padding-block:2rem}.intercommunity-swords-emoji{font-size:2.65rem;line-height:1;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.intercommunity-icon{display:grid;place-items:center;margin:0 auto 1rem;width:4rem;height:4rem;border-radius:1rem;color:#ffdc79;background:rgba(255,220,121,.1);border:1px solid rgba(255,220,121,.3)}
       .intercommunity-eyebrow{color:#69d8f5;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
       h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;color:#f5fbff;margin:.6rem 0}h2{font-size:1.2rem;color:#f2f9fc;margin:0 0 1rem}h3{color:#f4faff;margin:.45rem 0}
       .intercommunity-hero p,.intercommunity-match p{color:#bdd3dd;line-height:1.65}.intercommunity-muted{color:#b3cbd6;font-size:.88rem;line-height:1.6}
