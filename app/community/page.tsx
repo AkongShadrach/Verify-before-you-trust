@@ -94,7 +94,26 @@ function CommunityContent() {
   .community-page .explain {
     border-top-color: #d9e5eb;
   }
-  .community-page .explain summary { color: #126b91; }
+  .community-page .result .explain {
+    margin-top: 1rem;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 14px;
+    background: rgba(255,255,255,.07);
+  }
+  .community-page .result .explain summary {
+    color: #ffd45c !important;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .community-page .result .explain > div {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f2f8fb !important;
+    color: #263f4e !important;
+    line-height: 1.75;
+  }
   .community-page .callout {
     background: linear-gradient(135deg, #fff8e2 0%, #fffdf6 100%);
     border: 1px solid #f0d477;
