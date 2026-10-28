@@ -53,6 +53,7 @@ export default function CompetitionPage() {
 
   return (
     <main className="competition-page">
+      <SecurityCommandNav active="competition" />
       <div className="competition-shell">
         <Link href="/security-hub" className="competition-back"><ArrowLeft size={17} /> Security Hub</Link>
         <header className="competition-hero">
@@ -114,7 +115,6 @@ export default function CompetitionPage() {
         <section className="competition-cta"><div><h2 className="competition-cta-title">Community Competitions</h2><p>Create a school, organization, or group community and compare member XP standings.</p></div><Link href="/competition/communities">Explore communities <ArrowLeft size={16}/></Link></section>
         <section className="competition-cta"><div><h2 className="competition-cta-title">Ready to move up?</h2><p>Play missions, make smart decisions, and build your security record.</p></div><Link href="/missions">Play missions <ArrowLeft size={16}/></Link></section>
       </div>
-      <SecurityCommandNav active="competition" />
       <style jsx global>{`
         .competition-page{min-height:100vh;padding:1.25rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}
         .competition-shell{width:min(100%,920px);margin:0 auto}.competition-back{display:inline-flex;gap:.45rem;align-items:center;color:#a8c3d0;text-decoration:none;font-size:.88rem;margin:.25rem 0 1.2rem}
