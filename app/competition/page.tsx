@@ -55,7 +55,6 @@ export default function CompetitionPage() {
     <main className="competition-page">
       <SecurityCommandNav active="competition" />
       <div className="competition-shell">
-        <Link href="/security-hub" className="competition-back"><ArrowLeft size={17} /> Security Hub</Link>
         <header className="competition-hero">
           <div className="competition-mark"><Trophy size={26} /></div>
           <p className="competition-eyebrow">VERIFY BEFORE YOU TRUST</p>
