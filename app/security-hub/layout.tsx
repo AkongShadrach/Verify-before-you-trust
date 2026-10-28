@@ -42,6 +42,17 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
       .security-hub-shell .security-hub-account-menu{
         top:9px;
       }
+      /* On phones, place the floating profile control beside Explore,
+         below the two-row Security Command navigation instead of over it. */
+      @media (max-width:760px){
+        .security-hub-shell .security-hub-account-menu{
+          top:300px;
+          right:18px;
+        }
+        .security-hub-shell .security-hub-account-bar{
+          padding:0 18px;
+        }
+      }
 
       .security-hub-account-bar{
         position:relative;
