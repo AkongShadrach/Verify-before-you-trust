@@ -205,12 +205,16 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
         }
       }
       @media(max-width:560px){
-        /* Keep the account avatar at one consistent mobile position across
-           Security Hub, Profile, Assessment and Practical pages. */
-        .security-hub-shell .security-hub-account-menu{top:72px;}
+        /* Place the account avatar beside Explore, below the two-row command nav.
+           This later mobile rule must match the intended position instead of
+           overriding it with the old top:72px value. */
+        .security-hub-shell .security-hub-account-menu{
+          top:300px;
+          right:42px;
+        }
         .security-hub-account-bar{
           height:0;
-          padding:0 38px;
+          padding:0 18px;
         }
         .security-hub-account-trigger{padding:3px 6px 3px 3px}
         .security-hub-account-avatar{width:50px;height:50px}
