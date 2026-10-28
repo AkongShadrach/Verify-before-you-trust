@@ -221,6 +221,7 @@ export default function CommunityCompetitionsPage() {
         <p>Create a community for your school, organization, or group and compare cybersecurity progress with members.</p>
       </header>
 
+      <section className="community-card"><span className="community-label">COMMUNITY DISCUSSIONS</span><h2>Connect beyond competitions</h2><p className="community-help">Share cybersecurity experiences, ask questions and learn with the wider Verify Before You Trust community. Team competitions and community standings stay managed here.</p><Link href="/community" className="community-standings">Open the main community hub →</Link></section>
       <section className="community-card"><span className="community-label">DISCOVER AND CONNECT</span><h2>Find other communities</h2><p className="community-help">Search schools, organizations, and groups, then request an introduction before discussing a competition.</p><Link href="/competition/communities/discover" className="community-standings">Discover communities →</Link><Link href="/competition/communities/connections" className="community-standings">Manage approved connections →</Link></section>
       <section className="community-card"><span className="community-label">COMMUNITY VS COMMUNITY</span><h2>Challenge another school or organization</h2><p className="community-help">Send competition invitations to other communities and compare team XP.</p><Link href="/competition/communities/intercommunity" className="community-standings">Open inter-community competitions →</Link></section>
 
