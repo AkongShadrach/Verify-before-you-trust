@@ -59,8 +59,33 @@ export default function InterCommunityCompetitionsPage() {
 
   useEffect(() => { void load(); }, [load]);
 
+  function localDateTimeMinimum(date: Date) {
+    const adjusted = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+    return adjusted.toISOString().slice(0, 16);
+  }
+
+  const nowMinimum = localDateTimeMinimum(new Date());
+  const maxDurationMs = 30 * 24 * 60 * 60 * 1000;
+
   async function createInvitation(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(""); setMessage("");
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    if (startDate <= new Date()) {
+      setError("Choose a start time in the future.");
+      setBusy(false);
+      return;
+    }
+    if (endDate <= startDate) {
+      setError("The end time must be after the start time.");
+      setBusy(false);
+      return;
+    }
+    if (endDate.getTime() - startDate.getTime() > maxDurationMs) {
+      setError("A community competition cannot last longer than 30 days.");
+      setBusy(false);
+      return;
+    }
     const { error: rpcError } = await createClient().rpc("create_intercommunity_competition", {
       p_my_community_id: myCommunity, p_opponent_community_id: opponent,
       p_title: title.trim(), p_description: description.trim(),
@@ -98,15 +123,15 @@ export default function InterCommunityCompetitionsPage() {
       <section className="intercommunity-card">
         <h2>Challenge another community</h2>
         {eligible.length === 0 ? <p className="intercommunity-muted">You need to be an owner or admin of a community to send a competition invitation. Create a community or ask its owner to grant you an admin role.</p> : <form onSubmit={createInvitation} className="intercommunity-form">
-          <label>Your community<select value={myCommunity} onChange={e=>setMyCommunity(e.target.value)} required><option value="">Choose a community</option>{eligible.map(c=><option key={c.community_id} value={c.community_id}>{c.name}</option>)}</select></label>
+          <label>Your community<select value={myCommunity} onChange={e=>{setMyCommunity(e.target.value);setOpponent("");}} required><option value="">Choose a community</option>{eligible.map(c=><option key={c.community_id} value={c.community_id}>{c.name}</option>)}</select></label>
           <label>Connected opponent community<select value={opponent} onChange={e=>setOpponent(e.target.value)} required><option value="">Choose an approved connection</option>{connectedOpponents.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
           {connectedOpponents.length===0&&<p className="intercommunity-muted">No approved community connections for this community yet. <Link href="/competition/communities/connections" className="intercommunity-link">Manage community connections</Link> before sending an official challenge.</p>}
           <label>Competition title<input value={title} onChange={e=>setTitle(e.target.value)} minLength={3} maxLength={100} required placeholder="e.g. Inter-School Cyber Safety Challenge"/></label>
           <label>Description and rules<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1000} rows={3} placeholder="Describe the competition goals and rules"/></label>
-          <label>Starts at<input type="datetime-local" value={start} onChange={e=>setStart(e.target.value)} required/></label>
-          <label>Ends at<input type="datetime-local" value={end} onChange={e=>setEnd(e.target.value)} required/></label>
+          <label>Starts at<input type="datetime-local" min={nowMinimum} value={start} onChange={e=>{setStart(e.target.value);if(end && new Date(end)<=new Date(e.target.value))setEnd("");}} required/></label>
+          <label>Ends at<input type="datetime-local" min={start || nowMinimum} value={end} onChange={e=>setEnd(e.target.value)} required/></label>
           <p className="intercommunity-muted">The invited community's owner or admin must accept. Competitions can last up to 30 days. XP is measured against each participant's baseline when the invitation is accepted.</p>
-          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || !connectedOpponents.some(c=>c.id===opponent) || opponent===myCommunity || !start || !end || new Date(end)<=new Date(start)}>{busy ? "Please wait…" : "Send competition invitation"}</button>
+          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || !connectedOpponents.some(c=>c.id===opponent) || opponent===myCommunity || !start || !end || new Date(start)<=new Date() || new Date(end)<=new Date(start) || new Date(end).getTime()-new Date(start).getTime()>maxDurationMs}>{busy ? "Please wait…" : "Send competition invitation"}</button>
         </form>}
       </section>
       <section className="intercommunity-card">
