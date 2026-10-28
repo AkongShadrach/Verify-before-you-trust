@@ -45,7 +45,10 @@ export default function InterCommunityCompetitionsPage() {
     else {
       const list = (communityResult.data ?? []) as Community[];
       setCommunities(list);
-      if (!myCommunity && list.length) setMyCommunity(list[0].community_id);
+      const manageable = list.filter(community => community.role === "owner" || community.role === "admin");
+      if (!manageable.some(community => community.community_id === myCommunity)) {
+        setMyCommunity(manageable[0]?.community_id ?? "");
+      }
     }
     if (matchResult.error) setError(matchResult.error.message || "Could not load inter-community competitions.");
     else setMatches((matchResult.data ?? []) as InterCommunityMatch[]);
