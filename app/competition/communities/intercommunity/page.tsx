@@ -33,29 +33,48 @@ export default function InterCommunityCompetitionsPage() {
   const [respondingTo, setRespondingTo] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setLoading(true); setError("");
+    setLoading(true);
+    setError("");
     const supabase = createClient();
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) { setCommunities([]); setMatches([]); setError("Sign in to organize or view community-versus-community competitions."); setLoading(false); return; }
-    const [communityResult, matchResult, connectionResult] = await Promise.all([
-      supabase.rpc("get_my_competition_communities"),
-      supabase.rpc("get_my_intercommunity_competitions"),
-      supabase.rpc("get_my_competition_community_connections"),
-    ]);
-    if (communityResult.error) setError(communityResult.error.message || "Could not load your communities.");
-    else {
-      const list = (communityResult.data ?? []) as Community[];
-      setCommunities(list);
-      const manageable = list.filter(community => community.role === "owner" || community.role === "admin");
-      if (!manageable.some(community => community.community_id === myCommunity)) {
-        setMyCommunity(manageable[0]?.community_id ?? "");
+    try {
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!auth.user) {
+        setCommunities([]);
+        setMatches([]);
+        setConnections([]);
+        setError("Sign in to organize or view community-versus-community competitions.");
+        return;
       }
+
+      const [communityResult, matchResult, connectionResult] = await Promise.all([
+        supabase.rpc("get_my_competition_communities"),
+        supabase.rpc("get_my_intercommunity_competitions"),
+        supabase.rpc("get_my_competition_community_connections"),
+      ]);
+
+      const errors = [communityResult.error, matchResult.error, connectionResult.error].filter(Boolean);
+      if (errors.length) {
+        setError(errors.map(item => item?.message).filter(Boolean).join(" "));
+      }
+
+      if (!communityResult.error) {
+        const list = (communityResult.data ?? []) as Community[];
+        setCommunities(list);
+        const manageable = list.filter(community => community.role === "owner" || community.role === "admin");
+        if (!manageable.some(community => community.community_id === myCommunity)) {
+          setMyCommunity(manageable[0]?.community_id ?? "");
+        }
+      }
+      if (!matchResult.error) setMatches((matchResult.data ?? []) as InterCommunityMatch[]);
+      if (!connectionResult.error) {
+        setConnections(((connectionResult.data ?? []) as Connection[]).filter(c => c.status === "approved"));
+      }
+    } catch {
+      setError("We couldn't refresh your community competitions. Check your connection and try again.");
+    } finally {
+      setLoading(false);
     }
-    if (matchResult.error) setError(matchResult.error.message || "Could not load inter-community competitions.");
-    else setMatches((matchResult.data ?? []) as InterCommunityMatch[]);
-    if (connectionResult.error) setError(connectionResult.error.message || "Could not load approved community connections.");
-    else setConnections(((connectionResult.data ?? []) as Connection[]).filter(c => c.status === "approved"));
-    setLoading(false);
   }, [myCommunity]);
 
   useEffect(() => { void load(); }, [load]);
