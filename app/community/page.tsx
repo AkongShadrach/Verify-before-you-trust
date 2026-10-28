@@ -110,6 +110,70 @@ function CommunityContent() {
          opacity:1!important;
          text-shadow:none!important;
        }
+       /* The community safety/disclaimer panel should read as a clear warning. */
+       .community-page .section.narrow > .result {
+         position:relative;
+         overflow:hidden;
+         background:linear-gradient(135deg,#fff7df 0%,#fffdf6 100%)!important;
+         color:#263746!important;
+         border:1px solid #edc85d!important;
+         border-left:6px solid #d99a00!important;
+         border-top:1px solid #edc85d!important;
+         border-radius:1rem!important;
+         box-shadow:0 14px 34px rgba(0,0,0,.14)!important;
+         padding:1.5rem!important;
+       }
+       .community-page .section.narrow > .result::before {
+         content:"⚠ SAFETY NOTICE";
+         display:block;
+         margin-bottom:.85rem;
+         color:#8a5700!important;
+         -webkit-text-fill-color:#8a5700!important;
+         font-size:.78rem;
+         font-weight:900;
+         letter-spacing:.12em;
+       }
+       .community-page .section.narrow > .result > strong {
+         display:block;
+         color:#6c4700!important;
+         -webkit-text-fill-color:#6c4700!important;
+         font-size:1.2rem;
+         line-height:1.5;
+       }
+       .community-page .section.narrow > .result > p,
+       .community-page .section.narrow > .result > p strong {
+         color:#344552!important;
+         -webkit-text-fill-color:#344552!important;
+         line-height:1.75;
+       }
+       .community-page .section.narrow > .result details.explain {
+         border-top:1px solid #e1c66f!important;
+       }
+       .community-page .section.narrow > .result details.explain summary {
+         color:#8a5700!important;
+         -webkit-text-fill-color:#8a5700!important;
+         font-weight:850;
+       }
+       .community-page .section.narrow > .result details.explain > div,
+       .community-page .section.narrow > .result details.explain[open] > div,
+       .community-page .section.narrow > .result details.explain > div p,
+       .community-page .section.narrow > .result details.explain > div span,
+       .community-page .section.narrow > .result details.explain > div strong {
+         background:#fffaf0!important;
+         color:#344552!important;
+         -webkit-text-fill-color:#344552!important;
+         opacity:1!important;
+         text-shadow:none!important;
+       }
+       .community-page .section.narrow > .result details.explain > div {
+         border:1px solid #efdfaa!important;
+         border-radius:.75rem;
+         padding:1rem!important;
+         line-height:1.75;
+       }
+       @media(max-width:560px) {
+         .community-page .section.narrow > .result { padding:1.2rem!important; }
+       }
       .community-page .result strong,.community-page .callout strong{color:#fff}
       .community-page input,.community-page select,.community-page textarea{background:#f5f9fb!important;color:#102c3b!important;border:1px solid #aac0cc!important;border-radius:.75rem}
       .community-page input::placeholder,.community-page textarea::placeholder{color:#607782}
