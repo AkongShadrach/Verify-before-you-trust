@@ -11,7 +11,7 @@ const items = [
   { key: "assessment" as const, label: "Assessment", href: "/security-hub/assessment", icon: Brain },
   { key: "competition" as const, label: "Competition", href: "/competition", icon: Trophy },
   { key: "practical" as const, label: "Practical", href: "/security-hub/practical", icon: Target },
-  { key: "missions" as const, label: "Adventure", href: "/missions", icon: Swords },
+  { key: "missions" as const, label: "Adventure", href: "/missions", icon: Trophy },
 ];
 
 export default function SecurityCommandNav({ active }: { active: ActiveView }) {
