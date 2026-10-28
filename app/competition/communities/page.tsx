@@ -260,7 +260,7 @@ export default function CommunityCompetitionsPage() {
         {(managed.role === "owner" || managed.role === "admin") && <><h3 className="community-members-title">Discovery and introduction settings</h3>
           <p className="community-help">Control whether people can find this community and request an introduction. These settings do not affect the private join code.</p>
           <div className="community-form">
-            <label>Community visibility<select value={discoveryVisibility} onChange={e=>setDiscoveryVisibility(e.target.value as "private" | "discoverable")}><option value="discoverable">Discoverable — appears in search</option><option value="private">Private — hidden from search</option></select></label>
+            <label>Community visibility<select value={discoveryVisibility} onChange={e=>setDiscoveryVisibility(e.target.value as "private" | "discoverable")}><option value="discoverable">Discoverable (appears in search)</option><option value="private">Private (hidden from search)</option></select></label>
             <label className="community-setting-toggle"><input type="checkbox" checked={requestsEnabled} onChange={e=>setRequestsEnabled(e.target.checked)} /> Accept introduction requests</label>
             {communityCode && <p className="community-help">Discovery code: <strong>{communityCode}</strong></p>}
             <button type="button" onClick={()=>void saveDiscoverySettings()} disabled={busy}>{busy ? "Saving…" : "Save discovery settings"}</button>
