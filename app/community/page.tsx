@@ -45,6 +45,47 @@ function CommunityContent() {
       .community-page .card,.community-page .result,.community-page .callout{color:var(--community-ink)!important;background:linear-gradient(145deg,rgba(12,55,75,.92),rgba(5,30,45,.96))!important;border:1px solid var(--community-line)!important;border-radius:1.15rem;box-shadow:0 16px 42px rgba(0,0,0,.16)}
       .community-page .result{border-top:4px solid #e4b52e!important;padding:1.4rem}
       .community-page .result p,.community-page .callout p{color:#c4d8e1!important}
+       /* Community rule is an important safety warning, not a standard content card. */
+       .community-page .section.narrow > .callout {
+         position:relative;
+         overflow:hidden;
+         background:linear-gradient(135deg,#fff7df 0%,#fffdf5 100%)!important;
+         color:#263746!important;
+         border:1px solid #edc85d!important;
+         border-left:6px solid #d99a00!important;
+         border-radius:1rem!important;
+         box-shadow:0 14px 34px rgba(0,0,0,.14)!important;
+         padding:1.5rem!important;
+       }
+       .community-page .section.narrow > .callout::before {
+         content:"⚠ SAFETY NOTICE";
+         display:block;
+         margin-bottom:.8rem;
+         color:#8a5700;
+         font-size:.78rem;
+         font-weight:900;
+         letter-spacing:.12em;
+       }
+       .community-page .section.narrow > .callout > strong {
+         display:block;
+         color:#6c4700!important;
+         font-size:1.2rem;
+         line-height:1.45;
+       }
+       .community-page .section.narrow > .callout p,
+       .community-page .section.narrow > .callout p strong {
+         color:#344552!important;
+         -webkit-text-fill-color:#344552!important;
+         line-height:1.75;
+       }
+       .community-page .section.narrow > .callout p:last-child strong {
+         color:#8a5700!important;
+         -webkit-text-fill-color:#8a5700!important;
+         font-weight:900;
+       }
+       @media(max-width:560px) {
+         .community-page .section.narrow > .callout { padding:1.2rem!important; }
+       }
        .community-page .result details.explain,
        .community-page .result details.explain > div,
        .community-page .result details.explain[open] > div,
