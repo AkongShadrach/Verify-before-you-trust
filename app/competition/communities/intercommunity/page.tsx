@@ -30,6 +30,7 @@ export default function InterCommunityCompetitionsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [respondingTo, setRespondingTo] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -97,11 +98,20 @@ export default function InterCommunityCompetitionsPage() {
   }
 
   async function respond(id: string, accept: boolean) {
-    setBusy(true); setError(""); setMessage("");
-    const { error: rpcError } = await createClient().rpc("respond_intercommunity_competition", { p_competition_id: id, p_accept: accept });
-    if (rpcError) setError(rpcError.message || "Could not respond to this invitation.");
-    else { setMessage(accept ? "Community competition accepted." : "Invitation declined."); await load(); }
-    setBusy(false);
+    setBusy(true); setRespondingTo(id); setError(""); setMessage("");
+    try {
+      const { error: rpcError } = await createClient().rpc("respond_intercommunity_competition", { p_competition_id: id, p_accept: accept });
+      if (rpcError) setError(rpcError.message || "Could not respond to this invitation.");
+      else {
+        setMessage(accept ? "Community competition accepted." : "Invitation declined.");
+        await load();
+      }
+    } catch {
+      setError("We couldn't process your response. Check your connection and try again.");
+    } finally {
+      setBusy(false);
+      setRespondingTo(null);
+    }
   }
 
   const eligible = communities.filter(c => c.role === "owner" || c.role === "admin");
@@ -141,7 +151,7 @@ export default function InterCommunityCompetitionsPage() {
           {m.description && <p>{m.description}</p>}
           <p className="intercommunity-muted">{fmt(m.starts_at)} – {fmt(m.ends_at)}</p>
           {m.status !== "pending" && m.status !== "declined" && m.status !== "cancelled" && <div className="intercommunity-score"><div><small>{m.my_community_name}</small><strong>{Number(m.my_community_xp).toLocaleString()} XP</strong><em className={m.my_community_xp>m.opponent_xp?"score-leading":""}>{m.my_community_xp>m.opponent_xp?"Currently leading":m.my_community_xp===m.opponent_xp?"Level on XP":"Behind"}</em></div><b>VS</b><div><small>{m.opponent_community_name}</small><strong>{Number(m.opponent_xp).toLocaleString()} XP</strong><em className={m.opponent_xp>m.my_community_xp?"score-leading":""}>{m.opponent_xp>m.my_community_xp?"Currently leading":m.opponent_xp===m.my_community_xp?"Level on XP":"Behind"}</em></div></div>}
-          {m.status === "pending" && !m.created_by_me && <div className="intercommunity-actions"><button disabled={busy} onClick={()=>void respond(m.competition_id,true)}>Accept invitation</button><button className="secondary" disabled={busy} onClick={()=>void respond(m.competition_id,false)}>Decline</button></div>}
+          {m.status === "pending" && !m.created_by_me && <div className="intercommunity-actions"><button disabled={busy} onClick={()=>void respond(m.competition_id,true)}>{respondingTo===m.competition_id ? "Processing…" : "Accept invitation"}</button><button className="secondary" disabled={busy} onClick={()=>void respond(m.competition_id,false)}>{respondingTo===m.competition_id ? "Processing…" : "Decline"}</button></div>}
           {m.status === "pending" && m.created_by_me && <p className="intercommunity-muted">Awaiting the other community's response.</p>}
           {m.status === "completed" && <strong className="intercommunity-result">{m.my_community_xp===m.opponent_xp ? "Draw" : m.my_community_xp>m.opponent_xp ? m.my_community_name+" wins!" : m.opponent_community_name+" wins!"} <span>· {Math.abs(Number(m.my_community_xp)-Number(m.opponent_xp)).toLocaleString()} XP margin</span></strong>}
         </article>)}</div>}
