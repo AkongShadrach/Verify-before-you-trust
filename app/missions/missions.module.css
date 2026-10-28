@@ -104,6 +104,7 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 .accountAvatarPosition :global(.security-hub-account-summary strong),.accountAvatarPosition :global(.security-hub-account-summary span),.accountAvatarPosition :global(.security-hub-account-summary small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accountAvatarPosition :global(.security-hub-account-summary strong){font-size:.88rem}
 .accountAvatarPosition :global(.security-hub-account-summary span),.accountAvatarPosition :global(.security-hub-account-summary small){margin-top:3px;color:#647b86;font-size:.72rem}
+.accountAvatarPosition :global(.security-hub-account-summary small){font-weight:750;color:#647b86}.accountAvatarPosition :global(.security-hub-account-summary small i){display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#32b879;vertical-align:middle}
 .accountAvatarPosition :global(.security-hub-account-link){width:100%;min-height:45px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:inherit;font-size:.82rem;font-weight:750;text-decoration:none;text-align:left;cursor:pointer;box-sizing:border-box}
 .accountAvatarPosition :global(.security-hub-account-link:hover){background:#edf6f8}
 @media(max-width:560px){.accountAvatarPosition :global(.security-hub-account-menu){top:220px;right:0}}
