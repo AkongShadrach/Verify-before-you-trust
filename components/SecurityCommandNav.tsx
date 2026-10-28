@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Brain, LayoutDashboard, Swords, Target, Trophy, UserRound } from "lucide-react";
+import { Brain, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
 
 type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions" | "competition";
 
@@ -20,7 +20,7 @@ export default function SecurityCommandNav({ active }: { active: ActiveView }) {
       <div className="security-command-nav-inner">
         {items.map(({ key, label, href, icon: Icon }) => (
           <Link key={key} href={href} className={active === key ? "active" : ""} aria-current={active === key ? "page" : undefined}>
-            <Icon className={`security-command-nav-icon security-command-nav-icon-${key}`} size={22} strokeWidth={2.25} aria-hidden="true" />
+            {key === "missions" ? <span className="security-command-nav-icon security-command-nav-icon-missions security-command-nav-swords" aria-hidden="true">⚔️</span> : <Icon className={`security-command-nav-icon security-command-nav-icon-${key}`} size={22} strokeWidth={2.25} aria-hidden="true" />}
             <span>{label}</span>
           </Link>
         ))}
