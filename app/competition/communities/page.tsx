@@ -67,11 +67,20 @@ export default function CommunityCompetitionsPage() {
   useEffect(() => { void load(); }, [load]);
 
   async function createCommunity(e: React.FormEvent) {
-    e.preventDefault(); setError(""); setMessage(""); setBusy(true);
-    const { data, error: e1 } = await createClient().rpc("create_competition_community", {
+    e.preventDefault(); setError(""); setMessage("");
+    const supabase = createClient();
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) {
+      setError("Sign in to create or join a community.");
+      setBusy(false);
+      window.setTimeout(() => document.getElementById("community-action-alert")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+      return;
+    }
+    setBusy(true);
+    const { data, error: e1 } = await supabase.rpc("create_competition_community", {
       p_name: name.trim(), p_description: description.trim(), p_community_type: type,
     });
-    if (e1) setError(/already taken|duplicate key|competition_communities_name_normalized_unique|23505/i.test(e1.message || "") ? "This community name is already taken. Please choose another name." : (e1.message || "Could not create the community."));
+    if (e1) setError(/permission denied.*create_competition_community|not authenticated|auth required/i.test(e1.message || "") ? "Sign in to create or join a community." : /already taken|duplicate key|competition_communities_name_normalized_unique|23505/i.test(e1.message || "") ? "This community name is already taken. Please choose another name." : (e1.message || "Could not create the community."));
     else {
       const row = Array.isArray(data) ? data[0] : data;
       setMessage(`Community created. Share this join code with members: ${row?.community_join_code ?? ""}`);
@@ -236,7 +245,7 @@ export default function CommunityCompetitionsPage() {
       </section>
 
       {message && <div className="community-alert success" role="status" aria-live="polite">{message}</div>}
-      {error && (error === "Sign in to create or join a community." ? <Link href="/login?next=%2Fcompetition%2Fcommunities" className="community-alert failure community-login-alert" role="link" aria-label="Sign in to create or join a community" style={{ display: "block", textDecoration: "none", cursor: "pointer" }}>Sign in to create or join a community. Tap here to sign in. →</Link> : <div className="community-alert failure" role="alert" aria-live="assertive">{error}</div>)}
+      {error && (error === "Sign in to create or join a community." ? <Link id="community-action-alert" href="/login?next=%2Fcompetition%2Fcommunities" className="community-alert failure community-login-alert" role="link" aria-label="Sign in to create or join a community" style={{ display: "block", textDecoration: "none", cursor: "pointer" }}>Sign in to create or join a community. Tap here to sign in. →</Link> : <div id="community-action-alert" className="community-alert failure" role="alert" aria-live="assertive">{error}</div>)}
 
       <section className="community-card">
         <span className="community-label">JOIN A COMMUNITY</span><h2>Have a join code?</h2>
