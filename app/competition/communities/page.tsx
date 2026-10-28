@@ -84,10 +84,15 @@ export default function CommunityCompetitionsPage() {
   async function joinCommunity(e: React.FormEvent) {
     e.preventDefault(); setError(""); setMessage(""); setBusy(true);
     const { data, error: e1 } = await createClient().rpc("join_competition_community", { p_join_code: joinCode.trim() });
-    if (e1) setError(e1.message || "Could not join that community.");
+    if (e1) {
+      const detail = e1.message || "";
+      if (/already a member/i.test(detail)) setError("You are already a member of this community.");
+      else if (/code was not found|not found/i.test(detail)) setError("That community code was not found.");
+      else setError(detail || "Could not join that community.");
+    }
     else {
       const row = Array.isArray(data) ? data[0] : data;
-      setMessage(`You joined ${row?.community_name ?? "the community"}.`);
+      setMessage(`You have successfully joined ${row?.community_name ?? "the community"}.`);
       setJoinCode(""); await load();
     }
     setBusy(false);
