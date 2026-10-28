@@ -85,3 +85,9 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 .overviewFooter>span{color:#c0d7df;font-size:.78rem;line-height:1.55}
 @media(max-width:600px){.progressOverview{padding:16px;border-radius:19px}.overviewHeading{align-items:flex-start}.savedIndicator{font-size:.6rem;padding:6px 8px}.overviewStats{grid-template-columns:1fr;gap:8px}.overviewStat{grid-template-columns:34px 1fr;grid-template-rows:auto auto;padding:12px}.statIcon{width:34px;height:34px}.overviewStat strong{font-size:1.3rem}.overviewStat>span:last-child{font-size:.68rem}.overviewFooter>span{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.overviewTrack span{transition:none}}
+
+/* Keep the signed-in profile control available on the Mission Center, matching Security Hub pages. */
+.accountAvatarPosition{position:absolute;top:0;left:0;right:0;height:0;z-index:70;pointer-events:none}
+.accountAvatarPosition :global(.security-hub-account-bar){position:absolute;top:0;left:0;right:0;height:0;padding:0 18px;pointer-events:none}
+.accountAvatarPosition :global(.security-hub-account-menu){top:285px;right:0;pointer-events:auto}
+@media(max-width:560px){.accountAvatarPosition :global(.security-hub-account-menu){top:285px;right:0}}
