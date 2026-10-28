@@ -28,7 +28,52 @@ function CommunityContent() {
   function openComposer() { setErrorMessage(""); if (checkingAuth) return; if (!isLoggedIn) { router.push("/login?next=/community"); return; } if (accountStatus !== "active") { setErrorMessage(accountStatus === "suspended" ? "Your account is suspended from community participation." : "Your account is restricted from creating or editing community content."); return; } setShowComposer(true); }
   async function submitTopic(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setErrorMessage(""); if (accountStatus !== "active") { setErrorMessage(accountStatus === "suspended" ? "Your account is suspended from community participation." : "Your account is restricted from creating or editing community content."); return; } const cleanTitle = title.trim(); const cleanContent = content.trim(); if (cleanTitle.length < 5 || cleanContent.length < 10) { setErrorMessage("Add a clear title and at least 10 characters of useful discussion content."); return; } setSaving(true); const { data: { user } } = await supabase.auth.getUser(); if (!user) { setSaving(false); router.push("/login?next=/community"); return; } const { data, error } = await supabase.from("forum_topics").insert({ author_id: user.id, category, title: cleanTitle, excerpt: cleanContent.slice(0, 220), content: cleanContent, status: "published", is_pinned: false, view_count: 0 }).select("id").single(); setSaving(false); if (error || !data) { setErrorMessage(error?.message || "Could not publish your discussion."); return; } setTitle(""); setContent(""); setShowComposer(false); router.push(`/community/${data.id}`); }
   const participationBlocked = accountStatus === "restricted" || accountStatus === "suspended";
-  return <main><Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
+  return <main className="community-page"><style>{`
+  .community-page .page-hero {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    overflow: hidden;
+    padding: clamp(3.25rem, 7vw, 5.5rem) max(24px, calc((100vw - 1240px) / 2)) 4rem;
+    color: #ffffff;
+    background: linear-gradient(125deg, #0e5878 0%, #126d91 48%, #0d536d 100%) !important;
+    border-radius: 0 0 34px 34px;
+    box-shadow: 0 18px 40px rgba(11, 61, 92, .12);
+  }
+  .community-page .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255,255,255,.14), transparent 28%),
+      radial-gradient(circle at 12% 100%, rgba(244,180,0,.12), transparent 32%);
+  }
+  .community-page .page-hero .eyebrow {
+    color: #ffd45c !important;
+    text-shadow: none;
+  }
+  .community-page .page-hero h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 16px rgba(0, 25, 40, .12);
+  }
+  .community-page .page-hero p {
+    color: #e4f4fb !important;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.8;
+    max-width: 760px;
+  }
+  @media (max-width: 560px) {
+    .community-page .page-hero {
+      padding: 3.25rem 20px 3.5rem;
+      border-radius: 0 0 26px 26px;
+    }
+    .community-page .page-hero p {
+      color: #eaf6fb !important;
+    }
+  }
+`}</style><Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
     <section className="section narrow"><div className="result"><strong>Community is for learning. It is not a place for blind trust.</strong><p>People can share experiences, warnings and questions here, but user-generated information should never automatically be treated as fact.</p><p>Never post passwords, OTPs, PINs, recovery phrases, private keys or unnecessary sensitive personal information.</p><Explain term="Community safety">If a discussion involves money, account access, identity, cryptocurrency, private information or another high-impact decision, verify the important claim through an independent and trusted source.</Explain></div></section>
     <section className="section"><div className="community-head"><div><small>COMMUNITY FORUM</small><h2>Discuss. Learn. Verify.</h2><p>Ask questions, share experiences and help others recognise warning signs.</p></div><button className="button primary" onClick={openComposer} disabled={checkingAuth || participationBlocked}>{checkingAuth ? "Checking..." : !isLoggedIn ? "Join the discussion" : accountStatus === "suspended" ? "Community participation suspended" : accountStatus === "restricted" ? "Community posting restricted" : "Start a discussion"}</button></div>
       {participationBlocked && <div className="notice" role="status" style={{ marginBottom: "1rem" }}><strong>{accountStatus === "suspended" ? "Community participation is suspended." : "Community posting is restricted."}</strong><p style={{ margin: ".35rem 0 0" }}>{accountStatus === "suspended" ? "You can still read public discussions, but you cannot post, reply or react." : "You can still read public discussions. Creating, editing and reacting to community content is currently unavailable for your account."}</p></div>}
