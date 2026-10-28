@@ -14171,3 +14171,7 @@ button.security-area-card:focus-visible {
   .security-command-nav a span{overflow-wrap:anywhere}
   .security-command-nav a svg{width:17px;height:17px;flex:0 0 17px}
 }
+
+/* Use a metallic crossed-swords glyph for the Adventure navigation item. */
+.security-command-nav-swords{display:inline-flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:23px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+@media(max-width:760px){.security-command-nav-swords{font-size:23px}}
