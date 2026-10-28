@@ -24,6 +24,8 @@ export default function CommunityDiscoveryPage() {
 
  const loadRequests=useCallback(async()=>{
   const supabase=createClient();
+  const {data:auth}=await supabase.auth.getUser();
+  if(!auth.user){setRequests([]);setMyCommunities([]);return;}
   const [r,c]=await Promise.all([supabase.rpc("get_my_community_introduction_requests"),supabase.rpc("get_my_competition_communities")]);
   if(!r.error)setRequests((r.data??[]) as Introduction[]);
   if(!c.error)setMyCommunities((c.data??[]).map((x:{community_id:string;name:string})=>({community_id:x.community_id,name:x.name})));
@@ -32,8 +34,11 @@ export default function CommunityDiscoveryPage() {
 
  async function search(e?:React.FormEvent){
   e?.preventDefault();setLoading(true);setMessage("");setNotice("");
-  const {data,error}=await createClient().rpc("search_competition_communities",{p_query:query.trim()});
-  if(error){setMessage(error.message||"Could not search communities.");setResults([])}
+  const supabase=createClient();
+  const {data:auth}=await supabase.auth.getUser();
+  if(!auth.user){setResults([]);setMessage("Sign in to view available communities.");setLoading(false);window.setTimeout(()=>document.getElementById("discovery-auth-alert")?.scrollIntoView({behavior:"smooth",block:"center"}),80);return;}
+  const {data,error}=await supabase.rpc("search_competition_communities",{p_query:query.trim()});
+  if(error){setMessage(/permission denied for function search_competition_communities/i.test(error.message||"")?"We couldn't search communities right now. Please try again shortly.":(error.message||"Could not search communities."));setResults([])}
   else {setResults((data??[]) as CommunityResult[]);if(!(data??[]).length)setNotice("No discoverable communities matched. Private communities won't appear in search.");}
   setLoading(false);
  }
