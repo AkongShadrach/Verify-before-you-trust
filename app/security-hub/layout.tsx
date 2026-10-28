@@ -209,8 +209,8 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
            This later mobile rule must match the intended position instead of
            overriding it with the old top:72px value. */
         .security-hub-shell .security-hub-account-menu{
-          top:300px;
-          right:42px;
+          top:250px;
+          right:0;
         }
         .security-hub-account-bar{
           height:0;
