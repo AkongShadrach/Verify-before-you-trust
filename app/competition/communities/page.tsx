@@ -219,9 +219,6 @@ export default function CommunityCompetitionsPage() {
       <section className="community-card"><span className="community-label">DISCOVER AND CONNECT</span><h2>Find other communities</h2><p className="community-help">Search schools, organizations, and groups, then request an introduction before discussing a competition.</p><Link href="/competition/communities/discover" className="community-standings">Discover communities →</Link><Link href="/competition/communities/connections" className="community-standings">Manage approved connections →</Link></section>
       <section className="community-card"><span className="community-label">COMMUNITY VS COMMUNITY</span><h2>Challenge another school or organization</h2><p className="community-help">Send competition invitations to other communities and compare team XP.</p><Link href="/competition/communities/intercommunity" className="community-standings">Open inter-community competitions →</Link></section>
 
-      {message && <div className="community-alert success" role="status">{message}</div>}
-      {error && <div className="community-alert failure" role="alert">{error}</div>}
-
       <section className="community-card">
         <span className="community-label">START A COMMUNITY</span><h2>Create a community</h2>
         <form onSubmit={createCommunity} className="community-form">
@@ -231,6 +228,9 @@ export default function CommunityCompetitionsPage() {
           <button disabled={busy} type="submit">{busy ? "Please wait…" : "Create community"}</button>
         </form>
       </section>
+
+      {message && <div className="community-alert success" role="status" aria-live="polite">{message}</div>}
+      {error && <div className="community-alert failure" role="alert" aria-live="assertive">{error}</div>}
 
       <section className="community-card">
         <span className="community-label">JOIN A COMMUNITY</span><h2>Have a join code?</h2>
