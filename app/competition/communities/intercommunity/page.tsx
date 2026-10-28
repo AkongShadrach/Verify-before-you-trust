@@ -117,6 +117,32 @@ export default function InterCommunityCompetitionsPage() {
   const eligible = communities.filter(c => c.role === "owner" || c.role === "admin");
   const connectedOpponents = connections.flatMap(c => c.community_a_id === myCommunity ? [{ id:c.community_b_id, name:c.community_b_name }] : c.community_b_id === myCommunity ? [{ id:c.community_a_id, name:c.community_a_name }] : []);
   const fmt = (date: string) => new Date(date).toLocaleString();
+  const statusLabel = (match: InterCommunityMatch) => {
+    switch (match.status) {
+      case "pending": return match.created_by_me ? "Awaiting response" : "Invitation received";
+      case "accepted": return new Date(match.starts_at).getTime() > Date.now() ? "Scheduled" : "Accepted";
+      case "active": return "Live now";
+      case "completed": return "Completed";
+      case "declined": return "Declined";
+      case "cancelled": return "Cancelled";
+      default: return "Competition";
+    }
+  };
+  const statusDescription = (match: InterCommunityMatch) => {
+    switch (match.status) {
+      case "pending": return match.created_by_me
+        ? "Your invitation is waiting for an owner or admin of the other community to respond."
+        : "Review this challenge and accept or decline it on behalf of your community.";
+      case "accepted": return new Date(match.starts_at).getTime() > Date.now()
+        ? "Both communities are in. The competition begins at the scheduled start time."
+        : "The invitation has been accepted. Competition activity and XP totals are shown below.";
+      case "active": return "The competition is underway. XP totals show progress since each community joined.";
+      case "completed": return "The competition period has ended. Final XP totals determine the result.";
+      case "declined": return "The other community declined this invitation.";
+      case "cancelled": return "This competition is no longer active.";
+      default: return "";
+    }
+  };
 
   return <main className="intercommunity-page">
     <SecurityCommandNav active="competition" />
@@ -147,7 +173,7 @@ export default function InterCommunityCompetitionsPage() {
       <section className="intercommunity-card">
         <div className="intercommunity-card-head"><h2>Your community competitions</h2><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
         {loading ? <p className="intercommunity-muted">Loading competitions…</p> : matches.length === 0 ? <p className="intercommunity-muted">No inter-community competitions yet. Invite another community to start one.</p> : <div className="intercommunity-list">{matches.map(m=><article className="intercommunity-match" key={m.competition_id}>
-          <div className="intercommunity-match-head"><div><span className="intercommunity-eyebrow">{m.my_community_name} vs {m.opponent_community_name}</span><h3>{m.title}</h3></div><span className={"intercommunity-status status-"+m.status}>{m.status}</span></div>
+          <div className="intercommunity-match-head"><div><span className="intercommunity-eyebrow">{m.my_community_name} vs {m.opponent_community_name}</span><h3>{m.title}</h3></div><span className={"intercommunity-status status-"+m.status}>{statusLabel(m)}</span></div>
           {m.description && <p>{m.description}</p>}
           <p className="intercommunity-muted">{fmt(m.starts_at)} – {fmt(m.ends_at)}</p>
           {m.status !== "pending" && m.status !== "declined" && m.status !== "cancelled" && <div className="intercommunity-score"><div><small>{m.my_community_name}</small><strong>{Number(m.my_community_xp).toLocaleString()} XP</strong><em className={m.my_community_xp>m.opponent_xp?"score-leading":""}>{m.my_community_xp>m.opponent_xp?"Currently leading":m.my_community_xp===m.opponent_xp?"Level on XP":"Behind"}</em></div><b>VS</b><div><small>{m.opponent_community_name}</small><strong>{Number(m.opponent_xp).toLocaleString()} XP</strong><em className={m.opponent_xp>m.my_community_xp?"score-leading":""}>{m.opponent_xp>m.my_community_xp?"Currently leading":m.opponent_xp===m.my_community_xp?"Level on XP":"Behind"}</em></div></div>}
