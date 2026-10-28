@@ -55,7 +55,8 @@ export default function InterCommunityCompetitionsPage() {
 
       const errors = [communityResult.error, matchResult.error, connectionResult.error].filter(Boolean);
       if (errors.length) {
-        setError(errors.map(item => item?.message).filter(Boolean).join(" "));
+        const details = errors.map(item => item?.message).filter(Boolean).join(" ");
+        setError(/permission denied for function|get_my_competition_communities|get_my_intercommunity_competitions|get_my_competition_community_connections/i.test(details) ? "We couldn\u0027t load community competition data. Please refresh and try again." : details);
       }
 
       if (!communityResult.error) {
