@@ -14105,7 +14105,7 @@ button.security-area-card:focus-visible {
 }
 .security-command-nav-inner{
   display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(6,minmax(0,1fr));
   gap:.35rem;
   padding:.35rem;
   border:1px solid rgba(86,190,222,.20);
@@ -14166,8 +14166,8 @@ button.security-area-card:focus-visible {
 .security-command-nav a.active svg{color:#46eab6}
 @media(max-width:760px){
   .security-command-nav{width:calc(100% - .5rem);margin-bottom:.75rem;top:78px}
-  .security-command-nav-inner{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;scrollbar-width:none}
-  .security-command-nav-inner::-webkit-scrollbar{display:none}
-  .security-command-nav a{min-width:92px;min-height:2.9rem;font-size:.66rem;padding:.55rem .42rem}
-  .security-command-nav a svg{width:15px;height:15px}
+  .security-command-nav-inner{grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+  .security-command-nav a{min-width:0;min-height:3.7rem;flex-direction:column;justify-content:center;gap:.22rem;font-size:.64rem;padding:.45rem .2rem;white-space:normal;text-align:center;line-height:1.15}
+  .security-command-nav a span{overflow-wrap:anywhere}
+  .security-command-nav a svg{width:17px;height:17px;flex:0 0 17px}
 }
