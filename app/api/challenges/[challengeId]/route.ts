@@ -350,9 +350,10 @@ export async function POST(
     if (previousCompletedError) throw new Error(previousCompletedError.message);
     const alreadyEarnedXp = (previousCompleted?.length ?? 0) > 0;
 
-    // Once an episode has been completed, replaying any of its challenges is
-    // practice only. Check the server-side progress record rather than trusting
-    // a client replay flag, so a replay cannot claim base, streak, or daily XP.
+    // Replays of a finished episode are practice only. Older progress rows may
+    // be missing or stale, so do not rely on mission progress status alone:
+    // also verify whether every active challenge in this episode was completed
+    // in the player's history before this submission.
     let replayingCompletedMission = false;
     if (challenge.mission_id) {
       const { data: missionProgress, error: missionProgressError } = await admin
@@ -364,6 +365,37 @@ export async function POST(
 
       if (missionProgressError) throw new Error(missionProgressError.message);
       replayingCompletedMission = missionProgress?.status === "completed";
+
+      if (!replayingCompletedMission) {
+        const { data: missionChallenges, error: missionChallengesError } = await admin
+          .from("challenge_definitions")
+          .select("id")
+          .eq("mission_id", challenge.mission_id)
+          .eq("active", true);
+
+        if (missionChallengesError) throw new Error(missionChallengesError.message);
+        const missionChallengeIds = (missionChallenges ?? []).map((item) => item.id);
+
+        if (missionChallengeIds.length > 0) {
+          const { data: priorMissionAttempts, error: priorMissionAttemptsError } = await admin
+            .from("challenge_attempts")
+            .select("challenge_id")
+            .eq("user_id", user.id)
+            .eq("status", "completed")
+            .in("challenge_id", missionChallengeIds);
+
+          if (priorMissionAttemptsError) throw new Error(priorMissionAttemptsError.message);
+          const previouslyCompletedChallengeIds = new Set(
+            (priorMissionAttempts ?? []).map((item) => item.challenge_id),
+          );
+
+          // All challenges have prior completed attempts: this episode has
+          // already been played through, even if its progress row is stale.
+          replayingCompletedMission = missionChallengeIds.every((id) =>
+            previouslyCompletedChallengeIds.has(id),
+          );
+        }
+      }
     }
 
     let xpEarned = 0;
@@ -798,7 +830,7 @@ export async function POST(
         score_percent: isCorrect ? 100 : 0,
         xp_earned: xpEarned,
         xp_breakdown: {
-          base: isCorrect && !alreadyEarnedXp ? challenge.base_xp + challenge.bonus_xp : 0,
+          base: isCorrect && !alreadyEarnedXp && !replayingCompletedMission ? challenge.base_xp + challenge.bonus_xp : 0,
           first_challenge_bonus: firstChallengeBonus,
           correct_streak_bonus: streakBonus,
           mission_completion_bonus: missionCompletionXp,
