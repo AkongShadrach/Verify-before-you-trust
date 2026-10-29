@@ -11,6 +11,7 @@ type Episode = {
   title: string;
   description: string;
   video_url: string;
+  embed_url: string | null;
   thumbnail_url: string | null;
   broadcast_date: string | null;
 };
@@ -26,7 +27,7 @@ export default function WatchEpisodeLibrary() {
     async function load() {
       const { data, error: queryError } = await supabase
         .from("tv_episodes")
-        .select("id,episode_number,slug,title,description,video_url,thumbnail_url,broadcast_date")
+        .select("id,episode_number,slug,title,description,video_url,embed_url,thumbnail_url,broadcast_date")
         .eq("published", true)
         .order("episode_number", { ascending: false });
       if (!active) return;
@@ -49,7 +50,7 @@ export default function WatchEpisodeLibrary() {
         <article key={episode.id} style={{ border: "1px solid rgba(244,180,0,.25)", borderRadius: 22, overflow: "hidden", background: "#171e19" }}>
           <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", background: "#080d0a" }}>
             <iframe
-              src={episode.video_url}
+              src={episode.embed_url || episode.video_url}
               title={"Episode " + episode.episode_number + ": " + episode.title}
               allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
               allowFullScreen
