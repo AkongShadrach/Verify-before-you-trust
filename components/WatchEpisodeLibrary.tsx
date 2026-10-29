@@ -39,7 +39,7 @@ export default function WatchEpisodeLibrary() {
   }, [supabase]);
 
   return (
-    <section aria-label="Published TV episodes" style={{ marginTop: 38, display: "grid", gap: 22 }}>
+    <section aria-label="Published TV episodes" style={{ marginTop: 38, display: "grid", gap: 28 }}>
       {loading && <div style={{ color: "#bdc8c0", padding: 24 }}>Loading episodes…</div>}
       {error && <div role="status" style={{ color: "#ffb4ab", padding: 24, border: "1px solid #793b36", borderRadius: 14 }}>{error}</div>}
       {!loading && !error && episodes.length === 0 && (
@@ -47,18 +47,22 @@ export default function WatchEpisodeLibrary() {
       )}
       {episodes.map((episode) => (
         <article key={episode.id} style={{ border: "1px solid rgba(244,180,0,.25)", borderRadius: 22, overflow: "hidden", background: "#171e19" }}>
-          <div style={{ aspectRatio: "16/9", minHeight: 220, display: "grid", placeItems: "center", textAlign: "center", padding: 24, background: episode.thumbnail_url ? "linear-gradient(180deg,rgba(12,16,14,.15),rgba(12,16,14,.88)),url('" + episode.thumbnail_url + "') center/cover" : "radial-gradient(ellipse at 50% 30%,rgba(244,180,0,.18),transparent 42%),linear-gradient(135deg,#24352a,#111916)" }}>
-            <div>
-              <div style={{ width: 68, height: 68, borderRadius: "50%", background: "#f4b400", color: "#111916", display: "grid", placeItems: "center", margin: "0 auto 18px" }}><Play size={28} fill="currentColor" /></div>
-              <div style={{ fontWeight: 900, fontSize: "clamp(1.2rem,3vw,2rem)" }}>EPISODE {String(episode.episode_number).padStart(2, "0")}</div>
-              <div style={{ fontWeight: 800, color: "#f4b400", marginTop: 7 }}>{episode.title}</div>
-              <a href={episode.video_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, marginTop: 20, padding: "13px 20px", borderRadius: 999, background: "#f4b400", color: "#111916", fontWeight: 900, textDecoration: "none" }}><Play size={17} fill="currentColor" /> WATCH EPISODE <ExternalLink size={16} /></a>
-            </div>
+          <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", background: "#080d0a" }}>
+            <iframe
+              src={episode.video_url}
+              title={"Episode " + episode.episode_number + ": " + episode.title}
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              style={{ display: "block", width: "100%", height: "100%", position: "absolute", inset: 0, border: 0 }}
+            />
           </div>
           <div style={{ padding: "24px clamp(20px,4vw,36px)" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#f4b400", fontSize: ".75rem", letterSpacing: ".12em", fontWeight: 900 }}><ShieldCheck size={16} /> EPISODE {String(episode.episode_number).padStart(2, "0")}{episode.broadcast_date ? " · " + new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(episode.broadcast_date + "T12:00:00")) : ""}</div>
             <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", margin: "12px 0" }}>{episode.title}</h2>
             {episode.description && <p style={{ color: "#bdc8c0", lineHeight: 1.8, maxWidth: 780 }}>{episode.description}</p>}
+            <a href={episode.video_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 8, color: "#f4b400", fontWeight: 800, textDecoration: "none" }}>Having trouble playing? Open video host <ExternalLink size={15} /></a>
           </div>
         </article>
       ))}
