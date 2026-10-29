@@ -1,23 +1,41 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Play, Tv2 } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
 
-const episodes = [
-  {
-    number: "01",
-    title: "Introducing VERIFY BEFORE YOU TRUST",
-    description: "Why digital safety starts with a pause, a check, and a decision you can trust.",
-    category: "CYBERSECURITY AWARENESS",
-    status: "Episode page coming soon",
-    href: "/watch",
-    accent: "gold",
-  },
-];
+type Episode = {
+  id: string;
+  episode_number: number;
+  slug: string;
+  title: string;
+  description: string;
+  video_url: string;
+  thumbnail_url: string | null;
+};
 
 export default function EpisodeCarousel() {
+  const supabase = useMemo(() => createClient(), []);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [episodes, setEpisodes] = useState<Episode[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const { data, error } = await supabase.from("tv_episodes")
+        .select("id,episode_number,slug,title,description,video_url,thumbnail_url")
+        .eq("published", true)
+        .order("episode_number", { ascending: false });
+      if (!active) return;
+      if (!error) setEpisodes((data || []) as Episode[]);
+      setLoading(false);
+    }
+    void load();
+    return () => { active = false; };
+  }, [supabase]);
+
   const move = (direction: number) => {
     if (!trackRef.current) return;
     trackRef.current.scrollBy({ left: direction * Math.max(300, trackRef.current.clientWidth * 0.78), behavior: "smooth" });
@@ -52,6 +70,7 @@ export default function EpisodeCarousel() {
         .vbt-episode-link{display:inline-flex;align-items:center;gap:9px;color:#f4b400;font-size:.86rem;font-weight:800;text-decoration:none}
         .vbt-episodes-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;color:#9eaaa2;font-size:.85rem}
         .vbt-episodes-all{color:#111916;background:#f4b400;border-radius:999px;padding:12px 17px;font-weight:900;text-decoration:none;white-space:nowrap}
+        .vbt-episodes-empty{border:1px solid rgba(244,180,0,.2);border-radius:16px;padding:24px;color:#b8c2bc}
         @media(max-width:650px){.vbt-episodes-heading-row{align-items:flex-start;flex-direction:column}.vbt-episodes-controls{align-self:flex-end;margin-top:-8px}.vbt-episodes-footer{align-items:flex-start;flex-direction:column}.vbt-episode-card{flex-basis:84vw}}
       `}</style>
       <div className="vbt-episodes-shell">
@@ -68,23 +87,24 @@ export default function EpisodeCarousel() {
         </div>
         <div className="vbt-episodes-track" ref={trackRef} role="region" aria-label="Video episodes carousel" tabIndex={0}>
           {episodes.map((episode) => (
-            <article className="vbt-episode-card" key={episode.number}>
-              <div className="vbt-episode-art">
-                <span className="vbt-episode-number">EPISODE {episode.number}</span>
+            <article className="vbt-episode-card" key={episode.id}>
+              <div className="vbt-episode-art" style={episode.thumbnail_url ? { backgroundImage: "linear-gradient(180deg,rgba(12,16,14,.1),rgba(12,16,14,.88)),url('" + episode.thumbnail_url + "')", backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+                <span className="vbt-episode-number">EPISODE {String(episode.episode_number).padStart(2, "0")}</span>
                 <div className="vbt-episode-brand">VERIFY BEFORE<br/><span>YOU TRUST.</span></div>
                 <span className="vbt-episode-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
               </div>
               <div className="vbt-episode-body">
-                <div className="vbt-episode-category">{episode.category}</div>
+                <div className="vbt-episode-category">CYBERSECURITY AWARENESS</div>
                 <h3>{episode.title}</h3>
                 <p>{episode.description}</p>
-                <Link className="vbt-episode-link" href={episode.href}><Tv2 size={17}/> Explore the episode section <span aria-hidden="true">→</span></Link>
+                <Link className="vbt-episode-link" href={"/watch?episode=" + encodeURIComponent(episode.slug)}><Tv2 size={17}/> Watch this episode <span aria-hidden="true">→</span></Link>
               </div>
             </article>
           ))}
+          {!loading && episodes.length === 0 && <div className="vbt-episodes-empty">New video episodes will appear here when published.</div>}
         </div>
         <div className="vbt-episodes-footer">
-          <span>New video episodes will be added here as they are published.</span>
+          <span>{loading ? "Loading published episodes…" : "Published episodes update here automatically."}</span>
           <Link className="vbt-episodes-all" href="/watch">VIEW ALL EPISODES →</Link>
         </div>
       </div>
