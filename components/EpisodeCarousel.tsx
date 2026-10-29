@@ -12,6 +12,7 @@ type Episode = {
   title: string;
   description: string;
   video_url: string;
+  embed_url: string | null;
   thumbnail_url: string | null;
 };
 
@@ -25,7 +26,7 @@ export default function EpisodeCarousel() {
     let active = true;
     async function load() {
       const { data, error } = await supabase.from("tv_episodes")
-        .select("id,episode_number,slug,title,description,video_url,thumbnail_url")
+        .select("id,episode_number,slug,title,description,video_url,embed_url,thumbnail_url")
         .eq("published", true)
         .order("episode_number", { ascending: false });
       if (!active) return;
@@ -84,7 +85,7 @@ export default function EpisodeCarousel() {
             <article className="vbt-episode-card" key={episode.id}>
               <iframe
                 className="vbt-episode-player"
-                src={episode.video_url}
+                src={episode.embed_url || episode.video_url}
                 title={"Episode " + episode.episode_number + ": " + episode.title}
                 allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
                 allowFullScreen
