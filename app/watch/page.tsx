@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowLeft, Clapperboard, Play, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Clapperboard, ExternalLink, Play, ShieldCheck } from "lucide-react";
+
+const episodeOneUrl = "https://enginespeak.com/session/c2968c42-eb51-4ff9-9275-45216130b74a/watch";
 
 export const metadata = {
   title: "Watch Episodes | VERIFY BEFORE YOU TRUST",
@@ -15,13 +17,14 @@ export default function WatchPage() {
           <div className="eyebrow" style={{color:"#f4b400"}}>WATCH • LEARN • STAY SAFE</div>
           <h1 style={{fontSize:"clamp(2.4rem,6vw,4.8rem)",lineHeight:1.02,letterSpacing:"-.045em",margin:"12px 0 20px"}}>VERIFY BEFORE YOU TRUST TV</h1>
           <p style={{maxWidth:720,color:"#bdc8c0",fontSize:"1.08rem",lineHeight:1.8}}>A video-first learning space for practical cybersecurity awareness, real-world scam scenarios and safer digital decisions across Nigeria and Africa.</p>
-          <div style={{marginTop:38,border:"1px solid rgba(244,180,0,.25)",borderRadius:22,overflow:"hidden",background:"#171e19"}}>
-            <div style={{aspectRatio:"16/9",minHeight:200,display:"grid",placeItems:"center",textAlign:"center",padding:24,background:"radial-gradient(ellipse at 50% 30%,rgba(244,180,0,.18),transparent 42%),linear-gradient(135deg,#24352a,#111916)"}}>
+          <article style={{marginTop:38,border:"1px solid rgba(244,180,0,.25)",borderRadius:22,overflow:"hidden",background:"#171e19"}}>
+            <div style={{aspectRatio:"16/9",minHeight:230,display:"grid",placeItems:"center",textAlign:"center",padding:24,background:"radial-gradient(ellipse at 50% 30%,rgba(244,180,0,.18),transparent 42%),linear-gradient(135deg,#24352a,#111916)"}}>
               <div>
-                <div style={{width:64,height:64,borderRadius:"50%",background:"#f4b400",color:"#111916",display:"grid",placeItems:"center",margin:"0 auto 18px"}}><Play size={26} fill="currentColor"/></div>
+                <div style={{width:68,height:68,borderRadius:"50%",background:"#f4b400",color:"#111916",display:"grid",placeItems:"center",margin:"0 auto 18px"}}><Play size={28} fill="currentColor"/></div>
                 <div style={{fontWeight:900,fontSize:"clamp(1.2rem,3vw,2rem)"}}>EPISODE 01</div>
                 <div style={{fontWeight:800,color:"#f4b400",marginTop:7}}>INTRODUCING VERIFY BEFORE YOU TRUST</div>
-                <p style={{color:"#bdc8c0",maxWidth:500,lineHeight:1.7,margin:"12px auto 0"}}>The video player will appear here when the published episode link is added.</p>
+                <p style={{color:"#bdc8c0",maxWidth:500,lineHeight:1.7,margin:"12px auto 20px"}}>Episode 1 is ready to watch through our video host.</p>
+                <a href={episodeOneUrl} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:10,padding:"13px 20px",borderRadius:999,background:"#f4b400",color:"#111916",fontWeight:900,textDecoration:"none"}}><Play size={17} fill="currentColor"/> WATCH EPISODE 1 <ExternalLink size={16}/></a>
               </div>
             </div>
             <div style={{padding:"24px clamp(20px,4vw,36px)"}}>
@@ -30,9 +33,9 @@ export default function WatchPage() {
               <p style={{color:"#bdc8c0",lineHeight:1.8,maxWidth:780}}>Meet the purpose behind VERIFY BEFORE YOU TRUST: helping everyday people recognise digital deception, verify before acting, and know what to do when something goes wrong.</p>
               <div style={{display:"flex",alignItems:"center",gap:10,color:"#b5c1b8",fontSize:".9rem",marginTop:18}}><ShieldCheck size={18} color="#f4b400"/> Video-first episodes with accurate on-screen captions and practical lessons.</div>
             </div>
-          </div>
+          </article>
           <div style={{marginTop:28,padding:"20px 22px",borderLeft:"3px solid #f4b400",background:"rgba(255,255,255,.035)",color:"#bdc8c0",lineHeight:1.7}}>
-            <strong style={{color:"#f8faf8"}}>Coming next:</strong> Published episodes will be added to this page and the homepage carousel. No text-only or audio-only stories are planned for this section.
+            <strong style={{color:"#f8faf8"}}>Episode library:</strong> New video episodes will be added to this page and the homepage carousel as they are published.
           </div>
         </div>
       </section>
