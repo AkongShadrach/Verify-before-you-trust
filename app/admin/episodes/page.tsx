@@ -129,6 +129,7 @@ export default function AdminEpisodesPage() {
       title,
       description: draft.description.trim() || "Watch this episode of VERIFY BEFORE YOU TRUST for practical cybersecurity awareness and safer digital decisions.",
       video_url: candidate,
+      embed_url: embedCandidate,
       thumbnail_url: draft.thumbnail_url?.trim() || null,
       broadcast_date: draft.broadcast_date || null,
       published: draft.published,
