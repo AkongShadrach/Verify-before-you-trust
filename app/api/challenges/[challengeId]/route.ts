@@ -622,7 +622,7 @@ export async function POST(
 
         if (existingProgressError) throw new Error(existingProgressError.message);
 
-        if (missionIsComplete && existingProgress?.status !== "completed") {
+        if (missionIsComplete && existingProgress?.status !== "completed" && !replayingCompletedMission) {
           // Ensure a progress row exists before claiming completion. Without this
           // insert, a player whose first recorded attempt completes the mission
           // could finish all challenges but never transition progress or receive
@@ -695,7 +695,7 @@ export async function POST(
 
             // Award badges through the shared idempotent recovery path below.
           }
-        } else if (missionIsComplete && existingProgress?.status === "completed") {
+        } else if (missionIsComplete && existingProgress?.status === "completed" && !replayingCompletedMission) {
           // Recovery path: if a prior request marked the mission complete but
           // failed before claiming its reward, a later submission can safely retry.
           const completionReward = Math.max(0, Number(mission.completion_xp ?? 0));
