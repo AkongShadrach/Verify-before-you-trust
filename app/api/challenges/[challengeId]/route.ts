@@ -350,6 +350,22 @@ export async function POST(
     if (previousCompletedError) throw new Error(previousCompletedError.message);
     const alreadyEarnedXp = (previousCompleted?.length ?? 0) > 0;
 
+    // Once an episode has been completed, replaying any of its challenges is
+    // practice only. Check the server-side progress record rather than trusting
+    // a client replay flag, so a replay cannot claim base, streak, or daily XP.
+    let replayingCompletedMission = false;
+    if (challenge.mission_id) {
+      const { data: missionProgress, error: missionProgressError } = await admin
+        .from("challenge_mission_progress")
+        .select("status")
+        .eq("user_id", user.id)
+        .eq("mission_id", challenge.mission_id)
+        .maybeSingle();
+
+      if (missionProgressError) throw new Error(missionProgressError.message);
+      replayingCompletedMission = missionProgress?.status === "completed";
+    }
+
     let xpEarned = 0;
     let streakBonus = 0;
     let firstChallengeBonus = 0;
@@ -389,7 +405,7 @@ export async function POST(
       (item) => item.is_correct === true && item.completed_at && getDayKey(item.completed_at as string, timeZone) === today,
     );
 
-    if (isCorrect && !alreadyEarnedXp) {
+    if (isCorrect && !alreadyEarnedXp && !replayingCompletedMission) {
       xpEarned = challenge.base_xp + challenge.bonus_xp;
 
       const { data: recentAttempts, error: recentAttemptsError } = await admin
@@ -435,7 +451,7 @@ export async function POST(
     // Attempt finalization, answer persistence, daily bonus claim, and XP/stat
     // updates run in one Postgres transaction. Any failure rolls all of them back.
     const shouldClaimDailyBonus =
-      isCorrect && !alreadyEarnedXp && !hadCorrectActivityToday;
+      isCorrect && !alreadyEarnedXp && !replayingCompletedMission && !hadCorrectActivityToday;
     const { data: submissionResult, error: submissionError } = await callAdminRpc(
       admin,
       "finalize_challenge_submission",
