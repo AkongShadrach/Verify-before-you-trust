@@ -991,6 +991,7 @@ export default function InteractiveExperiencePage() {
   const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
   const [retryMode, setRetryMode] = useState(false);
+  const [replayMode, setReplayMode] = useState(false);
 
   useEffect(() => {
     setGameAudioEnabled(soundOn);
@@ -1061,6 +1062,7 @@ export default function InteractiveExperiencePage() {
         setCorrectIds(new Set());
         setAnsweredIds(new Set());
         setRetryMode(false);
+        setReplayMode(false);
         const [{ data: authData }, { data: missionData, error: missionError }, { data: seasonData }] = await Promise.all([
           supabase.auth.getUser(),
           supabase.from("challenge_missions")
@@ -1267,7 +1269,7 @@ export default function InteractiveExperiencePage() {
       setStage("signin");
       return;
     }
-    if (allCorrect || (challenges.length > 0 && answeredIds.size >= challenges.length)) {
+    if (!replayMode && (allCorrect || (challenges.length > 0 && answeredIds.size >= challenges.length))) {
       setStage("complete");
       return;
     }
@@ -1405,6 +1407,10 @@ export default function InteractiveExperiencePage() {
   }
 
   function restartStory() {
+    // Replaying a completed episode should launch the actual game again.
+    // Existing challenge/mission records remain intact, and the API prevents duplicate XP.
+    setReplayMode(true);
+    setRetryMode(false);
     setInspectedEvidence(new Set());
     setInvestigationComplete(false);
     setLineIndex(0);
@@ -1626,7 +1632,7 @@ export default function InteractiveExperiencePage() {
               {allAnswered && <Link href="/missions" className={styles.primaryButton}>Continue to Mission Center <ArrowRight size={18}/></Link>}
               <Link href="/security-hub" className={styles.secondaryButton}>Security Hub</Link>
               <Link href="/missions" className={styles.secondaryButton}>Mission Center</Link>
-              <button className={styles.secondaryButton} onClick={restartStory}><RotateCcw size={16}/> Replay story</button>
+              <button className={styles.secondaryButton} onClick={restartStory}><RotateCcw size={16}/> Replay episode</button>
             </div>
             <p className={styles.prototypeNote}>Your challenge answers and XP are saved to your account. The selected game identity is stored on this device.</p>
           </div>
