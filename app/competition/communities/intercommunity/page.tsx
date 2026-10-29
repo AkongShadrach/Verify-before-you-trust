@@ -72,7 +72,20 @@ export default function InterCommunityCompetitionsPage() {
         setConnections(((connectionResult.data ?? []) as Connection[]).filter(c => c.status === "approved"));
       }
     } catch {
-      setError("We couldn't refresh your community competitions. Check your connection and try again.");
+      // Treat missing/expired sessions as an authentication prompt, not a database error.
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        if (!sessionData.session?.user) {
+          setCommunities([]);
+          setMatches([]);
+          setConnections([]);
+          setError("Sign in to organize or view community-versus-community competitions.");
+        } else {
+          setError("We couldn't refresh your community competitions. Check your connection and try again.");
+        }
+      } catch {
+        setError("Sign in to organize or view community-versus-community competitions.");
+      }
     } finally {
       setLoading(false);
     }
@@ -174,7 +187,7 @@ export default function InterCommunityCompetitionsPage() {
         <h1>Inter-Community Competitions</h1>
         <p>Invite another school, organization, or group to compete. Compare the XP your communities earn during the competition.</p>
       </header>
-      {error && (error.startsWith("Sign in to ") ? <Link id="intercommunity-auth-alert" href="/login?next=%2Fcompetition%2Fcommunities%2Fintercommunity" className="intercommunity-alert error intercommunity-login-alert" role="link" aria-label={error} style={{display:"block",textDecoration:"none",cursor:"pointer"}}>{error} Tap here to sign in. →</Link> : <div id="intercommunity-auth-alert" className="intercommunity-alert error" role="alert">{error}</div>)}
+      {error && (error.startsWith("Sign in to ") ? <Link id="intercommunity-auth-alert" href="/login?next=%2Fcompetition%2Fcommunities%2Fintercommunity" className="intercommunity-alert error intercommunity-login-alert" role="link" aria-label={error} style={{display:"block",textDecoration:"none",cursor:"pointer",color:"#ffc4c4"}}>{error} Tap here to sign in. →</Link> : <div id="intercommunity-auth-alert" className="intercommunity-alert error" role="alert">{error}</div>)}
       {message && <div className="intercommunity-alert success">{message}</div>}
       <section className="intercommunity-card">
         <h2>Challenge another community</h2>
@@ -215,7 +228,7 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-link{color:#69d8f5;font-weight:800}.intercommunity-form{display:grid;gap:.85rem}.intercommunity-form label{display:grid;gap:.4rem;color:#dcecf2;font-weight:750;font-size:.85rem}
       .intercommunity-form input,.intercommunity-form select,.intercommunity-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.8rem;background:#0a2534;color:#f5fbff;font:inherit;min-width:0}
       .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
-      button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4;background:#4b2026}.intercommunity-login-alert{border:1px solid rgba(255,155,155,.55)}.intercommunity-login-alert:hover,.intercommunity-login-alert:focus-visible{background:#632a31;outline:2px solid #ffc4c4;outline-offset:3px}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
+      button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4!important;background:#4b2026}.intercommunity-login-alert,.intercommunity-login-alert:link,.intercommunity-login-alert:visited,.intercommunity-login-alert:hover,.intercommunity-login-alert:active{color:#ffc4c4!important}.intercommunity-login-alert{border:1px solid rgba(255,155,155,.55)}.intercommunity-login-alert:hover,.intercommunity-login-alert:focus-visible{background:#632a31;outline:2px solid #ffc4c4;outline-offset:3px}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
       .intercommunity-card-head,.intercommunity-match-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.intercommunity-card-head button{font-size:.8rem;background:#173b4b;color:#d4edf5;border:1px solid #28566a}
       .intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}
       .intercommunity-status{font-size:.7rem;font-weight:900;text-transform:uppercase;border-radius:2rem;padding:.35rem .6rem;background:#173746;color:#c8e3ed;white-space:nowrap}.status-active{color:#9bf1ce}.status-completed{color:#ffdf80}.status-pending{color:#ffdf80}.status-declined,.status-cancelled{color:#ffb7b7}
