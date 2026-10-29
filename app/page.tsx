@@ -3,6 +3,7 @@ import { PublicStats } from "@/components/PublicStats";
 import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
+import EpisodeCarousel from "@/components/EpisodeCarousel";
 import TypewriterHero from "@/components/TypewriterHero";
 import { BookOpen, Building2, Compass, FileWarning, Gamepad2, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
 
@@ -97,6 +98,7 @@ export default function Home() {
           ))}
         </div>
       <ScrollReveal><PublicStats /></ScrollReveal>
+      <ScrollReveal><EpisodeCarousel /></ScrollReveal>
       <ScrollReveal><RoadmapScroll /></ScrollReveal>
       <ScrollReveal>
         <section className="section partnership-section">
