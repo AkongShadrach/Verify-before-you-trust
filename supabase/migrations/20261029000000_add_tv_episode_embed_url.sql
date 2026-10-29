@@ -3,7 +3,7 @@ alter table public.tv_episodes
 
 -- Use EngineSpeak's supported embed URL for the already-published first episode.
 update public.tv_episodes
-set embed_url = regexp_replace(video_url, '/watch(?:\\?.*)?$', '/watch?embed=1')
+set embed_url = split_part(video_url, '?', 1) || '?embed=1'
 where embed_url is null
   and video_url like '%enginespeak.com/session/%/watch%';
 
