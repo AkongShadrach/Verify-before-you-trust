@@ -12,6 +12,7 @@ type Episode = {
   title: string;
   description: string;
   video_url: string;
+  embed_url: string | null;
   thumbnail_url: string | null;
   broadcast_date: string | null;
   published: boolean;
@@ -25,10 +26,29 @@ const blankDraft: Draft = {
   title: "",
   description: "",
   video_url: "",
+  embed_url: "",
   thumbnail_url: "",
   broadcast_date: "",
   published: true,
 };
+
+function extractUrl(value: string) {
+  const iframeSrc = value.match(/<iframe[^>]+src=["']([^"']+)["']/i)?.[1];
+  return (iframeSrc || value).trim();
+}
+
+function defaultEmbedUrl(value: string) {
+  const candidate = extractUrl(value);
+  try {
+    const url = new URL(candidate);
+    if (url.hostname.endsWith("enginespeak.com") && /\/session\/[^/]+\/watch$/.test(url.pathname)) {
+      url.searchParams.set("embed", "1");
+    }
+    return url.toString();
+  } catch {
+    return candidate;
+  }
+}
 
 function slugify(value: string) {
   return value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -52,7 +72,7 @@ export default function AdminEpisodesPage() {
     const { data: isRoot, error: rootError } = await supabase.rpc("is_root_admin");
     if (rootError || isRoot !== true) { setAllowed(false); setLoading(false); return; }
     const { data, error } = await supabase.from("tv_episodes")
-      .select("id,episode_number,slug,title,description,video_url,thumbnail_url,broadcast_date,published")
+      .select("id,episode_number,slug,title,description,video_url,embed_url,thumbnail_url,broadcast_date,published")
       .order("episode_number", { ascending: false });
     if (error) {
       setMessage("Could not load episodes. " + error.message);
@@ -73,7 +93,7 @@ export default function AdminEpisodesPage() {
   }
 
   function editEpisode(item: Episode) {
-    setDraft({ ...item, broadcast_date: item.broadcast_date || "", thumbnail_url: item.thumbnail_url || "" });
+    setDraft({ ...item, embed_url: item.embed_url || defaultEmbedUrl(item.video_url), broadcast_date: item.broadcast_date || "", thumbnail_url: item.thumbnail_url || "" });
     setMessage("");
   }
 
@@ -82,11 +102,19 @@ export default function AdminEpisodesPage() {
   }
 
   async function saveEpisode() {
-    const candidate = draft.video_url.trim();
+    const candidate = extractUrl(draft.video_url);\n    const embedCandidate = extractUrl(draft.embed_url || defaultEmbedUrl(candidate));
     let parsed: URL;
     try { parsed = new URL(candidate); } catch { setMessage("Paste a valid video URL before publishing."); setMessageError(true); return; }
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
       setMessage("The video link must start with https:// or http://.");
+      setMessageError(true);
+      return;
+    }
+    try {
+      const embedParsed = new URL(embedCandidate);
+      if (embedParsed.protocol !== "https:" && embedParsed.protocol !== "http:") throw new Error("Invalid protocol");
+    } catch {
+      setMessage("Paste a valid embed URL or iframe embed code.");
       setMessageError(true);
       return;
     }
@@ -154,8 +182,8 @@ export default function AdminEpisodesPage() {
           <section className="admin-stat-section">
             <div className="admin-section-heading"><span>01 — PUBLISHING</span><h2>{draft.id ? "Edit episode" : "Add an episode"}</h2></div>
             <div className="admin-overview-card tv-episode-form">
-              <label>Video link <span className="tv-required">Required</span><input type="url" value={draft.video_url} onChange={(event) => setField("video_url", event.target.value)} placeholder="Paste the EngineSpeak or video-host URL here" autoComplete="url" /></label>
-              <p className="tv-help">This is the only required field. If you leave the title blank, we create a title automatically using the next episode number.</p>
+              <label>Video link <span className="tv-required">Required</span><input type="text" value={draft.video_url} onChange={(event) => { const value = event.target.value; setField("video_url", value); setField("embed_url", defaultEmbedUrl(value)); }} placeholder="Paste the EngineSpeak watch link here" autoComplete="url" /></label>
+              <p className="tv-help">Paste the normal video link. EngineSpeak watch links are automatically converted to its embeddable player URL.</p>\n              <label>Embedded player URL / iframe code <span className="tv-required">Used on website</span><textarea rows={2} value={draft.embed_url || ""} onChange={(event) => setField("embed_url", event.target.value)} placeholder="Auto-filled from the video link; you can paste an embed URL or full iframe code" /></label>\n              <p className="tv-help">This is the source used by the homepage and Watch page players. You can paste a direct embed URL or the full iframe code from your video host.</p>
               <label>Episode title <small>Optional</small><input value={draft.title} onChange={(event) => setField("title", event.target.value)} placeholder={"Episode " + String(draft.episode_number || episodes.length + 1).padStart(2, "0") + " — VERIFY BEFORE YOU TRUST TV"} /></label>
               <label>Description <small>Optional</small><textarea rows={3} value={draft.description} onChange={(event) => setField("description", event.target.value)} placeholder="A short summary for viewers" /></label>
               <label>Thumbnail image URL <small>Optional</small><input type="url" value={draft.thumbnail_url || ""} onChange={(event) => setField("thumbnail_url", event.target.value)} placeholder="https://… (optional)" /></label>
@@ -174,7 +202,7 @@ export default function AdminEpisodesPage() {
                 <article className="admin-overview-card tv-episode-list-item" key={item.id}>
                   <div className="tv-episode-list-top"><span>EPISODE {String(item.episode_number).padStart(2, "0")}</span><span className={item.published ? "tv-status tv-status-live" : "tv-status"}>{item.published ? "PUBLISHED" : "DRAFT"}</span></div>
                   <h3>{item.title}</h3>
-                  <p>{item.video_url}</p>
+                  <p>{item.video_url}</p><p><strong>Embed:</strong> {item.embed_url || defaultEmbedUrl(item.video_url)}</p>
                   <div className="tv-episode-list-actions">
                     <button type="button" className="admin-refresh-button" onClick={() => editEpisode(item)}><Link2 size={15} /> Edit / replace link</button>
                     <button type="button" className="admin-archive-button" disabled={saving} onClick={() => void togglePublished(item)}>{item.published ? "Unpublish" : "Publish"}</button>
