@@ -55,7 +55,10 @@ export async function GET(
 
     const { match, admin } = context;
     const now = Date.now();
-    if (match.status !== "active" || now < new Date(match.starts_at).getTime() || now >= new Date(match.ends_at).getTime()) {
+    if (match.status !== "active" && match.status !== "completed") {
+      return jsonError("This competition is not currently active.", 409);
+    }
+    if (match.status === "active" && (now < new Date(match.starts_at).getTime() || now >= new Date(match.ends_at).getTime())) {
       return jsonError("This competition is not currently active.", 409);
     }
     if (!match.challenge_path_id) return jsonError("This match has no challenge path configured.", 409);
@@ -113,9 +116,11 @@ export async function GET(
       [match.player_one_id]: { points: 0, correct: 0, answered: 0 },
       [match.player_two_id]: { points: 0, correct: 0, answered: 0 },
     };
-    const myAnsweredChallengeIds = (answers ?? [])
-      .filter((answer) => answer.user_id === context.user?.id)
-      .map((answer) => answer.challenge_id);
+    const answeredChallengeIdsByPlayer = {
+      [match.player_one_id]: (answers ?? []).filter((answer) => answer.user_id === match.player_one_id).map((answer) => answer.challenge_id),
+      [match.player_two_id]: (answers ?? []).filter((answer) => answer.user_id === match.player_two_id).map((answer) => answer.challenge_id),
+    };
+    const myAnsweredChallengeIds = answeredChallengeIdsByPlayer[context.user!.id as keyof typeof answeredChallengeIdsByPlayer] ?? [];
     for (const answer of answers ?? []) {
       const playerScore = scores[answer.user_id as keyof typeof scores];
       if (!playerScore) continue;
@@ -129,6 +134,8 @@ export async function GET(
       challenges: challengeList,
       scores,
       answered_challenge_ids: myAnsweredChallengeIds,
+      answered_challenge_ids_by_player: answeredChallengeIdsByPlayer,
+      status: match.status,
       player_ids: [match.player_one_id, match.player_two_id],
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
