@@ -56,14 +56,28 @@ export async function POST(request: Request) {
       const { data: invitee, error: inviteeError } = await db.auth.admin.getUserById(inviteeId);
       if (inviteeError || !invitee?.user) return fail("That player could not be found.", 404);
 
-      const { data: existing, error: existingError } = await db
-        .from("competition_invitations")
-        .select("id")
-        .eq("status", "pending")
-        .or(`and(inviter_id.eq.${user.id},invitee_id.eq.${inviteeId}),and(inviter_id.eq.${inviteeId},invitee_id.eq.${user.id})`)
+      // Only a genuinely pending invitation or an unfinished match should block a new challenge.
+      const { data: outgoingPending, error: outgoingError } = await db
+        .from("competition_invitations").select("id")
+        .eq("inviter_id", user.id).eq("invitee_id", inviteeId).eq("status", "pending").limit(1);
+      if (outgoingError) throw new Error(`Pending invitation lookup failed: ${outgoingError.message}`);
+      const { data: incomingPending, error: incomingError } = await db
+        .from("competition_invitations").select("id")
+        .eq("inviter_id", inviteeId).eq("invitee_id", user.id).eq("status", "pending").limit(1);
+      if (incomingError) throw new Error(`Reverse invitation lookup failed: ${incomingError.message}`);
+      if (outgoingPending?.length || incomingPending?.length) {
+        return fail("There is already a pending invitation between you and this player.", 409);
+      }
+
+      const { data: unfinishedMatches, error: matchLookupError } = await db
+        .from("competition_matches").select("id,status")
+        .in("status", ["preparing", "countdown", "active"])
+        .or(`and(player_one_id.eq.${user.id},player_two_id.eq.${inviteeId}),and(player_one_id.eq.${inviteeId},player_two_id.eq.${user.id})`)
         .limit(1);
-      if (existingError) throw new Error(existingError.message);
-      if (existing?.length) return fail("There is already a pending invitation between you and this player.", 409);
+      if (matchLookupError) throw new Error(`Unfinished match lookup failed: ${matchLookupError.message}`);
+      if (unfinishedMatches?.length) {
+        return fail("You already have an unfinished competition with this player. Complete or cancel it before sending another invitation.", 409);
+      }
 
       const { data: invitation, error: insertError } = await db
         .from("competition_invitations")
@@ -115,7 +129,7 @@ export async function POST(request: Request) {
 
     return fail("Unsupported invitation action.", 400);
   } catch (error) {
-    console.error("Competition invitation action failed:", error);
+    console.error("Competition invitation action failed:", error instanceof Error ? error.message : error);
     return fail("Unable to process the invitation. Please try again.", 500);
   }
 }
