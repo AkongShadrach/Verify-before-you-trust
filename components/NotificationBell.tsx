@@ -1,0 +1,146 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Bell, CheckCheck, X } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+
+type NotificationRow = {
+  id: string;
+  type: string;
+  title: string;
+  body: string;
+  data: Record<string, unknown> | null;
+  read_at: string | null;
+  created_at: string;
+};
+
+export default function NotificationBell() {
+  const [userId, setUserId] = useState<string | null>(null);
+  const [items, setItems] = useState<NotificationRow[]>([]);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [updating, setUpdating] = useState(false);
+
+  const unreadCount = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
+
+  const load = useCallback(async (uid?: string) => {
+    const supabase = createClient();
+    const target = uid ?? userId;
+    if (!target) return;
+    const { data, error } = await supabase
+      .from("user_notifications")
+      .select("id,type,title,body,data,read_at,created_at")
+      .eq("user_id", target)
+      .order("created_at", { ascending: false })
+      .limit(30);
+    if (!error) setItems((data ?? []) as NotificationRow[]);
+    setLoading(false);
+  }, [userId]);
+
+  useEffect(() => {
+    let channel: ReturnType<ReturnType<typeof createClient>["channel"]> | null = null;
+    let active = true;
+    const supabase = createClient();
+
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      const uid = data.user?.id ?? null;
+      setUserId(uid);
+      if (!uid) {
+        setItems([]);
+        setLoading(false);
+        return;
+      }
+      void load(uid);
+      channel = supabase
+        .channel(`user-notifications-${uid}`)
+        .on("postgres_changes", {
+          event: "*",
+          schema: "public",
+          table: "user_notifications",
+          filter: `user_id=eq.${uid}`,
+        }, () => { void load(uid); })
+        .subscribe();
+    });
+
+    return () => {
+      active = false;
+      if (channel) void supabase.removeChannel(channel);
+    };
+  }, [load]);
+
+  async function markRead(id: string) {
+    if (!userId) return;
+    const supabase = createClient();
+    const readAt = new Date().toISOString();
+    const { error } = await supabase.from("user_notifications")
+      .update({ read_at: readAt }).eq("id", id).eq("user_id", userId);
+    if (!error) setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: readAt } : item));
+  }
+
+  async function markAllRead() {
+    if (!userId || unreadCount === 0) return;
+    setUpdating(true);
+    const readAt = new Date().toISOString();
+    const { error } = await createClient().from("user_notifications")
+      .update({ read_at: readAt }).eq("user_id", userId).is("read_at", null);
+    if (!error) setItems((current) => current.map((item) => item.read_at ? item : { ...item, read_at: readAt }));
+    setUpdating(false);
+  }
+
+  if (!userId) return null;
+
+  return (
+    <div className="notification-bell-wrap">
+      <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <Bell size={19} />
+        {unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}
+      </button>
+      {open && <>
+        <button className="notification-dismiss-layer" aria-label="Close notifications" onClick={() => setOpen(false)} />
+        <section className="notification-popover" aria-label="Notifications">
+          <header className="notification-popover-head">
+            <div><strong>Notifications</strong><small>{unreadCount ? `${unreadCount} unread` : "You're all caught up"}</small></div>
+            <div className="notification-head-actions">
+              {unreadCount > 0 && <button type="button" onClick={() => void markAllRead()} disabled={updating} aria-label="Mark all as read"><CheckCheck size={17}/></button>}
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close"><X size={17}/></button>
+            </div>
+          </header>
+          <div className="notification-list">
+            {loading ? <p className="notification-empty">Loading notifications…</p> : items.length === 0 ? <p className="notification-empty">No notifications yet. Competition updates and important account activity will appear here.</p> :
+              items.map((item) => {
+                const href = typeof item.data?.href === "string" ? item.data.href : null;
+                const content = <><span className="notification-item-top"><strong>{item.title}</strong>{!item.read_at && <i aria-label="Unread" />}</span><span className="notification-body">{item.body}</span><time>{new Date(item.created_at).toLocaleString()}</time></>;
+                return href ? <Link key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={() => { if (!item.read_at) void markRead(item.id); setOpen(false); }}>{content}</Link> :
+                  <button key={item.id} type="button" className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={() => { if (!item.read_at) void markRead(item.id); }}>{content}</button>;
+              })}
+          </div>
+          <footer className="notification-popover-foot"><span>Showing your latest 30 notifications</span></footer>
+        </section>
+      </>}
+      <style jsx global>{`
+        .notification-bell-wrap{position:relative;display:flex;align-items:center;margin-left:auto;z-index:80}
+        .notification-bell-button{position:relative;display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid rgba(103,217,255,.24);border-radius:.8rem;background:rgba(9,42,61,.92);color:#c9f3ff;cursor:pointer}
+        .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
+        .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
+        .notification-dismiss-layer{position:fixed;inset:0;z-index:80;border:0;background:transparent;cursor:default}
+        .notification-popover{position:absolute;top:calc(100% + .65rem);right:0;width:min( min(23rem, calc(100vw - 1.5rem)), 23rem);max-height:min(70vh,34rem);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(103,217,255,.25);border-radius:1rem;background:#071b2a;box-shadow:0 18px 55px rgba(0,0,0,.48);z-index:90;color:#effaff}
+        .notification-popover-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-bottom:1px solid rgba(120,190,214,.16);background:#0b2638}
+        .notification-popover-head strong{display:block;font-size:.92rem}.notification-popover-head small{display:block;margin-top:.2rem;color:#8eafbd;font-size:.68rem}
+        .notification-head-actions{display:flex;gap:.35rem}.notification-head-actions button{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(117,205,230,.18);border-radius:.6rem;background:rgba(255,255,255,.04);color:#bfeeff;cursor:pointer}
+        .notification-list{overflow:auto;padding:.45rem;display:grid;gap:.35rem}
+        .notification-item{display:grid;gap:.38rem;width:100%;padding:.75rem .8rem;text-align:left;text-decoration:none;border:1px solid transparent;border-radius:.7rem;background:rgba(255,255,255,.025);color:#eaf7fc;cursor:pointer}
+        .notification-item.is-unread{background:rgba(61,177,214,.09);border-color:rgba(103,217,255,.16)}
+        .notification-item:hover{background:rgba(61,177,214,.14)}
+        .notification-item-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.notification-item-top strong{font-size:.79rem;color:#f3fbff}
+        .notification-item-top i{width:.48rem;height:.48rem;flex:0 0 .48rem;border-radius:50%;background:#62ddff}
+        .notification-body{font-size:.74rem;line-height:1.45;color:#b5ced9;overflow-wrap:anywhere}
+        .notification-item time{font-size:.63rem;color:#789aa9}
+        .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
+        .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
+        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;right:.65rem;width:calc(100vw - 1.3rem);max-height:70vh}.notification-bell-wrap{margin-left:auto}}
+      `}</style>
+    </div>
+  );
+}
