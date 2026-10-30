@@ -26,7 +26,9 @@ async function getParticipantMatch(matchId: string) {
   }
 
   const admin = createSupabaseAdminClient();
-  const { data: match, error } = await admin
+  // Competition schema additions are pending regeneration of lib/supabase-database.ts.
+  const competitionDb = admin as any;
+  const { data: match, error } = await competitionDb
     .from("competition_matches")
     .select("id,player_one_id,player_two_id,status,challenge_path_id,starts_at,ends_at")
     .eq("id", matchId)
@@ -41,7 +43,7 @@ async function getParticipantMatch(matchId: string) {
     return { user: authData.user, match: null, admin, response: jsonError("You are not a participant in this match.", 403) };
   }
 
-  return { user: authData.user, match: match as Match, admin, response: null };
+  return { user: authData.user, match: match as unknown as Match, admin, response: null };
 }
 
 export async function GET(
@@ -120,12 +122,13 @@ export async function GET(
       [match.player_one_id]: { points: 0, correct: 0, answered: 0 },
       [match.player_two_id]: { points: 0, correct: 0, answered: 0 },
     };
+    const typedAnswers = (answers ?? []) as Array<{ user_id: string; challenge_id: string; points: number | null; is_correct: boolean }>;
     const answeredChallengeIdsByPlayer = {
-      [match.player_one_id]: (answers ?? []).filter((answer) => answer.user_id === match.player_one_id).map((answer) => answer.challenge_id),
+      [match.player_one_id]: typedAnswers.filter((answer) => answer.user_id === match.player_one_id).map((answer) => answer.challenge_id),
       [match.player_two_id]: (answers ?? []).filter((answer) => answer.user_id === match.player_two_id).map((answer) => answer.challenge_id),
     };
     const myAnsweredChallengeIds = answeredChallengeIdsByPlayer[context.user!.id as keyof typeof answeredChallengeIdsByPlayer] ?? [];
-    for (const answer of answers ?? []) {
+    for (const answer of typedAnswers) {
       const playerScore = scores[answer.user_id as keyof typeof scores];
       if (!playerScore) continue;
       playerScore.points += Number(answer.points ?? 0);
