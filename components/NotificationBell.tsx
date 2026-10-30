@@ -120,7 +120,7 @@ export default function NotificationBell() {
         </section>
       </>}
       <style jsx global>{`
-        .notification-bell-wrap{position:relative;display:flex;align-items:center;margin-left:auto;z-index:80}
+        .notification-bell-wrap{position:fixed;top:47vh;right:clamp(2.5rem,8vw,4rem);display:flex;align-items:center;margin:0;z-index:95}
         .notification-bell-button{position:relative;display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid rgba(103,217,255,.24);border-radius:.8rem;background:rgba(9,42,61,.92);color:#c9f3ff;cursor:pointer}
         .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
         .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
@@ -139,7 +139,7 @@ export default function NotificationBell() {
         .notification-item time{font-size:.63rem;color:#789aa9}
         .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
         .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
-        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap{margin-left:auto}}
+        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap{top:47vh;right:clamp(2.5rem,8vw,4rem);margin:0}}
       `}</style>
     </div>
   );
