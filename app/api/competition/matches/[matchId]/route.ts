@@ -125,7 +125,7 @@ export async function GET(
     const typedAnswers = (answers ?? []) as Array<{ user_id: string; challenge_id: string; points: number | null; is_correct: boolean }>;
     const answeredChallengeIdsByPlayer = {
       [match.player_one_id]: typedAnswers.filter((answer) => answer.user_id === match.player_one_id).map((answer) => answer.challenge_id),
-      [match.player_two_id]: (answers ?? []).filter((answer) => answer.user_id === match.player_two_id).map((answer) => answer.challenge_id),
+      [match.player_two_id]: typedAnswers.filter((answer) => answer.user_id === match.player_two_id).map((answer) => answer.challenge_id),
     };
     const myAnsweredChallengeIds = answeredChallengeIdsByPlayer[context.user!.id as keyof typeof answeredChallengeIdsByPlayer] ?? [];
     for (const answer of typedAnswers) {
