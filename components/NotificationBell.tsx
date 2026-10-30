@@ -125,7 +125,7 @@ export default function NotificationBell() {
         .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
         .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
         .notification-dismiss-layer{position:fixed;inset:0;z-index:80;border:0;background:transparent;cursor:default}
-        .notification-popover{position:absolute;top:calc(100% + .65rem);right:0;width:min( min(23rem, calc(100vw - 1.5rem)), 23rem);max-height:min(70vh,34rem);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(103,217,255,.25);border-radius:1rem;background:#071b2a;box-shadow:0 18px 55px rgba(0,0,0,.48);z-index:90;color:#effaff}
+        .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min( min( min(52rem, calc(100vw - 3rem)), 90vw), 52rem);max-height:min(78vh,42rem);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(103,217,255,.3);border-radius:1.1rem;background:#071b2a;box-shadow:0 24px 80px rgba(0,0,0,.62);z-index:100;color:#effaff}
         .notification-popover-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-bottom:1px solid rgba(120,190,214,.16);background:#0b2638}
         .notification-popover-head strong{display:block;font-size:.92rem}.notification-popover-head small{display:block;margin-top:.2rem;color:#8eafbd;font-size:.68rem}
         .notification-head-actions{display:flex;gap:.35rem}.notification-head-actions button{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(117,205,230,.18);border-radius:.6rem;background:rgba(255,255,255,.04);color:#bfeeff;cursor:pointer}
@@ -139,7 +139,7 @@ export default function NotificationBell() {
         .notification-item time{font-size:.63rem;color:#789aa9}
         .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
         .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
-        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;right:.65rem;width:calc(100vw - 1.3rem);max-height:70vh}.notification-bell-wrap{margin-left:auto}}
+        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap{margin-left:auto}}
       `}</style>
     </div>
   );
