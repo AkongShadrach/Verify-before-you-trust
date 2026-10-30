@@ -137,7 +137,7 @@ export default function CompetitionPage() {
         .competition-page .security-hub-account-summary small i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#32b879}
         .competition-page .security-hub-account-link{width:100%;min-height:45px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:inherit;font-size:.82rem;font-weight:750;text-decoration:none;text-align:left;cursor:pointer}
         .competition-page .security-hub-account-link:hover{background:rgba(18,97,141,.08);color:#12618d}
-        @media(max-width:760px){.competition-page .security-hub-account-bar{padding:0 18px}.competition-page .security-hub-account-menu{top:180px;right:18px}}
+        @media(max-width:760px){.competition-page .security-hub-account-bar{padding:0 18px}.competition-page .security-hub-account-menu{top:140px;right:18px}}
         @media(max-width:560px){.competition-page .security-hub-account-menu{top:215px;right:18px}.competition-page .security-hub-account-avatar{width:50px;height:50px}}
         .competition-page{min-height:100vh;padding:1.25rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}
         .competition-shell{width:min(100%,920px);margin:0 auto}.competition-back{display:inline-flex;gap:.45rem;align-items:center;color:#a8c3d0;text-decoration:none;font-size:.88rem;margin:.25rem 0 1.2rem}
