@@ -35,6 +35,8 @@ type CompetitionGameData = {
   challenges: CompetitionChallenge[];
   scores: Record<string, CompetitionScore>;
   answered_challenge_ids: string[];
+  answered_challenge_ids_by_player: Record<string, string[]>;
+  status: string;
   player_ids: string[];
 };
 
@@ -60,6 +62,8 @@ export default function CompetitionMatchRoomPage() {
   const [submittingAnswer, setSubmittingAnswer] = useState(false);
   const [answerFeedback, setAnswerFeedback] = useState<{ correct: boolean; points: number; explanation: string | null } | null>(null);
   const [gameLoading, setGameLoading] = useState(false);
+  const [finalResult, setFinalResult] = useState<{ scores: Record<string, CompetitionScore>; winner_id: string | null; is_draw: boolean; reason: string; challenge_count: number } | null>(null);
+  const finishAttempted = useRef(false);
   const launchAttempted = useRef(false);
 
   const load = useCallback(async (showLoading = false) => {
@@ -140,6 +144,36 @@ export default function CompetitionMatchRoomPage() {
     return () => window.clearInterval(poll);
   }, [match?.id, match?.status, loadGame]);
 
+  const allChallengeIds = gameData?.challenges.map((challenge) => challenge.id) ?? [];
+  const bothPlayersFinished = !!gameData && gameData.player_ids.every((playerId) => {
+    const completed = new Set(gameData.answered_challenge_ids_by_player?.[playerId] ?? []);
+    return allChallengeIds.length > 0 && allChallengeIds.every((challengeId) => completed.has(challengeId));
+  });
+
+  useEffect(() => {
+    if (!match || match.status !== "active" || finishAttempted.current) return;
+    if (matchSecondsLeft > 0 && !bothPlayersFinished) return;
+    finishAttempted.current = true;
+    const finalize = async () => {
+      try {
+        const response = await fetch(`/api/competition/matches/${match.id}/finish`, { method: "POST", cache: "no-store" });
+        const payload = await response.json();
+        if (response.status === 202) {
+          finishAttempted.current = false;
+          window.setTimeout(() => setNow(Date.now()), 900);
+          return;
+        }
+        if (!response.ok) throw new Error(payload.error || "The competition could not be finalized.");
+        setFinalResult(payload);
+        await load();
+      } catch (finishError) {
+        finishAttempted.current = false;
+        setError(finishError instanceof Error ? finishError.message : "The competition could not be finalized.");
+      }
+    };
+    void finalize();
+  }, [match?.id, match?.status, matchSecondsLeft, bothPlayersFinished, load]);
+
   const currentChallenge = gameData?.challenges.find((challenge) => !answeredIds.includes(challenge.id)) ?? null;
   const myScore = userId && gameData?.scores ? gameData.scores[userId] : null;
   const opponentId = match && userId ? (userId === match.player_one_id ? match.player_two_id : match.player_one_id) : null;
@@ -159,7 +193,15 @@ export default function CompetitionMatchRoomPage() {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Your answer could not be submitted.");
       setAnsweredIds((ids) => [...ids, currentChallenge.id]);
-      setGameData((previous) => previous ? { ...previous, scores: payload.scores } : previous);
+      setGameData((previous) => previous ? {
+        ...previous,
+        scores: payload.scores,
+        answered_challenge_ids: [...new Set([...previous.answered_challenge_ids, currentChallenge.id])],
+        answered_challenge_ids_by_player: {
+          ...previous.answered_challenge_ids_by_player,
+          [userId!]: [...new Set([...(previous.answered_challenge_ids_by_player?.[userId!] ?? []), currentChallenge.id])],
+        },
+      } : previous);
       setAnswerFeedback({ correct: payload.correct, points: payload.points_earned, explanation: payload.explanation ?? null });
       setSelectedChoice(null);
     } catch (submitError) {
@@ -294,12 +336,23 @@ export default function CompetitionMatchRoomPage() {
                 <button className="room-primary" onClick={() => void submitCompetitionAnswer()} disabled={selectedChoice === null || submittingAnswer}>{submittingAnswer ? "Submitting answer…" : "Lock in decision"}</button>
               </> : <div className="game-finished"><Trophy size={30}/><h3>{matchSecondsLeft > 0 ? "You've completed every challenge!" : "Competition time is up!"}</h3><p>Final scores are being synchronized. Keep this page open while the match is finalized.</p></div>}
               <p className="room-hint">Your answers are recorded independently. Both players follow the same ordered challenge path.</p>
+            </section> : match.status === "completed" ? <section className="room-panel room-live">
+              <Trophy size={34}/>
+              <span className="room-label">MATCH COMPLETE</span>
+              <h2>{finalResult?.is_draw ? "It's a draw!" : finalResult?.winner_id === userId ? "Victory! You won!" : "Competition complete"}</h2>
+              <p>{finalResult?.reason === "both_players_finished" ? "Both players completed the challenge path." : "The competition timer has expired."}</p>
+              <div className="game-scores">
+                <div><small>YOUR FINAL SCORE</small><strong>{(finalResult?.scores ?? gameData?.scores)?.[userId ?? ""]?.points ?? 0}</strong><span>{(finalResult?.scores ?? gameData?.scores)?.[userId ?? ""]?.correct ?? 0} correct answers</span></div>
+                <div><small>OPPONENT FINAL SCORE</small><strong>{(finalResult?.scores ?? gameData?.scores)?.[opponentId ?? ""]?.points ?? 0}</strong><span>{(finalResult?.scores ?? gameData?.scores)?.[opponentId ?? ""]?.correct ?? 0} correct answers</span></div>
+              </div>
+              <p className="room-hint">{finalResult?.challenge_count ?? gameData?.challenges.length ?? 0} challenges in this competition.</p>
+              <Link href="/competition/matches" className="room-primary room-result-link">Return to competitions</Link>
             </section> : <section className="room-panel">This competition is {match.status}.</section>}
           </>
         )}
       </div>
       <style jsx global>{`
-        .room-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.room-shell{width:min(100%,800px);margin:0 auto}.room-back{display:inline-flex;align-items:center;gap:.4rem;color:#a8c3d0;text-decoration:none;font-size:.82rem;margin:.3rem 0 1rem}.room-hero,.room-panel{border:1px solid rgba(99,208,238,.2);border-radius:1.1rem;background:rgba(8,29,44,.9);padding:1.1rem;margin-bottom:.9rem}.room-hero{text-align:center;background:linear-gradient(145deg,rgba(9,50,72,.96),rgba(5,26,42,.97));padding:1.5rem 1rem}.room-mark{width:3rem;height:3rem;display:grid;place-items:center;margin:0 auto .7rem;border-radius:.9rem;color:#ffd76a;background:rgba(244,190,49,.13)}.room-eyebrow,.room-label{font-size:.66rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.room-hero h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:.35rem 0;color:#f4fbff}.room-hero p{font-size:.86rem;color:#b5ced8;margin:.4rem 0 .8rem}.room-state{display:inline-block;padding:.38rem .65rem;border-radius:999px;background:rgba(83,226,174,.1);color:#84eac2;font-size:.7rem;text-transform:uppercase;font-weight:850}.room-state.countdown{color:#ffe18a;background:rgba(244,190,49,.12)}.room-panel-heading{display:flex;align-items:center;justify-content:space-between;color:#72dfff}.room-panel h2{font-size:1.15rem;color:#f3f9fc;margin:.25rem 0 .85rem}.room-players{display:grid;gap:.55rem;margin-top:.8rem}.room-player{display:flex;align-items:center;gap:.65rem;padding:.7rem;border:1px solid rgba(108,174,199,.14);border-radius:.8rem;background:rgba(255,255,255,.025)}.room-avatar{width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:.7rem;background:rgba(83,194,225,.1);color:#79dfff}.room-player>div{flex:1;min-width:0}.room-player strong{display:block;color:#f2f9fc;font-size:.84rem}.room-player small{display:block;color:#94b2bf;font-size:.68rem;margin-top:.15rem}.room-ready{font-size:.62rem;font-weight:900;color:#a9c5cf;border-radius:999px;padding:.38rem .5rem;background:rgba(255,255,255,.06)}.room-ready.yes{color:#8ef0c8;background:rgba(83,226,174,.1)}.room-hint,.room-description{font-size:.74rem;color:#9bb9c5;line-height:1.5;margin:.7rem 0 0}.room-field-label{display:block;font-size:.75rem;font-weight:800;color:#cde4ec;margin:.9rem 0 .4rem}.room-panel select{width:100%;border:1px solid rgba(117,205,230,.25);border-radius:.7rem;padding:.78rem;background:#071c2b;color:#effaff;font:inherit;font-size:.84rem}.room-primary,.room-ready-button{width:100%;border:0;border-radius:.75rem;padding:.9rem 1rem;margin-top:1rem;background:#55d7f7;color:#032333;font:inherit;font-size:.83rem;font-weight:900;cursor:pointer}.room-primary:disabled,.room-ready-button:disabled{opacity:.55;cursor:not-allowed}.room-summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem;border-radius:.75rem;background:rgba(255,255,255,.035);color:#f0f8fc}.room-summary span{color:#ffe18a;font-size:.75rem;white-space:nowrap}.room-ready-panel{text-align:center}.room-ready-copy{font-size:.8rem;color:#b5ced8;line-height:1.5}.room-ready-button{background:linear-gradient(90deg,#62e5b6,#8cf0c8);color:#03291e}.room-ready-button.is-ready{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#e8f3f7}.room-disabled-note{display:block;color:#91afbc;font-size:.7rem;margin-top:.6rem}.room-countdown{display:grid;gap:.5rem;padding:.5rem}.room-countdown span{font-size:.68rem;letter-spacing:.12em;color:#7fe9c0;font-weight:900}.room-countdown strong{font-size:clamp(2rem,9vw,3.2rem);color:#ffe18a;font-variant-numeric:tabular-nums}.room-countdown small{font-size:.73rem;color:#a8c5d0}.room-alert{padding:.8rem .9rem;border-radius:.75rem;margin:.7rem 0;font-size:.78rem;line-height:1.45}.room-alert.error{color:#ffb8b8;background:rgba(255,110,110,.08);border:1px solid rgba(255,110,110,.25)}.room-alert.success{color:#9af0c9;background:rgba(83,226,174,.08);border:1px solid rgba(83,226,174,.25)}.room-loading{text-align:center;color:#a9c5cf}.room-live{text-align:center;color:#78e5bc}.room-live h2{margin:.5rem 0}.room-live p{color:#b5ced8;font-size:.82rem;line-height:1.5}.room-live strong{font-size:.76rem;color:#ffe18a}.game-topline{display:flex;justify-content:space-between;align-items:center;gap:.7rem;text-align:left}.game-timer{display:flex;align-items:center;gap:.4rem;padding:.55rem .7rem;border-radius:.7rem;background:rgba(255,225,138,.12);color:#ffe18a;font-size:1.05rem;font-weight:900;font-variant-numeric:tabular-nums}.game-scores{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}.game-scores>div{display:grid;gap:.25rem;padding:.8rem;border-radius:.8rem;background:rgba(255,255,255,.04);text-align:left}.game-scores small,.game-progress{font-size:.63rem;letter-spacing:.08em;color:#79dfff;font-weight:900}.game-scores strong{font-size:1.65rem;color:#f5fbff}.game-scores span{font-size:.66rem;color:#a8c5d0}.game-progress{display:flex;justify-content:space-between;gap:.5rem;margin:1rem 0 .6rem}.game-question{padding:1rem;border:1px solid rgba(108,174,199,.18);border-radius:.85rem;background:rgba(255,255,255,.025);text-align:left}.game-question small{font-size:.65rem;color:#80dff7;text-transform:uppercase}.game-question h3{font-size:1.15rem;color:#f4fbff;margin:.5rem 0}.game-question p{font-size:.82rem;line-height:1.6;color:#c0d7e0;white-space:pre-wrap}.game-options{display:grid;gap:.55rem;margin-top:.8rem}.game-options button{text-align:left;padding:.85rem;border-radius:.75rem;border:1px solid rgba(117,205,230,.22);background:rgba(255,255,255,.035);color:#e9f6fb;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}.game-options button.selected{border-color:#65def8;background:rgba(85,215,247,.13)}.game-options button:disabled{opacity:.7}.game-feedback{margin-top:.8rem;padding:.8rem;border-radius:.75rem;text-align:left;font-size:.78rem}.game-feedback.correct{background:rgba(83,226,174,.1);color:#94f0c8}.game-feedback.incorrect{background:rgba(255,110,110,.1);color:#ffb8b8}.game-feedback p{margin:.4rem 0 0;line-height:1.5}.game-finished{padding:1.4rem;color:#ffe18a}.game-finished h3{color:#f5fbff}.game-finished p{font-size:.8rem;color:#b5ced8}@media(max-width:520px){.room-page{padding:.8rem .7rem 7rem}.room-panel{padding:.85rem}.room-player{gap:.45rem}.room-player strong{font-size:.78rem}.room-ready{font-size:.56rem;padding:.35rem}.room-summary{align-items:flex-start;flex-direction:column}}
+        .room-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.room-shell{width:min(100%,800px);margin:0 auto}.room-back{display:inline-flex;align-items:center;gap:.4rem;color:#a8c3d0;text-decoration:none;font-size:.82rem;margin:.3rem 0 1rem}.room-hero,.room-panel{border:1px solid rgba(99,208,238,.2);border-radius:1.1rem;background:rgba(8,29,44,.9);padding:1.1rem;margin-bottom:.9rem}.room-hero{text-align:center;background:linear-gradient(145deg,rgba(9,50,72,.96),rgba(5,26,42,.97));padding:1.5rem 1rem}.room-mark{width:3rem;height:3rem;display:grid;place-items:center;margin:0 auto .7rem;border-radius:.9rem;color:#ffd76a;background:rgba(244,190,49,.13)}.room-eyebrow,.room-label{font-size:.66rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.room-hero h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:.35rem 0;color:#f4fbff}.room-hero p{font-size:.86rem;color:#b5ced8;margin:.4rem 0 .8rem}.room-state{display:inline-block;padding:.38rem .65rem;border-radius:999px;background:rgba(83,226,174,.1);color:#84eac2;font-size:.7rem;text-transform:uppercase;font-weight:850}.room-state.countdown{color:#ffe18a;background:rgba(244,190,49,.12)}.room-panel-heading{display:flex;align-items:center;justify-content:space-between;color:#72dfff}.room-panel h2{font-size:1.15rem;color:#f3f9fc;margin:.25rem 0 .85rem}.room-players{display:grid;gap:.55rem;margin-top:.8rem}.room-player{display:flex;align-items:center;gap:.65rem;padding:.7rem;border:1px solid rgba(108,174,199,.14);border-radius:.8rem;background:rgba(255,255,255,.025)}.room-avatar{width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:.7rem;background:rgba(83,194,225,.1);color:#79dfff}.room-player>div{flex:1;min-width:0}.room-player strong{display:block;color:#f2f9fc;font-size:.84rem}.room-player small{display:block;color:#94b2bf;font-size:.68rem;margin-top:.15rem}.room-ready{font-size:.62rem;font-weight:900;color:#a9c5cf;border-radius:999px;padding:.38rem .5rem;background:rgba(255,255,255,.06)}.room-ready.yes{color:#8ef0c8;background:rgba(83,226,174,.1)}.room-hint,.room-description{font-size:.74rem;color:#9bb9c5;line-height:1.5;margin:.7rem 0 0}.room-field-label{display:block;font-size:.75rem;font-weight:800;color:#cde4ec;margin:.9rem 0 .4rem}.room-panel select{width:100%;border:1px solid rgba(117,205,230,.25);border-radius:.7rem;padding:.78rem;background:#071c2b;color:#effaff;font:inherit;font-size:.84rem}.room-primary,.room-ready-button{width:100%;border:0;border-radius:.75rem;padding:.9rem 1rem;margin-top:1rem;background:#55d7f7;color:#032333;font:inherit;font-size:.83rem;font-weight:900;cursor:pointer}.room-primary:disabled,.room-ready-button:disabled{opacity:.55;cursor:not-allowed}.room-summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem;border-radius:.75rem;background:rgba(255,255,255,.035);color:#f0f8fc}.room-summary span{color:#ffe18a;font-size:.75rem;white-space:nowrap}.room-ready-panel{text-align:center}.room-ready-copy{font-size:.8rem;color:#b5ced8;line-height:1.5}.room-ready-button{background:linear-gradient(90deg,#62e5b6,#8cf0c8);color:#03291e}.room-ready-button.is-ready{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#e8f3f7}.room-disabled-note{display:block;color:#91afbc;font-size:.7rem;margin-top:.6rem}.room-countdown{display:grid;gap:.5rem;padding:.5rem}.room-countdown span{font-size:.68rem;letter-spacing:.12em;color:#7fe9c0;font-weight:900}.room-countdown strong{font-size:clamp(2rem,9vw,3.2rem);color:#ffe18a;font-variant-numeric:tabular-nums}.room-countdown small{font-size:.73rem;color:#a8c5d0}.room-alert{padding:.8rem .9rem;border-radius:.75rem;margin:.7rem 0;font-size:.78rem;line-height:1.45}.room-alert.error{color:#ffb8b8;background:rgba(255,110,110,.08);border:1px solid rgba(255,110,110,.25)}.room-alert.success{color:#9af0c9;background:rgba(83,226,174,.08);border:1px solid rgba(83,226,174,.25)}.room-loading{text-align:center;color:#a9c5cf}.room-live{text-align:center;color:#78e5bc}.room-live h2{margin:.5rem 0}.room-live p{color:#b5ced8;font-size:.82rem;line-height:1.5}.room-live strong{font-size:.76rem;color:#ffe18a}.game-topline{display:flex;justify-content:space-between;align-items:center;gap:.7rem;text-align:left}.game-timer{display:flex;align-items:center;gap:.4rem;padding:.55rem .7rem;border-radius:.7rem;background:rgba(255,225,138,.12);color:#ffe18a;font-size:1.05rem;font-weight:900;font-variant-numeric:tabular-nums}.game-scores{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}.game-scores>div{display:grid;gap:.25rem;padding:.8rem;border-radius:.8rem;background:rgba(255,255,255,.04);text-align:left}.game-scores small,.game-progress{font-size:.63rem;letter-spacing:.08em;color:#79dfff;font-weight:900}.game-scores strong{font-size:1.65rem;color:#f5fbff}.game-scores span{font-size:.66rem;color:#a8c5d0}.game-progress{display:flex;justify-content:space-between;gap:.5rem;margin:1rem 0 .6rem}.game-question{padding:1rem;border:1px solid rgba(108,174,199,.18);border-radius:.85rem;background:rgba(255,255,255,.025);text-align:left}.game-question small{font-size:.65rem;color:#80dff7;text-transform:uppercase}.game-question h3{font-size:1.15rem;color:#f4fbff;margin:.5rem 0}.game-question p{font-size:.82rem;line-height:1.6;color:#c0d7e0;white-space:pre-wrap}.game-options{display:grid;gap:.55rem;margin-top:.8rem}.game-options button{text-align:left;padding:.85rem;border-radius:.75rem;border:1px solid rgba(117,205,230,.22);background:rgba(255,255,255,.035);color:#e9f6fb;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}.game-options button.selected{border-color:#65def8;background:rgba(85,215,247,.13)}.game-options button:disabled{opacity:.7}.game-feedback{margin-top:.8rem;padding:.8rem;border-radius:.75rem;text-align:left;font-size:.78rem}.game-feedback.correct{background:rgba(83,226,174,.1);color:#94f0c8}.game-feedback.incorrect{background:rgba(255,110,110,.1);color:#ffb8b8}.game-feedback p{margin:.4rem 0 0;line-height:1.5}.game-finished{padding:1.4rem;color:#ffe18a}.game-finished h3{color:#f5fbff}.game-finished p{font-size:.8rem;color:#b5ced8}.room-result-link{display:block;text-decoration:none;text-align:center;margin-top:1rem}@media(max-width:520px){.room-page{padding:.8rem .7rem 7rem}.room-panel{padding:.85rem}.room-player{gap:.45rem}.room-player strong{font-size:.78rem}.room-ready{font-size:.56rem;padding:.35rem}.room-summary{align-items:flex-start;flex-direction:column}}
       `}</style>
     </main>
   );
