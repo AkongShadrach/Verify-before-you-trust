@@ -138,7 +138,7 @@ export default function CompetitionPage() {
         .competition-page .security-hub-account-link{width:100%;min-height:45px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:inherit;font-size:.82rem;font-weight:750;text-decoration:none;text-align:left;cursor:pointer}
         .competition-page .security-hub-account-link:hover{background:rgba(18,97,141,.08);color:#12618d}
         @media(max-width:760px){.competition-page .security-hub-account-bar{padding:0 18px}.competition-page .security-hub-account-menu{top:100px;right:18px}}
-        @media(max-width:560px){.competition-page .security-hub-account-menu{top:150px;right:18px}.competition-page .security-hub-account-avatar{width:50px;height:50px}}
+        @media(max-width:560px){.competition-page .security-hub-account-menu{top:175px;right:18px}.competition-page .security-hub-account-avatar{width:50px;height:50px}}
         .competition-page{min-height:100vh;padding:1.25rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}
         .competition-shell{width:min(100%,920px);margin:0 auto}.competition-back{display:inline-flex;gap:.45rem;align-items:center;color:#a8c3d0;text-decoration:none;font-size:.88rem;margin:.25rem 0 1.2rem}
         .competition-hero{position:relative;overflow:hidden;text-align:center;padding:1.6rem 1.1rem 1.5rem;border:1px solid rgba(99,208,238,.22);border-radius:1.25rem;background:linear-gradient(145deg,rgba(9,50,72,.95),rgba(5,26,42,.96));box-shadow:0 22px 60px rgba(0,0,0,.22)}
