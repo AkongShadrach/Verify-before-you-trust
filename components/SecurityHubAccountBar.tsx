@@ -16,6 +16,7 @@ export default function SecurityHubAccountBar() {
   const [user, setUser] = useState<ProfileUser | null>(null);
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -100,6 +101,7 @@ export default function SecurityHubAccountBar() {
 
   return (
     <div ref={rootRef} className="security-hub-account-bar">
+      <style jsx global>{`.security-hub-account-trigger{position:relative}.security-hub-account-notification-badge{position:absolute;top:-5px;right:27px;z-index:5;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border:2px solid #fff;border-radius:999px;background:#ef4058;color:#fff;font-size:10px;font-weight:900;line-height:1;box-shadow:0 2px 7px rgba(0,0,0,.22)}`}</style>
       <div className="security-hub-account-menu">
         <button
           type="button"
@@ -116,6 +118,7 @@ export default function SecurityHubAccountBar() {
               initial
             )}
           </span>
+          {unreadNotifications > 0 && <span className="security-hub-account-notification-badge">{unreadNotifications > 99 ? "99+" : unreadNotifications}</span>}
           <ChevronDown
             size={17}
             className={open ? "security-hub-account-chevron open" : "security-hub-account-chevron"}
@@ -152,8 +155,7 @@ export default function SecurityHubAccountBar() {
             </Link>
 
             <div className="security-hub-account-link security-hub-account-notifications" role="none">
-              <NotificationBell placement="menu" />
-              <span>Notifications</span>
+              <NotificationBell placement="menu" menuVisible={open} onUnreadCount={setUnreadNotifications} />
             </div>
 
             <button
