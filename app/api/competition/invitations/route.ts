@@ -39,13 +39,16 @@ async function notify(
 }
 
 export async function POST(request: Request) {
+  let stage = "initialization";
   try {
+    stage = "authentication";
     const user = await getUser();
     if (!user) return fail("Please sign in to manage competition invitations.", 401);
 
     const payload = await request.json().catch(() => null);
     if (!payload || typeof payload.action !== "string") return fail("Invalid invitation request.", 400);
 
+    stage = "admin-client";
     const admin = createSupabaseAdminClient();
     const db = admin as any;
 
@@ -53,10 +56,12 @@ export async function POST(request: Request) {
       const inviteeId = typeof payload.invitee_id === "string" ? payload.invitee_id : "";
       if (!inviteeId || inviteeId === user.id) return fail("Choose another player to invite.", 400);
 
+      stage = "validate-invitee";
       const { data: invitee, error: inviteeError } = await db.auth.admin.getUserById(inviteeId);
       if (inviteeError || !invitee?.user) return fail("That player could not be found.", 404);
 
       // Only a genuinely pending invitation or an unfinished match should block a new challenge.
+      stage = "check-pending-invitations";
       const { data: outgoingPending, error: outgoingError } = await db
         .from("competition_invitations").select("id")
         .eq("inviter_id", user.id).eq("invitee_id", inviteeId).eq("status", "pending").limit(1);
@@ -69,16 +74,22 @@ export async function POST(request: Request) {
         return fail("There is already a pending invitation between you and this player.", 409);
       }
 
-      const { data: unfinishedMatches, error: matchLookupError } = await db
+      stage = "check-existing-match";
+      const { data: unfinishedAsOrganiser, error: organiserMatchError } = await db
         .from("competition_matches").select("id,status")
-        .in("status", ["preparing", "countdown", "active"])
-        .or(`and(player_one_id.eq.${user.id},player_two_id.eq.${inviteeId}),and(player_one_id.eq.${inviteeId},player_two_id.eq.${user.id})`)
-        .limit(1);
-      if (matchLookupError) throw new Error(`Unfinished match lookup failed: ${matchLookupError.message}`);
-      if (unfinishedMatches?.length) {
+        .eq("player_one_id", user.id).eq("player_two_id", inviteeId)
+        .in("status", ["preparing", "countdown", "active"]).limit(1);
+      if (organiserMatchError) throw new Error(`Outgoing match lookup failed: ${organiserMatchError.message}`);
+      const { data: unfinishedAsInvitee, error: inviteeMatchError } = await db
+        .from("competition_matches").select("id,status")
+        .eq("player_one_id", inviteeId).eq("player_two_id", user.id)
+        .in("status", ["preparing", "countdown", "active"]).limit(1);
+      if (inviteeMatchError) throw new Error(`Incoming match lookup failed: ${inviteeMatchError.message}`);
+      if (unfinishedAsOrganiser?.length || unfinishedAsInvitee?.length) {
         return fail("You already have an unfinished competition with this player. Complete or cancel it before sending another invitation.", 409);
       }
 
+      stage = "insert-invitation";
       const { data: invitation, error: insertError } = await db
         .from("competition_invitations")
         .insert({ inviter_id: user.id, invitee_id: inviteeId })
@@ -86,6 +97,7 @@ export async function POST(request: Request) {
         .single();
       if (insertError) throw new Error(insertError.message);
 
+      stage = "notify-invitee";
       await notify(
         admin, inviteeId, "competition_invitation_received",
         "New competition invitation",
@@ -96,6 +108,7 @@ export async function POST(request: Request) {
     }
 
     if (payload.action === "respond") {
+      stage = "respond-to-invitation";
       const invitationId = typeof payload.invitation_id === "string" ? payload.invitation_id : "";
       const status = payload.status;
       if (!invitationId || (status !== "accepted" && status !== "declined")) {
@@ -129,7 +142,7 @@ export async function POST(request: Request) {
 
     return fail("Unsupported invitation action.", 400);
   } catch (error) {
-    console.error("Competition invitation action failed:", error instanceof Error ? error.message : error);
-    return fail("Unable to process the invitation. Please try again.", 500);
+    console.error("Competition invitation action failed:", { stage, message: error instanceof Error ? error.message : String(error) });
+    return fail(`Unable to process the invitation (${stage}). Please try again.`, 500);
   }
 }
