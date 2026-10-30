@@ -1,0 +1,210 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useParams } from "next/navigation";
+import { ArrowLeft, CheckCircle2, Clock3, ShieldCheck, Trophy, UserRound, Zap } from "lucide-react";
+import { createClient } from "@/lib/browser-client";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
+
+type MatchRow = {
+  id: string;
+  invitation_id: string;
+  player_one_id: string;
+  player_two_id: string;
+  starts_at: string;
+  ends_at: string;
+  status: "preparing" | "countdown" | "active" | "completed" | "cancelled";
+  challenge_path_id: string | null;
+  duration_seconds: number | null;
+  player_one_ready: boolean;
+  player_two_ready: boolean;
+  countdown_started_at: string | null;
+  launched_at: string | null;
+};
+type PathRow = { id: string; title: string; description: string; active: boolean };
+
+const durations = [5, 10, 15, 20, 30, 45, 60];
+
+export default function CompetitionMatchRoomPage() {
+  const params = useParams<{ id: string }>();
+  const matchId = params.id;
+  const [userId, setUserId] = useState<string | null>(null);
+  const [match, setMatch] = useState<MatchRow | null>(null);
+  const [paths, setPaths] = useState<PathRow[]>([]);
+  const [selectedPath, setSelectedPath] = useState("");
+  const [duration, setDuration] = useState(15);
+  const [opponentName, setOpponentName] = useState("Your opponent");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [now, setNow] = useState(Date.now());
+  const launchAttempted = useRef(false);
+
+  const load = useCallback(async (showLoading = false) => {
+    if (showLoading) setLoading(true);
+    const supabase = createClient();
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) {
+      setUserId(null);
+      setError("Sign in to enter this competition room.");
+      setLoading(false);
+      return;
+    }
+    setUserId(auth.user.id);
+    const [{ data: row, error: matchError }, { data: pathRows, error: pathError }] = await Promise.all([
+      supabase.from("competition_matches").select("id,invitation_id,player_one_id,player_two_id,starts_at,ends_at,status,challenge_path_id,duration_seconds,player_one_ready,player_two_ready,countdown_started_at,launched_at").eq("id", matchId).maybeSingle(),
+      supabase.from("competition_challenge_paths").select("id,title,description,active").eq("active", true).order("sort_order", { ascending: true }),
+    ]);
+    if (matchError || !row) {
+      setError("This competition room is unavailable. It may not be ready yet, or the competition update has not been applied.");
+      setMatch(null);
+      setLoading(false);
+      return;
+    }
+    if (pathError) setError("Challenge paths could not be loaded. Refresh the page to try again.");
+    else setPaths((pathRows ?? []) as PathRow[]);
+    const next = row as MatchRow;
+    setMatch(next);
+    if (next.challenge_path_id) setSelectedPath(next.challenge_path_id);
+    if (next.duration_seconds) setDuration(next.duration_seconds / 60);
+    const otherId = next.player_one_id === auth.user.id ? next.player_two_id : next.player_one_id;
+    const { data: profile } = await supabase.from("profiles").select("display_name,username").eq("id", otherId).maybeSingle();
+    setOpponentName(profile?.display_name?.trim() || (profile?.username ? `@${profile.username}` : "Your opponent"));
+    setError("");
+    setLoading(false);
+  }, [matchId]);
+
+  useEffect(() => { void load(true); }, [load]);
+
+  useEffect(() => {
+    const supabase = createClient();
+    const channel = supabase.channel(`competition-match-${matchId}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "competition_matches", filter: `id=eq.${matchId}` }, () => { void load(); })
+      .subscribe();
+    // Polling is a deliberate fallback if Realtime is not enabled for this table.
+    const poll = window.setInterval(() => { void load(); }, 2500);
+    return () => { window.clearInterval(poll); void supabase.removeChannel(channel); };
+  }, [matchId, load]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const isOrganiser = !!match && userId === match.player_one_id;
+  const isPlayerOne = !!match && userId === match.player_one_id;
+  const myReady = !!match && (isPlayerOne ? match.player_one_ready : match.player_two_ready);
+  const otherReady = !!match && (isPlayerOne ? match.player_two_ready : match.player_one_ready);
+  const countdownRemaining = useMemo(() => {
+    if (!match?.countdown_started_at || match.status !== "countdown") return null;
+    return Math.max(0, 5 - Math.floor((now - new Date(match.countdown_started_at).getTime()) / 1000));
+  }, [match?.countdown_started_at, match?.status, now]);
+
+  useEffect(() => {
+    if (!match || match.status !== "countdown" || !match.countdown_started_at || countdownRemaining !== 0 || launchAttempted.current) return;
+    launchAttempted.current = true;
+    const launch = async () => {
+      const { error: launchError } = await createClient().rpc("launch_competition_match", { p_match_id: match.id });
+      if (launchError) {
+        launchAttempted.current = false;
+        setError("The start confirmation is taking longer than expected. Checking the room again…");
+        await load();
+      } else {
+        setNotice("Both players confirmed. Your competition has started!");
+        await load();
+      }
+    };
+    void launch();
+  }, [match, countdownRemaining, load]);
+
+  async function configure() {
+    if (!match || !selectedPath) return;
+    setSaving(true); setError(""); setNotice("");
+    const { error: rpcError } = await createClient().rpc("configure_competition_match", {
+      p_match_id: match.id, p_challenge_path_id: selectedPath, p_duration_seconds: duration * 60,
+    });
+    if (rpcError) setError(rpcError.message || "We couldn't save the competition settings.");
+    else { setNotice("Competition settings saved. Both players must confirm readiness again."); await load(); }
+    setSaving(false);
+  }
+
+  async function setReady(value: boolean) {
+    if (!match) return;
+    setSaving(true); setError(""); setNotice("");
+    const { error: rpcError } = await createClient().rpc("set_competition_player_ready", { p_match_id: match.id, p_ready: value });
+    if (rpcError) setError(rpcError.message || "Your readiness could not be updated.");
+    else { setNotice(value ? "You're ready. Waiting for your opponent…" : "You're no longer ready. The countdown has been stopped."); await load(); }
+    setSaving(false);
+  }
+
+  const selected = paths.find(p => p.id === match?.challenge_path_id);
+  const countdownText = countdownRemaining === 0 ? "Launching…" : countdownRemaining !== null ? `Starting in ${countdownRemaining}` : "";
+
+  return (
+    <main className="room-page">
+      <SecurityCommandNav active="competition" />
+      <div className="room-shell">
+        <Link href="/competition/matches" className="room-back"><ArrowLeft size={16}/> My Competitions</Link>
+        <header className="room-hero">
+          <div className="room-mark"><Trophy size={25}/></div>
+          <span className="room-eyebrow">HEAD-TO-HEAD MATCH ROOM</span>
+          <h1>Prepare to compete</h1>
+          <p>Choose the challenge, confirm your readiness, and start together.</p>
+          <span className={`room-state ${match?.status || ""}`}>{match?.status === "preparing" ? "Preparation" : match?.status === "countdown" ? "Ready check complete" : match?.status === "active" ? "Competition live" : match?.status || "Loading room"}</span>
+        </header>
+
+        {error && <div className="room-alert error" role="alert">{error}</div>}
+        {notice && <div className="room-alert success" role="status">{notice}</div>}
+        {loading && !match ? <div className="room-panel room-loading">Loading your competition room…</div> : !match ? <div className="room-panel">This room could not be opened. <Link href="/competition/invitations">Return to invitations</Link>.</div> : (
+          <>
+            <section className="room-panel">
+              <div className="room-panel-heading"><div><span className="room-label">THE MATCH</span><h2>Both players. One start.</h2></div><ShieldCheck size={22}/></div>
+              <div className="room-players">
+                <div className="room-player"><span className="room-avatar"><UserRound size={20}/></span><div><strong>You</strong><small>{isPlayerOne ? "Competition organiser" : "Challenger"}</small></div><span className={`room-ready ${myReady ? "yes" : ""}`}>{myReady ? "READY" : "NOT READY"}</span></div>
+                <div className="room-player"><span className="room-avatar"><UserRound size={20}/></span><div><strong>{opponentName}</strong><small>{isPlayerOne ? "Invited player" : "Competition organiser"}</small></div><span className={`room-ready ${otherReady ? "yes" : ""}`}>{otherReady ? "READY" : "WAITING"}</span></div>
+              </div>
+              <p className="room-hint">{otherReady ? "Your opponent is ready." : "Your opponent will see your confirmation as soon as it is received."}</p>
+            </section>
+
+            <section className="room-panel">
+              <div className="room-panel-heading"><div><span className="room-label">CHALLENGE SETTINGS</span><h2>Set the competition</h2></div><Zap size={21}/></div>
+              {isOrganiser && match.status === "preparing" ? <>
+                <label className="room-field-label" htmlFor="challenge-path">Challenge path</label>
+                <select id="challenge-path" value={selectedPath} onChange={e => setSelectedPath(e.target.value)}>
+                  <option value="">Choose a challenge path</option>
+                  {paths.map(path => <option key={path.id} value={path.id}>{path.title}</option>)}
+                </select>
+                {paths.find(p => p.id === selectedPath)?.description && <p className="room-description">{paths.find(p => p.id === selectedPath)?.description}</p>}
+                <label className="room-field-label" htmlFor="match-duration">Competition duration</label>
+                <select id="match-duration" value={duration} onChange={e => setDuration(Number(e.target.value))}>
+                  {durations.map(minutes => <option key={minutes} value={minutes}>{minutes} minutes</option>)}
+                </select>
+                <button className="room-primary" onClick={() => void configure()} disabled={saving || !selectedPath}>{saving ? "Saving…" : match.challenge_path_id ? "Update competition settings" : "Save competition settings"}</button>
+                <p className="room-hint">Only the organiser can change these settings. Any change resets both players’ Ready confirmations.</p>
+              </> : <>
+                <div className="room-summary"><strong>{selected?.title || "Challenge path not selected yet"}</strong><span>{match.duration_seconds ? `${match.duration_seconds / 60} minutes` : "Duration pending"}</span></div>
+                <p className="room-hint">{isOrganiser ? "Settings are locked once the countdown begins." : "The organiser selects the challenge path and duration. You can review them here."}</p>
+              </>}
+            </section>
+
+            {match.status === "preparing" || match.status === "countdown" ? <section className="room-panel room-ready-panel">
+              {match.status === "countdown" ? <div className="room-countdown"><span> BOTH PLAYERS ARE READY </span><strong>{countdownText}</strong><small>Stay on this page. The start is confirmed by the competition server.</small></div> : <>
+                <div className="room-panel-heading"><div><span className="room-label">FINAL CHECK</span><h2>Are you ready?</h2></div><CheckCircle2 size={22}/></div>
+                <p className="room-ready-copy">The competition will only begin after both players independently tap Ready.</p>
+                <button className={`room-ready-button ${myReady ? "is-ready" : ""}`} onClick={() => void setReady(!myReady)} disabled={saving || !match.challenge_path_id || !match.duration_seconds}>
+                  {saving ? "Updating…" : myReady ? "I'm not ready" : "READY — LET'S COMPETE"}
+                </button>
+                {(!match.challenge_path_id || !match.duration_seconds) && <small className="room-disabled-note">Waiting for the organiser to configure this competition.</small>}
+              </>}
+            </section> : match.status === "active" ? <section className="room-panel room-live"><Trophy size={27}/><h2>Competition started!</h2><p>Your {selected?.title || "selected challenge"} is now live for {match.duration_seconds ? match.duration_seconds / 60 : "the configured"} minutes.</p><strong>Ends {new Date(match.ends_at).toLocaleString()}</strong><p className="room-hint">Keep this room open to follow the match status. The game-play connection to the selected path will be completed in the next integration step.</p></section> : <section className="room-panel">This competition is {match.status}.</section>}
+          </>
+        )}
+      </div>
+      <style jsx global>{`
+        .room-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.room-shell{width:min(100%,800px);margin:0 auto}.room-back{display:inline-flex;align-items:center;gap:.4rem;color:#a8c3d0;text-decoration:none;font-size:.82rem;margin:.3rem 0 1rem}.room-hero,.room-panel{border:1px solid rgba(99,208,238,.2);border-radius:1.1rem;background:rgba(8,29,44,.9);padding:1.1rem;margin-bottom:.9rem}.room-hero{text-align:center;background:linear-gradient(145deg,rgba(9,50,72,.96),rgba(5,26,42,.97));padding:1.5rem 1rem}.room-mark{width:3rem;height:3rem;display:grid;place-items:center;margin:0 auto .7rem;border-radius:.9rem;color:#ffd76a;background:rgba(244,190,49,.13)}.room-eyebrow,.room-label{font-size:.66rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.room-hero h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:.35rem 0;color:#f4fbff}.room-hero p{font-size:.86rem;color:#b5ced8;margin:.4rem 0 .8rem}.room-state{display:inline-block;padding:.38rem .65rem;border-radius:999px;background:rgba(83,226,174,.1);color:#84eac2;font-size:.7rem;text-transform:uppercase;font-weight:850}.room-state.countdown{color:#ffe18a;background:rgba(244,190,49,.12)}.room-panel-heading{display:flex;align-items:center;justify-content:space-between;color:#72dfff}.room-panel h2{font-size:1.15rem;color:#f3f9fc;margin:.25rem 0 .85rem}.room-players{display:grid;gap:.55rem;margin-top:.8rem}.room-player{display:flex;align-items:center;gap:.65rem;padding:.7rem;border:1px solid rgba(108,174,199,.14);border-radius:.8rem;background:rgba(255,255,255,.025)}.room-avatar{width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:.7rem;background:rgba(83,194,225,.1);color:#79dfff}.room-player>div{flex:1;min-width:0}.room-player strong{display:block;color:#f2f9fc;font-size:.84rem}.room-player small{display:block;color:#94b2bf;font-size:.68rem;margin-top:.15rem}.room-ready{font-size:.62rem;font-weight:900;color:#a9c5cf;border-radius:999px;padding:.38rem .5rem;background:rgba(255,255,255,.06)}.room-ready.yes{color:#8ef0c8;background:rgba(83,226,174,.1)}.room-hint,.room-description{font-size:.74rem;color:#9bb9c5;line-height:1.5;margin:.7rem 0 0}.room-field-label{display:block;font-size:.75rem;font-weight:800;color:#cde4ec;margin:.9rem 0 .4rem}.room-panel select{width:100%;border:1px solid rgba(117,205,230,.25);border-radius:.7rem;padding:.78rem;background:#071c2b;color:#effaff;font:inherit;font-size:.84rem}.room-primary,.room-ready-button{width:100%;border:0;border-radius:.75rem;padding:.9rem 1rem;margin-top:1rem;background:#55d7f7;color:#032333;font:inherit;font-size:.83rem;font-weight:900;cursor:pointer}.room-primary:disabled,.room-ready-button:disabled{opacity:.55;cursor:not-allowed}.room-summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem;border-radius:.75rem;background:rgba(255,255,255,.035);color:#f0f8fc}.room-summary span{color:#ffe18a;font-size:.75rem;white-space:nowrap}.room-ready-panel{text-align:center}.room-ready-copy{font-size:.8rem;color:#b5ced8;line-height:1.5}.room-ready-button{background:linear-gradient(90deg,#62e5b6,#8cf0c8);color:#03291e}.room-ready-button.is-ready{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#e8f3f7}.room-disabled-note{display:block;color:#91afbc;font-size:.7rem;margin-top:.6rem}.room-countdown{display:grid;gap:.5rem;padding:.5rem}.room-countdown span{font-size:.68rem;letter-spacing:.12em;color:#7fe9c0;font-weight:900}.room-countdown strong{font-size:clamp(2rem,9vw,3.2rem);color:#ffe18a;font-variant-numeric:tabular-nums}.room-countdown small{font-size:.73rem;color:#a8c5d0}.room-alert{padding:.8rem .9rem;border-radius:.75rem;margin:.7rem 0;font-size:.78rem;line-height:1.45}.room-alert.error{color:#ffb8b8;background:rgba(255,110,110,.08);border:1px solid rgba(255,110,110,.25)}.room-alert.success{color:#9af0c9;background:rgba(83,226,174,.08);border:1px solid rgba(83,226,174,.25)}.room-loading{text-align:center;color:#a9c5cf}.room-live{text-align:center;color:#78e5bc}.room-live h2{margin:.5rem 0}.room-live p{color:#b5ced8;font-size:.82rem;line-height:1.5}.room-live strong{font-size:.76rem;color:#ffe18a}@media(max-width:520px){.room-page{padding:.8rem .7rem 7rem}.room-panel{padding:.85rem}.room-player{gap:.45rem}.room-player strong{font-size:.78rem}.room-ready{font-size:.56rem;padding:.35rem}.room-summary{align-items:flex-start;flex-direction:column}}
+      `}</style>
+    </main>
+  );
+}
