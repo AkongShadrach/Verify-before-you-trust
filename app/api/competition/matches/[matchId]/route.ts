@@ -54,6 +54,10 @@ export async function GET(
     if (context.response || !context.match || !context.admin) return context.response!;
 
     const { match, admin } = context;
+    // These tables are introduced by competition migrations and are not yet
+    // represented in the checked-in generated Database type. Keep the escape
+    // hatch local to these two queries until types are regenerated after migration.
+    const competitionDb = admin as any;
     const now = Date.now();
     if (match.status !== "active" && match.status !== "completed") {
       return jsonError("This competition is not currently active.", 409);
@@ -63,7 +67,7 @@ export async function GET(
     }
     if (!match.challenge_path_id) return jsonError("This match has no challenge path configured.", 409);
 
-    const { data: pathMissions, error: pathError } = await admin
+    const { data: pathMissions, error: pathError } = await competitionDb
       .from("competition_challenge_path_missions")
       .select("mission_id,sort_order")
       .eq("path_id", match.challenge_path_id)
@@ -105,7 +109,7 @@ export async function GET(
 
     if (!challengeList.length) return jsonError("No active challenges are available in this path.", 409);
 
-    const { data: answers, error: answersError } = await admin
+    const { data: answers, error: answersError } = await competitionDb
       .from("competition_challenge_attempts")
       .select("user_id,challenge_id,points,is_correct")
       .eq("match_id", match.id);
