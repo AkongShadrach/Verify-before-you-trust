@@ -68,6 +68,34 @@ export default function SecurityHubAccountBar() {
   }, []);
 
   useEffect(() => {
+    const supabase = createClient();
+    let active = true;
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+
+    async function loadUnread() {
+      const { data: { user: authUser } } = await supabase.auth.getUser();
+      if (!active || !authUser) return;
+      const { count, error } = await supabase
+        .from("user_notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", authUser.id)
+        .is("read_at", null);
+      if (active && !error) setUnreadNotifications(count ?? 0);
+      if (!channel) {
+        channel = supabase.channel(`account-notification-badge-${authUser.id}`)
+          .on("postgres_changes", { event: "*", schema: "public", table: "user_notifications", filter: `user_id=eq.${authUser.id}` }, () => { void loadUnread(); })
+          .subscribe();
+      }
+    }
+
+    void loadUnread();
+    return () => {
+      active = false;
+      if (channel) void supabase.removeChannel(channel);
+    };
+  }, []);
+
+  useEffect(() => {
     function handlePointerDown(event: MouseEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     }
