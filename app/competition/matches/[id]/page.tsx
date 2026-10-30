@@ -150,6 +150,13 @@ export default function CompetitionMatchRoomPage() {
     return allChallengeIds.length > 0 && allChallengeIds.every((challengeId) => completed.has(challengeId));
   });
 
+  const currentChallenge = gameData?.challenges.find((challenge) => !answeredIds.includes(challenge.id)) ?? null;
+  const myScore = userId && gameData?.scores ? gameData.scores[userId] : null;
+  const opponentId = match && userId ? (userId === match.player_one_id ? match.player_two_id : match.player_one_id) : null;
+  const opponentScore = opponentId && gameData?.scores ? gameData.scores[opponentId] : null;
+  const matchSecondsLeft = match ? Math.max(0, Math.ceil((new Date(match.ends_at).getTime() - now) / 1000)) : 0;
+  const formatTime = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
+
   useEffect(() => {
     if (!match || match.status !== "active" || finishAttempted.current) return;
     if (matchSecondsLeft > 0 && !bothPlayersFinished) return;
@@ -173,13 +180,6 @@ export default function CompetitionMatchRoomPage() {
     };
     void finalize();
   }, [match?.id, match?.status, matchSecondsLeft, bothPlayersFinished, load]);
-
-  const currentChallenge = gameData?.challenges.find((challenge) => !answeredIds.includes(challenge.id)) ?? null;
-  const myScore = userId && gameData?.scores ? gameData.scores[userId] : null;
-  const opponentId = match && userId ? (userId === match.player_one_id ? match.player_two_id : match.player_one_id) : null;
-  const opponentScore = opponentId && gameData?.scores ? gameData.scores[opponentId] : null;
-  const matchSecondsLeft = match ? Math.max(0, Math.ceil((new Date(match.ends_at).getTime() - now) / 1000)) : 0;
-  const formatTime = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
 
   async function submitCompetitionAnswer() {
     if (!match || !currentChallenge || selectedChoice === null || submittingAnswer) return;
