@@ -38,7 +38,7 @@ export async function POST(
     const admin = createSupabaseAdminClient();
     // Competition-specific tables are added by pending migrations; generated Database types predate them.
     const competitionDb = admin as any;
-    const { data: matchData, error: matchError } = await admin
+    const { data: matchData, error: matchError } = await competitionDb
       .from("competition_matches")
       .select("id,player_one_id,player_two_id,status,challenge_path_id,starts_at,ends_at")
       .eq("id", matchId)
@@ -47,7 +47,7 @@ export async function POST(
     if (matchError) throw new Error(matchError.message);
     if (!matchData) return jsonError("Competition match not found.", 404);
 
-    const match = matchData as Match;
+    const match = matchData as unknown as Match;
     const userId = authData.user.id;
     if (match.player_one_id !== userId && match.player_two_id !== userId) {
       return jsonError("You are not a participant in this match.", 403);
