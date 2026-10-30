@@ -18,6 +18,8 @@ type Match = {
   my_xp_earned: number;
   opponent_xp_earned: number;
   completed_at: string | null;
+  competition_my_points?: number | null;
+  competition_opponent_points?: number | null;
 };
 
 function playerName(m: Match) {
@@ -53,7 +55,31 @@ export default function CompetitionMatchesPage() {
       setError("Your competitions could not be loaded. Please try again.");
       setMatches([]);
     } else {
-      setMatches((data ?? []) as Match[]);
+      const rows = (data ?? []) as Match[];
+      const completedRows = rows.filter((match) => match.status === "completed");
+      const scoreResults = await Promise.all(completedRows.map(async (match) => {
+        const { data: scoreRows, error: scoreError } = await supabase.rpc(
+          "get_competition_match_scores",
+          { p_match_id: match.match_id },
+        );
+        if (scoreError || !scoreRows) return { matchId: match.match_id, scores: null };
+        const mine = scoreRows.find((score) => score.user_id === auth.user!.id);
+        const opponent = scoreRows.find((score) => score.user_id === match.opponent_id);
+        return {
+          matchId: match.match_id,
+          scores: {
+            mine: Number(mine?.total_points ?? 0),
+            opponent: Number(opponent?.total_points ?? 0),
+          },
+        };
+      }));
+      const scoresByMatch = new Map(scoreResults.map((result) => [result.matchId, result.scores]));
+      setMatches(rows.map((match) => {
+        const scores = scoresByMatch.get(match.match_id);
+        return scores
+          ? { ...match, competition_my_points: scores.mine, competition_opponent_points: scores.opponent }
+          : match;
+      }));
     }
     setLoading(false);
   }, []);
@@ -91,10 +117,11 @@ export default function CompetitionMatchesPage() {
           </article>;
         })}</section>}
         {!loading && completed.length > 0 && <section className="matches-section"><p className="matches-label">COMPLETED</p>{completed.map(m => {
-          const mine = Number(m.my_xp_earned || 0), theirs = Number(m.opponent_xp_earned || 0);
+          const mine = Number(m.competition_my_points ?? m.my_xp_earned ?? 0);
+          const theirs = Number(m.competition_opponent_points ?? m.opponent_xp_earned ?? 0);
           return <article className="matches-card completed" key={m.match_id}><div className="matches-card-top"><div className="matches-opponent"><div className="matches-avatar"><Trophy size={17}/></div><div><strong>{playerName(m)}</strong><small>Ended {new Date(m.completed_at || m.ends_at).toLocaleDateString()}</small></div></div><span className="matches-status completed">Completed</span></div><div className="matches-final"><span>You: <strong>{mine.toLocaleString()} XP</strong></span><span>Opponent: <strong>{theirs.toLocaleString()} XP</strong></span><b>{mine === theirs ? "Draw" : mine > theirs ? "You won" : "Opponent won"}</b></div></article>;
         })}</section>}
-        <div className="matches-foot">Competition XP is calculated from the change in each player's existing total XP since the match began. Your regular XP and level progression are not altered by this feature.</div>
+        <div className="matches-foot">Final competition scores are calculated from each player's answers in this match. Competition points are separate from regular XP and do not change your level progression.</div>
       </div>
       <style jsx global>{`
         .matches-page{min-height:100vh;padding:1rem 1rem 7rem;background:radial-gradient(ellipse at 50% -10%,rgba(28,158,197,.18),transparent 38rem),#06131f;color:#edf7fb}.matches-shell{width:min(100%,850px);margin:0 auto}.matches-back{display:inline-flex;align-items:center;gap:.45rem;margin:.25rem 0 1.1rem;color:#a8c3d0;text-decoration:none;font-size:.88rem}.matches-hero{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(99,208,238,.22);border-radius:1.2rem;background:linear-gradient(145deg,rgba(9,50,72,.95),rgba(5,26,42,.96))}.matches-mark{display:grid;place-items:center;width:3.2rem;height:3.2rem;margin:0 auto .8rem;border-radius:1rem;color:#ffd76a;background:rgba(244,190,49,.13);border:1px solid rgba(244,190,49,.36)}.matches-hero>p,.matches-label{font-size:.68rem;letter-spacing:.13em;font-weight:850;color:#67d9ff}.matches-hero>p{margin:0 0 .45rem}.matches-hero h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:0}.matches-title{color:#f4fbff!important;text-shadow:none!important;-webkit-text-fill-color:#f4fbff!important}.matches-hero>span{display:block;color:#b5ced8;font-size:.88rem;margin:.7rem auto 0;max-width:34rem}.matches-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin:1rem 0}.matches-toolbar>div{display:flex;gap:.7rem;align-items:center;font-size:.8rem}.matches-toolbar strong{color:#7de7bd}.matches-toolbar span{color:#9bb8c4}.matches-toolbar button{display:flex;align-items:center;gap:.4rem;border:1px solid rgba(105,207,237,.25);border-radius:.7rem;padding:.55rem .7rem;background:rgba(65,172,207,.08);color:#cdeaf4;font:inherit;font-size:.78rem}.matches-section{margin-top:1rem}.matches-label{margin:.2rem 0 .6rem}.matches-card{padding:1rem;margin:.55rem 0;border:1px solid rgba(111,191,217,.18);border-radius:1rem;background:rgba(8,29,44,.88)}.matches-card-top,.matches-opponent,.matches-score,.matches-final{display:flex;align-items:center;justify-content:space-between;gap:.7rem}.matches-opponent{justify-content:flex-start;min-width:0}.matches-avatar{display:grid;place-items:center;flex:0 0 2.3rem;width:2.3rem;height:2.3rem;border-radius:.7rem;color:#79dfff;background:rgba(83,194,225,.1);border:1px solid rgba(83,194,225,.18)}.matches-opponent>div:last-child{min-width:0}.matches-opponent strong{display:block;font-size:.86rem;overflow-wrap:anywhere}.matches-opponent small{display:block;color:#91afbc;font-size:.7rem;margin-top:.2rem}.matches-room-link{display:inline-flex;margin-top:.8rem;padding:.6rem .75rem;border-radius:.65rem;background:rgba(85,215,247,.12);border:1px solid rgba(85,215,247,.25);color:#8fe7ff;text-decoration:none;font-size:.74rem;font-weight:850}.matches-status{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .55rem;border-radius:999px;font-size:.68rem;white-space:nowrap}.matches-status.active{color:#81eac1;background:rgba(83,226,174,.09)}.matches-status.completed{color:#c5d6de;background:rgba(255,255,255,.07)}.matches-score{margin:1.2rem 0 .8rem}.matches-score>div{display:grid;gap:.25rem}.matches-score small{font-size:.62rem;letter-spacing:.06em;color:#91afbc}.matches-score strong{font-size:1.65rem;color:#f5d66f}.matches-opponent-score{text-align:right}.matches-vs{font-size:.68rem;font-weight:900;color:#7396a5}.matches-bar{height:.5rem;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}.matches-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#55d7f7,#61e4b4)}.matches-leader{font-size:.76rem;color:#b4cbd4;margin:.65rem 0 0}.matches-final{flex-wrap:wrap;margin-top:1rem;font-size:.76rem;color:#a9c5cf}.matches-final strong{color:#f5d66f}.matches-final b{color:#80e9bf}.matches-empty{display:grid;justify-items:center;gap:.65rem;text-align:center;padding:2.2rem 1rem;color:#9ab7c3;border:1px solid rgba(111,191,217,.18);border-radius:1rem;background:rgba(8,29,44,.7)}.matches-empty strong{color:#f1f9fc}.matches-empty span{font-size:.82rem;line-height:1.5;max-width:28rem}.matches-empty a{color:#68d9ff;font-weight:850;font-size:.82rem}.matches-alert,.matches-foot{padding:.85rem 1rem;margin-top:1rem;border-radius:.8rem;border:1px solid rgba(111,191,217,.18);background:rgba(8,29,44,.75);color:#a9c5cf;font-size:.78rem;line-height:1.5}.matches-foot{color:#86a7b5}@media(max-width:520px){.matches-page{padding:.8rem .7rem 7rem}.matches-card{padding:.8rem}.matches-card-top{align-items:flex-start;flex-direction:column}.matches-score strong{font-size:1.4rem}.matches-final{align-items:flex-start;flex-direction:column}}
