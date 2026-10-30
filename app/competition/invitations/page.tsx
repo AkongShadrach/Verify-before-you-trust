@@ -100,11 +100,13 @@ export default function CompetitionInvitationsPage() {
       setBusyId(null);
       return;
     }
-    const { error: sendError } = await createClient().from("competition_invitations").insert({
-      inviter_id: userId,
-      invitee_id: player.user_id,
+    const response = await fetch("/api/competition/invitations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "send", invitee_id: player.user_id }),
     });
-    if (sendError) setError("The invitation could not be sent. Please try again.");
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) setError(result.error || "The invitation could not be sent. Please try again.");
     else {
       setMessage(`Competition invitation sent to ${nameOf(player)}.`);
       await loadInvitations();
@@ -116,13 +118,13 @@ export default function CompetitionInvitationsPage() {
     setBusyId(invitation.id);
     setError("");
     setMessage("");
-    const { error: updateError } = await createClient()
-      .from("competition_invitations")
-      .update({ status, responded_at: new Date().toISOString() })
-      .eq("id", invitation.id)
-      .eq("invitee_id", userId)
-      .eq("status", "pending");
-    if (updateError) setError("We couldn't update that invitation. Please refresh and try again.");
+    const response = await fetch("/api/competition/invitations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "respond", invitation_id: invitation.id, status }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) setError(result.error || "We couldn't update that invitation. Please refresh and try again.");
     else {
       setMessage(status === "accepted"
         ? "Invitation accepted. Your competition preparation room is ready."
