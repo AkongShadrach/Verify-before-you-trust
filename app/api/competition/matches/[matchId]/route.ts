@@ -104,7 +104,7 @@ export async function GET(
 
     const { data: answers, error: answersError } = await admin
       .from("competition_challenge_attempts")
-      .select("user_id,points,is_correct")
+      .select("user_id,challenge_id,points,is_correct")
       .eq("match_id", match.id);
 
     if (answersError) throw new Error(answersError.message);
@@ -113,6 +113,9 @@ export async function GET(
       [match.player_one_id]: { points: 0, correct: 0, answered: 0 },
       [match.player_two_id]: { points: 0, correct: 0, answered: 0 },
     };
+    const myAnsweredChallengeIds = (answers ?? [])
+      .filter((answer) => answer.user_id === context.user?.id)
+      .map((answer) => answer.challenge_id);
     for (const answer of answers ?? []) {
       const playerScore = scores[answer.user_id as keyof typeof scores];
       if (!playerScore) continue;
@@ -125,6 +128,7 @@ export async function GET(
       match: { id: match.id, ends_at: match.ends_at, server_time: new Date().toISOString() },
       challenges: challengeList,
       scores,
+      answered_challenge_ids: myAnsweredChallengeIds,
       player_ids: [match.player_one_id, match.player_two_id],
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
