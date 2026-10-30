@@ -1,0 +1,134 @@
+import { NextResponse } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { createSupabaseAdminClient } from "@/lib/supabase-admin";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const jsonError = (message: string, status: number) =>
+  NextResponse.json({ error: message }, { status });
+
+type Match = {
+  id: string;
+  player_one_id: string;
+  player_two_id: string;
+  status: string;
+  challenge_path_id: string | null;
+  starts_at: string;
+  ends_at: string;
+};
+
+async function getParticipantMatch(matchId: string) {
+  const authClient = await createSupabaseServerClient();
+  const { data: authData, error: authError } = await authClient.auth.getUser();
+  if (authError || !authData.user) {
+    return { user: null, match: null, admin: null, response: jsonError("You must be signed in to access this match.", 401) };
+  }
+
+  const admin = createSupabaseAdminClient();
+  const { data: match, error } = await admin
+    .from("competition_matches")
+    .select("id,player_one_id,player_two_id,status,challenge_path_id,starts_at,ends_at")
+    .eq("id", matchId)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!match) {
+    return { user: authData.user, match: null, admin, response: jsonError("Competition match not found.", 404) };
+  }
+
+  if (match.player_one_id !== authData.user.id && match.player_two_id !== authData.user.id) {
+    return { user: authData.user, match: null, admin, response: jsonError("You are not a participant in this match.", 403) };
+  }
+
+  return { user: authData.user, match: match as Match, admin, response: null };
+}
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ matchId: string }> },
+) {
+  try {
+    const { matchId } = await params;
+    const context = await getParticipantMatch(matchId);
+    if (context.response || !context.match || !context.admin) return context.response!;
+
+    const { match, admin } = context;
+    const now = Date.now();
+    if (match.status !== "active" || now < new Date(match.starts_at).getTime() || now >= new Date(match.ends_at).getTime()) {
+      return jsonError("This competition is not currently active.", 409);
+    }
+    if (!match.challenge_path_id) return jsonError("This match has no challenge path configured.", 409);
+
+    const { data: pathMissions, error: pathError } = await admin
+      .from("competition_challenge_path_missions")
+      .select("mission_id,sort_order")
+      .eq("path_id", match.challenge_path_id)
+      .order("sort_order", { ascending: true });
+
+    if (pathError) throw new Error(pathError.message);
+    if (!pathMissions?.length) return jsonError("The selected challenge path has no active missions.", 409);
+
+    const challengeList: Array<Record<string, unknown>> = [];
+    for (const pathMission of pathMissions) {
+      const { data: mission, error: missionError } = await admin
+        .from("challenge_missions")
+        .select("id,title,mission_number")
+        .eq("id", pathMission.mission_id)
+        .eq("active", true)
+        .maybeSingle();
+
+      if (missionError) throw new Error(missionError.message);
+      if (!mission) continue;
+
+      const { data: challenges, error: challengeError } = await admin
+        .from("challenge_definitions")
+        .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
+        .eq("mission_id", mission.id)
+        .eq("active", true)
+        .order("mission_order", { ascending: true });
+
+      if (challengeError) throw new Error(challengeError.message);
+      for (const challenge of challenges ?? []) {
+        challengeList.push({
+          ...challenge,
+          mission_id: mission.id,
+          mission_title: mission.title,
+          mission_number: mission.mission_number,
+          path_order: pathMission.sort_order,
+        });
+      }
+    }
+
+    if (!challengeList.length) return jsonError("No active challenges are available in this path.", 409);
+
+    const { data: answers, error: answersError } = await admin
+      .from("competition_challenge_attempts")
+      .select("user_id,points,is_correct")
+      .eq("match_id", match.id);
+
+    if (answersError) throw new Error(answersError.message);
+
+    const scores = {
+      [match.player_one_id]: { points: 0, correct: 0, answered: 0 },
+      [match.player_two_id]: { points: 0, correct: 0, answered: 0 },
+    };
+    for (const answer of answers ?? []) {
+      const playerScore = scores[answer.user_id as keyof typeof scores];
+      if (!playerScore) continue;
+      playerScore.points += Number(answer.points ?? 0);
+      playerScore.correct += answer.is_correct ? 1 : 0;
+      playerScore.answered += 1;
+    }
+
+    return NextResponse.json({
+      match: { id: match.id, ends_at: match.ends_at, server_time: new Date().toISOString() },
+      challenges: challengeList,
+      scores,
+      player_ids: [match.player_one_id, match.player_two_id],
+    }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("Competition challenge list failed:", error);
+    return jsonError("Unable to load the competition challenges.", 500);
+  }
+}
