@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Search, Users, ShieldCheck, Send, RefreshCw } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
+import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type CommunityResult = { community_id: string; name: string; description: string; community_type: string; community_code: string; member_count: number; competition_requests_enabled: boolean };
 type Introduction = { request_id: string; community_id: string; community_name: string; requester_user_id: string; requester_name: string; requester_username: string | null; requester_community_id: string | null; requester_community_name: string | null; message: string; status: string; created_at: string; received: boolean };
