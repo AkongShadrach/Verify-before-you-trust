@@ -69,9 +69,14 @@ export default function CompetitionMatchRoomPage() {
     setMatch(next);
     if (next.challenge_path_id) setSelectedPath(next.challenge_path_id);
     if (next.duration_seconds) setDuration(next.duration_seconds / 60);
-    const otherId = next.player_one_id === auth.user.id ? next.player_two_id : next.player_one_id;
-    const { data: profile } = await supabase.from("profiles").select("display_name,username").eq("id", otherId).maybeSingle();
-    setOpponentName(profile?.display_name?.trim() || (profile?.username ? `@${profile.username}` : "Your opponent"));
+    // Use the participant-scoped RPC for the opponent's public display fields.
+    // Direct profile reads are intentionally restricted to each user's own profile by RLS.
+    const { data: myMatches } = await supabase.rpc("get_my_competition_matches");
+    const currentMatch = (myMatches ?? []).find((item: { match_id: string }) => item.match_id === matchId);
+    setOpponentName(
+      currentMatch?.opponent_display_name?.trim() ||
+      (currentMatch?.opponent_username ? `@${currentMatch.opponent_username}` : "Your opponent")
+    );
     setError("");
     setLoading(false);
   }, [matchId]);
