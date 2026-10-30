@@ -234,10 +234,14 @@ export default function CompetitionMatchRoomPage() {
     if (!match || match.status !== "countdown" || !match.countdown_started_at || countdownRemaining !== 0 || launchAttempted.current) return;
     launchAttempted.current = true;
     const launch = async () => {
-      const { error: launchError } = await createClient().rpc("launch_competition_match", { p_match_id: match.id });
-      if (launchError) {
+      const response = await fetch(`/api/competition/matches/${match.id}/notifications`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "launch" }),
+      });
+      const payload = await response.json();
+      if (!response.ok) {
         launchAttempted.current = false;
-        setError("The start confirmation is taking longer than expected. Checking the room again…");
+        setError(payload.error || "The start confirmation is taking longer than expected. Checking the room again…");
         await load();
       } else {
         setNotice("Both players confirmed. Your competition has started!");
@@ -261,8 +265,12 @@ export default function CompetitionMatchRoomPage() {
   async function setReady(value: boolean) {
     if (!match) return;
     setSaving(true); setError(""); setNotice("");
-    const { error: rpcError } = await createClient().rpc("set_competition_player_ready", { p_match_id: match.id, p_ready: value });
-    if (rpcError) setError(rpcError.message || "Your readiness could not be updated.");
+    const response = await fetch(`/api/competition/matches/${match.id}/notifications`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "ready", ready: value }),
+    });
+    const payload = await response.json();
+    if (!response.ok) setError(payload.error || "Your readiness could not be updated.");
     else { setNotice(value ? "You're ready. Waiting for your opponent…" : "You're no longer ready. The countdown has been stopped."); await load(); }
     setSaving(false);
   }
