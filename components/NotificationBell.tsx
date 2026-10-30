@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { Bell, CheckCheck, X } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 
@@ -15,7 +16,7 @@ type NotificationRow = {
   created_at: string;
 };
 
-export default function NotificationBell({ placement = "floating" }: { placement?: "floating" | "menu" }) {
+export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [items, setItems] = useState<NotificationRow[]>([]);
   const [open, setOpen] = useState(false);
@@ -23,6 +24,7 @@ export default function NotificationBell({ placement = "floating" }: { placement
   const [updating, setUpdating] = useState(false);
 
   const unreadCount = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
+  useEffect(() => { onUnreadCount?.(unreadCount); }, [unreadCount, onUnreadCount]);
 
   const load = useCallback(async (uid?: string) => {
     const supabase = createClient();
@@ -93,11 +95,8 @@ export default function NotificationBell({ placement = "floating" }: { placement
 
   return (
     <div className={`notification-bell-wrap ${placement === "menu" ? "notification-bell-inline" : ""}`}>
-      <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        <Bell size={19} />
-        {unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}
-      </button>
-      {open && <>
+      {placement === "menu" ? (menuVisible && <button className="notification-menu-trigger" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}><span className="notification-menu-icon"><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</span><span>Notifications</span></button>) : <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</button>}
+      {open && typeof document !== "undefined" && createPortal(<>
         <button className="notification-dismiss-layer" aria-label="Close notifications" onClick={() => setOpen(false)} />
         <section className="notification-popover" aria-label="Notifications">
           <header className="notification-popover-head">
@@ -118,8 +117,8 @@ export default function NotificationBell({ placement = "floating" }: { placement
           </div>
           <footer className="notification-popover-foot"><span>Showing your latest 30 notifications</span></footer>
         </section>
-      </>}
-      <style jsx global>{`        .security-hub-account-notifications{display:flex;align-items:center;gap:.8rem;cursor:default}
+      </>, document.body)}
+      <style jsx global>{`        .notification-menu-trigger{display:flex;align-items:center;gap:.8rem;width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:inherit;cursor:pointer}.notification-menu-icon{position:relative;display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(103,217,255,.24);border-radius:.55rem;background:rgba(9,42,61,.92);color:#c9f3ff;flex:0 0 2rem}.notification-menu-trigger:hover{color:#a17000}.security-hub-account-notifications{display:flex;align-items:center;cursor:pointer}
         .security-hub-account-notifications .notification-bell-button{width:2rem;height:2rem;border-radius:.55rem;background:rgba(9,42,61,.92)}
         .security-hub-account-notifications .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(52rem,calc(100vw - 2rem));max-height:min(78vh,42rem)}
 
@@ -129,7 +128,7 @@ export default function NotificationBell({ placement = "floating" }: { placement
         .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
         .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
         .notification-dismiss-layer{position:fixed;inset:0;z-index:80;border:0;background:transparent;cursor:default}
-        .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min( min( min(52rem, calc(100vw - 3rem)), 90vw), 52rem);max-height:min(78vh,42rem);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(103,217,255,.3);border-radius:1.1rem;background:#071b2a;box-shadow:0 24px 80px rgba(0,0,0,.62);z-index:100;color:#effaff}
+        .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(52rem,calc(100vw - 2rem));max-height:min(78vh,42rem);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(103,217,255,.3);border-radius:1.1rem;background:#071b2a;box-shadow:0 24px 80px rgba(0,0,0,.62);z-index:100;color:#effaff}
         .notification-popover-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-bottom:1px solid rgba(120,190,214,.16);background:#0b2638}
         .notification-popover-head strong{display:block;font-size:.92rem}.notification-popover-head small{display:block;margin-top:.2rem;color:#8eafbd;font-size:.68rem}
         .notification-head-actions{display:flex;gap:.35rem}.notification-head-actions button{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(117,205,230,.18);border-radius:.6rem;background:rgba(255,255,255,.04);color:#bfeeff;cursor:pointer}
