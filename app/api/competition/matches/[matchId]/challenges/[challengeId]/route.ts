@@ -111,7 +111,7 @@ export async function POST(
       throw new Error("Unable to record this competition answer.");
     }
 
-    const { data: answerRows, error: scoresError } = await admin
+    const { data: answerRows, error: scoresError } = await competitionDb
       .from("competition_challenge_attempts")
       .select("user_id,points,is_correct")
       .eq("match_id", match.id);
@@ -122,7 +122,8 @@ export async function POST(
       [match.player_one_id]: { points: 0, correct: 0, answered: 0 },
       [match.player_two_id]: { points: 0, correct: 0, answered: 0 },
     };
-    for (const row of answerRows ?? []) {
+    const typedAnswerRows = (answerRows ?? []) as Array<{ user_id: string; points: number | null; is_correct: boolean }>;
+    for (const row of typedAnswerRows) {
       const playerScore = scores[row.user_id as keyof typeof scores];
       if (!playerScore) continue;
       playerScore.points += Number(row.points ?? 0);
