@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
+import NotificationBell from "@/components/NotificationBell";
 import { createClient } from "@/lib/browser-client";
 
 type ProfileUser = {
@@ -149,6 +150,11 @@ export default function SecurityHubAccountBar() {
               <Settings size={19} />
               <span>Settings</span>
             </Link>
+
+            <div className="security-hub-account-link security-hub-account-notifications" role="none">
+              <NotificationBell placement="menu" />
+              <span>Notifications</span>
+            </div>
 
             <button
               type="button"
