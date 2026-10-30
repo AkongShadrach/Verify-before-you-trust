@@ -59,7 +59,8 @@ export async function POST(
       .eq("path_id", match.challenge_path_id);
 
     if (pathError) throw new Error(pathError.message);
-    const missionIds = (pathRows ?? []).map((row) => row.mission_id);
+    const typedPathRows = (pathRows ?? []) as Array<{ mission_id: string }>;
+    const missionIds = typedPathRows.map((row) => row.mission_id);
     if (!missionIds.length) return jsonError("The selected path contains no missions.", 409);
 
     const { data: challengeRows, error: challengeError } = await admin
@@ -79,8 +80,9 @@ export async function POST(
 
     if (answersError) throw new Error(answersError.message);
 
+    const typedAnswers = (answers ?? []) as Array<{ user_id: string; challenge_id: string; points: number | null; is_correct: boolean }>;
     const allAnswered = (playerId: string) => {
-      const completed = new Set((answers ?? []).filter((row) => row.user_id === playerId).map((row) => row.challenge_id));
+      const completed = new Set(typedAnswers.filter((row) => row.user_id === playerId).map((row) => row.challenge_id));
       return challengeIds.every((id) => completed.has(id));
     };
     const bothFinished = allAnswered(match.player_one_id) && allAnswered(match.player_two_id);
@@ -114,7 +116,7 @@ export async function POST(
       [match.player_one_id]: { points: 0, correct: 0, answered: 0 },
       [match.player_two_id]: { points: 0, correct: 0, answered: 0 },
     };
-    for (const row of answers ?? []) {
+    for (const row of typedAnswers) {
       const score = scores[row.user_id as keyof typeof scores];
       if (!score) continue;
       score.points += Number(row.points ?? 0);
