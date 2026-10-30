@@ -31,6 +31,26 @@ set title = excluded.title,
     description = excluded.description,
     sort_order = excluded.sort_order;
 
+-- Keep the competition catalogue synchronized with campaign/mission availability.
+-- Inactive campaigns remain in the catalogue but cannot be selected; stale or
+-- deactivated missions are removed from their paths before the active set is seeded.
+update public.competition_challenge_paths p
+set active = c.active,
+    title = c.title,
+    description = coalesce(c.description, 'Complete the missions in this fixed challenge path.'),
+    sort_order = c.sort_order
+from public.challenge_campaigns c
+where c.id = p.campaign_id;
+
+delete from public.competition_challenge_path_missions pm
+using public.competition_challenge_paths p,
+      public.challenge_campaigns c,
+      public.challenge_missions m
+where pm.path_id = p.id
+  and p.campaign_id = c.id
+  and pm.mission_id = m.id
+  and (not c.active or not m.active or m.campaign_id <> p.campaign_id);
+
 insert into public.competition_challenge_path_missions (path_id, mission_id, sort_order)
 select p.id, m.id, row_number() over (partition by p.id order by m.sort_order, m.mission_number, m.id)::integer
 from public.competition_challenge_paths p
