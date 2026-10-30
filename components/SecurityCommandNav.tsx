@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Brain, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
+import NotificationBell from "@/components/NotificationBell";
 
 type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions" | "competition";
 
@@ -24,6 +25,7 @@ export default function SecurityCommandNav({ active }: { active: ActiveView }) {
             <span>{label}</span>
           </Link>
         ))}
+        <NotificationBell />
       </div>
     </nav>
   );
