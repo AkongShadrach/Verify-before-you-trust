@@ -63,8 +63,14 @@ export default function CompetitionMatchesPage() {
           { p_match_id: match.match_id },
         );
         if (scoreError || !scoreRows) return { matchId: match.match_id, scores: null };
-        const mine = scoreRows.find((score) => score.user_id === auth.user!.id);
-        const opponent = scoreRows.find((score) => score.user_id === match.opponent_id);
+        const typedScoreRows = scoreRows as Array<{
+          user_id: string;
+          total_points: number | null;
+          correct_answers: number | null;
+          answered_challenges: number | null;
+        }>;
+        const mine = typedScoreRows.find((score) => score.user_id === auth.user!.id);
+        const opponent = typedScoreRows.find((score) => score.user_id === match.opponent_id);
         return {
           matchId: match.match_id,
           scores: {
