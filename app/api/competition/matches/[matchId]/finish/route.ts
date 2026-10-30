@@ -30,6 +30,8 @@ export async function POST(
 
     const { matchId } = await params;
     const admin = createSupabaseAdminClient();
+    // Competition-specific tables are added by pending migrations; generated Database types predate them.
+    const competitionDb = admin as any;
     const { data: matchData, error: matchError } = await admin
       .from("competition_matches")
       .select("id,player_one_id,player_two_id,status,challenge_path_id,starts_at,ends_at,completed_at")
@@ -51,7 +53,7 @@ export async function POST(
 
     if (!match.challenge_path_id) return jsonError("This match has no challenge path.", 409);
 
-    const { data: pathRows, error: pathError } = await admin
+    const { data: pathRows, error: pathError } = await competitionDb
       .from("competition_challenge_path_missions")
       .select("mission_id")
       .eq("path_id", match.challenge_path_id);
@@ -70,7 +72,7 @@ export async function POST(
     const challengeIds = (challengeRows ?? []).map((row) => row.id);
     if (!challengeIds.length) return jsonError("The selected path contains no active challenges.", 409);
 
-    const { data: answers, error: answersError } = await admin
+    const { data: answers, error: answersError } = await competitionDb
       .from("competition_challenge_attempts")
       .select("user_id,challenge_id,points,is_correct")
       .eq("match_id", match.id);
