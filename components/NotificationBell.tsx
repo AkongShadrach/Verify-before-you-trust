@@ -15,7 +15,7 @@ type NotificationRow = {
   created_at: string;
 };
 
-export default function NotificationBell() {
+export default function NotificationBell({ placement = "floating" }: { placement?: "floating" | "menu" }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [items, setItems] = useState<NotificationRow[]>([]);
   const [open, setOpen] = useState(false);
@@ -92,7 +92,7 @@ export default function NotificationBell() {
   if (!userId) return null;
 
   return (
-    <div className="notification-bell-wrap">
+    <div className={`notification-bell-wrap ${placement === "menu" ? "notification-bell-inline" : ""}`}>
       <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <Bell size={19} />
         {unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}
@@ -119,8 +119,12 @@ export default function NotificationBell() {
           <footer className="notification-popover-foot"><span>Showing your latest 30 notifications</span></footer>
         </section>
       </>}
-      <style jsx global>{`
+      <style jsx global>{`        .security-hub-account-notifications{display:flex;align-items:center;gap:.8rem;cursor:default}
+        .security-hub-account-notifications .notification-bell-button{width:2rem;height:2rem;border-radius:.55rem;background:rgba(9,42,61,.92)}
+        .security-hub-account-notifications .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(52rem,calc(100vw - 2rem));max-height:min(78vh,42rem)}
+
         .notification-bell-wrap{position:fixed;top:200px;right:clamp(2.5rem,8vw,4rem);display:flex;align-items:center;margin:0;z-index:95}
+        .notification-bell-wrap.notification-bell-inline{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:110}
         .notification-bell-button{position:relative;display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid rgba(103,217,255,.24);border-radius:.8rem;background:rgba(9,42,61,.92);color:#c9f3ff;cursor:pointer}
         .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
         .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
@@ -139,7 +143,7 @@ export default function NotificationBell() {
         .notification-item time{font-size:.63rem;color:#789aa9}
         .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
         .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
-        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap{top:200px;right:clamp(2.5rem,8vw,4rem);margin:0}}
+        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap:not(.notification-bell-inline){top:200px;right:clamp(2.5rem,8vw,4rem);margin:0}}
       `}</style>
     </div>
   );
