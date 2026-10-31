@@ -85,6 +85,7 @@ export default function CommunityCompetitionsPage() {
     else {
       const row = Array.isArray(data) ? data[0] : data;
       setMessage(`Community created. Share this join code with members: ${row?.community_join_code ?? ""}`);
+      window.setTimeout(() => document.getElementById("community-action-alert")?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
       setName(""); setDescription("");
       await load();
     }
@@ -245,7 +246,7 @@ export default function CommunityCompetitionsPage() {
         </form>
       </section>
 
-      {message && <div className="community-alert success" role="status" aria-live="polite">{message}</div>}
+      {message && <div id="community-action-alert" className="community-alert success" role="status" aria-live="polite">{message}</div>}
       {error && (error === "Sign in to create or join a community." ? <Link id="community-action-alert" href="/login?next=%2Fcompetition%2Fcommunities" className="community-alert failure community-login-alert" role="link" aria-label="Sign in to create or join a community" style={{ display: "block", textDecoration: "none", cursor: "pointer" }}>Sign in to create or join a community. Tap here to sign in. →</Link> : <div id="community-action-alert" className="community-alert failure" role="alert" aria-live="assertive">{error}</div>)}
 
       <section className="community-card">
