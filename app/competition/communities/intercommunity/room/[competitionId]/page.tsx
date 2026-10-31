@@ -64,22 +64,21 @@ export default function InterCommunityPreparationRoom(){
  <div className="teams">{[mine,other].map((t,i)=>t&&<section className="room-panel" key={t.community_id}><h2>{i===0?"Your community":"Opposing community"}</h2><h3>{t.name}</h3><p>{t.participant_count} selected · {t.ready_count} confirmed · team size {t.ready_required||room.agreed_team_size||"—"}</p>{t.members.map(m=><div className="member" key={m.user_id}><span>{m.display_name}</span><b>{m.confirmation_status}</b></div>)}{!t.members.length&&<p>Representatives have not been selected yet.</p>}</section>)}</div>
  </>}
  </div><style jsx global>{`
-.preparation-room-page .room-hero,.preparation-room-page .room-panel{border:1px solid rgba(106,190,219,.22);border-radius:1.25rem;background:rgba(6,29,43,.82);padding:clamp(1rem,4vw,2rem);color:#edf7fb}
-.preparation-room-page .room-hero{text-align:center;padding-block:2rem}
-.preparation-room-page .room-hero h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;color:#f5fbff;margin:.8rem 0;font-weight:800}
-.preparation-room-page .room-hero>span{color:#69d8f5!important;font-size:.8rem;font-weight:900;letter-spacing:.1em}
-.preparation-room-page .room-hero p,.preparation-room-page .room-panel p{color:#bdd3dd;line-height:1.65}
-.preparation-room-page .room-hero strong{display:inline-block;padding:.35rem .7rem;border-radius:2rem;background:#173746;color:#9bf1ce;font-size:.78rem;letter-spacing:.04em}
-.preparation-room-page .room-panel h2{font-size:1.2rem;color:#f2f9fc;margin:0 0 1rem}
-.preparation-room-page .room-panel h3,.preparation-room-page .room-panel h4{color:#f4faff}
-.preparation-room-page .room-panel .sub{background:#0a2534;border:1px solid rgba(127,199,222,.22);border-radius:.9rem;padding:1rem;margin-top:1rem}
-.preparation-room-page .room-panel .member{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(127,199,222,.2)}
-.preparation-room-page .room-panel .member small{display:block;color:#b3cbd6}
-.preparation-room-page .room-panel button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;cursor:pointer;margin:.2rem .25rem .2rem 0}
-.preparation-room-page .room-panel button:disabled{opacity:.55;cursor:wait}
-.preparation-room-page .room-panel select{background:#0a2534;color:#f5fbff;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.8rem}
-.preparation-room-page .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
-@media(max-width:760px){.preparation-room-page .room-hero{padding-top:6.5rem!important}.preparation-room-page .room-hero>span{display:block}.preparation-room-page .room-panel button{max-width:100%}}
+.intercommunity-preparation-room .room-hero,.intercommunity-preparation-room .room-panel{background:rgba(6,29,43,.82);border:1px solid rgba(106,190,219,.22);border-radius:1.25rem;padding:clamp(1rem,4vw,2rem);color:#edf7fb}
+.intercommunity-preparation-room .room-hero{text-align:center}
+.intercommunity-preparation-room .room-hero h1{color:#f5fbff;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.12;margin:.7rem 0;font-weight:800}
+.intercommunity-preparation-room .room-hero>span{color:#69d8f5;font-size:.75rem;font-weight:900;letter-spacing:.12em}
+.intercommunity-preparation-room .room-hero p{color:#bdd3dd;line-height:1.65}
+.intercommunity-preparation-room .room-hero strong{display:inline-block;background:#173746;color:#9bf1ce;padding:.4rem .8rem;border-radius:2rem;font-size:.85rem}
+.intercommunity-preparation-room .room-panel h2,.intercommunity-preparation-room .room-panel h3,.intercommunity-preparation-room .room-panel h4{color:#f2f9fc;margin:.4rem 0 1rem;line-height:1.3}
+.intercommunity-preparation-room .room-panel p{color:#bdd3dd;line-height:1.65}
+.intercommunity-preparation-room .room-panel .sub{background:#0a2534;border:1px solid rgba(127,199,222,.24);border-radius:.9rem;padding:1rem;margin-top:1rem}
+.intercommunity-preparation-room .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.intercommunity-preparation-room .member{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(106,190,219,.2)}
+.intercommunity-preparation-room .member small{display:block;color:#b3cbd6}
+.intercommunity-preparation-room .room-panel button{display:inline-flex;justify-content:center;align-items:center;max-width:100%;margin:.25rem .35rem .25rem 0;padding:.8rem 1rem;background:#54d5f0;color:#062333;border:0;border-radius:.7rem;font:inherit;font-weight:900;cursor:pointer}
+.intercommunity-preparation-room .room-panel button:disabled{opacity:.55;cursor:not-allowed}
+.intercommunity-preparation-room .room-panel select{background:#0a2534;color:#f5fbff;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.7rem;max-width:100%}
 `}</style>
  </main>
 }
