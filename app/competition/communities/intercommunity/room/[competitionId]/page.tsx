@@ -17,7 +17,9 @@ export default function InterCommunityPreparationRoom(){
  const {competitionId:id}=useParams<{competitionId:string}>(),db=useMemo(()=>createClient(),[]);
  const [room,setRoom]=useState<Room|null>(null),[roster,setRoster]=useState<Roster|null>(null),[interested,setInterested]=useState<Interest[]>([]);
  const [admin,setAdmin]=useState(false),[proposal,setProposal]=useState<Proposal|null>(null),[size,setSize]=useState("5"),[interestError,setInterestError]=useState(""),[interestState,setInterestState]=useState<"unknown"|"interested"|"withdrawn">("unknown");
- const [error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now());\n const noticeRef=useRef<HTMLParagraphElement|null>(null);\n const scrollToNotice=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>noticeRef.current?.scrollIntoView({behavior:"smooth",block:"center"})))};
+ const [error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now());
+ const noticeRef=useRef<HTMLParagraphElement|null>(null);
+ const scrollToNotice=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>noticeRef.current?.scrollIntoView({behavior:"smooth",block:"center"})))};
  const load=useCallback(async()=>{
   const {data,error:e}=await db.rpc("get_intercommunity_preparation_room",{p_competition_id:id});if(e){setError(e.message);return}
   const r=data as Room;setRoom(r);setError("");const {data:a}=await db.auth.getUser();const uid=a.user?.id;if(!uid)return;const {data:myInterest,error:myInterestErr}=await db.rpc("get_my_intercommunity_interest_status",{p_competition_id:id});if(myInterestErr){setInterestError(myInterestErr.message)}else{setInterestState(myInterest==="interested"?"interested":myInterest==="withdrawn"?"withdrawn":"unknown");}
