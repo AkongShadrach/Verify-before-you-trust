@@ -132,16 +132,19 @@ export default function InterCommunityCompetitionsPage() {
     if (startDate <= new Date()) {
       setError("Choose a start time in the future.");
       setBusy(false);
+      showFeedbackAt("challenge");
       return;
     }
     if (endDate <= startDate) {
       setError("The end time must be after the start time.");
       setBusy(false);
+      showFeedbackAt("challenge");
       return;
     }
     if (endDate.getTime() - startDate.getTime() > maxDurationMs) {
       setError("A community competition cannot last longer than 30 days.");
       setBusy(false);
+      showFeedbackAt("challenge");
       return;
     }
     const { error: rpcError } = await createClient().rpc("create_intercommunity_competition", {
