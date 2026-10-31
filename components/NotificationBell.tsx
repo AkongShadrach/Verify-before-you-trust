@@ -15,6 +15,27 @@ type NotificationRow = {
   created_at: string;
 };
 
+function notificationDestination(item: NotificationRow): string | null {
+  const data = item.data ?? {};
+  const competitionId = typeof data.competition_id === "string" ? data.competition_id : null;
+  const invitationId = typeof data.invitation_id === "string" ? data.invitation_id : null;
+  const matchId = typeof data.match_id === "string" ? data.match_id : null;
+
+  if (item.type === "intercommunity_team_size_proposed" || item.type === "intercommunity_team_size_agreed") {
+    return competitionId ? `/competition/communities/intercommunity/room/${encodeURIComponent(competitionId)}#team-size-proposal` : null;
+  }
+  if (item.type === "competition_invitation_received" || item.type === "competition_invitation_accepted") {
+    return invitationId ? `/competition/invitations#invitation-${encodeURIComponent(invitationId)}` : "/competition/invitations";
+  }
+  if (item.type === "intercommunity_competition_invitation_received" || item.type === "intercommunity_competition_accepted") {
+    return competitionId ? `/competition/communities/intercommunity?competition=${encodeURIComponent(competitionId)}` : null;
+  }
+  if (matchId) return `/competition/matches/${encodeURIComponent(matchId)}`;
+
+  const href = typeof data.href === "string" ? data.href : null;
+  return href && href.startsWith("/") && !href.startsWith("//") ? href : null;
+}
+
 export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [items, setItems] = useState<NotificationRow[]>([]);
@@ -108,7 +129,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
           <div className="notification-list">
             {loading ? <p className="notification-empty">Loading notifications…</p> : items.length === 0 ? <p className="notification-empty">No notifications yet. Competition updates and important account activity will appear here.</p> :
               items.map((item) => {
-                const href = typeof item.data?.href === "string" ? item.data.href : null;
+                const href = notificationDestination(item);
                 const content = <><span className="notification-item-top"><strong>{item.title}</strong>{!item.read_at && <i aria-label="Unread" />}</span><span className="notification-body">{item.body}</span><time>{new Date(item.created_at).toLocaleString()}</time></>;
                 return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
                   event.preventDefault();
