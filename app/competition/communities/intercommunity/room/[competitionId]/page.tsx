@@ -20,7 +20,7 @@ export default function InterCommunityPreparationRoom(){
  const [error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now());
  const load=useCallback(async()=>{
   const {data,error:e}=await db.rpc("get_intercommunity_preparation_room",{p_competition_id:id});if(e){setError(e.message);return}
-  const r=data as Room;setRoom(r);setError("");const {data:a}=await db.auth.getUser();const uid=a.user?.id;if(!uid)return;
+  const r=data as Room;setRoom(r);setError("");const {data:a}=await db.auth.getUser();const uid=a.user?.id;if(!uid)return;const {data:myInterest,error:myInterestErr}=await db.rpc("get_my_intercommunity_interest_status",{p_competition_id:id});if(myInterestErr){setInterestError(myInterestErr.message)}else{setInterestState(myInterest==="interested"?"interested":myInterest==="withdrawn"?"withdrawn":"unknown");}
   const {data:m}=await db.from("competition_community_members").select("role").eq("community_id",r.my_community_id).eq("user_id",uid).maybeSingle();
   const isAdmin=m?.role==="owner"||m?.role==="admin";setAdmin(Boolean(isAdmin));
   if(isAdmin){
