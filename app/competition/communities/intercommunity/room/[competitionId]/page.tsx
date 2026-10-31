@@ -48,7 +48,7 @@ export default function InterCommunityPreparationRoom(){
  {room.my_confirmation_status==="pending"&&<section className="room-panel"><h2>You have been selected!</h2><p>Confirm whether you can represent your community.</p><button disabled={busy} onClick={()=>void action(()=>db.rpc("respond_intercommunity_player_confirmation",{p_competition_id:id,p_confirmed:true}),"Participation confirmed.")}>Confirm Participation</button> <button disabled={busy} onClick={()=>void action(()=>db.rpc("respond_intercommunity_player_confirmation",{p_competition_id:id,p_confirmed:false}),"You have marked yourself unavailable.")}>I am Unavailable</button></section>}
  {room.my_confirmation_status==="confirmed"&&<section className="room-panel"><h2>Participation confirmed</h2><p>Your place on the roster is confirmed.</p></section>}
  {room.my_confirmation_status==="unavailable"&&<section className="room-panel"><h2>Marked unavailable</h2><p>Your community admins have been notified.</p></section>}
- {!admin&&room.my_confirmation_status==="not_selected"&&<section className="room-panel"><h2>Join your community’s selection pool</h2><p>Express interest. This does not automatically select you.</p><button disabled={busy||!before} onClick={()=>void action(()=>db.rpc("register_intercommunity_interest",{p_competition_id:id}),"Your interest has been recorded.")}>I’m Interested</button> <button disabled={busy} onClick={()=>void action(()=>db.rpc("withdraw_intercommunity_interest",{p_competition_id:id}),"Your interest has been withdrawn.")}>Withdraw Interest</button></section>}
+ {!admin&&room.my_confirmation_status==="not_selected"&&<section className="room-panel"><h2>Join your community’s selection pool</h2><p>Express interest. This does not automatically select you.</p><button disabled={busy||!before} onClick={()=>void action(()=>db.rpc("register_intercommunity_interest",{p_competition_id:id}),"Your interest has been recorded.")} className="preparation-action-button">I’m Interested</button> <button disabled={busy} onClick={()=>void action(()=>db.rpc("withdraw_intercommunity_interest",{p_competition_id:id}),"Your interest has been withdrawn.")} className="preparation-action-button">Withdraw Interest</button></section>}
  {admin&&<section className="room-panel"><h2>Community admin workspace</h2><p>Agree on team size, select interested members, submit your roster and approve the final lineup.</p>
  {canPropose&&<div className="sub"><h3>Agree on team size</h3><p>Both communities must agree to the same number of representatives.</p><label>Representatives per community </label><select value={size} onChange={e=>setSize(e.target.value)}>{Array.from({length:10},(_,i)=>i+1).map(n=><option key={n}>{n}</option>)}</select> <button disabled={busy} onClick={()=>void propose()}>Send proposal</button></div>}
  {proposal&&!room.agreed_team_size&&<div className="sub"><h3>Team-size proposal received</h3><p>Opposing community proposed {proposal.team_size} representatives.</p><button disabled={busy} onClick={()=>void respond(true)}>Accept</button> <button disabled={busy} onClick={()=>void respond(false)}>Decline</button></div>}
@@ -64,21 +64,28 @@ export default function InterCommunityPreparationRoom(){
  <div className="teams">{[mine,other].map((t,i)=>t&&<section className="room-panel" key={t.community_id}><h2>{i===0?"Your community":"Opposing community"}</h2><h3>{t.name}</h3><p>{t.participant_count} selected · {t.ready_count} confirmed · team size {t.ready_required||room.agreed_team_size||"—"}</p>{t.members.map(m=><div className="member" key={m.user_id}><span>{m.display_name}</span><b>{m.confirmation_status}</b></div>)}{!t.members.length&&<p>Representatives have not been selected yet.</p>}</section>)}</div>
  </>}
  </div><style jsx global>{`
-.intercommunity-preparation-room .room-hero,.intercommunity-preparation-room .room-panel{background:rgba(6,29,43,.82);border:1px solid rgba(106,190,219,.22);border-radius:1.25rem;padding:clamp(1rem,4vw,2rem);color:#edf7fb}
-.intercommunity-preparation-room .room-hero{text-align:center}
-.intercommunity-preparation-room .room-hero h1{color:#f5fbff;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.12;margin:.7rem 0;font-weight:800}
-.intercommunity-preparation-room .room-hero>span{color:#69d8f5;font-size:.75rem;font-weight:900;letter-spacing:.12em}
-.intercommunity-preparation-room .room-hero p{color:#bdd3dd;line-height:1.65}
-.intercommunity-preparation-room .room-hero strong{display:inline-block;background:#173746;color:#9bf1ce;padding:.4rem .8rem;border-radius:2rem;font-size:.85rem}
-.intercommunity-preparation-room .room-panel h2,.intercommunity-preparation-room .room-panel h3,.intercommunity-preparation-room .room-panel h4{color:#f2f9fc;margin:.4rem 0 1rem;line-height:1.3}
-.intercommunity-preparation-room .room-panel p{color:#bdd3dd;line-height:1.65}
-.intercommunity-preparation-room .room-panel .sub{background:#0a2534;border:1px solid rgba(127,199,222,.24);border-radius:.9rem;padding:1rem;margin-top:1rem}
-.intercommunity-preparation-room .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
-.intercommunity-preparation-room .member{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(106,190,219,.2)}
-.intercommunity-preparation-room .member small{display:block;color:#b3cbd6}
-.intercommunity-preparation-room .room-panel button{display:inline-flex;justify-content:center;align-items:center;max-width:100%;margin:.25rem .35rem .25rem 0;padding:.8rem 1rem;background:#54d5f0;color:#062333;border:0;border-radius:.7rem;font:inherit;font-weight:900;cursor:pointer}
-.intercommunity-preparation-room .room-panel button:disabled{opacity:.55;cursor:not-allowed}
-.intercommunity-preparation-room .room-panel select{background:#0a2534;color:#f5fbff;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.7rem;max-width:100%}
+.preparation-room-page .room-hero,.preparation-room-page .room-panel{background:rgba(6,29,43,.82)!important;border:1px solid rgba(106,190,219,.22)!important;border-radius:1.25rem!important;padding:clamp(1rem,4vw,2rem)!important;color:#edf7fb!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important}
+.preparation-room-page .room-hero{text-align:center}
+.preparation-room-page .room-hero h1{color:#f5fbff!important;font-size:clamp(1.8rem,6vw,2.8rem)!important;line-height:1.12!important;margin:.7rem 0!important;font-weight:800!important}
+.preparation-room-page .room-hero>span{color:#69d8f5!important;font-size:.75rem!important;font-weight:900!important;letter-spacing:.12em!important}
+.preparation-room-page .room-hero p{color:#bdd3dd!important;line-height:1.65!important}
+.preparation-room-page .room-hero strong{display:inline-block;background:#173746!important;color:#9bf1ce!important;padding:.4rem .8rem!important;border-radius:2rem!important;font-size:.85rem!important}
+.preparation-room-page .room-hero div{color:#ffdc79!important}
+.preparation-room-page .room-panel h2,.preparation-room-page .room-panel h3,.preparation-room-page .room-panel h4{color:#f2f9fc!important;margin:.4rem 0 1rem!important;line-height:1.3!important}
+.preparation-room-page .room-panel p{color:#bdd3dd!important;line-height:1.65!important}
+.preparation-room-page .room-panel .sub{background:#0a2534!important;border:1px solid rgba(127,199,222,.24)!important;border-radius:.9rem!important;padding:1rem!important;margin-top:1rem!important}
+.preparation-room-page .teams{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:1rem!important}
+.preparation-room-page .teams>.room-panel{background:rgba(6,29,43,.82)!important;border:1px solid rgba(106,190,219,.22)!important;border-radius:1.25rem!important;padding:1.25rem!important}
+.preparation-room-page .member{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(106,190,219,.2)!important;color:#e8f4f8!important}
+.preparation-room-page .member b,.preparation-room-page .member span{color:#e8f4f8!important}
+.preparation-room-page .member small{display:block;color:#b3cbd6!important}
+.preparation-room-page .room-panel button{display:inline-flex;justify-content:center;align-items:center;max-width:100%;margin:.25rem .35rem .25rem 0;padding:.8rem 1rem!important;background:#54d5f0!important;color:#062333!important;border:1px solid #2c647a!important;border-radius:.7rem!important;font:inherit;font-weight:900!important;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.16)!important}
+.preparation-room-page .room-panel button:hover{background:#19536a!important;color:#eafaff!important;border-color:#55cce8!important}
+.preparation-room-page .room-panel button:disabled{opacity:.55;cursor:not-allowed}
+.preparation-room-page .room-panel select{background:#0a2534!important;color:#f5fbff!important;border:1px solid rgba(127,199,222,.28)!important;border-radius:.7rem!important;padding:.7rem!important;max-width:100%}
+.preparation-room-page .preparation-action-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;padding:1rem 1.4rem;min-height:3.5rem;border:1px solid #2c647a;border-radius:1rem;background:linear-gradient(145deg,#123e52,#0d3042);color:#8fe4f8;text-decoration:none;font-size:1rem;font-weight:900;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.16);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.preparation-room-page .preparation-action-link:hover,.preparation-room-page .preparation-action-link:focus-visible{background:linear-gradient(145deg,#19536a,#123d52);border-color:#55cce8;color:#c5f5ff;outline:2px solid rgba(85,204,232,.28);outline-offset:2px}
+@media(max-width:520px){.preparation-room-page .teams{grid-template-columns:1fr!important}}
 `}</style>
  </main>
 }
