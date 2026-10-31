@@ -1,0 +1,25 @@
+"use client";
+import {useCallback,useEffect,useState} from "react";
+import {useParams} from "next/navigation";
+import Link from "next/link";
+import {createClient} from "@/lib/browser-client";
+import SecurityCommandNav from "@/components/SecurityCommandNav";
+import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
+type Member={user_id:string;display_name:string;is_ready:boolean};
+type Team={community_id:string;name:string;members:Member[]};
+type Room={competition:{id:string;title:string;description:string;starts_at:string;ends_at:string;status:string};teams:Team[];my_community_id:string;my_ready:boolean};
+export default function InterCommunityPreparationRoom(){
+ const params=useParams<{competitionId:string}>();const id=params.competitionId;
+ const [room,setRoom]=useState<Room|null>(null);const [error,setError]=useState("");const [busy,setBusy]=useState(false);const [now,setNow]=useState(Date.now());
+ const load=useCallback(async()=>{const {data,error}=await createClient().rpc("get_intercommunity_preparation_room",{p_competition_id:id});if(error){setError(error.message);return;}setRoom(data as Room);setError("");},[id]);
+ useEffect(()=>{void load();const timer=window.setInterval(()=>setNow(Date.now()),1000);return()=>window.clearInterval(timer);},[load]);
+ async function toggleReady(){if(!room)return;setBusy(true);const {error}=await createClient().rpc("set_intercommunity_competition_ready",{p_competition_id:id,p_is_ready:!room.my_ready});if(error)setError(error.message);else await load();setBusy(false);}
+ const starts=room?new Date(room.competition.starts_at).getTime():0;const remaining=Math.max(0,starts-now);const countdown=Math.floor(remaining/86400000)+"d "+Math.floor(remaining%86400000/3600000)+"h "+Math.floor(remaining%3600000/60000)+"m "+Math.floor(remaining%60000/1000)+"s";
+ const mine=room?.teams.find(t=>t.community_id===room.my_community_id);const other=room?.teams.find(t=>t.community_id!==room.my_community_id);
+ return <main style={{minHeight:"100vh",background:"radial-gradient(ellipse at top,#0c3445,#04131d 75%)",color:"#eef8fc",padding:"1rem 1rem 4rem"}}><SecurityCommandNav active="competition"/><SecurityHubAccountBar variant="intercommunity"/><div style={{maxWidth:900,margin:"0 auto",display:"grid",gap:"1rem"}}><Link href="/competition/communities/intercommunity" style={{color:"#9bdff1",textDecoration:"none",fontWeight:800}}>← Back to inter-community competitions</Link>
+ {!room&&!error&&<p>Loading preparation room…</p>}{error&&<div role="alert" style={{background:"#51252b",padding:"1rem",borderRadius:12}}>{error}</div>}
+ {room&&<><header style={{textAlign:"center",background:"#082535",border:"1px solid #235064",borderRadius:20,padding:"clamp(1rem,4vw,2rem)"}}><span style={{color:"#67d8f2",fontWeight:900,letterSpacing:".12em"}}>TEAM COMPETITION PREPARATION</span><h1>{room.competition.title}</h1><p>{room.competition.description||"Prepare with your community team before the competition begins."}</p><strong>{room.competition.status==="active"?"COMPETITION LIVE":remaining>0?"STARTS IN":"START TIME REACHED"}</strong><div style={{fontSize:"clamp(1.8rem,7vw,3rem)",fontWeight:900,color:"#ffdc79",margin:"1rem"}}>{countdown}</div><p>{new Date(room.competition.starts_at).toLocaleString()} – {new Date(room.competition.ends_at).toLocaleString()}</p></header>
+ <section style={{background:"#082535",border:"1px solid #235064",borderRadius:20,padding:"1.3rem"}}><h2>Competition briefing</h2><p style={{color:"#bdd3dd",lineHeight:1.6}}>Represent your community, participate during the scheduled competition period and earn XP for your team. Your contribution is measured from your recorded starting XP baseline.</p><button disabled={busy||room.competition.status==="completed"} onClick={()=>void toggleReady()} style={{background:"#55d5ef",color:"#062333",border:0,borderRadius:12,padding:".9rem 1.2rem",fontWeight:900}}>{busy?"Saving…":room.my_ready?"✓ You're ready — undo":"I'm ready"}</button><p>{mine?.members.filter(m=>m.is_ready).length||0} of {mine?.members.length||0} members ready in your community</p></section>
+ <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:"1rem"}}>{[mine,other].map((team,i)=>team&&<section key={team.community_id} style={{background:"#082535",border:"1px solid #235064",borderRadius:20,padding:"1.2rem"}}><h2>{i===0?"Your community":"Opposing community"}</h2><h3 style={{color:"#ffdc79"}}>{team.name}</h3><p>{team.members.filter(m=>m.is_ready).length} / {team.members.length} ready</p>{team.members.map(m=><div key={m.user_id} style={{display:"flex",justifyContent:"space-between",gap:8,padding:".7rem 0",borderTop:"1px solid #214556"}}><span>{m.display_name}</span><b style={{color:m.is_ready?"#9bf1ce":"#b6cbd4"}}>{m.is_ready?"Ready":"Preparing"}</b></div>)}</section>)}</div></>}
+ </div></main>;
+}
