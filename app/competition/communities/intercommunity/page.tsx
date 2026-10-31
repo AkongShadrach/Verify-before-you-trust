@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
@@ -34,6 +34,16 @@ export default function InterCommunityCompetitionsPage() {
   const [respondingTo, setRespondingTo] = useState<string | null>(null);
   const [highlightedCompetitionId, setHighlightedCompetitionId] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<"received" | "sent" | "ongoing" | "history">("received");
+  const challengeCardRef = useRef<HTMLElement>(null);
+  const trackingCardRef = useRef<HTMLElement>(null);
+  const [feedbackSection, setFeedbackSection] = useState<"challenge" | "tracking">("challenge");
+  const showFeedbackAt = (section: "challenge" | "tracking") => {
+    setFeedbackSection(section);
+    window.setTimeout(() => {
+      const target = section === "challenge" ? challengeCardRef.current : trackingCardRef.current;
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -116,7 +126,7 @@ export default function InterCommunityCompetitionsPage() {
   const maxDurationMs = 30 * 24 * 60 * 60 * 1000;
 
   async function createInvitation(e: React.FormEvent) {
-    e.preventDefault(); setBusy(true); setError(""); setMessage("");
+    e.preventDefault(); setBusy(true); setError(""); setMessage(""); setFeedbackSection("challenge");
     const startDate = new Date(start);
     const endDate = new Date(end);
     if (startDate <= new Date()) {
@@ -142,10 +152,11 @@ export default function InterCommunityCompetitionsPage() {
     if (rpcError) setError(rpcError.message || "Could not send the competition invitation.");
     else { setMessage("Competition invitation sent to the other community's owner and admins."); setTitle(""); setDescription(""); setStart(""); setEnd(""); await load(); }
     setBusy(false);
+    showFeedbackAt("challenge");
   }
 
   async function respond(id: string, accept: boolean) {
-    setBusy(true); setRespondingTo(id); setError(""); setMessage("");
+    setBusy(true); setRespondingTo(id); setError(""); setMessage(""); setFeedbackSection("tracking");
     try {
       const { error: rpcError } = await createClient().rpc("respond_intercommunity_competition", { p_competition_id: id, p_accept: accept });
       if (rpcError) setError(rpcError.message || "Could not respond to this invitation.");
@@ -158,6 +169,7 @@ export default function InterCommunityCompetitionsPage() {
     } finally {
       setBusy(false);
       setRespondingTo(null);
+      showFeedbackAt("tracking");
     }
   }
 
@@ -210,9 +222,8 @@ export default function InterCommunityCompetitionsPage() {
         <h1>Inter-Community Competitions</h1>
         <p>Invite another school, organization, or group to compete. Compare the XP your communities earn during the competition.</p>
       </header>
-      {error && (error.startsWith("Sign in to ") ? <Link id="intercommunity-auth-alert" href="/login?next=%2Fcompetition%2Fcommunities%2Fintercommunity" className="intercommunity-alert error intercommunity-login-alert" role="link" aria-label={error} style={{display:"block",textDecoration:"none",cursor:"pointer",color:"#ffc4c4"}}>{error} Tap here to sign in. →</Link> : <div id="intercommunity-auth-alert" className="intercommunity-alert error" role="alert">{error}</div>)}
-      {message && <div className="intercommunity-alert success">{message}</div>}
-      <section className="intercommunity-card">
+      {(error || message) && feedbackSection === "challenge" && <div className="intercommunity-feedback" role={error ? "alert" : "status"} aria-live="polite">{error ? <div className="intercommunity-alert error">{error}</div> : <div className="intercommunity-alert success">{message}</div>}</div>}
+      <section ref={challengeCardRef} className="intercommunity-card">
         <h2>Challenge another community</h2>
         {eligible.length === 0 ? <p className="intercommunity-muted">You need to be an owner or admin of a community to send a competition invitation. Create a community or ask its owner to grant you an admin role.</p> : <form onSubmit={createInvitation} className="intercommunity-form">
           <label>Your community<select value={myCommunity} onChange={e=>{setMyCommunity(e.target.value);setOpponent("");}} required><option value="">Choose a community</option>{eligible.map(c=><option key={c.community_id} value={c.community_id}>{c.name}</option>)}</select></label>
@@ -226,7 +237,8 @@ export default function InterCommunityCompetitionsPage() {
           <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || !connectedOpponents.some(c=>c.id===opponent) || opponent===myCommunity || !start || !end || new Date(start)<=new Date() || new Date(end)<=new Date(start) || new Date(end).getTime()-new Date(start).getTime()>maxDurationMs}>{busy ? "Please wait…" : "Send competition invitation"}</button>
         </form>}
       </section>
-      <section className="intercommunity-card">
+      <section ref={trackingCardRef} className="intercommunity-card">
+        {(error || message) && feedbackSection === "tracking" && <div className="intercommunity-feedback"><div className={error ? "intercommunity-alert error" : "intercommunity-alert success"} role={error ? "alert" : "status"}>{error || message}</div></div>}
         <div className="intercommunity-card-head"><div><span className="intercommunity-eyebrow">TRACK YOUR COMMUNITY CHALLENGES</span><h2>Your competition invitations</h2></div><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
         <p className="intercommunity-muted">These invitations belong to your communities. Owners and admins can track requests sent or received, even when another admin originally created them.</p>
         <div className="intercommunity-tabs" role="tablist" aria-label="Community competition views">
@@ -259,7 +271,7 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-link{color:#69d8f5;font-weight:800}.intercommunity-form{display:grid;gap:.85rem}.intercommunity-form label{display:grid;gap:.4rem;color:#dcecf2;font-weight:750;font-size:.85rem}
       .intercommunity-form input,.intercommunity-form select,.intercommunity-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.8rem;background:#0a2534;color:#f5fbff;font:inherit;min-width:0}
       .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
-      button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4!important;background:#4b2026}.intercommunity-login-alert,.intercommunity-login-alert:link,.intercommunity-login-alert:visited,.intercommunity-login-alert:hover,.intercommunity-login-alert:active{color:#ffc4c4!important}.intercommunity-login-alert{border:1px solid rgba(255,155,155,.55)}.intercommunity-login-alert:hover,.intercommunity-login-alert:focus-visible{background:#632a31;outline:2px solid #ffc4c4;outline-offset:3px}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
+      button:disabled{opacity:.55;cursor:wait}.intercommunity-feedback{margin:0 0 .9rem}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4!important;background:#4b2026}.intercommunity-login-alert,.intercommunity-login-alert:link,.intercommunity-login-alert:visited,.intercommunity-login-alert:hover,.intercommunity-login-alert:active{color:#ffc4c4!important}.intercommunity-login-alert{border:1px solid rgba(255,155,155,.55)}.intercommunity-login-alert:hover,.intercommunity-login-alert:focus-visible{background:#632a31;outline:2px solid #ffc4c4;outline-offset:3px}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
       .intercommunity-card-head,.intercommunity-match-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.intercommunity-card-head button{font-size:.8rem;background:#173b4b;color:#d4edf5;border:1px solid #28566a}
       .intercommunity-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1rem 0}.intercommunity-tabs button{display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;border:1px solid rgba(127,199,222,.25);border-radius:.75rem;padding:.7rem .45rem;background:#0a2534;color:#c8e3ed;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}.intercommunity-tabs button span{display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 .25rem;border-radius:2rem;background:#173746;color:#8fe7fa;font-size:.7rem}.intercommunity-tabs button.active{background:#16475a;border-color:#54d5f0;color:#fff;box-shadow:0 0 0 1px rgba(84,213,240,.2)}.intercommunity-view-heading{margin-top:.4rem}.intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}.intercommunity-match-highlighted{scroll-margin-top:1.5rem;border-color:#67dfff;box-shadow:0 0 0 2px rgba(103,223,255,.28),0 0 28px rgba(85,215,247,.2);animation:intercommunity-match-pulse 1.8s ease-out}@keyframes intercommunity-match-pulse{0%,35%{background:rgba(25,93,119,.55)}100%{background:rgba(255,255,255,.025)}}
       .intercommunity-status{font-size:.7rem;font-weight:900;text-transform:uppercase;border-radius:2rem;padding:.35rem .6rem;background:#173746;color:#c8e3ed;white-space:nowrap}.status-active{color:#9bf1ce}.status-completed{color:#ffdf80}.status-pending{color:#ffdf80}.status-declined,.status-cancelled{color:#ffb7b7}
