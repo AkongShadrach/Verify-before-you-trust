@@ -66,6 +66,12 @@ export default function CompetitionInvitationsPage() {
 
   useEffect(() => { void loadInvitations(); }, [loadInvitations]);
 
+  useEffect(() => {
+    if (loading || typeof window === "undefined" || !window.location.hash.startsWith("#invitation-")) return;
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+  }, [loading, invitations]);
+
   async function searchPlayers() {
     setError("");
     setMessage("");
@@ -177,7 +183,7 @@ export default function CompetitionInvitationsPage() {
         {userId && <section className="invite-card">
           <div className="invite-section-heading"><div><span className="invite-label">YOUR INBOX</span><h2 className="invite-heading">Incoming invitations</h2></div><span className="invite-count">{incoming.filter(i => i.status === "pending").length} pending</span></div>
           {loading ? <p className="invite-empty">Loading invitations…</p> : incoming.length === 0 ? <p className="invite-empty">No invitations yet. When another player challenges you, it will appear here.</p> :
-            <div className="invite-list">{incoming.map((i) => <article className="invite-item" key={i.id}>
+            <div className="invite-list">{incoming.map((i) => <article className="invite-item" id={`invitation-${i.id}`} key={i.id}>
               <div className="invite-item-main"><div className="invite-avatar"><Trophy size={16}/></div><div><strong className="invite-player-title">{nameOf({display_name:i.other_display_name, username:i.other_username})}</strong><small>Sent {new Date(i.created_at).toLocaleDateString()}</small></div></div>
               <div className="invite-actions">{i.status === "pending" ? <><button className="invite-accept" disabled={busyId === i.id} onClick={() => void respond(i,"accepted")}><Check size={15}/> Accept</button><button className="invite-decline" disabled={busyId === i.id} onClick={() => void respond(i,"declined")}><X size={15}/> Decline</button></> : <div className="invite-actions"><span className={`invite-status ${i.status}`}>{i.status}</span>{i.status === "accepted" && matchLinks[i.id] && (matchStatuses[i.id] === "completed" ? <><span className="invite-status completed">Completed</span><Link className="invite-open-room" href={`/competition/matches?match=${matchLinks[i.id]}#match-${matchLinks[i.id]}`}>View results →</Link></> : <Link className="invite-open-room" href={`/competition/matches/${matchLinks[i.id]}`}>Open match room →</Link>)}</div>}</div>
             </article>)}</div>}
