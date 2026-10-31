@@ -21,8 +21,7 @@ export default function InterCommunityPreparationRoom(){
  const load=useCallback(async()=>{
   const {data,error:e}=await db.rpc("get_intercommunity_preparation_room",{p_competition_id:id});if(e){setError(e.message);return}
   const r=data as Room;setRoom(r);setError("");const {data:a}=await db.auth.getUser();const uid=a.user?.id;if(!uid)return;const {data:myInterest,error:myInterestErr}=await db.rpc("get_my_intercommunity_interest_status",{p_competition_id:id});if(myInterestErr){setInterestError(myInterestErr.message)}else{setInterestState(myInterest==="interested"?"interested":myInterest==="withdrawn"?"withdrawn":"unknown");}
-  const competingCommunityIds=(r.teams||[]).map(t=>t.community_id).filter(Boolean);const {data:memberships}=await db.from("competition_community_members").select("community_id,role").in("community_id",competingCommunityIds).eq("user_id",uid);
-  const isAdmin=(memberships||[]).some((m:any)=>m.role==="owner"||m.role==="admin");setAdmin(Boolean(isAdmin));
+  const {data:isAdminResult,error:adminCheckError}=await db.rpc("is_intercommunity_competition_admin",{p_competition_id:id});if(adminCheckError){setAdmin(false);setError("Could not verify community admin access: "+adminCheckError.message);return}const isAdmin=Boolean(isAdminResult);setAdmin(isAdmin);
   if(isAdmin){
    const [i,rs,n]=await Promise.all([db.rpc("get_intercommunity_interested_members",{p_competition_id:id}),db.rpc("get_intercommunity_roster",{p_competition_id:id}),db.from("user_notifications").select("data").eq("user_id",uid).eq("type","intercommunity_team_size_proposed").order("created_at",{ascending:false}).limit(30)]);
    if(i.error){setInterested([]);setInterestError(i.error.message)}else{setInterested((i.data||[]) as Interest[]);setInterestError("")}if(!rs.error)setRoster(rs.data as Roster);
