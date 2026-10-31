@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { createPortal } from "react-dom";
 import { Bell, CheckCheck, X } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
@@ -111,7 +110,12 @@ export default function NotificationBell({ placement = "floating", menuVisible =
               items.map((item) => {
                 const href = typeof item.data?.href === "string" ? item.data.href : null;
                 const content = <><span className="notification-item-top"><strong>{item.title}</strong>{!item.read_at && <i aria-label="Unread" />}</span><span className="notification-body">{item.body}</span><time>{new Date(item.created_at).toLocaleString()}</time></>;
-                return href ? <Link key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={() => { if (!item.read_at) void markRead(item.id); setOpen(false); }}>{content}</Link> :
+                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
+                  event.preventDefault();
+                  setOpen(false);
+                  if (!item.read_at) void markRead(item.id);
+                  window.location.assign(href);
+                }}>{content}</a> :
                   <button key={item.id} type="button" className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={() => { if (!item.read_at) void markRead(item.id); }}>{content}</button>;
               })}
           </div>
