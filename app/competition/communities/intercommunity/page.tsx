@@ -32,6 +32,7 @@ export default function InterCommunityCompetitionsPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [respondingTo, setRespondingTo] = useState<string | null>(null);
+  const [highlightedCompetitionId, setHighlightedCompetitionId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -93,6 +94,17 @@ export default function InterCommunityCompetitionsPage() {
   }, [myCommunity]);
 
   useEffect(() => { void load(); }, [load]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || matches.length === 0) return;
+    const targetId = new URLSearchParams(window.location.search).get("competition");
+    if (!targetId || !matches.some(match => match.competition_id === targetId)) return;
+    setHighlightedCompetitionId(targetId);
+    const timer = window.setTimeout(() => {
+      document.getElementById(`intercommunity-match-${targetId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [matches]);
 
   function localDateTimeMinimum(date: Date) {
     const adjusted = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
@@ -208,7 +220,7 @@ export default function InterCommunityCompetitionsPage() {
       </section>
       <section className="intercommunity-card">
         <div className="intercommunity-card-head"><h2>Your community competitions</h2><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
-        {loading ? <p className="intercommunity-muted">Loading competitions…</p> : matches.length === 0 ? <p className="intercommunity-muted">No inter-community competitions yet. Invite another community to start one.</p> : <div className="intercommunity-list">{matches.map(m=><article className="intercommunity-match" key={m.competition_id}>
+        {loading ? <p className="intercommunity-muted">Loading competitions…</p> : matches.length === 0 ? <p className="intercommunity-muted">No inter-community competitions yet. Invite another community to start one.</p> : <div className="intercommunity-list">{matches.map(m=><article id={`intercommunity-match-${m.competition_id}`} className={`intercommunity-match${highlightedCompetitionId === m.competition_id ? " intercommunity-match-highlighted" : ""}`} key={m.competition_id}>
           <div className="intercommunity-match-head"><div><span className="intercommunity-eyebrow">{m.my_community_name} vs {m.opponent_community_name}</span><h3>{m.title}</h3></div><span className={"intercommunity-status status-"+m.status}>{statusLabel(m)}</span></div>
           {m.description && <p>{m.description}</p>}
           <p className="intercommunity-muted">{fmt(m.starts_at)} – {fmt(m.ends_at)}</p>
@@ -233,7 +245,7 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
       button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4!important;background:#4b2026}.intercommunity-login-alert,.intercommunity-login-alert:link,.intercommunity-login-alert:visited,.intercommunity-login-alert:hover,.intercommunity-login-alert:active{color:#ffc4c4!important}.intercommunity-login-alert{border:1px solid rgba(255,155,155,.55)}.intercommunity-login-alert:hover,.intercommunity-login-alert:focus-visible{background:#632a31;outline:2px solid #ffc4c4;outline-offset:3px}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
       .intercommunity-card-head,.intercommunity-match-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.intercommunity-card-head button{font-size:.8rem;background:#173b4b;color:#d4edf5;border:1px solid #28566a}
-      .intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}
+      .intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}.intercommunity-match-highlighted{scroll-margin-top:1.5rem;border-color:#67dfff;box-shadow:0 0 0 2px rgba(103,223,255,.28),0 0 28px rgba(85,215,247,.2);animation:intercommunity-match-pulse 1.8s ease-out}@keyframes intercommunity-match-pulse{0%,35%{background:rgba(25,93,119,.55)}100%{background:rgba(255,255,255,.025)}}
       .intercommunity-status{font-size:.7rem;font-weight:900;text-transform:uppercase;border-radius:2rem;padding:.35rem .6rem;background:#173746;color:#c8e3ed;white-space:nowrap}.status-active{color:#9bf1ce}.status-completed{color:#ffdf80}.status-pending{color:#ffdf80}.status-declined,.status-cancelled{color:#ffb7b7}
       .intercommunity-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;margin-top:1rem;padding:.8rem;border-radius:.8rem;background:rgba(50,126,153,.1);text-align:center}.intercommunity-score div{display:grid;gap:.3rem}.intercommunity-score em{font-style:normal;color:#b3cbd6;font-size:.68rem}.intercommunity-score em.score-leading{color:#9bf1ce;font-weight:850}.intercommunity-result span{font-size:.78rem;color:#d6e8ee;font-weight:650}.intercommunity-score small{color:#b5d1dc;font-size:.75rem}.intercommunity-score strong{color:#ffe17b}.intercommunity-score>b{color:#6dd9f3;font-size:.75rem}
       .intercommunity-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}.intercommunity-actions .secondary{background:#173746;color:#d6e9f0;border:1px solid #315b6b}.intercommunity-result{display:block;color:#ffdf80;margin-top:.8rem}
