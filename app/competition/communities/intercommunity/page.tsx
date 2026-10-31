@@ -223,7 +223,7 @@ export default function InterCommunityCompetitionsPage() {
         <div className="intercommunity-icon" aria-hidden="true"><span className="intercommunity-swords-emoji">⚔️</span></div>
         <span className="intercommunity-eyebrow">COMMUNITY VS COMMUNITY</span>
         <h1>Inter-Community Competitions</h1>
-        <p>Invite another school, organization, or group to compete. Compare the XP your communities earn during the competition.</p>
+        <p>Community members can view accepted team competitions here and follow their community's progress. Owners and admins manage invitations; all eligible members participate.</p>
       </header>
       {(error || message) && feedbackSection === "challenge" && <div className="intercommunity-feedback" role={error ? "alert" : "status"} aria-live="polite">{error ? <div className="intercommunity-alert error">{error}</div> : <div className="intercommunity-alert success">{message}</div>}</div>}
       <section ref={challengeCardRef} className="intercommunity-card">
@@ -243,7 +243,7 @@ export default function InterCommunityCompetitionsPage() {
       <section ref={trackingCardRef} className="intercommunity-card">
         {(error || message) && feedbackSection === "tracking" && <div className="intercommunity-feedback"><div className={error ? "intercommunity-alert error" : "intercommunity-alert success"} role={error ? "alert" : "status"}>{error || message}</div></div>}
         <div className="intercommunity-card-head"><div><span className="intercommunity-eyebrow">TRACK YOUR COMMUNITY CHALLENGES</span><h2>Your competition invitations</h2></div><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
-        <p className="intercommunity-muted">These invitations belong to your communities. Owners and admins can track requests sent or received, even when another admin originally created them.</p>
+        <p className="intercommunity-muted">All members of either participating community can view accepted competitions here. Only community owners and admins can send or respond to invitations; team participation is open to eligible members.</p>
         <div className="intercommunity-tabs" role="tablist" aria-label="Community competition views">
           <button role="tab" aria-selected={activeView==="received"} className={activeView==="received"?"active":""} onClick={()=>setActiveView("received")}>Received <span>{receivedInvitations.length}</span></button>
           <button role="tab" aria-selected={activeView==="sent"} className={activeView==="sent"?"active":""} onClick={()=>setActiveView("sent")}>Sent <span>{sentInvitations.length}</span></button>
