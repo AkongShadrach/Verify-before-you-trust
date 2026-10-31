@@ -142,6 +142,18 @@ export default function SecurityHubAccountBar({ variant }: { variant?: "default"
         .security-hub-account-bar-intercommunity .security-hub-account-summary-avatar{width:52px;height:52px;min-width:52px;max-width:52px;flex:0 0 52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0b3d5c;color:#fff;font-size:1rem;font-weight:900;box-sizing:border-box}
         .security-hub-account-bar-intercommunity .security-hub-account-summary-avatar img{width:100%;height:100%;min-width:100%;min-height:100%;max-width:100%;max-height:100%;object-fit:cover;display:block;border-radius:50%}
         .security-hub-account-bar-intercommunity .security-hub-account-summary>div{min-width:0;flex:1}
+        .security-hub-account-bar-intercommunity .security-hub-account-panel{display:flex;flex-direction:column;gap:5px;overflow:hidden}
+        .security-hub-account-bar-intercommunity .security-hub-account-summary{width:100%;box-sizing:border-box;overflow:hidden}
+        .security-hub-account-bar-intercommunity .security-hub-account-summary strong{display:block;color:#17212b;font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+        .security-hub-account-bar-intercommunity .security-hub-account-summary>div>span{display:block;margin-top:3px;color:#59636d;font-size:.78rem;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}
+        .security-hub-account-bar-intercommunity .security-hub-account-summary small{display:block;margin-top:5px;color:#78838d;font-size:.76rem}
+        .security-hub-account-bar-intercommunity .security-hub-account-link{width:100%;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#243746;text-decoration:none;font:inherit;font-size:.9rem;line-height:1.25;text-align:left;white-space:normal;cursor:pointer}
+        .security-hub-account-bar-intercommunity .security-hub-account-link svg{width:19px;height:19px;min-width:19px;flex:0 0 19px}
+        .security-hub-account-bar-intercommunity .security-hub-account-link span{min-width:0;overflow-wrap:anywhere}
+        .security-hub-account-bar-intercommunity .security-hub-account-link:hover,.security-hub-account-bar-intercommunity .security-hub-account-link:focus-visible{background:#eef6f9;outline:none}
+        .security-hub-account-bar-intercommunity .security-hub-account-notifications{padding:8px 12px}
+        .security-hub-account-bar-intercommunity .security-hub-account-signout{margin-top:3px;color:#a52e38;background:#fff5f5}
+        .security-hub-account-bar-intercommunity .security-hub-account-signout:disabled{opacity:.6;cursor:wait}
 
         @media(max-width:760px){.security-hub-account-bar-discovery,.security-hub-account-bar-community,.security-hub-account-bar-intercommunity{padding:0 18px}.security-hub-account-bar-discovery .security-hub-account-menu,.security-hub-account-bar-community .security-hub-account-menu,.security-hub-account-bar-intercommunity .security-hub-account-menu{right:18px}}
       `}</style>
