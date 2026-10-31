@@ -202,7 +202,6 @@ export default function InterCommunityCompetitionsPage() {
   return <main className="intercommunity-page">
     <SecurityCommandNav active="competition" />
     <SecurityHubAccountBar variant="intercommunity" />
-    <SecurityHubAccountBar variant="intercommunity" />
     <div className="intercommunity-shell">
       <Link className="intercommunity-back" href="/competition/communities"><ArrowLeft size={17}/> Back to communities</Link>
       <header className="intercommunity-hero">
