@@ -33,6 +33,7 @@ export default function InterCommunityCompetitionsPage() {
   const [message, setMessage] = useState("");
   const [respondingTo, setRespondingTo] = useState<string | null>(null);
   const [highlightedCompetitionId, setHighlightedCompetitionId] = useState<string | null>(null);
+  const [activeView, setActiveView] = useState<"received" | "sent" | "ongoing" | "history">("received");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -162,6 +163,14 @@ export default function InterCommunityCompetitionsPage() {
 
   const eligible = communities.filter(c => c.role === "owner" || c.role === "admin");
   const connectedOpponents = connections.flatMap(c => c.community_a_id === myCommunity ? [{ id:c.community_b_id, name:c.community_b_name }] : c.community_b_id === myCommunity ? [{ id:c.community_a_id, name:c.community_a_name }] : []);
+  const receivedInvitations = matches.filter(match => match.status === "pending" && !match.created_by_me);
+  const sentInvitations = matches.filter(match => match.status === "pending" && match.created_by_me);
+  const ongoingCompetitions = matches.filter(match => match.status === "accepted" || match.status === "active");
+  const competitionHistory = matches.filter(match => match.status === "completed" || match.status === "declined" || match.status === "cancelled");
+  const visibleMatches = activeView === "received" ? receivedInvitations
+    : activeView === "sent" ? sentInvitations
+    : activeView === "ongoing" ? ongoingCompetitions : competitionHistory;
+  const viewTitles = { received: "Received invitations", sent: "Sent invitations", ongoing: "Ongoing competitions", history: "Competition history" };
   const fmt = (date: string) => new Date(date).toLocaleString();
   const statusLabel = (match: InterCommunityMatch) => {
     switch (match.status) {
@@ -219,8 +228,16 @@ export default function InterCommunityCompetitionsPage() {
         </form>}
       </section>
       <section className="intercommunity-card">
-        <div className="intercommunity-card-head"><h2>Your community competitions</h2><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
-        {loading ? <p className="intercommunity-muted">Loading competitions…</p> : matches.length === 0 ? <p className="intercommunity-muted">No inter-community competitions yet. Invite another community to start one.</p> : <div className="intercommunity-list">{matches.map(m=><article id={`intercommunity-match-${m.competition_id}`} className={`intercommunity-match${highlightedCompetitionId === m.competition_id ? " intercommunity-match-highlighted" : ""}`} key={m.competition_id}>
+        <div className="intercommunity-card-head"><div><span className="intercommunity-eyebrow">TRACK YOUR COMMUNITY CHALLENGES</span><h2>Your competition invitations</h2></div><button onClick={()=>void load()} disabled={loading || busy}><RefreshCw size={15}/> Refresh</button></div>
+        <p className="intercommunity-muted">These invitations belong to your communities. Owners and admins can track requests sent or received, even when another admin originally created them.</p>
+        <div className="intercommunity-tabs" role="tablist" aria-label="Community competition views">
+          <button role="tab" aria-selected={activeView==="received"} className={activeView==="received"?"active":""} onClick={()=>setActiveView("received")}>Received <span>{receivedInvitations.length}</span></button>
+          <button role="tab" aria-selected={activeView==="sent"} className={activeView==="sent"?"active":""} onClick={()=>setActiveView("sent")}>Sent <span>{sentInvitations.length}</span></button>
+          <button role="tab" aria-selected={activeView==="ongoing"} className={activeView==="ongoing"?"active":""} onClick={()=>setActiveView("ongoing")}>Ongoing <span>{ongoingCompetitions.length}</span></button>
+          <button role="tab" aria-selected={activeView==="history"} className={activeView==="history"?"active":""} onClick={()=>setActiveView("history")}>History <span>{competitionHistory.length}</span></button>
+        </div>
+        <div className="intercommunity-card-head intercommunity-view-heading"><h2>{viewTitles[activeView]}</h2></div>
+        {loading ? <p className="intercommunity-muted">Loading competitions…</p> : visibleMatches.length === 0 ? <p className="intercommunity-muted">{activeView==="received" ? "No pending invitations have been received by your communities." : activeView==="sent" ? "Your communities have no pending invitations sent to other communities." : activeView==="ongoing" ? "No accepted or active community competitions yet." : "Completed, declined and cancelled competitions will appear here."}</p> : <div className="intercommunity-list">{visibleMatches.map(m=><article id={`intercommunity-match-${m.competition_id}`} className={`intercommunity-match${highlightedCompetitionId === m.competition_id ? " intercommunity-match-highlighted" : ""}`} key={m.competition_id}>
           <div className="intercommunity-match-head"><div><span className="intercommunity-eyebrow">{m.my_community_name} vs {m.opponent_community_name}</span><h3>{m.title}</h3></div><span className={"intercommunity-status status-"+m.status}>{statusLabel(m)}</span></div>
           {m.description && <p>{m.description}</p>}
           <p className="intercommunity-muted">{fmt(m.starts_at)} – {fmt(m.ends_at)}</p>
@@ -245,11 +262,11 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
       button:disabled{opacity:.55;cursor:wait}.intercommunity-alert{padding:.8rem 1rem;border-radius:.8rem;font-weight:700}.intercommunity-alert.error{color:#ffc4c4!important;background:#4b2026}.intercommunity-login-alert,.intercommunity-login-alert:link,.intercommunity-login-alert:visited,.intercommunity-login-alert:hover,.intercommunity-login-alert:active{color:#ffc4c4!important}.intercommunity-login-alert{border:1px solid rgba(255,155,155,.55)}.intercommunity-login-alert:hover,.intercommunity-login-alert:focus-visible{background:#632a31;outline:2px solid #ffc4c4;outline-offset:3px}.intercommunity-alert.success{color:#9bf1ce;background:#123d39}
       .intercommunity-card-head,.intercommunity-match-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.intercommunity-card-head button{font-size:.8rem;background:#173b4b;color:#d4edf5;border:1px solid #28566a}
-      .intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}.intercommunity-match-highlighted{scroll-margin-top:1.5rem;border-color:#67dfff;box-shadow:0 0 0 2px rgba(103,223,255,.28),0 0 28px rgba(85,215,247,.2);animation:intercommunity-match-pulse 1.8s ease-out}@keyframes intercommunity-match-pulse{0%,35%{background:rgba(25,93,119,.55)}100%{background:rgba(255,255,255,.025)}}
+      .intercommunity-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1rem 0}.intercommunity-tabs button{display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;border:1px solid rgba(127,199,222,.25);border-radius:.75rem;padding:.7rem .45rem;background:#0a2534;color:#c8e3ed;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}.intercommunity-tabs button span{display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 .25rem;border-radius:2rem;background:#173746;color:#8fe7fa;font-size:.7rem}.intercommunity-tabs button.active{background:#16475a;border-color:#54d5f0;color:#fff;box-shadow:0 0 0 1px rgba(84,213,240,.2)}.intercommunity-view-heading{margin-top:.4rem}.intercommunity-list{display:grid;gap:.8rem}.intercommunity-match{border:1px solid rgba(106,190,219,.18);border-radius:.9rem;padding:1rem;background:rgba(255,255,255,.025)}.intercommunity-match-highlighted{scroll-margin-top:1.5rem;border-color:#67dfff;box-shadow:0 0 0 2px rgba(103,223,255,.28),0 0 28px rgba(85,215,247,.2);animation:intercommunity-match-pulse 1.8s ease-out}@keyframes intercommunity-match-pulse{0%,35%{background:rgba(25,93,119,.55)}100%{background:rgba(255,255,255,.025)}}
       .intercommunity-status{font-size:.7rem;font-weight:900;text-transform:uppercase;border-radius:2rem;padding:.35rem .6rem;background:#173746;color:#c8e3ed;white-space:nowrap}.status-active{color:#9bf1ce}.status-completed{color:#ffdf80}.status-pending{color:#ffdf80}.status-declined,.status-cancelled{color:#ffb7b7}
       .intercommunity-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;margin-top:1rem;padding:.8rem;border-radius:.8rem;background:rgba(50,126,153,.1);text-align:center}.intercommunity-score div{display:grid;gap:.3rem}.intercommunity-score em{font-style:normal;color:#b3cbd6;font-size:.68rem}.intercommunity-score em.score-leading{color:#9bf1ce;font-weight:850}.intercommunity-result span{font-size:.78rem;color:#d6e8ee;font-weight:650}.intercommunity-score small{color:#b5d1dc;font-size:.75rem}.intercommunity-score strong{color:#ffe17b}.intercommunity-score>b{color:#6dd9f3;font-size:.75rem}
       .intercommunity-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}.intercommunity-actions .secondary{background:#173746;color:#d6e9f0;border:1px solid #315b6b}.intercommunity-result{display:block;color:#ffdf80;margin-top:.8rem}
-      @media(max-width:520px){.intercommunity-match-head{align-items:flex-start;flex-direction:column}.intercommunity-score{gap:.3rem;padding:.6rem}.intercommunity-score strong{font-size:.8rem}}
+      @media(max-width:520px){.intercommunity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.intercommunity-match-head{align-items:flex-start;flex-direction:column}.intercommunity-score{gap:.3rem;padding:.6rem}.intercommunity-score strong{font-size:.8rem}}
     `}</style>
   </main>;
 }
