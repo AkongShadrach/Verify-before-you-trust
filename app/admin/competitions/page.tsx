@@ -45,6 +45,28 @@ export default function CompetitionOperations(){
   setDetails(current=>({...current,[item.id]:data as RosterDetail}));
   await load();
  }
+
+ async function selectReplacement(item:Item,team:RosterDetail["communities"][number],candidate:RosterDetail["communities"][number]["eligible_candidates"][number]){
+  if(!window.confirm(`Select ${candidate.display_name} as a replacement for ${team.community_name}? The new participant will need to confirm.`))return;
+  const key=item.id+candidate.user_id;setBusy(key);
+  const {error}=await db.rpc("root_select_intercommunity_replacement",{p_competition_id:item.id,p_community_id:team.community_id,p_user_id:candidate.user_id});
+  setBusy(null);if(error){setMessage(error.message);return}
+  setMessage(`${candidate.display_name} selected. Their participation confirmation is pending.`);
+  const {data,error:detailError}=await db.rpc("root_get_intercommunity_roster_details",{p_competition_id:item.id});
+  if(detailError){setMessage(detailError.message);return}
+  setDetails(current=>({...current,[item.id]:data as RosterDetail}));
+ }
+ async function submitRoster(item:Item,team:RosterDetail["communities"][number]){
+  if(!window.confirm(`Submit ${team.community_name}'s current roster? The roster must match the agreed team size.`))return;
+  const key=item.id+team.community_id;setBusy(key);
+  const {error}=await db.rpc("root_submit_intercommunity_roster",{p_competition_id:item.id,p_community_id:team.community_id});
+  setBusy(null);if(error){setMessage(error.message);return}
+  setMessage(`${team.community_name}'s roster was submitted. Existing participant confirmations are preserved.`);
+  const {data,error:detailError}=await db.rpc("root_get_intercommunity_roster_details",{p_competition_id:item.id});
+  if(detailError){setMessage(detailError.message);return}
+  setDetails(current=>({...current,[item.id]:data as RosterDetail}));
+  await load();
+ }
  if(allowed===null)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-loading">Checking protected administration access…</div></section></main>;
  if(!allowed)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-error"><h1>Access restricted</h1><p>Root Admin access is required.</p><Link href="/admin">Return to dashboard</Link></div></section></main>;
  const visible=rows.filter(r=>filter==="all"||r.competition_type===filter);
@@ -60,12 +82,12 @@ export default function CompetitionOperations(){
  {item.competition_type==="inter-community"&&<button className="button secondary" onClick={()=>void toggleRoster(item)}>{expanded===item.id?"Close roster details":"View roster & participants"}</button>}
  {expanded===item.id&&item.competition_type==="inter-community"&&<div style={{gridColumn:"1/-1",padding:"1rem",border:"1px solid rgba(93,170,230,.25)",borderRadius:12,background:"rgba(5,15,30,.35)"}}>
  {detailBusy===item.id?<small>Loading roster details…</small>:details[item.id]?<>
- <strong>Roster and participant overview</strong><p><small>Read-only review. No participant or confirmation records are changed.</small></p>
+ <strong>Roster and participant overview</strong><p><small>Protected Root Admin controls. Actions are audited; unchanged participant confirmations are preserved.</small></p>
  {details[item.id].match&&<p><small>Match status: {details[item.id].match.status}</small></p>}
  {details[item.id].communities.map(team=><section key={team.community_id} style={{marginTop:".8rem",paddingTop:".7rem",borderTop:"1px solid rgba(130,160,190,.2)"}}>
  <strong>{team.community_name}</strong><p><small>Roster: {team.roster_status} · {team.members.length} selected · {team.eligible_candidates.length} eligible alternatives</small></p>
- {team.members.map(member=><div key={member.user_id} style={{display:"flex",justifyContent:"space-between",gap:".5rem",alignItems:"center",padding:".35rem 0",fontSize:".82rem"}}><span>{member.display_name}<br/><small>Confirmation: {member.confirmation_status||"pending"}</small></span>{member.confirmation_status!=="unavailable"&&<button className="button secondary" style={{fontSize:".72rem",padding:".35rem .55rem"}} disabled={busy===member.user_id||Boolean(details[item.id]?.match)} onClick={()=>void markUnavailable(item,team,member)}>{busy===member.user_id?"Saving…":"Mark unavailable"}</button>}</div>)}
- {team.eligible_candidates.length>0&&<details><summary>Eligible replacement candidates</summary>{team.eligible_candidates.map(candidate=><p key={candidate.user_id} style={{fontSize:".82rem"}}>{candidate.display_name}{candidate.username?" · @"+candidate.username:""}</p>)}</details>}
+ {team.roster_status==="draft"&&<button className="button primary" style={{fontSize:".75rem",padding:".4rem .65rem",margin:".35rem 0"}} disabled={busy===item.id+team.community_id||Boolean(details[item.id]?.match)} onClick={()=>void submitRoster(item,team)}>{busy===item.id+team.community_id?"Submitting…":"Submit this roster"}</button>}{team.members.map(member=><div key={member.user_id} style={{display:"flex",justifyContent:"space-between",gap:".5rem",alignItems:"center",padding:".35rem 0",fontSize:".82rem"}}><span>{member.display_name}<br/><small>Confirmation: {member.confirmation_status||"pending"}</small></span>{member.confirmation_status!=="unavailable"&&<button className="button secondary" style={{fontSize:".72rem",padding:".35rem .55rem"}} disabled={busy===member.user_id||Boolean(details[item.id]?.match)} onClick={()=>void markUnavailable(item,team,member)}>{busy===member.user_id?"Saving…":"Mark unavailable"}</button>}</div>)}
+ {team.eligible_candidates.length>0&&<details><summary>Eligible replacement candidates</summary>{team.eligible_candidates.map(candidate=><div key={candidate.user_id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:".5rem",padding:".35rem 0"}}><span style={{fontSize:".82rem"}}>{candidate.display_name}{candidate.username?" · @"+candidate.username:""}</span><button className="button secondary" style={{fontSize:".7rem",padding:".3rem .5rem"}} disabled={busy===item.id+candidate.user_id||team.roster_status!=="draft"||Boolean(details[item.id]?.match)} onClick={()=>void selectReplacement(item,team,candidate)}>{busy===item.id+candidate.user_id?"Selecting…":"Select replacement"}</button></div>)}</details>}
  </section>)}
  {details[item.id].replacement_requests.length>0&&<section><strong>Replacement requests</strong>{details[item.id].replacement_requests.map((request,index)=><div key={request.affected_community_id+index} style={{padding:".55rem 0",borderTop:"1px solid rgba(130,160,190,.2)"}}><p style={{fontSize:".82rem"}}>Affected community: {details[item.id].communities.find(team=>team.community_id===request.affected_community_id)?.community_name||"Community"} · Decision: {request.decision_status} · {date(request.requested_at)}</p>{request.decision_status==="pending"&&!details[item.id].match&&<div style={{display:"flex",gap:".5rem",flexWrap:"wrap"}}><button className="button primary" disabled={busy===item.id+request.affected_community_id} onClick={()=>void decideReplacement(item,request,true)}>Yes · Open optional replacement</button><button className="button secondary" disabled={busy===item.id+request.affected_community_id} onClick={()=>void decideReplacement(item,request,false)}>No · Preserve lineup</button></div>}</div>)}</section>}
  </>:<small>No roster details returned.</small>}</div>}
