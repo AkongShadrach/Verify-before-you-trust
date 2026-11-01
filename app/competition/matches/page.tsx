@@ -111,9 +111,9 @@ export default function CompetitionMatchesPage() {
   return (
     <main className="matches-page">
             <SecurityCommandNav active="competition"/>
-      <SecurityHubAccountBar />
+      
       <div className="matches-shell">
-        <header className="matches-hero">
+        <header className="matches-hero" style={{position:"relative"}}><SecurityHubAccountBar anchored />
           <div className="matches-mark"><Trophy size={25}/></div>
           <p>HEAD-TO-HEAD COMPETITIONS</p>
           <h1 className="matches-title">My Competitions</h1>
