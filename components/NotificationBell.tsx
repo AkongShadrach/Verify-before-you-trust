@@ -142,22 +142,39 @@ export default function NotificationBell({ placement = "floating", menuVisible =
     if (!userId) return false;
     setActionMessage(null);
     try {
-      const response = await fetch("/api/notifications", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "read", notificationId: id }),
-        keepalive: true,
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) {
-        setActionMessage(result.error || "We couldn't mark this notification as read. Please try again.");
-        return false;
+      // Use the signed-in browser client so the database applies the user's
+      // own UPDATE policy instead of relying on a privileged server API.
+      const supabase = createClient();
+      const readAt = new Date().toISOString();
+      const { data, error } = await supabase
+        .from("user_notifications")
+        .update({ read_at: readAt })
+        .eq("id", id)
+        .eq("user_id", userId)
+        .is("read_at", null)
+        .select("id,read_at")
+        .maybeSingle();
+
+      if (error) throw error;
+      if (!data) {
+        // Confirm whether it was already marked read or whether the row is unavailable.
+        const { data: existing, error: checkError } = await supabase
+          .from("user_notifications")
+          .select("id,read_at")
+          .eq("id", id)
+          .eq("user_id", userId)
+          .maybeSingle();
+        if (checkError) throw checkError;
+        if (!existing?.read_at) throw new Error("The notification could not be updated.");
+        setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: existing.read_at } : item));
+        return true;
       }
-      const readAt = typeof result.read_at === "string" ? result.read_at : new Date().toISOString();
-      setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: readAt } : item));
+
+      setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: data.read_at } : item));
       return true;
-    } catch {
-      setActionMessage("Connection problem. Please try marking this notification as read again.");
+    } catch (error) {
+      console.error("Mark notification read failed:", error);
+      setActionMessage("We couldn't save this notification as read. Please try again.");
       return false;
     }
   }
@@ -167,20 +184,26 @@ export default function NotificationBell({ placement = "floating", menuVisible =
     setUpdating(true);
     setActionMessage(null);
     try {
-      const response = await fetch("/api/notifications", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "all" }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) {
-        setActionMessage(result.error || "We couldn't mark your notifications as read. Please try again.");
-        return;
-      }
-      const readAt = typeof result.read_at === "string" ? result.read_at : new Date().toISOString();
-      setItems((current) => current.map((item) => item.read_at ? item : { ...item, read_at: readAt }));
-    } catch {
-      setActionMessage("Connection problem. Please try marking your notifications as read again.");
+      const supabase = createClient();
+      const readAt = new Date().toISOString();
+      const { data, error } = await supabase
+        .from("user_notifications")
+        .update({ read_at: readAt })
+        .eq("user_id", userId)
+        .is("read_at", null)
+        .select("id");
+
+      if (error) throw error;
+      const updatedIds = new Set((data ?? []).map((row) => row.id));
+      setItems((current) => current.map((item) =>
+        updatedIds.has(item.id) ? { ...item, read_at: readAt } : item
+      ));
+
+      // Re-fetch to confirm the server's persisted state, not just local UI state.
+      await load(userId);
+    } catch (error) {
+      console.error("Mark all notifications read failed:", error);
+      setActionMessage("We couldn't save your notifications as read. Please try again.");
     } finally {
       setUpdating(false);
     }
@@ -210,15 +233,14 @@ export default function NotificationBell({ placement = "floating", menuVisible =
                 if (item.type === "intercommunity_replacement_decision") {
                   return <div key={item.id} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`}>{content}<div className="replacement-notification-actions"><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, true)}>Yes — open replacement</button><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, false)}>No — keep lineup</button></div>{replacementActionMessage && <span className="notification-body">{replacementActionMessage}</span>}</div>;
                 }
-                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
+                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={async (event) => {
                   event.preventDefault();
                   event.stopPropagation();
 
-                  // Update the visible unread state immediately, then persist in the background.
+                  // Persist the read state before leaving the notifications view.
                   if (!item.read_at) {
-                    const readAt = new Date().toISOString();
-                    setItems((current) => current.map((row) => row.id === item.id ? { ...row, read_at: readAt } : row));
-                    void markRead(item.id);
+                    const saved = await markRead(item.id);
+                    if (!saved) return;
                   }
 
                   setOpen(false);
