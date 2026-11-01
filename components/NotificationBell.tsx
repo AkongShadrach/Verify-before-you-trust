@@ -21,15 +21,27 @@ function notificationDestination(item: NotificationRow): string | null {
   const safeInternalPath = (value: unknown): string | null =>
     typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : null;
 
-  // Prefer the exact destination attached by the event that created the notification.
-  const explicitHref = safeInternalPath(data.href);
-  if (explicitHref) return explicitHref;
-
   const competitionId = typeof data.competition_id === "string" ? data.competition_id : null;
   const invitationId = typeof data.invitation_id === "string" ? data.invitation_id : null;
   const connectionId = typeof data.connection_id === "string" ? data.connection_id : null;
   const matchId = typeof data.match_id === "string" ? data.match_id : null;
   const type = item.type.toLowerCase();
+
+  // Roster events are preparation-room actions. Older notification records
+  // store the general competitions overview as data.href, so route these
+  // specific event types to the matching competition room before honoring it.
+  const rosterNotification =
+    type === "intercommunity_roster_changed" ||
+    type === "intercommunity_roster_submitted" ||
+    type === "intercommunity_rosters_both_submitted";
+  if (rosterNotification && competitionId) {
+    return `/competition/communities/intercommunity/room/${encodeURIComponent(competitionId)}`;
+  }
+
+  // For all other notification types, prefer the exact safe destination
+  // attached by the event that created the notification.
+  const explicitHref = safeInternalPath(data.href);
+  if (explicitHref) return explicitHref;
 
   if (invitationId || type.includes("competition_invitation")) {
     return invitationId
