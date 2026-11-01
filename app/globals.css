@@ -14179,10 +14179,10 @@ button.security-area-card:focus-visible {
 
 /* Reusable expand/collapse control for the Security Hub command grid. */
 .security-command-nav{position:relative}
-.security-command-nav-toggle{
+ .security-command-nav-toggle{
   position:absolute;
-  top:.55rem;
-  right:.55rem;
+  top:0;
+  right:0;
   z-index:2;
   width:2.65rem;
   height:2.65rem;
@@ -14212,19 +14212,19 @@ button.security-area-card:focus-visible {
 }
 .security-command-nav.is-collapsed .security-command-nav-toggle{
   top:0;
-  right:.35rem;
+  right:0;
 }
 @media(max-width:760px){
   .security-command-nav-toggle{
-    top:.45rem;
-    right:.45rem;
+    top:0;
+    right:0;
     width:2.55rem;
     height:2.55rem;
   }
   .security-command-nav.is-collapsed{min-height:2.8rem}
   .security-command-nav.is-collapsed .security-command-nav-toggle{
     top:0;
-    right:.35rem;
+    right:0;
   }
 }
 
