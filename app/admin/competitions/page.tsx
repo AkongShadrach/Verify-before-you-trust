@@ -13,6 +13,23 @@ export default function CompetitionOperations(){
  async function hide(item:Item){if(!window.confirm("Hide this announcement from the Community Hub? The competition and all match records will remain unchanged."))return;setBusy(item.id);const {error}=await db.rpc("root_hide_competition_announcement",{p_competition_id:item.id,p_competition_type:item.competition_type,p_reason:"Hidden by Root Admin"});setBusy(null);if(error){setMessage(error.message);return}setMessage("Announcement hidden. Competition records were preserved.");await load()}
  async function restore(item:Item){setBusy(item.id);const {error}=await db.rpc("root_restore_competition_announcement",{p_competition_id:item.id});setBusy(null);if(error){setMessage(error.message);return}setMessage("Announcement restored.");await load()}
  async function toggleRoster(item:Item){if(expanded===item.id){setExpanded(null);return}setExpanded(item.id);if(details[item.id])return;setDetailBusy(item.id);const {data,error}=await db.rpc("root_get_intercommunity_roster_details",{p_competition_id:item.id});setDetailBusy(null);if(error){setMessage(error.message);return}setDetails(current=>({...current,[item.id]:data as RosterDetail}))}
+ async function markUnavailable(item:Item,team:RosterDetail["communities"][number],member:RosterDetail["communities"][number]["members"][number]){
+  if(!window.confirm(`Mark ${member.display_name} unavailable and reopen only ${team.community_name}'s roster? The opposing community's lineup and confirmations will be preserved.`))return;
+  const reason=window.prompt("Optional reason for the audit record:")||"";
+  setBusy(member.user_id);
+  const {error}=await db.rpc("root_mark_intercommunity_participant_unavailable",{p_competition_id:item.id,p_user_id:member.user_id,p_reason:reason.trim()||null});
+  setBusy(null);
+  if(error){setMessage(error.message);return}
+  setMessage(`${member.display_name} marked unavailable. The affected roster was reopened and the opposing community was notified.`);
+  setDetails(current=>{const next={...current};delete next[item.id];return next});
+  setExpanded(item.id);
+  setDetailBusy(item.id);
+  const {data,error:detailError}=await db.rpc("root_get_intercommunity_roster_details",{p_competition_id:item.id});
+  setDetailBusy(null);
+  if(detailError){setMessage(detailError.message);return}
+  setDetails(current=>({...current,[item.id]:data as RosterDetail}));
+  await load();
+ }
  if(allowed===null)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-loading">Checking protected administration access…</div></section></main>;
  if(!allowed)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-error"><h1>Access restricted</h1><p>Root Admin access is required.</p><Link href="/admin">Return to dashboard</Link></div></section></main>;
  const visible=rows.filter(r=>filter==="all"||r.competition_type===filter);
@@ -32,7 +49,7 @@ export default function CompetitionOperations(){
  {details[item.id].match&&<p><small>Match status: {details[item.id].match.status}</small></p>}
  {details[item.id].communities.map(team=><section key={team.community_id} style={{marginTop:".8rem",paddingTop:".7rem",borderTop:"1px solid rgba(130,160,190,.2)"}}>
  <strong>{team.community_name}</strong><p><small>Roster: {team.roster_status} · {team.members.length} selected · {team.eligible_candidates.length} eligible alternatives</small></p>
- {team.members.map(member=><div key={member.user_id} style={{display:"flex",justifyContent:"space-between",gap:".5rem",padding:".3rem 0",fontSize:".82rem"}}><span>{member.display_name}</span><span>Confirmation: {member.confirmation_status||"pending"}</span></div>)}
+ {team.members.map(member=><div key={member.user_id} style={{display:"flex",justifyContent:"space-between",gap:".5rem",alignItems:"center",padding:".35rem 0",fontSize:".82rem"}}><span>{member.display_name}<br/><small>Confirmation: {member.confirmation_status||"pending"}</small></span>{member.confirmation_status!=="unavailable"&&<button className="button secondary" style={{fontSize:".72rem",padding:".35rem .55rem"}} disabled={busy===member.user_id||Boolean(details[item.id]?.match)} onClick={()=>void markUnavailable(item,team,member)}>{busy===member.user_id?"Saving…":"Mark unavailable"}</button>}</div>)}
  {team.eligible_candidates.length>0&&<details><summary>Eligible replacement candidates</summary>{team.eligible_candidates.map(candidate=><p key={candidate.user_id} style={{fontSize:".82rem"}}>{candidate.display_name}{candidate.username?" · @"+candidate.username:""}</p>)}</details>}
  </section>)}
  {details[item.id].replacement_requests.length>0&&<section><strong>Replacement requests</strong>{details[item.id].replacement_requests.map((request,index)=><p key={request.affected_community_id+index} style={{fontSize:".82rem"}}>Decision: {request.decision_status} · {date(request.requested_at)}</p>)}</section>}
