@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Brain, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
+import { useId, useState } from "react";
+import { Brain, ChevronDown, ChevronUp, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
 
 type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions" | "competition";
 
@@ -15,9 +16,26 @@ const items = [
 ];
 
 export default function SecurityCommandNav({ active }: { active: ActiveView }) {
+  const [expanded, setExpanded] = useState(true);
+  const linksId = useId();
+
   return (
-    <nav className="security-command-nav" aria-label="Security command center">
-      <div className="security-command-nav-inner">
+    <nav
+      className={`security-command-nav${expanded ? " is-expanded" : " is-collapsed"}`}
+      aria-label="Security command center"
+    >
+      <button
+        type="button"
+        className="security-command-nav-toggle"
+        aria-label={expanded ? "Hide Security Hub navigation" : "Show Security Hub navigation"}
+        aria-expanded={expanded}
+        aria-controls={linksId}
+        onClick={() => setExpanded((current) => !current)}
+      >
+        {expanded ? <ChevronUp size={21} strokeWidth={2.7} /> : <ChevronDown size={21} strokeWidth={2.7} />}
+      </button>
+
+      <div id={linksId} className="security-command-nav-inner" hidden={!expanded}>
         {items.map(({ key, label, href, icon: Icon }) => (
           <Link key={key} href={href} className={active === key ? "active" : ""} aria-current={active === key ? "page" : undefined}>
             {key === "missions" ? <span className="security-command-nav-icon security-command-nav-icon-missions security-command-nav-swords" aria-hidden="true">⚔️</span> : <Icon className={`security-command-nav-icon security-command-nav-icon-${key}`} size={22} strokeWidth={2.25} aria-hidden="true" />}
