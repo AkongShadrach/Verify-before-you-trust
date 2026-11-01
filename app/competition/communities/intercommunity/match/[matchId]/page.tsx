@@ -124,7 +124,7 @@ export default function InterCommunityMatchPage() {
       {scoreboard&&<section className="ic-panel">
         <span className="ic-kicker">{scoreboard.match_status==="completed"?"MATCH COMPLETE":"ROUND BREAK"}</span>
         <h2>{scoreboard.match_status==="completed"?"Final community standings":`Round ${scoreboard.current_round} standings`}</h2>
-        {scoreboard.teams.map(team=><div className="ic-score" key={team.community_id}><div><b>{team.team_number===1?"Community 1":"Community 2"}</b><small>{team.correct_answers} correct answers</small></div><strong>{team.total_score} XP</strong></div>)}
+        {scoreboard.teams.map(team=>{const liveTeam=liveScore?.teams.find(item=>item.community_id===team.community_id);return <div className="ic-score" key={team.community_id}><div><b>{liveTeam?.community_name||(team.team_number===1?"Community 1":"Community 2")}</b><small>{team.correct_answers} correct answers</small></div><strong>{team.total_score.toLocaleString("en-NG")} POINTS</strong></div>})}
         {scoreboard.match_status==="round_break"?<p className="ic-waiting">The two-minute break is in progress. The next round will open automatically when the break ends.</p>:<p className="ic-waiting">This match has been completed. Final results are shown above.</p>}
       </section>}
     </div>
