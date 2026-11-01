@@ -222,7 +222,7 @@ export default function InterCommunityCompetitionsPage() {
     
     <div className="intercommunity-shell">
       <Link className="intercommunity-back" href="/competition/communities"><ArrowLeft size={17}/> Back to communities</Link>
-      <header className="intercommunity-hero" style={{position:"relative"}}><SecurityHubAccountBar />
+      <header className="intercommunity-hero" style={{position:"relative"}}><SecurityHubAccountBar placement="competition" />
         <div className="intercommunity-icon" aria-hidden="true"><span className="intercommunity-swords-emoji">⚔️</span></div>
         <span className="intercommunity-eyebrow">COMMUNITY VS COMMUNITY</span>
         <h1>Inter-Community Competitions</h1>
