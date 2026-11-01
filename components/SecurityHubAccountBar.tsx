@@ -215,7 +215,7 @@ export default function SecurityHubAccountBar({ placement = "floating" }: { plac
             </Link>
 
             <div className="security-hub-account-link security-hub-account-notifications" role="none">
-              <NotificationBell placement="menu" menuVisible={open} onUnreadCount={setUnreadNotifications} />
+              <NotificationBell placement="menu" menuVisible={open} onUnreadCount={setUnreadNotifications} onNavigate={() => setOpen(false)} />
             </div>
 
             <button
