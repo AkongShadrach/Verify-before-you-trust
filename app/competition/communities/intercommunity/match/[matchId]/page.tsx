@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
-import { ShieldCheck, UserRoundSearch, Trophy, TrendingUp } from "lucide-react";
+import { ShieldCheck, UserRoundSearch, Trophy, TrendingUp, Eye } from "lucide-react";
 
 type Question = {
   match_id: string; match_status: string; current_round: number; current_question: number;
@@ -28,6 +28,7 @@ export default function InterCommunityMatchPage() {
   const [question,setQuestion]=useState<Question|null>(null);
   const [scoreboard,setScoreboard]=useState<Scoreboard|null>(null);
   const [liveScore,setLiveScore]=useState<PublicMatchScore|null>(null);
+  const [watcherCount,setWatcherCount]=useState(0);
   const [selected,setSelected]=useState<number|null>(null);
   const [submitted,setSubmitted]=useState(false);
   const [loading,setLoading]=useState(true);
@@ -67,6 +68,27 @@ export default function InterCommunityMatchPage() {
   useEffect(()=>{void load();const poll=window.setInterval(()=>void load(),2500);const clock=window.setInterval(()=>setNow(Date.now()),250);return()=>{window.clearInterval(poll);window.clearInterval(clock)}},[load]);
   useEffect(()=>{let mounted=true;const refresh=async()=>{const {data,error}=await db.rpc("get_public_intercommunity_match_score_by_match",{p_match_id:matchId});if(mounted&&!error&&data)setLiveScore(data as PublicMatchScore)};void refresh();const timer=window.setInterval(()=>void refresh(),2000);return()=>{mounted=false;window.clearInterval(timer)}},[db,matchId]);
 
+  const isSpectator = question ? !question.is_participant : Boolean(scoreboard);
+  useEffect(()=>{
+    if(!isSpectator){setWatcherCount(0);return}
+    let mounted=true;
+    const watcherKey=`viewer-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+    const channel=db.channel(`intercommunity-watch-${matchId}`,{config:{presence:{key:watcherKey}}});
+    const refreshCount=()=>{
+      const state=channel.presenceState();
+      const count=Object.values(state).reduce((total,presences)=>total+presences.length,0);
+      if(mounted)setWatcherCount(count);
+    };
+    channel.on("presence",{event:"sync"},refreshCount);
+    channel.subscribe(async(status)=>{
+      if(status==="SUBSCRIBED"){
+        await channel.track({watcher_key:watcherKey,joined_at:new Date().toISOString()});
+        refreshCount();
+      }
+    });
+    const timer=window.setInterval(refreshCount,2000);
+    return()=>{mounted=false;window.clearInterval(timer);void channel.untrack();void db.removeChannel(channel)};
+  },[db,matchId,isSpectator]);
   const secondsLeft=question?Math.max(0,Math.ceil((new Date(question.closes_at).getTime()-(now+serverOffset))/1000)):0;
 
   async function submitAnswer(){
@@ -95,6 +117,7 @@ export default function InterCommunityMatchPage() {
       {loading&&!question&&!scoreboard&&<section className="ic-panel ic-center">Connecting to the live match…</section>}
       {error&&<div className="ic-error" role="alert">{error}</div>}
       {notice&&<div className="ic-notice" role="status">{notice}</div>}
+      {isSpectator && <div className="ic-watcher-count" aria-live="polite"><Eye size={17}/><strong>{watcherCount.toLocaleString("en-NG")}</strong><span>{watcherCount===1?"person watching":"people watching"} live</span><i/></div>}
       {liveScore?.teams?.length===2 && <section className="ic-live-leaderboard" aria-live="polite">
         <div className="ic-live-board-head"><span><Trophy size={18}/> LIVE LEADERBOARD</span><small>UPDATING EVERY 2 SECONDS</small></div>
         <div className="ic-live-board-teams">{liveScore.teams.map(team=>{const other=liveScore.teams.find(t=>t.community_id!==team.community_id);const leader=team.total_points>(other?.total_points||0);const tied=team.total_points===(other?.total_points||0);return <div key={team.community_id} className={team.team_number===1?"ic-live-team ic-live-blue":"ic-live-team ic-live-purple"}>
@@ -140,7 +163,8 @@ export default function InterCommunityMatchPage() {
       .ic-live-board-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.ic-live-team{display:grid;gap:.35rem;min-width:0;padding:.8rem;border-radius:.9rem}.ic-live-team strong{font-size:.78rem;line-height:1.35;overflow-wrap:anywhere;color:#f4fbff!important;text-shadow:0 1px 8px rgba(0,0,0,.28)}.ic-live-team b{font-size:clamp(1.25rem,5vw,1.7rem);color:#fff;white-space:nowrap}.ic-live-team b small{font-size:.58rem;letter-spacing:.06em}.ic-live-blue{background:linear-gradient(145deg,rgba(0,145,240,.25),rgba(8,54,111,.65));border:1px solid rgba(35,215,255,.55);color:#d5f5ff}.ic-live-purple{background:linear-gradient(145deg,rgba(173,52,255,.25),rgba(82,22,120,.65));border:1px solid rgba(225,75,255,.5);color:#f6ddff}
       .ic-live-team>span{font-size:.63rem;font-weight:950;letter-spacing:.08em}.ic-status-leading{color:#83f0bd}.ic-status-trailing{color:#ffb1c3}.ic-status-tied{color:#ffe18a}.ic-live-team .ic-round-points{font-size:.64rem;color:#b2cbd7}
       .ic-progress-wrap{margin-top:.9rem;padding:.8rem;border-radius:.8rem;background:rgba(12,48,65,.8)}.ic-progress-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#a9eaff!important;font-size:.72rem;font-weight:950;letter-spacing:.045em;text-shadow:0 1px 8px rgba(0,0,0,.35)}.ic-progress-title b{color:#a9eaff!important}.ic-progress-title span{color:#ffe18a!important;text-align:right;font-weight:950}.ic-progress-track{display:flex;height:9px;overflow:hidden;border-radius:99px;background:#63318a;margin:.65rem 0}.ic-progress-blue{height:100%;background:#20c9f4}.ic-progress-purple{display:none}.ic-progress-wrap p{margin:0;color:#9fbac7;font-size:.65rem;line-height:1.45}
-      .ic-round-label{font-size:.78rem;letter-spacing:.1em;font-weight:900;color:#67d9ff;margin:.15rem 0 1.1rem}
+      .ic-watcher-count{display:flex;align-items:center;justify-content:center;gap:.55rem;padding:.7rem 1rem;margin:0 0 1rem;border:1px solid rgba(89,221,190,.35);border-radius:999px;background:linear-gradient(100deg,rgba(22,121,108,.2),rgba(14,71,91,.32));color:#a9f3dc;font-size:.82rem}.ic-watcher-count strong{color:#fff;font-size:1.05rem;font-variant-numeric:tabular-nums}.ic-watcher-count i{width:8px;height:8px;border-radius:50%;background:#45e4a5;box-shadow:0 0 10px rgba(69,228,165,.75)}
+            .ic-round-label{font-size:.78rem;letter-spacing:.1em;font-weight:900;color:#67d9ff;margin:.15rem 0 1.1rem}
       .ic-heading-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
       .ic-category-heading{display:flex;align-items:center;gap:.75rem;flex:1;min-width:0;width:fit-content;max-width:calc(100% - 4.5rem);padding:.8rem 1rem;border-radius:1rem;background:linear-gradient(100deg,rgba(0,191,190,.2),rgba(0,111,133,.18));color:#69e4e8;font-size:clamp(1.05rem,4vw,1.45rem);font-weight:900;line-height:1.25}
       .ic-category-heading svg{flex:none;color:#68e9e4}
