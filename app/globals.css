@@ -14257,3 +14257,16 @@ button.security-area-card:focus-visible {
 @media(max-width:600px){
   .competition-audio-toggle{right:.75rem;bottom:.75rem;min-height:40px;padding:.6rem .8rem}
 }
+
+
+/* Remove the extra vertical gap between the global logo bar and the
+   reusable Security Hub navigation grid on every page that uses it. */
+.security-command-nav{
+  margin-top:-1rem!important;
+  padding-top:0!important;
+}
+@media(max-width:760px){
+  .security-command-nav{
+    margin-top:-1rem!important;
+  }
+}
