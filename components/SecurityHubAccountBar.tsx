@@ -12,7 +12,7 @@ type ProfileUser = {
   avatarUrl: string | null;
 };
 
-export default function SecurityHubAccountBar() {
+export default function SecurityHubAccountBar({ placement = "floating" }: { placement?: "floating" | "inline" }) {
   const [user, setUser] = useState<ProfileUser | null>(null);
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -128,7 +128,7 @@ export default function SecurityHubAccountBar() {
   const initial = label.trim().charAt(0).toUpperCase() || "A";
 
   return (
-    <div ref={rootRef} className="security-hub-account-bar">
+    <div ref={rootRef} className={`security-hub-account-bar${placement === "inline" ? " security-hub-account-bar-inline" : ""}`}>
       <style jsx global>{`
         html body .security-hub-account-bar{position:absolute!important;top:1rem!important;right:1rem!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;z-index:90!important;pointer-events:auto!important;box-sizing:border-box!important}
         html body .security-hub-account-bar .security-hub-account-menu{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;display:block!important;z-index:91!important}
@@ -152,6 +152,9 @@ export default function SecurityHubAccountBar() {
         html body .security-hub-account-bar .security-hub-account-signout:hover,html body .security-hub-account-bar .security-hub-account-signout:focus-visible{background:#a91f1f!important;color:#fff!important}
         html body .security-hub-account-bar .security-hub-account-signout:disabled{opacity:.65!important;cursor:wait!important}
         html body .security-hub-account-bar .security-hub-account-notification-badge{position:absolute!important;top:-5px!important;right:27px!important;z-index:5!important;min-width:19px!important;height:19px!important;padding:0 4px!important;display:grid!important;place-items:center!important;border:2px solid #fff!important;border-radius:999px!important;background:#ef4058!important;color:#fff!important;font-size:10px!important;font-weight:900!important;line-height:1!important;box-shadow:0 2px 7px rgba(0,0,0,.22)!important}
+        html body .security-hub-account-bar-inline{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:64px!important;margin:0!important;padding:8px 16px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;pointer-events:auto!important;z-index:120!important;box-sizing:border-box!important}
+        html body .security-hub-account-bar-inline .security-hub-account-menu{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;display:block!important}
+        html body .security-hub-account-bar-inline .security-hub-account-panel{top:calc(100% + 8px)!important;right:0!important;left:auto!important;z-index:200!important}
         @media(max-width:420px){html body .security-hub-account-bar .security-hub-account-panel{width:min(330px,calc(100vw - 28px))!important;max-width:calc(100vw - 20px)!important;padding:10px!important}html body .security-hub-account-bar .security-hub-account-link{min-height:50px!important;font-size:14px!important}}
       `}</style>
       <div className="security-hub-account-menu">
