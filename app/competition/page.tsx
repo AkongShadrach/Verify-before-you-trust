@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Crown, Medal, RefreshCw, ShieldCheck, Trophy, UserRound } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
-import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Player = {
   user_id: string;
