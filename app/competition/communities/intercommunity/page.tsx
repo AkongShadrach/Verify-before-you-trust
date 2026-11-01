@@ -105,6 +105,21 @@ export default function InterCommunityCompetitionsPage() {
   }, [myCommunity]);
 
   useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    let mounted = true;
+    const refreshCompetitionScores = async () => {
+      const { data, error } = await createClient().rpc("get_my_intercommunity_competitions");
+      if (error || !mounted || !data) return;
+      const refreshed = data as InterCommunityMatch[];
+      setMatches(previous => previous.map(current => {
+        const latest = refreshed.find(item => item.competition_id === current.competition_id && item.my_community_id === current.my_community_id);
+        return latest ? { ...current, my_community_xp: Number(latest.my_community_xp || 0), opponent_xp: Number(latest.opponent_xp || 0), status: latest.status } : current;
+      }));
+    };
+    void refreshCompetitionScores();
+    const timer = window.setInterval(() => void refreshCompetitionScores(), 2000);
+    return () => { mounted = false; window.clearInterval(timer); };
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || matches.length === 0) return;
@@ -206,8 +221,8 @@ export default function InterCommunityCompetitionsPage() {
       case "accepted": return new Date(match.starts_at).getTime() > Date.now()
         ? "Both communities are in. The competition begins at the scheduled start time."
         : "The invitation has been accepted. Competition activity and XP totals are shown below.";
-      case "active": return "The competition is underway. XP totals show progress since each community joined.";
-      case "completed": return "The competition period has ended. Final XP totals determine the result.";
+      case "active": return "The competition is underway. Live match points show each community’s accumulated score.";
+      case "completed": return "The competition period has ended. Final match points determine the result.";
       case "declined": return "The other community declined this invitation.";
       case "cancelled": return "This competition is no longer active.";
       default: return "";
