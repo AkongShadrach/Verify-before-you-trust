@@ -97,7 +97,12 @@ export default function SecurityHubAccountBar({ placement = "floating" }: { plac
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target;
+      // The notification panel is rendered in a React portal outside rootRef.
+      // Treat it as part of this account menu so tapping a notification does
+      // not unmount the panel before its click handler can run.
+      if (target instanceof Element && target.closest('[data-account-menu-portal="true"]')) return;
+      if (!rootRef.current?.contains(target as Node)) setOpen(false);
     }
 
     function handleEscape(event: KeyboardEvent) {
