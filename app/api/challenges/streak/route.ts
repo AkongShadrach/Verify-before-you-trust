@@ -97,7 +97,7 @@ export async function GET(request: Request) {
     if (stats && Number(stats.current_streak ?? 0) !== currentStreak) {
       const { error: updateError } = await admin
         .from("challenge_user_stats")
-        .update({ current_streak: currentStreak, updated_at: new Date().toISOString() })
+        .update({ current_streak: currentStreak })
         .eq("user_id", auth.user.id);
 
       if (updateError) throw new Error(updateError.message);
