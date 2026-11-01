@@ -10,7 +10,6 @@ import SecurityHubSettingsNav from "@/components/SecurityHubSettingsNav";
 import FileInputName from "@/components/FileInputName";
 import AssessmentImprovementLinks from "@/components/AssessmentImprovementLinks";
 import PracticalSkillLessonLinks from "@/components/PracticalSkillLessonLinks";
-import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 export default function SecurityHubLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -20,7 +19,6 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
     {pathname === "/security-hub/assessment" && <AssessmentImprovementLinks />}
     {pathname === "/security-hub/practical" && <PracticalSkillLessonLinks />}
     <div className="security-hub-shell">
-      <SecurityHubAccountBar />
       {children}
     </div>
     <style>{`
@@ -28,46 +26,6 @@ export default function SecurityHubLayout({ children }: { children: ReactNode })
       .security-hub-shell{
         position:relative;
         min-height:100%;
-      }
-      .security-hub-shell .security-hub-account-bar{
-        position:absolute;
-        top:0;
-        left:0;
-        right:0;
-        width:100%;
-        height:0;
-        padding:0 38px;
-        pointer-events:none;
-      }
-      .security-hub-shell .security-hub-account-menu{
-        top:9px;
-      }
-      /* On phones, place the floating profile control beside Explore,
-         below the two-row Security Command navigation instead of over it. */
-      @media (max-width:760px){
-        .security-hub-shell .security-hub-account-menu{
-          top:300px;
-          right:18px;
-        }
-        .security-hub-shell .security-hub-account-bar{
-          padding:0 18px;
-        }
-      }
-
-      .security-hub-account-bar{
-        position:relative;
-        z-index:70;
-        width:100%;
-        height:0;
-        padding:0 38px;
-        background:transparent;
-        pointer-events:none;
-      }
-      .security-hub-account-menu{
-        position:absolute;
-        top:10px;
-        right:38px;
-        pointer-events:auto;
       }
       .security-hub-account-trigger{
         display:inline-flex;
