@@ -14342,6 +14342,7 @@ button.security-area-card:focus-visible {
    Keeping both inside the navigation prevents overlap with the page hero. */
 .security-command-nav-utility-row{
   position:relative!important;
+  top:5px!important;
   display:flex!important;
   align-items:center!important;
   justify-content:space-between!important;
