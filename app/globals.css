@@ -14286,6 +14286,40 @@ button.security-area-card:focus-visible {
 }
 
 
+
+/* In collapsed mode, reserve a dedicated row beneath the toggle for the avatar.
+   Do not let the account bar share the toggle's top-right position. */
+.security-command-nav.is-collapsed{
+  min-height:7.25rem!important;
+}
+.security-command-nav.is-collapsed .security-hub-account-bar-inline{
+  position:absolute!important;
+  top:3.05rem!important;
+  right:0!important;
+  bottom:auto!important;
+  left:auto!important;
+  width:auto!important;
+  min-height:64px!important;
+  margin:0!important;
+  padding:6px 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  z-index:3!important;
+  transform:none!important;
+}
+.security-command-nav.is-collapsed .security-hub-account-bar-inline .security-hub-account-menu{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+}
+@media(max-width:760px){
+  .security-command-nav.is-collapsed{min-height:7.25rem!important}
+  .security-command-nav.is-collapsed .security-hub-account-bar-inline{top:3.05rem!important}
+}
+
 /* Keep the account shortcuts visually identical to the Competition account menu.
    The grid's mobile column layout must never cascade into the account links. */
 .security-command-nav .security-hub-account-bar .security-hub-account-link{
