@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
-import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Community = { community_id: string; name: string; role: "owner" | "admin" | "member"; member_count: number };
 type Connection = { connection_id:string; community_a_id:string; community_a_name:string; community_b_id:string; community_b_name:string; status:string; };
