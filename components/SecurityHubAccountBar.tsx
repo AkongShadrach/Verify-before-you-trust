@@ -12,7 +12,7 @@ type ProfileUser = {
   avatarUrl: string | null;
 };
 
-export default function SecurityHubAccountBar({ placement = "floating" }: { placement?: "floating" | "inline" }) {
+export default function SecurityHubAccountBar({ placement = "floating" }: { placement?: "floating" | "inline" | "competition" }) {
   const [user, setUser] = useState<ProfileUser | null>(null);
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -133,9 +133,11 @@ export default function SecurityHubAccountBar({ placement = "floating" }: { plac
   const initial = label.trim().charAt(0).toUpperCase() || "A";
 
   return (
-    <div ref={rootRef} className={`security-hub-account-bar${placement === "inline" ? " security-hub-account-bar-inline" : ""}`}>
+    <div ref={rootRef} className={`security-hub-account-bar${placement === "inline" ? " security-hub-account-bar-inline" : placement === "competition" ? " security-hub-account-bar-competition" : ""}`}>
       <style jsx global>{`
         html body .security-hub-account-bar{position:absolute!important;top:1rem!important;right:1rem!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;z-index:90!important;pointer-events:auto!important;box-sizing:border-box!important}
+        /* Competition pages place the reusable avatar 40px below the collapsed command-grid toggle. */
+        html body .security-hub-account-bar-competition{top:calc(1rem + 40px)!important}
         html body .security-hub-account-bar .security-hub-account-menu{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;display:block!important;z-index:91!important}
         html body .security-hub-account-bar .security-hub-account-trigger{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:4px 7px 4px 4px!important;border:1px solid rgba(244,180,0,.72)!important;border-radius:999px!important;background:#fff!important;color:#0b3d5c!important;box-shadow:0 5px 18px rgba(0,0,0,.16)!important;box-sizing:border-box!important;line-height:1!important}
         html body .security-hub-account-bar .security-hub-account-avatar{display:grid!important;place-items:center!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important;flex:0 0 48px!important;overflow:hidden!important;border-radius:50%!important;background:#0b3d5c!important;color:#fff!important;box-sizing:border-box!important}
