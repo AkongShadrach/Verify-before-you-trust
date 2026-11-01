@@ -14227,3 +14227,33 @@ button.security-area-card:focus-visible {
     right:.35rem;
   }
 }
+
+
+/* Shared adventure-style soundtrack control used in competition rooms. */
+.competition-audio-toggle{
+  position:fixed;
+  right:1rem;
+  bottom:1rem;
+  z-index:95;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  min-height:42px;
+  padding:.65rem .9rem;
+  border:1px solid rgba(70,234,182,.48);
+  border-radius:999px;
+  background:rgba(5,38,57,.94);
+  color:#46eab6;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  font:inherit;
+  font-size:.78rem;
+  font-weight:850;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+}
+.competition-audio-toggle:hover{background:rgba(8,75,87,.98);border-color:#46eab6}
+.competition-audio-toggle:focus-visible{outline:2px solid #46eab6;outline-offset:3px}
+@media(max-width:600px){
+  .competition-audio-toggle{right:.75rem;bottom:.75rem;min-height:40px;padding:.6rem .8rem}
+}
