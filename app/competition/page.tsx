@@ -119,7 +119,9 @@ export default function CompetitionPage() {
       </div>
       <style jsx global>{`
         .competition-page{position:relative}
-        .competition-page .competition-hero{position:relative}
+        .competition-page .competition-hero{position:relative;overflow:visible!important;z-index:95}
+        .competition-page .security-hub-account-bar{z-index:100!important}
+        .competition-page .security-hub-account-panel{z-index:110!important}
         @media(max-width:760px){
           .competition-page .competition-hero{padding-top:5.6rem}
         }
