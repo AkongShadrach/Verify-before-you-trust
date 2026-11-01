@@ -80,9 +80,9 @@ export default function InterCommunityMatchPage() {
   const optionLabel=(option:string|{label?:string;text?:string},index:number)=>
     typeof option==="string"?option:option.label||option.text||`Option ${index+1}`;
 
-  const questionParts=(question?.question_text||"").split(/\\n+/);
+  const questionParts=(question?.question_text||"").split(/\n+/);
   const topicTitle=questionParts[0]?.trim()||"Current challenge";
-  const questionBody=questionParts.slice(1).join("\\n").trim()||question?.question_text||"";
+  const questionBody=questionParts.slice(1).join("\n").trim()||question?.question_text||"";
 
   return <main className="ic-match-page">
     <SecurityCommandNav active="competition"/>
