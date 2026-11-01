@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
-import { ShieldCheck, UserRoundSearch } from "lucide-react";
+import { ShieldCheck, UserRoundSearch, Trophy, TrendingUp } from "lucide-react";
 
 type Question = {
   match_id: string; match_status: string; current_round: number; current_question: number;
@@ -14,6 +14,7 @@ type Question = {
   security_category: string; opens_at: string; closes_at: string; server_time: string;
   is_participant: boolean; has_submitted_answer: boolean;
 };
+type PublicMatchScore = { match_id:string; match_status:string; current_round:number; current_question:number; teams:Array<{team_number:number;community_id:string;community_name:string;total_points:number;current_round_points:number;correct_answers:number}> };
 type Scoreboard = {
   match_id: string; match_status: string; current_round: number;
   winning_community_id: string | null; sudden_death_required: boolean;
@@ -26,6 +27,7 @@ export default function InterCommunityMatchPage() {
   const db=useMemo(()=>createClient(),[]);
   const [question,setQuestion]=useState<Question|null>(null);
   const [scoreboard,setScoreboard]=useState<Scoreboard|null>(null);
+  const [liveScore,setLiveScore]=useState<PublicMatchScore|null>(null);
   const [selected,setSelected]=useState<number|null>(null);
   const [submitted,setSubmitted]=useState(false);
   const [loading,setLoading]=useState(true);
@@ -63,6 +65,7 @@ export default function InterCommunityMatchPage() {
   },[db,matchId]);
 
   useEffect(()=>{void load();const poll=window.setInterval(()=>void load(),2500);const clock=window.setInterval(()=>setNow(Date.now()),250);return()=>{window.clearInterval(poll);window.clearInterval(clock)}},[load]);
+  useEffect(()=>{let mounted=true;const refresh=async()=>{const {data,error}=await db.rpc("get_public_intercommunity_match_score_by_match",{p_match_id:matchId});if(mounted&&!error&&data)setLiveScore(data as PublicMatchScore)};void refresh();const timer=window.setInterval(()=>void refresh(),2000);return()=>{mounted=false;window.clearInterval(timer)}},[db,matchId]);
 
   const secondsLeft=question?Math.max(0,Math.ceil((new Date(question.closes_at).getTime()-(now+serverOffset))/1000)):0;
 
@@ -92,6 +95,18 @@ export default function InterCommunityMatchPage() {
       {loading&&!question&&!scoreboard&&<section className="ic-panel ic-center">Connecting to the live match…</section>}
       {error&&<div className="ic-error" role="alert">{error}</div>}
       {notice&&<div className="ic-notice" role="status">{notice}</div>}
+      {liveScore?.teams?.length===2 && <section className="ic-live-leaderboard" aria-live="polite">
+        <div className="ic-live-board-head"><span><Trophy size={18}/> LIVE LEADERBOARD</span><small>UPDATING EVERY 2 SECONDS</small></div>
+        <div className="ic-live-board-teams">{liveScore.teams.map(team=>{const other=liveScore.teams.find(t=>t.community_id!==team.community_id);const leader=team.total_points>(other?.total_points||0);const tied=team.total_points===(other?.total_points||0);return <div key={team.community_id} className={team.team_number===1?"ic-live-team ic-live-blue":"ic-live-team ic-live-purple"}>
+          <strong>{team.community_name}</strong><b>{Number(team.total_points||0).toLocaleString("en-NG")} <small>POINTS</small></b>
+          <span className={tied?"ic-status-tied":leader?"ic-status-leading":"ic-status-trailing"}>{tied?"LEVEL":leader?"LEADING":"TRAILING"}</span>
+          <small className="ic-round-points">Round {liveScore.current_round}: {Number(team.current_round_points||0).toLocaleString("en-NG")} points</small>
+        </div>})}</div>
+        <div className="ic-progress-wrap"><div className="ic-progress-title"><b>COMBINED MATCH PROGRESS</b><span>{liveScore.match_status==="completed"?"FINAL":liveScore.match_status==="round_break"?"ROUND BREAK":`ROUND ${liveScore.current_round} · QUESTION ${liveScore.current_question}/10`}</span></div>
+          <div className="ic-progress-track"><div className="ic-progress-blue" style={{width:`${Math.max(0,Math.min(100,(liveScore.teams[0].total_points/Math.max(1,liveScore.teams[0].total_points+liveScore.teams[1].total_points))*100))}%`}}/><div className="ic-progress-purple"/></div>
+          <p>Accumulated points include every completed round and the current round.</p>
+        </div>
+      </section>}
       {question&&<section className="ic-panel">
         <div className="ic-round-label">ROUND {question.current_round} OF 3 · QUESTION {question.current_question} OF 10</div>
         <div className="ic-heading-row">
@@ -120,6 +135,11 @@ export default function InterCommunityMatchPage() {
       .ic-hero{text-align:center;background:linear-gradient(145deg,rgba(9,50,72,.96),rgba(5,26,42,.97));padding:2rem 1rem}
       .ic-hero span,.ic-kicker{font-size:.68rem;letter-spacing:.12em;font-weight:900;color:#67d9ff}.ic-hero h1{font-size:clamp(1.8rem,6vw,2.5rem);margin:.6rem 0;color:#f4fbff}.ic-hero p,.ic-footnote{color:#abc5d0;font-size:.82rem;line-height:1.6}
       .ic-center{text-align:center;color:#abc5d0}.ic-error,.ic-notice{padding:.85rem;border-radius:.75rem;margin:.8rem 0;line-height:1.5}.ic-error{color:#ffb8b8;background:rgba(255,110,110,.09);border:1px solid rgba(255,110,110,.25)}.ic-notice{color:#9af0c9;background:rgba(83,226,174,.08);border:1px solid rgba(83,226,174,.25)}
+      .ic-live-leaderboard{border:1px solid rgba(78,208,239,.38);border-radius:1.15rem;padding:1rem;margin:0 0 1rem;background:radial-gradient(ellipse at 8% 0%,rgba(0,181,255,.13),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(190,55,255,.12),transparent 45%),rgba(8,29,44,.94);box-shadow:0 12px 30px rgba(0,0,0,.16)}
+      .ic-live-board-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.85rem;color:#73e4f4;font-weight:950;font-size:.78rem;letter-spacing:.07em}.ic-live-board-head span{display:flex;align-items:center;gap:.45rem}.ic-live-board-head small{font-size:.56rem;color:#9ab8c7;letter-spacing:.04em;text-align:right}
+      .ic-live-board-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.ic-live-team{display:grid;gap:.35rem;min-width:0;padding:.8rem;border-radius:.9rem}.ic-live-team strong{font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}.ic-live-team b{font-size:clamp(1.25rem,5vw,1.7rem);color:#fff;white-space:nowrap}.ic-live-team b small{font-size:.58rem;letter-spacing:.06em}.ic-live-blue{background:linear-gradient(145deg,rgba(0,145,240,.25),rgba(8,54,111,.65));border:1px solid rgba(35,215,255,.55);color:#d5f5ff}.ic-live-purple{background:linear-gradient(145deg,rgba(173,52,255,.25),rgba(82,22,120,.65));border:1px solid rgba(225,75,255,.5);color:#f6ddff}
+      .ic-live-team>span{font-size:.63rem;font-weight:950;letter-spacing:.08em}.ic-status-leading{color:#83f0bd}.ic-status-trailing{color:#ffb1c3}.ic-status-tied{color:#ffe18a}.ic-live-team .ic-round-points{font-size:.64rem;color:#b2cbd7}
+      .ic-progress-wrap{margin-top:.9rem;padding:.8rem;border-radius:.8rem;background:rgba(12,48,65,.8)}.ic-progress-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#dff7fc;font-size:.67rem}.ic-progress-title span{color:#74e1f1;text-align:right}.ic-progress-track{display:flex;height:9px;overflow:hidden;border-radius:99px;background:#63318a;margin:.65rem 0}.ic-progress-blue{height:100%;background:#20c9f4}.ic-progress-purple{display:none}.ic-progress-wrap p{margin:0;color:#9fbac7;font-size:.65rem;line-height:1.45}
       .ic-round-label{font-size:.78rem;letter-spacing:.1em;font-weight:900;color:#67d9ff;margin:.15rem 0 1.1rem}
       .ic-heading-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
       .ic-category-heading{display:flex;align-items:center;gap:.75rem;flex:1;min-width:0;width:fit-content;max-width:calc(100% - 4.5rem);padding:.8rem 1rem;border-radius:1rem;background:linear-gradient(100deg,rgba(0,191,190,.2),rgba(0,111,133,.18));color:#69e4e8;font-size:clamp(1.05rem,4vw,1.45rem);font-weight:900;line-height:1.25}
