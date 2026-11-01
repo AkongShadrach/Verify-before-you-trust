@@ -14175,3 +14175,55 @@ button.security-area-card:focus-visible {
 /* Use a metallic crossed-swords glyph for the Adventure navigation item. */
 .security-command-nav-swords{display:inline-flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:23px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
 @media(max-width:760px){.security-command-nav-swords{font-size:23px}}
+
+
+/* Reusable expand/collapse control for the Security Hub command grid. */
+.security-command-nav{position:relative}
+.security-command-nav-toggle{
+  position:absolute;
+  top:.55rem;
+  right:.55rem;
+  z-index:2;
+  width:2.65rem;
+  height:2.65rem;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(70,234,182,.62);
+  border-radius:13px;
+  background:rgba(4,42,58,.94);
+  color:#46eab6;
+  box-shadow:0 5px 15px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06);
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.security-command-nav-toggle:hover{
+  background:rgba(8,75,87,.98);
+  border-color:#46eab6;
+  transform:translateY(-1px);
+}
+.security-command-nav-toggle:focus-visible{
+  outline:2px solid #46eab6;
+  outline-offset:3px;
+}
+.security-command-nav-inner[hidden]{display:none!important}
+.security-command-nav.is-collapsed{
+  min-height:3.7rem;
+  margin-bottom:.75rem;
+}
+.security-command-nav.is-collapsed .security-command-nav-toggle{
+  top:0;
+  right:.35rem;
+}
+@media(max-width:760px){
+  .security-command-nav-toggle{
+    top:.45rem;
+    right:.45rem;
+    width:2.55rem;
+    height:2.55rem;
+  }
+  .security-command-nav.is-collapsed{min-height:2.8rem}
+  .security-command-nav.is-collapsed .security-command-nav-toggle{
+    top:0;
+    right:.35rem;
+  }
+}
