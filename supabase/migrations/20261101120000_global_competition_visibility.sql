@@ -123,7 +123,7 @@ begin
  'members',coalesce((select jsonb_agg(jsonb_build_object('user_id',rm.user_id,'display_name',coalesce(nullif(pr.display_name,''),'Community member'),'username',pr.username,'avatar_url',pr.avatar_url,'confirmation_status',coalesce(pc.confirmation_status,'pending'),'is_ready',coalesce(pc.confirmation_status='confirmed',false),'selected_at',rm.selected_at) order by rm.selected_at) from public.intercommunity_competition_roster_members rm left join public.profiles pr on pr.id=rm.user_id left join public.intercommunity_player_confirmations pc on pc.competition_id=rm.competition_id and pc.user_id=rm.user_id and pc.community_id=rm.community_id where rm.competition_id=c.id and rm.community_id=b.id),'[]'::jsonb)),
  'my_community_id',v_my_community,'my_ready',coalesce((select pc.confirmation_status='confirmed' from public.intercommunity_player_confirmations pc where pc.competition_id=c.id and pc.user_id=v_user),false),
  'my_confirmation_status',coalesce((select pc.confirmation_status from public.intercommunity_player_confirmations pc where pc.competition_id=c.id and pc.user_id=v_user),'not_selected'),
- 'both_teams_ready',v_a_count>0 and v_b_count>0 and v_a_count=v_a_confirmed and v_b_count=v_b_confirmed,'agreed_team_size',v_team_size)
+ 'both_teams_ready',v_a_count>0 and v_b_count>0 and v_a_count=v_a_confirmed and v_b_count=v_b_confirmed,'agreed_team_size',v_team_size))
  into v_result from public.intercommunity_competitions c join public.competition_communities a on a.id=c.community_a_id join public.competition_communities b on b.id=c.community_b_id where c.id=p_competition_id;
  return v_result;
 end;
