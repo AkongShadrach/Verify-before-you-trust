@@ -41,7 +41,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
   const [items, setItems] = useState<NotificationRow[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [updating, setUpdating] = useState(false);
+  const [updating, setUpdating] = useState(false);\n  const [replacementActionMessage, setReplacementActionMessage] = useState<string | null>(null);
 
   const unreadCount = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
   useEffect(() => { onUnreadCount?.(unreadCount); }, [unreadCount, onUnreadCount]);
@@ -92,6 +92,27 @@ export default function NotificationBell({ placement = "floating", menuVisible =
     };
   }, [load]);
 
+  async function respondToReplacementNotification(item: NotificationRow, accept: boolean) {
+    const data = item.data ?? {};
+    const competitionId = typeof data.competition_id === "string" ? data.competition_id : null;
+    const affectedCommunityId = typeof data.affected_community_id === "string" ? data.affected_community_id : null;
+    if (!competitionId || !affectedCommunityId) return;
+    setUpdating(true);
+    const { error } = await createClient().rpc("respond_intercommunity_replacement_request", {
+      p_competition_id: competitionId,
+      p_affected_community_id: affectedCommunityId,
+      p_accept: accept,
+    });
+    if (error) {
+      setReplacementActionMessage(error.message);
+    } else {
+      setReplacementActionMessage(accept ? "Replacement window opened for your community." : "Your current lineup remains unchanged.");
+      await markRead(item.id);
+      await load();
+    }
+    setUpdating(false);
+  }
+
   async function markRead(id: string) {
     if (!userId) return;
     const supabase = createClient();
@@ -131,6 +152,9 @@ export default function NotificationBell({ placement = "floating", menuVisible =
               items.map((item) => {
                 const href = notificationDestination(item);
                 const content = <><span className="notification-item-top"><strong>{item.title}</strong>{!item.read_at && <i aria-label="Unread" />}</span><span className="notification-body">{item.body}</span><time>{new Date(item.created_at).toLocaleString()}</time></>;
+                if (item.type === "intercommunity_replacement_decision") {
+                  return <div key={item.id} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`}>{content}<div className="replacement-notification-actions"><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, true)}>Yes — open replacement</button><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, false)}>No — keep lineup</button></div>{replacementActionMessage && <span className="notification-body">{replacementActionMessage}</span>}</div>;
+                }
                 return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
                   event.preventDefault();
                   setOpen(false);
@@ -165,7 +189,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .notification-item-top i{width:.48rem;height:.48rem;flex:0 0 .48rem;border-radius:50%;background:#62ddff}
         .notification-body{font-size:.74rem;line-height:1.45;color:#b5ced9;overflow-wrap:anywhere}
         .notification-item time{font-size:.63rem;color:#789aa9}
-        .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
+        .replacement-notification-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}.replacement-notification-actions button{border:1px solid rgba(103,217,255,.28);border-radius:.55rem;padding:.5rem .65rem;background:#123d52;color:#e8faff;font-size:.7rem;font-weight:800;cursor:pointer}.replacement-notification-actions button:disabled{opacity:.5;cursor:not-allowed}\n        .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
         .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
         @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap:not(.notification-bell-inline){top:200px;right:clamp(2.5rem,8vw,4rem);margin:0}}
       `}</style>
