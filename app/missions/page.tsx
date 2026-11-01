@@ -18,6 +18,7 @@ export default function MissionsIndex() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [missions, setMissions] = useState<Mission[]>([]);
   const [progress, setProgress] = useState<MissionProgress[]>([]);
+  const [totalXp, setTotalXp] = useState(0);
   const [signedIn, setSignedIn] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -33,11 +34,19 @@ export default function MissionsIndex() {
       setSignedIn(Boolean(user));
 
       if (user) {
-        const { data: progressData } = await supabase
-          .from("challenge_mission_progress")
-          .select("mission_id,status,completed_challenges,total_challenges,xp_earned")
-          .eq("user_id", user.id);
+        const [{ data: progressData }, { data: statsData }] = await Promise.all([
+          supabase
+            .from("challenge_mission_progress")
+            .select("mission_id,status,completed_challenges,total_challenges,xp_earned")
+            .eq("user_id", user.id),
+          supabase
+            .from("challenge_user_stats")
+            .select("total_xp")
+            .eq("user_id", user.id)
+            .maybeSingle(),
+        ]);
         setProgress((progressData ?? []) as MissionProgress[]);
+        setTotalXp(Number(statsData?.total_xp ?? 0));
       }
 
       setCampaigns((campaignData ?? []) as Campaign[]);
@@ -123,7 +132,7 @@ export default function MissionsIndex() {
           <div className={styles.overviewStats}>
             <div className={styles.overviewStat}><span className={styles.statIcon}><CheckCircle2 size={18}/></span><strong>{missions.filter((mission)=>progress.find((item)=>item.mission_id===mission.id)?.status==="completed").length}<small>/{missions.length}</small></strong><span>Episodes completed</span></div>
             <div className={styles.overviewStat}><span className={styles.statIcon}><Target size={18}/></span><strong>{Math.max(0,missions.length-missions.filter((mission)=>progress.find((item)=>item.mission_id===mission.id)?.status==="completed").length)}</strong><span>Episodes remaining</span></div>
-            <div className={styles.overviewStat}><span className={styles.statIcon}><Zap size={18}/></span><strong>{progress.reduce((sum,item)=>sum+(item.xp_earned??0),0).toLocaleString()}</strong><span>Total XP earned</span></div>
+            <div className={styles.overviewStat}><span className={styles.statIcon}><Zap size={18}/></span><strong>{totalXp.toLocaleString()}</strong><span>Total XP earned</span></div>
           </div>
           <div className={styles.overviewFooter}><div className={styles.overviewTrack}><span style={{width:`${missions.length?(missions.filter((mission)=>progress.find((item)=>item.mission_id===mission.id)?.status==="completed").length/missions.length)*100:0}%`}}/></div><span>{continueTarget ? `Next objective: Season ${continueTarget.campaignNumber} · Episode ${continueTarget.mission.mission_number} — ${continueTarget.mission.title}` : "All available episodes completed. Your journey is up to date."}</span></div>
         </section>}
