@@ -219,10 +219,10 @@ export default function InterCommunityCompetitionsPage() {
 
   return <main className="intercommunity-page">
     <SecurityCommandNav active="competition" />
-    <SecurityHubAccountBar variant="intercommunity" />
+    
     <div className="intercommunity-shell">
       <Link className="intercommunity-back" href="/competition/communities"><ArrowLeft size={17}/> Back to communities</Link>
-      <header className="intercommunity-hero">
+      <header className="intercommunity-hero" style={{position:"relative"}}><SecurityHubAccountBar anchored />
         <div className="intercommunity-icon" aria-hidden="true"><span className="intercommunity-swords-emoji">⚔️</span></div>
         <span className="intercommunity-eyebrow">COMMUNITY VS COMMUNITY</span>
         <h1>Inter-Community Competitions</h1>
