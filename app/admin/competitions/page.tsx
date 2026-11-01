@@ -1,0 +1,30 @@
+"use client";
+import {useCallback,useEffect,useMemo,useState} from "react";
+import Link from "next/link";
+import {createClient} from "@/lib/browser-client";
+import {Swords,RefreshCw,EyeOff,Eye,ShieldCheck} from "lucide-react";
+type Item={id:string;competition_type:string;title:string;status:string;workflow_status:string;starts_at:string;ends_at:string;community_a:string|null;community_b:string|null;hidden_announcement:boolean};
+const date=(v:string)=>new Intl.DateTimeFormat("en-NG",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v));
+export default function CompetitionOperations(){
+ const db=useMemo(()=>createClient(),[]);const [rows,setRows]=useState<Item[]>([]);const [allowed,setAllowed]=useState<boolean|null>(null);const [busy,setBusy]=useState<string|null>(null);const [message,setMessage]=useState("");const [filter,setFilter]=useState("all");
+ const load=useCallback(async()=>{setMessage("");const {data:{user}}=await db.auth.getUser();if(!user){setAllowed(false);return}const {data:root,error:rootError}=await db.rpc("is_root_admin");if(rootError||root!==true){setAllowed(false);return}setAllowed(true);const {data,error}=await db.rpc("root_list_competition_operations");if(error){setMessage(error.message);return}setRows((data||[]) as Item[])},[db]);
+ useEffect(()=>{void load()},[load]);
+ async function hide(item:Item){if(!window.confirm("Hide this announcement from the Community Hub? The competition and all match records will remain unchanged."))return;setBusy(item.id);const {error}=await db.rpc("root_hide_competition_announcement",{p_competition_id:item.id,p_competition_type:item.competition_type,p_reason:"Hidden by Root Admin"});setBusy(null);if(error){setMessage(error.message);return}setMessage("Announcement hidden. Competition records were preserved.");await load()}
+ async function restore(item:Item){setBusy(item.id);const {error}=await db.rpc("root_restore_competition_announcement",{p_competition_id:item.id});setBusy(null);if(error){setMessage(error.message);return}setMessage("Announcement restored.");await load()}
+ if(allowed===null)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-loading">Checking protected administration access…</div></section></main>;
+ if(!allowed)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-error"><h1>Access restricted</h1><p>Root Admin access is required.</p><Link href="/admin">Return to dashboard</Link></div></section></main>;
+ const visible=rows.filter(r=>filter==="all"||r.competition_type===filter);
+ return <main className="admin-statistics-page"><section className="admin-statistics-shell">
+ <header className="admin-statistics-hero"><div className="admin-eyebrow">ROOT ADMIN · OPERATIONS</div><h1><Swords size={28} style={{verticalAlign:"middle",marginRight:10}}/>Competition Operations</h1><p>Monitor individual and inter-community competitions, manage public announcements and preserve match history.</p></header>
+ <div className="admin-statistics-notice"><ShieldCheck size={18}/><span>Protected controls. Hiding an announcement never deletes its competition, match, scores, questions or history.</span></div>
+ {message&&<div className="admin-overview-card" role="status" style={{margin:"1rem 0"}}>{message}</div>}
+ <div style={{display:"flex",gap:".7rem",flexWrap:"wrap",alignItems:"center",margin:"1.2rem 0"}}>{[["all","All"],["individual","Individual"],["inter-community","Inter-community"],["community","Community events"]].map(([v,l])=><button key={v} className={filter===v?"button primary":"button secondary"} onClick={()=>setFilter(v)}>{l}</button>)}<button className="button secondary" onClick={()=>void load()}><RefreshCw size={15}/> Refresh</button></div>
+ <div className="admin-overview-grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))"}}>{visible.map(item=><article className="admin-overview-card" key={item.competition_type+item.id} style={{display:"grid",gap:".55rem"}}>
+ <div style={{display:"flex",justifyContent:"space-between",gap:".5rem",alignItems:"center"}}><small>{item.competition_type.replaceAll("-"," ").toUpperCase()}</small>{item.hidden_announcement&&<span style={{color:"#f0bd69",fontSize:".72rem",fontWeight:800}}>ANNOUNCEMENT HIDDEN</span>}</div>
+ <strong>{item.title}</strong><small>{item.community_a||"Player 1"}{item.community_b?" vs "+item.community_b:""}</small><small>Status: {item.status} · {item.workflow_status}</small><small>Start: {date(item.starts_at)}</small><small>End: {date(item.ends_at)}</small>
+ {item.competition_type!=="individual"&&(item.hidden_announcement?<button className="button secondary" disabled={busy===item.id} onClick={()=>void restore(item)}><Eye size={15}/> Restore announcement</button>:<button className="button secondary" disabled={busy===item.id} onClick={()=>void hide(item)}><EyeOff size={15}/> Hide announcement</button>)}
+ </article>)}</div>
+ {!visible.length&&<div className="admin-overview-card">No competition records in this category.</div>}
+ <footer className="admin-statistics-footer"><Link href="/admin">Back to Root Admin Dashboard</Link></footer>
+ </section></main>
+}
