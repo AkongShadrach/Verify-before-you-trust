@@ -38,6 +38,8 @@ async function getParticipantMatch(matchId: string) {
   if (!match) {
     return { user: authData.user, match: null, admin, response: jsonError("Competition match not found.", 404) };
   }
+  const { data: hidden } = await competitionDb.from("admin_hidden_competitions").select("competition_id").eq("competition_type", "individual").eq("competition_id", matchId).maybeSingle();
+  if (hidden) return { user: authData.user, match: null, admin, response: jsonError("This competition is not available.", 404) };
 
   if (match.player_one_id !== authData.user.id && match.player_two_id !== authData.user.id) {
     return { user: authData.user, match: null, admin, response: jsonError("You are not a participant in this match.", 403) };
