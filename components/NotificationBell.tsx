@@ -41,7 +41,8 @@ export default function NotificationBell({ placement = "floating", menuVisible =
   const [items, setItems] = useState<NotificationRow[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [updating, setUpdating] = useState(false);\n  const [replacementActionMessage, setReplacementActionMessage] = useState<string | null>(null);
+  const [updating, setUpdating] = useState(false);
+  const [replacementActionMessage, setReplacementActionMessage] = useState<string | null>(null);
 
   const unreadCount = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
   useEffect(() => { onUnreadCount?.(unreadCount); }, [unreadCount, onUnreadCount]);
@@ -189,7 +190,8 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .notification-item-top i{width:.48rem;height:.48rem;flex:0 0 .48rem;border-radius:50%;background:#62ddff}
         .notification-body{font-size:.74rem;line-height:1.45;color:#b5ced9;overflow-wrap:anywhere}
         .notification-item time{font-size:.63rem;color:#789aa9}
-        .replacement-notification-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}.replacement-notification-actions button{border:1px solid rgba(103,217,255,.28);border-radius:.55rem;padding:.5rem .65rem;background:#123d52;color:#e8faff;font-size:.7rem;font-weight:800;cursor:pointer}.replacement-notification-actions button:disabled{opacity:.5;cursor:not-allowed}\n        .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
+        .replacement-notification-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}.replacement-notification-actions button{border:1px solid rgba(103,217,255,.28);border-radius:.55rem;padding:.5rem .65rem;background:#123d52;color:#e8faff;font-size:.7rem;font-weight:800;cursor:pointer}.replacement-notification-actions button:disabled{opacity:.5;cursor:not-allowed}
+        .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
         .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
         @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap:not(.notification-bell-inline){top:200px;right:clamp(2.5rem,8vw,4rem);margin:0}}
       `}</style>
