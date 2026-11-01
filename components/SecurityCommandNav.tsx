@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { Brain, ChevronDown, ChevronUp, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
 import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
@@ -16,7 +17,7 @@ const items = [
   { key: "missions" as const, label: "Adventure", href: "/missions", icon: Trophy },
 ];
 
-export default function SecurityCommandNav({ active }: { active: ActiveView }) {
+export default function SecurityCommandNav({ active, utility }: { active: ActiveView; utility?: ReactNode }) {
   const [expanded, setExpanded] = useState(true);
   const linksId = useId();
 
@@ -44,7 +45,12 @@ export default function SecurityCommandNav({ active }: { active: ActiveView }) {
           </Link>
         ))}
       </div>
-      {active !== "competition" && <SecurityHubAccountBar placement="inline" />}
+      {(active !== "competition" || utility) && (
+        <div className="security-command-nav-utility-row">
+          {utility && <div className="security-command-nav-utility-content">{utility}</div>}
+          {active !== "competition" && <SecurityHubAccountBar placement="inline" />}
+        </div>
+      )}
     </nav>
   );
 }
