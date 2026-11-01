@@ -72,10 +72,11 @@ export default function SecurityProfile() {
       setProfile(profileRow as {display_name:string|null;username:string|null;avatar_url:string|null;created_at:string|null}|null);
       if(profileRow?.created_at) setJoinedAt(profileRow.created_at);
 
+      const clientTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
       const [
         {data:statsRow},{data:badgeRows},{data:badgeDefinitions},
         {data:campaignRows},{data:missionRows},{data:progressRows},
-        {data:assessmentRows},{data:practicalRows},
+        {data:assessmentRows},{data:practicalRows},streakResponse,
       ]=await Promise.all([
         supabase.from("challenge_user_stats").select("total_xp,total_attempts,correct_attempts,accuracy_percent,current_streak,best_streak,level").eq("user_id",auth.user.id).maybeSingle(),
         supabase.from("challenge_user_badges").select("earned_at, badge:challenge_badges(id,slug,name,description,icon,category,xp_reward)").eq("user_id",auth.user.id).order("earned_at",{ascending:false}),
@@ -85,9 +86,16 @@ export default function SecurityProfile() {
         supabase.from("challenge_mission_progress").select("mission_id,status,completed_challenges,total_challenges,xp_earned").eq("user_id",auth.user.id),
         supabase.from("security_assessments").select("score,risk_level,created_at").eq("user_id",auth.user.id).order("created_at",{ascending:false}).limit(1),
         supabase.from("simulation_attempts").select("score,completed_at").eq("user_id",auth.user.id).not("completed_at","is",null).order("completed_at",{ascending:false}).limit(1),
+        fetch(`/api/challenges/streak?timeZone=${encodeURIComponent(clientTimeZone)}`,{cache:"no-store"})
+          .then(response=>response.ok?response.json():null)
+          .catch(()=>null),
       ]);
 
-      if(statsRow)setStats(statsRow as Stats);
+      if(statsRow)setStats({
+        ...(statsRow as Stats),
+        current_streak:Number(streakResponse?.current_streak ?? (statsRow as Stats).current_streak ?? 0),
+        best_streak:Number(streakResponse?.best_streak ?? (statsRow as Stats).best_streak ?? 0),
+      });
       if(assessmentRows?.[0])setAssessment(assessmentRows[0] as Assessment);
       if(practicalRows?.[0])setPractical(practicalRows[0] as Practical);
       setCampaigns((campaignRows??[]) as Campaign[]);
