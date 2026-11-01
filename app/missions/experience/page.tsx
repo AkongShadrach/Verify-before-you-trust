@@ -1629,9 +1629,7 @@ export default function InteractiveExperiencePage() {
             </section>
             <div className={styles.outcomeActions}>
               {!allCorrect && <button className={styles.secondaryButton} onClick={retryMission}><RotateCcw size={16}/> Retry missed challenges</button>}
-              {allAnswered && <Link href="/missions" className={styles.primaryButton}>Continue to Mission Center <ArrowRight size={18}/></Link>}
               <Link href="/security-hub" className={styles.secondaryButton}>Security Hub</Link>
-              <Link href="/missions" className={styles.secondaryButton}>Mission Center</Link>
               <button className={styles.secondaryButton} onClick={restartStory}><RotateCcw size={16}/> Replay episode</button>
             </div>
             <p className={styles.prototypeNote}>Your challenge answers and XP are saved to your account. The selected game identity is stored on this device.</p>
