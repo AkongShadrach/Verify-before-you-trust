@@ -46,6 +46,8 @@ export async function POST(
 
     if (matchError) throw new Error(matchError.message);
     if (!matchData) return jsonError("Competition match not found.", 404);
+    const { data: hidden } = await competitionDb.from("admin_hidden_competitions").select("competition_id").eq("competition_type", "individual").eq("competition_id", matchId).maybeSingle();
+    if (hidden) return jsonError("This competition is not available.", 404);
 
     const match = matchData as unknown as Match;
     const userId = authData.user.id;
