@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import { Bell, CheckCheck, X } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 
@@ -58,6 +59,7 @@ function notificationDestination(item: NotificationRow): string | null {
 }
 
 export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void }) {
+  const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [items, setItems] = useState<NotificationRow[]>([]);
   const [open, setOpen] = useState(false);
@@ -144,6 +146,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "read", notificationId: id }),
+        keepalive: true,
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) {
@@ -190,7 +193,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
       {placement === "menu" ? (menuVisible && <button className="notification-menu-trigger" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}><span className="notification-menu-icon"><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</span><span>Notifications</span></button>) : <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</button>}
       {open && typeof document !== "undefined" && createPortal(<>
         <button className="notification-dismiss-layer" aria-label="Close notifications" onClick={() => setOpen(false)} />
-        <section className="notification-popover" aria-label="Notifications">
+        <section className="notification-popover" aria-label="Notifications" onClickCapture={(event) => event.stopPropagation()} onPointerDownCapture={(event) => event.stopPropagation()}>
           <header className="notification-popover-head">
             <div><strong>Notifications</strong><small>{unreadCount ? `${unreadCount} unread` : "You're all caught up"}</small></div>
             <div className="notification-head-actions">
@@ -207,13 +210,24 @@ export default function NotificationBell({ placement = "floating", menuVisible =
                 if (item.type === "intercommunity_replacement_decision") {
                   return <div key={item.id} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`}>{content}<div className="replacement-notification-actions"><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, true)}>Yes — open replacement</button><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, false)}>No — keep lineup</button></div>{replacementActionMessage && <span className="notification-body">{replacementActionMessage}</span>}</div>;
                 }
-                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={async (event) => {
+                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
                   event.preventDefault();
-                  if (!item.read_at && !(await markRead(item.id))) return;
+                  event.stopPropagation();
+
+                  // Update the visible unread state immediately, then persist in the background.
+                  if (!item.read_at) {
+                    const readAt = new Date().toISOString();
+                    setItems((current) => current.map((row) => row.id === item.id ? { ...row, read_at: readAt } : row));
+                    void markRead(item.id);
+                  }
+
                   setOpen(false);
-                  window.location.assign(href);
+                  router.push(href);
                 }}>{content}</a> :
-                  <button key={item.id} type="button" className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={() => { if (!item.read_at) void markRead(item.id); }}>{content}</button>;
+                  <button key={item.id} type="button" className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
+                    event.stopPropagation();
+                    if (!item.read_at) void markRead(item.id);
+                  }}>{content}</button>;
               })}
           </div>
           <footer className="notification-popover-foot"><span>Showing your latest 30 notifications</span></footer>
