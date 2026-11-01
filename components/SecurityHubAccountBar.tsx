@@ -12,7 +12,7 @@ type ProfileUser = {
   avatarUrl: string | null;
 };
 
-export default function SecurityHubAccountBar({ variant }: { variant?: "default" | "discovery" | "community" | "intercommunity" }) {
+export default function SecurityHubAccountBar({ variant, anchored = false }: { variant?: "default" | "discovery" | "community" | "intercommunity"; anchored?: boolean }) {
   const [user, setUser] = useState<ProfileUser | null>(null);
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -128,7 +128,7 @@ export default function SecurityHubAccountBar({ variant }: { variant?: "default"
   const initial = label.trim().charAt(0).toUpperCase() || "A";
 
   return (
-    <div ref={rootRef} className={`security-hub-account-bar${variant === "discovery" ? " security-hub-account-bar-discovery" : variant === "community" ? " security-hub-account-bar-community" : variant === "intercommunity" ? " security-hub-account-bar-intercommunity" : ""}`}>
+    <div ref={rootRef} className={`security-hub-account-bar${!anchored && variant === "discovery" ? " security-hub-account-bar-discovery" : !anchored && variant === "community" ? " security-hub-account-bar-community" : !anchored && variant === "intercommunity" ? " security-hub-account-bar-intercommunity" : ""}${anchored ? " security-hub-account-bar-anchored" : ""}`}>
       <style jsx global>{`
         .security-hub-account-bar-discovery,.security-hub-account-bar-community,.security-hub-account-bar-intercommunity{position:absolute;top:0;left:0;right:0;width:100%;height:0;padding:0 38px;z-index:70;pointer-events:none;box-sizing:border-box}
         .security-hub-account-bar-discovery .security-hub-account-menu{position:absolute;top:285px;right:38px;pointer-events:auto;z-index:75}
@@ -157,7 +157,7 @@ export default function SecurityHubAccountBar({ variant }: { variant?: "default"
 
         @media(max-width:760px){.security-hub-account-bar-discovery,.security-hub-account-bar-community,.security-hub-account-bar-intercommunity{padding:0 18px}.security-hub-account-bar-discovery .security-hub-account-menu,.security-hub-account-bar-community .security-hub-account-menu,.security-hub-account-bar-intercommunity .security-hub-account-menu{right:18px}}
       `}</style>
-      <style jsx global>{`.security-hub-account-trigger{position:relative}.security-hub-account-notification-badge{position:absolute;top:-5px;right:27px;z-index:5;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border:2px solid #fff;border-radius:999px;background:#ef4058;color:#fff;font-size:10px;font-weight:900;line-height:1;box-shadow:0 2px 7px rgba(0,0,0,.22)}`}</style>
+      <style jsx global>{`.security-hub-account-bar-anchored{position:absolute!important;top:1rem!important;right:1rem!important;left:auto!important;width:auto!important;height:auto!important;padding:0!important;z-index:70!important;pointer-events:auto!important;box-sizing:border-box}.security-hub-account-bar-anchored .security-hub-account-menu{position:relative!important;top:auto!important;right:auto!important;pointer-events:auto!important}.security-hub-account-trigger{position:relative}.security-hub-account-notification-badge{position:absolute;top:-5px;right:27px;z-index:5;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border:2px solid #fff;border-radius:999px;background:#ef4058;color:#fff;font-size:10px;font-weight:900;line-height:1;box-shadow:0 2px 7px rgba(0,0,0,.22)}`}</style>
       <div className="security-hub-account-menu">
         <button
           type="button"
