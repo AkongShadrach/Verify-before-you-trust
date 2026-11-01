@@ -21,6 +21,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ mat
       .eq("id", matchId).maybeSingle();
     if (matchError) throw new Error(matchError.message);
     if (!match) return fail("Competition match not found.", 404);
+    const { data: hidden } = await admin.from("admin_hidden_competitions").select("competition_id").eq("competition_type", "individual").eq("competition_id", matchId).maybeSingle();
+    if (hidden) return fail("This competition is not available.", 404);
 
     const userId = authData.user.id;
     const isPlayerOne = match.player_one_id === userId;
