@@ -17,23 +17,44 @@ type NotificationRow = {
 
 function notificationDestination(item: NotificationRow): string | null {
   const data = item.data ?? {};
+  const safeInternalPath = (value: unknown): string | null =>
+    typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : null;
+
+  // Prefer the exact destination attached by the event that created the notification.
+  const explicitHref = safeInternalPath(data.href);
+  if (explicitHref) return explicitHref;
+
   const competitionId = typeof data.competition_id === "string" ? data.competition_id : null;
   const invitationId = typeof data.invitation_id === "string" ? data.invitation_id : null;
+  const connectionId = typeof data.connection_id === "string" ? data.connection_id : null;
   const matchId = typeof data.match_id === "string" ? data.match_id : null;
+  const type = item.type.toLowerCase();
 
-  if (item.type === "intercommunity_team_size_proposed" || item.type === "intercommunity_team_size_agreed") {
-    return competitionId ? `/competition/communities/intercommunity/room/${encodeURIComponent(competitionId)}#team-size-proposal` : null;
+  if (invitationId || type.includes("competition_invitation")) {
+    return invitationId
+      ? `/competition/invitations#invitation-${encodeURIComponent(invitationId)}`
+      : "/competition/invitations";
   }
-  if (item.type === "competition_invitation_received" || item.type === "competition_invitation_accepted") {
-    return invitationId ? `/competition/invitations#invitation-${encodeURIComponent(invitationId)}` : "/competition/invitations";
+  if (connectionId || type.includes("community_connection")) {
+    return connectionId
+      ? `/competition/communities/connections?connection=${encodeURIComponent(connectionId)}`
+      : "/competition/communities/connections";
   }
-  if (item.type === "intercommunity_competition_invitation_received" || item.type === "intercommunity_competition_accepted") {
-    return competitionId ? `/competition/communities/intercommunity?competition=${encodeURIComponent(competitionId)}` : null;
+  if (type.includes("team_size") && competitionId) {
+    return `/competition/communities/intercommunity/room/${encodeURIComponent(competitionId)}#team-size-proposal`;
   }
   if (matchId) return `/competition/matches/${encodeURIComponent(matchId)}`;
-
-  const href = typeof data.href === "string" ? data.href : null;
-  return href && href.startsWith("/") && !href.startsWith("//") ? href : null;
+  if (competitionId && (type.includes("intercommunity") || type.includes("community_competition"))) {
+    return `/competition/communities/intercommunity?competition=${encodeURIComponent(competitionId)}`;
+  }
+  if (type.includes("intercommunity") || type.includes("community_competition")) {
+    return "/competition/communities/intercommunity";
+  }
+  if (type.includes("competition")) return "/competition";
+  if (type.includes("community")) return "/competition/communities";
+  if (type.includes("security") || type.includes("assessment") || type.includes("incident")) return "/security-hub";
+  if (type.includes("profile") || type.includes("account")) return "/profile";
+  return null;
 }
 
 export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void }) {
@@ -43,6 +64,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [replacementActionMessage, setReplacementActionMessage] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const unreadCount = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
   useEffect(() => { onUnreadCount?.(unreadCount); }, [unreadCount, onUnreadCount]);
@@ -114,23 +136,46 @@ export default function NotificationBell({ placement = "floating", menuVisible =
     setUpdating(false);
   }
 
-  async function markRead(id: string) {
-    if (!userId) return;
-    const supabase = createClient();
-    const readAt = new Date().toISOString();
-    const { error } = await supabase.from("user_notifications")
-      .update({ read_at: readAt }).eq("id", id).eq("user_id", userId);
-    if (!error) setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: readAt } : item));
+  async function markRead(id: string): Promise<boolean> {
+    if (!userId) return false;
+    setActionMessage(null);
+    const response = await fetch("/api/notifications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "read", notificationId: id }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      setActionMessage(result.error || "We couldn't mark this notification as read. Please try again.");
+      return false;
+    }
+    const readAt = typeof result.read_at === "string" ? result.read_at : new Date().toISOString();
+    setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: readAt } : item));
+    return true;
   }
 
   async function markAllRead() {
-    if (!userId || unreadCount === 0) return;
+    if (!userId || unreadCount === 0 || updating) return;
     setUpdating(true);
-    const readAt = new Date().toISOString();
-    const { error } = await createClient().from("user_notifications")
-      .update({ read_at: readAt }).eq("user_id", userId).is("read_at", null);
-    if (!error) setItems((current) => current.map((item) => item.read_at ? item : { ...item, read_at: readAt }));
-    setUpdating(false);
+    setActionMessage(null);
+    try {
+      const response = await fetch("/api/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "all" }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        setActionMessage(result.error || "We couldn't mark your notifications as read. Please try again.");
+        return;
+      }
+      const readAt = typeof result.read_at === "string" ? result.read_at : new Date().toISOString();
+      setItems((current) => current.map((item) => item.read_at ? item : { ...item, read_at: readAt }));
+    } catch {
+      setActionMessage("Connection problem. Please try marking your notifications as read again.");
+    } finally {
+      setUpdating(false);
+    }
   }
 
   if (!userId) return null;
@@ -148,6 +193,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
               <button type="button" onClick={() => setOpen(false)} aria-label="Close"><X size={17}/></button>
             </div>
           </header>
+          {actionMessage && <p className="notification-action-message" role="alert">{actionMessage}</p>}
           <div className="notification-list">
             {loading ? <p className="notification-empty">Loading notifications…</p> : items.length === 0 ? <p className="notification-empty">No notifications yet. Competition updates and important account activity will appear here.</p> :
               items.map((item) => {
@@ -156,10 +202,10 @@ export default function NotificationBell({ placement = "floating", menuVisible =
                 if (item.type === "intercommunity_replacement_decision") {
                   return <div key={item.id} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`}>{content}<div className="replacement-notification-actions"><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, true)}>Yes — open replacement</button><button type="button" disabled={updating || Boolean(item.read_at)} onClick={() => void respondToReplacementNotification(item, false)}>No — keep lineup</button></div>{replacementActionMessage && <span className="notification-body">{replacementActionMessage}</span>}</div>;
                 }
-                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
+                return href ? <a key={item.id} href={href} className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={async (event) => {
                   event.preventDefault();
+                  if (!item.read_at && !(await markRead(item.id))) return;
                   setOpen(false);
-                  if (!item.read_at) void markRead(item.id);
                   window.location.assign(href);
                 }}>{content}</a> :
                   <button key={item.id} type="button" className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={() => { if (!item.read_at) void markRead(item.id); }}>{content}</button>;
@@ -182,6 +228,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .notification-popover-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-bottom:1px solid rgba(120,190,214,.16);background:#0b2638}
         .notification-popover-head strong{display:block;font-size:.92rem}.notification-popover-head small{display:block;margin-top:.2rem;color:#8eafbd;font-size:.68rem}
         .notification-head-actions{display:flex;gap:.35rem}.notification-head-actions button{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(117,205,230,.18);border-radius:.6rem;background:rgba(255,255,255,.04);color:#bfeeff;cursor:pointer}
+        .notification-action-message{margin:0;padding:.55rem .9rem;background:rgba(255,112,112,.1);color:#ffc3c3;font-size:.7rem;line-height:1.4;border-bottom:1px solid rgba(255,112,112,.2)}
         .notification-list{overflow:auto;padding:.45rem;display:grid;gap:.35rem}
         .notification-item{display:grid;gap:.38rem;width:100%;padding:.75rem .8rem;text-align:left;text-decoration:none;border:1px solid transparent;border-radius:.7rem;background:rgba(255,255,255,.025);color:#eaf7fc;cursor:pointer}
         .notification-item.is-unread{background:rgba(61,177,214,.09);border-color:rgba(103,217,255,.16)}
