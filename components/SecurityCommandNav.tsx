@@ -45,12 +45,10 @@ export default function SecurityCommandNav({ active, utility }: { active: Active
           </Link>
         ))}
       </div>
-      {(active !== "competition" || utility) && (
-        <div className="security-command-nav-utility-row">
-          {utility && <div className="security-command-nav-utility-content">{utility}</div>}
-          {active !== "competition" && <SecurityHubAccountBar placement="inline" />}
-        </div>
-      )}
+      <div className="security-command-nav-utility-row">
+        {utility && <div className="security-command-nav-utility-content">{utility}</div>}
+        <SecurityHubAccountBar placement="inline" />
+      </div>
     </nav>
   );
 }
