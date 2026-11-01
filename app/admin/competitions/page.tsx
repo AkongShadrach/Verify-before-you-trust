@@ -4,7 +4,7 @@ import Link from "next/link";
 import {createClient} from "@/lib/browser-client";
 import {Swords,RefreshCw,EyeOff,Eye,ShieldCheck} from "lucide-react";
 type Item={id:string;competition_type:string;title:string;status:string;workflow_status:string;starts_at:string;ends_at:string;community_a:string|null;community_b:string|null;hidden_announcement:boolean};
-type RosterDetail={match?:{id:string;status:string}|null;communities:Array<{community_id:string;community_name:string;roster_status:string;members:Array<{user_id:string;display_name:string;confirmation_status:string|null}>;eligible_candidates:Array<{user_id:string;display_name:string;username:string|null}>}>;replacement_requests:Array<{affected_community_id:string;decision_status:string;requested_at:string}>};
+type RosterDetail={match?:{id:string;status:string}|null;communities:Array<{community_id:string;community_name:string;roster_status:string;members:Array<{user_id:string;display_name:string;confirmation_status:string|null}>;eligible_candidates:Array<{user_id:string;display_name:string;username:string|null}>}>;replacement_requests:Array<{affected_community_id:string;responding_community_id:string;unavailable_user_id:string;decision_status:string;requested_at:string}>};
 const date=(v:string)=>new Intl.DateTimeFormat("en-NG",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v));
 export default function CompetitionOperations(){
  const db=useMemo(()=>createClient(),[]);const [rows,setRows]=useState<Item[]>([]);const [allowed,setAllowed]=useState<boolean|null>(null);const [busy,setBusy]=useState<string|null>(null);const [message,setMessage]=useState("");const [filter,setFilter]=useState("all");const [expanded,setExpanded]=useState<string|null>(null);const [details,setDetails]=useState<Record<string,RosterDetail>>({});const [detailBusy,setDetailBusy]=useState<string|null>(null);
@@ -13,6 +13,21 @@ export default function CompetitionOperations(){
  async function hide(item:Item){if(!window.confirm("Hide this announcement from the Community Hub? The competition and all match records will remain unchanged."))return;setBusy(item.id);const {error}=await db.rpc("root_hide_competition_announcement",{p_competition_id:item.id,p_competition_type:item.competition_type,p_reason:"Hidden by Root Admin"});setBusy(null);if(error){setMessage(error.message);return}setMessage("Announcement hidden. Competition records were preserved.");await load()}
  async function restore(item:Item){setBusy(item.id);const {error}=await db.rpc("root_restore_competition_announcement",{p_competition_id:item.id});setBusy(null);if(error){setMessage(error.message);return}setMessage("Announcement restored.");await load()}
  async function toggleRoster(item:Item){if(expanded===item.id){setExpanded(null);return}setExpanded(item.id);if(details[item.id])return;setDetailBusy(item.id);const {data,error}=await db.rpc("root_get_intercommunity_roster_details",{p_competition_id:item.id});setDetailBusy(null);if(error){setMessage(error.message);return}setDetails(current=>({...current,[item.id]:data as RosterDetail}))}
+ async function decideReplacement(item:Item,request:RosterDetail["replacement_requests"][number],accept:boolean){
+  const label=accept?"accept and open an optional replacement window for the opposing community":"decline the optional replacement window and preserve its submitted lineup";
+  if(!window.confirm(`Root Admin: ${label}?`))return;
+  const key=item.id+request.affected_community_id;
+  setBusy(key);
+  const {error}=await db.rpc("root_respond_intercommunity_replacement_request",{p_competition_id:item.id,p_affected_community_id:request.affected_community_id,p_accept:accept});
+  setBusy(null);
+  if(error){setMessage(error.message);return}
+  setMessage(accept?"Optional replacement window opened for the responding community.":"Optional replacement window declined; the responding community's lineup remains unchanged.");
+  setDetailBusy(item.id);
+  const {data,error:detailError}=await db.rpc("root_get_intercommunity_roster_details",{p_competition_id:item.id});
+  setDetailBusy(null);
+  if(detailError){setMessage(detailError.message);return}
+  setDetails(current=>({...current,[item.id]:data as RosterDetail}));
+ }
  async function markUnavailable(item:Item,team:RosterDetail["communities"][number],member:RosterDetail["communities"][number]["members"][number]){
   if(!window.confirm(`Mark ${member.display_name} unavailable and reopen only ${team.community_name}'s roster? The opposing community's lineup and confirmations will be preserved.`))return;
   const reason=window.prompt("Optional reason for the audit record:")||"";
@@ -52,7 +67,7 @@ export default function CompetitionOperations(){
  {team.members.map(member=><div key={member.user_id} style={{display:"flex",justifyContent:"space-between",gap:".5rem",alignItems:"center",padding:".35rem 0",fontSize:".82rem"}}><span>{member.display_name}<br/><small>Confirmation: {member.confirmation_status||"pending"}</small></span>{member.confirmation_status!=="unavailable"&&<button className="button secondary" style={{fontSize:".72rem",padding:".35rem .55rem"}} disabled={busy===member.user_id||Boolean(details[item.id]?.match)} onClick={()=>void markUnavailable(item,team,member)}>{busy===member.user_id?"Saving…":"Mark unavailable"}</button>}</div>)}
  {team.eligible_candidates.length>0&&<details><summary>Eligible replacement candidates</summary>{team.eligible_candidates.map(candidate=><p key={candidate.user_id} style={{fontSize:".82rem"}}>{candidate.display_name}{candidate.username?" · @"+candidate.username:""}</p>)}</details>}
  </section>)}
- {details[item.id].replacement_requests.length>0&&<section><strong>Replacement requests</strong>{details[item.id].replacement_requests.map((request,index)=><p key={request.affected_community_id+index} style={{fontSize:".82rem"}}>Decision: {request.decision_status} · {date(request.requested_at)}</p>)}</section>}
+ {details[item.id].replacement_requests.length>0&&<section><strong>Replacement requests</strong>{details[item.id].replacement_requests.map((request,index)=><div key={request.affected_community_id+index} style={{padding:".55rem 0",borderTop:"1px solid rgba(130,160,190,.2)"}}><p style={{fontSize:".82rem"}}>Affected community: {details[item.id].communities.find(team=>team.community_id===request.affected_community_id)?.community_name||"Community"} · Decision: {request.decision_status} · {date(request.requested_at)}</p>{request.decision_status==="pending"&&!details[item.id].match&&<div style={{display:"flex",gap:".5rem",flexWrap:"wrap"}}><button className="button primary" disabled={busy===item.id+request.affected_community_id} onClick={()=>void decideReplacement(item,request,true)}>Yes · Open optional replacement</button><button className="button secondary" disabled={busy===item.id+request.affected_community_id} onClick={()=>void decideReplacement(item,request,false)}>No · Preserve lineup</button></div>}</div>)}</section>}
  </>:<small>No roster details returned.</small>}</div>}
  </article>)}</div>
  {!visible.length&&<div className="admin-overview-card">No competition records in this category.</div>}
