@@ -58,7 +58,7 @@ export default function CompetitionPage() {
       <SecurityCommandNav active="competition" />
       <div className="competition-shell">
         <header className="competition-hero">
-          <SecurityHubAccountBar placement="competition" />
+          
           <div className="competition-mark"><Trophy size={26} /></div>
           <p className="competition-eyebrow">VERIFY BEFORE YOU TRUST</p>
           <h1>Competition Arena</h1>
