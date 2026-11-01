@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
@@ -22,7 +22,7 @@ type Scoreboard = {
 
 export default function InterCommunityMatchPage() {
   const {matchId} = useParams<{matchId:string}>();
-  const [question,setQuestion]=useState<Question|null>(null);
+  const db=useMemo(()=>createClient(),[]);\n  const [question,setQuestion]=useState<Question|null>(null);
   const [scoreboard,setScoreboard]=useState<Scoreboard|null>(null);
   const [selected,setSelected]=useState<number|null>(null);
   const [submitted,setSubmitted]=useState(false);
