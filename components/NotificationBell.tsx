@@ -58,7 +58,7 @@ function notificationDestination(item: NotificationRow): string | null {
   return null;
 }
 
-export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void }) {
+export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount, onNavigate }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void; onNavigate?: () => void }) {
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [items, setItems] = useState<NotificationRow[]>([]);
@@ -193,7 +193,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
       {placement === "menu" ? (menuVisible && <button className="notification-menu-trigger" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}><span className="notification-menu-icon"><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</span><span>Notifications</span></button>) : <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</button>}
       {open && typeof document !== "undefined" && createPortal(<>
         <button className="notification-dismiss-layer" aria-label="Close notifications" onClick={() => setOpen(false)} />
-        <section className="notification-popover" aria-label="Notifications" onClickCapture={(event) => event.stopPropagation()} onPointerDownCapture={(event) => event.stopPropagation()}>
+        <section data-account-menu-portal="true" className="notification-popover" aria-label="Notifications" onClickCapture={(event) => event.stopPropagation()} onPointerDownCapture={(event) => event.stopPropagation()} onMouseDownCapture={(event) => event.stopPropagation()}>
           <header className="notification-popover-head">
             <div><strong>Notifications</strong><small>{unreadCount ? `${unreadCount} unread` : "You're all caught up"}</small></div>
             <div className="notification-head-actions">
@@ -222,6 +222,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
                   }
 
                   setOpen(false);
+                  onNavigate?.();
                   router.push(href);
                 }}>{content}</a> :
                   <button key={item.id} type="button" className={`notification-item ${item.read_at ? "is-read" : "is-unread"}`} onClick={(event) => {
