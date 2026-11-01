@@ -14340,6 +14340,12 @@ button.security-area-card:focus-visible {
 
 /* Shared utility row: Explore on the left, account avatar on the right.
    Keeping both inside the navigation prevents overlap with the page hero. */
+/* When the command grid is expanded, place Explore and the avatar
+   directly beneath it. Keep the 55px offset only in collapsed mode. */
+.security-command-nav.is-expanded .security-command-nav-utility-row{
+  top:0!important;
+}
+
 .security-command-nav-utility-row{
   position:relative!important;
   top:55px!important;
