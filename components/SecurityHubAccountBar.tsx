@@ -12,7 +12,7 @@ type ProfileUser = {
   avatarUrl: string | null;
 };
 
-export default function SecurityHubAccountBar({ variant, anchored = false }: { variant?: "default" | "discovery" | "community" | "intercommunity"; anchored?: boolean }) {
+export default function SecurityHubAccountBar() {
   const [user, setUser] = useState<ProfileUser | null>(null);
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -128,7 +128,7 @@ export default function SecurityHubAccountBar({ variant, anchored = false }: { v
   const initial = label.trim().charAt(0).toUpperCase() || "A";
 
   return (
-    <div ref={rootRef} className={`security-hub-account-bar${variant === "discovery" ? " security-hub-account-bar-discovery" : variant === "community" ? " security-hub-account-bar-community" : variant === "intercommunity" ? " security-hub-account-bar-intercommunity" : ""}${anchored ? " security-hub-account-bar-anchored" : ""}`}>
+    <div ref={rootRef} className="security-hub-account-bar">
       <style jsx global>{`
         html body .security-hub-account-bar{position:absolute!important;top:1rem!important;right:1rem!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;z-index:90!important;pointer-events:auto!important;box-sizing:border-box!important}
         html body .security-hub-account-bar .security-hub-account-menu{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;display:block!important;z-index:91!important}
