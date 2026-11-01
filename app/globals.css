@@ -14336,3 +14336,51 @@ button.security-area-card:focus-visible {
 .security-command-nav.is-collapsed .security-hub-account-bar-inline{
   margin-top:3.2rem!important;
 }
+
+
+/* Shared utility row: Explore on the left, account avatar on the right.
+   Keeping both inside the navigation prevents overlap with the page hero. */
+.security-command-nav-utility-row{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:76px!important;
+  margin:0!important;
+  padding:8px 0!important;
+  box-sizing:border-box!important;
+  z-index:4!important;
+}
+.security-command-nav-utility-content{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-width:0!important;
+  position:relative!important;
+  z-index:5!important;
+}
+.security-command-nav-utility-row .security-hub-account-bar-inline{
+  position:absolute!important;
+  top:50%!important;
+  right:0!important;
+  left:auto!important;
+  bottom:auto!important;
+  width:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  display:block!important;
+  transform:translateY(-50%)!important;
+  z-index:6!important;
+}
+.security-command-nav.is-collapsed{
+  min-height:0!important;
+}
+.security-command-nav.is-collapsed .security-command-nav-utility-row{
+  min-height:76px!important;
+}
+.security-command-nav.is-collapsed .security-command-nav-utility-row .security-hub-account-bar-inline{
+  top:50%!important;
+  margin:0!important;
+}
