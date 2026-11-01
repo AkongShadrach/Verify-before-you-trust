@@ -97,7 +97,7 @@ export default function MissionsIndex() {
   }), [campaigns, missions, progress, signedIn]);
 
   if (loading) return <main className={styles.shell}>
-      <SecurityCommandNav active="missions" /><div className={styles.accountAvatarPosition}><SecurityHubAccountBar /></div><section className={styles.content}>
+      <SecurityCommandNav active="missions" /><section className={styles.content}>
         <ChallengeFriend compact /><p>Loading missions...</p></section></main>;
 
   if (!campaigns.length) return <main className={styles.shell}><section className={styles.content}><div className={styles.card}><ShieldAlert size={34}/><h2>No episodes available yet</h2><p>New episodes are being prepared. Check back soon.</p></div></section></main>;
@@ -105,7 +105,6 @@ export default function MissionsIndex() {
   return (
     <main className={styles.shell}>
       <SecurityCommandNav active="missions" />
-      <div className={styles.accountAvatarPosition}><SecurityHubAccountBar /></div>
       <section className={styles.hero}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>MISSION CENTER</div><h1>Your Security Adventure</h1>
         <p>Progress through story-driven seasons that turn cybersecurity knowledge into decisions you can make under pressure.</p>
