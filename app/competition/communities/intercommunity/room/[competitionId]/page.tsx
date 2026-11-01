@@ -4,7 +4,6 @@ import {useParams} from "next/navigation";
 import Link from "next/link";
 import {createClient} from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
-import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Interest={community_id:string;user_id:string;display_name:string;username:string|null;lifetime_xp:number;game_level:number};
 type Rep={user_id:string;display_name:string;confirmation_status:string;is_ready:boolean};
