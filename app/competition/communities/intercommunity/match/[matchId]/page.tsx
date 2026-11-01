@@ -22,7 +22,8 @@ type Scoreboard = {
 
 export default function InterCommunityMatchPage() {
   const {matchId} = useParams<{matchId:string}>();
-  const db=useMemo(()=>createClient(),[]);\n  const [question,setQuestion]=useState<Question|null>(null);
+  const db=useMemo(()=>createClient(),[]);
+  const [question,setQuestion]=useState<Question|null>(null);
   const [scoreboard,setScoreboard]=useState<Scoreboard|null>(null);
   const [selected,setSelected]=useState<number|null>(null);
   const [submitted,setSubmitted]=useState(false);
@@ -32,8 +33,6 @@ export default function InterCommunityMatchPage() {
   const [notice,setNotice]=useState("");
   const [serverOffset,setServerOffset]=useState(0);
   const [now,setNow]=useState(Date.now());
-  const advancing=useRef(false);
-  const db=createClient();
 
   const load=useCallback(async()=>{
     const {data,error:questionError}=await db.rpc("get_intercommunity_match_question",{p_match_id:matchId});
