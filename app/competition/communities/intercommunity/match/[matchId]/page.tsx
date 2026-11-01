@@ -54,9 +54,9 @@ export default function InterCommunityMatchPage() {
       return;
     }
     if(advanceError && !/current question is still active|two-minute round break is still in progress/i.test(advanceError.message)){
-      setError(questionError.message||advanceError.message);
+      setError(questionError?.message||advanceError.message);
     } else if(boardError && !/Scoreboard is unavailable during active gameplay/i.test(boardError.message)){
-      setError(questionError.message||boardError.message);
+      setError(questionError?.message||boardError.message);
     }
     setQuestion(null);setLoading(false);
   },[db,matchId]);
