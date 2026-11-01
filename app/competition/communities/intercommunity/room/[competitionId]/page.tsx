@@ -11,7 +11,8 @@ type Rep={user_id:string;display_name:string;confirmation_status:string;is_ready
 type Team={community_id:string;name:string;participant_count:number;ready_count:number;ready_required:number;roster_status:string;members:Rep[]};
 type Room={competition:{id:string;title:string;description:string|null;starts_at:string;ends_at:string;status:string;workflow_status:string};teams:Team[];my_community_id:string;my_confirmation_status:string;agreed_team_size:number|null};
 type Roster={teams:Array<{community_id:string;roster_status:string;representatives:Rep[]}>};
-type Proposal={proposal_id:string;team_size:number};\ntype ReplacementRequest={affected_community_id:string;responding_community_id:string;unavailable_user_id:string;decision_status:string;requested_at:string};
+type Proposal={proposal_id:string;team_size:number};
+type ReplacementRequest={affected_community_id:string;responding_community_id:string;unavailable_user_id:string;decision_status:string;requested_at:string};
 
 export default function InterCommunityPreparationRoom(){
  const {competitionId:id}=useParams<{competitionId:string}>(),db=useMemo(()=>createClient(),[]);
@@ -27,7 +28,8 @@ export default function InterCommunityPreparationRoom(){
   if(isAdmin){
    const [i,rs,n,repl]=await Promise.all([db.rpc("get_intercommunity_interested_members",{p_competition_id:id}),db.rpc("get_intercommunity_roster",{p_competition_id:id}),db.from("user_notifications").select("data").eq("user_id",uid).eq("type","intercommunity_team_size_proposed").order("created_at",{ascending:false}).limit(30),db.rpc("get_intercommunity_replacement_requests",{p_competition_id:id})]);
    if(i.error){setInterested([]);setInterestError(i.error.message)}else{setInterested((i.data||[]) as Interest[]);setInterestError("")}
-   if(rs.error){setRoster(null);setRosterError(rs.error.message)}else{setRoster(rs.data as Roster);setRosterError("")}\n   if(repl.error){setReplacementRequests([]);setRosterError(repl.error.message)}else{setReplacementRequests((repl.data||[]) as ReplacementRequest[])}
+   if(rs.error){setRoster(null);setRosterError(rs.error.message)}else{setRoster(rs.data as Roster);setRosterError("")}
+   if(repl.error){setReplacementRequests([]);setRosterError(repl.error.message)}else{setReplacementRequests((repl.data||[]) as ReplacementRequest[])}
    const p=(n.data||[]).map((x:any)=>x.data).find((x:any)=>x?.competition_id===id&&typeof x.proposal_id==="string");
    setProposal(p?{proposal_id:String(p.proposal_id),team_size:Number(p.team_size)}:null);
   }else{setInterested([]);setInterestError("");setRoster(null);setRosterError("");setProposal(null);setReplacementRequests([])}
@@ -76,7 +78,8 @@ export default function InterCommunityPreparationRoom(){
  <div className="teams">{[mine,other].map((t,i)=>t&&<section className="room-panel" key={t.community_id}><h2>{i===0?"Your community":"Opposing community"}</h2><h3>{t.name}</h3><p>{t.participant_count} selected · {t.ready_count} confirmed · team size {t.ready_required||room.agreed_team_size||"—"}</p>{t.members.map(m=><div className="member" key={m.user_id}><span>{m.display_name}</span><b>{m.confirmation_status}</b></div>)}{!t.members.length&&<p>Representatives have not been selected yet.</p>}</section>)}</div>
  </>}
  </div><style jsx global>{`
-.preparation-room-page .room-notice-slot{position:relative!important;z-index:100!important;display:block!important;width:100%!important;isolation:isolate!important;margin:.35rem 0 1rem!important;padding-top:0!important;clear:both!important}.preparation-room-page .room-success-notice{position:relative!important;z-index:101!important;display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;scroll-margin-top:6rem!important;border-radius:.75rem!important;padding:.8rem .9rem!important;font-size:.95rem!important;line-height:1.45!important;font-weight:600!important;text-align:left!important;color:#9af0c9!important;border:1px solid rgba(83,226,174,.25)!important;background:rgba(83,226,174,.08)!important;box-shadow:none!important}\n.preparation-room-page .room-hero,.preparation-room-page .room-panel{background:rgba(6,29,43,.82)!important;border:1px solid rgba(106,190,219,.22)!important;border-radius:1.25rem!important;padding:clamp(1rem,4vw,2rem)!important;color:#edf7fb!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important}
+.preparation-room-page .room-notice-slot{position:relative!important;z-index:100!important;display:block!important;width:100%!important;isolation:isolate!important;margin:.35rem 0 1rem!important;padding-top:0!important;clear:both!important}.preparation-room-page .room-success-notice{position:relative!important;z-index:101!important;display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;scroll-margin-top:6rem!important;border-radius:.75rem!important;padding:.8rem .9rem!important;font-size:.95rem!important;line-height:1.45!important;font-weight:600!important;text-align:left!important;color:#9af0c9!important;border:1px solid rgba(83,226,174,.25)!important;background:rgba(83,226,174,.08)!important;box-shadow:none!important}
+.preparation-room-page .room-hero,.preparation-room-page .room-panel{background:rgba(6,29,43,.82)!important;border:1px solid rgba(106,190,219,.22)!important;border-radius:1.25rem!important;padding:clamp(1rem,4vw,2rem)!important;color:#edf7fb!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important}
 .preparation-room-page .room-hero{text-align:center}
 .preparation-room-page .room-hero h1{color:#f5fbff!important;font-size:clamp(1.8rem,6vw,2.8rem)!important;line-height:1.12!important;margin:.7rem 0!important;font-weight:800!important}
 .preparation-room-page .room-hero>span{color:#69d8f5!important;font-size:.75rem!important;font-weight:900!important;letter-spacing:.12em!important}
