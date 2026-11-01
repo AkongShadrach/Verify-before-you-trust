@@ -14270,3 +14270,17 @@ button.security-area-card:focus-visible {
     margin-top:-1rem!important;
   }
 }
+
+
+/* Keep the Security Hub grid directly beneath the global logo bar.
+   The previous sticky offset pushed it down and exposed a large empty gap. */
+.security-command-nav{
+  top:0!important;
+  margin-top:0!important;
+}
+@media(max-width:760px){
+  .security-command-nav{
+    top:0!important;
+    margin-top:0!important;
+  }
+}
