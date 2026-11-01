@@ -14114,7 +14114,7 @@ button.security-area-card:focus-visible {
   box-shadow:0 14px 35px rgba(0,20,32,.18),inset 0 1px rgba(255,255,255,.06);
   backdrop-filter:blur(14px);
 }
-.security-command-nav a{
+.security-command-nav-inner a{
   min-height:2.9rem;
   display:flex;
   align-items:center;
@@ -14129,10 +14129,10 @@ button.security-area-card:focus-visible {
   white-space:nowrap;
   transition:background .18s ease,color .18s ease,transform .18s ease;
 }
-.security-command-nav a svg{color:#46eab6}
+.security-command-nav-inner a svg{color:#46eab6}
 /* Keep all command-nav icons at the same moderate size used by the
    original Profile, Practical, and Missions icons. */
-.security-command-nav a svg{
+.security-command-nav-inner a svg{
   width:17px;
   height:17px;
   flex:0 0 17px;
@@ -14152,24 +14152,24 @@ button.security-area-card:focus-visible {
   flex:0 0 17px;
 }
 
-.security-command-nav a:hover{
+.security-command-nav-inner a:hover{
   color:#fff;
   background:rgba(255,255,255,.055);
   transform:translateY(-1px);
 }
-.security-command-nav a:hover svg{color:#fff}
-.security-command-nav a.active{
+.security-command-nav-inner a:hover svg{color:#fff}
+.security-command-nav-inner a.active{
   color:#46eab6;
   background:linear-gradient(135deg,#0a5b7b,#08415e);
   box-shadow:0 5px 16px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09);
 }
-.security-command-nav a.active svg{color:#46eab6}
+.security-command-nav-inner a.active svg{color:#46eab6}
 @media(max-width:760px){
   .security-command-nav{width:calc(100% - .5rem);margin-bottom:.75rem;top:78px}
   .security-command-nav-inner{grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
-  .security-command-nav a{min-width:0;min-height:3.7rem;flex-direction:column;justify-content:center;gap:.22rem;font-size:.64rem;padding:.45rem .2rem;white-space:normal;text-align:center;line-height:1.15}
-  .security-command-nav a span{overflow-wrap:anywhere}
-  .security-command-nav a svg{width:17px;height:17px;flex:0 0 17px}
+  .security-command-nav-inner a{min-width:0;min-height:3.7rem;flex-direction:column;justify-content:center;gap:.22rem;font-size:.64rem;padding:.45rem .2rem;white-space:normal;text-align:center;line-height:1.15}
+  .security-command-nav-inner a span{overflow-wrap:anywhere}
+  .security-command-nav-inner a svg{width:17px;height:17px;flex:0 0 17px}
 }
 
 /* Use a metallic crossed-swords glyph for the Adventure navigation item. */
@@ -14283,4 +14283,22 @@ button.security-area-card:focus-visible {
     top:0!important;
     margin-top:0!important;
   }
+}
+
+
+/* Keep the account shortcuts visually identical to the Competition account menu.
+   The grid's mobile column layout must never cascade into the account links. */
+.security-command-nav .security-hub-account-bar .security-hub-account-link{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  text-align:left!important;
+}
+.security-command-nav .security-hub-account-bar .security-hub-account-link svg{
+  flex:0 0 21px!important;
+}
+.security-command-nav.is-collapsed .security-hub-account-bar-inline{
+  margin-top:3.2rem!important;
 }
