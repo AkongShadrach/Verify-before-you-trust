@@ -7,7 +7,6 @@ import { ArrowRight, Award, CheckCircle2, Gamepad2, LockKeyhole, ShieldAlert, Ta
 import { createClient } from "@/lib/browser-client";
 import styles from "./missions.module.css";
 import ChallengeFriend from "@/components/ChallengeFriend";
-import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Campaign = { id: string; slug: string; title: string; subtitle: string | null; description: string | null; difficulty: string; completion_xp: number; cover_icon: string };
 type Mission = { id: string; campaign_id: string; slug: string; mission_number: number; title: string; briefing: string | null; difficulty: string; challenge_count: number; completion_xp: number };
