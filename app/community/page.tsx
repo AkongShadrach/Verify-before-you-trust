@@ -301,7 +301,7 @@ function CommunityContent() {
         <div className="community-competition-heading"><div><small>COMPETITION ARENA · LIVE UPDATES</small><h2>Cybersecurity competitions</h2><p>Public community competitions, upcoming challenges and recent results. All from the existing Competition Arena.</p></div><span className="community-live-dot" aria-hidden="true" /></div>
         {publicCompetitions.length > 0 ? <>
           {publicCompetitions.filter(item => item.competition_status === "live" && item.competition_type === "inter-community").map(item => {
-            const sides = item.community_name.split(/\\s+vs\\s+/i);
+            const sides = item.community_name.split(/\s+vs\s+/i);
             const leftName = sides[0]?.trim() || "Community One";
             const rightName = sides.slice(1).join(" vs ").trim() || "Community Two";
             return <Link key={item.competition_id} href="/competition/communities/intercommunity" className="community-live-announcement" aria-label={`Live match: ${leftName} versus ${rightName}. ${item.competition_title}`}>
