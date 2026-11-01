@@ -69,13 +69,16 @@ export default function CompetitionOperations(){
   await load();
  }
 
- async function toggleAudit(){
-  if(auditOpen){setAuditOpen(false);return}
-  setAuditOpen(true);setAuditBusy(true);
+ async function loadAudit(){
+  setAuditBusy(true);
   const {data,error}=await db.rpc("root_list_competition_operations_audit",{p_limit:100,p_competition_id:null});
   setAuditBusy(false);
   if(error){setMessage(error.message);return}
   setAuditRows((data||[]) as AuditRow[]);
+ }
+ async function toggleAudit(){
+  if(auditOpen){setAuditOpen(false);return}
+  setAuditOpen(true);await loadAudit();
  }
  if(allowed===null)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-loading">Checking protected administration access…</div></section></main>;
  if(!allowed)return <main className="admin-statistics-page"><section className="admin-statistics-shell"><div className="admin-error"><h1>Access restricted</h1><p>Root Admin access is required.</p><Link href="/admin">Return to dashboard</Link></div></section></main>;
@@ -84,7 +87,7 @@ export default function CompetitionOperations(){
  <header className="admin-statistics-hero"><div className="admin-eyebrow">ROOT ADMIN · OPERATIONS</div><h1><Swords size={28} style={{verticalAlign:"middle",marginRight:10}}/>Competition Operations</h1><p>Monitor individual and inter-community competitions, manage public announcements and preserve match history.</p></header>
  <div className="admin-statistics-notice"><ShieldCheck size={18}/><span>Protected controls. Administrative actions are recorded in an access-restricted audit log. Hiding an announcement never deletes its competition, match, scores, questions or history.</span></div>
  <div style={{display:"flex",justifyContent:"flex-end",marginTop:"1rem"}}><button className="button secondary" onClick={()=>void toggleAudit()}><ShieldCheck size={15}/>{auditOpen?"Close operations audit":"View operations audit"}</button></div>
- {auditOpen&&<section className="admin-overview-card" style={{margin:"1rem 0",padding:"1rem"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:".7rem",flexWrap:"wrap"}}><div><strong>Competition Operations Audit</strong><p><small>Latest 100 recorded Root Admin actions. Only Root Admins can retrieve this history.</small></p></div><button className="button secondary" disabled={auditBusy} onClick={()=>void toggleAudit()}><RefreshCw size={14}/> Refresh audit</button></div>
+ {auditOpen&&<section className="admin-overview-card" style={{margin:"1rem 0",padding:"1rem"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:".7rem",flexWrap:"wrap"}}><div><strong>Competition Operations Audit</strong><p><small>Latest 100 recorded Root Admin actions. Only Root Admins can retrieve this history.</small></p></div><button className="button secondary" disabled={auditBusy} onClick={()=>void loadAudit()}><RefreshCw size={14}/> Refresh audit</button></div>
  {auditBusy?<p><small>Loading audit history…</small></p>:auditRows.length===0?<p><small>No administrative actions have been recorded yet.</small></p>:<div style={{display:"grid",gap:".65rem",marginTop:".8rem"}}>{auditRows.map(entry=><article key={entry.audit_id} style={{padding:".75rem",border:"1px solid rgba(130,160,190,.2)",borderRadius:10,background:"rgba(5,15,30,.28)"}}><div style={{display:"flex",justifyContent:"space-between",gap:".6rem",flexWrap:"wrap"}}><strong style={{fontSize:".86rem"}}>{entry.action_type.replaceAll("_"," ").toUpperCase()}</strong><small>{date(entry.created_at)}</small></div><p style={{fontSize:".82rem",margin:".35rem 0"}}>{entry.competition_title||"Competition"}{entry.community_name?" · "+entry.community_name:""}{entry.affected_user_name?" · Participant: "+entry.affected_user_name:""}</p><small>Performed by {entry.actor_display_name}</small>{Object.keys(entry.details||{}).length>0&&<details style={{marginTop:".4rem"}}><summary style={{fontSize:".78rem",cursor:"pointer"}}>Action details</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:".72rem",color:"#a9bfd5",marginTop:".4rem"}}>{JSON.stringify(entry.details,null,2)}</pre></details>}</article>)}</div>}</section>}
  {message&&<div className="admin-overview-card" role="status" style={{margin:"1rem 0"}}>{message}</div>}
  <div style={{display:"flex",gap:".7rem",flexWrap:"wrap",alignItems:"center",margin:"1.2rem 0"}}>{[["all","All"],["individual","Individual"],["inter-community","Inter-community"],["community","Community events"]].map(([v,l])=><button key={v} className={filter===v?"button primary":"button secondary"} onClick={()=>setFilter(v)}>{l}</button>)}<button className="button secondary" onClick={()=>void load()}><RefreshCw size={15}/> Refresh</button></div>
