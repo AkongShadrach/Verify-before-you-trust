@@ -357,7 +357,7 @@ export default function SecurityHub() {
     <main id="security-hub-top" className="security-hub-page-shell">
       <SecurityCommandNav active="hub" />
       <div className="security-hub-experience">
-      <section className="section" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
+      <section className="section security-explore-row" style={{ paddingTop: "0.5rem", paddingBottom: "0.25rem" }}>
         <details className="security-explore" style={{ width: "fit-content", maxWidth: "100%" }}>
           <summary style={{ width: "fit-content", maxWidth: "100%", minHeight: "2.75rem", padding: "0.65rem 0.9rem", borderRadius: "0.7rem" }}>
             <span>Explore</span>
@@ -489,6 +489,29 @@ export default function SecurityHub() {
 
       </div>
       <style>{`
+
+        
+        /* Keep Explore on the same horizontal row as the account avatar.
+           The account control occupies the reserved area immediately below the grid. */
+        .security-hub-page-shell .security-explore-row{
+          margin-top:-9rem!important;
+          min-height:7rem;
+          display:flex;
+          align-items:flex-start;
+          justify-content:flex-start;
+          position:relative;
+          z-index:5;
+          pointer-events:none;
+        }
+        .security-hub-page-shell .security-explore-row .security-explore{
+          pointer-events:auto;
+        }
+        @media(max-width:760px){
+          .security-hub-page-shell .security-explore-row{
+            margin-top:-9rem!important;
+            min-height:7rem;
+          }
+        }
 
         .security-hub-page-shell .security-hub-motto{color:#ffffff!important}
         .security-hub-page-shell{
