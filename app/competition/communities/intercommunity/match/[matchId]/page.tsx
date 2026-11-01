@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
+import CompetitionAudio from "@/components/CompetitionAudio";
+import { playGameSound } from "@/app/missions/experience/game-audio";
 import { ShieldCheck, UserRoundSearch, Trophy, TrendingUp, Eye } from "lucide-react";
 
 type Question = {
@@ -98,7 +100,7 @@ export default function InterCommunityMatchPage() {
       p_match_id:matchId,p_selected_choice_index:selected
     });
     if(submitError){setError(submitError.message)}
-    else{setSubmitted(true);setNotice(data?.message||"Your answer has been recorded.");setSelected(null)}
+    else{setSubmitted(true);setNotice(data?.message||"Your answer has been recorded.");setSelected(null);if(typeof data?.correct === "boolean")playGameSound(data.correct?"correct":"incorrect");else if(typeof data?.is_correct === "boolean")playGameSound(data.is_correct?"correct":"incorrect");}
     setBusy(false);await load();
   }
 
@@ -111,6 +113,7 @@ export default function InterCommunityMatchPage() {
 
   return <main className="ic-match-page">
     <SecurityCommandNav active="competition"/>
+    <CompetitionAudio active={Boolean(question) || scoreboard?.match_status === "round_break"} completed={scoreboard?.match_status === "completed"}/>
     <div className="ic-match-shell">
       <Link className="ic-back" href="/competition/communities/intercommunity">← Inter-community competitions</Link>
       <header className="ic-hero"><span>VERIFY BEFORE YOU TRUST · COMMUNITY SHOWDOWN</span><h1>Inter-community match</h1><p>Three rounds. Shared questions. One community victory.</p></header>
