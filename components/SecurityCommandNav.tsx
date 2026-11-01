@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Brain, ChevronDown, ChevronUp, LayoutDashboard, Target, Trophy, UserRound } from "lucide-react";
+import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type ActiveView = "hub" | "profile" | "assessment" | "practical" | "missions" | "competition";
 
@@ -43,6 +44,7 @@ export default function SecurityCommandNav({ active }: { active: ActiveView }) {
           </Link>
         ))}
       </div>
+      {active !== "competition" && <SecurityHubAccountBar placement="inline" />}
     </nav>
   );
 }
