@@ -1,7 +1,8 @@
 import "./globals.css";
 import "./security-area-cards.css";
 import "./admin-polish.css";
-import { Header, Footer } from "@/components/ui";
+import { Header } from "@/components/ui";
+import RouteAwareFooter from "@/components/RouteAwareFooter";
 import { BackToTop } from "@/components/BackToTopButton";
 import { Analytics } from "@vercel/analytics/next";
 import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync";
@@ -57,7 +58,7 @@ export default function Layout({
         <IncidentNavStyles />
         {children}
         <BackToTop />
-        <Footer />
+        <RouteAwareFooter />
         <Analytics />
       </body>
     </html>
