@@ -14340,15 +14340,16 @@ button.security-area-card:focus-visible {
 
 /* Shared utility row: Explore on the left, account avatar on the right.
    Keeping both inside the navigation prevents overlap with the page hero. */
-/* Share the Security Hub utility/avatar row geometry across all command-nav pages.
-   In collapsed mode, keep the avatar row 40px below the grid toggle button. */
+/* Shared utility/avatar row. When the grid is collapsed, create a real
+   40px gap after the 42px toggle before the avatar/Explore row begins. */
 .security-command-nav.is-expanded .security-command-nav-utility-row{
   top:0!important;
+  margin-top:0!important;
 }
 
 .security-command-nav-utility-row{
   position:relative!important;
-  top:40px!important;
+  top:0!important;
   display:flex!important;
   align-items:center!important;
   justify-content:space-between!important;
@@ -14385,7 +14386,9 @@ button.security-area-card:focus-visible {
   min-height:0!important;
 }
 .security-command-nav.is-collapsed .security-command-nav-utility-row{
-  min-height:76px!important;
+  min-height:64px!important;
+  margin-top:calc(2.65rem + 40px)!important;
+  padding:0!important;
 }
 .security-command-nav.is-collapsed .security-command-nav-utility-row .security-hub-account-bar-inline{
   top:50%!important;
