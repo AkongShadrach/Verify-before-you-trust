@@ -139,19 +139,24 @@ export default function NotificationBell({ placement = "floating", menuVisible =
   async function markRead(id: string): Promise<boolean> {
     if (!userId) return false;
     setActionMessage(null);
-    const response = await fetch("/api/notifications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "read", notificationId: id }),
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.success) {
-      setActionMessage(result.error || "We couldn't mark this notification as read. Please try again.");
+    try {
+      const response = await fetch("/api/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "read", notificationId: id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        setActionMessage(result.error || "We couldn't mark this notification as read. Please try again.");
+        return false;
+      }
+      const readAt = typeof result.read_at === "string" ? result.read_at : new Date().toISOString();
+      setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: readAt } : item));
+      return true;
+    } catch {
+      setActionMessage("Connection problem. Please try marking this notification as read again.");
       return false;
     }
-    const readAt = typeof result.read_at === "string" ? result.read_at : new Date().toISOString();
-    setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: readAt } : item));
-    return true;
   }
 
   async function markAllRead() {
