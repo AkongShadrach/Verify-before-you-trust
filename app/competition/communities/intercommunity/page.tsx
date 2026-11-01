@@ -26,7 +26,6 @@ export default function InterCommunityCompetitionsPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [start, setStart] = useState("");
-  const [end, setEnd] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -138,26 +137,15 @@ export default function InterCommunityCompetitionsPage() {
   }
 
   const nowMinimum = localDateTimeMinimum(new Date());
-  const maxDurationMs = 30 * 24 * 60 * 60 * 1000;
+  const matchWindowMs = 50 * 60 * 1000;
+  const calculatedEnd = start ? new Date(new Date(start).getTime() + matchWindowMs) : null;
 
   async function createInvitation(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(""); setMessage(""); setFeedbackSection("challenge");
     const startDate = new Date(start);
-    const endDate = new Date(end);
+    const endDate = new Date(startDate.getTime() + matchWindowMs);
     if (startDate <= new Date()) {
       setError("Choose a start time in the future.");
-      setBusy(false);
-      showFeedbackAt("challenge");
-      return;
-    }
-    if (endDate <= startDate) {
-      setError("The end time must be after the start time.");
-      setBusy(false);
-      showFeedbackAt("challenge");
-      return;
-    }
-    if (endDate.getTime() - startDate.getTime() > maxDurationMs) {
-      setError("A community competition cannot last longer than 30 days.");
       setBusy(false);
       showFeedbackAt("challenge");
       return;
@@ -165,10 +153,10 @@ export default function InterCommunityCompetitionsPage() {
     const { error: rpcError } = await createClient().rpc("create_intercommunity_competition", {
       p_my_community_id: myCommunity, p_opponent_community_id: opponent,
       p_title: title.trim(), p_description: description.trim(),
-      p_starts_at: new Date(start).toISOString(), p_ends_at: new Date(end).toISOString(),
+      p_starts_at: startDate.toISOString(), p_ends_at: endDate.toISOString(),
     });
     if (rpcError) setError(rpcError.message || "Could not send the competition invitation.");
-    else { setMessage("Competition invitation sent to the other community's owner and admins."); setTitle(""); setDescription(""); setStart(""); setEnd(""); await load(); }
+    else { setMessage("Competition invitation sent to the other community's owner and admins."); setTitle(""); setDescription(""); setStart(""); await load(); }
     setBusy(false);
     showFeedbackAt("challenge");
   }
@@ -249,10 +237,10 @@ export default function InterCommunityCompetitionsPage() {
           {connectedOpponents.length===0&&<p className="intercommunity-muted">No approved community connections for this community yet. <Link href="/competition/communities/connections" className="intercommunity-link">Manage community connections</Link> before sending an official challenge.</p>}
           <label>Competition title<input value={title} onChange={e=>setTitle(e.target.value)} minLength={3} maxLength={100} required placeholder="e.g. Inter-School Cyber Safety Challenge"/></label>
           <label>Description and rules<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1000} rows={3} placeholder="Describe the competition goals and rules"/></label>
-          <label>Starts at<input type="datetime-local" min={nowMinimum} value={start} onChange={e=>{setStart(e.target.value);if(end && new Date(end)<=new Date(e.target.value))setEnd("");}} required/></label>
-          <label>Ends at<input type="datetime-local" min={start || nowMinimum} value={end} onChange={e=>setEnd(e.target.value)} required/></label>
-          <p className="intercommunity-muted">The invited community's owner or admin must accept. Competitions can last up to 30 days. XP is measured against each participant's baseline when the invitation is accepted.</p>
-          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || !connectedOpponents.some(c=>c.id===opponent) || opponent===myCommunity || !start || !end || new Date(start)<=new Date() || new Date(end)<=new Date(start) || new Date(end).getTime()-new Date(start).getTime()>maxDurationMs}>{busy ? "Please wait…" : "Send competition invitation"}</button>
+          <label>Match start date and time<input type="datetime-local" min={nowMinimum} value={start} onChange={e=>setStart(e.target.value)} required/></label>
+          {calculatedEnd && <div className="intercommunity-auto-end"><span>Automatically calculated end time</span><strong>{calculatedEnd.toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}</strong><small>50-minute match window · Calculated automatically from the start time.</small></div>}
+          <p className="intercommunity-muted">The invited community's owner or admin must accept. Registration and lineup preparation retain their existing one-hour cutoff. The match window is automatically set to 50 minutes from the selected start time.</p>
+          <button className="intercommunity-primary" disabled={busy || !myCommunity || !opponent || !connectedOpponents.some(c=>c.id===opponent) || opponent===myCommunity || !start || new Date(start)<=new Date()}>{busy ? "Please wait…" : "Send competition invitation"}</button>
         </form>}
       </section>
       <section ref={trackingCardRef} className="intercommunity-card">
@@ -289,6 +277,7 @@ export default function InterCommunityCompetitionsPage() {
       .intercommunity-hero p,.intercommunity-match p{color:#bdd3dd;line-height:1.65}.intercommunity-muted{color:#b3cbd6;font-size:.88rem;line-height:1.6}
       .intercommunity-link{color:#69d8f5;font-weight:800}.intercommunity-form{display:grid;gap:.85rem}.intercommunity-form label{display:grid;gap:.4rem;color:#dcecf2;font-weight:750;font-size:.85rem}
       .intercommunity-form input,.intercommunity-form select,.intercommunity-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(127,199,222,.28);border-radius:.7rem;padding:.8rem;background:#0a2534;color:#f5fbff;font:inherit;min-width:0}
+      .intercommunity-auto-end{display:grid;gap:.3rem;padding:.85rem 1rem;border:1px solid rgba(93,214,239,.28);border-radius:.85rem;background:rgba(28,145,174,.09)}.intercommunity-auto-end span{font-size:.72rem;color:#7de3f2;font-weight:850;letter-spacing:.04em}.intercommunity-auto-end strong{font-size:1rem;color:#f2fbff}.intercommunity-auto-end small{font-size:.72rem;color:#a7c5d0}
       .intercommunity-primary,.intercommunity-card-head button,.intercommunity-actions button{display:inline-flex;justify-content:center;align-items:center;gap:.45rem;border:0;border-radius:.7rem;padding:.8rem 1rem;background:#54d5f0;color:#062333;font-weight:900;font:inherit;cursor:pointer}
       .intercommunity-room-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;padding:1rem 1.4rem;min-height:3.5rem;border:1px solid #2c647a;border-radius:1rem;background:linear-gradient(145deg,#123e52,#0d3042);color:#8fe4f8;text-decoration:none;font-size:1rem;font-weight:900;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.16);transition:background .2s ease,border-color .2s ease,transform .2s ease}
       .intercommunity-room-link:hover,.intercommunity-room-link:focus-visible{background:linear-gradient(145deg,#19536a,#123d52);border-color:#55cce8;color:#c5f5ff;outline:2px solid rgba(85,204,232,.28);outline-offset:2px}
