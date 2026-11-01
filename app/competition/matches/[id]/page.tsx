@@ -98,6 +98,7 @@ export default function CompetitionMatchRoomPage() {
     // Direct profile reads are intentionally restricted to each user's own profile by RLS.
     const { data: myMatches } = await supabase.rpc("get_my_competition_matches");
     const currentMatch = (myMatches ?? []).find((item: { match_id: string }) => item.match_id === matchId);
+    if (!currentMatch) { setError("This competition room is unavailable."); setMatch(null); setLoading(false); return; }
     setOpponentName(
       currentMatch?.opponent_display_name?.trim() ||
       (currentMatch?.opponent_username ? `@${currentMatch.opponent_username}` : "Your opponent")
