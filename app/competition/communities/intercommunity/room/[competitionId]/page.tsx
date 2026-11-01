@@ -25,7 +25,7 @@ export default function InterCommunityPreparationRoom(){
   const {data:existingMatch,error:matchRouteError}=await db.rpc("get_intercommunity_match_route",{p_competition_id:id});
   if(matchRouteError){setError(matchRouteError.message);return}
   const activeMatch=Array.isArray(existingMatch)?existingMatch[0]:null;
-  if(activeMatch?.match_id&&["starting","live","completed"].includes(activeMatch.match_status)){
+  if(activeMatch?.match_id&&["starting","live","round_break","completed"].includes(activeMatch.match_status)){
    window.location.replace("/competition/communities/intercommunity/match/"+activeMatch.match_id);
    return;
   }
