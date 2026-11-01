@@ -150,9 +150,9 @@ export default function CompetitionInvitationsPage() {
   return (
     <main className="invite-page">
             <SecurityCommandNav active="competition" />
-      <SecurityHubAccountBar />
+      
       <div className="invite-shell">
-        <header className="invite-hero">
+        <header className="invite-hero" style={{position:"relative"}}><SecurityHubAccountBar anchored />
           <div className="invite-mark"><Trophy size={25} /></div>
           <p className="invite-eyebrow">INDIVIDUAL COMPETITIONS</p>
           <h1 className="invite-title">Challenge a Friend</h1>
