@@ -414,27 +414,36 @@ export async function POST(
     })();
     const today = getDayKey(now, timeZone);
 
-    const streakWindowStart = new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000).toISOString();
-    const { data: recentCompletedAttempts, error: recentCompletedAttemptsError } = await admin
-      .from("challenge_attempts")
-      .select("completed_at,is_correct")
-      .eq("user_id", user.id)
-      .eq("status", "completed")
-      .not("completed_at", "is", null)
-      .gte("completed_at", streakWindowStart);
+    // Read the complete activity history in bounded pages. Streak length is
+    // not capped at seven/eight days: those numbers are achievement thresholds,
+    // not limits on how long a player can maintain a streak.
+    const completedActivity: Array<{ completed_at: string; is_correct: boolean }> = [];
+    const activityPageSize = 1000;
+    for (let offset = 0; ; offset += activityPageSize) {
+      const { data: activityPage, error: activityError } = await admin
+        .from("challenge_attempts")
+        .select("completed_at,is_correct")
+        .eq("user_id", user.id)
+        .eq("status", "completed")
+        .not("completed_at", "is", null)
+        .order("completed_at", { ascending: false })
+        .range(offset, offset + activityPageSize - 1);
 
-    if (recentCompletedAttemptsError) throw new Error(recentCompletedAttemptsError.message);
+      if (activityError) throw new Error(activityError.message);
+      const rows = (activityPage ?? []) as Array<{ completed_at: string; is_correct: boolean }>;
+      completedActivity.push(...rows);
+      if (rows.length < activityPageSize) break;
+    }
 
     const activeDays = new Set(
-      (recentCompletedAttempts ?? [])
+      completedActivity
         .filter((item) => item.completed_at)
-        .map((item) => getDayKey(item.completed_at as string, timeZone)),
+        .map((item) => getDayKey(item.completed_at, timeZone)),
     );
     // The daily XP bonus belongs to the first correct challenge of the day.
-    // An earlier wrong answer should count toward activity/streaks, but must not
-    // consume eligibility for the first-correct-answer bonus.
-    const hadCorrectActivityToday = (recentCompletedAttempts ?? []).some(
-      (item) => item.is_correct === true && item.completed_at && getDayKey(item.completed_at as string, timeZone) === today,
+    // An earlier wrong answer counts toward activity/streaks, but not the bonus.
+    const hadCorrectActivityToday = completedActivity.some(
+      (item) => item.is_correct === true && item.completed_at && getDayKey(item.completed_at, timeZone) === today,
     );
 
     if (isCorrect && !alreadyEarnedXp && !replayingCompletedMission) {
@@ -465,9 +474,10 @@ export async function POST(
     activeDays.add(today);
     let nextStreak = 0;
 
-    // Count consecutive calendar days in the player's selected timezone.
+    // Count every consecutive calendar day in the player's selected timezone.
+    // The current submission makes today active, so count backwards until a gap.
     const [todayYear, todayMonth, todayDate] = today.split("-").map(Number);
-    for (let offset = 0; offset < 8; offset += 1) {
+    for (let offset = 0; ; offset += 1) {
       const calendarDate = new Date(Date.UTC(todayYear, todayMonth - 1, todayDate - offset));
       const dayKey = [
         calendarDate.getUTCFullYear(),
