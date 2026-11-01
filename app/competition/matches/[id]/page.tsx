@@ -6,6 +6,8 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock3, ShieldCheck, Trophy, UserRound, Zap } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
+import CompetitionAudio from "@/components/CompetitionAudio";
+import { playGameSound } from "@/app/missions/experience/game-audio";
 
 type MatchRow = {
   id: string;
@@ -213,6 +215,7 @@ export default function CompetitionMatchRoomPage() {
         },
       } : previous);
       setAnswerFeedback({ correct: payload.correct, points: payload.points_earned, explanation: payload.explanation ?? null });
+      playGameSound(payload.correct ? "correct" : "incorrect");
       setSelectedChoice(null);
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Your answer could not be submitted.");
@@ -282,6 +285,7 @@ export default function CompetitionMatchRoomPage() {
   return (
     <main className="room-page">
       <SecurityCommandNav active="competition" />
+      <CompetitionAudio active={match?.status === "active"} completed={match?.status === "completed"} />
       <div className="room-shell">
         <Link href="/competition/matches" className="room-back"><ArrowLeft size={16}/> My Competitions</Link>
         <header className="room-hero">
