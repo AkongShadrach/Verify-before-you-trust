@@ -22,6 +22,13 @@ export default function InterCommunityPreparationRoom(){
  const noticeRef=useRef<HTMLParagraphElement|null>(null);
  const scrollToNotice=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>noticeRef.current?.scrollIntoView({behavior:"smooth",block:"center"})))};
  const load=useCallback(async()=>{
+  const {data:existingMatch,error:matchRouteError}=await db.rpc("get_intercommunity_match_route",{p_competition_id:id});
+  if(matchRouteError){setError(matchRouteError.message);return}
+  const activeMatch=Array.isArray(existingMatch)?existingMatch[0]:null;
+  if(activeMatch?.match_id&&["starting","live","completed"].includes(activeMatch.match_status)){
+   window.location.replace("/competition/matches/"+activeMatch.match_id);
+   return;
+  }
   const {data,error:e}=await db.rpc("get_intercommunity_preparation_room",{p_competition_id:id});if(e){setError(e.message);return}
   const r=data as Room;setRoom(r);setError("");const {data:a}=await db.auth.getUser();const uid=a.user?.id;if(!uid)return;const {data:myInterest,error:myInterestErr}=await db.rpc("get_my_intercommunity_interest_status",{p_competition_id:id});if(myInterestErr){setInterestError(myInterestErr.message)}else{setInterestState(myInterest==="interested"?"interested":myInterest==="withdrawn"?"withdrawn":"unknown");}
   const {data:isAdminResult,error:adminCheckError}=await db.rpc("is_intercommunity_competition_admin",{p_competition_id:id});if(adminCheckError){setAdmin(false);setError("Could not verify community admin access: "+adminCheckError.message);return}const isAdmin=Boolean(isAdminResult);setAdmin(isAdmin);
