@@ -14390,6 +14390,11 @@ button.security-area-card:focus-visible {
   margin-top:calc(2.65rem + 40px)!important;
   padding:0!important;
 }
+@media(max-width:760px){
+  .security-command-nav.is-collapsed .security-command-nav-utility-row{
+    margin-top:calc(2.55rem + 40px)!important;
+  }
+}
 .security-command-nav.is-collapsed .security-command-nav-utility-row .security-hub-account-bar-inline{
   top:50%!important;
   margin:0!important;
