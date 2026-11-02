@@ -39,230 +39,163 @@ function CommunityContent() {
   return <main className="community-page"><Hero eyebrow="COMMUNITY" title="Learn from people. Verify what you hear.">A moderated discussion space for cybersecurity experiences, questions and scam alerts.</Hero>
 
     <style jsx global>{`
-      .community-quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;padding-top:.25rem;padding-bottom:.25rem}.community-quick-links>a{display:grid;gap:.35rem;align-content:start;min-width:0;padding:1rem;border:1px solid rgba(85,215,247,.2);border-radius:.9rem;background:linear-gradient(145deg,rgba(85,215,247,.055),rgba(255,255,255,.025));text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease}.community-quick-links>a:hover{transform:translateY(-2px);border-color:rgba(85,215,247,.55)}.community-quick-links>a>span{font-size:1.35rem}.community-quick-links>a strong{font-size:.88rem;overflow-wrap:anywhere}.community-quick-links>a small{font-size:.74rem;line-height:1.4;color:var(--muted,#657681)}@media(max-width:720px){.community-quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.community-quick-links>a{padding:.8rem}.community-quick-links>a strong{font-size:.82rem}}@media(prefers-reduced-motion:reduce){.community-quick-links>a{transition:none}.community-quick-links>a:hover{transform:none}}
-      .community-page{--community-ink:#f1f8fb;--community-muted:#b6cbd5;--community-line:rgba(145,204,222,.2);--community-panel:rgba(7,38,55,.88);min-height:100vh;padding-bottom:4rem;background:radial-gradient(ellipse at 50% -10%,rgba(18,121,154,.3),transparent 42rem),linear-gradient(180deg,#061522 0%,#09283a 48%,#061522 100%);color:var(--community-ink)}
-      .community-page .section{color:var(--community-ink)}
-      .community-page .section p,.community-page .section-heading p,.community-page .community-head p{color:var(--community-muted)!important}
-      .community-page h1,.community-page h2,.community-page h3,.community-page strong{color:#f2f9fc}
-      .community-page .section-heading small,.community-page .community-head small{color:#55d7ef;font-weight:850;letter-spacing:.12em}
-      .community-page .card,.community-page .result,.community-page .callout{color:var(--community-ink)!important;background:linear-gradient(145deg,rgba(12,55,75,.92),rgba(5,30,45,.96))!important;border:1px solid var(--community-line)!important;border-radius:1.15rem;box-shadow:0 16px 42px rgba(0,0,0,.16)}
-      .community-page .result{border-top:4px solid #e4b52e!important;padding:1.4rem}
-      .community-page .result p,.community-page .callout p{color:#c4d8e1!important}
-       /* Community rule is an important safety warning, not a standard content card. */
-       .community-page .section.narrow > .callout {
-         position:relative;
-         overflow:hidden;
-         background:linear-gradient(135deg,#fff7df 0%,#fffdf5 100%)!important;
-         color:#263746!important;
-         border:1px solid #edc85d!important;
-         border-left:6px solid #d99a00!important;
-         border-radius:1rem!important;
-         box-shadow:0 14px 34px rgba(0,0,0,.14)!important;
-         padding:1.5rem!important;
-       }
-       .community-page .section.narrow > .callout::before {
-         content:"⚠ SAFETY NOTICE";
-         display:block;
-         margin-bottom:.8rem;
-         color:#8a5700;
-         font-size:.78rem;
-         font-weight:900;
-         letter-spacing:.12em;
-       }
-       .community-page .section.narrow > .callout > strong {
-         display:block;
-         color:#6c4700!important;
-         font-size:1.2rem;
-         line-height:1.45;
-       }
-       .community-page .section.narrow > .callout p,
-       .community-page .section.narrow > .callout p strong {
-         color:#344552!important;
-         -webkit-text-fill-color:#344552!important;
-         line-height:1.75;
-       }
-       .community-page .section.narrow > .callout p:last-child strong {
-         color:#8a5700!important;
-         -webkit-text-fill-color:#8a5700!important;
-         font-weight:900;
-       }
-       @media(max-width:560px) {
-         .community-page .section.narrow > .callout { padding:1.2rem!important; }
-       }
-       .community-page .result details.explain,
-       .community-page .result details.explain > div,
-       .community-page .result details.explain[open] > div,
-       .community-page .result details.explain > div p,
-       .community-page .result details.explain > div span,
-       .community-page .result details.explain > div strong {
-         color:#fff!important;
-         -webkit-text-fill-color:#fff!important;
-         opacity:1!important;
-         text-shadow:none!important;
-       }
-       .community-page .result details.explain > div {
-         background:rgba(255,255,255,.07)!important;
-         border:1px solid rgba(255,255,255,.18);
-         border-radius:.75rem;
-         padding:1rem;
-         line-height:1.75;
-       }
-       .community-page .community-leaderboard-heading small {
-         color:#f4b400!important;
-         -webkit-text-fill-color:#f4b400!important;
-         opacity:1!important;
-         text-shadow:none!important;
-       }
-       /* The community safety/disclaimer panel should read as a clear warning. */
-       .community-page .section.narrow > .result {
-         position:relative;
-         overflow:hidden;
-         background:linear-gradient(135deg,#fff7df 0%,#fffdf6 100%)!important;
-         color:#263746!important;
-         border:1px solid #edc85d!important;
-         border-left:6px solid #d99a00!important;
-         border-top:1px solid #edc85d!important;
-         border-radius:1rem!important;
-         box-shadow:0 14px 34px rgba(0,0,0,.14)!important;
-         padding:1.5rem!important;
-       }
-       .community-page .section.narrow > .result::before {
-         content:"⚠ SAFETY NOTICE";
-         display:block;
-         margin-bottom:.85rem;
-         color:#8a5700!important;
-         -webkit-text-fill-color:#8a5700!important;
-         font-size:.78rem;
-         font-weight:900;
-         letter-spacing:.12em;
-       }
-       .community-page .section.narrow > .result > strong {
-         display:block;
-         color:#6c4700!important;
-         -webkit-text-fill-color:#6c4700!important;
-         font-size:1.2rem;
-         line-height:1.5;
-       }
-       .community-page .section.narrow > .result > p,
-       .community-page .section.narrow > .result > p strong {
-         color:#344552!important;
-         -webkit-text-fill-color:#344552!important;
-         line-height:1.75;
-       }
-       .community-page .section.narrow > .result details.explain {
-         border-top:1px solid #e1c66f!important;
-       }
-       .community-page .section.narrow > .result details.explain summary {
-         color:#8a5700!important;
-         -webkit-text-fill-color:#8a5700!important;
-         font-weight:850;
-       }
-       .community-page .section.narrow > .result details.explain > div,
-       .community-page .section.narrow > .result details.explain[open] > div,
-       .community-page .section.narrow > .result details.explain > div p,
-       .community-page .section.narrow > .result details.explain > div span,
-       .community-page .section.narrow > .result details.explain > div strong {
-         background:#fffaf0!important;
-         color:#344552!important;
-         -webkit-text-fill-color:#344552!important;
-         opacity:1!important;
-         text-shadow:none!important;
-       }
-       .community-page .section.narrow > .result details.explain > div {
-         border:1px solid #efdfaa!important;
-         border-radius:.75rem;
-         padding:1rem!important;
-         line-height:1.75;
-       }
-       @media(max-width:560px) {
-         .community-page .section.narrow > .result { padding:1.2rem!important; }
-       }
-      .community-page .result strong,.community-page .callout strong{color:#fff}
-      .community-page input,.community-page select,.community-page textarea{background:#f5f9fb!important;color:#102c3b!important;border:1px solid #aac0cc!important;border-radius:.75rem}
-      .community-page input::placeholder,.community-page textarea::placeholder{color:#607782}
-      .community-page .community-competition-panel,.community-page .community-leaderboard-panel{background:linear-gradient(145deg,rgba(10,55,76,.94),rgba(5,29,44,.97))!important;border-color:rgba(244,190,49,.28)!important;border-radius:1.25rem;box-shadow:0 20px 55px rgba(0,0,0,.2)}
-      .community-page .community-competition-heading p,.community-page .community-leaderboard-heading p{color:#bcd1da!important}
-      .community-page .community-competition-ticker{border-color:rgba(85,215,247,.22)}
-      .community-page .community-competition-ticker-track span{color:#d9edf4}
-      .community-page .community-competition-card,.community-page .community-leaderboard-row{background:rgba(255,255,255,.045);border-color:rgba(145,204,222,.2)}
-      .community-page .community-competition-card h3,.community-page .community-leaderboard-player strong{color:#f5fbff}
-      .community-page .community-competition-card p,.community-page .community-competition-card>small,.community-page .community-leaderboard-player small{color:#b6cbd5}
-      .community-page .community-competition-empty{background:rgba(255,255,255,.035);border-color:rgba(85,215,247,.22)}
-      .community-page .community-competition-empty p{color:#b6cbd5}
-      .community-page .community-quick-links>a{background:linear-gradient(145deg,rgba(10,55,76,.9),rgba(5,29,44,.96));border-color:var(--community-line);color:#f1f8fb;border-radius:1rem;box-shadow:0 12px 30px rgba(0,0,0,.12)}
-      .community-page .community-quick-links>a strong{color:#f1f8fb}
-      .community-page .community-quick-links>a small{color:#b6cbd5}
-      .community-page .community-quick-links>a:hover{border-color:rgba(85,215,247,.6)}
-      .community-page .grid>.card h3,.community-page .grid>.card a{color:#f3faff}
-      .community-page .grid>.card p{color:#b6cbd5!important}
-      .community-page .grid>.card:hover{border-color:rgba(85,215,247,.42)!important;transform:translateY(-2px)}
-       /* Published discussion cards are reading surfaces: use a bright, accessible paper-like card. */
-       .community-page #community-forum .grid > article.card {
-         background:#ffffff!important;
-         color:#172b36!important;
-         border:1px solid #d7e1e7!important;
-         border-radius:1.15rem!important;
-         box-shadow:0 12px 30px rgba(0,0,0,.12)!important;
-       }
-       .community-page #community-forum .grid > article.card h3,
-       .community-page #community-forum .grid > article.card h3 a {
-         color:#102b3a!important;
-         -webkit-text-fill-color:#102b3a!important;
-       }
-       .community-page #community-forum .grid > article.card p {
-         color:#344b58!important;
-         -webkit-text-fill-color:#344b58!important;
-       }
-       .community-page #community-forum .grid > article.card > div:first-child small {
-         color:#536b78!important;
-         -webkit-text-fill-color:#536b78!important;
-       }
-       .community-page #community-forum .grid > article.card > div:last-child,
-       .community-page #community-forum .grid > article.card > div:last-child span {
-         color:#526774!important;
-       }
-       .community-page #community-forum .grid > article.card > div:last-child a {
-         color:#174d68!important;
-         -webkit-text-fill-color:#174d68!important;
-       }
-       .community-page #community-forum .grid > article.card:hover {
-         border-color:#b6cbd6!important;
-         box-shadow:0 16px 34px rgba(0,0,0,.16)!important;
-       }
-      .community-page .notice{background:rgba(255,193,7,.1)!important;border:1px solid rgba(244,190,49,.28);border-radius:.85rem;color:#fff}
-      .community-page .notice p{color:#d2e0e7!important}
-      .community-page .section-heading{margin-bottom:1.2rem}
-       .community-page .community-recent-discussions {
-         margin-top:2.75rem;
-         padding:2.25rem 1.5rem 1.5rem;
-         border-top:3px solid #e5b52b;
-         border-radius:1.25rem;
-         background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-         box-shadow:0 -10px 28px rgba(0,0,0,.06);
-       }
-       .community-page .community-recent-discussions .section-heading { margin-bottom:1.5rem; }
-       .community-page .community-recent-discussions .section-heading small {
-         display:inline-block;
-         margin-bottom:.35rem;
-         color:#55d7ef!important;
-         font-size:.82rem;
-         letter-spacing:.13em;
-       }
-       .community-page .community-recent-discussions .section-heading h2 { margin-top:.45rem; }
-       @media(max-width:700px) {
-         .community-page .community-recent-discussions {
-           margin-top:2.5rem;
-           padding:1.75rem 1rem 1rem;
-           border-top-width:3px;
-           border-radius:1rem;
-         }
-       }
-      .community-page .community-head{gap:1.2rem;align-items:flex-start}
-      .community-page .community-head h2{color:#f2f9fc}
-      .community-page .button.secondary{background:rgba(255,255,255,.055);border-color:rgba(145,204,222,.28);color:#eaf7fb}
-      .community-page .button.secondary:hover{background:rgba(85,215,247,.1);border-color:rgba(85,215,247,.55)}
-      @media(max-width:700px){.community-page .section{padding-top:1.5rem;padding-bottom:1.5rem}.community-page .result{padding:1.15rem;border-radius:1rem}.community-page .community-head{flex-direction:column}.community-page .community-head .button{width:100%;justify-content:center}.community-page .community-competition-heading h2,.community-page .community-leaderboard-heading h2{font-size:1.3rem}}
+  .community-page {
+    background: linear-gradient(180deg, #f4f9fc 0%, #edf4f7 52%, #f8fafb 100%);
+    color: #172b38;
+  }
+  .community-page .page-hero {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    overflow: hidden;
+    padding: clamp(3.25rem, 7vw, 5.5rem) max(24px, calc((100vw - 1240px) / 2)) 4rem;
+    color: #ffffff;
+    background: linear-gradient(125deg, #126b91 0%, #1683a8 48%, #176b86 100%) !important;
+    border-radius: 0 0 34px 34px;
+    box-shadow: 0 18px 40px rgba(11, 61, 92, .12);
+  }
+  .community-page .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255,255,255,.2), transparent 28%),
+      radial-gradient(circle at 12% 100%, rgba(244,180,0,.16), transparent 32%);
+  }
+  .community-page .page-hero .eyebrow { color: #ffe07a !important; text-shadow: none; }
+  .community-page .page-hero h1 { color: #fff !important; text-shadow: 0 2px 16px rgba(0,25,40,.10); }
+  .community-page .page-hero p {
+    color: #f0faff !important;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.8;
+    max-width: 760px;
+  }
+  .community-page .section { background: transparent; color: #172b38; }
+  .community-page .community-head small,
+  .community-page .section-heading small,
+  .community-page .section > small { color: #08749a !important; font-weight: 850; text-shadow: none; }
+  .community-page .section-heading h2,
+  .community-page .community-head h2,
+  .community-page .section h2,
+  .community-page .section h3 { color: #12374c; }
+  .community-page .section p,
+  .community-page .section label,
+  .community-page .section .card p { color: #465e6c; }
+  .community-page .card,
+  .community-page .result,
+  .community-page .notice,
+  .community-page form.card {
+    background: linear-gradient(145deg, #ffffff 0%, #f7fbfd 100%) !important;
+    color: #172b38 !important;
+    border: 1px solid #d4e3ea;
+    box-shadow: 0 10px 28px rgba(11,61,92,.065);
+  }
+  .community-page .card h3,
+  .community-page .card h3 a,
+  .community-page .result strong,
+  .community-page form strong { color: #12374c; }
+  .community-page .result {
+    border-top: 4px solid #e7b52e;
+    border-radius: 22px;
+  }
+  .community-page .explain {
+    border-top-color: #d9e5eb;
+  }
+  .community-page .result .explain {
+    margin-top: 1rem;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 14px;
+    background: rgba(255,255,255,.07);
+  }
+  .community-page .result .explain summary {
+    color: #ffd45c !important;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .community-page .result details.explain > div,
+  .community-page .result details.explain[open] > div,
+  .community-page .result details.explain > div * {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f7fbfd !important;
+    color: #243b49 !important;
+    -webkit-text-fill-color: #243b49 !important;
+    opacity: 1 !important;
+    line-height: 1.75;
+    text-shadow: none !important;
+  }
+  .community-page .result details.explain > div * {
+    padding: 0;
+    margin-top: 0;
+    background: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+  }
+  .community-page .result details.explain > div,
+  .community-page .result details.explain[open] > div {
+    background: rgba(255,255,255,.08) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .community-page .result details.explain > div,
+  .community-page .result details.explain > div p,
+  .community-page .result details.explain > div span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .community-page .result details.explain summary {
+    color: #ffd45c !important;
+    -webkit-text-fill-color: #ffd45c !important;
+  }
+  .community-page .leaderboard-eyebrow,
+  .community-page .competition-arena-top-five,
+  .community-page .section .leaderboard-label {
+    color: #f4b400 !important;
+    -webkit-text-fill-color: #f4b400 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  .community-page .callout {
+    background: linear-gradient(135deg, #fff8e2 0%, #fffdf6 100%);
+    border: 1px solid #f0d477;
+    border-left: 5px solid #e4ad1c;
+    color: #4d421e;
+  }
+  .community-page input,
+  .community-page textarea,
+  .community-page select {
+    background: #fff;
+    color: #172b38;
+    border-color: #c7d9e2;
+  }
+  .community-page input::placeholder,
+  .community-page textarea::placeholder { color: #718590; opacity: 1; }
+  .community-page .button.secondary {
+    background: #fff;
+    color: #124e6b;
+    border-color: #c7d9e2;
+  }
+  .community-page .button.primary {
+    background: linear-gradient(135deg, #0d5b7c, #147da0);
+    border-color: #0d5b7c;
+    color: #fff;
+  }
+  @media (max-width: 560px) {
+    .community-page .page-hero {
+      padding: 3.25rem 20px 3.5rem;
+      border-radius: 0 0 26px 26px;
+    }
+    .community-page .page-hero p { color: #f0faff !important; }
+    .community-page .section { padding-top: 38px; padding-bottom: 38px; }
+  }
 
+
+/* Competition panels retained from the community competition experience. */
       .community-competition-panel{display:grid;gap:1rem;border:1px solid rgba(244,190,49,.35);background:linear-gradient(135deg,rgba(244,190,49,.07),rgba(85,215,247,.055));overflow:hidden}
       .community-competition-heading{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.community-competition-heading small{color:var(--brand-gold);font-weight:850;letter-spacing:.1em}.community-competition-heading h2{margin:.35rem 0}.community-competition-heading p{margin:0;max-width:42rem;color:var(--muted,#657681);line-height:1.55}.community-live-dot{width:.7rem;height:.7rem;flex:0 0 auto;border-radius:50%;background:#36c98f;box-shadow:0 0 0 5px rgba(54,201,143,.13);margin:.6rem}
       .community-competition-ticker{overflow:hidden;border-block:1px solid rgba(85,215,247,.18);padding:.75rem 0;white-space:nowrap}.community-competition-ticker-track{display:flex;width:max-content;animation:communityTicker 42s linear infinite}.community-competition-ticker:hover .community-competition-ticker-track{animation-play-state:paused}.community-competition-ticker-track span{padding:0 1.5rem;color:var(--foreground,#16313e);font-size:.82rem}.community-competition-ticker-track b{color:#16865d;font-size:.7rem;letter-spacing:.04em}.community-competition-ticker-track i{color:var(--brand-gold);font-style:normal}
@@ -291,7 +224,7 @@ function CommunityContent() {
       @keyframes communityTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
       @media(max-width:720px){.community-competition-grid{grid-template-columns:1fr}.community-competition-card{padding:.9rem}.community-competition-heading h2{font-size:1.25rem}}
       @media(prefers-reduced-motion:reduce){.community-competition-ticker-track{animation:none}}
-    `}</style>
+`}</style>
 
     <section className="section narrow community-quick-links" aria-label="Community quick navigation">
       <Link href="#community-forum"><span aria-hidden="true">💬</span><strong>Discussions</strong><small>Ask, share and learn</small></Link>
