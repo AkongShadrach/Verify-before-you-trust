@@ -14409,7 +14409,8 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
 .competition-page .competition-hero,
 .invite-page .invite-hero,
 .matches-page .matches-hero,
-.community-page .community-hero{
+.community-page .community-hero,
+.intercommunity-page .intercommunity-hero{
   position:relative!important;
   top:40px!important;
   margin-bottom:40px!important;
@@ -14417,7 +14418,8 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
 .competition-page .competition-hero > .security-hub-account-bar,
 .invite-page .invite-hero > .security-hub-account-bar,
 .matches-page .matches-hero > .security-hub-account-bar,
-.community-page .community-hero > .security-hub-account-bar{
+.community-page .community-hero > .security-hub-account-bar,
+.intercommunity-page .intercommunity-hero > .security-hub-account-bar{
   top:1rem!important;
 }
 
