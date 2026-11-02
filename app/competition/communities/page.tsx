@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Building2, Copy, GraduationCap, Users, Trophy } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
+import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Community = {
   community_id: string;
@@ -223,8 +224,8 @@ export default function CommunityCompetitionsPage() {
 
   return (
     <main className="community-page">
-          <SecurityCommandNav active="competition" context="competition"/><div className="community-shell">
-      <header className="community-hero" style={{position:"relative"}}>
+          <SecurityCommandNav active="competition"/><div className="community-shell">
+      <header className="community-hero" style={{position:"relative"}}><SecurityHubAccountBar />
         <div className="community-mark"><Users size={25}/></div>
         <p className="community-eyebrow">TEAM UP • LEARN • COMPETE</p>
         <h1>Community Competitions</h1>
