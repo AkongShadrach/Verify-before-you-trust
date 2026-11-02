@@ -14410,12 +14410,3 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   padding:0!important;
   transform:translateY(-50%)!important;
 }
-
-
-/* Competition mobile: place the complete utility/account card 40px below the collapsed grid control. */
-@media (max-width: 760px) {
-  .security-command-nav.is-collapsed .security-command-nav-utility-row {
-    position: relative !important;
-    margin-top: calc(2.55rem + 40px) !important;
-  }
-}
