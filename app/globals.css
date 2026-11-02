@@ -14340,16 +14340,15 @@ button.security-area-card:focus-visible {
 
 /* Shared utility row: Explore on the left, account avatar on the right.
    Keeping both inside the navigation prevents overlap with the page hero. */
-/* Shared utility/avatar row. When the grid is collapsed, create a real
-   40px gap after the 42px toggle before the avatar/Explore row begins. */
+/* When the command grid is expanded, place Explore and the avatar
+   directly beneath it. Keep the 55px offset only in collapsed mode. */
 .security-command-nav.is-expanded .security-command-nav-utility-row{
   top:0!important;
-  margin-top:0!important;
 }
 
 .security-command-nav-utility-row{
   position:relative!important;
-  top:0!important;
+  top:55px!important;
   display:flex!important;
   align-items:center!important;
   justify-content:space-between!important;
@@ -14386,9 +14385,7 @@ button.security-area-card:focus-visible {
   min-height:0!important;
 }
 .security-command-nav.is-collapsed .security-command-nav-utility-row{
-  min-height:64px!important;
-  margin-top:calc(2.65rem + 40px)!important;
-  padding:0!important;
+  min-height:76px!important;
 }
 .security-command-nav.is-collapsed .security-command-nav-utility-row .security-hub-account-bar-inline{
   top:50%!important;
@@ -14405,14 +14402,3 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   padding:0!important;
   transform:translateY(-50%)!important;
 }
-
-
-/* Competition-only spacing: keep the grid toggle fixed, then move the
-   avatar utility row and the page content below it down by 20px. */
-.security-command-nav.is-competition.is-collapsed{
-  margin-bottom:calc(.75rem + 20px)!important;
-}
-.security-command-nav.is-competition.is-collapsed .security-command-nav-utility-row{
-  transform:translateY(20px)!important;
-}
-
