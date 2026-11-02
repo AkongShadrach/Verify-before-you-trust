@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PublicStats } from "@/components/PublicStats";
+import EpisodeCarousel from "@/components/EpisodeCarousel";
 import RoadmapScroll from "@/components/RoadmapScroll";
 import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
@@ -97,6 +98,7 @@ export default function Home() {
           ))}
         </div>
       <ScrollReveal><PublicStats /></ScrollReveal>
+      <ScrollReveal><EpisodeCarousel /></ScrollReveal>
       <ScrollReveal><RoadmapScroll /></ScrollReveal>
       <ScrollReveal>
         <section className="section partnership-section">
