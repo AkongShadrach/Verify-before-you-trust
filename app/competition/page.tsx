@@ -54,7 +54,7 @@ export default function CompetitionPage() {
 
   return (
     <main className="competition-page">
-      <SecurityCommandNav active="competition" />
+      <SecurityCommandNav active="competition" context="competition" />
       <div className="competition-shell">
         <header className="competition-hero">
           
