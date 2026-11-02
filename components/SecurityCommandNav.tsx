@@ -17,13 +17,13 @@ const items = [
   { key: "missions" as const, label: "Adventure", href: "/missions", icon: Trophy },
 ];
 
-export default function SecurityCommandNav({ active, utility }: { active: ActiveView; utility?: ReactNode }) {
+export default function SecurityCommandNav({ active, utility, context = "security-hub" }: { active: ActiveView; utility?: ReactNode; context?: "security-hub" | "competition" }) {
   const [expanded, setExpanded] = useState(true);
   const linksId = useId();
 
   return (
     <nav
-      className={`security-command-nav${expanded ? " is-expanded" : " is-collapsed"}`}
+      className={`security-command-nav${context === "competition" ? " is-competition" : ""}${expanded ? " is-expanded" : " is-collapsed"}`}
       aria-label="Security command center"
     >
       <button
