@@ -14407,10 +14407,12 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
 }
 
 
-/* Competition-only: keep the existing grid toggle fixed and place the
-   avatar utility row exactly 40px beneath it when the grid is collapsed. */
-@media(max-width:760px){
-  .security-command-nav.is-competition.is-collapsed .security-command-nav-utility-row{
-    margin-top:calc(2.55rem + 40px)!important;
-  }
+/* Competition-only spacing: keep the grid toggle fixed, then move the
+   avatar utility row and the page content below it down by 20px. */
+.security-command-nav.is-competition.is-collapsed{
+  margin-bottom:calc(.75rem + 20px)!important;
 }
+.security-command-nav.is-competition.is-collapsed .security-command-nav-utility-row{
+  transform:translateY(20px)!important;
+}
+
