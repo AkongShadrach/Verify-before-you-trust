@@ -14390,11 +14390,6 @@ button.security-area-card:focus-visible {
   margin-top:calc(2.65rem + 40px)!important;
   padding:0!important;
 }
-@media(max-width:760px){
-  .security-command-nav.is-collapsed .security-command-nav-utility-row{
-    margin-top:calc(2.55rem + 40px)!important;
-  }
-}
 .security-command-nav.is-collapsed .security-command-nav-utility-row .security-hub-account-bar-inline{
   top:50%!important;
   margin:0!important;
@@ -14409,4 +14404,13 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   margin:0!important;
   padding:0!important;
   transform:translateY(-50%)!important;
+}
+
+
+/* Competition-only: keep the existing grid toggle fixed and place the
+   avatar utility row exactly 40px beneath it when the grid is collapsed. */
+@media(max-width:760px){
+  .security-command-nav.is-competition.is-collapsed .security-command-nav-utility-row{
+    margin-top:calc(2.55rem + 40px)!important;
+  }
 }
