@@ -149,7 +149,7 @@ export default function CompetitionInvitationsPage() {
 
   return (
     <main className="invite-page">
-            <SecurityCommandNav active="competition" />
+            <SecurityCommandNav active="competition" context="competition" />
       
       <div className="invite-shell">
         <header className="invite-hero" style={{position:"relative"}}>
