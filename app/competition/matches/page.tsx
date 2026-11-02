@@ -110,7 +110,7 @@ export default function CompetitionMatchesPage() {
 
   return (
     <main className="matches-page">
-            <SecurityCommandNav active="competition"/>
+            <SecurityCommandNav active="competition" context="competition"/>
       
       <div className="matches-shell">
         <header className="matches-hero" style={{position:"relative"}}>
