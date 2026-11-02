@@ -14404,11 +14404,20 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
 }
 
 
-/* Competition-only avatar-card offset: leave the shared grid button and
-   all Security Hub navigation untouched. */
+/* Competition-only: move the complete hero card down 20px, including
+   its avatar, while leaving the shared grid button and Security Hub alone. */
+.competition-page .competition-hero,
+.invite-page .invite-hero,
+.matches-page .matches-hero,
+.community-page .community-hero{
+  position:relative!important;
+  top:20px!important;
+  margin-bottom:20px!important;
+}
 .competition-page .competition-hero > .security-hub-account-bar,
 .invite-page .invite-hero > .security-hub-account-bar,
 .matches-page .matches-hero > .security-hub-account-bar,
 .community-page .community-hero > .security-hub-account-bar{
-  top:calc(1rem + 20px)!important;
+  top:1rem!important;
 }
+
