@@ -14402,3 +14402,13 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   padding:0!important;
   transform:translateY(-50%)!important;
 }
+
+
+/* Competition-only avatar-card offset: leave the shared grid button and
+   all Security Hub navigation untouched. */
+.competition-page .competition-hero > .security-hub-account-bar,
+.invite-page .invite-hero > .security-hub-account-bar,
+.matches-page .matches-hero > .security-hub-account-bar,
+.community-page .community-hero > .security-hub-account-bar{
+  top:calc(1rem + 20px)!important;
+}
