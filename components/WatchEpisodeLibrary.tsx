@@ -49,18 +49,31 @@ export default function WatchEpisodeLibrary() {
       )}
       {episodes.map((episode) => (
         <article key={episode.id} style={{ border: "1px solid rgba(244,180,0,.25)", borderRadius: 22, overflow: "hidden", background: "#171e19" }}>
-          <div style={{ width: "100%", aspectRatio: "16/9", background: "#080d0a" }}>
-            <iframe
-              width="560"
-              height="315"
-              src={episode.episode_number === 1 ? "https://enginespeak.com/session/c2968c42-eb51-4ff9-9275-45216130b74a/watch?embed=1" : (episode.embed_url || episode.video_url)}
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              title={"Episode " + episode.episode_number + ": " + episode.title}
-              style={{ width: "100%", height: "100%", border: 0, display: "block" }}
-            />
-          </div>
+          <a
+            href={episode.video_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={"Watch Episode " + episode.episode_number + ": " + episode.title + " on EngineSpeak"}
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+              aspectRatio: "16/9",
+              overflow: "hidden",
+              textDecoration: "none",
+              color: "#f4b400",
+              background: episode.thumbnail_url
+                ? "linear-gradient(rgba(8,13,10,.2),rgba(8,13,10,.62)),url(" + episode.thumbnail_url + ") center/cover"
+                : "radial-gradient(circle at 50% 45%,rgba(244,180,0,.18),transparent 42%),linear-gradient(135deg,#202b24,#080d0a)"
+            }}
+          >
+            <span style={{ display: "grid", placeItems: "center", width: 76, height: 76, border: "2px solid #f4b400", borderRadius: "50%", background: "rgba(8,13,10,.78)", boxShadow: "0 0 35px rgba(244,180,0,.16)" }}>
+              <Play size={32} fill="currentColor" />
+            </span>
+            <span style={{ position: "absolute", bottom: 18, left: 16, right: 16, textAlign: "center", color: "#f8faf8", fontSize: ".82rem", fontWeight: 900, letterSpacing: ".08em", textShadow: "0 2px 8px #000" }}>PLAY EPISODE ON ENGINESPEAK ↗</span>
+          </a>
           <div style={{ padding: "24px clamp(20px,4vw,36px)" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#f4b400", fontSize: ".75rem", letterSpacing: ".12em", fontWeight: 900 }}><ShieldCheck size={16} /> EPISODE {String(episode.episode_number).padStart(2, "0")}{episode.broadcast_date ? " · " + new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(episode.broadcast_date + "T12:00:00")) : ""}</div>
             <h2 className="vbt-watch-episode-title" style={{ fontSize: "clamp(1.4rem,3vw,2rem)", margin: "12px 0", color: "#f8faf8", WebkitTextFillColor: "#f8faf8", lineHeight: 1.35, fontWeight: 800, opacity: 1 }}>{episode.title}</h2>
