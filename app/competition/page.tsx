@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Crown, Medal, RefreshCw, ShieldCheck, Trophy, UserRound } from "lucide-react";
 import { createClient } from "@/lib/browser-client";
 import SecurityCommandNav from "@/components/SecurityCommandNav";
+import SecurityHubAccountBar from "@/components/SecurityHubAccountBar";
 
 type Player = {
   user_id: string;
@@ -54,10 +55,10 @@ export default function CompetitionPage() {
 
   return (
     <main className="competition-page">
-      <SecurityCommandNav active="competition" context="competition" />
+      <SecurityCommandNav active="competition" />
       <div className="competition-shell">
         <header className="competition-hero">
-          
+          <SecurityHubAccountBar />
           <div className="competition-mark"><Trophy size={26} /></div>
           <p className="competition-eyebrow">VERIFY BEFORE YOU TRUST</p>
           <h1>Competition Arena</h1>
