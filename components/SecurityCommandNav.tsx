@@ -17,13 +17,13 @@ const items = [
   { key: "missions" as const, label: "Adventure", href: "/missions", icon: Trophy },
 ];
 
-export default function SecurityCommandNav({ active, utility, context = "security-hub" }: { active: ActiveView; utility?: ReactNode; context?: "security-hub" | "competition" }) {
+export default function SecurityCommandNav({ active, utility }: { active: ActiveView; utility?: ReactNode }) {
   const [expanded, setExpanded] = useState(true);
   const linksId = useId();
 
   return (
     <nav
-      className={`security-command-nav${context === "competition" ? " is-competition" : ""}${expanded ? " is-expanded" : " is-collapsed"}`}
+      className={`security-command-nav${expanded ? " is-expanded" : " is-collapsed"}`}
       aria-label="Security command center"
     >
       <button
@@ -45,10 +45,12 @@ export default function SecurityCommandNav({ active, utility, context = "securit
           </Link>
         ))}
       </div>
-      <div className="security-command-nav-utility-row">
-        {utility && <div className="security-command-nav-utility-content">{utility}</div>}
-        <SecurityHubAccountBar placement="inline" />
-      </div>
+      {(active !== "competition" || utility) && (
+        <div className="security-command-nav-utility-row">
+          {utility && <div className="security-command-nav-utility-content">{utility}</div>}
+          {active !== "competition" && <SecurityHubAccountBar placement="inline" />}
+        </div>
+      )}
     </nav>
   );
 }
