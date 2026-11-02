@@ -223,7 +223,7 @@ export default function CommunityCompetitionsPage() {
 
   return (
     <main className="community-page">
-          <SecurityCommandNav active="competition"/><div className="community-shell">
+          <SecurityCommandNav active="competition" context="competition"/><div className="community-shell">
       <header className="community-hero" style={{position:"relative"}}>
         <div className="community-mark"><Users size={25}/></div>
         <p className="community-eyebrow">TEAM UP • LEARN • COMPETE</p>
