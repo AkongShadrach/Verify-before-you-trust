@@ -261,6 +261,8 @@ export default function Analyzer() {
   const [text, setText] = useState("");
   const [signals, setSignals] = useState<Signal[]>([]);
   const [analyzed, setAnalyzed] = useState(false);
+  const [urlChecks, setUrlChecks] = useState<Array<{ url: string; domain: string; overallRisk: "low" | "medium" | "high"; overallScore: number; confidence: number; findings: Array<{ id: string; title: string; severity: string; explanation: string; recommendation: string; source?: string }>; evidence: Array<{ label: string; status: string; result: string; detail: string; source?: string }>; couldNotVerify: string[] }>>([]);
+  const [urlCheckStatus, setUrlCheckStatus] = useState<"idle" | "checking" | "complete">("idle");
   const resultRef = useRef<HTMLDivElement | null>(null);
 
   async function run() {
