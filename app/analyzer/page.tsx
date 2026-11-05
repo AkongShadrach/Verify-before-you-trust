@@ -131,9 +131,10 @@ function getSignals(text: string): Signal[] {
   if (government.length) add("government_impersonation", government);
 
   const cashBenefit = matchedEvidence(text, [
-    "\\b(?:cash transfer|cash grant|cash assistance|relief payment|palliative|government grant|financial assistance|cash support|free money|give(?:ing)? out)\\b.{0,100}(?:₦|ngn|naira|\\$|[0-9])",
-    "(?:₦|ngn|naira)\\s?[0-9][0-9,]*(?:\\.[0-9]+)?\\b.{0,100}\\b(?:cash|grant|transfer|benefit|relief|giveaway|giving out)\\b",
-    "\\b(?:receive|get|claim|collect)\\b.{0,80}(?:₦|ngn|naira|\\$)\\s?[0-9][0-9,]*(?:\\.[0-9]+)?\\b"
+    "\\b(?:cash transfer|cash grant|cash assistance|relief payment|palliative|government grant|financial assistance|cash support|free money)\\b.{0,100}(?:₦|ngn|naira|\\$|[0-9])",
+    "(?:₦|ngn|naira|n)\\s?[0-9][0-9,]*(?:\\.[0-9]+)?\\b.{0,100}\\b(?:cash|grant|transfer|benefit|relief|giveaway)\\b",
+    "\\b(?:receive|get|claim|collect|giving out)\\b.{0,80}(?:₦|ngn|naira|n|\\$)\\s?[0-9][0-9,]*(?:\\.[0-9]+)?\\b",
+    "\\bgiv(?:e|ing) out\\b.{0,80}\\b(?:n|ngn|naira|₦)\\s?[0-9][0-9,]*\\b"
   ]);
   if (cashBenefit.length) add("cash_benefit_claim", cashBenefit);
 
