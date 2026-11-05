@@ -275,7 +275,7 @@ export default function Analyzer() {
     // Reuse the existing server-side URL verification engine for destinations
     // found in the message. Limit checks to three unique URLs per submission.
     const extractedUrls = [...new Set(
-      (text.match(/https?:\\/\\/\\S+|www\\.\\S+/gi) ?? [])
+      (text.match(new RegExp("https?://\\\\S+|www\\\\.\\\\S+", "gi")) ?? [])
         .map((value) => value.replace(/[),.;!?]+$/, ""))
         .filter(Boolean)
     )].slice(0, 3);
@@ -325,7 +325,7 @@ export default function Analyzer() {
     } catch (error) { console.error("Unable to record scam analyzer usage:", error); }
   }
 
-  function clearAnalyzer() { setText(""); setSignals([]); setAnalyzed(false); }
+  function clearAnalyzer() { setText(""); setSignals([]); setAnalyzed(false); setUrlChecks([]); setUrlCheckStatus("idle"); }
 
   useEffect(() => {
     if (!analyzed) return;
@@ -333,7 +333,8 @@ export default function Analyzer() {
     return () => window.clearTimeout(timer);
   }, [analyzed]);
 
-  const riskScore = getRiskScore(signals);
+  const urlRiskFloor = urlChecks.some((item) => item.overallRisk === "high") ? 88 : urlChecks.some((item) => item.overallRisk === "medium") ? 45 : 0;
+  const riskScore = Math.max(getRiskScore(signals), urlRiskFloor);
   const risk = getRiskDetails(riskScore);
   const confidence = getConfidence(signals, riskScore);
   const nextSteps = getNextSteps(signals);
