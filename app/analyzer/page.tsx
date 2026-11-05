@@ -268,8 +268,52 @@ export default function Analyzer() {
   async function run() {
     const result = getSignals(text);
     setSignals(result);
+    setUrlChecks([]);
+    setUrlCheckStatus("idle");
     setAnalyzed(true);
-    const riskScore = getRiskScore(result);
+
+    // Reuse the existing server-side URL verification engine for destinations
+    // found in the message. Limit checks to three unique URLs per submission.
+    const extractedUrls = [...new Set(
+      (text.match(/https?:\\/\\/\\S+|www\\.\\S+/gi) ?? [])
+        .map((value) => value.replace(/[),.;!?]+$/, ""))
+        .filter(Boolean)
+    )].slice(0, 3);
+
+    let checkedUrls: Array<{ url: string; domain: string; overallRisk: "low" | "medium" | "high"; overallScore: number; confidence: number; findings: Array<{ id: string; title: string; severity: string; explanation: string; recommendation: string; source?: string }>; evidence: Array<{ label: string; status: string; result: string; detail: string; source?: string }>; couldNotVerify: string[] }> = [];
+    if (extractedUrls.length > 0) {
+      setUrlCheckStatus("checking");
+      const results = await Promise.all(extractedUrls.map(async (url) => {
+        try {
+          const response = await fetch("/api/verify/url", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          if (!response.ok) return null;
+          const data = await response.json();
+          if (!data || typeof data.overallScore !== "number" || !Array.isArray(data.findings)) return null;
+          return {
+            url,
+            domain: String(data.domain ?? ""),
+            overallRisk: data.overallRisk,
+            overallScore: data.overallScore,
+            confidence: Number(data.confidence ?? 0),
+            findings: data.findings,
+            evidence: Array.isArray(data.evidence) ? data.evidence : [],
+            couldNotVerify: Array.isArray(data.couldNotVerify) ? data.couldNotVerify : [],
+          };
+        } catch {
+          return null;
+        }
+      }));
+      checkedUrls = results.filter((item): item is NonNullable<typeof item> => item !== null) as typeof checkedUrls;
+      setUrlChecks(checkedUrls);
+      setUrlCheckStatus("complete");
+    }
+
+    const urlRiskFloor = checkedUrls.some((item) => item.overallRisk === "high") ? 88 : checkedUrls.some((item) => item.overallRisk === "medium") ? 45 : 0;
+    const riskScore = Math.max(getRiskScore(result), urlRiskFloor);
     const riskLevel = riskScore >= 70 ? "high" : riskScore >= 35 ? "moderate" : "low";
     const confidence = getConfidence(result, riskScore);
     const nextSteps = getNextSteps(result);
