@@ -275,7 +275,7 @@ export default function Analyzer() {
     // Reuse the existing server-side URL verification engine for destinations
     // found in the message. Limit checks to three unique URLs per submission.
     const extractedUrls = [...new Set(
-      (text.match(new RegExp("https?://\\\\S+|www\\\\.\\\\S+", "gi")) ?? [])
+      (text.match(new RegExp("https?://\\S+|www\\.\\S+", "gi")) ?? [])
         .map((value) => value.replace(/[),.;!?]+$/, ""))
         .filter(Boolean)
     )].slice(0, 3);
