@@ -1,3 +1,4 @@
+import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
 
 export const metadata = {
