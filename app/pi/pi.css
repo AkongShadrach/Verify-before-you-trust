@@ -1,0 +1,30 @@
+.pi-app-shell {
+  max-width: 760px;
+}
+
+.pi-app-status-card {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.pi-app-status-card p {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.pi-sdk-status {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.pi-app-safety-note {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 4px solid var(--blue2);
+  background: rgba(18, 97, 141, 0.07);
+  border-radius: 8px;
+}
