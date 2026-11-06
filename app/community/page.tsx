@@ -333,7 +333,7 @@ function CommunityContent() {
           {publicCompetitions.some(item => item.competition_status !== "live" || item.competition_type !== "inter-community") && <div className="community-competition-ticker" aria-label="Competition announcements"><div className="community-competition-ticker-track">{[...publicCompetitions.filter(item => item.competition_status !== "live" || item.competition_type !== "inter-community"), ...publicCompetitions.filter(item => item.competition_status !== "live" || item.competition_type !== "inter-community")].map((item, index) => <span key={item.competition_id + "-" + index}><b>{item.competition_status === "live" ? "● LIVE" : item.competition_status === "upcoming" ? "UP NEXT" : "RESULTS"}</b> {item.competition_title} <i>·</i> {item.community_name}</span>)}</div></div>}
           {publicCompetitions.filter(item => item.competition_status === "completed" && item.competition_type === "inter-community").length > 0 && <div className="community-completed-announcements" aria-label="Recent completed community matches">
             {publicCompetitions.filter(item => item.competition_status === "completed" && item.competition_type === "inter-community").map(item => {
-              const sides = item.community_name.split(/\\s+vs\\s+/i);
+              const sides = item.community_name.split(/\s+vs\s+/i);
               const leftName = sides[0]?.trim() || "Community One";
               const rightName = sides.slice(1).join(" vs ").trim() || "Community Two";
               return <article className="community-completed-announcement" key={item.competition_id}>
