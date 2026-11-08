@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
@@ -32,6 +31,19 @@ const config: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        // Keep clickjacking protection on every host except the dedicated
+        // CyberTrust Pi app domain. Pi Browser's embedded app surface needs
+        // to be tested without this response header.
+        source: "/(.*)",
+        missing: [
+          {
+            type: "host",
+            value: "verify-before-you-trust-pi.vercel.app",
+          },
+        ],
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
       },
     ];
   },
