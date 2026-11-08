@@ -5,6 +5,12 @@ const protectedRoutes = ["/security-hub", "/assessment", "/admin"];
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const configuredPiHost = process.env.PI_APP_HOST?.trim().toLowerCase();
+  if (configuredPiHost && request.nextUrl.hostname.toLowerCase() === configuredPiHost && pathname === "/") {
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/pi";
+    return NextResponse.rewrite(destination);
+  }
   const requiresAuthentication = protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const requiresRootAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
