@@ -6,10 +6,27 @@ const protectedRoutes = ["/security-hub", "/assessment", "/admin"];
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const configuredPiHost = process.env.PI_APP_HOST?.trim().toLowerCase();
-  if (configuredPiHost && request.nextUrl.hostname.toLowerCase() === configuredPiHost && pathname === "/") {
+  const isPiHost =
+    Boolean(configuredPiHost) &&
+    request.nextUrl.hostname.toLowerCase() === configuredPiHost;
+  const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
+
+  if (isPiHost && pathname === "/") {
     const destination = request.nextUrl.clone();
     destination.pathname = "/pi";
-    return NextResponse.rewrite(destination);
+    const response = NextResponse.rewrite(destination);
+    // Pi Browser may embed app pages in its own browsing surface. Keep the
+    // existing DENY policy everywhere else; remove it only for this dedicated
+    // Pi application host so we can test whether framing protection is the
+    // source of ERR_BLOCKED_BY_RESPONSE.
+    response.headers.delete("X-Frame-Options");
+    return response;
+  }
+
+  if (isPiHost && isPiAppPath) {
+    const response = NextResponse.next();
+    response.headers.delete("X-Frame-Options");
+    return response;
   }
   const requiresAuthentication = protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const requiresRootAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
