@@ -1,4 +1,5 @@
 import "./globals.css";
+import { headers } from "next/headers";
 import "./security-area-cards.css";
 import "./admin-polish.css";
 import { Header } from "@/components/ui";
@@ -43,23 +44,35 @@ export const metadata = {
   },
 };
 
-export default function Layout({
+export default async function Layout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const requestHeaders = await headers();
+  const hostname = (requestHeaders.get("host") ?? "").split(":")[0].toLowerCase();
+  const isCyberTrustPiHost = hostname === "verify-before-you-trust-pi.vercel.app";
+
   return (
     <html lang="en">
       <body>
-        <SecurityHubPreferencesSync />
-        <SecurityAuthActivityTracker />
-        <SecurityHubProfileAvatarSync />
-        <Header />
-        <IncidentNavStyles />
+        {!isCyberTrustPiHost && (
+          <>
+            <SecurityHubPreferencesSync />
+            <SecurityAuthActivityTracker />
+            <SecurityHubProfileAvatarSync />
+            <Header />
+            <IncidentNavStyles />
+          </>
+        )}
         {children}
-        <BackToTop />
-        <RouteAwareFooter />
-        <Analytics />
+        {!isCyberTrustPiHost && (
+          <>
+            <BackToTop />
+            <RouteAwareFooter />
+          </>
+        )}
+        {!isCyberTrustPiHost && <Analytics />}
       </body>
     </html>
   );
