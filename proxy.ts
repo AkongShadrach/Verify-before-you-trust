@@ -10,22 +10,19 @@ export async function proxy(request: NextRequest) {
     Boolean(configuredPiHost) &&
     request.nextUrl.hostname.toLowerCase() === configuredPiHost;
   const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
+  const isPiAuthApi = pathname.startsWith("/api/pi/auth");
 
   if (isPiHost && pathname === "/") {
     const destination = request.nextUrl.clone();
     destination.pathname = "/pi";
     const response = NextResponse.rewrite(destination);
-    // Pi Browser may embed app pages in its own browsing surface. Keep the
-    // existing DENY policy everywhere else; remove it only for this dedicated
-    // Pi application host so we can test whether framing protection is the
-    // source of ERR_BLOCKED_BY_RESPONSE.
     response.headers.delete("X-Frame-Options");
     return response;
   }
 
-  if (isPiHost && isPiAppPath) {
+  if (isPiHost && (isPiAppPath || isPiAuthApi)) {
     const response = NextResponse.next();
-    response.headers.delete("X-Frame-Options");
+    if (isPiAppPath) response.headers.delete("X-Frame-Options");
     return response;
   }
   const requiresAuthentication = protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
