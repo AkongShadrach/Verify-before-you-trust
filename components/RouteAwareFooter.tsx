@@ -13,7 +13,8 @@ const immersiveGameRoutes = [
 export default function RouteAwareFooter() {
   const pathname = usePathname() || "/";
   const isImmersiveGame = immersiveGameRoutes.some((route) => route.test(pathname));
+  const isCyberTrust = pathname === "/pi" || pathname.startsWith("/pi/");
 
-  if (isImmersiveGame) return null;
+  if (isImmersiveGame || isCyberTrust) return null;
   return <Footer />;
 }
