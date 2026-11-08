@@ -2,44 +2,80 @@ import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
 
 export const metadata = {
-  title: "Pi Cybersecurity | Verify Before You Trust",
+  title: "CyberTrust | Stop. Verify. Stay Safe.",
   description:
-    "Cybersecurity education and interactive digital safety for the Pi ecosystem.",
+    "Learn cybersecurity, detect scams, protect your digital assets, and test your skills through interactive challenges and real-world simulations.",
 };
+
+const learningAreas = [
+  {
+    number: "01",
+    title: "Pi & wallet protection",
+    description: "Understand wallet safety, recovery phrase protection and common account threats.",
+  },
+  {
+    number: "02",
+    title: "Scam detection",
+    description: "Recognize phishing, fake apps, impersonation and suspicious payment requests.",
+  },
+  {
+    number: "03",
+    title: "Crypto investigations",
+    description: "Build practical skills for checking transactions and investigating fraud indicators.",
+  },
+];
 
 export default function PiHomePage() {
   return (
-    <main className="section narrow pi-app-shell">
-      <section className="form">
-        <div className="eyebrow">PI ECOSYSTEM · TESTNET</div>
-        <h1>Verify Before You Trust</h1>
-        <p>
-          Practical cybersecurity education and interactive protection for
-          Pioneers and the wider cryptocurrency community.
-        </p>
+    <main className="cybertrust-shell">
+      <header className="cybertrust-topbar">
+        <a className="cybertrust-brand" href="/pi" aria-label="CyberTrust home">
+          <span className="cybertrust-brand-mark">C</span>
+          <span>Cyber<span>Trust</span></span>
+        </a>
+        <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>
+      </header>
 
-        <div className="pi-app-status-card">
-          <strong>Pi integration workspace</strong>
-          <p>
-            We are preparing secure Pi sign-in and a dedicated set of
-            cryptocurrency security learning experiences.
-          </p>
+      <section className="cybertrust-hero">
+        <div className="cybertrust-eyebrow">DIGITAL SAFETY STARTS HERE</div>
+        <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
+        <p className="cybertrust-intro">
+          Build the knowledge and confidence to protect your Pi assets, recognize
+          cryptocurrency scams and make safer decisions online.
+        </p>
+        <div className="cybertrust-sdk-panel">
+          <div>
+            <strong>Pi Network connection</strong>
+            <p>Preparing the secure Pi sign-in experience.</p>
+          </div>
           <PiSdkProvider />
         </div>
-
-        <h2>What you will be able to do</h2>
-        <ul>
-          <li>Learn how to protect your Pi wallet and recovery phrase.</li>
-          <li>Recognize fake Pi apps, phishing links and impersonation scams.</li>
-          <li>Practise investigating cryptocurrency fraud through simulations.</li>
-          <li>Access essential cybersecurity education free of charge.</li>
-        </ul>
-
-        <p className="pi-app-safety-note">
-          Safety first: this application will never ask for your Pi wallet
-          passphrase or private keys.
+        <p className="cybertrust-note">
+          CyberTrust will never ask for your Pi wallet passphrase or private keys.
         </p>
       </section>
+
+      <section className="cybertrust-learning">
+        <div className="cybertrust-section-heading">
+          <div className="cybertrust-eyebrow">YOUR SECURITY JOURNEY</div>
+          <h2>Knowledge that protects you.</h2>
+          <p>Practical learning for Pioneers and the wider cryptocurrency community.</p>
+        </div>
+        <div className="cybertrust-learning-grid">
+          {learningAreas.map((area) => (
+            <article className="cybertrust-learning-card" key={area.number}>
+              <span>{area.number}</span>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="cybertrust-footer">
+        <span>CyberTrust</span>
+        <span>A digital safety initiative by Verify Before You Trust Ltd.</span>
+      </footer>
     </main>
   );
 }
