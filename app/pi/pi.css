@@ -1,30 +1,27 @@
-.pi-app-shell {
-  max-width: 760px;
-}
-
-.pi-app-status-card {
-  margin: 1.5rem 0;
-  padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--white);
-}
-
-.pi-app-status-card p {
-  margin: 0.5rem 0 0.75rem;
-}
-
-.pi-sdk-status {
-  display: inline-block;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.pi-app-safety-note {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border-left: 4px solid var(--blue2);
-  background: rgba(18, 97, 141, 0.07);
-  border-radius: 8px;
-}
+.cybertrust-shell{min-height:100vh;color:#eaf2f8;background:#071521;padding:0 clamp(20px,6vw,88px)}
+.cybertrust-topbar{max-width:1180px;min-height:82px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(207,225,239,.12)}
+.cybertrust-brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:1.25rem;font-weight:850;letter-spacing:-.04em}
+.cybertrust-brand>span:last-child>span{color:#53c6bd}
+.cybertrust-brand-mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid #53c6bd;border-radius:11px 11px 11px 3px;color:#53c6bd;font-size:1.1rem}
+.cybertrust-network-label{display:inline-flex;align-items:center;gap:8px;color:#a9bdcb;font-size:.68rem;font-weight:800;letter-spacing:.12em}
+.cybertrust-network-label i{width:7px;height:7px;border-radius:50%;background:#e8b85b;box-shadow:0 0 12px rgba(232,184,91,.65)}
+.cybertrust-hero{max-width:900px;margin:0 auto;padding:clamp(74px,11vw,132px) 0 76px}
+.cybertrust-eyebrow{color:#53c6bd;font-size:.7rem;font-weight:850;letter-spacing:.17em}
+.cybertrust-hero h1{margin:20px 0;color:#fff;font-size:clamp(3.2rem,8vw,6.5rem);line-height:.99;letter-spacing:-.075em}
+.cybertrust-hero h1 span{color:#53c6bd}
+.cybertrust-intro{max-width:650px;color:#b5c6d2;font-size:clamp(1rem,2vw,1.2rem);line-height:1.8}
+.cybertrust-sdk-panel{max-width:640px;margin-top:34px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(120,166,190,.25);border-radius:16px;background:rgba(18,43,59,.8)}
+.cybertrust-sdk-panel strong{color:#fff}.cybertrust-sdk-panel p{margin:5px 0 0;color:#a9bdcb;font-size:.88rem}
+.cybertrust-sdk-panel .pi-sdk-status{display:block;max-width:230px;color:#8fd7ce;font-size:.78rem;text-align:right}
+.cybertrust-note{margin-top:18px;color:#8fa5b4;font-size:.82rem}
+.cybertrust-learning{max-width:1180px;margin:0 auto;padding:60px 0 90px;border-top:1px solid rgba(207,225,239,.12)}
+.cybertrust-section-heading h2{margin:13px 0 8px;color:#fff;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.045em}
+.cybertrust-section-heading p{color:#a9bdcb}
+.cybertrust-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.cybertrust-learning-card{min-height:190px;padding:24px;border:1px solid rgba(120,166,190,.2);border-radius:16px;background:linear-gradient(145deg,#102a3a,#0b202e)}
+.cybertrust-learning-card>span{color:#53c6bd;font-size:.75rem;font-weight:850;letter-spacing:.12em}
+.cybertrust-learning-card h3{margin:20px 0 9px;color:#fff;font-size:1.08rem}
+.cybertrust-learning-card p{margin:0;color:#a9bdcb;font-size:.9rem;line-height:1.7}
+.cybertrust-footer{max-width:1180px;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(207,225,239,.12);color:#8299a9;font-size:.78rem}
+.cybertrust-footer span:first-child{color:#dce9f1;font-weight:800}
+@media(max-width:700px){.cybertrust-network-label{font-size:.58rem;letter-spacing:.07em}.cybertrust-sdk-panel{align-items:flex-start;flex-direction:column}.cybertrust-sdk-panel .pi-sdk-status{text-align:left}.cybertrust-learning-grid{grid-template-columns:1fr}.cybertrust-footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:20px 0}}
