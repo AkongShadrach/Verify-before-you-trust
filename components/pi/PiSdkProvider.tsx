@@ -10,13 +10,18 @@ declare global {
   interface Window {
     Pi?: {
       init: (config: { version: "2.0"; sandbox?: boolean }) => void;
-      authenticate: (
-        scopes: string[],
-        onIncompletePaymentFound: (payment: unknown) => void,
-      ) => Promise<{ accessToken: string; user: PiUser }>;
+      signIn: (options: {
+        clientId: string;
+        redirectUri: string;
+        scopes?: string[];
+        state?: string;
+      }) => void;
     };
   }
 }
+
+const CALLBACK_URI = "https://verify-before-you-trust-pi.vercel.app/signin/callback";
+const STATE_KEY = "cybertrust_pi_oauth_state";
 
 export default function PiSdkProvider() {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -52,33 +57,28 @@ export default function PiSdkProvider() {
     }
   }
 
-  async function signIn() {
+  function signIn() {
+    const clientId = process.env.NEXT_PUBLIC_PI_CLIENT_ID;
     if (!window.Pi || status !== "ready" || busy) return;
-    setBusy(true);
-    setMessage("");
+    if (!clientId) {
+      setMessage("Pi Sign-In is not fully configured. Please contact the app team.");
+      return;
+    }
+
     try {
-      const auth = await window.Pi.authenticate(
-        ["username"],
-        () => {
-          // Payment recovery will be connected when CyberTrust payments are implemented.
-        },
-      );
-      if (!auth?.accessToken) throw new Error("Pi did not return an access token.");
-
-      const response = await fetch("/api/pi/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken: auth.accessToken }),
+      setBusy(true);
+      setMessage("");
+      const state = crypto.randomUUID();
+      sessionStorage.setItem(STATE_KEY, state);
+      window.Pi.signIn({
+        clientId,
+        redirectUri: CALLBACK_URI,
+        scopes: ["username"],
+        state,
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "We could not verify your Pi identity.");
-
-      setSession(data.user);
-      setMessage("Your Pi identity has been verified. Welcome to CyberTrust.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Pi sign-in was not completed. Please try again.");
-    } finally {
+    } catch {
       setBusy(false);
+      setMessage("Pi sign-in could not be started. Please try again in Pi Browser.");
     }
   }
 
@@ -118,7 +118,7 @@ export default function PiSdkProvider() {
           </div>
         ) : (
           <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
-            {busy ? "Verifying with Pi…" : "Sign in with Pi"}
+            {busy ? "Opening Pi sign-in…" : "Sign in with Pi"}
           </button>
         )}
         {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
