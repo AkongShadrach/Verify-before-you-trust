@@ -25,3 +25,12 @@
 .cybertrust-footer{max-width:1180px;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(207,225,239,.12);color:#8299a9;font-size:.78rem}
 .cybertrust-footer span:first-child{color:#dce9f1;font-weight:800}
 @media(max-width:700px){.cybertrust-network-label{font-size:.58rem;letter-spacing:.07em}.cybertrust-sdk-panel{align-items:flex-start;flex-direction:column}.cybertrust-sdk-panel .pi-sdk-status{text-align:left}.cybertrust-learning-grid{grid-template-columns:1fr}.cybertrust-footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:20px 0}}
+
+.pi-auth-controls{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:14px;width:100%}
+.pi-signin-button{appearance:none;border:0;border-radius:10px;background:#53c6bd;color:#06202a;padding:13px 20px;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer;min-height:48px}
+.pi-signin-button:disabled{opacity:.55;cursor:not-allowed}
+.pi-signout-button{background:transparent;border:1px solid rgba(143,215,206,.55);color:#a7e3dc}
+.pi-authenticated{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;flex-wrap:wrap}
+.pi-auth-welcome{margin:0;color:#d8e8ef;font-size:.9rem}
+.pi-auth-welcome strong{color:#8fd7ce}
+.pi-auth-message{margin:0;color:#a9bdcb;font-size:.84rem;line-height:1.55}
