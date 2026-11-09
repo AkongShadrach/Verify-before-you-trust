@@ -69,9 +69,13 @@ function setSessionCookie(response: NextResponse, value: string) {
 
 export async function GET(request: NextRequest) {
   try {
-    const session = readSession(request.cookies.get(COOKIE_NAME)?.value);
+    const cookieValue = request.cookies.get(COOKIE_NAME)?.value;
+    const session = readSession(cookieValue);
     if (!session) {
-      const response = NextResponse.json({ authenticated: false });
+      const response = NextResponse.json({
+        authenticated: false,
+        diagnostic: cookieValue ? "cookie_present_but_invalid" : "cookie_not_received",
+      });
       response.headers.set("Cache-Control", "no-store");
       return response;
     }
