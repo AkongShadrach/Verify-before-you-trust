@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 type Preferences = { general: boolean; security: boolean };
-type RegionalProfile = { countryName?: string | null; region?: string | null; preferredLanguage?: string | null } | null;
 
 const nav = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
@@ -54,8 +53,6 @@ export default function CyberTrustSettingsPage() {
   const [locationLoading, setLocationLoading] = useState(true);
   const [locationSaving, setLocationSaving] = useState(false);
   const [locationMessage, setLocationMessage] = useState("");
-  const [regionalProfile, setRegionalProfile] = useState<RegionalProfile>(null);
-  const [profileLoading, setProfileLoading] = useState(true);
 
   useEffect(() => {
     try {
@@ -68,13 +65,6 @@ export default function CyberTrustSettingsPage() {
       // Keep safe defaults if local preferences are unavailable.
     }
     setLoaded(true);
-    fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" })
-      .then(async (response) => {
-        const result = await response.json().catch(() => ({}));
-        if (response.ok && result.authenticated) setRegionalProfile(result.profile ?? null);
-      })
-      .catch(() => setRegionalProfile(null))
-      .finally(() => setProfileLoading(false));
   }, []);
 
   useEffect(() => {
@@ -165,25 +155,6 @@ export default function CyberTrustSettingsPage() {
             <h1>Settings</h1>
             <p>Manage your CyberTrust preferences, Pi account security and session.</p>
           </div>
-
-          <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">REGIONAL EXPERIENCE</span><p>These preferences help CyberTrust make selected examples and learning recommendations more relevant to your region.</p></div>
-            <div className="ct-settings-group">
-              <div className="ct-settings-row">
-                <span className="ct-settings-icon tone-teal"><Globe2 size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>Country or territory</strong><small>{profileLoading ? "Loading your preference…" : regionalProfile?.countryName || "Not set"}</small></span>
-              </div>
-              <div className="ct-settings-row">
-                <span className="ct-settings-icon tone-violet"><MapPin size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>State, province or region</strong><small>{profileLoading ? "Loading your preference…" : regionalProfile?.region || "Not provided"}</small></span>
-              </div>
-              <div className="ct-settings-row">
-                <span className="ct-settings-icon tone-gold"><Languages size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>Preferred language</strong><small>{profileLoading ? "Loading your preference…" : (regionalProfile?.preferredLanguage || "en").toUpperCase()}</small></span>
-              </div>
-            </div>
-            <p className="ct-settings-footnote"><Info size={14}/> Your country and region are self-selected preferences, not verified location data.</p>
-          </section>
 
           <section className="ct-settings-section">
             <div className="ct-settings-section-heading"><span className="ct-eyebrow">REGIONAL EXPERIENCE</span><p>Choose where CyberTrust should centre regional examples, scam patterns and learning scenarios.</p></div>
