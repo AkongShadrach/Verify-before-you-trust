@@ -657,3 +657,17 @@
   .ct-mobile-nav-backdrop{position:fixed!important;z-index:1000!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:rgba(1,9,15,.72)!important;backdrop-filter:blur(3px)!important}
   .ct-dashboard-topbar{padding-left:66px!important}
 }
+
+
+/* Keyboard and touch feedback for the shared navigation controls */
+.ct-mobile-menu-trigger:focus-visible,
+.ct-mobile-nav-close:focus-visible,
+.ct-sidebar-collapse:focus-visible,
+.ct-nav-link:focus-visible{
+  outline:2px solid #e7bd70;
+  outline-offset:3px;
+}
+.ct-mobile-menu-trigger:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){
+  .ct-shared-sidebar,.ct-mobile-menu-trigger{transition:none!important}
+}
