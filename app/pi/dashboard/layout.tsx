@@ -1,5 +1,6 @@
 import "../pi.css";
+import PiWorkspaceAuth from "@/components/pi/PiWorkspaceAuth";
 
 export default function PiDashboardLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <PiWorkspaceAuth>{children}</PiWorkspaceAuth>;
 }
