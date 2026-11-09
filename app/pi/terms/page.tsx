@@ -119,7 +119,7 @@ export default function CyberTrustTermsPage() {
   return (
     <main className="ct-legal-shell">
       <header className="ct-legal-header">
-        <Link href="/" className="ct-legal-brand"><span className="ct-legal-mark">✓</span>Cyber<span>Trust</span></Link>
+        <Link href="/" className="ct-legal-brand"><span className="ct-legal-mark">✓</span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
         <Link href="/privacy" className="ct-legal-switch">Privacy Policy <span aria-hidden="true">→</span></Link>
       </header>
       <section className="ct-legal-hero">
