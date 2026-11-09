@@ -20,7 +20,7 @@ type Progress = {
 };
 type ProfileData = {
   user: { uid: string; username: string };
-  profile: { createdAt: string; lastLoginAt: string; updatedAt: string } | null;
+  profile: { createdAt: string; lastLoginAt: string; updatedAt: string; countryCode?: string | null; countryName?: string | null; region?: string | null; preferredLanguage?: string | null } | null;
   progress: Progress;
   achievements: Achievement[];
   activity: Activity[];
@@ -148,6 +148,10 @@ export default function CyberTrustProfilePage() {
                 <Link href="/pi/dashboard/settings" className="ct-profile-action">⚙ <span>Settings</span></Link>
               </div>
               <div className="ct-profile-meta"><span>◷ Joined {formatDate(profile?.createdAt)}</span><span>◉ Pi Network verified</span></div>
+              <div className="ct-profile-meta ct-profile-region-meta">
+                <span>◎ {profile?.countryName || "Country not set"}{profile?.region ? ` · ${profile.region}` : ""}</span>
+                <span>Language: {(profile?.preferredLanguage || "en").toUpperCase()}</span>
+              </div>
             </div>
           </section>
 
