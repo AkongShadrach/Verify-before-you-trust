@@ -10,12 +10,13 @@ declare global {
   interface Window {
     Pi?: {
       init: (config: { version: "2.0"; sandbox?: boolean }) => void;
-      signIn: (options: {
-        clientId: string;
-        redirectUri: string;
-        scopes?: string[];
-        state?: string;
-      }) => void;
+      authenticate: (
+        scopes: string[],
+        onIncompletePaymentFound: (payment: unknown) => void
+      ) => Promise<{
+        accessToken: string;
+        user: { uid: string; username: string };
+      }>;
     };
   }
 }
@@ -57,34 +58,46 @@ export default function PiSdkProvider() {
     }
   }
 
-  function signIn() {
-    const clientId = process.env.NEXT_PUBLIC_PI_CLIENT_ID;
+  async function signIn() {
     if (!window.Pi || status !== "ready" || busy) return;
-    if (!clientId) {
-      setMessage("Pi Sign-In is not fully configured. Please contact the app team.");
-      return;
-    }
 
+    setBusy(true);
+    setMessage("");
     try {
-      setBusy(true);
+      // Pi Apps authenticate users inside Pi Browser. OAuth Pi Sign-In is
+      // a separate flow intended for ordinary browsers, not Pi Apps.
+      const auth = await window.Pi.authenticate(
+        ["username"],
+        (payment) => {
+          console.warn("Pi reported an incomplete payment during sign-in.", payment);
+        }
+      );
+
+      if (!auth?.accessToken) {
+        throw new Error("Pi did not return an access token. Please try again.");
+      }
+
+      const response = await fetch("/api/pi/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken: auth.accessToken }),
+        cache: "no-store",
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.authenticated || !result.user?.username) {
+        throw new Error(result.error || "CyberTrust could not verify your Pi identity.");
+      }
+
+      setSession(result.user);
       setMessage("");
-      const state = crypto.randomUUID();
-      sessionStorage.setItem(STATE_KEY, state);
-
-      // Use Pi's documented OAuth implicit flow directly. This avoids
-      // depending on the SDK signIn helper to perform the browser redirect.
-      const authorizationUrl = new URL("https://accounts.pinet.com/oauth/authorize");
-      authorizationUrl.searchParams.set("response_type", "token");
-      authorizationUrl.searchParams.set("client_id", clientId);
-      authorizationUrl.searchParams.set("redirect_uri", CALLBACK_URI);
-      authorizationUrl.searchParams.set("scope", "username");
-      authorizationUrl.searchParams.set("state", state);
-
-      window.location.assign(authorizationUrl.toString());
-    } catch {
-      sessionStorage.removeItem(STATE_KEY);
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Pi sign-in could not be completed. Please try again in Pi Browser."
+      );
+    } finally {
       setBusy(false);
-      setMessage("Pi sign-in could not be started. Please try again in Pi Browser.");
     }
   }
 
@@ -124,7 +137,7 @@ export default function PiSdkProvider() {
           </div>
         ) : (
           <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
-            {busy ? "Opening Pi sign-in…" : "Sign in with Pi"}
+            {busy ? "Verifying your Pi account…" : "Sign in with Pi"}
           </button>
         )}
         {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
