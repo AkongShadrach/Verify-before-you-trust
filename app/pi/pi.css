@@ -34,3 +34,34 @@
 .pi-auth-welcome{margin:0;color:#d8e8ef;font-size:.9rem}
 .pi-auth-welcome strong{color:#8fd7ce}
 .pi-auth-message{margin:0;color:#a9bdcb;font-size:.84rem;line-height:1.55}
+
+
+/* Authenticated CyberTrust dashboard */
+.cybertrust-hero:has(.cybertrust-dashboard){max-width:1180px;padding:56px 0 34px}
+.cybertrust-hero:has(.cybertrust-dashboard)>.cybertrust-eyebrow,
+.cybertrust-hero:has(.cybertrust-dashboard)>h1,
+.cybertrust-hero:has(.cybertrust-dashboard)>.cybertrust-intro,
+.cybertrust-hero:has(.cybertrust-dashboard)>.cybertrust-note,
+.cybertrust-shell:has(.cybertrust-dashboard)>.cybertrust-learning{display:none}
+.cybertrust-sdk-panel:has(.cybertrust-dashboard){display:block;max-width:none;margin:0;padding:0;border:0;background:transparent}
+.cybertrust-sdk-panel:has(.cybertrust-dashboard)>div:first-child{display:none}
+.cybertrust-sdk-panel:has(.cybertrust-dashboard) .pi-auth-controls{margin:0}
+.cybertrust-dashboard{width:100%;color:#eaf2f8}
+.cybertrust-dashboard-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,310px);gap:24px;align-items:center}
+.cybertrust-dashboard-heading h1{margin:14px 0;color:#fff;font-size:clamp(2.25rem,5vw,4rem);line-height:1.08;letter-spacing:-.06em}
+.cybertrust-dashboard-heading h1 span{color:#53c6bd}
+.cybertrust-dashboard-heading>div:first-child>p{max-width:620px;color:#a9bdcb;line-height:1.7}
+.cybertrust-account-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border:1px solid rgba(120,166,190,.25);border-radius:16px;background:linear-gradient(145deg,#102a3a,#0b202e)}
+.cybertrust-account-label{color:#8fa5b4;font-size:.65rem;font-weight:850;letter-spacing:.13em}
+.cybertrust-account-card strong{color:#fff;font-size:1.15rem}
+.cybertrust-account-status{display:flex;align-items:center;gap:8px;color:#8fd7ce;font-size:.8rem}
+.cybertrust-account-status i{width:7px;height:7px;border-radius:50%;background:#53c6bd;box-shadow:0 0 10px rgba(83,198,189,.6)}
+.cybertrust-dashboard-section{margin-top:58px;padding-top:36px;border-top:1px solid rgba(207,225,239,.12)}
+.cybertrust-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cybertrust-dashboard-card{min-height:225px;display:flex;flex-direction:column;align-items:flex-start;padding:23px;border:1px solid rgba(120,166,190,.2);border-radius:16px;background:linear-gradient(145deg,#102a3a,#0b202e)}
+.cybertrust-dashboard-number{color:#53c6bd;font-size:.75rem;font-weight:850;letter-spacing:.12em}
+.cybertrust-dashboard-card h3{margin:18px 0 8px;color:#fff;font-size:1.08rem}
+.cybertrust-dashboard-card p{margin:0;color:#a9bdcb;font-size:.9rem;line-height:1.7}
+.cybertrust-dashboard-status{margin-top:auto;padding-top:18px;color:#8fd7ce;font-size:.76rem;font-weight:750}
+.cybertrust-dashboard-note{margin-top:28px;color:#8299a9;font-size:.8rem}
+@media(max-width:760px){.cybertrust-dashboard-heading{grid-template-columns:1fr}.cybertrust-dashboard-grid{grid-template-columns:1fr}.cybertrust-dashboard-card{min-height:190px}.cybertrust-dashboard-section{margin-top:38px;padding-top:28px}}
