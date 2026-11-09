@@ -11,6 +11,7 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.hostname.toLowerCase() === configuredPiHost;
   const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
   const isPiAuthApi = pathname.startsWith("/api/pi/auth");
+  const isPiCallback = pathname === "/signin/callback";
 
   if (isPiHost && pathname === "/") {
     const destination = request.nextUrl.clone();
@@ -20,7 +21,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (isPiHost && (isPiAppPath || isPiAuthApi)) {
+  if (isPiHost && (isPiAppPath || isPiAuthApi || isPiCallback)) {
     const response = NextResponse.next();
     if (isPiAppPath) response.headers.delete("X-Frame-Options");
     return response;
