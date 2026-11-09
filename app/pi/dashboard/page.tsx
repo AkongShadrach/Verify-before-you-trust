@@ -66,7 +66,7 @@ export default function CyberTrustDashboardPage() {
         <div className="ct-workspace-label">WORKSPACE</div>
         <nav className="ct-side-nav" aria-label="Dashboard navigation">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={item.active ? "active" : ""}>
+            <Link key={item.href} href={item.href} className={item.href === "/pi/dashboard" ? "active" : ""}>
               <span className="ct-nav-icon" aria-hidden="true"><item.Icon size={23} strokeWidth={1.9} /></span>{item.label}
             </Link>
           ))}
@@ -83,37 +83,58 @@ export default function CyberTrustDashboardPage() {
           <div className="ct-topbar-user"><span className="ct-avatar">{initial}</span><span>{user.username}</span></div>
         </header>
 
-        <div className="ct-dashboard-content">
-          <section className="ct-welcome-row">
-            <div>
-              <div className="ct-eyebrow">CYBERTRUST WORKSPACE</div>
-              <h1>Welcome back, {user.username}</h1>
-              <p>Your personal space to learn, practise and strengthen your digital security.</p>
+        <div className="ct-dashboard-content ct-home-content">
+          <section className="ct-home-hero">
+            <div className="ct-home-hero-copy">
+              <span className="ct-eyebrow">YOUR CYBERTRUST COMMAND CENTRE</span>
+              <h1>Welcome back,<br /><span>{user.username}</span></h1>
+              <p>Your security journey starts here. Learn to protect your Pi account, recognise crypto scams and make safer decisions online.</p>
+              <div className="ct-home-hero-actions">
+                <Link href="/pi/dashboard/academy" className="ct-home-primary-action"><GraduationCap size={18} /> Start learning <span>→</span></Link>
+                <Link href="/pi/dashboard/profile" className="ct-home-secondary-action"><UserRound size={17} /> View profile</Link>
+              </div>
             </div>
-            <Link className="ct-profile-button" href="/pi/dashboard/profile">View my profile <span>↗</span></Link>
-          </section>
-
-          <section className="ct-account-strip">
-            <div className="ct-account-avatar">{initial}</div>
-            <div className="ct-account-copy"><span>CONNECTED PI ACCOUNT</span><strong>{user.username}</strong><small><i /> Identity verified</small></div>
-            <div className="ct-account-id"><span>ACCOUNT STATUS</span><strong>Active session</strong></div>
-            <button type="button" className="ct-signout" onClick={signOut} disabled={signingOut}>{signingOut ? "Signing out…" : "Sign out"}</button>
-          </section>
-
-          <section className="ct-section-block">
-            <div className="ct-section-heading"><div><span className="ct-eyebrow">YOUR SECURITY JOURNEY</span><h2>Explore CyberTrust</h2><p>Choose where you want to build your security knowledge.</p></div></div>
-            <div className="ct-feature-grid">
-              <Link href="/pi/dashboard/academy" className="ct-feature-card"><span className="ct-feature-icon">▤</span><span className="ct-feature-kicker">LEARN</span><h3>Learning academy</h3><p>Build practical knowledge in Pi protection, wallet safety and cryptocurrency security.</p><span className="ct-card-link">Explore learning <b>→</b></span></Link>
-              <Link href="/pi/dashboard/security" className="ct-feature-card"><span className="ct-feature-icon">◇</span><span className="ct-feature-kicker">PROTECT</span><h3>Security centre</h3><p>Understand common threats and learn how to respond to suspicious activity.</p><span className="ct-card-link">Visit security centre <b>→</b></span></Link>
-              <Link href="/pi/dashboard/challenges" className="ct-feature-card"><span className="ct-feature-icon">⌁</span><span className="ct-feature-kicker">PRACTISE</span><h3>Security challenges</h3><p>Test your ability to identify phishing, impersonation and crypto fraud.</p><span className="ct-card-link">View challenges <b>→</b></span></Link>
+            <div className="ct-home-identity-card">
+              <div className="ct-home-orbit"><ShieldCheck size={38} /></div>
+              <span className="ct-account-copy-label">PI NETWORK IDENTITY</span>
+              <strong>{user.username}</strong>
+              <span className="ct-home-verified"><i /> Verified account</span>
+              <span className="ct-home-network-tag">CONNECTED · TESTNET</span>
             </div>
           </section>
 
-          <section className="ct-section-block ct-progress-preview">
-            <div><span className="ct-eyebrow">YOUR ACTIVITY</span><h2>Your progress starts here</h2><p>Completed lessons, challenge results, XP and achievements will appear here as you use CyberTrust.</p></div>
-            <Link href="/pi/dashboard/profile">Open profile <span>→</span></Link>
+          <section className="ct-home-stats" aria-label="Your CyberTrust progress">
+            <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>XP tracking</strong><span>Begins with your first eligible activity</span></div><b>—</b></article>
+            <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Learning progress</strong><span>Your completed lessons will appear here</span></div><b>—</b></article>
+            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><ShieldCheck size={21}/></span><div><strong>Security practice</strong><span>Challenge results will be tracked here</span></div><b>—</b></article>
           </section>
-          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Never share your wallet passphrase or private keys.</span></footer>
+
+          <section className="ct-home-section">
+            <div className="ct-home-section-heading"><div><span className="ct-eyebrow">TAKE YOUR NEXT STEP</span><h2>Build your security skills</h2><p>Explore the core areas of your CyberTrust journey.</p></div></div>
+            <div className="ct-home-action-grid">
+              <Link href="/pi/dashboard/academy" className="ct-home-action-card ct-action-academy"><span className="ct-action-icon"><GraduationCap size={25}/></span><span className="ct-feature-kicker">LEARN</span><h3>Learning academy</h3><p>Build practical knowledge in Pi protection, wallet safety and cryptocurrency security.</p><span className="ct-card-link">Explore academy <b>→</b></span></Link>
+              <Link href="/pi/dashboard/security" className="ct-home-action-card ct-action-security"><span className="ct-action-icon"><ShieldCheck size={25}/></span><span className="ct-feature-kicker">PROTECT</span><h3>Security centre</h3><p>Learn how to identify threats and protect your digital assets and accounts.</p><span className="ct-card-link">Explore protection <b>→</b></span></Link>
+              <Link href="/pi/dashboard/challenges" className="ct-home-action-card ct-action-challenges"><span className="ct-action-icon"><Zap size={25}/></span><span className="ct-feature-kicker">PRACTISE</span><h3>Security challenges</h3><p>Practise spotting phishing, impersonation and suspicious crypto activity.</p><span className="ct-card-link">View challenges <b>→</b></span></Link>
+            </div>
+          </section>
+
+          <section className="ct-home-feature-row">
+            <div className="ct-home-threat-card">
+              <span className="ct-eyebrow">CYBER AWARENESS SPOTLIGHT</span>
+              <div className="ct-threat-icon"><ShieldCheck size={24}/></div>
+              <h2>Protect your Pi wallet</h2>
+              <p>Your wallet passphrase is the key to your funds. Never enter it into a website, form or message claiming to verify, unlock or migrate your Pi.</p>
+              <span className="ct-threat-reminder">CyberTrust will never ask for your passphrase.</span>
+            </div>
+            <div className="ct-home-progress-card">
+              <span className="ct-eyebrow">YOUR JOURNEY</span>
+              <h2>Your progress will grow here</h2>
+              <p>As you complete lessons and security challenges, CyberTrust will record your XP, learning progress, streaks and earned achievements.</p>
+              <Link href="/pi/dashboard/profile">See your profile <span>→</span></Link>
+            </div>
+          </section>
+
+          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
         </div>
       </section>
     </main>
