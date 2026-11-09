@@ -9,9 +9,18 @@ export async function proxy(request: NextRequest) {
   const isPiHost =
     Boolean(configuredPiHost) &&
     request.nextUrl.hostname.toLowerCase() === configuredPiHost;
+  const isPiLegalPath = pathname === "/terms" || pathname === "/privacy";
   const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
   const isPiAuthApi = pathname.startsWith("/api/pi/auth");
   const isPiCallback = pathname === "/signin/callback";
+
+  if (isPiHost && isPiLegalPath) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = `/pi${pathname}`;
+    const response = NextResponse.rewrite(destination);
+    response.headers.delete("X-Frame-Options");
+    return response;
+  }
 
   if (isPiHost && pathname === "/") {
     const destination = request.nextUrl.clone();
@@ -21,7 +30,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (isPiHost && (isPiAppPath || isPiAuthApi || isPiCallback)) {
+  if (isPiHost && (isPiAppPath || isPiLegalPath || isPiAuthApi || isPiCallback)) {
     const response = NextResponse.next();
     if (isPiAppPath) response.headers.delete("X-Frame-Options");
     return response;
