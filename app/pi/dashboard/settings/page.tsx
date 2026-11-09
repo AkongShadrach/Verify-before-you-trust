@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import { CYBERTRUST_COUNTRIES } from "@/lib/cybertrust/countries";
 import {
@@ -135,14 +136,7 @@ export default function CyberTrustSettingsPage() {
 
   return (
     <main className="ct-dashboard-app ct-settings-app">
-      <aside className="ct-sidebar">
-        <Link className="ct-logo" href="/pi/dashboard"><span className="ct-logo-mark">C</span><span>Cyber<span>Trust</span></span></Link>
-        <div className="ct-workspace-label">WORKSPACE</div>
-        <nav className="ct-side-nav" aria-label="Dashboard navigation">
-          {nav.map(({ label, href, Icon }) => <Link key={href} href={href} className={href.endsWith("/settings") ? "active" : ""}><span className="ct-nav-icon"><Icon size={23} strokeWidth={1.9} /></span><span className="ct-nav-label">{label === "Learning academy" ? <>Learning<br />Academy</> : label === "Security centre" ? <>Security<br />Centre</> : label}</span></Link>)}
-        </nav>
-        <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i /> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
-      </aside>
+      <CyberTrustNavigation />
 
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar ct-settings-topbar">
