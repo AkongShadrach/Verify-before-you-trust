@@ -1,80 +1,151 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
+import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Target, Trophy, LockKeyhole, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata = {
   title: "CyberTrust | Stop. Verify. Stay Safe.",
   description:
-    "Learn cybersecurity, detect scams, protect your digital assets, and test your skills through interactive challenges and real-world simulations.",
+    "Protect your Pi assets, recognise cryptocurrency fraud, and build practical cybersecurity skills with CyberTrust.",
 };
 
-const learningAreas = [
+const focusAreas = [
   {
-    number: "01",
-    title: "Pi & wallet protection",
-    description: "Understand wallet safety, recovery phrase protection and common account threats.",
+    icon: Wallet,
+    tone: "teal",
+    title: "Pi protection",
+    description: "Understand wallet safety, protect your recovery phrase and recognise threats targeting Pi accounts.",
   },
   {
-    number: "02",
+    icon: ScanEye,
+    tone: "violet",
     title: "Scam detection",
-    description: "Recognize phishing, fake apps, impersonation and suspicious payment requests.",
+    description: "Learn to recognise phishing, fake apps, impersonation and suspicious cryptocurrency activity.",
   },
   {
-    number: "03",
-    title: "Crypto investigations",
-    description: "Build practical skills for checking transactions and investigating fraud indicators.",
+    icon: GraduationCap,
+    tone: "gold",
+    title: "Cyber learning",
+    description: "Build practical cybersecurity knowledge through guided lessons and realistic exercises.",
   },
+];
+
+const benefits = [
+  "Pi account and wallet protection",
+  "Cryptocurrency fraud awareness",
+  "Practical security exercises",
+  "Learning progress and achievements",
+];
+
+const journey = [
+  { number: "01", icon: LockKeyhole, title: "Connect with Pi", description: "Sign in securely using your Pi Network identity." },
+  { number: "02", icon: BookOpen, title: "Learn and practise", description: "Build knowledge through lessons and hands-on security challenges." },
+  { number: "03", icon: Trophy, title: "Track your progress", description: "Earn progress through eligible activities and celebrate your achievements." },
 ];
 
 export default function PiHomePage() {
   return (
-    <main className="cybertrust-shell">
-      <header className="cybertrust-topbar">
+    <main className="cybertrust-shell ct-landing">
+      <header className="cybertrust-topbar ct-landing-topbar">
         <a className="cybertrust-brand" href="/pi" aria-label="CyberTrust home">
-          <span className="cybertrust-brand-mark">C</span>
+          <span className="cybertrust-brand-mark"><ShieldCheck size={22} strokeWidth={2.1} /></span>
           <span>Cyber<span>Trust</span></span>
         </a>
         <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>
       </header>
 
-      <section className="cybertrust-hero">
-        <div className="cybertrust-eyebrow">DIGITAL SAFETY STARTS HERE</div>
-        <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
-        <p className="cybertrust-intro">
-          Build the knowledge and confidence to protect your Pi assets, recognize
-          cryptocurrency scams and make safer decisions online.
-        </p>
-        <div className="cybertrust-sdk-panel">
-          <div>
-            <strong>Pi Network connection</strong>
-            <p>Preparing the secure Pi sign-in experience.</p>
+      <section className="ct-landing-hero">
+        <div className="ct-landing-hero-copy">
+          <span className="ct-landing-eyebrow"><i /> DIGITAL SAFETY STARTS HERE</span>
+          <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
+          <p className="ct-landing-intro">
+            Protect your Pi assets. Recognise cryptocurrency fraud. Build the knowledge and confidence to stay safe online.
+          </p>
+          <div className="ct-landing-signin">
+            <div className="ct-landing-signin-heading">
+              <span className="ct-landing-lock"><LockKeyhole size={20} /></span>
+              <div><strong>Start your CyberTrust journey</strong><p>Secure access with your Pi Network account.</p></div>
+            </div>
+            <PiSdkProvider />
+            <div className="ct-landing-secure-note"><ShieldCheck size={15} /> CyberTrust will never ask for your wallet passphrase or private keys.</div>
           </div>
-          <PiSdkProvider />
         </div>
-        <p className="cybertrust-note">
-          CyberTrust will never ask for your Pi wallet passphrase or private keys.
-        </p>
+        <div className="ct-landing-visual" aria-hidden="true">
+          <div className="ct-landing-visual-orbit ct-orbit-one" />
+          <div className="ct-landing-visual-orbit ct-orbit-two" />
+          <div className="ct-landing-shield"><ShieldCheck size={88} strokeWidth={1.25} /></div>
+          <div className="ct-landing-float ct-float-top"><Wallet size={19} /><span>Wallet safety</span></div>
+          <div className="ct-landing-float ct-float-bottom"><ScanEye size={19} /><span>Threat awareness</span></div>
+          <div className="ct-landing-visual-caption">STOP <b>·</b> VERIFY <b>·</b> STAY SAFE</div>
+        </div>
       </section>
 
-      <section className="cybertrust-learning">
-        <div className="cybertrust-section-heading">
-          <div className="cybertrust-eyebrow">YOUR SECURITY JOURNEY</div>
+      <section className="ct-landing-focus">
+        <div className="ct-landing-section-head">
+          <span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY</span>
           <h2>Knowledge that protects you.</h2>
-          <p>Practical learning for Pioneers and the wider cryptocurrency community.</p>
+          <p>Practical cybersecurity learning for Pioneers and the wider cryptocurrency community.</p>
         </div>
-        <div className="cybertrust-learning-grid">
-          {learningAreas.map((area) => (
-            <article className="cybertrust-learning-card" key={area.number}>
-              <span>{area.number}</span>
-              <h3>{area.title}</h3>
-              <p>{area.description}</p>
-            </article>
-          ))}
+        <div className="ct-landing-focus-grid">
+          {focusAreas.map((area) => {
+            const Icon = area.icon;
+            return (
+              <article className={`ct-landing-focus-card ct-tone-${area.tone}`} key={area.title}>
+                <span className="ct-landing-focus-icon"><Icon size={25} strokeWidth={1.9} /></span>
+                <span className="ct-landing-card-kicker">EXPLORE</span>
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+                <span className="ct-landing-card-accent" />
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      <footer className="cybertrust-footer">
-        <span>CyberTrust</span>
-        <span>A digital safety initiative by Verify Before You Trust Ltd.</span>
+      <section className="ct-landing-why">
+        <div className="ct-landing-why-main">
+          <span className="ct-landing-eyebrow">WHY CYBERTRUST</span>
+          <h2>Cybersecurity knowledge that goes beyond theory.</h2>
+          <p>Knowing about threats is important. Knowing how to recognise them and respond safely is what makes the difference.</p>
+          <ul>
+            {benefits.map((benefit) => <li key={benefit}><CheckCircle2 size={17} />{benefit}</li>)}
+          </ul>
+        </div>
+        <div className="ct-landing-why-art" aria-hidden="true">
+          <div className="ct-landing-ring"><ShieldCheck size={66} /></div>
+          <span className="ct-landing-art-label">BUILT FOR SAFER DIGITAL DECISIONS</span>
+        </div>
+      </section>
+
+      <section className="ct-landing-journey">
+        <div className="ct-landing-section-head">
+          <span className="ct-landing-eyebrow">SIMPLE TO GET STARTED</span>
+          <h2>Your journey. Three steps.</h2>
+          <p>From connecting your Pi identity to building stronger security habits.</p>
+        </div>
+        <div className="ct-landing-steps">
+          {journey.map((step) => {
+            const Icon = step.icon;
+            return (
+              <article className="ct-landing-step" key={step.number}>
+                <div className="ct-landing-step-top"><span>{step.number}</span><Icon size={23} /></div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="ct-landing-final">
+        <div><span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY STARTS HERE</span><h2>Stop. Verify. Stay Safe.</h2><p>Build the confidence to make safer decisions in the digital world.</p></div>
+        <a href="#top" className="ct-landing-back-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <ArrowRight size={17} /></a>
+      </section>
+
+      <footer className="cybertrust-footer ct-landing-footer">
+        <strong>CyberTrust</strong>
+        <span>Built by Verify Before You Trust Ltd.</span>
+        <span>Account identity is verified by Pi Network.</span>
+        <span className="ct-landing-footer-tag">STOP. VERIFY. STAY SAFE.</span>
       </footer>
     </main>
   );
