@@ -61,7 +61,7 @@ function setSessionCookie(response: NextResponse, value: string) {
   response.cookies.set(COOKIE_NAME, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "none",
     path: "/",
     maxAge: SESSION_SECONDS,
   });
@@ -157,7 +157,7 @@ export async function DELETE() {
   response.cookies.set(COOKIE_NAME, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "none",
     path: "/",
     maxAge: 0,
   });
