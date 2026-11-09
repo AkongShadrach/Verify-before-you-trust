@@ -310,3 +310,13 @@
 .ct-home-progress-card>a{display:inline-flex;margin-top:17px;color:#8fe0d7;text-decoration:none;font-size:.77rem;font-weight:800}
 @media(max-width:900px){.ct-home-hero{grid-template-columns:minmax(0,1fr) minmax(205px,.7fr)}.ct-home-stats{grid-template-columns:1fr}.ct-home-stat{min-height:72px}}
 @media(max-width:680px){.ct-home-content{padding-top:19px}.ct-home-hero{grid-template-columns:1fr;gap:21px;padding:23px 19px;border-radius:16px}.ct-home-hero h1{font-size:2.35rem}.ct-home-hero-copy>p{font-size:.86rem}.ct-home-identity-card{min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:13px;align-items:center;padding:14px}.ct-home-orbit{width:48px;height:48px;grid-row:span 3;margin:0}.ct-home-identity-card>strong{margin-top:3px;font-size:.96rem}.ct-home-verified{margin-top:4px}.ct-home-network-tag{grid-column:2;margin-top:7px;width:max-content}.ct-home-stats{gap:9px;margin-top:12px}.ct-home-stat{padding:13px}.ct-home-action-grid{grid-template-columns:1fr;gap:10px}.ct-home-action-card{min-height:190px;padding:17px}.ct-home-feature-row{grid-template-columns:1fr;gap:10px}.ct-home-threat-card,.ct-home-progress-card{padding:18px}.ct-home-section{margin-top:31px}}
+
+
+/* Mobile dock labels wrap cleanly instead of colliding */
+.ct-nav-label{display:block;min-width:0;text-align:center}
+@media(max-width:680px){
+ .ct-side-nav a{justify-content:center;white-space:normal;line-height:1.15}
+ .ct-nav-label{max-width:100%;font-size:.59rem;line-height:1.12;text-align:center;overflow-wrap:normal}
+ .ct-nav-icon{width:30px;height:30px}
+ .ct-nav-icon svg{width:27px;height:27px}
+}
