@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
 
 type Achievement = {
   earned_at: string;
@@ -26,12 +27,15 @@ type ProfileData = {
 };
 
 const nav = [
-  ["Overview", "/pi/dashboard", "⌂"],
-  ["My profile", "/pi/dashboard/profile", "◎"],
-  ["Learning academy", "/pi/dashboard/academy", "▤"],
-  ["Security centre", "/pi/dashboard/security", "◇"],
-  ["Challenges", "/pi/dashboard/challenges", "⌁"],
-] as const;
+  { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
+  { label: "My profile", href: "/pi/dashboard/profile", Icon: UserRound },
+  { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
+  { label: "Security centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
+  { label: "Challenges", href: "/pi/dashboard/challenges", Icon: Zap },
+  { label: "Achievements", href: "/pi/dashboard/achievements", Icon: Award },
+  { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
+  { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
+];
 
 function formatDate(value?: string | null) {
   if (!value) return "Not yet recorded";
@@ -120,8 +124,8 @@ export default function CyberTrustProfilePage() {
         <Link className="ct-logo" href="/"><span className="ct-logo-mark">C</span><span>Cyber<span>Trust</span></span></Link>
         <div className="ct-workspace-label">WORKSPACE</div>
         <nav className="ct-side-nav" aria-label="Dashboard navigation">
-          {nav.map(([label, href, icon]) => <Link key={href} href={href} className={href.endsWith("/profile") ? "active" : ""}><span className="ct-nav-icon" aria-hidden="true">{icon}</span>{label}</Link>)}
-          <Link href="/pi/dashboard/settings"><span className="ct-nav-icon">⚙</span>Settings</Link>
+          {nav.map(({ label, href, Icon }) => <Link key={href} href={href} className={href.endsWith("/profile") ? "active" : ""}><span className="ct-nav-icon" aria-hidden="true"><Icon size={23} strokeWidth={1.9} /></span>{label}</Link>)}
+          
         </nav>
         <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i /> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
       </aside>
