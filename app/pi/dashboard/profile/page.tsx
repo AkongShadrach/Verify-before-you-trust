@@ -194,6 +194,11 @@ export default function CyberTrustProfilePage() {
             {activity.length ? <div className="ct-activity-list">{activity.map((item) => <article className="ct-activity-item" key={item.id}><span className="ct-activity-dot">•</span><div><strong>{item.title}</strong><p>{item.description || item.activity_type}</p><small>{formatRelative(item.created_at)}</small></div>{item.xp_earned > 0 && <b>+{item.xp_earned} XP</b>}</article>)}</div> : <div className="ct-empty-activity"><span>◷</span><div><strong>Your journey starts here</strong><p>When you complete a lesson, challenge or security exercise, your activity will be recorded here.</p></div></div>}
           </section>
 
+          <section className="ct-profile-section-v2">
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">YOUR REGIONAL EXPERIENCE</span><h2>Learning region</h2></div><Link href="/pi/dashboard/settings">Edit preferences →</Link></div>
+            <div className="ct-profile-data-note">{profile?.countryName ? `${profile.countryName}${profile.region ? `, ${profile.region}` : ""}` : "No regional preference selected yet."} · Used to personalise relevant examples and learning content. Your selection is not a verified location.</div>
+          </section>
+
           <section className="ct-profile-section-v2 ct-profile-account-section">
             <div className="ct-profile-section-title"><div><span className="ct-eyebrow">ACCOUNT CENTRE</span><h2>Pi Network account</h2></div><span className="ct-profile-verified">● Connected</span></div>
             <div className="ct-account-detail-grid">
