@@ -124,7 +124,7 @@ export default function CyberTrustProfilePage() {
         <Link className="ct-logo" href="/"><span className="ct-logo-mark">C</span><span>Cyber<span>Trust</span></span></Link>
         <div className="ct-workspace-label">WORKSPACE</div>
         <nav className="ct-side-nav" aria-label="Dashboard navigation">
-          {nav.map(({ label, href, Icon }) => <Link key={href} href={href} className={href.endsWith("/profile") ? "active" : ""}><span className="ct-nav-icon" aria-hidden="true"><Icon size={23} strokeWidth={1.9} /></span>{label}</Link>)}
+          {nav.map(({ label, href, Icon }) => <Link key={href} href={href} className={href.endsWith("/profile") ? "active" : ""}><span className="ct-nav-icon" aria-hidden="true"><Icon size={23} strokeWidth={1.9} /></span><span className="ct-nav-label">{label === "Learning academy" ? <>Learning<br />Academy</> : label === "Security centre" ? <>Security<br />Centre</> : label}</span></Link>)}
           
         </nav>
         <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i /> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
