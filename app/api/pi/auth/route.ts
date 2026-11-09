@@ -103,6 +103,15 @@ async function upsertPiProfile(user: PiUser) {
     throw new Error("SUPABASE_PROFILE_UPSERT_FAILED");
   }
 
+  const { error: progressError } = await supabase
+    .from("cybertrust_pi_progress")
+    .upsert({ pi_uid: user.uid }, { onConflict: "pi_uid", ignoreDuplicates: true });
+
+  if (progressError) {
+    console.error("CyberTrust progress initialization failed:", progressError.message);
+    throw new Error("SUPABASE_PROGRESS_INITIALIZATION_FAILED");
+  }
+
   return data;
 }
 
@@ -143,6 +152,37 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const [{ data: progress, error: progressError }, { data: earned, error: earnedError }, { data: activity, error: activityError }] = await Promise.all([
+      supabase
+        .from("cybertrust_pi_progress")
+        .select("total_xp,current_level,lessons_started,lessons_completed,challenges_attempted,challenges_completed,correct_challenges,flags_found,current_streak,longest_streak,last_activity_at,updated_at")
+        .eq("pi_uid", session.uid)
+        .maybeSingle(),
+      supabase
+        .from("cybertrust_pi_user_achievements")
+        .select("earned_at,achievement:cybertrust_pi_achievements(id,title,description,category,rarity,icon,xp_reward)")
+        .eq("pi_uid", session.uid)
+        .order("earned_at", { ascending: false }),
+      supabase
+        .from("cybertrust_pi_activity")
+        .select("id,activity_type,title,description,xp_earned,created_at")
+        .eq("pi_uid", session.uid)
+        .order("created_at", { ascending: false })
+        .limit(8),
+    ]);
+
+    if (progressError || earnedError || activityError) {
+      console.error("[CyberTrust Pi Auth] Profile performance data read failed:", {
+        progress: progressError?.message,
+        achievements: earnedError?.message,
+        activity: activityError?.message,
+      });
+      return NextResponse.json(
+        { authenticated: false, error: "CyberTrust could not load your progress. Please try again." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
     const response = NextResponse.json({
       authenticated: true,
       user: { uid: session.uid, username: session.username, expiresAt: session.exp },
@@ -152,6 +192,13 @@ export async function GET(request: NextRequest) {
         lastLoginAt: profile.last_login_at,
         updatedAt: profile.updated_at,
       } : null,
+      progress: progress ?? {
+        total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
+        challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
+        flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null,
+      },
+      achievements: earned ?? [],
+      activity: activity ?? [],
     });
     response.headers.set("Cache-Control", "no-store");
     return response;
@@ -229,14 +276,15 @@ export async function POST(request: NextRequest) {
     });
     const profileStorageError =
       message === "SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED" ||
-      message === "SUPABASE_PROFILE_UPSERT_FAILED";
+      message === "SUPABASE_PROFILE_UPSERT_FAILED" ||
+      message === "SUPABASE_PROGRESS_INITIALIZATION_FAILED";
     const status = message.includes("PI_SESSION_SECRET") || profileStorageError ? 503 : 502;
     return NextResponse.json(
       {
         error: message === "SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED"
           ? "CyberTrust profile storage is not configured yet."
-          : message === "SUPABASE_PROFILE_UPSERT_FAILED"
-            ? "Your Pi identity was verified, but CyberTrust could not save your profile. Please try again shortly."
+          : message === "SUPABASE_PROFILE_UPSERT_FAILED" || message === "SUPABASE_PROGRESS_INITIALIZATION_FAILED"
+            ? "Your Pi identity was verified, but CyberTrust could not prepare your profile. Please try again shortly."
             : status === 503
               ? "CyberTrust session security is not configured yet."
               : "Pi identity verification could not be completed. Please try again.",
