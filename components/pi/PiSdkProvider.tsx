@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Script from "next/script";
+import PiDashboard from "@/components/pi/PiDashboard";
 
 type PiUser = { uid: string; username: string };
 type AuthSession = { uid: string; username: string; expiresAt: number };
@@ -141,18 +142,15 @@ export default function PiSdkProvider() {
               : "Loading Pi development tools…"}
         </span>
         {session ? (
-          <div className="pi-authenticated">
-            <p className="pi-auth-welcome">Signed in as <strong>{session.username}</strong></p>
-            <button className="pi-signin-button pi-signout-button" type="button" onClick={signOut} disabled={busy}>
-              {busy ? "Please wait…" : "Sign out"}
-            </button>
-          </div>
+          <PiDashboard user={session} onSignOut={signOut} busy={busy} />
         ) : (
-          <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
-            {busy ? "Verifying your Pi account…" : "Sign in with Pi"}
-          </button>
+          <>
+            <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
+              {busy ? "Verifying your Pi account…" : "Sign in with Pi"}
+            </button>
+            {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
+          </>
         )}
-        {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
       </div>
     </>
   );
