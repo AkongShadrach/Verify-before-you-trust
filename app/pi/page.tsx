@@ -138,7 +138,7 @@ export default function PiHomePage() {
 
       <section className="ct-landing-final">
         <div><span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY STARTS HERE</span><h2>Stop. Verify. Stay Safe.</h2><p>Build the confidence to make safer decisions in the digital world.</p></div>
-        <a href="#top" className="ct-landing-back-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <ArrowRight size={17} /></a>
+        <a href="/pi" className="ct-landing-back-top">Return to top <ArrowRight size={17} /></a>
       </section>
 
       <footer className="cybertrust-footer ct-landing-footer">
