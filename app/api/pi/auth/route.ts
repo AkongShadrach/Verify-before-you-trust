@@ -140,7 +140,7 @@ export async function GET(request: NextRequest) {
     const supabase = getSupabaseAdmin();
     const { data: profile, error: profileError } = await supabase
       .from("cybertrust_pi_profiles")
-      .select("pi_uid, pi_username, created_at, last_login_at, updated_at")
+      .select("pi_uid, pi_username, created_at, last_login_at, updated_at, country_code, country_name, region, preferred_language, onboarding_completed_at")
       .eq("pi_uid", session.uid)
       .maybeSingle();
 
@@ -191,6 +191,12 @@ export async function GET(request: NextRequest) {
         createdAt: profile.created_at,
         lastLoginAt: profile.last_login_at,
         updatedAt: profile.updated_at,
+        countryCode: profile.country_code,
+        countryName: profile.country_name,
+        region: profile.region,
+        preferredLanguage: profile.preferred_language,
+        onboardingCompletedAt: profile.onboarding_completed_at,
+        onboardingComplete: Boolean(profile.onboarding_completed_at),
       } : null,
       progress: progress ?? {
         total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
