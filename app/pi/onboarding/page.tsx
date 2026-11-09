@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Globe2, MapPin, Languages, ShieldCheck, ChevronDown } from "lucide-react";
 import { CYBERTRUST_COUNTRIES as countries } from "@/lib/cybertrust/countries";
 
+// Country options are loaded from the shared CyberTrust regional preferences list.
+
 export default function CyberTrustOnboardingPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
