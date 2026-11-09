@@ -241,3 +241,20 @@
 .ct-profile-account-section .ct-profile-verified{font-size:.65rem}
 @media(max-width:850px){.ct-profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ct-profile-v2-content{padding-top:24px;padding-bottom:45px}.ct-profile-hero{align-items:center;flex-direction:column;gap:24px;text-align:center;padding:15px 0 23px}.ct-profile-orbit{width:138px;height:138px}.ct-profile-avatar-xl{width:104px;height:104px;font-size:2.5rem}.ct-profile-hero-copy{width:100%}.ct-profile-hero-copy h1{font-size:2.2rem}.ct-profile-hero-actions,.ct-profile-meta{justify-content:center}.ct-xp-feature{gap:13px;padding:19px 16px}.ct-xp-symbol{width:44px;height:44px;font-size:1.6rem}.ct-xp-copy>strong{font-size:2.2rem}.ct-xp-copy>span{font-size:.56rem}.ct-xp-copy>small{font-size:.63rem}.ct-xp-level{padding:8px}.ct-profile-stat-card{min-height:145px}.ct-profile-progress-card,.ct-profile-section-v2{padding:18px 16px}.ct-profile-section-title h2{font-size:1.1rem}.ct-learning-progress-row{grid-template-columns:1fr 40px;gap:9px 12px}.ct-learning-progress-row>div:first-child{grid-column:1/-1;flex-direction:row;justify-content:space-between}.ct-learning-track{grid-column:1}.ct-learning-progress-row>small{grid-column:2}.ct-profile-progress-foot{font-size:.62rem}.ct-account-detail-grid{grid-template-columns:1fr}.ct-achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Lucide navigation — consistent, touch-friendly mobile dock */
+.ct-nav-icon{width:28px;height:28px;display:grid;place-items:center;flex:0 0 auto}
+.ct-nav-icon svg{width:23px;height:23px;display:block}
+.ct-side-nav a{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.ct-side-nav a:active{transform:scale(.97)}
+@media(max-width:680px){
+ .ct-dashboard-app{padding-bottom:86px}
+ .ct-sidebar{height:78px;padding:5px 6px max(7px,env(safe-area-inset-bottom))}
+ .ct-side-nav{justify-content:space-between;gap:3px}
+ .ct-side-nav a{min-width:0;min-height:66px;gap:5px;padding:5px 2px;border-radius:12px;font-size:.61rem;letter-spacing:-.01em}
+ .ct-nav-icon{width:30px;height:30px}
+ .ct-nav-icon svg{width:26px;height:26px;stroke-width:1.9}
+ .ct-side-nav a.active{background:rgba(83,198,189,.13);border-color:rgba(83,198,189,.24)}
+ .ct-side-nav a:nth-child(n+6){display:none}
+}
