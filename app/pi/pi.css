@@ -546,3 +546,20 @@
  .ct-onboarding-heading h1{font-size:2.2rem}
  .ct-onboarding-submit{font-size:.78rem}
 }
+
+
+/* Regional preferences in account settings */
+.ct-region-settings-form{padding:20px;gap:17px}
+.ct-region-settings-field{display:grid;gap:8px}
+.ct-region-settings-field>span{display:flex;align-items:center;gap:8px;color:#e8f0f4;font-size:.82rem;font-weight:800}
+.ct-region-settings-field>span svg{color:#68cec3}
+.ct-region-settings-field>span small{margin-left:auto;color:#8da5b4;font-size:.68rem;font-weight:600}
+.ct-region-settings-field select,.ct-region-settings-field input{width:100%;height:48px;padding:0 13px;border:1px solid rgba(130,166,190,.24);border-radius:10px;background:#0a1b29;color:#edf5f8;font:inherit;font-size:.82rem;outline:none}
+.ct-region-settings-field input::placeholder{color:#6d8797}
+.ct-region-settings-field select:focus,.ct-region-settings-field input:focus{border-color:#62c9bf;box-shadow:0 0 0 3px rgba(83,198,189,.1)}
+.ct-region-settings-field select:disabled,.ct-region-settings-field input:disabled{opacity:.6}
+.ct-region-settings-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.ct-region-settings-foot>span{color:#8ea8b7;font-size:.72rem}
+.ct-region-settings-foot button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:0;border-radius:9px;background:#62c9bf;color:#08232b;font-size:.76rem;font-weight:900;cursor:pointer}
+.ct-region-settings-foot button:disabled{opacity:.5;cursor:not-allowed}
+.ct-region-settings-form .ct-settings-footnote{margin:0}
