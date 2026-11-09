@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
 
@@ -63,23 +64,7 @@ export default function CyberTrustDashboardPage() {
 
   return (
     <main className="ct-dashboard-app">
-      <aside className="ct-sidebar">
-        <Link className="ct-logo" href="/" aria-label="CyberTrust home">
-          <span className="ct-logo-mark">C</span><span>Cyber<span>Trust</span></span>
-        </Link>
-        <div className="ct-workspace-label">WORKSPACE</div>
-        <nav className="ct-side-nav" aria-label="Dashboard navigation">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={item.href === "/pi/dashboard" ? "active" : ""}>
-              <span className="ct-nav-icon" aria-hidden="true"><item.Icon size={23} strokeWidth={1.9} /></span><span className="ct-nav-label">{item.label === "Learning academy" ? <>Learning<br />Academy</> : item.label === "Security centre" ? <>Security<br />Centre</> : item.label}</span>
-            </Link>
-          ))}
-        </nav>
-        <div className="ct-sidebar-bottom">
-          <div className="ct-network-pill"><i /> PI NETWORK · TESTNET</div>
-          <p>Stop. Verify. Stay Safe.</p>
-        </div>
-      </aside>
+      <CyberTrustNavigation />
 
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
