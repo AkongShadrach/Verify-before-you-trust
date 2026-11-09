@@ -67,7 +67,7 @@ export default function CyberTrustDashboardPage() {
         <nav className="ct-side-nav" aria-label="Dashboard navigation">
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} className={item.href === "/pi/dashboard" ? "active" : ""}>
-              <span className="ct-nav-icon" aria-hidden="true"><item.Icon size={23} strokeWidth={1.9} /></span>{item.label}
+              <span className="ct-nav-icon" aria-hidden="true"><item.Icon size={23} strokeWidth={1.9} /></span><span className="ct-nav-label">{item.label === "Learning academy" ? <>Learning<br />Academy</> : item.label === "Security centre" ? <>Security<br />Centre</> : item.label}</span>
             </Link>
           ))}
         </nav>
