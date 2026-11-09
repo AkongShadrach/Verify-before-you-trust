@@ -28,7 +28,15 @@ const account = [
 export default function CyberTrustNavigation() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);\n\n  useEffect(() => {\n    if (!mobileOpen) return;\n    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };\n    document.addEventListener("keydown", closeOnEscape);\n    document.body.style.overflow = "hidden";\n    return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };\n  }, [mobileOpen]);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };
+  }, [mobileOpen]);
 
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const active = href === "/pi/dashboard" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
