@@ -33,7 +33,7 @@ export default function CyberTrustDashboardPage() {
           router.replace("/");
           return;
         }
-        if (data.profile && !data.profile.onboardingComplete) {
+        if (!data.profile?.onboardingComplete) {
           router.replace("/pi/onboarding");
           return;
         }
