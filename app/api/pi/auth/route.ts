@@ -128,9 +128,30 @@ export async function GET(request: NextRequest) {
       response.headers.set("Cache-Control", "no-store");
       return response;
     }
+    const supabase = getSupabaseAdmin();
+    const { data: profile, error: profileError } = await supabase
+      .from("cybertrust_pi_profiles")
+      .select("pi_uid, pi_username, created_at, last_login_at, updated_at")
+      .eq("pi_uid", session.uid)
+      .maybeSingle();
+
+    if (profileError) {
+      console.error("[CyberTrust Pi Auth] Profile read failed:", profileError.message);
+      return NextResponse.json(
+        { authenticated: false, error: "CyberTrust could not load your profile. Please try again." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
     const response = NextResponse.json({
       authenticated: true,
       user: { uid: session.uid, username: session.username, expiresAt: session.exp },
+      profile: profile ? {
+        username: profile.pi_username,
+        createdAt: profile.created_at,
+        lastLoginAt: profile.last_login_at,
+        updatedAt: profile.updated_at,
+      } : null,
     });
     response.headers.set("Cache-Control", "no-store");
     return response;
