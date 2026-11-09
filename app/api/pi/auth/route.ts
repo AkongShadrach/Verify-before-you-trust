@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -55,6 +56,49 @@ function readSession(value?: string): SessionPayload | null {
   } catch {
     return null;
   }
+}
+
+function getSupabaseAdmin() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secretKey = process.env.SUPABASE_SECRET_KEY;
+
+  if (!url || !secretKey) {
+    throw new Error("SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED");
+  }
+
+  return createClient(url, secretKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
+
+async function upsertPiProfile(user: PiUser) {
+  const supabase = getSupabaseAdmin();
+  const now = new Date().toISOString();
+
+  const { data, error } = await supabase
+    .from("cybertrust_pi_profiles")
+    .upsert(
+      {
+        pi_uid: user.uid,
+        pi_username: user.username,
+        last_login_at: now,
+        updated_at: now,
+      },
+      { onConflict: "pi_uid" },
+    )
+    .select("pi_uid, pi_username, created_at, last_login_at, updated_at")
+    .single();
+
+  if (error) {
+    console.error("CyberTrust Pi profile upsert failed:", error.message);
+    throw new Error("SUPABASE_PROFILE_UPSERT_FAILED");
+  }
+
+  return data;
 }
 
 function setSessionCookie(response: NextResponse, value: string) {
@@ -132,21 +176,38 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Pi returned an incomplete identity record." }, { status: 502 });
     }
 
-    const cookieValue = createSession({ uid: piUser.uid, username: piUser.username });
-    // Ensure the secret is read before issuing the authenticated cookie.
+    const verifiedUser = { uid: piUser.uid, username: piUser.username };
+    const profile = await upsertPiProfile(verifiedUser);
+    const cookieValue = createSession(verifiedUser);
+    // Ensure the session secret is validated before issuing the authenticated cookie.
     void secret;
     const response = NextResponse.json({
       authenticated: true,
-      user: { uid: piUser.uid, username: piUser.username },
+      user: verifiedUser,
+      profile: {
+        createdAt: profile.created_at,
+        lastLoginAt: profile.last_login_at,
+      },
     });
     response.headers.set("Cache-Control", "no-store");
     setSessionCookie(response, cookieValue);
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
-    const status = message.includes("PI_SESSION_SECRET") ? 503 : 502;
+    const profileStorageError =
+      message === "SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED" ||
+      message === "SUPABASE_PROFILE_UPSERT_FAILED";
+    const status = message.includes("PI_SESSION_SECRET") || profileStorageError ? 503 : 502;
     return NextResponse.json(
-      { error: status === 503 ? "CyberTrust session security is not configured yet." : "Pi identity verification could not be completed. Please try again." },
+      {
+        error: message === "SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED"
+          ? "CyberTrust profile storage is not configured yet."
+          : message === "SUPABASE_PROFILE_UPSERT_FAILED"
+            ? "Your Pi identity was verified, but CyberTrust could not save your profile. Please try again shortly."
+            : status === 503
+              ? "CyberTrust session security is not configured yet."
+              : "Pi identity verification could not be completed. Please try again.",
+      },
       { status, headers: { "Cache-Control": "no-store" } },
     );
   }
