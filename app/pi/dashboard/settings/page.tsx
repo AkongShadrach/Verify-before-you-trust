@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { CYBERTRUST_COUNTRIES } from "@/lib/cybertrust/countries";
 import {
   LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings,
   Bell, ShieldAlert, LockKeyhole, Wallet, ExternalLink, LifeBuoy, LogOut, ChevronRight,
-  Info, ArrowLeft, CreditCard,
+  Info, ArrowLeft, CreditCard, Globe2, MapPin, Save,
 } from "lucide-react";
 
 type Preferences = { general: boolean; security: boolean };
@@ -47,6 +48,12 @@ export default function CyberTrustSettingsPage() {
   const [signingOut, setSigningOut] = useState(false);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [error, setError] = useState("");
+  const [countryCode, setCountryCode] = useState("");
+  const [countryName, setCountryName] = useState("");
+  const [region, setRegion] = useState("");
+  const [locationLoading, setLocationLoading] = useState(true);
+  const [locationSaving, setLocationSaving] = useState(false);
+  const [locationMessage, setLocationMessage] = useState("");
   const [regionalProfile, setRegionalProfile] = useState<RegionalProfile>(null);
   const [profileLoading, setProfileLoading] = useState(true);
 
@@ -69,6 +76,43 @@ export default function CyberTrustSettingsPage() {
       .catch(() => setRegionalProfile(null))
       .finally(() => setProfileLoading(false));
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.authenticated) { router.replace("/"); return; }
+        if (!active) return;
+        setCountryCode(data.profile?.countryCode ?? "");
+        setCountryName(data.profile?.countryName ?? "");
+        setRegion(data.profile?.region ?? "");
+      })
+      .catch(() => setLocationMessage("We could not load your regional preferences."))
+      .finally(() => { if (active) setLocationLoading(false); });
+    return () => { active = false; };
+  }, [router]);
+
+  async function saveLocation(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const selected = CYBERTRUST_COUNTRIES.find(([code]) => code === countryCode);
+    if (!selected) { setLocationMessage("Please select a country."); return; }
+    setLocationSaving(true);
+    setLocationMessage("");
+    try {
+      const response = await fetch("/api/pi/onboarding", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ countryCode: selected[0], countryName: selected[1], region, preferredLanguage: "en" }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not save your regional preferences.");
+      setCountryName(result.preferences?.countryName ?? selected[1]);
+      setLocationMessage("Your regional preferences have been saved.");
+    } catch (cause) {
+      setLocationMessage(cause instanceof Error ? cause.message : "Could not save your preferences.");
+    } finally { setLocationSaving(false); }
+  }
 
   function updatePreference(key: keyof Preferences, value: boolean) {
     const next = { ...preferences, [key]: value };
@@ -139,6 +183,26 @@ export default function CyberTrustSettingsPage() {
               </div>
             </div>
             <p className="ct-settings-footnote"><Info size={14}/> Your country and region are self-selected preferences, not verified location data.</p>
+          </section>
+
+          <section className="ct-settings-section">
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">REGIONAL EXPERIENCE</span><p>Choose where CyberTrust should centre regional examples, scam patterns and learning scenarios.</p></div>
+            <form className="ct-settings-group ct-region-settings-form" onSubmit={saveLocation}>
+              <label className="ct-region-settings-field">
+                <span><Globe2 size={17}/> Country or territory</span>
+                <select value={countryCode} onChange={(event) => setCountryCode(event.target.value)} disabled={locationLoading || locationSaving} required>
+                  <option value="">Choose your country</option>
+                  {CYBERTRUST_COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+                </select>
+              </label>
+              <label className="ct-region-settings-field">
+                <span><MapPin size={17}/> State, province or region <small>Optional</small></span>
+                <input value={region} onChange={(event) => setRegion(event.target.value)} maxLength={100} placeholder="e.g. Rivers State, Ontario, Jakarta" disabled={locationLoading || locationSaving}/>
+              </label>
+              <div className="ct-region-settings-foot"><span>{locationLoading ? "Loading preferences…" : countryName ? `Current focus: ${countryName}${region ? `, ${region}` : ""}` : "No regional preference saved yet."}</span><button type="submit" disabled={locationLoading || locationSaving || !countryCode}><Save size={16}/>{locationSaving ? "Saving…" : "Save preferences"}</button></div>
+              {locationMessage && <p className="ct-settings-footnote" role="status">{locationMessage}</p>}
+            </form>
+            <p className="ct-settings-footnote"><Info size={14}/> Your selection personalises learning content. It does not verify your physical location or restrict access to global cybersecurity materials.</p>
           </section>
 
           <section className="ct-settings-section">
