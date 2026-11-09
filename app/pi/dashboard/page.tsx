@@ -1,3 +1,5 @@
+import "../pi.css";
+
 "use client";
 
 import { useEffect, useState } from "react";
