@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Globe2, MapPin, Languages, ShieldCheck, ChevronDown } from "lucide-react";
 
@@ -19,7 +19,7 @@ RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ
 TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ
 UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS
 XK YE YT ZA ZM ZW
-`.trim().split(/\\s+/);
+`.trim().split(/\s+/);
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 const countries = countryCodes
   .map((code) => [code, countryNames.of(code) ?? code] as const)
@@ -58,7 +58,7 @@ export default function CyberTrustOnboardingPage() {
     return () => { active = false; };
   }, [router]);
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selectedCountry) {
       setError("Please select your country to continue.");
