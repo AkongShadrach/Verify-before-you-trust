@@ -3,18 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
 
 const navItems = [
-  { label: "Overview", href: "/pi/dashboard", icon: "◫", active: true },
-  { label: "My profile", href: "/pi/dashboard/profile", icon: "◎" },
-  { label: "Learning academy", href: "/pi/dashboard/academy", icon: "▤" },
-  { label: "Security centre", href: "/pi/dashboard/security", icon: "◇" },
-  { label: "Challenges", href: "/pi/dashboard/challenges", icon: "⌁" },
-  { label: "Achievements", href: "/pi/dashboard/achievements", icon: "✧" },
-  { label: "Pi activity", href: "/pi/dashboard/activity", icon: "◷" },
-  { label: "Settings", href: "/pi/dashboard/settings", icon: "⚙" },
+  { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
+  { label: "My profile", href: "/pi/dashboard/profile", Icon: UserRound },
+  { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
+  { label: "Security centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
+  { label: "Challenges", href: "/pi/dashboard/challenges", Icon: Zap },
+  { label: "Achievements", href: "/pi/dashboard/achievements", Icon: Award },
+  { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
+  { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
 
 export default function CyberTrustDashboardPage() {
@@ -66,7 +67,7 @@ export default function CyberTrustDashboardPage() {
         <nav className="ct-side-nav" aria-label="Dashboard navigation">
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} className={item.active ? "active" : ""}>
-              <span className="ct-nav-icon" aria-hidden="true">{item.icon}</span>{item.label}
+              <span className="ct-nav-icon" aria-hidden="true"><item.Icon size={23} strokeWidth={1.9} /></span>{item.label}
             </Link>
           ))}
         </nav>
