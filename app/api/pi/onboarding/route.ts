@@ -39,6 +39,7 @@ export async function POST(request: NextRequest) {
 
   let body: unknown;
   try { body = await request.json(); } catch { return jsonError("Please provide valid onboarding details.", 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return jsonError("Please provide valid onboarding details.", 400);
   const input = body as Record<string, unknown>;
   const countryCode = typeof input.countryCode === "string" ? input.countryCode.trim().toUpperCase() : "";
   const countryName = typeof input.countryName === "string" ? input.countryName.trim() : "";
