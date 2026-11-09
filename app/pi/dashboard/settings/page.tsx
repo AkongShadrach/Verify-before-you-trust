@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CYBERTRUST_COUNTRIES } from "@/lib/cybertrust/countries";
@@ -83,7 +83,7 @@ export default function CyberTrustSettingsPage() {
     return () => { active = false; };
   }, [router]);
 
-  async function saveLocation(event: React.FormEvent<HTMLFormElement>) {
+  async function saveLocation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const selected = CYBERTRUST_COUNTRIES.find(([code]) => code === countryCode);
     if (!selected) { setLocationMessage("Please select a country."); return; }
