@@ -63,6 +63,11 @@ function getSupabaseAdmin() {
   const secretKey = process.env.SUPABASE_SECRET_KEY;
 
   if (!url || !secretKey) {
+    console.error("[CyberTrust Pi Auth] Supabase configuration check:", {
+      supabaseUrlPresent: Boolean(url),
+      supabaseSecretKeyPresent: Boolean(secretKey),
+      piSessionSecretPresent: Boolean(process.env.PI_SESSION_SECRET),
+    });
     throw new Error("SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED");
   }
 
@@ -138,6 +143,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  console.info("[CyberTrust Pi Auth] Sign-in verification request received.");
   const origin = request.headers.get("origin");
   if (origin && origin !== request.nextUrl.origin) {
     return NextResponse.json({ error: "Request origin was not accepted." }, { status: 403 });
@@ -194,6 +200,12 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
+    console.error("[CyberTrust Pi Auth] Sign-in request failed:", {
+      errorCode: message || "UNKNOWN_ERROR",
+      supabaseUrlPresent: Boolean(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL),
+      supabaseSecretKeyPresent: Boolean(process.env.SUPABASE_SECRET_KEY),
+      piSessionSecretPresent: Boolean(process.env.PI_SESSION_SECRET),
+    });
     const profileStorageError =
       message === "SUPABASE_PROFILE_STORAGE_NOT_CONFIGURED" ||
       message === "SUPABASE_PROFILE_UPSERT_FAILED";
