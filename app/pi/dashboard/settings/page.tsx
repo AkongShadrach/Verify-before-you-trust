@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings,
   Bell, ShieldAlert, LockKeyhole, Wallet, ExternalLink, LifeBuoy, LogOut, ChevronRight,
-  Check, Info, ArrowLeft, CreditCard,
+  Info, ArrowLeft, CreditCard,
 } from "lucide-react";
 
 type Preferences = { general: boolean; security: boolean };
@@ -21,6 +21,23 @@ const nav = [
   { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
+
+function PreferenceToggle({ label, description, checked, onChange, icon: Icon, tone, disabled }: {
+  label: string; description: string; checked: boolean; onChange: (value: boolean) => void;
+  icon: typeof Bell; tone: "gold" | "teal"; disabled: boolean;
+}) {
+  return (
+    <div className="ct-settings-row">
+      <span className={`ct-settings-icon tone-${tone}`}><Icon size={22} /></span>
+      <span className="ct-settings-row-copy"><strong>{label}</strong><small>{description}</small></span>
+      <button type="button" role="switch" aria-checked={checked} aria-label={label}
+        className={`ct-settings-switch ${checked ? "is-on" : ""}`}
+        onClick={() => onChange(!checked)} disabled={disabled}>
+        <span />
+      </button>
+    </div>
+  );
+}
 
 export default function CyberTrustSettingsPage() {
   const router = useRouter();
@@ -72,23 +89,6 @@ export default function CyberTrustSettingsPage() {
     }
   }
 
-  function Toggle({ label, description, checked, onChange, icon: Icon, tone }: {
-    label: string; description: string; checked: boolean; onChange: (value: boolean) => void;
-    icon: typeof Bell; tone: "gold" | "teal";
-  }) {
-    return (
-      <div className="ct-settings-row">
-        <span className={`ct-settings-icon tone-${tone}`}><Icon size={22} /></span>
-        <span className="ct-settings-row-copy"><strong>{label}</strong><small>{description}</small></span>
-        <button type="button" role="switch" aria-checked={checked} aria-label={label}
-          className={`ct-settings-switch ${checked ? "is-on" : ""}`}
-          onClick={() => onChange(!checked)} disabled={!loaded}>
-          <span />
-        </button>
-      </div>
-    );
-  }
-
   return (
     <main className="ct-dashboard-app ct-settings-app">
       <aside className="ct-sidebar">
@@ -115,8 +115,8 @@ export default function CyberTrustSettingsPage() {
           <section className="ct-settings-section">
             <div className="ct-settings-section-heading"><span className="ct-eyebrow">NOTIFICATIONS</span><p>Choose the updates you would like CyberTrust to prepare for you.</p></div>
             <div className="ct-settings-group">
-              <Toggle label="General notifications" description="Product updates and important account information." icon={Bell} tone="gold" checked={preferences.general} onChange={(value) => updatePreference("general", value)} />
-              <Toggle label="Cybersecurity alerts" description="Important scam warnings, threat notices and security guidance." icon={ShieldAlert} tone="teal" checked={preferences.security} onChange={(value) => updatePreference("security", value)} />
+              <PreferenceToggle disabled={!loaded} label="General notifications" description="Product updates and important account information." icon={Bell} tone="gold" checked={preferences.general} onChange={(value) => updatePreference("general", value)} />
+              <PreferenceToggle disabled={!loaded} label="Cybersecurity alerts" description="Important scam warnings, threat notices and security guidance." icon={ShieldAlert} tone="teal" checked={preferences.security} onChange={(value) => updatePreference("security", value)} />
             </div>
             <p className="ct-settings-footnote"><Info size={14}/> These are saved notification preferences. Push and email delivery will be connected when those services are implemented.</p>
           </section>
