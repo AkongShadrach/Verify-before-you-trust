@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Script from "next/script";
-import PiDashboard from "@/components/pi/PiDashboard";
 
 type PiUser = { uid: string; username: string };
 type AuthSession = { uid: string; username: string; expiresAt: number };
@@ -26,6 +26,7 @@ const CALLBACK_URI = "https://verify-before-you-trust-pi.vercel.app/signin/callb
 const STATE_KEY = "cybertrust_pi_oauth_state";
 
 export default function PiSdkProvider() {
+  const router = useRouter();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [session, setSession] = useState<AuthSession | null>(null);
   const [busy, setBusy] = useState(false);
@@ -36,11 +37,16 @@ export default function PiSdkProvider() {
       const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       if (!response.ok) return;
       const data = await response.json();
-      setSession(data.authenticated ? data.user : null);
+      if (data.authenticated && data.user) {
+        setSession(data.user);
+        router.replace("/pi/dashboard");
+      } else {
+        setSession(null);
+      }
     } catch {
       setMessage("We could not check your CyberTrust session. Please try again.");
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     void refreshSession();
@@ -103,6 +109,7 @@ export default function PiSdkProvider() {
 
       setSession(persisted.user);
       setMessage("");
+      router.push("/pi/dashboard");
     } catch (error) {
       setMessage(
         error instanceof Error
@@ -142,7 +149,11 @@ export default function PiSdkProvider() {
               : "Loading Pi development tools…"}
         </span>
         {session ? (
-          <PiDashboard user={session} onSignOut={signOut} busy={busy} />
+          <div className="pi-authenticated">
+            <p className="pi-auth-welcome">Signed in as <strong>{session.username}</strong></p>
+            <button className="pi-signin-button" type="button" onClick={() => router.push("/pi/dashboard")}>Open CyberTrust dashboard</button>
+            <button className="pi-signin-button pi-signout-button" type="button" onClick={signOut} disabled={busy}>Sign out</button>
+          </div>
         ) : (
           <>
             <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
