@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRoundCog, PanelLeftClose,
@@ -28,7 +28,7 @@ const account = [
 export default function CyberTrustNavigation() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);\n\n  useEffect(() => {\n    if (!mobileOpen) return;\n    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };\n    document.addEventListener("keydown", closeOnEscape);\n    document.body.style.overflow = "hidden";\n    return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };\n  }, [mobileOpen]);
 
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const active = href === "/pi/dashboard" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
@@ -42,9 +42,9 @@ export default function CyberTrustNavigation() {
   });
 
   return <>
-    <button className="ct-mobile-menu-trigger" type="button" aria-label="Open navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={22}/></button>
+    <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
     {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
-    <aside className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
+    <aside id="cybertrust-primary-navigation" aria-label="CyberTrust navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
         <Link className="ct-logo" href="/pi/dashboard" aria-label="CyberTrust Command Centre"><span className="ct-logo-mark">C</span><span className="ct-logo-word">Cyber<span>Trust</span></span></Link>
         <button className="ct-sidebar-collapse" type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(v => !v)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
