@@ -70,13 +70,19 @@ export default function PiSdkProvider() {
       setMessage("");
       const state = crypto.randomUUID();
       sessionStorage.setItem(STATE_KEY, state);
-      window.Pi.signIn({
-        clientId,
-        redirectUri: CALLBACK_URI,
-        scopes: ["username"],
-        state,
-      });
+
+      // Use Pi's documented OAuth implicit flow directly. This avoids
+      // depending on the SDK signIn helper to perform the browser redirect.
+      const authorizationUrl = new URL("https://accounts.pinet.com/oauth/authorize");
+      authorizationUrl.searchParams.set("response_type", "token");
+      authorizationUrl.searchParams.set("client_id", clientId);
+      authorizationUrl.searchParams.set("redirect_uri", CALLBACK_URI);
+      authorizationUrl.searchParams.set("scope", "username");
+      authorizationUrl.searchParams.set("state", state);
+
+      window.location.assign(authorizationUrl.toString());
     } catch {
+      sessionStorage.removeItem(STATE_KEY);
       setBusy(false);
       setMessage("Pi sign-in could not be started. Please try again in Pi Browser.");
     }
