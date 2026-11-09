@@ -220,10 +220,10 @@ export default function CyberTrustSettingsPage() {
           <section className="ct-settings-section">
             <div className="ct-settings-section-heading"><span className="ct-eyebrow">LEGAL & SUPPORT</span><p>Understand how CyberTrust handles your account and information.</p></div>
             <div className="ct-settings-group">
-              <a className="ct-settings-row ct-settings-anchor" href="https://www.verifybeforeyoutrust.com/privacy" target="_blank" rel="noreferrer">
+              <a className="ct-settings-row ct-settings-anchor" href="/privacy" target="_blank" rel="noreferrer">
                 <span className="ct-settings-icon tone-violet"><ShieldCheck size={22}/></span><span className="ct-settings-row-copy"><strong>Privacy policy</strong><small>How information is handled and protected.</small></span><ExternalLink size={19} className="ct-settings-trailing-icon"/>
               </a>
-              <a className="ct-settings-row ct-settings-anchor" href="https://www.verifybeforeyoutrust.com/terms" target="_blank" rel="noreferrer">
+              <a className="ct-settings-row ct-settings-anchor" href="/terms" target="_blank" rel="noreferrer">
                 <span className="ct-settings-icon tone-teal"><Info size={22}/></span><span className="ct-settings-row-copy"><strong>Terms of service</strong><small>Terms governing use of CyberTrust.</small></span><ExternalLink size={19} className="ct-settings-trailing-icon"/>
               </a>
             </div>
