@@ -485,3 +485,15 @@
  .ct-settings-confirm{min-width:0}
  .ct-settings-confirm>div{display:grid;grid-template-columns:1fr 1fr}
 }
+
+
+/* Center the public CyberTrust landing footer on every viewport */
+.ct-landing-footer{
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  gap:10px;
+}
+.ct-landing-footer span,
+.ct-landing-footer strong{ text-align:center; }
