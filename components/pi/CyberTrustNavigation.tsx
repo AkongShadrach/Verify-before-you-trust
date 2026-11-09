@@ -11,7 +11,7 @@ import {
 
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
-  { label: "Learning Academy", href: "/learn", Icon: GraduationCap },
+  { label: "Learning Academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
   { label: "Security Centre", href: "/security-hub", Icon: ShieldCheck },
   { label: "Simulation Centre", href: "/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/adventure", Icon: Gamepad2 },
