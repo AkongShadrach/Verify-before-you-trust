@@ -671,3 +671,44 @@
 @media(prefers-reduced-motion:reduce){
   .ct-shared-sidebar,.ct-mobile-menu-trigger{transition:none!important}
 }
+
+
+/* Improve mobile drawer readability and touch comfort */
+@media(max-width:680px){
+  .ct-dashboard-app>.ct-shared-sidebar{
+    padding:24px 17px max(22px,env(safe-area-inset-bottom))!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-logo{
+    font-size:1.3rem!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-workspace-label{
+    margin:30px 12px 15px!important;
+    font-size:.72rem!important;
+    letter-spacing:.16em!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav{
+    gap:7px!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav a{
+    min-height:52px!important;
+    gap:14px!important;
+    padding:0 13px!important;
+    font-size:.94rem!important;
+    font-weight:700!important;
+    letter-spacing:-.01em!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-icon{
+    width:24px!important;
+    flex:0 0 24px!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-icon svg{
+    width:23px!important;
+    height:23px!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-divider{
+    margin:21px 9px 16px!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-sidebar-bottom{
+    font-size:.76rem!important;
+  }
+}
