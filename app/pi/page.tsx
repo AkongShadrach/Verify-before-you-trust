@@ -1,6 +1,6 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
-import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Target, Trophy, LockKeyhole, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Target, Trophy, LockKeyhole, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "CyberTrust | Stop. Verify. Stay Safe.",
