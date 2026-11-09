@@ -1,5 +1,5 @@
 import Link from "next/link";
-import "./legal.css";
+import "../legal.css";
 
 const sections = [
   {
