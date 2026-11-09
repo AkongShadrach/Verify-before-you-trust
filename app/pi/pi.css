@@ -563,3 +563,58 @@
 .ct-region-settings-foot button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:0;border-radius:9px;background:#62c9bf;color:#08232b;font-size:.76rem;font-weight:900;cursor:pointer}
 .ct-region-settings-foot button:disabled{opacity:.5;cursor:not-allowed}
 .ct-region-settings-form .ct-settings-footnote{margin:0}
+
+
+/* Shared CyberTrust navigation: collapsible desktop sidebar and mobile drawer */
+.ct-sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct-sidebar-collapse,.ct-mobile-nav-close,.ct-mobile-menu-trigger{display:grid;place-items:center;border:1px solid rgba(143,215,206,.2);border-radius:8px;background:rgba(83,198,189,.06);color:#a9dcd5;cursor:pointer}
+.ct-sidebar-collapse{width:34px;height:34px;flex:0 0 auto}
+.ct-mobile-nav-close,.ct-mobile-menu-trigger{display:none}
+.ct-shared-sidebar.is-collapsed{padding-inline:12px}
+.ct-shared-sidebar.is-collapsed .ct-sidebar-heading{justify-content:center;flex-wrap:wrap}
+.ct-shared-sidebar.is-collapsed .ct-logo{padding:0}
+.ct-shared-sidebar.is-collapsed .ct-logo-word,
+.ct-shared-sidebar.is-collapsed .ct-workspace-label,
+.ct-shared-sidebar.is-collapsed .ct-nav-label,
+.ct-shared-sidebar.is-collapsed .ct-sidebar-bottom p{display:none}
+.ct-shared-sidebar.is-collapsed .ct-side-nav a{justify-content:center;padding-inline:4px}
+.ct-shared-sidebar.is-collapsed .ct-sidebar-bottom{text-align:center;padding-inline:0}
+.ct-shared-sidebar.is-collapsed .ct-network-pill{font-size:0}
+.ct-shared-sidebar.is-collapsed .ct-network-pill i{width:8px;height:8px}
+.ct-nav-divider{height:1px;margin:17px 9px;background:rgba(207,225,239,.1)}
+.ct-account-label{margin-top:8px}
+.ct-nav-link{position:relative}
+.ct-mobile-menu-trigger{display:none}
+.ct-mobile-nav-backdrop{display:none}
+@media(min-width:681px){
+  .ct-dashboard-app:has(.ct-shared-sidebar.is-collapsed){grid-template-columns:82px minmax(0,1fr)}
+  .ct-shared-sidebar.is-collapsed .ct-sidebar-collapse{margin-top:10px}
+}
+@media(max-width:680px){
+  .ct-dashboard-app{display:block;padding-bottom:0}
+  .ct-mobile-menu-trigger{position:fixed;z-index:61;top:12px;left:12px;width:38px;height:38px;display:grid;background:#102a3a;box-shadow:0 5px 18px rgba(0,0,0,.25)}
+  .ct-dashboard-topbar{padding-left:62px}
+  .ct-shared-sidebar{position:fixed;z-index:70;top:0;bottom:0;left:0;right:auto;width:min( min(84vw, 320px), 320px);height:100dvh;min-height:0;display:flex;flex-direction:column;padding:22px 17px 20px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:16px 0 44px rgba(0,0,0,.35);border-right:1px solid rgba(207,225,239,.14);border-top:0}
+  .ct-shared-sidebar.is-mobile-open{transform:translateX(0)}
+  .ct-shared-sidebar .ct-logo{display:flex}
+  .ct-shared-sidebar .ct-logo-word{display:inline}
+  .ct-shared-sidebar .ct-workspace-label{display:block;margin:28px 12px 12px}
+  .ct-shared-sidebar .ct-sidebar-bottom{display:block;margin-top:auto}
+  .ct-shared-sidebar .ct-sidebar-bottom p{display:block}
+  .ct-shared-sidebar .ct-sidebar-heading{justify-content:space-between;flex-wrap:nowrap}
+  .ct-shared-sidebar .ct-sidebar-collapse{display:none}
+  .ct-shared-sidebar .ct-mobile-nav-close{display:grid;width:36px;height:36px}
+  .ct-shared-sidebar .ct-side-nav{height:auto;display:grid;align-items:stretch;justify-content:initial;gap:5px}
+  .ct-shared-sidebar .ct-side-nav a{min-height:44px;flex:initial;display:flex;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 12px;font-size:.82rem;text-align:left;white-space:normal}
+  .ct-shared-sidebar .ct-nav-icon{width:20px;font-size:1rem}
+  .ct-shared-sidebar .ct-nav-label{display:inline}
+  .ct-shared-sidebar .ct-side-nav a:nth-child(n){display:flex}
+  .ct-shared-sidebar.is-collapsed .ct-logo-word,
+  .ct-shared-sidebar.is-collapsed .ct-workspace-label,
+  .ct-shared-sidebar.is-collapsed .ct-nav-label,
+  .ct-shared-sidebar.is-collapsed .ct-sidebar-bottom p{display:block}
+  .ct-shared-sidebar.is-collapsed .ct-side-nav a{justify-content:flex-start;padding-inline:12px}
+  .ct-shared-sidebar.is-collapsed .ct-network-pill{font-size:.62rem}
+  .ct-mobile-nav-backdrop{position:fixed;z-index:65;inset:0;display:block;border:0;background:rgba(1,9,15,.64)}
+  .ct-dashboard-app{padding-bottom:0}
+}
