@@ -32,7 +32,7 @@ export default function PiSdkProvider() {
 
   const refreshSession = useCallback(async () => {
     try {
-      const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store" });
+      const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       if (!response.ok) return;
       const data = await response.json();
       setSession(data.authenticated ? data.user : null);
@@ -82,13 +82,25 @@ export default function PiSdkProvider() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accessToken: auth.accessToken }),
         cache: "no-store",
+        credentials: "same-origin",
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.authenticated || !result.user?.username) {
         throw new Error(result.error || "CyberTrust could not verify your Pi identity.");
       }
 
-      setSession(result.user);
+      // Confirm the browser accepted and returned the HTTP-only session cookie.
+      const sessionResponse = await fetch("/api/pi/auth", {
+        method: "GET",
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      const persisted = await sessionResponse.json().catch(() => ({}));
+      if (!sessionResponse.ok || !persisted.authenticated || !persisted.user?.username) {
+        throw new Error("Pi identity was verified, but this browser did not retain the CyberTrust session. Please allow site cookies in Pi Browser and try again.");
+      }
+
+      setSession(persisted.user);
       setMessage("");
     } catch (error) {
       setMessage(
@@ -104,7 +116,7 @@ export default function PiSdkProvider() {
   async function signOut() {
     setBusy(true);
     try {
-      await fetch("/api/pi/auth", { method: "DELETE" });
+      await fetch("/api/pi/auth", { method: "DELETE", credentials: "same-origin" });
       setSession(null);
       setMessage("You have signed out of CyberTrust.");
     } finally {
