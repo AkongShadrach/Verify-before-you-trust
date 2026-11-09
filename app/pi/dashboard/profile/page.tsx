@@ -1,34 +1,60 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+type Achievement = {
+  earned_at: string;
+  achievement: {
+    id: string; title: string; description: string; category: string;
+    rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number;
+  } | null;
+};
+type Activity = { id: string; activity_type: string; title: string; description: string | null; xp_earned: number; created_at: string };
+type Progress = {
+  total_xp: number; current_level: number; lessons_started: number; lessons_completed: number;
+  challenges_attempted: number; challenges_completed: number; correct_challenges: number;
+  flags_found: number; current_streak: number; longest_streak: number; last_activity_at: string | null;
+};
 type ProfileData = {
   user: { uid: string; username: string };
   profile: { createdAt: string; lastLoginAt: string; updatedAt: string } | null;
+  progress: Progress;
+  achievements: Achievement[];
+  activity: Activity[];
 };
 
 const nav = [
-  ["Overview", "/pi/dashboard", "◫"],
+  ["Overview", "/pi/dashboard", "⌂"],
   ["My profile", "/pi/dashboard/profile", "◎"],
   ["Learning academy", "/pi/dashboard/academy", "▤"],
   ["Security centre", "/pi/dashboard/security", "◇"],
   ["Challenges", "/pi/dashboard/challenges", "⌁"],
-];
+] as const;
 
-function formatDate(value?: string) {
-  if (!value) return "Not available";
+function formatDate(value?: string | null) {
+  if (!value) return "Not yet recorded";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Not available";
-  return new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  return Number.isNaN(date.getTime()) ? "Not available" :
+    new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(date);
+}
+function formatRelative(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Recent activity";
+  return new Intl.DateTimeFormat("en", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(date);
+}
+function badgeIcon(icon: string) {
+  const icons: Record<string, string> = { "book-open": "▤", "scan-eye": "◎", "shield-check": "⬡", flame: "♨", award: "✧" };
+  return icons[icon] ?? "✧";
 }
 
 export default function CyberTrustProfilePage() {
   const router = useRouter();
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [copyLabel, setCopyLabel] = useState("Copy Pi UID");
+  const [copyLabel, setCopyLabel] = useState("Copy UID");
+  const [showFullUid, setShowFullUid] = useState(false);
 
   const loadProfile = useCallback(async () => {
     try {
@@ -38,7 +64,17 @@ export default function CyberTrustProfilePage() {
         router.replace("/");
         return;
       }
-      setData({ user: result.user, profile: result.profile ?? null });
+      setData({
+        user: result.user,
+        profile: result.profile ?? null,
+        progress: result.progress ?? {
+          total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
+          challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
+          flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null,
+        },
+        achievements: result.achievements ?? [],
+        activity: result.activity ?? [],
+      });
     } catch {
       router.replace("/");
     } finally {
@@ -48,28 +84,38 @@ export default function CyberTrustProfilePage() {
 
   useEffect(() => { void loadProfile(); }, [loadProfile]);
 
+  const stats = useMemo(() => {
+    if (!data) return null;
+    const p = data.progress;
+    const challengeRate = p.challenges_attempted > 0
+      ? Math.round((p.correct_challenges / p.challenges_attempted) * 100) : 0;
+    const lessonRate = p.lessons_started > 0
+      ? Math.min(100, Math.round((p.lessons_completed / p.lessons_started) * 100)) : 0;
+    const xpPerLevel = 500;
+    const xpInLevel = p.total_xp % xpPerLevel;
+    return { challengeRate, lessonRate, xpPerLevel, xpInLevel, xpRemaining: xpPerLevel - xpInLevel };
+  }, [data]);
+
   async function copyUid() {
     if (!data?.user.uid) return;
     try {
       await navigator.clipboard.writeText(data.user.uid);
-      setCopyLabel("Copied");
-      window.setTimeout(() => setCopyLabel("Copy Pi UID"), 1800);
-    } catch {
-      setCopyLabel("Copy unavailable");
-    }
+      setCopyLabel("Copied!");
+      window.setTimeout(() => setCopyLabel("Copy UID"), 1800);
+    } catch { setCopyLabel("Copy unavailable"); }
   }
 
-  if (loading || !data) {
-    return <main className="ct-dashboard-loading"><div className="ct-loading-mark">C</div><p>Loading your secure profile…</p></main>;
+  if (loading || !data || !stats) {
+    return <main className="ct-dashboard-loading"><div className="ct-loading-mark">C</div><p>Loading your CyberTrust profile…</p></main>;
   }
 
-  const initial = data.user.username.slice(0, 1).toUpperCase();
-  const maskedUid = data.user.uid.length > 14
-    ? data.user.uid.slice(0, 6) + "••••••" + data.user.uid.slice(-5)
-    : data.user.uid;
+  const { user, profile, progress, achievements, activity } = data;
+  const initial = user.username.slice(0, 1).toUpperCase();
+  const maskedUid = user.uid.length > 14 ? user.uid.slice(0, 6) + "••••••" + user.uid.slice(-5) : user.uid;
+  const earnedCount = achievements.filter((item) => item.achievement).length;
 
   return (
-    <main className="ct-dashboard-app">
+    <main className="ct-dashboard-app ct-profile-v2">
       <aside className="ct-sidebar">
         <Link className="ct-logo" href="/"><span className="ct-logo-mark">C</span><span>Cyber<span>Trust</span></span></Link>
         <div className="ct-workspace-label">WORKSPACE</div>
@@ -83,35 +129,75 @@ export default function CyberTrustProfilePage() {
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>My profile</strong></div>
-          <div className="ct-topbar-user"><span className="ct-avatar">{initial}</span><span>{data.user.username}</span></div>
+          <div className="ct-topbar-user"><span className="ct-avatar">{initial}</span><span>{user.username}</span></div>
         </header>
 
-        <div className="ct-dashboard-content ct-profile-content">
-          <div className="ct-profile-heading">
-            <div><span className="ct-eyebrow">ACCOUNT CENTRE</span><h1>My profile</h1><p>Manage and review the Pi Network identity connected to your CyberTrust account.</p></div>
-            <Link className="ct-profile-back" href="/pi/dashboard">← Back to overview</Link>
-          </div>
-
-          <section className="ct-profile-identity">
-            <div className="ct-profile-avatar">{initial}</div>
-            <div className="ct-profile-identity-copy"><span>PI NETWORK IDENTITY</span><h2>{data.user.username}</h2><p><i /> Verified through Pi Network</p></div>
-            <span className="ct-profile-verified">Verified account</span>
-          </section>
-
-          <section className="ct-profile-section">
-            <div className="ct-profile-section-heading"><span className="ct-eyebrow">PERSONAL ACCOUNT</span><h2>Account information</h2><p>Your identity details are retrieved from your verified Pi sign-in and CyberTrust profile record.</p></div>
-            <div className="ct-profile-details">
-              <div className="ct-profile-detail"><span>Pi username</span><strong>{data.user.username}</strong></div>
-              <div className="ct-profile-detail"><span>Pi Network UID</span><strong className="ct-uid-value" title={data.user.uid}>{maskedUid}</strong><button type="button" className="ct-copy-button" onClick={copyUid}>{copyLabel}</button></div>
-              <div className="ct-profile-detail"><span>CyberTrust profile created</span><strong>{formatDate(data.profile?.createdAt)}</strong></div>
-              <div className="ct-profile-detail"><span>Last successful sign-in</span><strong>{formatDate(data.profile?.lastLoginAt)}</strong></div>
-              <div className="ct-profile-detail"><span>Account connection</span><strong className="ct-status-value"><i /> Pi Network connected</strong></div>
-              <div className="ct-profile-detail"><span>Authentication method</span><strong>Pi Network sign-in</strong></div>
+        <div className="ct-dashboard-content ct-profile-content ct-profile-v2-content">
+          <section className="ct-profile-hero">
+            <div className="ct-profile-orbit"><div className="ct-profile-avatar-xl">{initial}</div><span className="ct-level-chip">LVL {progress.current_level}</span></div>
+            <div className="ct-profile-hero-copy">
+              <span className="ct-eyebrow">YOUR CYBERTRUST IDENTITY</span>
+              <h1>{user.username}</h1>
+              <div className="ct-profile-rank"><span>◎</span> CYBERSECURITY LEARNER</div>
+              <div className="ct-profile-hero-actions">
+                <Link href="/pi/dashboard/activity" className="ct-profile-action ct-profile-action-primary">◷ <span>Activity history</span></Link>
+                <Link href="/pi/dashboard/settings" className="ct-profile-action">⚙ <span>Settings</span></Link>
+              </div>
+              <div className="ct-profile-meta"><span>◷ Joined {formatDate(profile?.createdAt)}</span><span>◉ Pi Network verified</span></div>
             </div>
           </section>
 
-          <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Keep your Pi account safe</strong><p>CyberTrust will never request your wallet passphrase, private keys or recovery phrase. Never share them with anyone.</p></div></section>
-          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Account identity is verified by Pi Network.</span></footer>
+          <section className="ct-xp-feature">
+            <div className="ct-xp-symbol">ϟ</div>
+            <div className="ct-xp-copy"><span>TOTAL EXPERIENCE POINTS</span><strong>{progress.total_xp.toLocaleString()}</strong><small>XP earned through CyberTrust activity</small></div>
+            <div className="ct-xp-level">LEVEL <b>{progress.current_level}</b></div>
+          </section>
+
+          <section className="ct-profile-stat-grid" aria-label="CyberTrust performance statistics">
+            <article className="ct-profile-stat-card stat-teal"><span className="ct-stat-icon">◎</span><strong>{progress.lessons_completed}</strong><span>LESSONS COMPLETED</span><small>{progress.lessons_started} started</small></article>
+            <article className="ct-profile-stat-card stat-violet"><span className="ct-stat-icon">⌁</span><strong>{progress.challenges_completed}</strong><span>CHALLENGES COMPLETED</span><small>{stats.challengeRate}% correct responses</small></article>
+            <article className="ct-profile-stat-card stat-gold"><span className="ct-stat-icon">♨</span><strong>{progress.current_streak}</strong><span>DAY STREAK</span><small>Best: {progress.longest_streak} days</small></article>
+            <article className="ct-profile-stat-card stat-blue"><span className="ct-stat-icon">⚑</span><strong>{progress.flags_found}</strong><span>FLAGS FOUND</span><small>Security exercises</small></article>
+          </section>
+
+          <section className="ct-profile-progress-card">
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">KEEP MOVING FORWARD</span><h2>Progress to level {progress.current_level + 1}</h2></div><strong>{Math.round((stats.xpInLevel / stats.xpPerLevel) * 100)}%</strong></div>
+            <div className="ct-profile-progress-track"><span style={{ width: (stats.xpInLevel / stats.xpPerLevel * 100) + "%" }} /></div>
+            <div className="ct-profile-progress-foot"><span>{stats.xpInLevel} / {stats.xpPerLevel} XP in this level</span><span>{stats.xpRemaining} XP to go</span></div>
+          </section>
+
+          <section className="ct-profile-section-v2">
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">YOUR LEARNING JOURNEY</span><h2>Learning progress</h2></div><Link href="/pi/dashboard/academy">Open academy →</Link></div>
+            <div className="ct-learning-progress-row"><div><span>Lessons completed</span><strong>{progress.lessons_completed} / {progress.lessons_started || 0}</strong></div><div className="ct-learning-track"><span style={{ width: stats.lessonRate + "%" }} /></div><small>{stats.lessonRate}%</small></div>
+            <div className="ct-learning-progress-row"><div><span>Challenge accuracy</span><strong>{progress.correct_challenges} / {progress.challenges_attempted}</strong></div><div className="ct-learning-track violet"><span style={{ width: stats.challengeRate + "%" }} /></div><small>{stats.challengeRate}%</small></div>
+            <p className="ct-profile-data-note">Your progress updates as completed lessons and challenge results are recorded.</p>
+          </section>
+
+          <section className="ct-profile-section-v2">
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">COLLECT AND UNLOCK</span><h2>Achievement locker</h2><p>Milestones earned on your CyberTrust journey.</p></div><span className="ct-achievement-count">{earnedCount} EARNED</span></div>
+            {earnedCount ? <div className="ct-achievement-grid">{achievements.filter((item) => item.achievement).map((item) => {
+              const badge = item.achievement!;
+              return <article className={"ct-achievement-card rarity-" + badge.rarity} key={badge.id}><div className="ct-achievement-icon">{badgeIcon(badge.icon)}</div><strong>{badge.title}</strong><span>{badge.rarity.toUpperCase()}</span><small>Earned {formatDate(item.earned_at)}</small></article>;
+            })}</div> : <div className="ct-empty-achievements"><span>✧</span><div><strong>Your achievement locker is ready</strong><p>Complete lessons and security challenges to earn your first badge. Your achievements will appear here automatically.</p></div></div>}
+          </section>
+
+          <section className="ct-profile-section-v2">
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">RECENT ACTIVITY</span><h2>Your activity timeline</h2></div><Link href="/pi/dashboard/activity">View all →</Link></div>
+            {activity.length ? <div className="ct-activity-list">{activity.map((item) => <article className="ct-activity-item" key={item.id}><span className="ct-activity-dot">•</span><div><strong>{item.title}</strong><p>{item.description || item.activity_type}</p><small>{formatRelative(item.created_at)}</small></div>{item.xp_earned > 0 && <b>+{item.xp_earned} XP</b>}</article>)}</div> : <div className="ct-empty-activity"><span>◷</span><div><strong>Your journey starts here</strong><p>When you complete a lesson, challenge or security exercise, your activity will be recorded here.</p></div></div>}
+          </section>
+
+          <section className="ct-profile-section-v2 ct-profile-account-section">
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">ACCOUNT CENTRE</span><h2>Pi Network account</h2></div><span className="ct-profile-verified">● Connected</span></div>
+            <div className="ct-account-detail-grid">
+              <div><span>Pi username</span><strong>{user.username}</strong></div>
+              <div><span>Pi Network UID</span><strong className="ct-uid-value">{showFullUid ? user.uid : maskedUid}</strong><button type="button" className="ct-copy-button" onClick={() => setShowFullUid((value) => !value)}>{showFullUid ? "Hide UID" : "Show UID"}</button><button type="button" className="ct-copy-button" onClick={copyUid}>{copyLabel}</button></div>
+              <div><span>Profile created</span><strong>{formatDate(profile?.createdAt)}</strong></div>
+              <div><span>Last successful sign-in</span><strong>{formatDate(profile?.lastLoginAt)}</strong></div>
+            </div>
+          </section>
+
+          <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Protect your Pi identity</strong><p>CyberTrust will never request your wallet passphrase, private keys or recovery phrase. Keep those credentials private.</p></div></section>
+          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Account identity verified by Pi Network.</span></footer>
         </div>
       </section>
     </main>
