@@ -19,7 +19,20 @@ knowledgeCheck:[
 {id:"CT-A06-M20-L01-Q01",prompt:"Why can SIM security affect more than phone calls?",options:["A number may receive recovery messages and banking alerts","A SIM stores every password","A SIM prevents all online fraud","A SIM replaces your bank account"],correctOption:0,explanation:"Services may connect a number to alerts or recovery, so number access can affect other accounts."},
 {id:"CT-A06-M20-L01-Q02",prompt:"What is the safest response to an unsolicited caller asking for an OTP?",options:["Read it out if they know your name","Share only half","Do not disclose it; independently contact the organisation if concerned","Send it by text"],correctOption:2,explanation:"An OTP is an authentication secret. Verify claims through a trusted channel without disclosing the code."},
 {id:"CT-A06-M20-L01-Q03",prompt:"Which is a stronger alternative to SMS verification when supported?",options:["A code requested by an unknown caller","A passkey or security key","A publicly shared recovery code","A predictable PIN"],correctOption:1,explanation:"Passkeys and security keys reduce reliance on a phone number as the authentication factor."}
-]},
+,
+      {
+        "id": "CT-A06-M20-L01-Q04",
+        "prompt": "Which statement about a SIM is accurate?",
+        "options": [
+          "It authenticates a subscription to a mobile network and may support access to number-linked services",
+          "It stores every password for every account",
+          "It guarantees that SMS recovery is secure",
+          "It proves the identity of whoever holds the phone"
+        ],
+        "correctOption": 0,
+        "explanation": "A SIM or embedded equivalent helps authenticate a mobile subscription; linked services may use the number for alerts or recovery."
+      }
+    ]},
 "CT-A06-M20-L02":{
 lessonId:"CT-A06-M20-L02",version:"1.0",estimatedMinutes:13,contentStatus:"draft",
 blocks:[
@@ -38,7 +51,20 @@ knowledgeCheck:[
 {id:"CT-A06-M20-L02-Q01",prompt:"What happens in a SIM-swap attack?",options:["The battery is replaced","A number is fraudulently moved to a SIM controlled by an attacker","The phone changes its IMEI","A bank reverses a transfer"],correctOption:1,explanation:"The attacker attempts to take control of the victim's number through an unauthorised SIM or eSIM change."},
 {id:"CT-A06-M20-L02-Q02",prompt:"A phone suddenly shows no service. What is the most accurate conclusion?",options:["A SIM swap is certain","The phone is definitely tracked","It is a warning sign to investigate, not proof by itself","The bank account is already empty"],correctOption:2,explanation:"Coverage or device faults can also cause service loss. Check with the operator and seek corroborating evidence."},
 {id:"CT-A06-M20-L02-Q03",prompt:"Why might an attacker want control of a victim's number?",options:["To receive SMS codes and recovery messages","To increase data allowance","To repair the handset","To change screen resolution"],correctOption:0,explanation:"Number control can expose SMS-based authentication and recovery flows."}
-]},
+,
+      {
+        "id": "CT-A06-M20-L02-Q04",
+        "prompt": "What is SIM swapping?",
+        "options": [
+          "Changing a phone wallpaper",
+          "An unauthorised or fraudulent transfer of a phone number to another SIM or service",
+          "Replacing a damaged charging cable",
+          "Moving contacts between phones"
+        ],
+        "correctOption": 1,
+        "explanation": "SIM swapping can transfer control of a number and may expose services that rely on it for authentication or recovery."
+      }
+    ]},
 "CT-A06-M20-L03":{
 lessonId:"CT-A06-M20-L03",version:"1.0",estimatedMinutes:12,contentStatus:"draft",
 blocks:[
@@ -57,7 +83,20 @@ knowledgeCheck:[
 {id:"CT-A06-M20-L03-Q01",prompt:"What is the general difference between SIM replacement and number porting?",options:["They are always identical","Replacement moves a subscription to a new SIM with the same operator; porting moves the number to another operator","Porting changes the IMEI","Replacement closes online accounts"],correctOption:1,explanation:"The procedures differ, and exact requirements depend on the operator and jurisdiction."},
 {id:"CT-A06-M20-L03-Q02",prompt:"An unknown caller says they can cancel a SIM change if you provide an OTP. What should you do?",options:["Provide it","Ask for another code","End the call and contact the operator through a verified channel","Post it publicly"],correctOption:2,explanation:"Do not disclose authentication codes. Reach the operator using contact details you independently verify."},
 {id:"CT-A06-M20-L03-Q03",prompt:"Why keep the reference number for a SIM replacement you requested?",options:["It documents and helps follow up on the request","It reveals your password","It prevents all future scams","It replaces the SIM PIN"],correctOption:0,explanation:"A reference number and official notification provide useful evidence if a request is disputed."}
-]},
+,
+      {
+        "id": "CT-A06-M20-L03-Q04",
+        "prompt": "What should you do if you receive an unexpected SIM replacement notification?",
+        "options": [
+          "Ignore it if the phone still works",
+          "Contact the mobile operator through its official channel and secure linked accounts",
+          "Share your PUK with the caller",
+          "Click the link in an unsolicited message"
+        ],
+        "correctOption": 1,
+        "explanation": "An unexpected replacement or porting event should be checked promptly with the operator using verified contact details."
+      }
+    ]},
 "CT-A06-M20-L04":{
 lessonId:"CT-A06-M20-L04",version:"1.0",estimatedMinutes:13,contentStatus:"draft",
 blocks:[
@@ -77,7 +116,20 @@ knowledgeCheck:[
 {id:"CT-A06-M20-L04-Q01",prompt:"What should you identify when reviewing accounts linked to your number?",options:["Only apps installed this week","Services using the number for sign-in, recovery or alerts","The phone wallpaper","Other people's passwords"],correctOption:1,explanation:"Mapping number dependencies helps identify accounts affected by loss of number access."},
 {id:"CT-A06-M20-L04-Q02",prompt:"Why is protecting your primary email account important?",options:["It may reset access to other services","It controls network coverage","It changes your SIM PIN","It prevents every phishing message"],correctOption:0,explanation:"Email often acts as a recovery hub for other online accounts."},
 {id:"CT-A06-M20-L04-Q03",prompt:"Where should backup codes be kept?",options:["In a public post","In a secure place separate from the phone","In an unsolicited chat","On a shared noticeboard"],correctOption:1,explanation:"Backup codes should remain accessible to you but protected from anyone who might access the phone."}
-]},
+,
+      {
+        "id": "CT-A06-M20-L04-Q04",
+        "prompt": "Which account should be prioritised when protecting accounts linked to a mobile number?",
+        "options": [
+          "The primary email account used for recovery",
+          "An unrelated public forum",
+          "A game account with no linked services",
+          "A weather application"
+        ],
+        "correctOption": 0,
+        "explanation": "The primary email account often controls recovery and security notifications for other important services."
+      }
+    ]},
 "CT-A06-M20-L05":{
 lessonId:"CT-A06-M20-L05",version:"1.0",estimatedMinutes:12,contentStatus:"draft",
 blocks:[
@@ -96,7 +148,20 @@ knowledgeCheck:[
 {id:"CT-A06-M20-L05-Q01",prompt:"Which combination most strongly warrants urgent investigation?",options:["One dropped call during bad weather","Unexpected service loss plus an unauthorised SIM-change notification","A low battery","A familiar maintenance notice"],correctOption:1,explanation:"Multiple independent indicators, especially an unrequested account change, justify urgent operator verification."},
 {id:"CT-A06-M20-L05-Q02",prompt:"What should you do with an OTP requested by an unknown support caller?",options:["Share it to restore service","Share it if they sound professional","Do not share it; contact the operator independently","Send it to a group chat"],correctOption:2,explanation:"A caller's claim does not establish identity. Keep authentication codes secret."},
 {id:"CT-A06-M20-L05-Q03",prompt:"Why record times and notifications during a suspected incident?",options:["To build a timeline for investigation and follow-up","To increase data speed","To change your number automatically","To avoid contacting the operator"],correctOption:0,explanation:"A timeline and case references help providers investigate what happened."}
-]},
+,
+      {
+        "id": "CT-A06-M20-L05-Q04",
+        "prompt": "Does sudden loss of mobile network service prove that a SIM swap has occurred?",
+        "options": [
+          "Yes, always",
+          "No; outages, coverage problems or device faults can also cause service loss",
+          "Only if the phone is old",
+          "Yes, if a message was received yesterday"
+        ],
+        "correctOption": 1,
+        "explanation": "Network loss is a warning sign to investigate, not proof. Check with the operator through its official channels."
+      }
+    ]},
 "CT-A06-M20-L06":{
 lessonId:"CT-A06-M20-L06",version:"1.0",estimatedMinutes:14,contentStatus:"draft",
 blocks:[

@@ -148,6 +148,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "correctOption": 2,
         "explanation": "Give only the access needed for the task. Avoid sharing the primary device credential."
       }
+    ,
+      {
+        "id": "CT-A06-M18-L02-Q04",
+        "prompt": "Why should sensitive message previews be hidden on a locked device?",
+        "options": [
+          "They can expose private information or verification codes to someone nearby",
+          "They make the battery charge faster",
+          "They prevent all malware",
+          "They replace a screen lock"
+        ],
+        "correctOption": 0,
+        "explanation": "Lock-screen previews can reveal private content or codes without requiring the device to be unlocked."
+      }
     ]
   },
   "CT-A06-M18-L03": {
@@ -265,6 +278,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 2,
         "explanation": "Verify update availability through the built-in update mechanism. Do not trust an unsolicited installation file."
+      }
+    ,
+      {
+        "id": "CT-A06-M18-L03-Q04",
+        "prompt": "Where should you obtain operating-system security updates?",
+        "options": [
+          "An unknown link in a message",
+          "The device's official update settings or manufacturer-supported source",
+          "A random file-sharing group",
+          "A pop-up claiming your phone is infected"
+        ],
+        "correctOption": 1,
+        "explanation": "Official update channels help ensure that updates are authentic and appropriate for the device."
       }
     ]
   },
@@ -391,6 +417,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "correctOption": 1,
         "explanation": "A reset can remove data and evidence. Consider preservation and account protection before taking irreversible steps."
       }
+    ,
+      {
+        "id": "CT-A06-M18-L04-Q04",
+        "prompt": "Which behaviour may indicate a device infection but should be investigated rather than treated as proof by itself?",
+        "options": [
+          "Unexpected pop-ups or unfamiliar apps appearing",
+          "The screen turns off normally",
+          "A scheduled alarm rings",
+          "The phone connects to a known Wi-Fi network"
+        ],
+        "correctOption": 0,
+        "explanation": "Unexpected behaviour can be an indicator, but it should be assessed with other evidence and trusted security checks."
+      }
     ]
   },
   "CT-A06-M18-L05": {
@@ -508,6 +547,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 1,
         "explanation": "Independent verification breaks the attacker's attempt to control the conversation and decision."
+      }
+    ,
+      {
+        "id": "CT-A06-M18-L05-Q04",
+        "prompt": "What is a safer response to a message urging you to install an unknown security app?",
+        "options": [
+          "Install it immediately",
+          "Verify the claim independently and use trusted app sources",
+          "Disable device protection first",
+          "Share your unlock code with the sender"
+        ],
+        "correctOption": 1,
+        "explanation": "Attackers may use fake alerts to persuade people to install malicious applications."
       }
     ]
   },
@@ -634,6 +686,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "correctOption": 1,
         "explanation": "Prepare recovery and remote-lock options in advance so you can respond quickly if a device goes missing."
       }
+    ,
+      {
+        "id": "CT-A06-M18-L06-Q04",
+        "prompt": "Which combination best supports an ongoing device security routine?",
+        "options": [
+          "Updates, strong screen lock, trusted apps and regular account reviews",
+          "One antivirus installation with no further checks",
+          "Sharing passcodes with family groups",
+          "Ignoring unexpected security alerts"
+        ],
+        "correctOption": 0,
+        "explanation": "Device security relies on several maintained safeguards rather than a single application."
+      }
     ]
   }
 ,
@@ -755,6 +820,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 2,
         "explanation": "Use a separate, verified source. Never trust an installation link merely because it is popular in a group."
+      }
+    ,
+      {
+        "id": "CT-A06-M19-L01-Q04",
+        "prompt": "What is the safest starting point when choosing a mobile application?",
+        "options": [
+          "A link from an unsolicited message",
+          "The official app store or developer's verified distribution channel",
+          "A random APK mirror",
+          "An advertisement promising free rewards"
+        ],
+        "correctOption": 1,
+        "explanation": "Trusted distribution channels reduce exposure to impersonated or modified applications, though the app still needs evaluation."
       }
     ]
   },
@@ -883,6 +961,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "correctOption": 0,
         "explanation": "The application supply chain continues after installation. Verify future updates through a trusted channel."
       }
+    ,
+      {
+        "id": "CT-A06-M19-L02-Q04",
+        "prompt": "Why can an application downloaded outside an app store require extra caution?",
+        "options": [
+          "Its source and integrity may be harder to verify",
+          "It is always harmless",
+          "It cannot request permissions",
+          "It automatically receives official updates"
+        ],
+        "correctOption": 0,
+        "explanation": "Sideloaded applications may lack the same review, provenance and update protections as official distribution."
+      }
     ]
   },
   "CT-A06-M19-L03": {
@@ -1008,6 +1099,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 0,
         "explanation": "Permissions define what an application can access. Reviewing them helps reduce unnecessary exposure."
+      }
+    ,
+      {
+        "id": "CT-A06-M19-L03-Q04",
+        "prompt": "An application requests access to contacts and SMS even though its purpose does not appear to need them. What should you do?",
+        "options": [
+          "Grant everything to avoid delays",
+          "Assess whether the permissions are necessary and deny or uninstall if unjustified",
+          "Share your OTP with the developer",
+          "Disable all device security"
+        ],
+        "correctOption": 1,
+        "explanation": "Permissions should be limited to what the app genuinely needs. Unnecessary access can expose sensitive information."
       }
     ]
   },
@@ -1141,6 +1245,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "correctOption": 2,
         "explanation": "A recovery phrase controls wallet recovery and must remain secret. Do not disclose it to support contacts or unfamiliar apps."
       }
+    ,
+      {
+        "id": "CT-A06-M19-L04-Q04",
+        "prompt": "Which clue deserves investigation before trusting an application?",
+        "options": [
+          "The developer identity and requested permissions do not match the claimed service",
+          "The app has a familiar colour",
+          "The app icon looks professional",
+          "A friend forwarded the download link"
+        ],
+        "correctOption": 0,
+        "explanation": "Impersonated apps may copy branding; verify developer identity, source, permissions and independent reputation."
+      }
     ]
   },
   "CT-A06-M19-L05": {
@@ -1266,6 +1383,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "correctOption": 1,
         "explanation": "A controlled installation requires verification of origin, integrity, publisher and future updates."
       }
+    ,
+      {
+        "id": "CT-A06-M19-L05-Q04",
+        "prompt": "Before installing an APK supplied by another person, what should you verify?",
+        "options": [
+          "Only the file name",
+          "The developer, source, integrity and whether the installation is genuinely necessary",
+          "Whether the sender uses a popular messaging app",
+          "Whether the icon looks attractive"
+        ],
+        "correctOption": 1,
+        "explanation": "An APK file extension does not establish that an application is authentic or safe."
+      }
     ]
   },
   "CT-A06-M19-L06": {
@@ -1383,6 +1513,19 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 0,
         "explanation": "A reset can erase useful evidence. Consider preservation and seek appropriate assistance before irreversible actions."
+      }
+    ,
+      {
+        "id": "CT-A06-M19-L06-Q04",
+        "prompt": "After removing a suspicious application, what else may be necessary?",
+        "options": [
+          "Review permissions and secure any accounts or credentials that may have been exposed",
+          "Assume every stolen session is automatically revoked",
+          "Share your recovery phrase with support",
+          "Ignore unusual account activity"
+        ],
+        "correctOption": 0,
+        "explanation": "Uninstalling an app does not undo credential theft or revoke sessions already exposed; secure affected accounts separately."
       }
     ]
   }
