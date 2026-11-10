@@ -805,107 +805,253 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M26-L04": {
     "lessonId": "CT-A07-M26-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "A wallet communicates with blockchain networks through a connection layer, often an RPC endpoint or a provider-managed service. The wallet uses this connection to read network information and broadcast signed transactions. Understanding the flow helps you recognise suspicious network changes and distinguish data access from transaction authorisation."
+        "text": "A cryptocurrency wallet does more than display balances. It manages or uses cryptographic keys, prepares transaction requests, asks the user to approve actions and communicates with blockchain infrastructure to read data or submit signed transactions. Understanding this communication flow helps you distinguish what the wallet does, what an RPC provider does and what the blockchain network actually records."
       },
       {
         "type": "heading",
-        "text": "Follow a typical wallet connection"
-      },
-      {
-        "type": "steps",
-        "title": "A simplified transaction flow",
-        "items": [
-          "The user selects a blockchain network in the wallet.",
-          "The wallet connects to a configured node or RPC service for that network.",
-          "The wallet requests information such as chain ID, account balance, fee estimates or contract data.",
-          "The user reviews a proposed transaction in the wallet interface.",
-          "The wallet signs the transaction using the relevant key, ideally within a protected signing environment.",
-          "The signed transaction is sent to the network through an RPC provider or other broadcast route.",
-          "Network nodes validate and process the transaction according to protocol rules.",
-          "The wallet or explorer retrieves status information and displays the result."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Separate reading, signing and broadcasting"
+        "text": "Understand the wallet's role"
       },
       {
         "type": "paragraph",
-        "text": "Reading blockchain data does not normally require the wallet to reveal its private key to the RPC endpoint. Signing is a separate cryptographic operation performed by the wallet or signing device. Broadcasting sends the signed transaction to the network. This separation is important: an RPC provider may relay a signed transaction without possessing the key that created the signature."
+        "text": "A wallet is software, hardware or a combination of both that helps a user manage cryptographic keys and interact with one or more blockchain networks. A wallet may display public addresses, balances, token information and transaction history. It can also prepare transactions and request signatures from the user. The wallet is an interface and key-management tool; it is not the blockchain network itself."
       },
       {
         "type": "bullet-list",
-        "title": "Understand the responsibilities",
+        "title": "Common wallet responsibilities",
         "items": [
-          "Wallet: manages account interaction and presents transaction details for user approval.",
-          "Signer: uses private key material to authorise transaction data.",
-          "RPC provider or node: supplies network data and may relay signed transactions.",
-          "Blockchain network: validates and processes transactions under protocol rules.",
-          "Explorer: presents network data for independent inspection, subject to its own indexing and availability."
+          "Manage or access private keys and public addresses, depending on the wallet design.",
+          "Display account and asset information obtained from network data sources.",
+          "Prepare transaction details such as destination, amount, fees and contract calls.",
+          "Present transaction or message details for the user to review.",
+          "Request authorisation and signing through the wallet or trusted signing device.",
+          "Submit signed transaction data to a network service for broadcast.",
+          "Display transaction status and history based on responses from network infrastructure."
         ]
       },
       {
-        "type": "scenario",
-        "title": "A wallet shows a different network",
-        "setting": "A user in Calabar opens a wallet after following a tutorial shared online.",
-        "situation": "The tutorial instructs the user to add a custom network and paste an RPC URL. The wallet now displays a chain name and balance that differ from the user's expected network.",
-        "evidence": [
-          "The custom endpoint came from a third-party tutorial.",
-          "The displayed chain ID has not been checked against official documentation.",
-          "The user has not verified the explorer or native asset for the selected network.",
-          "A wallet can display data supplied by its configured endpoint."
-        ],
-        "decision": "Should the user sign a transaction because the wallet displays a balance?",
-        "consequence": "The user may sign on an unintended network or rely on misleading network data.",
-        "response": "Do not sign. Compare the chain ID and network details with official documentation, remove the unknown configuration if it cannot be verified and independently inspect any relevant transaction."
+        "type": "heading",
+        "text": "The main components in a wallet communication flow"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Know the components",
+        "items": [
+          "User: selects an account, chooses an action and reviews the requested transaction.",
+          "Wallet application: manages the interaction, prepares requests and displays information.",
+          "Signing component: uses the relevant private key to sign an authorised transaction; this may be software protected by the device or a hardware wallet.",
+          "RPC endpoint or node: receives supported requests and provides access to blockchain network data or transaction broadcasting.",
+          "Blockchain network: participants process transactions according to the protocol and update the network's ledger or state.",
+          "Explorer or indexer: presents searchable transaction and account information, often using node data or additional indexing infrastructure.",
+          "Receiving application or service: may apply its own deposit, confirmation or payment-crediting rules after a transaction appears on-chain."
+        ]
       },
       {
         "type": "heading",
-        "text": "Know the limits of the wallet display"
+        "text": "How a wallet reads blockchain information"
       },
       {
         "type": "paragraph",
-        "text": "A wallet interface is a useful guide, but it may depend on endpoint data, token metadata, price feeds and application indexing. A displayed token name or fiat value is not proof that an asset is genuine or liquid. Review the transaction request and verify important facts using independent sources."
+        "text": "When a user opens a wallet or selects an account, the application may send requests to an RPC endpoint or another data service. It can ask for account balances, recent transactions, token information, current network details or fee estimates. The provider returns responses, and the wallet interprets those responses for display."
       },
       {
         "type": "steps",
-        "title": "Before approving a wallet action",
+        "title": "A simplified read-data flow",
         "items": [
-          "Confirm the selected network and chain ID.",
-          "Check that the RPC endpoint is the intended trusted provider.",
-          "Read the full transaction details shown by the wallet.",
-          "Understand whether the action is a transfer, contract interaction, token approval or signature request.",
-          "Do not sign opaque messages or transactions you cannot explain.",
-          "After broadcast, verify the transaction hash on a trusted explorer for the same network."
+          "The user opens the wallet and selects an account and network.",
+          "The wallet identifies the configured RPC endpoint or data provider.",
+          "The wallet sends supported requests for public account or network information.",
+          "The node or provider processes the requests and returns responses or errors.",
+          "The wallet displays the results, possibly combining data from more than one service.",
+          "The user should remember that the displayed information depends partly on the provider and the wallet's implementation."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Reading public blockchain information generally does not require the wallet to sign a transaction. A wallet may be able to show a public address balance without asking the user to authorise a transfer. However, some applications also request permissions or signatures for separate purposes, so inspect each prompt rather than assuming every pop-up is a harmless read request."
+      },
+      {
+        "type": "heading",
+        "text": "How a wallet prepares and signs a transaction"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a user initiates a transfer or smart-contract action, the wallet prepares a transaction using the selected network's rules. It may populate the destination, amount, fee parameters, nonce or other chain-specific fields. The exact fields vary by blockchain. The wallet then presents relevant details for review and requests authorisation."
+      },
+      {
+        "type": "steps",
+        "title": "A simplified transaction-signing flow",
+        "items": [
+          "The user selects the intended network and account.",
+          "The user chooses a transfer or application action.",
+          "The wallet prepares the transaction request and obtains relevant network data, such as a fee estimate.",
+          "The wallet displays the destination, asset, amount, fee and other available action details.",
+          "The user reviews the request and approves or rejects it.",
+          "If approved, the wallet or trusted signing component signs the transaction using the appropriate key.",
+          "The signed transaction is returned to the wallet application for submission."
         ]
       },
       {
         "type": "callout",
+        "tone": "principle",
+        "title": "Signing is a separate security decision",
+        "body": "Connecting a wallet or reading public data is not the same as authorising a transaction. Review every signature, transfer and token approval independently. Reject requests whose purpose or consequences you cannot understand."
+      },
+      {
+        "type": "heading",
+        "text": "How signed transactions reach the network"
+      },
+      {
+        "type": "paragraph",
+        "text": "After signing, the wallet may send the signed transaction to its configured RPC endpoint or another network service. The endpoint can relay the signed data to the blockchain network. Nodes and network participants then process it according to the chain's rules. The endpoint does not need the user's recovery phrase or private key to relay a properly signed transaction."
+      },
+      {
+        "type": "steps",
+        "title": "A simplified broadcast and confirmation flow",
+        "items": [
+          "The wallet sends the signed transaction to a network endpoint.",
+          "The endpoint attempts to relay the transaction to the network.",
+          "Network participants check whether the transaction satisfies protocol rules.",
+          "The transaction may be included in a block or processed through the network's transaction mechanism.",
+          "The wallet may receive a transaction hash or another submission response.",
+          "The wallet or an explorer checks subsequent network data to show whether the transaction is pending, confirmed, failed or otherwise finalised according to that chain's rules."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A successful submission response or transaction hash does not necessarily mean the recipient has received a completed payment. The transaction may still be pending, fail, be replaced or require additional confirmations. Verify the transaction on the correct network and check the receiving service's requirements."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a wallet connection does—and does not do"
+      },
+      {
+        "type": "paragraph",
+        "text": "Connecting a wallet to a decentralised application commonly allows the application to request access to a public account address and to ask for network or signing actions. The exact permissions depend on the wallet and connection protocol. A connection alone does not automatically authorise every later transaction, but it can expose public account information and create an ongoing connection that the user may later want to review or disconnect."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Treat these actions as different",
+        "items": [
+          "Connect: establishes a session or permission for an application to interact with the wallet in a limited way.",
+          "Read request: asks for public account or network information; it may not require a signature.",
+          "Message signature: asks the wallet to sign a message; the meaning depends on the message and signing standard.",
+          "Transaction signature: authorises a specific transaction to be submitted to the network.",
+          "Token approval: may grant a smart contract permission to spend specified tokens under the approval's conditions.",
+          "Broadcast: sends signed transaction data to network infrastructure for processing."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand what the RPC provider can and cannot do"
+      },
+      {
+        "type": "paragraph",
+        "text": "An RPC provider may supply network data and relay signed transactions. Depending on the provider and its logging practices, it may observe request metadata such as IP addresses, timing and queried public addresses. It may also return stale or incomplete information, restrict access or fail to relay a transaction. A normal RPC endpoint should not receive the user's private key or recovery phrase as part of ordinary wallet communication."
+      },
+      {
+        "type": "paragraph",
+        "text": "The wallet's signing component and the RPC provider have different responsibilities. A provider can influence the data shown to the wallet, but it should not be trusted to decide whether a transaction is safe for the user. The user must review the actual transaction or signature request, and applications should validate network identity and handle untrusted or inconsistent responses."
+      },
+      {
+        "type": "scenario",
+        "title": "A wallet connection becomes a transaction request",
+        "setting": "A small business owner in Calabar visits a website offering to display a new token balance.",
+        "situation": "The site asks the owner to connect a wallet. After connection, a second prompt requests a signature that the site describes only as a routine verification step. The transaction preview contains an unfamiliar contract interaction and token approval.",
+        "evidence": [
+          "The initial connection and the later signature are separate actions.",
+          "The site has not explained why it needs a token approval to display a balance.",
+          "The wallet preview shows a contract interaction rather than a simple read-only request.",
+          "The destination contract and approval scope have not been independently verified.",
+          "The user has not established whether the website is operated by the token project."
+        ],
+        "decision": "Should the owner sign the request because the wallet is already connected?",
+        "consequence": "The user may authorise a token allowance or another contract action that can expose assets to unauthorised spending, depending on the contract and approval scope.",
+        "response": "Reject the unexplained request. A balance lookup should not require an opaque approval. Verify the website through official project channels, inspect the contract and permission details, and only authorise a transaction whose purpose and scope are understood."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise unsafe wallet communication patterns"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs",
+        "items": [
+          "A website says that connecting a wallet automatically proves a payment or guarantees a reward.",
+          "A page requests a recovery phrase or private key to synchronise the wallet with an RPC provider.",
+          "A wallet prompt is described as a harmless login even though it contains a transaction or token approval.",
+          "The displayed network differs from the network expected by the application.",
+          "A site asks you to ignore wallet warnings or approve an unexplained message.",
+          "A transaction preview hides or fails to explain the destination, contract or permission being requested.",
+          "A service asks for remote access to your device to complete an ordinary wallet connection."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A safer wallet interaction routine"
+      },
+      {
+        "type": "steps",
+        "title": "Before connecting, signing or broadcasting",
+        "items": [
+          "Reach the application through an independently verified website or trusted source.",
+          "Confirm that the wallet is using the intended network and account.",
+          "Understand what information the connection will expose and which permissions it requests.",
+          "Treat read requests, message signatures, transactions and token approvals as separate actions.",
+          "Read the wallet's complete transaction preview, including destination, amount, fee, contract and approval scope where shown.",
+          "Reject opaque or unexpected prompts; do not sign simply to discover what a request does.",
+          "After broadcast, verify the transaction hash using a trusted explorer for the same network.",
+          "Review connected applications and token approvals periodically using trusted wallet interfaces.",
+          "Never disclose recovery phrases, private keys, passwords or one-time codes to a website, RPC operator or support contact."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "What to do when wallet data looks inconsistent"
+      },
+      {
+        "type": "paragraph",
+        "text": "A balance or transaction display can be wrong or delayed because of network selection, provider availability, token display settings, indexing delays or an endpoint returning stale data. Do not immediately repeat a payment or install a suggested recovery tool. Confirm the selected network, compare the information with a trusted explorer and check the receiving service's own records. If you suspect a malicious signature or exposed key, stop interacting and follow a separate incident-response process."
+      },
+      {
+        "type": "callout",
         "tone": "warning",
-        "title": "Connecting a wallet is not the same as authorising a transaction",
-        "body": "A connection may expose public account information to an application. A later signature or approval can authorise an action. Read each request separately and reject anything you do not understand."
+        "title": "Never sign a request just to make a warning disappear",
+        "body": "A signature can authorise a message, transfer or contract permission. Read the request and verify its purpose. If you cannot explain what it authorises, reject it."
       },
       {
         "type": "professional-insight",
-        "title": "A compromised read path can still mislead decisions",
-        "body": "Even if the RPC provider cannot sign for the user, manipulated balance, fee or contract data may influence what the user approves. Applications should validate chain identity, handle provider failures and avoid presenting unverified data as authoritative."
+        "title": "Separate the read path, signing path and broadcast path",
+        "body": "A secure wallet architecture treats data retrieval, key custody and transaction submission as distinct responsibilities. Analysts should identify the RPC source, validate chain identity, inspect the signing request and verify the resulting transaction independently. A compromised read path can mislead decisions even when the provider never controls the user's private key."
       },
       {
         "type": "callout",
         "tone": "takeaway",
         "title": "Know who reads, who signs and who broadcasts",
-        "body": "Keep signing under trusted wallet control, verify network configuration and inspect the transaction before approval."
+        "body": "The wallet manages the user interaction and signing process, the RPC service provides network access, and the blockchain network processes transactions. Verify each stage and never disclose wallet secrets."
+      },
+      {
+        "type": "practical-action",
+        "title": "Map a wallet interaction safely",
+        "items": [
+          "Choose a wallet and a public blockchain network; use documentation or a demonstration environment rather than sending funds.",
+          "Draw or list the path from user action to wallet request, RPC endpoint, network processing and explorer display.",
+          "Mark which stage reads public data, which stage signs and which stage broadcasts a signed transaction.",
+          "Identify what the RPC provider may observe and what it should never receive, such as a recovery phrase or private key.",
+          "Review a sample wallet transaction preview and list the destination, asset, amount, fee and contract action where applicable.",
+          "Explain why connecting a wallet is not the same as approving a token allowance or signing a transaction.",
+          "Do not connect to an unknown site, reveal wallet secrets or sign a live transaction for this exercise."
+        ]
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M26-L04-Q01",
-        "prompt": "Which component normally performs the private-key signing operation?",
+        "prompt": "Which component normally performs the private-key signing operation in a wallet transaction flow?",
         "options": [
           "The wallet or trusted signing device",
           "A public blockchain explorer",
@@ -913,43 +1059,43 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
           "A token price feed"
         ],
         "correctOption": 0,
-        "explanation": "Signing should occur in the wallet or trusted signing environment, not by disclosing the key to an RPC provider."
+        "explanation": "The wallet or trusted signing component uses the key to sign an authorised transaction. The RPC provider should receive the signed transaction for broadcast, not the private key."
       },
       {
         "id": "CT-A07-M26-L04-Q02",
-        "prompt": "What does an RPC provider commonly do in a wallet flow?",
+        "prompt": "What does an RPC provider commonly do in a wallet communication flow?",
         "options": [
           "Provides network data and may relay signed transactions",
-          "Creates the user's recovery phrase",
-          "Guarantees token value",
-          "Reverses transactions"
+          "Creates and stores the user's recovery phrase",
+          "Guarantees the market value of tokens",
+          "Reverses confirmed blockchain transfers"
         ],
         "correctOption": 0,
-        "explanation": "RPC services provide node access and may broadcast signed transaction data."
+        "explanation": "An RPC service gives the wallet access to node methods and may broadcast transaction data that has already been signed."
       },
       {
         "id": "CT-A07-M26-L04-Q03",
-        "prompt": "Why should you check the chain ID after adding a custom network?",
+        "prompt": "A decentralised application is connected to a wallet and then requests a token approval. What should the user understand?",
         "options": [
-          "To confirm the wallet is connected to the intended network",
-          "To reveal the private key",
-          "To increase the token price",
-          "To cancel every pending transaction"
+          "The approval is a separate authorisation that must be reviewed",
+          "The initial connection automatically makes every later request safe",
+          "The approval is always a read-only balance check",
+          "The RPC provider has already signed on the user's behalf"
         ],
         "correctOption": 0,
-        "explanation": "Chain ID helps distinguish network contexts and detect configuration mistakes."
+        "explanation": "A token approval can grant a contract permission to spend tokens. It is separate from connecting the wallet and must be checked before signing."
       },
       {
         "id": "CT-A07-M26-L04-Q04",
-        "prompt": "What should you do with an opaque transaction request?",
+        "prompt": "A wallet shows a transaction hash immediately after submission. What is the most accurate next step?",
         "options": [
-          "Sign it to see what happens",
-          "Reject it until you understand the action and destination",
-          "Share your recovery phrase",
-          "Approve it if the website has a logo"
+          "Check the transaction on a trusted explorer for the same network and review its status",
+          "Assume the recipient has received a final payment",
+          "Send the same amount again immediately",
+          "Share the recovery phrase with the RPC provider"
         ],
-        "correctOption": 1,
-        "explanation": "Do not authorise actions you cannot understand or verify."
+        "correctOption": 0,
+        "explanation": "A submission response or hash does not alone establish confirmation or receipt. Verify the transaction's network, status and relevant details."
       }
     ]
   },
