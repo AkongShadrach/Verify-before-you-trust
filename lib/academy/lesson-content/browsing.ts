@@ -2,144 +2,255 @@ import type { AcademyLessonContentRecord } from "./lesson-content";
 
 export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A06-M23-L01": {
-    "lessonId": "CT-A06-M23-L01",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Safe browsing is the habit of checking where a link leads, understanding what a website is asking you to do and deciding whether the destination deserves your trust. A website can look professional and still be fraudulent. Browse with curiosity, but verify before entering credentials, downloading files or making payments."
-      },
-      {
-        "type": "heading",
-        "text": "Understand the browser's role"
-      },
-      {
-        "type": "paragraph",
-        "text": "A browser requests web content and displays pages from websites and online services. It also handles cookies, saved sessions, downloads, permissions, certificates and security warnings. Browsers provide useful protections, but they cannot decide whether every business claim, investment offer or message is honest."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Common unsafe browsing situations",
-        "items": [
-          "Following shortened links from unsolicited messages without checking the destination.",
-          "Entering credentials after a page redirects to an unfamiliar domain.",
-          "Downloading documents or applications from unknown sources.",
-          "Allowing unexpected notifications, pop-ups or browser extensions.",
-          "Ignoring warnings or granting camera, microphone, location or notification permissions without a clear need."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "A familiar page can still be an imitation"
-      },
-      {
-        "type": "paragraph",
-        "text": "Attackers copy logos, colours, page layouts and support language to make fake sites look genuine. A convincing design is not evidence of ownership. Verify the domain and the organisation through a channel you reach independently, especially before entering passwords, card details, personal information or cryptocurrency recovery data."
-      },
-      {
-        "type": "scenario",
-        "title": "A fake delivery notice",
-        "setting": "A resident in Calabar receives an SMS claiming that a parcel cannot be delivered until a small fee is paid.",
-        "situation": "The link opens a page with a courier logo and a form requesting the recipient's name, address and card details.",
-        "evidence": [
-          "The message was unexpected.",
-          "The link uses a domain that does not match the courier's known website.",
-          "The page requests card details for a small fee.",
-          "The sender creates urgency by claiming the parcel will be returned immediately."
-        ],
-        "decision": "Should the recipient pay through the page because the logo looks familiar?",
-        "consequence": "The page may be designed to collect card details or personal information rather than arrange delivery.",
-        "response": "Do not enter payment details. Open the courier's official website independently or use a known tracking reference to check the delivery. Contact the courier through its verified support channel."
-      },
-      {
-        "type": "heading",
-        "text": "A safer browsing routine"
-      },
-      {
-        "type": "steps",
-        "title": "Before interacting with a website",
-        "items": [
-          "Pause before opening unexpected links, especially those involving money, account suspension, delivery fees or urgent verification.",
-          "Check the full domain name and watch for misspellings, extra words, misleading subdomains and unusual endings.",
-          "Reach important services through a saved trusted bookmark or by typing a known address.",
-          "Check what information the page requests and whether it is necessary for the task.",
-          "Avoid downloading files or installing extensions from unfamiliar pages.",
-          "Keep the browser and operating system updated through official mechanisms.",
-          "Use a password manager where appropriate; unexpected domain mismatches can help you notice imitation sites.",
-          "Close suspicious pages and report them through the relevant service or browser process."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A padlock does not prove a website is honest",
-        "body": "HTTPS helps protect the connection to a domain. It does not prove that the domain belongs to the organisation it claims to represent, or that its offers and requests are legitimate."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Treat browsing as a sequence of trust decisions",
-        "body": "Security practitioners examine the destination, domain registration context, certificate identity, redirects, scripts, downloads and requested permissions. No single indicator is conclusive. Combine independent evidence and avoid interacting with suspicious infrastructure unnecessarily."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify the destination before trusting the page",
-        "body": "Check the domain, the organisation and the reason the page requests your information. A familiar logo or secure connection is not enough."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M23-L01-Q01",
-        "prompt": "What is the safest way to reach your bank's website?",
-        "options": [
-          "Follow any link in an unexpected SMS",
-          "Use a trusted bookmark or type the known official address",
-          "Search for a sponsored result and click the first option",
-          "Use a link sent by an unknown caller"
-        ],
-        "correctOption": 1,
-        "explanation": "A trusted bookmark or independently known address reduces the risk of following an imitation link."
-      },
-      {
-        "id": "CT-A06-M23-L01-Q02",
-        "prompt": "What does a professional-looking website prove?",
-        "options": [
-          "That the business is genuine",
-          "That the website is regulated",
-          "Nothing by itself; ownership and legitimacy still need verification",
-          "That the page cannot steal information"
-        ],
-        "correctOption": 2,
-        "explanation": "A website's appearance can be copied. Verify the domain and organisation independently."
-      },
-      {
-        "id": "CT-A06-M23-L01-Q03",
-        "prompt": "A courier page asks for card details after an unexpected SMS. What should you do?",
-        "options": [
-          "Pay immediately",
-          "Verify the delivery through the courier's official channel",
-          "Send the card PIN to the sender",
-          "Forward the link to friends"
-        ],
-        "correctOption": 1,
-        "explanation": "Use a known official courier channel rather than an unsolicited payment link."
-      },
-      {
-        "id": "CT-A06-M23-L01-Q04",
-        "prompt": "Why should you keep your browser updated?",
-        "options": [
-          "Updates can fix security weaknesses and improve protective features",
-          "Updates make every website genuine",
-          "Updates remove the need for passwords",
-          "Updates prevent all social engineering"
-        ],
-        "correctOption": 0,
-        "explanation": "Browser updates can correct vulnerabilities and improve security functionality."
-      }
-    ]
-  },
+  "lessonId": "CT-A06-M23-L01",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Safe browsing is the habit of checking where a link leads, understanding what a website is asking you to do and deciding whether the destination deserves your trust. A page can look professional, use a familiar logo and display a secure connection while still being fraudulent. Browse with curiosity, but verify before entering credentials, downloading files, granting permissions or making payments."
+    },
+    {
+      "type": "heading",
+      "text": "Understand the browser's role"
+    },
+    {
+      "type": "paragraph",
+      "text": "A web browser requests and displays content from websites and online services. It also manages cookies, saved sessions, downloads, permissions, certificates, site storage and security warnings. Browsers include protections against some dangerous pages and downloads, but they cannot determine whether every business claim, investment offer, online seller or message is honest. Safe browsing combines browser protections with informed decisions by the user."
+    },
+    {
+      "type": "paragraph",
+      "text": "A website is made available through a domain name and supporting infrastructure. When you enter an address or follow a link, the browser resolves the destination and requests content. A page may also load content from other domains, redirect you elsewhere or ask you to download a file. The page you first see is not necessarily the only service involved, so pay attention when the address changes or a new permission or download request appears."
+    },
+    {
+      "type": "heading",
+      "text": "Understand common browsing risks"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Situations that deserve caution",
+      "items": [
+        "Unexpected links in SMS, email, social media or messaging applications.",
+        "Lookalike websites that copy the branding of banks, government agencies, delivery companies or popular platforms.",
+        "Pages that request passwords, one-time codes, card details or identity information without a clear reason.",
+        "Unexpected downloads, browser extensions, configuration profiles or software installers.",
+        "Pop-ups claiming that your device is infected or that an account will be closed unless you act immediately.",
+        "Websites that request camera, microphone, location, notification or file access without a task-related need.",
+        "Redirects to unfamiliar domains, especially during login, payment or account recovery."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Verify the domain, not just the page design"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fraudsters can copy logos, colours, page layouts, customer-service language and even photographs. A familiar design is not evidence that a website is owned by the organisation it claims to represent. Read the complete domain name carefully. Watch for misspellings, extra words, substituted characters, misleading subdomains and unfamiliar domain endings. A brand name appearing somewhere inside a long address does not make the whole domain official."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, a domain may place a brand name before an unrelated registered domain, or use a spelling that differs by one character. Do not rely on the logo, page title or text shown in a message preview. When a service matters, reach it through an official bookmark you created previously or by independently confirming its address through a trusted source."
+    },
+    {
+      "type": "callout",
+      "tone": "principle",
+      "title": "A website's appearance is not proof of identity",
+      "body": "Verify the complete domain and the organisation through a separate trusted channel. Do not let familiar branding replace independent checks."
+    },
+    {
+      "type": "heading",
+      "text": "Understand links, shortened URLs and redirects"
+    },
+    {
+      "type": "paragraph",
+      "text": "A hyperlink can display friendly text while leading to a different destination. Shortened links hide the final address until they are expanded or opened. Redirects can be legitimate—for example, when a service moves a page or routes a user through a sign-in provider—but attackers can also use them to conceal a destination or move visitors through several domains before reaching a fake page."
+    },
+    {
+      "type": "steps",
+      "title": "Handle an unfamiliar link safely",
+      "items": [
+        "Consider why the link was sent and whether you expected it.",
+        "Check the sender through a separate trusted channel if the message is unusual or urgent.",
+        "Preview the destination using your device's available link-inspection feature without opening it, where practical.",
+        "Read the complete domain and look for spelling changes, misleading subdomains or unrelated destinations.",
+        "Avoid entering credentials after an unexpected redirect; navigate to the service independently instead.",
+        "Do not submit a shortened link to an online checking service if it contains private access tokens or personal information.",
+        "If the destination remains unclear, do not open it; report the message or ask the organisation through its verified contact route."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "HTTPS and the padlock have limits"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTTPS helps encrypt communication between your browser and the domain you reached and supports authentication of that domain through a certificate. This protects many connections against eavesdropping and tampering in transit. It does not prove that the website is honest, that the company is licensed, that an investment is safe or that a seller will deliver goods. Criminals can also obtain certificates for domains they control."
+    },
+    {
+      "type": "paragraph",
+      "text": "If the browser shows a certificate or security warning, stop before entering sensitive information. Do not click through simply because the website looks familiar. The issue may be caused by a website configuration problem, an incorrect device clock or a network issue, but it needs to be resolved through trusted guidance. The padlock is one technical signal, not a complete trust assessment."
+    },
+    {
+      "type": "heading",
+      "text": "Check what the website asks you to do"
+    },
+    {
+      "type": "paragraph",
+      "text": "A legitimate service should request information that is reasonably connected to the task. A delivery tracking page may need a tracking reference, but an unexpected SMS link asking for your full card number, PIN and one-time code to release a parcel is a serious warning sign. A website should not need your bank password, email password or cryptocurrency wallet recovery phrase to provide an unrelated service."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Pause when a page asks for",
+      "items": [
+        "A password or one-time code through an unexpected link or portal.",
+        "A card PIN, full security credentials or remote access to your device.",
+        "A wallet recovery phrase or private key to verify a balance or receive a payment.",
+        "Identity documents unrelated to the service being requested.",
+        "Payment through an unusual channel, personal account or urgent fee request.",
+        "Permission to install software, certificates or browser extensions without a verified technical reason."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Manage downloads and browser permissions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Files offered by websites may contain malicious code, misleading documents or unwanted software. Download only what you expect from a source you have independently verified. Be cautious with executable files, archives, scripts and documents that ask you to enable active content or macros. Keep your browser and operating system updated, and use built-in security protections or reputable endpoint security tools."
+    },
+    {
+      "type": "paragraph",
+      "text": "Websites may request access to your camera, microphone, location, notifications or clipboard. Grant a permission only when it is necessary for a task you initiated and you trust the service. A site that asks for microphone access to display a delivery tracking page has no obvious need for that permission. Review site permissions periodically and revoke access that is no longer needed."
+    },
+    {
+      "type": "heading",
+      "text": "Use browser privacy and account protections"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cookies and site storage can maintain login sessions, preferences and other information. They are not all malicious, but persistent sessions can create risk if someone else uses your device or account. Avoid saving passwords on shared computers, sign out when finished and lock your device when stepping away. Use a password manager where appropriate; it can help identify domain mismatches because saved credentials generally should not autofill on an unrelated lookalike domain."
+    },
+    {
+      "type": "paragraph",
+      "text": "Private browsing or incognito mode mainly limits what is saved locally after the session, such as browsing history and some cookies. It does not make you anonymous to websites, employers, schools, internet providers or network operators, and it does not make malicious pages safe. Use privacy features for their intended purpose without treating them as a substitute for security."
+    },
+    {
+      "type": "heading",
+      "text": "Verify important services independently"
+    },
+    {
+      "type": "steps",
+      "title": "A safer approach to important websites",
+      "items": [
+        "For banking, government, email and payment services, use a saved official bookmark or independently confirmed address.",
+        "Check the organisation's identity and contact information using sources separate from the page or message that introduced it.",
+        "For job, grant, investment and shopping websites, verify the organisation, terms and relevant registration or authorisation where applicable.",
+        "For delivery or account alerts, use a tracking reference or account dashboard reached independently rather than an unsolicited payment link.",
+        "Compare requests against what the service normally needs; stop if it asks for unrelated secrets or unusual payment methods.",
+        "If you are uncertain, contact the organisation using a phone number or support channel obtained independently."
+      ]
+    },
+    {
+      "type": "scenario",
+      "title": "A fake delivery notice requests a small fee",
+      "setting": "A resident in Calabar receives an SMS saying a parcel is being held because a delivery fee remains unpaid.",
+      "situation": "The link opens a polished page using a courier logo. It requests the recipient's name, home address and card details, and warns that the parcel will be returned within a short deadline.",
+      "evidence": [
+        "The message was unexpected and the sender is not independently verified.",
+        "The domain does not match the courier's known official address.",
+        "The page requests card information to collect a small fee.",
+        "The urgent deadline pressures the recipient to act without checking."
+      ],
+      "decision": "Should the recipient pay because the page looks professional and displays HTTPS?",
+      "consequence": "The page may be designed to collect payment credentials or personal information rather than arrange delivery.",
+      "response": "Do not enter details or pay through the link. Open the courier's official website independently and check the delivery using a known tracking reference. Contact verified support if the status remains unclear, and report the suspicious message."
+    },
+    {
+      "type": "heading",
+      "text": "What to do if you interacted with a suspicious page"
+    },
+    {
+      "type": "steps",
+      "title": "Respond according to what happened",
+      "items": [
+        "Close the suspicious page and avoid further downloads or permission approvals.",
+        "If you entered a password, use the service's official site from a trusted device to change it and review active sessions.",
+        "If you disclosed a one-time code or approved an unexpected login, notify the account provider immediately and secure the account.",
+        "If you entered card or banking details, contact your bank or payment provider promptly using an official number or application.",
+        "If you downloaded or installed a file, stop using it and seek help from trusted IT support or a qualified technician; do not enter more credentials on the affected device.",
+        "Preserve the message, URL, screenshots and relevant times for reporting, while avoiding public sharing of sensitive information.",
+        "Report the page or message through the browser, platform, organisation or appropriate local reporting channel."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Treat website trust as a set of checks",
+      "body": "Security practitioners assess the complete domain, certificate identity, redirects, page behaviour, scripts, downloads, requested permissions and the context in which a link was delivered. They correlate independent evidence rather than relying on one visual indicator. If a page appears suspicious, they avoid unnecessary interaction and preserve the observable evidence for authorised analysis."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Stop, inspect and verify before interacting",
+      "body": "Check the domain, understand the request, respect browser warnings, limit downloads and permissions, and use independently verified routes for important services. A convincing page is not proof of a trustworthy destination."
+    },
+    {
+      "type": "practical-action",
+      "title": "Practise checking a familiar website",
+      "text": "Choose a familiar public website or service that you are authorised to visit. Read its complete domain, identify how you reached it and review the information and permissions it requests. Compare the address with an independently obtained official source. Do not submit personal details, download files or change security settings for this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M23-L01-Q01",
+      "prompt": "What is the safest way to reach your bank's website when you receive an unexpected message containing a login link?",
+      "options": [
+        "Open the link because the message uses the bank's logo",
+        "Use a trusted bookmark or independently confirmed official address",
+        "Follow the first sponsored search result without checking it",
+        "Ask the message sender to confirm that the link is genuine"
+      ],
+      "correctOption": 1,
+      "explanation": "A trusted bookmark or independently confirmed address avoids relying on an unsolicited link that may lead to an imitation site."
+    },
+    {
+      "id": "CT-A06-M23-L01-Q02",
+      "prompt": "A website displays HTTPS and a padlock. What does this establish?",
+      "options": [
+        "The organisation is licensed and honest",
+        "The products advertised on the page are genuine",
+        "The connection to the reached domain is protected, but the site's legitimacy still needs verification",
+        "The website cannot collect personal information"
+      ],
+      "correctOption": 2,
+      "explanation": "HTTPS protects communication to the domain and helps authenticate that domain; it does not validate the organisation's claims or business practices."
+    },
+    {
+      "id": "CT-A06-M23-L01-Q03",
+      "prompt": "A website asks for microphone permission while you are only checking a parcel's delivery status. What is the safest response?",
+      "options": [
+        "Grant access because all websites need microphone permission",
+        "Grant access only after refreshing the page",
+        "Install a browser extension to approve the request",
+        "Deny the unnecessary permission and continue only through a verified service"
+      ],
+      "correctOption": 3,
+      "explanation": "A delivery-status task does not normally require microphone access. Grant permissions only when they are necessary for a task you initiated and trust."
+    },
+    {
+      "id": "CT-A06-M23-L01-Q04",
+      "prompt": "What is the main limitation of private or incognito browsing mode?",
+      "options": [
+        "It does not make you anonymous to websites, network operators or service providers",
+        "It automatically verifies every website you visit",
+        "It prevents malicious downloads from opening",
+        "It guarantees that no account can be tracked"
+      ],
+      "correctOption": 0,
+      "explanation": "Private browsing mainly limits certain local browser records; it does not hide activity from websites or the network and does not replace security controls."
+    }
+  ]
+},
   "CT-A06-M23-L02": {
     "lessonId": "CT-A06-M23-L02",
     "version": "1.0",
