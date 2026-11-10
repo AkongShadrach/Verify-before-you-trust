@@ -958,5 +958,260 @@ export const SECURE_ACCOUNT_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord 
         "explanation": "Treat a disclosed recovery code as compromised. Secure the account using a trusted route, review sessions and authentication methods, replace exposed credentials where supported and report the incident."
       }
     ]
+  },
+
+  "CT-A02-M05-L05": {
+    "lessonId": "CT-A02-M05-L05",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "When recovery details are compromised, an attacker may be able to reset passwords, intercept verification messages, register new devices or lock the rightful owner out of an account. The danger can extend beyond the first account: a compromised email inbox or phone number may provide a route into banking, social media, cloud storage and workplace systems. This lesson provides a structured response for containing the incident, restoring control and reducing the chance of another takeover."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what has been compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recovery details include the email addresses and phone numbers attached to an account, backup codes, recovery phrases, trusted devices, authenticator methods, security keys and other ways a service confirms ownership. Compromise can mean that someone has read or copied a recovery code, taken control of an email account or SIM, changed a recovery destination, added an unfamiliar authentication method, or gained access to a device where recovery messages appear. Do not assume that changing one password fixes every exposed recovery route."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Signs that recovery details may be compromised",
+        "items": [
+          "You receive password-reset or verification messages that you did not request.",
+          "Your recovery email or phone number has changed without your permission.",
+          "A familiar account no longer accepts your password, or recovery messages do not arrive.",
+          "An unfamiliar device, session, passkey, authenticator or security key appears in account settings.",
+          "Your email inbox shows forwarding rules, filters or recovery messages you did not create.",
+          "Your mobile number unexpectedly loses service or your SIM stops working without explanation.",
+          "Friends, customers or colleagues receive messages you did not send.",
+          "A service notifies you of a successful sign-in, password change or recovery action you did not initiate."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Treat the primary email account as a priority",
+        "body": "Email is often the reset channel for many other services. If an attacker controls your primary inbox, they may be able to request password resets, intercept security notifications and impersonate you. Secure the email account and its recovery methods as part of the wider response."
+      },
+      {
+        "type": "heading",
+        "text": "Act in a controlled order"
+      },
+      {
+        "type": "paragraph",
+        "text": "Respond quickly, but avoid rushed actions through links or phone numbers supplied by an attacker. Use a trusted device and independently open the genuine service. If you suspect your device itself is monitored or controlled, use another trusted device for sensitive account changes. For a work account, involve the organisation's IT or security team so that sessions, logs and access can be handled consistently."
+      },
+      {
+        "type": "steps",
+        "title": "Immediate containment and recovery sequence",
+        "items": [
+          "Stop interacting with the suspected attacker. Do not send more codes, passwords, documents or payments.",
+          "Use a trusted device and independently navigate to the official service or application.",
+          "Secure the primary email account used to recover other accounts. Change its password if exposed and check its recovery methods.",
+          "Use the provider's official compromised-account process if you can still sign in. If you are locked out, start recovery from the official help centre.",
+          "Change exposed passwords to unique passwords that are not used on other services.",
+          "Revoke unfamiliar sessions and devices, and sign out other sessions where the provider supports it.",
+          "Remove unauthorised recovery email addresses, phone numbers, passkeys, security keys, app passwords and authenticator methods.",
+          "Replace exposed backup codes or recovery codes. Generate new ones only through the genuine account settings and store them securely.",
+          "Review recent security events, forwarding rules, connected applications and account permissions.",
+          "Contact the relevant bank, mobile network, employer or service provider through verified channels if their systems or services may be affected."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "If you can still access the account"
+      },
+      {
+        "type": "paragraph",
+        "text": "Remaining signed in gives you an opportunity to contain the incident, but do not assume the session is safe. Review the account's security page and check for unfamiliar recovery destinations, devices, sessions and authentication methods. Remove changes you did not make. Check whether an attacker has added email forwarding, inbox rules, delegated access, connected apps or app-specific passwords. Save relevant evidence before removing suspicious items where doing so is safe and practical. Then rotate the credentials and recovery methods that may have been exposed."
+      },
+      {
+        "type": "heading",
+        "text": "If you have been locked out"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the official account-recovery process from a trusted device. Provide only the information requested through the genuine provider's recovery interface. If the recovery email or phone has been changed, look for the provider's compromised-account or unauthorised-change procedure. Some services send a notification that allows you to report a change you did not make. Follow the provider's current instructions and retain case numbers or confirmation messages. Do not pay an online stranger who claims to have privileged access to the provider's systems."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Do not destroy your recovery options while trying to regain access",
+        "body": "Avoid repeatedly submitting guesses, deleting accounts, wiping devices or removing every authentication method without understanding the provider's process. These actions can make recovery harder or remove useful evidence. Follow the official recovery instructions and document each action."
+      },
+      {
+        "type": "heading",
+        "text": "Respond to phone-number and SIM compromise"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your mobile number suddenly loses service, or you receive an unexpected SIM replacement or number-porting notification, treat it as urgent. An attacker who controls the number may receive calls and SMS verification messages intended for you. Contact your mobile network using a verified customer-care channel and ask it to investigate unauthorised SIM replacement, number transfer or account changes. Ask what protective controls are available, such as a port-out restriction or additional account verification. Do not rely on SMS as the only recovery method for critical accounts while the number is at risk."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Additional steps when a SIM or number may be compromised",
+        "items": [
+          "Contact the network provider promptly through an independently verified channel.",
+          "Ask the provider to check for unauthorised SIM swaps, replacement requests or number-porting activity.",
+          "Secure the mobile-network customer account and its PIN or account password.",
+          "Notify your bank if the number is connected to mobile banking, transaction alerts or account recovery.",
+          "Review important accounts for password resets and new sign-ins that occurred after the loss of service.",
+          "Move critical recovery methods away from the compromised number where the service supports safer alternatives."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect financial accounts and connected services"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the affected recovery details are connected to a bank, payment service, cryptocurrency exchange or wallet, contact the provider immediately using verified contact details. Ask the provider to secure or restrict the affected account while the incident is investigated. Review transactions, beneficiaries, withdrawal addresses, linked devices and recent changes. For a self-custody crypto wallet, a compromised recovery phrase or private key should be treated as a loss of control over that wallet: create a new wallet using a trusted device and secure environment, then move remaining assets to the new wallet after checking the destination carefully. Never enter the exposed phrase into a website or give it to a recovery agent."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A compromised wallet recovery phrase cannot be made secret again",
+        "body": "Changing an exchange password does not protect a self-custody wallet whose recovery phrase has been exposed. Anyone with the phrase may be able to control the wallet. Do not reuse the exposed phrase to create a supposedly safer wallet."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence while containing the incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep a clear record of what happened and when. Evidence may help a provider reverse unauthorised changes, investigate access or support a financial or organisational report. Preserve original emails and message threads, screenshots, sender addresses, phone numbers, timestamps, login alerts, case references and transaction identifiers. Record the actions you take and the responses you receive. Store evidence securely and avoid sharing passwords, OTPs, recovery codes, private keys or full identity documents in public posts or informal group chats."
+      },
+      {
+        "type": "steps",
+        "title": "Build an incident timeline",
+        "items": [
+          "Record when you first noticed the suspicious event.",
+          "Note every unexpected reset, sign-in, SIM change or recovery notification.",
+          "Record which accounts, devices, email addresses and phone numbers may be affected.",
+          "Preserve original messages, relevant screenshots, sender details and provider notifications.",
+          "Record the time and outcome of each call or report to a bank, network or service provider.",
+          "Keep transaction references and case numbers where applicable.",
+          "Separate confirmed facts from assumptions so responders can investigate accurately."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The missing phone signal and the bank alert",
+        "setting": "A small business owner in Calabar uses one mobile number for banking alerts, email recovery and customer communication.",
+        "situation": "The phone suddenly loses network service. Shortly afterwards, a family member reports receiving a message from the owner's WhatsApp account asking for an urgent transfer. The owner also sees an email notification about a recovery-phone change.",
+        "evidence": [
+          "The owner did not request a SIM replacement or change the recovery number.",
+          "The loss of mobile service is unexplained.",
+          "A contact has received a message the owner did not send.",
+          "An account recovery detail appears to have changed without authorisation."
+        ],
+        "decision": "Should the owner wait for the mobile signal to return before taking action?",
+        "consequence": "Waiting may give an attacker more time to receive verification messages, reset accounts or deceive customers and contacts. The same mobile number may be connected to several important services.",
+        "response": "The owner should use another trusted phone or device to contact the mobile network through a verified channel and report suspected SIM compromise. The owner should contact the bank if banking access or alerts may be affected, secure the primary email account through its official recovery process, review account sessions and recovery changes, warn contacts through another trusted channel and preserve the notifications and messages as evidence."
+      },
+      {
+        "type": "scenario",
+        "title": "A recovery phrase has been exposed",
+        "setting": "A cryptocurrency user in Lagos enters a wallet recovery phrase into a website after being told it is required to restore access.",
+        "situation": "The website appears to accept the phrase, but the user later notices an unfamiliar transaction and receives a message from someone claiming they can recover the remaining funds for a fee.",
+        "evidence": [
+          "The recovery phrase was entered into an unverified website.",
+          "An unfamiliar transaction has appeared.",
+          "An unsolicited recovery agent is requesting payment.",
+          "The exposed phrase may still allow access to the wallet."
+        ],
+        "decision": "Is changing the password of the website enough to secure the wallet?",
+        "consequence": "No. A self-custody wallet's recovery phrase can grant control independently of a website password. The exposed wallet should be treated as compromised, and the recovery agent may be attempting a second scam.",
+        "response": "The user should stop communicating with the recovery agent, preserve transaction details and avoid entering the phrase again. From a trusted device and secure wallet setup process, the user should create a new wallet with a new recovery phrase, verify the new wallet address carefully and transfer any remaining assets if it is safe and technically possible. The incident should be reported to the relevant service or platform, and the new phrase must never be shared."
+      },
+      {
+        "type": "heading",
+        "text": "After recovery: verify that control is restored"
+      },
+      {
+        "type": "paragraph",
+        "text": "Regaining access is not the end of the incident. Confirm that the recovery email and phone are yours, authentication methods are recognised, active sessions are expected and account notifications reach a trusted destination. Review recent activity for unauthorised messages, forwarding rules, purchases, transfers, profile changes and connected applications. If the account belongs to an organisation, ask the security team to confirm that attacker access has been removed and that relevant logs have been retained."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Incident response: contain, eradicate, recover and learn",
+        "body": "A recovery-detail compromise can be treated as an account-takeover incident. First establish scope: identify the affected identity, recovery factors, devices, linked accounts and business services. Contain access by revoking sessions and disabling unauthorised factors through the provider's approved process. Eradicate persistence mechanisms such as malicious forwarding rules, app passwords, connected applications or newly enrolled devices. Recover using verified identity and fresh authentication factors. Finally, review logs and the incident timeline to determine the initial access route, identify related accounts and improve controls. For organisations, coordinate with the incident-response lead, preserve evidence and follow applicable reporting and privacy obligations."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare your recovery-compromise checklist",
+        "items": [
+          "Identify your primary email account and the other services that depend on it for recovery.",
+          "Save verified support routes for your bank, mobile network and critical online services.",
+          "Know how to review and revoke active sessions on your most important accounts.",
+          "Know how to replace backup codes and remove unfamiliar authentication methods.",
+          "Keep a separate, secure record of account recovery actions and provider case references.",
+          "Decide how you will contact trusted people if your phone number or messaging account is compromised.",
+          "For crypto wallets, understand how to create a new wallet and verify a destination before moving assets.",
+          "After an incident, review the cause and strengthen the recovery process rather than simply restoring the old settings."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Recover control, not just access",
+        "body": "A safe recovery means removing the attacker's access, replacing compromised recovery methods, checking connected accounts and preserving evidence. Do not assume that a successful password reset has ended the incident. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M05-L05-Q01",
+        "prompt": "You discover that your primary email recovery phone number was changed without your permission. What should you prioritise?",
+        "options": [
+          "Ignore the change if you can still open your inbox",
+          "Secure the email account through its official process, review recovery methods and sessions, and remove unauthorised changes",
+          "Post your account details publicly to ask for help",
+          "Wait for the next password-reset notification"
+        ],
+        "correctOption": 1,
+        "explanation": "The primary email account may be used to reset other services. Secure it through the official route, inspect recovery methods and sessions, and remove unauthorised access."
+      },
+      {
+        "id": "CT-A02-M05-L05-Q02",
+        "prompt": "Your mobile number suddenly loses service and you suspect an unauthorised SIM replacement. What is the best immediate action?",
+        "options": [
+          "Wait several days for the signal to return",
+          "Share your bank OTP with a caller who claims to be from the network",
+          "Use another trusted phone to contact the network through a verified channel and alert your bank if necessary",
+          "Delete all messages from your phone"
+        ],
+        "correctOption": 2,
+        "explanation": "An unauthorised SIM change may expose calls and SMS codes. Contact the network provider promptly through a verified route and notify financial institutions where relevant."
+      },
+      {
+        "id": "CT-A02-M05-L05-Q03",
+        "prompt": "A self-custody wallet recovery phrase has been entered into a suspicious website. Which statement is correct?",
+        "options": [
+          "Changing the website password makes the phrase safe again",
+          "The phrase should be treated as compromised; create a new wallet securely and move remaining assets if possible",
+          "Send the phrase to a recovery agent to check whether it is still valid",
+          "Keep using the same wallet because the phrase was accepted only once"
+        ],
+        "correctOption": 1,
+        "explanation": "Anyone who obtains a recovery phrase may control the wallet. The phrase cannot be made secret again; create a new wallet with a new phrase and protect it carefully."
+      },
+      {
+        "id": "CT-A02-M05-L05-Q04",
+        "prompt": "After regaining access to an account, what confirms that recovery is more complete?",
+        "options": [
+          "You can sign in once, so no further checks are needed",
+          "You delete every security notification",
+          "You keep the same exposed recovery codes for convenience",
+          "You verify recovery details, remove unauthorised sessions and methods, review activity and preserve relevant evidence"
+        ],
+        "correctOption": 3,
+        "explanation": "A password reset alone may leave attacker sessions or persistence methods in place. Confirm that recovery factors and sessions are trusted, review activity and retain incident evidence."
+      }
+    ]
   }
 };
