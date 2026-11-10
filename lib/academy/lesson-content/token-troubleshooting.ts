@@ -1003,7 +1003,7 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
   "CT-A07-M27-L04": {
     "lessonId": "CT-A07-M27-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1081,6 +1081,211 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
         "tone": "warning",
         "title": "Do not reinstall or reset before confirming recovery access",
         "body": "A self-custody wallet may become inaccessible if its local data is removed and the recovery material is unavailable. Confirm a safe recovery plan before destructive troubleshooting."
+      },
+      {
+        "type": "heading",
+        "text": "Classify the symptom before choosing a fix"
+      },
+      {
+        "type": "paragraph",
+        "text": "The same visible symptom can have several causes. A missing balance may be a display or indexing issue rather than a loss of funds. A pending transaction may reflect network conditions, fee settings or a service delay. A failed connection may originate from the device, internet connection, wallet application, RPC endpoint or blockchain network. Record what is happening before changing settings."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A practical symptom-to-check guide",
+        "items": [
+          "Missing token: confirm the selected network, token contract or asset identifier, and whether the wallet supports or hides the asset.",
+          "Incorrect balance: compare the wallet address and token contract against a trusted explorer on the correct network.",
+          "Pending transaction: inspect its status and confirmations on the correct explorer; do not assume the wallet screen is the only source of truth.",
+          "Failed transaction: read the explorer's status and available error details before attempting another transaction.",
+          "Wallet cannot connect: check internet access, application status, network selection and official provider notices.",
+          "Price or logo missing: distinguish a market-data or metadata display problem from an actual balance or transfer problem.",
+          "Repeated sign-in or approval prompts: stop and verify the application and the purpose of each request."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Missing balances and tokens"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet interface is a view of blockchain data, not the blockchain itself. A token may not appear because the wallet is on another network, does not automatically list the token, has stale cached data or relies on an indexer that has not updated. A token may also be unsupported by that wallet. Verify the public address and exact asset identifier using a reputable explorer for the relevant chain before concluding that assets are missing."
+      },
+      {
+        "type": "steps",
+        "title": "Check a balance that is not displayed",
+        "items": [
+          "Confirm the public wallet address you are checking; do not paste a private key or recovery phrase into any website.",
+          "Confirm the selected network and its network identifier.",
+          "Use a trusted explorer reached independently to inspect the public address.",
+          "Check the exact token contract or network-specific asset identifier, not just the ticker or logo.",
+          "Compare the explorer's balance with the wallet's displayed balance and note any difference.",
+          "If the explorer shows the asset but the wallet does not, consult the wallet's official instructions for token visibility or refresh.",
+          "If neither source shows the expected transaction or asset, investigate the original transaction details before taking further action."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Separate an interface problem from an asset problem",
+        "body": "A wallet display can be incomplete while the on-chain record remains intact. Check the correct address, network and asset identifier before deciding that funds have disappeared."
+      },
+      {
+        "type": "heading",
+        "text": "Pending, failed and replaced transactions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A pending transaction has been submitted but has not yet reached the required confirmation state. Network congestion, fee conditions, nonce handling, validator activity or provider delays may affect how it progresses. A failed transaction is different: the network has processed an attempt that did not complete as intended. Some networks and wallets also support replacing or cancelling certain pending transactions, but the method and consequences are network-specific."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Transaction states are not interchangeable",
+        "items": [
+          "Submitted: the wallet or provider has broadcast or attempted to broadcast the transaction.",
+          "Pending: the transaction is awaiting processing or confirmation under that network's rules.",
+          "Confirmed or finalised: the transaction has reached the relevant confirmation or finality condition; terminology varies by network.",
+          "Failed or reverted: the attempted operation did not complete successfully, though a network fee may still have been charged.",
+          "Dropped or replaced: the original transaction may no longer be progressing because it was not accepted or another transaction superseded it; verify using the network's records."
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "Investigate a pending or failed transaction",
+        "items": [
+          "Copy the public transaction hash from the wallet, if one exists.",
+          "Open the correct blockchain explorer independently and search for the hash.",
+          "Confirm the network, sender, recipient, asset, amount and transaction status.",
+          "Review the timestamp, fee information and any available failure details.",
+          "Check official network or wallet provider status if the explorer is delayed or unavailable.",
+          "Do not resend the payment until you know whether the original transaction succeeded, failed or remains pending.",
+          "If replacement or cancellation is considered, follow the wallet's official network-specific instructions and understand that it may not be reversible."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A customer is asked to pay twice",
+        "setting": "A shop owner in Calabar sends a digital-asset payment to a supplier.",
+        "situation": "The wallet continues to show pending. The supplier says no payment has arrived and asks the shop owner to send the same amount again.",
+        "evidence": [
+          "The first transaction has a public transaction hash.",
+          "The wallet interface has not yet updated its status.",
+          "The supplier has not provided independent evidence that the first transaction failed.",
+          "A second transfer could create a duplicate payment if the first later confirms."
+        ],
+        "decision": "Should the shop owner immediately send the payment again?",
+        "consequence": "The first transfer may later confirm, leaving the shop owner having paid twice.",
+        "response": "Pause the second payment. Check the original hash on the correct explorer, confirm its status and share only appropriate public transaction details with the supplier. Resolve the first transaction before initiating another."
+      },
+      {
+        "type": "heading",
+        "text": "Connection failures, RPC errors and provider outages"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wallets commonly rely on remote services, including RPC endpoints, to read blockchain data and submit transactions. An unavailable or misconfigured endpoint can make a wallet appear offline even when the underlying network is operating. A wallet may also connect successfully while a particular RPC provider returns incomplete or delayed data. Compare official service notices and, where appropriate, another trusted endpoint documented by the wallet or network."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Low-risk connection checks",
+        "items": [
+          "Check whether other trusted internet services work on the device.",
+          "Confirm the device date and time are set correctly.",
+          "Check the wallet provider's official status page or verified announcements.",
+          "Confirm the selected network is the intended one.",
+          "Check whether the wallet documents an RPC provider incident.",
+          "Use only endpoint details published through independently verified official documentation.",
+          "Avoid RPC links or configuration instructions sent by strangers."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Changing an RPC endpoint can change which service supplies data to the wallet. It does not move assets to another chain, repair a failed transaction or prove that a new endpoint is trustworthy. Treat endpoint changes as configuration changes: verify the source, record the original setting and change one item at a time."
+      },
+      {
+        "type": "heading",
+        "text": "Application, cache and device problems"
+      },
+      {
+        "type": "paragraph",
+        "text": "An outdated application, corrupted cache, low device storage, restrictive network settings or an operating-system problem can interfere with wallet operation. Begin with reversible steps such as checking for an official update, restarting the application or device, and confirming available storage. Avoid clearing app storage, deleting wallet profiles or reinstalling until you have confirmed a safe and usable recovery method."
+      },
+      {
+        "type": "steps",
+        "title": "Use a cautious application-maintenance sequence",
+        "items": [
+          "Record the wallet version, device type, operating-system version and exact error.",
+          "Check for an update through the wallet's official app store listing or verified distribution channel.",
+          "Restart the application and, if appropriate, the device.",
+          "Check available device storage and basic network permissions.",
+          "Review the wallet's official guidance before clearing cache or changing app settings.",
+          "Distinguish clearing temporary cache from clearing app data; the latter may remove local wallet information.",
+          "Before reinstalling, confirm the recovery method is available, correct and usable without sharing it with anyone.",
+          "After maintenance, verify the wallet address and network before relying on the displayed account."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never test recovery material on a random website",
+        "body": "A website or support agent claiming to validate a recovery phrase may be attempting to take control of the wallet. Recovery material should only be used in the genuine wallet's documented restoration process on a device and application you trust."
+      },
+      {
+        "type": "heading",
+        "text": "Token metadata and market-data display problems"
+      },
+      {
+        "type": "paragraph",
+        "text": "A token can have a valid on-chain balance while its logo, name, description or fiat price is absent or incorrect. Wallets may obtain this information from registries, indexers or third-party market-data services. A missing price does not by itself mean that a token is worthless, and a displayed price does not prove that a token is authentic or liquid. Verify token identity through its network-specific contract or asset identifier and independent project documentation."
+      },
+      {
+        "type": "scenario",
+        "title": "A token appears to have lost its value",
+        "setting": "A learner in Ugep checks a token balance after a wallet update.",
+        "situation": "The token quantity is still visible, but the fiat estimate and logo have disappeared. A social-media account claims that the token has been frozen and offers a recovery link.",
+        "evidence": [
+          "The token quantity remains displayed.",
+          "The wallet no longer shows a fiat estimate or familiar logo.",
+          "No verified project notice confirms a freeze.",
+          "The proposed recovery link comes from an unsolicited social-media message."
+        ],
+        "decision": "Should the learner connect the wallet to the recovery page?",
+        "consequence": "The learner may expose wallet permissions or secrets while trying to fix a metadata display issue.",
+        "response": "Do not use the link. Verify the token contract and balance on the correct explorer, check official wallet and project notices, and treat missing metadata separately from token ownership or transfer status."
+      },
+      {
+        "type": "heading",
+        "text": "Know when a wallet problem may be a security incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every wallet error is a technical fault. Unexpected outgoing transactions, unfamiliar token approvals, unknown connected sites, repeated unsolicited signature requests or alerts about a compromised device may indicate a security incident. Stop interacting with suspicious prompts. Preserve public transaction hashes, timestamps and relevant screenshots, and use a trusted device and independently verified support channels to assess the situation."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Stop and escalate if you observe",
+        "items": [
+          "An outgoing transaction you did not authorise.",
+          "A token approval or spending permission you do not recognise.",
+          "A wallet application or browser extension that may be counterfeit.",
+          "A request to reveal a recovery phrase, private key, password or one-time code.",
+          "A remote-access request from an unknown helper.",
+          "A device warning or evidence that the device may be compromised."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a safe wallet troubleshooting log",
+        "items": [
+          "Choose a wallet problem from a test environment or a hypothetical case; do not expose a live wallet to test it.",
+          "Record the symptom, date, time, application version, device and selected network.",
+          "List the checks performed and the public evidence consulted.",
+          "For a transaction issue, record the public transaction hash and explorer status without sharing secrets.",
+          "Change only one low-risk setting at a time and record the result.",
+          "Mark any step that could delete local data, change signing permissions or expose wallet control material as a stop-and-review action.",
+          "Write down the verified support channel and the evidence needed for escalation.",
+          "Conclude whether the evidence points to a display issue, provider issue, transaction issue or possible security incident."
+        ]
       },
       {
         "type": "professional-insight",
