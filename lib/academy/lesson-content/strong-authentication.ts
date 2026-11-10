@@ -701,5 +701,243 @@ export const STRONG_AUTHENTICATION_LESSON_CONTENT: AcademyLessonContentRecord = 
         "explanation": "An enrolment QR code may contain a secret that allows an attacker to generate valid codes. Register authenticators only through the genuine service's official security settings."
       }
     ]
+  },
+
+  "CT-A02-M04-L04": {
+    "lessonId": "CT-A02-M04-L04",
+    "version": "1.0",
+    "estimatedMinutes": 20,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "One-time passwords (OTPs), personal identification numbers (PINs), recovery codes and authenticator setup secrets are small pieces of information that can unlock important accounts or approve sensitive actions. Their short length or temporary nature does not make them harmless. This lesson explains what these secrets do, how criminals try to obtain them and how to protect them during everyday banking, business and online activity."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the secrets that protect access"
+      },
+      {
+        "type": "paragraph",
+        "text": "Authentication secrets are information or credentials used to prove control of an account, device or transaction. Different secrets serve different purposes, and they should not be treated as interchangeable. A PIN may unlock a device or approve a transaction; an OTP may confirm a sign-in or action; a recovery code may restore access when the usual authenticator is unavailable; and an authenticator setup key can allow an application to generate valid verification codes."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common authentication secrets",
+        "items": [
+          "OTP: a one-time password or code intended for a particular verification event or short period.",
+          "PIN: a numeric secret used to unlock a device, card, application or transaction, depending on the service.",
+          "Recovery code: a backup credential that may allow account access when the normal sign-in method is unavailable.",
+          "Authenticator setup key or QR code: enrolment information that can establish an authenticator capable of generating valid codes.",
+          "Security-key PIN: a local code that may unlock or authorise use of a hardware authenticator.",
+          "Passkey recovery information: access to the device, platform account or recovery method that protects or synchronises passkeys."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Why OTPs must remain private"
+      },
+      {
+        "type": "paragraph",
+        "text": "An OTP is often designed to be used once, but an attacker may use it immediately after obtaining it. Criminals commonly impersonate bank staff, delivery agents, employers, online marketplace support or service providers and ask victims to read out a code. They may claim the code is needed to cancel a transaction, reverse a transfer, verify identity or stop an account from being blocked. In reality, the code may be authorising the attacker's own sign-in, password reset, device registration or transaction."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never share an OTP with a person who contacts you",
+        "body": "Do not read an OTP aloud, forward it through WhatsApp, send it by email or type it into a page reached through an unexpected message. Enter a code only into the genuine service when you initiated the action and understand what the code is approving."
+      },
+      {
+        "type": "heading",
+        "text": "Read the context of every verification message"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some services include a short description in the message explaining what the code is for. Read the message carefully before using it. If it refers to a password reset, new-device registration, payment or other action you did not initiate, do not proceed. A code arriving unexpectedly is not an instruction to use it; it is a reason to investigate. Do not assume that a message is genuine merely because it contains your name, a familiar brand or accurate account details."
+      },
+      {
+        "type": "steps",
+        "title": "Check before using an OTP",
+        "items": [
+          "Ask yourself whether you personally initiated the sign-in, reset or transaction.",
+          "Read the message to understand what action the code is intended to approve.",
+          "Confirm that you are using the genuine application or website, not a link supplied by an unexpected contact.",
+          "Check that the amount, recipient or action shown by the genuine service matches what you intended, where applicable.",
+          "If the request is unexpected or unclear, do not enter or disclose the code.",
+          "Contact the provider through a verified channel if you need to confirm whether an alert is genuine."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect PINs from observation and guessing"
+      },
+      {
+        "type": "paragraph",
+        "text": "A PIN is often shorter than a password, which makes physical privacy and protection against repeated guessing especially important. Someone may watch you enter it at an ATM, POS terminal or payment counter. A person who obtains a card and observes its PIN may be able to misuse both. Avoid predictable combinations such as birthdays, repeated digits or simple sequences. Do not write a PIN on a card, keep it with the card or disclose it to a merchant, stranger or caller."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Safer PIN habits",
+        "items": [
+          "Choose a PIN that is difficult for others to guess and avoid personal dates or obvious sequences.",
+          "Shield the keypad with your free hand when entering a PIN at an ATM or POS terminal.",
+          "Check the terminal and surrounding area for anything unusual before using it.",
+          "Do not allow a stranger to handle your card or watch you enter your PIN.",
+          "Never store a PIN beside the card or in an unprotected note on your phone.",
+          "Change the PIN through the provider's genuine process if you believe someone has seen or obtained it."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Secure recovery codes and authenticator setup secrets"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recovery codes can be as powerful as a password because they may bypass the normal second-factor process when an account holder loses access to an authenticator. Treat each code as a confidential backup credential. Store recovery codes in a protected password manager or another secure location that is not publicly accessible. Avoid leaving screenshots in a phone gallery, sending codes to yourself through ordinary chat or saving them in shared documents. An authenticator QR code or setup key is also sensitive: anyone who obtains it may be able to enrol another authenticator for the same account."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Backup access is still access",
+        "body": "A recovery code is not less sensitive because it is intended for emergencies. Protect it with the same care as the account password, and keep it separate from the device or account it is designed to recover."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise common tricks used to steal authentication secrets"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Social-engineering and technical threats",
+        "items": [
+          "Fake bank or wallet support calls that request an OTP to reverse a transaction.",
+          "WhatsApp messages claiming that an account needs urgent verification and asking for a code.",
+          "Fake delivery, job, prize or marketplace messages that lead to a credential or OTP collection page.",
+          "A person standing nearby who observes a PIN during a card or device transaction.",
+          "A fraudulent authenticator enrolment request that asks you to scan an unsolicited QR code.",
+          "Malware or an unsafe device that captures messages, screen content or typed secrets.",
+          "Push-prompt pressure in which repeated sign-in approvals are sent until a user accepts one."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A fake bank agent requests a transaction OTP",
+        "setting": "A shop owner in Ugep receives a phone call shortly after a customer pays at the shop's POS terminal.",
+        "situation": "The caller claims to be from the bank's fraud unit and says the POS transaction is under review. The caller asks the owner to read out an OTP received by SMS so the transaction can be reversed. The SMS says the code is for confirming a transaction, but the owner did not request a reversal.",
+        "evidence": [
+          "The call was unexpected and the caller is asking for a confidential code.",
+          "The message describes a transaction confirmation rather than a reversal.",
+          "The caller is using an official-sounding role to create trust and urgency.",
+          "The owner did not initiate the action described in the OTP message."
+        ],
+        "decision": "Should the owner provide the OTP to help the caller reverse the POS transaction?",
+        "consequence": "If the code authorises a transaction or account action, sharing it may allow the caller to complete an operation as though they were the account holder. The owner could lose funds or expose access to the business account.",
+        "response": "The owner should refuse to share the OTP and end the call. They should not use any link or phone number supplied by the caller. Instead, contact the bank through the official number, banking application or verified branch contact, and check the transaction status independently. If the code was already disclosed, contact the bank immediately through a trusted channel, request urgent account or transaction protection and preserve the message and call details."
+      },
+      {
+        "type": "heading",
+        "text": "Keep authentication secrets safe on devices"
+      },
+      {
+        "type": "paragraph",
+        "text": "Protect the devices that receive, store or generate authentication secrets. Use a screen lock, keep software updated and avoid installing applications from unknown sources. Review which applications can read notifications, access SMS messages or use accessibility features. Do not leave OTP messages visible on a locked screen where other people can read them. Avoid copying secrets into shared clipboards or public computers. If a phone is lost, contact the mobile provider and relevant services through official channels to protect the number and revoke or replace affected authenticators."
+      },
+      {
+        "type": "heading",
+        "text": "What to do if a secret has been exposed"
+      },
+      {
+        "type": "paragraph",
+        "text": "Act according to the type of secret and the account or transaction it protects. If an OTP was disclosed, contact the relevant provider immediately and explain what action the code may have approved. If a PIN is exposed, block or secure the affected card or account and change the PIN through the genuine provider process. If recovery codes or an authenticator setup key are exposed, revoke or regenerate them through the official account security settings. Review active sessions, registered devices, recovery details and recent activity. Preserve relevant messages and transaction records, but do not circulate the exposed secret while reporting the incident."
+      },
+      {
+        "type": "steps",
+        "title": "Respond to suspected secret disclosure",
+        "items": [
+          "Stop communicating with the person or service channel that requested the secret.",
+          "Use a trusted device and official provider channel to secure the affected account, card or service.",
+          "Ask the provider to block, revoke or replace the exposed credential where appropriate.",
+          "Change related passwords or PINs if they may also have been exposed or reused.",
+          "Review transactions, active sessions, enrolled authenticators and recovery settings.",
+          "Preserve the message, call details, alerts and transaction references as evidence.",
+          "Report the incident promptly and follow the provider's official recovery instructions."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "Authentication secrets require controlled handling",
+        "body": "Security teams should classify OTPs, PINs, recovery codes, authenticator seeds and device-unlock secrets as sensitive authentication data. Policies should prohibit staff from requesting or sharing these secrets, restrict access to systems that handle them, minimise exposure in logs and notifications, and provide a rapid revocation process. Incident responders should determine what the secret could authorise, revoke the relevant factor, inspect account and transaction activity, and preserve evidence without reproducing the secret in tickets or reports."
+      },
+      {
+        "type": "practical-action",
+        "title": "Audit how you handle authentication secrets",
+        "items": [
+          "Never disclose an OTP, PIN, recovery code or authenticator setup key to a caller or chat contact.",
+          "Read the purpose of an OTP before entering it and stop if you did not initiate the action.",
+          "Shield your PIN when using an ATM or POS terminal and avoid predictable combinations.",
+          "Store recovery codes in a protected location separate from the device they recover.",
+          "Do not share authenticator QR codes or setup keys, even with someone claiming to be technical support.",
+          "Hide sensitive message previews on devices that other people may access.",
+          "Review app permissions that could expose SMS, notifications or authentication information.",
+          "Know how to block a card, revoke an authenticator or contact a provider through a verified channel.",
+          "If a secret is exposed, act quickly and preserve evidence without sharing the secret again."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "A secret stops being protective when you give it away",
+        "body": "OTPs, PINs, recovery codes and authenticator setup details can unlock accounts or approve sensitive actions. Keep them private, verify the purpose of every request and respond quickly if one is exposed. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M04-L04-Q01",
+        "prompt": "You receive an OTP for a password reset that you did not request. What should you do?",
+        "options": [
+          "Send it to the person who calls claiming to be support",
+          "Enter it into a link sent by SMS to cancel the reset",
+          "Do not share or use it, and investigate through the service's official channel",
+          "Post it in a group chat to ask whether it is genuine"
+        ],
+        "correctOption": 2,
+        "explanation": "An unexpected OTP may indicate that someone is attempting to reset or access your account. Do not disclose or enter it into an unverified page; investigate through the genuine service."
+      },
+      {
+        "id": "CT-A02-M04-L04-Q02",
+        "prompt": "Why should recovery codes be stored securely?",
+        "options": [
+          "They may allow someone to regain access when normal authentication is unavailable",
+          "They are public information once generated",
+          "They can only be used by customer support staff",
+          "They are harmless because they are not the account password"
+        ],
+        "correctOption": 0,
+        "explanation": "Recovery codes can provide an alternative route into an account. Anyone who obtains them may be able to bypass the normal authenticator recovery barrier."
+      },
+      {
+        "id": "CT-A02-M04-L04-Q03",
+        "prompt": "What is the safest way to protect your PIN when using a POS terminal?",
+        "options": [
+          "Say the PIN aloud so the merchant can assist",
+          "Write it on the card for quick access",
+          "Allow a stranger to enter it for you",
+          "Shield the keypad and prevent others from observing the entry"
+        ],
+        "correctOption": 3,
+        "explanation": "Shielding the keypad reduces shoulder-surfing risk. A PIN should never be written on the card or disclosed to a merchant or stranger."
+      },
+      {
+        "id": "CT-A02-M04-L04-Q04",
+        "prompt": "A caller sends an authenticator QR code and asks you to scan it to protect your account. What is the safest response?",
+        "options": [
+          "Scan it because QR codes cannot contain secrets",
+          "Refuse and manage authenticator enrolment only through the genuine service's security settings",
+          "Forward the QR code to your colleagues for review",
+          "Read out the generated code to the caller"
+        ],
+        "correctOption": 1,
+        "explanation": "An authenticator enrolment QR code can contain the secret needed to generate valid codes. Register authenticators only through the genuine service and never share the setup information."
+      }
+    ]
   }
 };
