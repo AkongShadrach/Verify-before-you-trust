@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, BookOpen, ShieldCheck } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { getAcademyLesson } from "@/lib/academy";
-import { getAcademyLessonContent } from "@/lib/academy/lesson-content";
+import { getAcademyLessonContent } from "@/lib/academy";
 import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
 import "../../../../academy-v2.css";
 
