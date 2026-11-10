@@ -4,7 +4,7 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M28-L01": {
     "lessonId": "CT-A07-M28-L01",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -73,6 +73,199 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "tone": "warning",
         "title": "Crypto transfers may be difficult to reverse",
         "body": "Do not send funds to test a stranger's promise or pay an unexpected release fee. Verify the recipient and purpose before signing or transferring."
+      },
+      {
+        "type": "heading",
+        "text": "Understand why cryptocurrency attracts fraud"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cryptocurrency systems can allow people to transfer value directly, interact with smart contracts and use services across borders. These features can be useful, but they also create risks. Transactions may be difficult to reverse, wallet addresses do not automatically reveal the identity of their owner, and users may interact with unfamiliar projects without the protections they expect from a regulated bank or conventional payment service. Scammers exploit gaps in knowledge about custody, networks, tokens and transaction permissions."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Conditions scammers exploit",
+        "items": [
+          "Irreversibility: a confirmed transfer may not have a simple cancellation process.",
+          "Pseudonymity: a public wallet address does not by itself establish who controls it.",
+          "Technical complexity: unfamiliar networks, contracts and approvals can hide the real effect of an action.",
+          "Fast-moving markets: fear of missing out can push people to skip checks.",
+          "Cross-border activity: victims and operators may be in different jurisdictions.",
+          "Public transaction data: scammers may use visible activity to personalise impersonation or follow-on fraud.",
+          "Limited recourse: an intermediary may be unable to reverse a transfer once it has been confirmed."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish common crypto fraud models"
+      },
+      {
+        "type": "paragraph",
+        "text": "Crypto fraud is not one single technique. Some schemes steal access to an existing wallet; others persuade a person to transfer assets willingly, buy a counterfeit token, use a fake exchange or approve a malicious contract. Identifying the model helps determine what evidence to check and which action to avoid."
+      },
+      {
+        "type": "bullet-list",
+        "title": "How different schemes operate",
+        "items": [
+          "Investment fraud: an operator advertises unrealistic profits, fake trading activity or guaranteed returns to attract deposits.",
+          "Pig-butchering or relationship investment fraud: a scammer builds trust over time before introducing a fabricated investment platform.",
+          "Phishing: a counterfeit website or message captures login details, recovery phrases or other credentials.",
+          "Impersonation: an attacker pretends to be a wallet provider, exchange, project administrator, public figure or trusted contact.",
+          "Giveaway and airdrop fraud: a fake reward requires payment, a dangerous signature or a token approval.",
+          "Fake exchange or wallet: a counterfeit application or website displays fabricated balances and blocks withdrawals.",
+          "Address and payment manipulation: a lookalike or substituted address diverts a transfer.",
+          "Recovery fraud: a second scammer promises to retrieve assets lost in an earlier incident."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the stages of a multi-step crypto scam"
+      },
+      {
+        "type": "steps",
+        "title": "A common fraud sequence",
+        "items": [
+          "Attraction: the scammer uses an investment claim, giveaway, relationship, job offer or urgent warning to initiate contact.",
+          "Trust building: fake credentials, testimonials, small payouts or copied branding make the offer appear credible.",
+          "Commitment: the victim is encouraged to create an account, install an application, connect a wallet or make a small deposit.",
+          "Escalation: the scammer requests larger transfers, additional permissions or more personal information.",
+          "Obstruction: withdrawals fail, accounts are frozen or unexpected taxes and release fees appear.",
+          "Repeat targeting: a fake investigator or recovery agent contacts the victim and promises to retrieve the lost funds."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A scam may not follow every stage, and some attacks happen in one message or transaction. The sequence is a useful investigation model, not a rule that every fraud must fit."
+      },
+      {
+        "type": "scenario",
+        "title": "A small withdrawal is used to build confidence",
+        "setting": "A young professional in Ugep joins an online cryptocurrency investment community.",
+        "situation": "The platform allows a small initial withdrawal after the user deposits a modest amount. The administrator then encourages a much larger deposit, claiming that the user's account has reached a higher investment tier.",
+        "evidence": [
+          "The platform's operator and custody arrangements have not been independently verified.",
+          "The first withdrawal is being used as proof that larger withdrawals will work.",
+          "The next deposit is tied to a deadline and a higher promised return.",
+          "The user cannot independently verify the trading activity shown in the dashboard."
+        ],
+        "decision": "Does the successful small withdrawal prove that the platform is legitimate?",
+        "consequence": "The early payout may be bait. A larger deposit may become inaccessible when the operator blocks withdrawals or demands additional fees.",
+        "response": "Do not increase the deposit based on the early payout. Verify the operator, platform, legal status, custody arrangements and withdrawal terms independently. Treat guaranteed returns and pressure to deposit more as serious warning signs."
+      },
+      {
+        "type": "heading",
+        "text": "Check evidence instead of appearances"
+      },
+      {
+        "type": "paragraph",
+        "text": "A polished website, token logo, social-media following, influencer endorsement or dashboard can be copied or fabricated. Evidence should be relevant to the exact claim. A real company registration does not prove that a particular investment is safe. A token appearing on an explorer does not prove that it is valuable or endorsed by a project. A successful transaction does not establish that the recipient is trustworthy."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Match each claim with appropriate evidence",
+        "items": [
+          "Identity claim: verify the person or organisation through independently published official channels.",
+          "Platform claim: verify the exact domain, application publisher, service terms and relevant regulatory status.",
+          "Investment claim: examine the business model, risks, custody, withdrawal conditions and independent evidence; do not treat returns as guaranteed.",
+          "Token claim: verify the exact network and contract or asset identifier through trusted project documentation and public network data.",
+          "Payment claim: confirm the recipient, amount, network and purpose before authorising a transfer.",
+          "Support claim: contact the provider through a channel you reached independently, not through the message being investigated.",
+          "Recovery claim: distinguish tracing or investigation from an actual ability to control or return assets."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand wallet connections, signatures and approvals"
+      },
+      {
+        "type": "paragraph",
+        "text": "A request to connect a wallet, sign a message, submit a transaction or approve token spending can have different consequences. Connecting a wallet may expose a public address and account activity. A signature may authenticate a message or authorise an action, depending on what is being signed. A token approval may grant a contract permission to spend tokens within specified limits. Do not assume every prompt is harmless simply because it appears inside a familiar wallet."
+      },
+      {
+        "type": "steps",
+        "title": "Pause before interacting with a crypto site",
+        "items": [
+          "Verify the exact domain and how you reached it.",
+          "Identify the organisation and the purpose of the requested interaction.",
+          "Read the wallet prompt and determine whether it is a connection, message signature, transaction or spending approval.",
+          "Check the network, contract address, asset and permissions involved.",
+          "Reject any request for a recovery phrase, private key or unexplained payment.",
+          "If the effect cannot be understood or independently verified, cancel and seek official guidance."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A familiar project account announces an urgent reward",
+        "setting": "A crypto community member in Calabar sees a reward announcement in a messaging group.",
+        "situation": "The post uses the project's familiar logo and administrator name. It links to a site that asks users to connect their wallet and approve a token allowance to claim the reward before midnight.",
+        "evidence": [
+          "The announcement was not independently located on the project's official channels.",
+          "The domain differs from the project's known official domain.",
+          "The requested token allowance is not explained by the reward announcement.",
+          "The deadline is used to discourage careful review."
+        ],
+        "decision": "Should the member approve the allowance because the announcement appears to come from a familiar administrator?",
+        "consequence": "The member may grant an unknown contract permission to move tokens from the wallet.",
+        "response": "Do not approve. Verify the reward through independently reached official project channels, inspect the exact domain and contract, and reject permissions whose purpose and scope you cannot explain."
+      },
+      {
+        "type": "heading",
+        "text": "Protect yourself during crypto transactions"
+      },
+      {
+        "type": "bullet-list",
+        "title": "A pre-transaction safety routine",
+        "items": [
+          "Confirm the recipient using a previously verified address or an independent trusted channel.",
+          "Check the exact asset, network, destination and amount in the wallet before confirming.",
+          "Be alert to address substitution, lookalike addresses and last-minute changes.",
+          "Understand any contract interaction or token approval before signing.",
+          "Check fees and avoid unexplained release, tax or activation payments.",
+          "Do not rely on screenshots or a sender's claim that a transfer is complete.",
+          "For a significant transfer, consider a carefully verified test transaction only when it is appropriate and does not create additional risk.",
+          "Keep transaction hashes and other relevant public evidence without exposing wallet secrets."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not pay a fee to unlock supposed profits",
+        "body": "Unexpected taxes, verification charges, gas deposits or release fees demanded by an investment platform may be part of the fraud. Verify any legitimate fee directly with the actual service through an independent official channel."
+      },
+      {
+        "type": "heading",
+        "text": "Respond safely when you suspect crypto fraud"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you suspect fraud, stop sending funds and stop signing unfamiliar requests. Do not confront the suspected operator or pay a recovery agent. Preserve public transaction hashes, wallet addresses, domains, messages, usernames, timestamps and payment records. Contact the relevant exchange, wallet provider or financial institution through verified channels, and report the incident to the appropriate authority. If wallet secrets may have been exposed, treat the wallet as compromised and follow a safe incident-response process."
+      },
+      {
+        "type": "steps",
+        "title": "First response checklist",
+        "items": [
+          "Stop the payment, wallet connection or signature process if it is still pending and can safely be cancelled.",
+          "Do not send additional money to recover, unlock or validate the original transfer.",
+          "Preserve messages, domains, account identifiers, transaction hashes, wallet addresses and timestamps.",
+          "Contact the relevant exchange, wallet provider or financial institution using independently verified details.",
+          "If credentials or recovery material were exposed, secure affected accounts and follow the wallet's official compromise guidance.",
+          "Report through appropriate official channels and keep a factual record of what happened.",
+          "Be alert to follow-on recovery scams targeting people who report losses publicly."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Analyse a cryptocurrency fraud claim",
+        "items": [
+          "Choose a hypothetical crypto offer, investment message, giveaway or wallet request; do not interact with a live suspicious service.",
+          "Write down the exact claim and the action the sender wants the recipient to take.",
+          "Identify the person, organisation, domain, asset, network and wallet permissions involved.",
+          "List the independent evidence needed to verify each important claim.",
+          "Identify pressure tactics, unexplained fees, secrecy requests and technical actions that are not clearly explained.",
+          "Decide which action should be paused or refused until verification is complete.",
+          "Write a safe next step that preserves evidence and uses official support or reporting channels.",
+          "Do not connect a wallet, sign a message, approve a contract or disclose wallet secrets during the exercise."
+        ]
       },
       {
         "type": "professional-insight",
