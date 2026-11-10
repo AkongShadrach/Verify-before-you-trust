@@ -117,8 +117,8 @@ export default function CyberTrustDashboardPage() {
             </div>
             <div className="ct-home-progress-card">
               <span className="ct-eyebrow">YOUR JOURNEY</span>
-              <h2>Your progress will grow here</h2>
-              <p>As you complete lessons and security challenges, CyberTrust will record your XP, learning progress, streaks and earned achievements.</p>
+              <h2>Your journey is underway</h2>
+              <p>You have completed {progress?.lessons_completed ?? 0} lessons and recorded {progress?.challenges_attempted ?? 0} security challenge attempts. Keep learning and practising to build your CyberTrust record.</p>
               <Link href="/pi/dashboard/profile">See your profile <span>→</span></Link>
             </div>
           </section>
