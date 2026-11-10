@@ -271,12 +271,12 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M26-L02": {
     "lessonId": "CT-A07-M26-L02",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Mainnet and testnet are different network environments. Mainnet is the live network where transactions use real network assets and may have real financial consequences. A testnet is designed for development, experimentation and testing, usually with test assets that have no intended market value."
+        "text": "Mainnet and testnet are separate blockchain environments with different purposes and consequences. Mainnet is the live production network where transactions can move assets with real economic value. A testnet is used to develop, experiment with and test applications or network behaviour, generally using test assets that are not intended to have market value. Recognising the environment before connecting a wallet or signing a transaction helps prevent costly mistakes."
       },
       {
         "type": "heading",
@@ -284,7 +284,19 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "paragraph",
-        "text": "Mainnet is the production blockchain environment. Transactions are processed under the live network's rules, and fees or asset transfers can have real consequences. Before signing a mainnet transaction, verify the chain, destination, asset, amount and requested action."
+        "text": "Mainnet is the production instance of a blockchain network. It is where normal users and applications carry out live activity under the network's operating rules. Transactions may transfer assets with real value, interact with deployed smart contracts and incur fees paid in the network's required asset."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Mainnet characteristics",
+        "items": [
+          "It is the live environment intended for production use.",
+          "Assets transferred on mainnet may have real financial value.",
+          "Transactions can incur real network fees.",
+          "Transactions and smart-contract actions can have lasting consequences and are generally not reversible simply because a user made a mistake.",
+          "Wallets, applications and service providers may rely on mainnet data for live operations.",
+          "Users should verify recipients, assets, amounts, network identity and transaction details before signing."
+        ]
       },
       {
         "type": "heading",
@@ -292,117 +304,223 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "paragraph",
-        "text": "Testnets provide an environment for developers and users to test wallet connections, smart contracts and application behaviour without using mainnet assets. Testnet tokens are generally distributed for testing and should not be treated as real money. Testnets may be reset, become unavailable or change configuration, so do not assume testnet state or tokens will persist."
+        "text": "A testnet is a separate network environment used to test software, wallet connections, transaction flows, smart contracts and other features before or during development. It is designed to help developers and users experiment without using the mainnet assets intended for live economic activity. Testnet tokens are commonly distributed through faucets or development tools and are generally not intended to have market value."
+      },
+      {
+        "type": "paragraph",
+        "text": "A testnet is still a real functioning network environment in the technical sense: it can have nodes, blocks, transactions, validators, explorers and smart contracts. However, its purpose, participants, reliability and data history may differ from mainnet. Testnets can be upgraded, reset, replaced or discontinued. A successful testnet transaction is useful evidence about that test environment, but it is not proof that a production deployment is safe or ready."
       },
       {
         "type": "bullet-list",
-        "title": "Mainnet and testnet compared",
+        "title": "Testnet characteristics",
         "items": [
-          "Purpose: mainnet supports live network activity; testnet supports testing and development.",
-          "Assets: mainnet assets may have real value; testnet tokens are generally for testing and have no intended market value.",
-          "Risk: mainnet mistakes can cause financial loss; testnet mistakes are usually lower financial risk but can still expose credentials or personal information.",
-          "Data: testnet history and balances may be reset or differ from mainnet.",
-          "Configuration: each environment may have a distinct network name, identifier, RPC endpoint and explorer."
+          "It is used for development, learning, demonstrations and controlled testing.",
+          "Test assets are generally provided for testing and are not intended to represent real-value mainnet funds.",
+          "Network activity and configuration may change or be reset.",
+          "A testnet may use a different chain ID, RPC endpoint, explorer and fee asset from mainnet.",
+          "Testnet behaviour may not perfectly match production conditions such as congestion, liquidity, external services or economic incentives.",
+          "Users must still protect credentials and personal information; a test environment is not automatically safe from phishing or malware."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Compare mainnet and testnet"
+      },
+      {
+        "type": "bullet-list",
+        "title": "The important differences",
+        "items": [
+          "Purpose: mainnet supports live production activity; testnet supports experimentation and testing.",
+          "Assets: mainnet assets may have real value; testnet assets are generally for testing and have no intended market value.",
+          "Consequences: mainnet errors can cause financial loss; testnet mistakes usually have lower direct financial impact but can still expose secrets or damage test systems.",
+          "Network identity: the two environments have distinct network configurations and should be identified separately.",
+          "Data history: testnet balances, contracts and transaction history may be reset or changed.",
+          "Operational readiness: a testnet success is one test result, not a guarantee of production security, reliability or correctness."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "A testnet is not a cheaper version of mainnet",
+        "body": "It is a separate environment with its own network identity, data, assets and operational conditions. Always verify which environment is selected before acting."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise network configuration differences"
+      },
+      {
+        "type": "paragraph",
+        "text": "Wallets and applications often distinguish environments through a network name, chain ID or other network identifier, RPC endpoint, explorer and native fee asset. These details must match the intended environment. A familiar network name or logo is not enough: check the configuration using official documentation or a trusted source reached independently."
+      },
+      {
+        "type": "steps",
+        "title": "Identify the environment in a wallet",
+        "items": [
+          "Open the wallet's network selector or network details without approving any transaction.",
+          "Read the complete network name and, where supported, its chain ID or network identifier.",
+          "Confirm whether the selected network is mainnet or a testnet.",
+          "Check the RPC endpoint and explorer against the network's official documentation or a reputable provider.",
+          "Check which native asset is used for fees and whether the displayed assets belong to this environment.",
+          "If any detail is unfamiliar or inconsistent, stop and verify it before connecting to an application or signing."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand test tokens and faucets"
+      },
+      {
+        "type": "paragraph",
+        "text": "A testnet faucet is a service that distributes small amounts of test assets so developers can pay test-network fees or exercise a test workflow. A legitimate faucet should not need your wallet recovery phrase or private key. It may ask for a public wallet address, impose rate limits or require a basic anti-abuse check. Always verify the faucet through official network or development documentation rather than relying on unsolicited links."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Faucet safety checks",
+        "items": [
+          "Reach the faucet through independently verified network documentation or a trusted developer resource.",
+          "Use a test wallet or test account for development activity where practical.",
+          "Never enter a recovery phrase, private key, wallet password or one-time code to receive test tokens.",
+          "Treat requests to pay an unexpected fee, deposit mainnet funds or connect to an unrelated website as warning signs.",
+          "Remember that test tokens are not a guaranteed source of income and are generally not redeemable for mainnet assets.",
+          "Do not trust a person who claims that testnet tokens can automatically be converted into valuable mainnet funds."
         ]
       },
       {
         "type": "scenario",
         "title": "A developer tests a payment feature",
-        "setting": "A developer in Abuja is testing a wallet payment flow for a new application.",
-        "situation": "The wallet is connected to a testnet, but the developer assumes a test token balance proves the live payment system is ready for customer funds.",
+        "setting": "A developer in Abuja is testing a wallet payment flow for a new online service.",
+        "situation": "The wallet is connected to a testnet. A test transaction succeeds, and a colleague suggests launching immediately because the payment feature has already worked once.",
         "evidence": [
-          "The selected network is a test environment.",
-          "Testnet tokens do not represent a live customer payment.",
-          "Mainnet configuration and security controls have not been independently tested.",
-          "A successful test transaction does not guarantee production readiness."
+          "The selected network is a test environment, not the production network.",
+          "The test tokens are not evidence that a customer has paid real funds.",
+          "The production RPC endpoint, network identifier and fee handling have not yet been reviewed.",
+          "The receiving service's mainnet deposit and confirmation requirements have not been tested.",
+          "A successful test transaction does not establish that the application is secure or ready for live users."
         ],
-        "decision": "Should the developer launch the payment feature because the testnet transaction succeeded?",
-        "consequence": "The production application may have wrong network settings, untested fee handling or unsafe transaction assumptions.",
-        "response": "Treat testnet success as one testing result only. Review production configuration, security controls, network identifiers, recipient handling and monitoring before a controlled mainnet release."
+        "decision": "Should the team launch the payment feature solely because the testnet transaction succeeded?",
+        "consequence": "The production application could use incorrect network settings, mishandle fees, display misleading payment status or expose users to an untested transaction flow.",
+        "response": "Treat the testnet transaction as one successful test case only. Review production configuration, security controls, recipient and asset validation, error handling, monitoring and receiving-service requirements. Conduct controlled mainnet testing with appropriate safeguards before a wider release."
       },
       {
         "type": "heading",
-        "text": "Avoid environment confusion"
+        "text": "Do not confuse testnet activity with real payment"
       },
       {
-        "type": "steps",
-        "title": "Check the environment before every test or transfer",
-        "items": [
-          "Read the selected network name in the wallet or application.",
-          "Confirm the network identifier and official endpoint from trusted documentation.",
-          "Check that the explorer belongs to the same environment.",
-          "Never assume testnet assets can be converted into mainnet value.",
-          "Use separate test and production configurations where practical.",
-          "Keep real recovery phrases and production secrets out of test forms and demonstration environments.",
-          "Before mainnet activity, review the transaction details as a real financial action."
-        ]
+        "type": "paragraph",
+        "text": "A transaction hash can be valid on a testnet and still prove nothing about a payment on mainnet. An explorer showing a successful transaction only establishes that the transaction was recorded in the environment represented by that explorer. Before treating a payment as received, confirm the correct network, recipient, asset, amount and the receiving service's own requirements."
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Testnet success is not proof of mainnet safety",
-        "body": "A feature can work on testnet and still fail or behave differently on mainnet. Review production configuration and risk controls separately."
+        "title": "A testnet transaction is not proof of a mainnet payment",
+        "body": "Never mark an invoice, order or customer deposit as paid just because a testnet explorer displays a successful transaction. Verify the production network and the receiving destination's records."
+      },
+      {
+        "type": "heading",
+        "text": "Protect secrets in both environments"
+      },
+      {
+        "type": "paragraph",
+        "text": "Testnet activity may involve real accounts, real devices, developer credentials, API keys or valuable source code. A malicious website can still steal a recovery phrase from someone who believes they are only testing. A testnet label does not make an unknown link trustworthy, and a request to reveal wallet secrets is unsafe regardless of the network."
+      },
+      {
+        "type": "paragraph",
+        "text": "For development, use dedicated test accounts and separate test credentials where practical. Do not reuse production secrets in public demos, sample code, test forms or repositories. Keep signing authority under the control of the wallet or trusted signing device, and review every signature or transaction request."
+      },
+      {
+        "type": "steps",
+        "title": "Keep test and production environments separate",
+        "items": [
+          "Use clearly labelled test and production configurations.",
+          "Keep production private keys, recovery phrases, API credentials and signing permissions out of test environments.",
+          "Use dedicated test accounts and test assets for experiments.",
+          "Confirm the selected network before deploying contracts or submitting transactions.",
+          "Review contract addresses, RPC endpoints, chain IDs and explorer links before each environment change.",
+          "Use access controls and deployment approvals for production changes.",
+          "Test failure handling, monitoring and security controls—not only the successful transaction path.",
+          "Before live activity, verify the full transaction details as a real financial action."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "When moving from testnet to mainnet"
+      },
+      {
+        "type": "paragraph",
+        "text": "Moving an application from testnet to mainnet is a controlled production release, not simply a network-selector change. Smart contracts may need a separate deployment, production addresses and configuration must be checked, and external services may behave differently. Review code, permissions, contract verification, monitoring, incident response and operational procedures before exposing users or funds to the live system."
       },
       {
         "type": "professional-insight",
         "title": "Environment separation is a security control",
-        "body": "Development teams should separate test and production endpoints, credentials, signing authority, monitoring and deployment approvals. Test assets and test accounts should not be mixed with production funds or secrets."
+        "body": "Development teams should separate test and production endpoints, credentials, signing authority, data and deployment approvals. A release checklist should confirm chain identity, contract addresses, access permissions, fee handling, monitoring and rollback or incident procedures. Testnet success is necessary evidence for some workflows, but it is never a substitute for production review."
       },
       {
         "type": "callout",
         "tone": "takeaway",
         "title": "Know whether you are testing or transacting live",
-        "body": "Confirm the environment, network and asset before connecting, signing or sending."
+        "body": "Confirm the environment, network identity and asset before connecting, signing or sending. Protect credentials in both environments and never treat testnet activity as proof of a real payment."
+      },
+      {
+        "type": "practical-action",
+        "title": "Classify a wallet environment safely",
+        "items": [
+          "Open the network information in a wallet or use a documented sample configuration; do not initiate a transfer.",
+          "Record the network name, identifier, RPC endpoint and explorer shown.",
+          "Use the network's official documentation to determine whether the environment is mainnet or testnet.",
+          "Identify which asset is used to pay fees and whether the displayed tokens are production or test assets.",
+          "Explain what could go wrong if a user mistakes a testnet transaction for a customer payment.",
+          "Write down three controls a development team should complete before moving a tested feature into production.",
+          "Do not enter recovery words, private keys or passwords into a faucet, explorer or network setup page."
+        ]
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M26-L02-Q01",
-        "prompt": "What is the main purpose of a testnet?",
+        "prompt": "A team is testing a smart-contract payment flow before production release. Which environment is intended for this kind of development testing?",
         "options": [
-          "To test applications and transactions in a development environment",
-          "To guarantee investment returns",
-          "To replace all mainnet activity",
-          "To store a user's recovery phrase"
+          "A testnet environment configured for the target blockchain",
+          "The live mainnet used for customer payments",
+          "A token price tracking website",
+          "A wallet's transaction history export"
         ],
         "correctOption": 0,
-        "explanation": "Testnets are intended for testing and development."
+        "explanation": "A testnet provides a separate environment for testing transaction and contract behaviour without using live mainnet assets."
       },
       {
         "id": "CT-A07-M26-L02-Q02",
-        "prompt": "What should you assume about testnet tokens?",
+        "prompt": "What should a user generally assume about tokens distributed by a testnet faucet?",
         "options": [
-          "They always have the same value as mainnet assets",
-          "They are generally for testing and have no intended market value",
-          "They can always be withdrawn to a bank",
-          "They are proof of a successful mainnet payment"
+          "They are test assets and are not intended to have market value",
+          "They are guaranteed to be redeemable for mainnet coins",
+          "They are customer deposits waiting to be withdrawn",
+          "They are proof that a production payment has settled"
         ],
-        "correctOption": 1,
-        "explanation": "Testnet tokens are not intended to represent real-value mainnet assets."
+        "correctOption": 0,
+        "explanation": "Faucet tokens are generally supplied for testing network operations and do not represent real-value mainnet funds."
       },
       {
         "id": "CT-A07-M26-L02-Q03",
-        "prompt": "A testnet payment succeeds. Does that prove the mainnet payment feature is ready?",
+        "prompt": "A testnet transaction succeeds and appears in a testnet explorer. What does this establish?",
         "options": [
-          "Yes, no further checks are needed",
-          "No, production configuration and security controls need separate testing",
-          "Yes, because all networks are identical",
-          "Only if a screenshot is available"
+          "That the transaction was recorded in the testnet environment shown by that explorer",
+          "That a customer has paid on mainnet",
+          "That the application has passed every security review",
+          "That the test tokens can be withdrawn as mainnet funds"
         ],
-        "correctOption": 1,
-        "explanation": "Testnet success does not guarantee production readiness."
+        "correctOption": 0,
+        "explanation": "The explorer provides evidence about the network environment it represents. It does not establish a mainnet payment or overall production readiness."
       },
       {
         "id": "CT-A07-M26-L02-Q04",
-        "prompt": "Which is a sound development practice?",
+        "prompt": "Which practice best reduces the risk of exposing production credentials during development?",
         "options": [
-          "Use the same production secrets in public test forms",
-          "Separate test and production endpoints, credentials and signing authority",
-          "Use random RPC URLs from chat groups",
-          "Ignore the network identifier"
+          "Use separate test accounts and keep production secrets out of test environments",
+          "Copy production recovery phrases into public test forms",
+          "Use the same unrestricted signing key in every demo",
+          "Publish API credentials in sample code for convenience"
         ],
-        "correctOption": 1,
-        "explanation": "Environment separation reduces accidental exposure and configuration mistakes."
+        "correctOption": 0,
+        "explanation": "Separating test accounts and credentials helps prevent accidental disclosure or misuse of production signing authority."
       }
     ]
   },
