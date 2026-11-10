@@ -4,79 +4,233 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A06-M22-L01": {
     "lessonId": "CT-A06-M22-L01",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Every time your phone or computer connects to the internet, it communicates through a network. Network security is the practice of protecting those connections, the devices using them and the information moving between them. A secure connection reduces exposure, but it does not make every website or message trustworthy."
+        "text": "Every time a phone, computer, payment terminal or smart device connects to the internet, it communicates through a network. Network security protects those connections, the devices using them and the information moving between them. A secure network reduces exposure, but it cannot make every website, application or message trustworthy. Understanding how networks work helps you make safer decisions at home, at work and when using public connectivity."
       },
       {
         "type": "heading",
-        "text": "Understand the security issue"
+        "text": "What is a computer network?"
       },
       {
         "type": "paragraph",
-        "text": "Networks connect devices through wired or wireless links, routers, access points, mobile networks and internet service providers. At home, a router may connect phones, televisions and computers. At work, a business network may separate staff devices, guest access, servers and payment equipment. Public Wi-Fi provides connectivity in shared places but is controlled by someone else."
+        "text": "A network is a group of connected devices that communicate and share resources. Devices may connect through Ethernet cables, Wi-Fi, mobile networks or other communication technologies. A home network might include phones, laptops, televisions, printers and a router. A business network may include staff computers, servers, payment terminals, cameras, printers and guest access points. The internet is a vast interconnection of networks rather than one single computer system."
+      },
+      {
+        "type": "paragraph",
+        "text": "A router commonly directs traffic between a local network and another network, such as the internet. A wireless access point allows compatible devices to connect over Wi-Fi. A modem or other access technology connects a premises to an internet service provider. Some home devices combine these functions in one box. Understanding the equipment helps you identify where passwords, settings and security updates matter."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the main network components"
       },
       {
         "type": "bullet-list",
-        "title": "Keep these points in mind",
+        "title": "Common components and their roles",
         "items": [
-          "A router is a security control, not merely a box that provides internet.",
-          "Default passwords and outdated firmware create avoidable exposure.",
-          "Guest devices should not automatically reach sensitive business systems.",
-          "Network security includes configuration, monitoring and user behaviour."
+          "Router: forwards traffic between networks and often provides local network services such as address assignment and basic firewall functions.",
+          "Wireless access point: allows devices to join a network using Wi-Fi.",
+          "Modem or access terminal: connects the premises to the provider's access network, depending on the technology.",
+          "Switch: connects wired devices within a local network.",
+          "Firewall: applies rules that permit or restrict network traffic between systems or network zones.",
+          "Internet service provider: supplies connectivity and may manage or support customer equipment.",
+          "Client device: a phone, laptop, server, printer or other endpoint that sends and receives network traffic."
         ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A device can be connected to Wi-Fi without being connected to the wider internet. For example, a router may continue providing a local connection while the provider's external service is down. Similarly, a strong Wi-Fi signal only indicates a strong radio connection; it does not prove that the network is secure, that the internet is available or that a website is legitimate."
+      },
+      {
+        "type": "heading",
+        "text": "How information travels"
+      },
+      {
+        "type": "paragraph",
+        "text": "When you open a website or send a message, your device divides information into units of data and sends them through network equipment towards the intended service. Routers use addressing information to forward traffic. The destination service sends responses back through the network. Protocols define how devices identify one another, establish connections and exchange information. Examples include IP for addressing and routing, DNS for translating domain names into network addresses, and HTTPS for protecting many web connections."
+      },
+      {
+        "type": "paragraph",
+        "text": "Network traffic may cross equipment and infrastructure owned by different organisations. On an untrusted network, other parties may be able to observe some connection information or attempt to interfere with traffic, depending on the protocols and protections in use. Proper encryption, authentication, secure device configuration and careful browsing reduce risk. Encryption does not make a fraudulent destination trustworthy; it protects the connection to the destination you actually reached."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "A secure connection is not the same as a trustworthy destination",
+        "body": "HTTPS can protect information exchanged with a website, but a scam website can also use HTTPS. Verify the domain and purpose of a service before entering passwords, payment details or personal information."
+      },
+      {
+        "type": "heading",
+        "text": "Understand network trust boundaries"
+      },
+      {
+        "type": "paragraph",
+        "text": "A trust boundary is a point where the level of control or confidence changes. Your personal home network, a visitor's phone, a public hotspot, a company server and the wider internet should not automatically be treated as equally trusted. If every device can communicate freely with every other device, a compromised or poorly secured endpoint may create paths to more sensitive systems."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Examples of different trust zones",
+        "items": [
+          "Personal devices: phones and computers used by an individual or household.",
+          "Guest network: internet access for visitors without access to private household or business devices.",
+          "Business user network: managed staff devices with access limited to their work responsibilities.",
+          "Server or administration network: systems that require stronger access controls and monitoring.",
+          "Payment environment: point-of-sale equipment and services that handle payment information.",
+          "Public network: connectivity provided in a shared place and managed by an organisation you may not know."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Separating networks by purpose can limit unnecessary access. A guest phone should not need to communicate with a business file server or payment terminal. A printer or camera should not automatically have access to administrator systems. Network separation may use guest Wi-Fi, VLANs, firewall rules or other controls, depending on the equipment and expertise available. Small organisations should ask their ISP or a qualified network professional to configure complex controls safely."
+      },
+      {
+        "type": "heading",
+        "text": "Common network security risks"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Risks to recognise",
+        "items": [
+          "Weak or reused Wi-Fi passwords can allow unauthorised people to join a private network.",
+          "Default router administrator credentials may allow someone to change network settings.",
+          "Outdated router firmware can leave known security weaknesses unaddressed.",
+          "Poorly configured guest access may expose private devices or business systems.",
+          "Rogue or lookalike Wi-Fi hotspots may imitate a familiar network name.",
+          "Unencrypted or poorly protected services may expose information in transit.",
+          "Malicious devices or applications may attempt to scan, intercept or misuse network access.",
+          "Misconfigured remote administration or unnecessary services may expose router management to the internet."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every network problem is an attack. Slow internet, dropped connections, high data use or a device failing to connect may result from provider outages, congestion, interference, damaged equipment or ordinary configuration errors. Treat unusual behaviour as a reason to investigate carefully. Do not accuse a neighbour, service provider or colleague based only on a weak signal or one unexplained symptom."
+      },
+      {
+        "type": "heading",
+        "text": "Secure the router and wireless network"
+      },
+      {
+        "type": "steps",
+        "title": "Build a basic network-security baseline",
+        "items": [
+          "Change the router's default administrator password to a unique, strong password and store it securely.",
+          "Use WPA3 or WPA2-AES where supported; avoid obsolete security options such as WEP and open access for private networks.",
+          "Set a strong Wi-Fi password that is different from the router administrator password.",
+          "Install firmware updates through the manufacturer's or internet provider's official process.",
+          "Change default network names if they reveal unnecessary personal or equipment details, but remember that hiding a network name is not a substitute for authentication.",
+          "Disable remote administration and unused services unless there is a documented need and appropriate protection.",
+          "Use a guest network for visitors and isolate sensitive business equipment where supported.",
+          "Review connected devices and router security settings periodically.",
+          "Replace equipment that no longer receives security updates when practical, using advice from the provider or a qualified technician."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Router menus and capabilities differ by model and provider. Do not install unofficial firmware or change advanced settings you do not understand on a network that supports work, payments or other critical services. Keep a record of approved configuration changes and know how to contact the provider if an update or setting causes a problem."
+      },
+      {
+        "type": "heading",
+        "text": "Protect devices connected to the network"
+      },
+      {
+        "type": "paragraph",
+        "text": "Network security depends on the devices that use the network too. Keep operating systems and applications updated, use strong screen locks, enable built-in firewalls where appropriate and install applications from trusted sources. Remove devices and accounts that are no longer needed. Do not share Wi-Fi credentials widely, and change them if they have been exposed or distributed beyond the intended group."
+      },
+      {
+        "type": "paragraph",
+        "text": "A network password is not a substitute for device authentication. Someone who joins a Wi-Fi network should not automatically be able to unlock your laptop or access your files. Use separate accounts, file permissions and device security controls. On business networks, give users only the access required for their work and avoid using administrator accounts for routine tasks."
+      },
+      {
+        "type": "heading",
+        "text": "Use public and shared networks carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Public Wi-Fi is convenient in airports, hotels, cafés, schools, libraries and other shared locations. However, the network operator may be unfamiliar and other users may share the same infrastructure. A network name displayed on a sign or supplied by a staff member is a useful clue, but it does not by itself prove that the hotspot you select is genuine. Confirm the exact network name with the venue through a trusted method."
+      },
+      {
+        "type": "steps",
+        "title": "Safer public-network habits",
+        "items": [
+          "Confirm the correct network name with the venue rather than selecting a similar-looking name.",
+          "Avoid sensitive transactions on a shared device or network when a trusted mobile connection is available.",
+          "Use websites and applications that protect connections, and verify the domain before signing in.",
+          "Do not ignore browser certificate or security warnings to force a connection.",
+          "Turn off automatic connection to unknown Wi-Fi networks.",
+          "Disable file sharing and unnecessary discovery features while using public networks.",
+          "Forget the public network when you no longer need it, especially if you do not expect to use it again.",
+          "Use a reputable VPN where appropriate, understanding that it shifts some trust to the VPN provider and does not make fraudulent websites safe."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A familiar network name can be copied",
+        "body": "An attacker may create a hotspot with a name similar to a café, hotel or airport network. Confirm the correct network independently. Never assume that a network is genuine simply because its name looks familiar or it has a strong signal."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the limits of network protection"
+      },
+      {
+        "type": "paragraph",
+        "text": "A firewall, router password or VPN is only one layer of protection. A secure Wi-Fi network cannot prevent a user from entering credentials into a phishing page, installing a malicious application or approving a fraudulent payment. HTTPS does not verify the honesty of a business, and a VPN does not remove malware from a device. Continue using account security, software updates, website verification and safe payment practices."
       },
       {
         "type": "scenario",
         "title": "A small office network is left open",
         "setting": "A small business in Calabar installs a new wireless router for staff and customers.",
-        "situation": "The owner leaves the router's default administrator password and uses one Wi-Fi password for staff computers, guest phones and the point-of-sale device.",
+        "situation": "The owner leaves the router's default administrator password and uses one Wi-Fi password for staff computers, guest phones and the point-of-sale device. A visitor later reports seeing a printer and other business devices on the network.",
         "evidence": [
           "The router still uses default administration credentials.",
           "Guest and business devices share one network.",
           "The POS terminal handles sensitive transactions.",
           "The router has not been reviewed since installation."
         ],
-        "decision": "Is changing only the Wi-Fi password enough?",
-        "consequence": "An attacker or guest may gain unnecessary access to business devices, and the router's management settings may remain exposed.",
-        "response": "Change default administrator credentials, update router firmware, use strong Wi-Fi encryption and separate guest access from business systems where supported. Ask the ISP or a qualified technician for help with secure configuration."
+        "decision": "Is changing only the Wi-Fi password enough to protect the business?",
+        "consequence": "Changing the wireless password alone would not address default router administration credentials or the lack of separation between visitor devices and sensitive business systems.",
+        "response": "Change default administrator credentials, update router firmware, use strong Wi-Fi encryption and a separate guest network, and isolate payment equipment from visitor devices where supported. Ask the ISP or a qualified technician for help with secure configuration."
       },
       {
         "type": "heading",
-        "text": "Practical protection"
+        "text": "Respond to a suspected network security problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you suspect that an unknown person has access to your home or business network, avoid retaliatory actions or unauthorised attempts to investigate other devices. From a trusted device, review the router's connected-device list and security alerts if you are authorised to do so. Change exposed Wi-Fi and administrator credentials, update equipment through official channels and contact your ISP or IT support if the issue persists. If business systems or payment equipment may be affected, follow the organisation's incident-reporting process."
       },
       {
         "type": "steps",
-        "title": "Build a basic network-security baseline",
+        "title": "A safe first-response checklist",
         "items": [
-          "Change default router administrator credentials and store them securely.",
-          "Use current security settings such as WPA2-AES or WPA3 where supported; avoid obsolete options such as WEP.",
-          "Update router firmware through the manufacturer's or ISP's official process.",
-          "Use a separate guest network for visitors and isolate sensitive business devices where possible.",
-          "Disable remote administration and unused services unless there is a documented need.",
-          "Change credentials if they have been shared widely or may have been exposed.",
-          "Review connected devices and router alerts periodically."
+          "Record what you observed, when it happened and which devices or services were affected.",
+          "Check whether the provider has reported an outage or maintenance issue.",
+          "Use the router's official administration interface only if you are authorised and know how to access it safely.",
+          "Review connected devices and remove access you can confidently identify as unauthorised.",
+          "Change exposed credentials and apply official firmware updates.",
+          "Disconnect a device from the network if there is a credible immediate risk and doing so will not disrupt critical safety or business operations.",
+          "Contact the ISP, qualified technician or authorised security team for further assessment.",
+          "Preserve relevant alerts and configuration records; do not run unapproved scans or attempt to access other people's devices."
         ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Do not confuse Wi-Fi access with internet trust",
-        "body": "Connecting to a network does not verify the identity of every device, router, website or service reachable through it. A familiar network name can be copied. Continue verifying websites and protecting accounts after connecting."
       },
       {
         "type": "professional-insight",
         "title": "A network is a shared trust boundary",
-        "body": "Security practitioners map assets, trust zones, data flows, authentication and administrative interfaces. They reduce unnecessary paths between guest, user, server and payment environments and monitor changes to network configuration."
+        "body": "Security practitioners map assets, trust zones, data flows, authentication and administrative interfaces. They reduce unnecessary paths between guest, user, server and payment environments, maintain supported configurations and monitor authorised changes to network access."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify before you trust",
-        "body": "Secure the router, separate devices by purpose and keep network software updated."
+        "title": "Secure the connection and the devices using it",
+        "body": "Understand your network, protect router administration, use current encryption, separate guest access, update connected devices and continue verifying websites and services after connecting."
+      },
+      {
+        "type": "practical-action",
+        "title": "Map and review one network you use",
+        "text": "Choose a home, school or workplace network you are authorised to review. Identify its router or access point, administrator contact, connected device groups, guest access method and update process. Note one improvement you can safely make or ask the network owner to implement. Do not attempt to access devices or settings without permission."
       }
     ],
     "knowledgeCheck": [
@@ -90,7 +244,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
           "Replace account passwords"
         ],
         "correctOption": 0,
-        "explanation": "Network security protects the infrastructure and traffic connecting devices and services."
+        "explanation": "Network security protects the infrastructure and traffic connecting devices and services, but it does not guarantee that every destination is trustworthy."
       },
       {
         "id": "CT-A06-M22-L01-Q02",
@@ -102,7 +256,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
           "To prevent software updates"
         ],
         "correctOption": 0,
-        "explanation": "Network separation limits the paths available from less-trusted devices to important business assets."
+        "explanation": "Network separation limits the paths available from less-trusted devices to important business assets such as payment equipment."
       },
       {
         "id": "CT-A06-M22-L01-Q03",
@@ -114,7 +268,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
           "Share the admin password publicly"
         ],
         "correctOption": 1,
-        "explanation": "Changing defaults and applying trusted updates are foundational security controls."
+        "explanation": "Changing default credentials and applying trusted updates are foundational router security controls."
       },
       {
         "id": "CT-A06-M22-L01-Q04",
@@ -126,7 +280,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
           "Yes, if the network has a logo"
         ],
         "correctOption": 1,
-        "explanation": "Network access does not prove the legitimacy of websites or services."
+        "explanation": "Network access does not prove the legitimacy of websites or services. Continue verifying domains and requests."
       }
     ]
   },
