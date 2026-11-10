@@ -658,7 +658,7 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
   "CT-A08-M30-L03": {
     "lessonId": "CT-A08-M30-L03",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -720,6 +720,227 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Unsolicited recovery agents may be scammers. Use the platform's official recovery process and never disclose passwords, OTPs or recovery codes to a person claiming to help."
       },
       {
+        "type": "heading",
+        "text": "Understand why email and social accounts are high-value targets"
+      },
+      {
+        "type": "paragraph",
+        "text": "Email and social accounts are often trusted by family members, customers, colleagues and other services. An email inbox may receive password-reset links, invoices and private documents. A social account may provide direct access to a large network of contacts and customers. An attacker who controls either account can impersonate the owner, distribute fraudulent links, request money, gather information or attempt to take over additional services. Treat the incident as both an access problem and a possible impersonation or information-exposure event."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Potential consequences of a compromised email account",
+        "items": [
+          "Password-reset messages may be intercepted to take over other online accounts.",
+          "Private correspondence, attachments, identity information or business records may be exposed.",
+          "Fraudulent invoices or payment-detail changes may be sent to suppliers and customers.",
+          "Mailbox rules or forwarding settings may allow an attacker to monitor future messages.",
+          "The account may be used to impersonate the owner and deceive people who trust the address."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Potential consequences of a compromised social or messaging account",
+        "items": [
+          "Contacts may receive urgent requests for money, OTPs or sensitive information.",
+          "Fraudulent investment offers, links or impersonation messages may be published.",
+          "Private conversations, group information and shared media may be exposed.",
+          "An attacker may change profile details, remove administrators or lock out the owner.",
+          "A business or community page may lose trust while customers are targeted by fake offers."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare before making recovery changes"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use a device you believe is safe. If the phone or computer may contain malware or remote-access software, do not use it to enter new passwords or recovery codes. Navigate independently to the provider's official website or application. Preserve useful alerts, suspicious messages, unfamiliar session details and the times of important events. Avoid deleting the account or wiping the device as a first response, because those actions may remove useful records or make recovery harder."
+      },
+      {
+        "type": "steps",
+        "title": "Establish a safe recovery position",
+        "items": [
+          "Choose a trusted device and a secure internet connection where possible.",
+          "Open the provider's official application or type its known address yourself.",
+          "Record the time the compromise was discovered and the main suspicious activity.",
+          "Identify whether the owner can still sign in and whether recovery details remain under their control.",
+          "Check whether the primary email account or phone number used for recovery is also affected.",
+          "If the account belongs to an organisation, notify the authorised IT or incident contact before making administrative changes.",
+          "Do not share passwords, OTPs, backup codes or recovery links with callers or unofficial helpers."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Secure an account when you can still sign in"
+      },
+      {
+        "type": "steps",
+        "title": "Account recovery and containment sequence",
+        "items": [
+          "Change the compromised password to a strong, unique password from the trusted device.",
+          "Use the provider's controls to sign out other sessions or revoke devices that are not recognised.",
+          "Review and correct recovery email addresses, phone numbers and multi-factor authentication methods.",
+          "Remove unauthorised forwarding rules, inbox filters, delegates and connected applications.",
+          "Check for unfamiliar administrators, linked devices, app passwords and third-party permissions.",
+          "Review recent sent messages, posts, direct messages, deleted items and other account activity.",
+          "Enable a supported strong multi-factor method and store backup codes securely without sharing them.",
+          "Confirm that security notifications and recovery alerts are directed to channels the owner controls."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not stop after changing the password",
+        "body": "Existing sessions, connected applications, forwarding rules and altered recovery methods may provide separate access paths. Review the whole account using the provider's official security controls."
+      },
+      {
+        "type": "heading",
+        "text": "Recover an account when you have been locked out"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the attacker changed the password or recovery details, use the provider's official account-recovery process. Start from the genuine application or website, follow its identity-verification steps and provide information only through the provider's legitimate process. If the recovery email or phone number is compromised, contact that provider separately using a verified route. Do not repeatedly submit guesses or pay someone who promises to bypass security checks."
+      },
+      {
+        "type": "steps",
+        "title": "When normal sign-in is unavailable",
+        "items": [
+          "Open the provider's official recovery page from a trusted device.",
+          "Follow the documented steps for a hacked or inaccessible account.",
+          "Use a recovery method that you still control and can independently verify.",
+          "Secure the email account and mobile number that the provider uses to contact you.",
+          "If recovery details were changed without permission, report that fact through the provider's official compromised-account route.",
+          "Preserve case numbers, recovery notifications and the dates of attempted recovery.",
+          "After regaining access, review sessions, recovery settings, connected applications and account activity before resuming normal use."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect linked accounts and recovery dependencies"
+      },
+      {
+        "type": "paragraph",
+        "text": "A compromised email account may be the recovery route for banking, cloud storage, social media, shopping and work accounts. Make a list of services that depend on it, especially those that use the same password or send password-reset messages to the affected inbox. Secure the primary email and mobile recovery channels, then review linked services for password changes, new sessions, payment activity and unfamiliar recovery details. Prioritise financial and administrator accounts because they can cause wider harm."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Linked services to review",
+        "items": [
+          "Banking, card, mobile-money and payment applications.",
+          "Cryptocurrency exchanges and accounts used to manage digital assets.",
+          "Cloud storage, document-sharing and password-manager accounts.",
+          "Social media, messaging and business pages.",
+          "Work, school and administrator-managed platforms.",
+          "Shopping, delivery and subscription accounts with saved payment methods."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Stop impersonation and protect contacts"
+      },
+      {
+        "type": "paragraph",
+        "text": "Assume that contacts may trust messages sent from a familiar account. Warn people through a separate channel that the account may have been compromised and that they should not act on recent unusual payment requests, links or requests for verification codes. Keep the warning factual and concise. If a business or community page is affected, use another verified page, phone number or established communication route. Do not publish private investigation details or sensitive account information."
+      },
+      {
+        "type": "steps",
+        "title": "Issue a safe warning",
+        "items": [
+          "Identify which contacts, groups, customers or colleagues may have received suspicious messages.",
+          "Use a phone number, in-person contact or other channel that is independently known to be genuine.",
+          "State that the account may have been compromised and that unusual recent requests should be verified.",
+          "Tell recipients not to send money, share OTPs or open suspicious links based only on the affected account's messages.",
+          "Provide a safe alternative contact route for urgent communication.",
+          "If fraudulent content was posted publicly, report it to the platform and publish a correction through a verified channel.",
+          "Record when and how warnings were sent, especially when an organisation is involved."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A compromised business email changes supplier payment details",
+        "setting": "A small business in Port Harcourt uses email to communicate with suppliers and approve invoices.",
+        "situation": "A supplier calls to confirm a new bank account mentioned in an email thread. The business owner did not send the change, and the mailbox shows an unfamiliar sign-in.",
+        "evidence": [
+          "The supplier independently says the payment change was not authorised.",
+          "An unfamiliar successful sign-in appears in the mailbox activity.",
+          "The message requests that future payments go to different bank details.",
+          "The email account may contain other invoices and sensitive correspondence."
+        ],
+        "decision": "What should the business do before paying or continuing normal email communication?",
+        "consequence": "A payment may be diverted to an attacker-controlled account, and further fraudulent instructions may be sent if mailbox access remains active.",
+        "response": "Stop the payment change and verify supplier details through a known, independent contact. Secure the email account from a trusted device, revoke unfamiliar sessions, inspect forwarding and connected applications, preserve the message and notify the relevant bank or incident contact if funds may be at risk."
+      },
+      {
+        "type": "heading",
+        "text": "Respond to fraudulent content sent from the account"
+      },
+      {
+        "type": "paragraph",
+        "text": "Preserve representative examples of fraudulent messages, posts or payment requests. Record sender details, timestamps, message identifiers and the recipients who report receiving them. Report the content using the platform's official abuse or compromised-account process. If a recipient has sent money or disclosed financial credentials, advise them to contact their bank or payment provider immediately through a verified channel. Avoid forwarding malicious links widely as a warning; describe the message or share a safely redacted record instead."
+      },
+      {
+        "type": "heading",
+        "text": "Consider organisational and privacy responsibilities"
+      },
+      {
+        "type": "paragraph",
+        "text": "When an account belongs to a school, business, NGO or other organisation, involve the authorised incident lead and follow internal procedures. Determine whether confidential or personal information may have been accessed, whether customers or staff need to be notified and whether formal reporting requirements apply. Limit access to the investigation, keep records securely and avoid making unsupported claims about the number of affected people or the identity of an attacker."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Account recovery and incident reporting are different tasks",
+        "body": "Regaining access does not automatically resolve possible data exposure, fraudulent messages or financial harm. Complete the provider's recovery process and separately assess who or what may have been affected."
+      },
+      {
+        "type": "scenario",
+        "title": "A community page is used to promote a fake investment",
+        "setting": "A youth association in Yakurr discovers that its social media page has published an investment offer that its administrators did not approve.",
+        "situation": "Members have begun sharing the post, and some people are asking for payment details. The legitimate administrator can still access the page but sees an unfamiliar linked application.",
+        "evidence": [
+          "The investment post was not authorised by the association.",
+          "An unfamiliar application has access to the page.",
+          "Members may believe the offer is endorsed by the association.",
+          "The page remains accessible to the legitimate administrator."
+        ],
+        "decision": "How should the association contain the account and protect members?",
+        "consequence": "The fraudulent offer may continue circulating and members may send money or personal information to the attacker.",
+        "response": "Use the platform's official controls to review and revoke unauthorised application access and sessions. Preserve the post and relevant account records, report the compromise to the platform and warn members through a verified alternative channel not to act on the offer."
+      },
+      {
+        "type": "heading",
+        "text": "Verify that recovery is complete"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Before returning to normal use",
+        "items": [
+          "The owner can sign in using a trusted device and a unique password.",
+          "Unfamiliar sessions and devices have been reviewed and revoked where appropriate.",
+          "Recovery email addresses, phone numbers and multi-factor methods are under the owner's control.",
+          "Unauthorised forwarding rules, delegates, linked devices and connected applications have been removed.",
+          "Recent messages, posts and activity have been checked for further misuse.",
+          "Important linked accounts have been reviewed and secured.",
+          "Contacts or customers who may have been targeted have received a verified warning.",
+          "Any organisational, financial or privacy incident has been escalated through the appropriate process."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Build an email or social account recovery checklist",
+        "items": [
+          "Choose a fictional compromised email or social media account.",
+          "Identify a trusted device and the provider's official recovery route.",
+          "List the sessions, recovery methods, connected applications and permissions that must be reviewed.",
+          "Identify linked accounts that may rely on the compromised inbox or phone number.",
+          "Write a short warning for contacts that does not reveal secrets or repeat a dangerous link.",
+          "Describe what evidence should be preserved and who should receive an incident report.",
+          "List the checks that would show the account is safe to use again.",
+          "Identify one situation that requires immediate escalation to a bank, provider or organisational incident lead."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Contain the identity and its downstream trust",
         "body": "Responders review identity-provider sessions, delegated permissions, recovery channels and connected services. They also assess whether the compromised account was used to send malicious content or change payment instructions."
@@ -731,56 +952,56 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Recover through official channels, revoke attacker access, secure linked accounts and warn people who may receive fraudulent messages."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M30-L03-Q01",
-        "prompt": "What should you do first if you can still access a compromised email account?",
-        "options": [
-          "Use a trusted device to secure it through official controls",
-          "Send your password to a support agent",
-          "Delete the account immediately",
-          "Ignore unfamiliar sessions"
-        ],
-        "correctOption": 0,
-        "explanation": "Secure the account, revoke unknown access and verify recovery details."
-      },
-      {
-        "id": "CT-A08-M30-L03-Q02",
-        "prompt": "Why should contacts be warned through a separate channel?",
-        "options": [
-          "The compromised account may still be used to impersonate the owner",
-          "It increases the attacker's access",
-          "It automatically restores the account",
-          "It removes the need to report"
-        ],
-        "correctOption": 0,
-        "explanation": "A separate channel helps prevent contacts from trusting fraudulent messages."
-      },
-      {
-        "id": "CT-A08-M30-L03-Q03",
-        "prompt": "What if the compromised email account was used to reset other accounts?",
-        "options": [
-          "Ignore all linked services",
-          "Review and secure those linked accounts as well",
-          "Only change the email display name",
-          "Share the new password with contacts"
-        ],
-        "correctOption": 1,
-        "explanation": "The email account may be a recovery path into other services."
-      },
-      {
-        "id": "CT-A08-M30-L03-Q04",
-        "prompt": "Where should you begin if you can no longer sign in?",
-        "options": [
-          "An unsolicited account-unlock agent",
-          "The provider's official recovery process",
-          "A random social media comment",
-          "A website asking for an OTP"
-        ],
-        "correctOption": 1,
-        "explanation": "Use the genuine provider recovery process rather than unofficial bypass services."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M30-L03-Q01",
+          "prompt": "What should you do first if you can still access a compromised email account?",
+          "options": [
+            "Send your password to a support agent",
+            "Delete the account immediately",
+            "Use a trusted device to secure it through official controls",
+            "Ignore unfamiliar sessions"
+          ],
+          "correctOption": 2,
+          "explanation": "Secure the account, revoke unknown access and verify recovery details."
+        },
+        {
+          "id": "CT-A08-M30-L03-Q02",
+          "prompt": "Why should contacts be warned through a separate channel?",
+          "options": [
+            "The compromised account may still be used to impersonate the owner",
+            "It increases the attacker's access",
+            "It automatically restores the account",
+            "It removes the need to report"
+          ],
+          "correctOption": 0,
+          "explanation": "A separate channel helps prevent contacts from trusting fraudulent messages."
+        },
+        {
+          "id": "CT-A08-M30-L03-Q03",
+          "prompt": "What if the compromised email account was used to reset other accounts?",
+          "options": [
+            "Ignore all linked services",
+            "Only change the email display name",
+            "Share the new password with contacts",
+            "Review and secure those linked accounts as well"
+          ],
+          "correctOption": 3,
+          "explanation": "The email account may be a recovery path into other services."
+        },
+        {
+          "id": "CT-A08-M30-L03-Q04",
+          "prompt": "Where should you begin if you can no longer sign in?",
+          "options": [
+            "An unsolicited account-unlock agent",
+            "The provider's official recovery process",
+            "A random social media comment",
+            "A website asking for an OTP"
+          ],
+          "correctOption": 1,
+          "explanation": "Use the genuine provider recovery process rather than unofficial bypass services."
+        }
+      ]
   },
   "CT-A08-M30-L04": {
     "lessonId": "CT-A08-M30-L04",
