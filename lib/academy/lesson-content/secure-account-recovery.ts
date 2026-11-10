@@ -224,4 +224,244 @@ export const SECURE_ACCOUNT_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord 
         "explanation": "Backup codes should remain accessible when the account is unavailable, but protected from unauthorised access. Store them securely and separately from the account they recover."
       }
     ]
+  },
+
+  "CT-A02-M05-L02": {
+    "lessonId": "CT-A02-M05-L02",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A recovery email address or phone number can determine who regains access to an account. These details may receive password-reset links, verification codes, security alerts or requests to confirm a change. If another person controls them, that person may be able to bypass protections on the account they are meant to recover. Protecting recovery contacts requires more than entering a correct address or number: you must secure the contact itself, keep it current and recognise attempts to take it over."
+      },
+      {
+        "type": "heading",
+        "text": "Why recovery email addresses and phone numbers matter"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many online services use a recovery email or phone number to help confirm account ownership when a password is forgotten, a device is lost or suspicious activity is detected. A reset link sent to an email inbox or a code delivered by SMS may allow a person to continue an account-recovery process. That makes the recovery contact a security boundary. If the contact is weakly protected, shared carelessly or no longer controlled by you, it can become a route for account takeover."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What a recovery contact may receive",
+        "items": [
+          "Password-reset links and account-recovery instructions.",
+          "One-time verification codes or sign-in confirmations.",
+          "Alerts about new devices, password changes or recovery-setting changes.",
+          "Warnings about suspicious activity or attempted account access.",
+          "Requests to confirm a new email address or phone number.",
+          "Notifications that may reveal which services and accounts you use."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Secure the recovery email account itself"
+      },
+      {
+        "type": "paragraph",
+        "text": "A recovery email address should be protected at least as carefully as the accounts that depend on it. Use a unique password that is not used on another website, enable strong multi-factor authentication and keep its recovery methods current. Review active sessions, trusted devices, connected applications and mailbox forwarding rules. An attacker who enters the mailbox may be able to read reset messages, delete security alerts or create forwarding rules that silently copy future mail."
+      },
+      {
+        "type": "steps",
+        "title": "Harden a recovery email account",
+        "items": [
+          "Sign in through the provider's official website or application.",
+          "Set a strong, unique password and do not reuse it on social media, shopping, banking or work accounts.",
+          "Enable a strong supported authentication method, such as a passkey, security key or authenticator method.",
+          "Review recent sign-in activity and sign out devices or sessions you do not recognise.",
+          "Check registered phone numbers, recovery email addresses and authentication methods.",
+          "Inspect mailbox forwarding, filters, delegates and connected applications for settings you did not create.",
+          "Confirm that security alerts reach an address or device you still control.",
+          "Store backup recovery codes securely and separately from the mailbox."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect the phone number linked to your accounts"
+      },
+      {
+        "type": "paragraph",
+        "text": "A phone number may be used for SMS verification, account recovery and security notifications. It can also be affected by SIM replacement fraud, unauthorised number porting, loss of a handset, a damaged SIM or a change of network provider. If your number unexpectedly stops receiving calls or messages, especially while other services still appear normal, do not dismiss the change. Contact your mobile network operator through an official channel and ask whether the SIM or number has been changed, replaced or transferred."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs involving your phone number",
+        "items": [
+          "Your phone suddenly loses network service in a place where coverage is normally available.",
+          "You receive a notification about a SIM replacement or number-porting request you did not make.",
+          "An account reports that its recovery number has changed.",
+          "Verification messages stop arriving while unexpected account alerts appear elsewhere.",
+          "Someone contacts you asking for an OTP supposedly needed to protect or restore your number.",
+          "A mobile operator confirms an account change you did not authorise."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not assume sudden loss of signal is harmless",
+        "body": "A network outage or device problem can have ordinary causes, but unexpected loss of service may also accompany SIM replacement or number-transfer fraud. Verify the status with your operator using a trusted contact route, and protect important accounts if unauthorised changes are suspected."
+      },
+      {
+        "type": "heading",
+        "text": "Use mobile-network security controls"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mobile operators offer different account-management and identity-verification processes. Ask your operator which controls are available for protecting SIM replacement, number portability and changes to your subscriber account. Keep registration information accurate, protect operator self-service accounts with unique credentials and never disclose an OTP or account PIN to an unsolicited caller. Do not rely on a single control as a guarantee against fraud; combine operator safeguards with strong security on the accounts linked to your number."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the risks of recycled and shared contact details"
+      },
+      {
+        "type": "paragraph",
+        "text": "A phone number can eventually be reassigned after a subscriber stops using it, depending on the operator's rules and applicable requirements. An old number left on an account may later be accessible to someone else. Shared family or workplace inboxes can create similar problems: people who are not the account owner may see reset messages or security alerts. Use recovery contacts that you personally control, remove outdated details through the official settings and avoid using a public or shared mailbox for sensitive personal recovery."
+      },
+      {
+        "type": "heading",
+        "text": "Change recovery contacts safely"
+      },
+      {
+        "type": "steps",
+        "title": "When you change an email address or phone number",
+        "items": [
+          "Confirm that the new email address or number is active and under your control.",
+          "Sign in to the service using its official application or a known website address.",
+          "Add and verify the new recovery contact using the service's own process.",
+          "Check whether the service requires confirmation from the old contact before completing the change.",
+          "Review the account's other recovery methods so you do not remove the only working route.",
+          "Remove the old contact only after the new method is confirmed and you understand any waiting period or security restriction.",
+          "Review the confirmation alert and sign-in activity for changes you did not initiate.",
+          "Update other important accounts that still depend on the old contact."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Never remove your only working recovery route without a replacement",
+        "body": "A rushed change can lock you out. Confirm a new recovery method first, follow the provider's official process and keep a secure alternative available where the service supports one."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise attacks against recovery contacts"
+      },
+      {
+        "type": "paragraph",
+        "text": "Attackers may try to obtain access to the recovery inbox, persuade a mobile operator or account holder to change a number, or trick a person into forwarding a reset message. They may impersonate customer support, a bank employee, a network provider or a colleague. A message that mentions your real name or a genuine service does not prove that the sender is authorised. Do not share OTPs, mailbox passwords, SIM account PINs or recovery links with someone who contacts you unexpectedly."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Suspicious requests to reject",
+        "items": [
+          "A caller asks you to read out a code that has just arrived by SMS or email.",
+          "A message asks you to forward a password-reset link to an agent or administrator.",
+          "A person claims your number will be blocked unless you disclose a code or account PIN.",
+          "A supposed support agent asks you to install a remote-access application to fix your recovery settings.",
+          "A message directs you to a login page to confirm or restore your recovery email or phone number.",
+          "Someone asks you to change your account recovery details to an address or number they provide."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A business owner's recovery email is targeted",
+        "setting": "A small business owner in Calabar uses a personal email address to recover access to a business social media page and an online payment service.",
+        "situation": "The owner receives an email warning that a recovery phone number is being changed. A caller claiming to be from the platform says the change can be cancelled if the owner forwards the verification email and reads out the SMS code.",
+        "evidence": [
+          "The owner did not request a recovery change.",
+          "The message asks for a code and a reset-related email to be forwarded.",
+          "The caller initiated contact and has not been verified independently.",
+          "The same mailbox is used to recover more than one important service."
+        ],
+        "decision": "How should the owner protect the recovery email and linked accounts?",
+        "consequence": "Forwarding the message or disclosing the code may let the caller complete an account change or gain access. Control of the mailbox could then expose the business page and payment-service recovery process.",
+        "response": "The owner should not forward the email or disclose the code. They should open the email provider and affected services independently, inspect recent sign-ins and recovery settings, and secure the mailbox first. If any unauthorised access is found, change the password from a trusted device, revoke unfamiliar sessions and authentication methods, and report the attempted change through verified support channels. The owner should also review the recovery details on the linked business and payment accounts."
+      },
+      {
+        "type": "heading",
+        "text": "If a recovery email or phone number may be compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "Act promptly but use a trusted device and official channels. If the recovery mailbox may be compromised, secure that mailbox before relying on it to reset other services. If your phone number may have been transferred or a SIM replaced without permission, contact the mobile operator through its verified channel and ask it to secure or restore the number. Review accounts that depend on the affected contact, replace the recovery detail when safe, change exposed passwords, revoke unfamiliar sessions and report suspicious activity. If financial accounts are involved, contact the financial institution promptly using the number on your card or its official application."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Recovery contacts are high-value identity dependencies",
+        "body": "Security teams should identify which critical accounts rely on each recovery mailbox and telephone number. A compromise of one recovery contact can create a chain of account resets across several services. Organisations should minimise shared recovery destinations, assign accountable owners, alert on changes to recovery attributes, protect telecom and email administration, and test the recovery process. During incident response, analysts should assess dependent accounts rather than treating a changed phone number or mailbox as an isolated profile issue."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete a recovery-contact security review",
+        "items": [
+          "Identify the email address and phone number used to recover your primary accounts.",
+          "Secure the recovery mailbox with a unique password and strong authentication.",
+          "Review mailbox sessions, forwarding rules, delegates and connected applications.",
+          "Confirm your recovery phone number is current and controlled by you.",
+          "Ask your mobile operator about available protections for SIM replacement and number transfers.",
+          "Remove old or shared recovery contacts only after confirming a working replacement.",
+          "Review important accounts that depend on the same email address or phone number.",
+          "Record the official support route for your email provider and mobile operator."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Secure the contact that can restore your access",
+        "body": "Your recovery email and phone number are keys to your digital identity. Keep them private, protected and current. Never hand a reset link or verification code to an unsolicited caller. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M05-L02-Q01",
+        "prompt": "Why must a recovery email account be protected with strong security?",
+        "options": [
+          "It prevents all unwanted messages from arriving",
+          "It may receive reset links and security alerts for other important accounts",
+          "It automatically verifies every caller",
+          "It makes every account use the same password"
+        ],
+        "correctOption": 1,
+        "explanation": "A recovery inbox may provide a route into several services. If an attacker controls it, they may intercept reset links, read security alerts or change access to linked accounts."
+      },
+      {
+        "id": "CT-A02-M05-L02-Q02",
+        "prompt": "Your phone unexpectedly loses network service and you receive an alert about a SIM replacement you did not request. What is the safest response?",
+        "options": [
+          "Wait several days and assume the network is temporarily unavailable",
+          "Share any verification code with the person who calls",
+          "Contact your mobile operator through a verified channel and investigate the unauthorised change",
+          "Post your phone number and the alert publicly"
+        ],
+        "correctOption": 2,
+        "explanation": "Unexpected loss of service combined with an unrequested SIM-change alert may indicate SIM replacement or number-transfer fraud. Verify with the operator through a trusted channel and protect accounts linked to the number."
+      },
+      {
+        "id": "CT-A02-M05-L02-Q03",
+        "prompt": "You are replacing the phone number used for account recovery. What should you do before removing the old number?",
+        "options": [
+          "Add and verify a new recovery method and confirm it works",
+          "Remove every recovery method first",
+          "Give the old number to another person to monitor",
+          "Send the new number and account password to customer support in a chat"
+        ],
+        "correctOption": 0,
+        "explanation": "Confirming a working replacement before removing the old contact reduces the risk of lockout. Make changes through the service's official settings and never disclose your password."
+      },
+      {
+        "id": "CT-A02-M05-L02-Q04",
+        "prompt": "A caller asks you to forward a recovery email and read out the SMS code to stop a phone-number change. What should you do?",
+        "options": [
+          "Comply because the caller knows which service you use",
+          "Forward only the email, but keep the SMS code private",
+          "Read the code but do not send the email",
+          "Refuse to share either secret and verify the alert independently through the provider"
+        ],
+        "correctOption": 3,
+        "explanation": "Reset links and verification codes can authorise account changes or access. Keep both private and contact the provider through an independently verified channel."
+      }
+    ]
   }
+};
