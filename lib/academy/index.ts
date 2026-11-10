@@ -12,6 +12,7 @@ export { TOKEN_TROUBLESHOOTING_LESSON_CONTENT } from "./lesson-content/token-tro
 export { CRYPTO_SCAMS_LESSON_CONTENT } from "./lesson-content/crypto-scams";
 export { INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/incident-response";
 export { ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT } from "./lesson-content/account-device-compromise";
+export { FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/financial-incident-response";
 import { ACADEMY_LESSON_CONTENT } from "./lesson-content/devices";
 import { SIM_LESSON_CONTENT } from "./lesson-content/sim";
 import { LOST_DEVICE_LESSON_CONTENT } from "./lesson-content/lost-devices";
@@ -24,7 +25,8 @@ import { TOKEN_TROUBLESHOOTING_LESSON_CONTENT } from "./lesson-content/token-tro
 import { CRYPTO_SCAMS_LESSON_CONTENT } from "./lesson-content/crypto-scams";
 import { INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/incident-response";
 import { ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT } from "./lesson-content/account-device-compromise";
+import { FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/financial-incident-response";
 
 export function getAcademyLessonContent(lessonId: string) {
-  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId] ?? NETWORK_LESSON_CONTENT[lessonId] ?? BROWSING_LESSON_CONTENT[lessonId] ?? WALLET_RECOVERY_LESSON_CONTENT[lessonId] ?? TRANSACTION_LESSON_CONTENT[lessonId] ?? NETWORKS_RPC_LESSON_CONTENT[lessonId] ?? TOKEN_TROUBLESHOOTING_LESSON_CONTENT[lessonId] ?? CRYPTO_SCAMS_LESSON_CONTENT[lessonId] ?? INCIDENT_RESPONSE_LESSON_CONTENT[lessonId] ?? ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT[lessonId];
+  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId] ?? NETWORK_LESSON_CONTENT[lessonId] ?? BROWSING_LESSON_CONTENT[lessonId] ?? WALLET_RECOVERY_LESSON_CONTENT[lessonId] ?? TRANSACTION_LESSON_CONTENT[lessonId] ?? NETWORKS_RPC_LESSON_CONTENT[lessonId] ?? TOKEN_TROUBLESHOOTING_LESSON_CONTENT[lessonId] ?? CRYPTO_SCAMS_LESSON_CONTENT[lessonId] ?? INCIDENT_RESPONSE_LESSON_CONTENT[lessonId] ?? ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT[lessonId] ?? FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT[lessonId];
 }
