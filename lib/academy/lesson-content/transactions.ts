@@ -230,144 +230,195 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M25-L02": {
-    "lessonId": "CT-A07-M25-L02",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A wallet address identifies a destination on a particular blockchain or account system. Sending assets to the wrong address, wrong network or wrong asset contract can result in loss or difficult recovery. Learn to verify the complete destination instead of relying on a contact name, QR code or the first and last few characters alone."
-      },
-      {
-        "type": "heading",
-        "text": "Understand address structure"
-      },
-      {
-        "type": "paragraph",
-        "text": "Address formats vary by blockchain. Some use hexadecimal strings, some use human-readable prefixes and some include a checksum to help detect typing errors. A valid-looking address is not necessarily controlled by the person you intend to pay. An address can be syntactically valid and still belong to a scammer."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Address verification principles",
-        "items": [
-          "Confirm the network and address format expected by the receiving wallet.",
-          "Compare the full address using a trusted method; do not rely only on a displayed contact name.",
-          "Use a QR code only when you trust the source and can inspect the resulting address.",
-          "Beware of address-poisoning attacks that place lookalike addresses in transaction history.",
-          "Check whether the destination is an externally owned account or a smart contract when the wallet exposes that detail.",
-          "Never assume that an address used on one network is safe to use on another."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Watch for address poisoning"
-      },
-      {
-        "type": "paragraph",
-        "text": "In an address-poisoning scam, an attacker may send a tiny transaction from an address designed to resemble one you have used before. The attacker hopes you will copy the lookalike address from recent activity and send funds to it. Verify the complete destination from a trusted record or directly with the intended recipient."
-      },
-      {
-        "type": "scenario",
-        "title": "A copied address from transaction history",
-        "setting": "A small business owner in Abuja regularly pays a supplier using a saved wallet address.",
-        "situation": "A tiny incoming transfer appears in the wallet history. The sender address looks similar to the supplier's address, so the owner copies it for the next payment.",
-        "evidence": [
-          "The recent address is not the saved supplier record.",
-          "Only the first and last characters appear familiar.",
-          "A small unsolicited transfer may be intended to create misleading history.",
-          "The supplier has not confirmed any address change."
-        ],
-        "decision": "Should the owner use the address because it appears in recent transactions?",
-        "consequence": "The payment may go to an attacker-controlled address and may be unrecoverable.",
-        "response": "Do not copy an address from an unfamiliar transaction. Compare the full address with the previously verified supplier record and confirm any change through a separate trusted channel."
-      },
-      {
-        "type": "heading",
-        "text": "Verify changes and QR codes"
-      },
-      {
-        "type": "steps",
-        "title": "Address-checking routine",
-        "items": [
-          "Confirm the asset and blockchain network requested by the recipient.",
-          "Retrieve the destination from a trusted, previously verified record or independently confirmed channel.",
-          "Compare the complete address carefully; use checksum validation where supported.",
-          "If a QR code is used, inspect the address populated by the wallet before approving.",
-          "Treat new or changed payment addresses as high risk and confirm changes using a second channel.",
-          "For significant transfers, consider a small test transfer only after verifying the destination and understanding network fees and risks.",
-          "Confirm that the recipient can receive the selected asset on that network."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A familiar-looking address can still be wrong",
-        "body": "Address-poisoning attacks exploit partial visual similarity. Do not copy a destination from unknown recent activity; verify the complete address against a trusted source."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Address validity is not identity verification",
-        "body": "Checksums and format validation can detect certain errors, but they do not establish who controls an address. Identity and beneficiary verification require independent evidence outside the address string itself."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify the full destination and network",
-        "body": "Confirm the complete address, intended recipient, asset and network before signing or sending."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M25-L02-Q01",
-        "prompt": "What does a valid-looking wallet address prove?",
-        "options": [
-          "That it belongs to the intended person",
-          "Only that it may fit an address format; ownership still needs independent verification",
-          "That the transaction will be reversible",
-          "That it supports every blockchain network"
-        ],
-        "correctOption": 1,
-        "explanation": "Address format validation does not prove who controls the address."
-      },
-      {
-        "id": "CT-A07-M25-L02-Q02",
-        "prompt": "What is address poisoning?",
-        "options": [
-          "A wallet software update",
-          "An attacker creates a lookalike address in transaction history to trick users into copying it",
-          "A blockchain consensus upgrade",
-          "A method for increasing transaction speed"
-        ],
-        "correctOption": 1,
-        "explanation": "Address poisoning uses visual similarity and transaction history to misdirect payments."
-      },
-      {
-        "id": "CT-A07-M25-L02-Q03",
-        "prompt": "A supplier sends a new wallet address. What is the safest response?",
-        "options": [
-          "Use it immediately",
-          "Confirm the change through a separate trusted channel and verify the full address",
-          "Copy the first address in recent activity",
-          "Ask an unknown group member to choose"
-        ],
-        "correctOption": 1,
-        "explanation": "Payment destination changes should be independently confirmed."
-      },
-      {
-        "id": "CT-A07-M25-L02-Q04",
-        "prompt": "What must be checked in addition to the address?",
-        "options": [
-          "The blockchain network and asset",
-          "The sender's profile photo only",
-          "The phone wallpaper",
-          "The wallet's theme"
-        ],
-        "correctOption": 0,
-        "explanation": "A correct address on the wrong network or for the wrong asset may not complete the intended payment."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M25-L02",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A wallet address identifies a destination on a blockchain or account system. Sending assets to the wrong address, wrong network or wrong token contract can cause loss or difficult recovery. Learn to verify the complete destination instead of relying on a contact name, QR code or only the first and last few characters."
+    },
+    {
+      "type": "heading",
+      "text": "What a wallet address represents"
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet address is a public identifier that others can use to send assets or interact with an account on a supported network. It is commonly derived from cryptographic key material, although the exact design varies by blockchain. The address is not the private key and should not be treated as a password. Sharing a public receiving address is generally necessary to receive funds, but it can reveal transaction activity associated with that address."
+    },
+    {
+      "type": "paragraph",
+      "text": "A valid-looking address is not proof that it belongs to the person you intend to pay. It may be controlled by an unrelated person, an attacker or a smart contract. Address format checks can detect some errors, but they cannot establish the identity or honesty of the recipient."
+    },
+    {
+      "type": "heading",
+      "text": "Understand address formats and networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Address formats differ between blockchains. Some use hexadecimal strings, some use human-readable prefixes, and some include checksums or network-specific encoding. The same or similar address text may be usable across more than one network in some ecosystems, while other networks use distinct formats. Never assume that an address is suitable for every network or asset."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Details to verify before sending",
+      "items": [
+        "Recipient: confirm that the address belongs to the person, business or service you intend to pay.",
+        "Full address: compare the entire destination against a trusted source, not just a few opening or closing characters.",
+        "Network: select the exact blockchain network supported by both sender and recipient.",
+        "Asset: confirm the native coin or token being sent, including the correct token contract where relevant.",
+        "Address format: check that the destination is valid for the selected network and wallet.",
+        "Memo, tag or destination field: some networks and services require an additional identifier for crediting deposits.",
+        "Purpose: distinguish a normal receiving address from a contract address or an address supplied for a different operation."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Address validity is not identity verification"
+    },
+    {
+      "type": "paragraph",
+      "text": "A checksum or wallet validation feature can help identify certain typing errors. It cannot tell you whether an address belongs to your supplier, exchange account or friend. A scammer can provide a perfectly valid address. Verify the beneficiary through an independent channel, especially when a payment address is new or has changed."
+    },
+    {
+      "type": "heading",
+      "text": "Watch for address poisoning"
+    },
+    {
+      "type": "paragraph",
+      "text": "In an address-poisoning attack, an attacker may send a tiny transaction from an address designed to resemble one you have used before. The attacker hopes you will copy the lookalike address from recent activity and send a larger payment to it. Similarity may involve the first and last characters, while the middle of the address differs. Some attackers also exploit address books, fake payment requests or copied clipboard content."
+    },
+    {
+      "type": "scenario",
+      "title": "A copied address from transaction history",
+      "setting": "A small business owner in Abuja regularly pays a supplier using a saved wallet address.",
+      "situation": "A tiny incoming transfer appears in the wallet history. The sender address looks similar to the supplier's address, so the owner considers copying it for the next payment. The supplier has not announced any change.",
+      "evidence": [
+        "The recent address is not the supplier's previously verified record.",
+        "Only a few characters appear familiar; the complete address has not been compared.",
+        "An unsolicited small transfer may be designed to create misleading transaction history.",
+        "The supplier has not confirmed a new payment destination."
+      ],
+      "decision": "Should the owner use the address because it appears in recent transactions?",
+      "consequence": "The payment may go to an attacker-controlled address and may be unrecoverable.",
+      "response": "Do not copy an address from an unfamiliar transaction. Retrieve the supplier's destination from a trusted record, compare the complete address and confirm any change through a separate trusted channel before sending."
+    },
+    {
+      "type": "heading",
+      "text": "Clipboard substitution and copied addresses"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some malware monitors copied text and replaces a cryptocurrency address in the clipboard with an attacker-controlled address. This can happen after a user copies a legitimate destination from a message, document or address book. Before approving a transfer, inspect the address shown in the wallet and compare it with the independently verified destination. Do not assume that the clipboard still contains what you copied."
+    },
+    {
+      "type": "heading",
+      "text": "QR codes do not remove the need to verify"
+    },
+    {
+      "type": "paragraph",
+      "text": "A QR code can encode a wallet address or a payment request, but scanning it does not prove who created it. A malicious sticker, altered invoice or fake website may display a QR code that directs funds to the wrong destination. After scanning, inspect the address, network, asset and amount shown in your wallet. Treat unexpected payment details as a reason to stop."
+    },
+    {
+      "type": "heading",
+      "text": "Verify address changes safely"
+    },
+    {
+      "type": "steps",
+      "title": "A practical address-checking routine",
+      "items": [
+        "Confirm the asset and blockchain network requested by the recipient.",
+        "Retrieve the destination from a trusted, previously verified record or an independently confirmed channel.",
+        "Compare the complete address carefully; use checksum validation where the wallet supports it.",
+        "If you copy and paste, inspect the final address displayed by the wallet before approving.",
+        "If a QR code is used, inspect the address and payment details populated by the wallet.",
+        "Treat new or changed payment addresses as high risk and confirm changes using a second channel, such as a known phone number or established contact method.",
+        "Confirm that the recipient can receive the selected asset on that network and whether a memo or tag is required.",
+        "For a significant transfer, consider a small test transfer only after verifying the destination and understanding the fees, timing and risks. A test transfer does not replace full verification."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What to do if you suspect an address error"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have not signed or sent the transaction, stop and correct the destination before proceeding. If the transaction has already been broadcast, check its status and preserve the transaction hash and relevant records. Contact the receiving platform or service through its official channel if applicable. Blockchain transfers are often difficult or impossible to reverse, and anyone promising guaranteed recovery in exchange for a fee or your recovery phrase may be running a second scam."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "A familiar-looking address can still be wrong",
+      "body": "Address-poisoning and clipboard attacks exploit rushed visual checks. Do not copy a destination from unknown recent activity; verify the complete address against a trusted source."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Address validation and beneficiary verification are different controls",
+      "body": "Format and checksum validation can detect certain malformed addresses or transcription errors. They do not establish who controls an address. Beneficiary verification requires independent evidence, while network and asset checks ensure the destination is compatible with the intended transfer."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Verify the full destination and network",
+      "body": "Confirm the intended recipient, complete address, network, asset and any required memo or tag before signing or sending."
+    },
+    {
+      "type": "practical-action",
+      "title": "Practise an address verification without sending funds",
+      "text": "Open a trusted wallet's receive screen or a reputable public blockchain explorer and inspect a public example address. Identify its network and format, then practise comparing the full address with a separate trusted record. Do not send funds, connect a wallet to an unfamiliar site or reveal a private key or recovery phrase."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M25-L02-Q01",
+      "prompt": "What does a valid-looking wallet address establish?",
+      "options": [
+        "That it belongs to the intended recipient",
+        "That it may fit an address format, but ownership still needs independent verification",
+        "That transfers to it can always be reversed",
+        "That it supports every blockchain network"
+      ],
+      "correctOption": 1,
+      "explanation": "Address format validation does not identify who controls the address or prove that it belongs to the intended beneficiary."
+    },
+    {
+      "id": "CT-A07-M25-L02-Q02",
+      "prompt": "What is the central trick in an address-poisoning attack?",
+      "options": [
+        "Changing the blockchain's consensus rules",
+        "Placing a lookalike address in transaction history to tempt a user to copy it",
+        "Increasing the recipient's wallet balance",
+        "Encrypting a user's recovery phrase"
+      ],
+      "correctOption": 1,
+      "explanation": "The attacker creates a visually similar address and relies on the user copying it from recent activity without checking the complete destination."
+    },
+    {
+      "id": "CT-A07-M25-L02-Q03",
+      "prompt": "A supplier sends a new wallet address for an invoice. What is the safest response?",
+      "options": [
+        "Use it immediately because it came with the invoice",
+        "Confirm the change through a separate trusted channel and verify the full address",
+        "Copy the first similar address in recent activity",
+        "Ask an unknown group member to select the correct address"
+      ],
+      "correctOption": 1,
+      "explanation": "A payment destination change should be independently confirmed, and the complete address should be checked before a transfer is authorised."
+    },
+    {
+      "id": "CT-A07-M25-L02-Q04",
+      "prompt": "After scanning a QR code for a cryptocurrency payment, what should you inspect before approving?",
+      "options": [
+        "Only the QR code's colour and design",
+        "The address, network, asset and payment details displayed by the wallet",
+        "Only the name of the website that displayed it",
+        "The number of people who shared the QR code"
+      ],
+      "correctOption": 1,
+      "explanation": "A QR code can encode an attacker-controlled destination, so inspect the actual payment details populated in the wallet before signing."
+    }
+  ]
+},
   "CT-A07-M25-L03": {
     "lessonId": "CT-A07-M25-L03",
     "version": "1.0",
