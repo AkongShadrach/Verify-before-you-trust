@@ -171,7 +171,7 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Identify your wallet's custody and recovery model",
-      "text": "Using the wallet's official documentation—not a link from a message—identify whether your wallet is custodial or self-custody, who controls the keys and what the official recovery process requires. Do not reveal, photograph, copy or enter your recovery phrase during this exercise. If you do not use a wallet, compare the documented models of two reputable wallet services without creating or funding an account."
+      "items": ["Using the wallet's official documentation—not a link from a message—identify whether your wallet is custodial or self-custody, who controls the keys and what the official recovery process requires. Do not reveal, photograph, copy or enter your recovery phrase during this exercise. If you do not use a wallet, compare the documented models of two reputable wallet services without creating or funding an account."]
     }
   ],
   "knowledgeCheck": [
@@ -384,7 +384,7 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Review your recovery-phrase safety plan",
-      "text": "Without opening or revealing your recovery phrase, review the official documentation for your wallet. Identify where its recovery process is explained, whether it supports an optional passphrase, and what offline backup method you can maintain safely. Check that you have not stored the phrase in screenshots, chat messages, email or ordinary cloud notes. Do not test recovery by entering the phrase into an unfamiliar website or sharing it with another person."
+      "items": ["Without opening or revealing your recovery phrase, review the official documentation for your wallet. Identify where its recovery process is explained, whether it supports an optional passphrase, and what offline backup method you can maintain safely. Check that you have not stored the phrase in screenshots, chat messages, email or ordinary cloud notes. Do not test recovery by entering the phrase into an unfamiliar website or sharing it with another person."]
     }
   ],
   "knowledgeCheck": [
@@ -601,7 +601,7 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Practise identifying a recovery-phrase theft attempt",
-      "text": "Review a suspicious wallet-support or migration message without clicking its links. Identify the sender, domain, requested action, urgency tactic and any request for secret information. Decide how you would verify the announcement through an independently reached official channel. Do not enter, copy or share any real recovery phrase during this exercise."
+      "items": ["Review a suspicious wallet-support or migration message without clicking its links. Identify the sender, domain, requested action, urgency tactic and any request for secret information. Decide how you would verify the announcement through an independently reached official channel. Do not enter, copy or share any real recovery phrase during this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -802,7 +802,7 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Audit your recovery storage without revealing the phrase",
-      "text": "Review where your wallet recovery backup is kept, who can physically access it and what could damage or destroy it. Check whether any copy exists in screenshots, cloud notes, email or chat. Read the wallet's official recovery guidance and write down a non-secret plan for how you would locate and restore the backup. Do not photograph, copy, type or share the recovery phrase during this exercise."
+      "items": ["Review where your wallet recovery backup is kept, who can physically access it and what could damage or destroy it. Check whether any copy exists in screenshots, cloud notes, email or chat. Read the wallet's official recovery guidance and write down a non-secret plan for how you would locate and restore the backup. Do not photograph, copy, type or share the recovery phrase during this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -1010,7 +1010,7 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Create a safe wallet-support routine",
-      "text": "Identify the official support route for your wallet using a source you reach independently. Write down the non-secret details you could safely prepare for a support request, such as the app version, device type and—only when necessary—a public transaction hash. Record the secrets you must never disclose. Do not contact an unverified support account or share real wallet credentials during this exercise."
+      "items": ["Identify the official support route for your wallet using a source you reach independently. Write down the non-secret details you could safely prepare for a support request, such as the app version, device type and—only when necessary—a public transaction hash. Record the secrets you must never disclose. Do not contact an unverified support account or share real wallet credentials during this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -1203,7 +1203,7 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Prepare a recovery-phrase exposure response plan",
-      "text": "Write a short incident checklist that identifies the trusted device you would use, the official wallet recovery documentation, how you would create a new wallet, how you would verify a receiving address and where you would report suspicious activity. List the evidence you would preserve without including secrets. Do not disclose or enter any real recovery phrase as part of this exercise."
+      "items": ["Write a short incident checklist that identifies the trusted device you would use, the official wallet recovery documentation, how you would create a new wallet, how you would verify a receiving address and where you would report suspicious activity. List the evidence you would preserve without including secrets. Do not disclose or enter any real recovery phrase as part of this exercise."]
     }
   ],
   "knowledgeCheck": [
