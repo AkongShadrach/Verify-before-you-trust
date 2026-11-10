@@ -49,7 +49,7 @@ export default function AcademyModuleOverviewPage() {
             <span className="ct-eyebrow">{path?.title.toUpperCase()} · MODULE {module.number}</span>
             <h1>{module.title}</h1>
             <p>{module.description}</p>
-            <div className="ct-academy-lesson-tags"><span>6 required lessons</span><span>{recoveredCount} lesson titles confirmed</span></div>
+            <div className="ct-academy-lesson-tags"><span>6 required lessons</span><span>{recoveredCount} of 6 lesson titles available</span></div>
           </section>
 
           <section className="ct-academy-module-overview-card">
@@ -62,11 +62,11 @@ export default function AcademyModuleOverviewPage() {
                 <div className={lesson.title ? "ct-academy-lesson-row" : "ct-academy-lesson-row is-pending"} key={lesson.id}>
                   <span className="ct-academy-lesson-sequence">{String(lesson.sequence).padStart(2, "0")}</span>
                   <div className="ct-academy-lesson-row-copy">
-                    <strong>{lesson.title ?? "Previously agreed lesson title — recovery required"}</strong>
-                    <small>{lesson.title ? `Lesson ID: ${lesson.id} · ${lesson.contentStatus.toUpperCase()}` : `Reserved lesson ID: ${lesson.id} · Original title must be recovered without substitution`}</small>
+                    <strong>{lesson.title ?? "Lesson title coming soon"}</strong>
+                    <small>{`Lesson ID: ${lesson.id}`}</small>
                     {lesson.title ? <span className="ct-academy-individual-status">{completedLessonIds.has(lesson.id) ? "Completed" : startedLessonIds.has(lesson.id) ? "In progress" : "Not started"}</span> : null}
                   </div>
-                  {lesson.title ? <Link href={`/pi/dashboard/academy/module/${module.slug}/lessons/${lesson.id}`} className="ct-academy-lesson-open">Open lesson <ChevronRight size={16}/></Link> : <span className="ct-academy-lesson-pending">Pending recovery</span>}
+                  {lesson.title ? <Link href={`/pi/dashboard/academy/module/${module.slug}/lessons/${lesson.id}`} className="ct-academy-lesson-open">Open lesson <ChevronRight size={16}/></Link> : <span className="ct-academy-lesson-pending">Coming soon</span>}
                 </div>
               ))}
             </div>
