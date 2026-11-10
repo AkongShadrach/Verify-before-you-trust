@@ -644,142 +644,187 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M18-L05": {
+  "CT-A06-M18-L05":   {
     "lessonId": "CT-A06-M18-L05",
     "version": "1.0",
-    "estimatedMinutes": 12,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Devices are often compromised through ordinary-looking actions: installing an untrusted file, reusing a password, approving a remote-access request or leaving a device unlocked. Understanding these routes helps you recognise where a security decision can create unnecessary exposure."
+        "text": "A device can be compromised through a chain of small decisions or technical weaknesses. An attacker may exploit an untrusted download, trick someone into revealing a password, abuse excessive app permissions, take advantage of an unpatched vulnerability or gain physical access to an unlocked phone. Learning these attack paths helps you interrupt them before valuable information or accounts are exposed."
       },
       {
         "type": "heading",
-        "text": "Common compromise routes"
+        "text": "Understand the attack path"
       },
       {
-        "type": "bullet-list",
-        "title": "Pay attention to these routes",
+        "type": "paragraph",
+        "text": "A compromise is not always a single dramatic event. It may begin with a message, a download or a reused password. The attacker then tries to gain an initial foothold, increase access, collect information, move into other accounts or maintain access. Not every incident follows the same sequence, but thinking in stages helps identify where to stop it."
+      },
+      {
+        "type": "steps",
+        "title": "A simplified compromise sequence",
         "items": [
-          "Untrusted downloads: modified apps, cracked software and unofficial APK files.",
-          "Phishing: fake sign-in pages or attachments that capture credentials or deliver malware.",
-          "Excessive permissions: apps granted access to accessibility, notifications, files or other sensitive capabilities without a clear need.",
-          "Physical access: an unattended, unlocked or shared device.",
-          "Unpatched software: known weaknesses that remain uncorrected.",
-          "Remote access abuse: a caller persuades a user to install a remote-control tool or share a session code.",
-          "Account compromise: stolen credentials or session tokens let an attacker access cloud services from another device."
+          "Contact or opportunity: an attacker sends a message, advertises a fake service, exposes a malicious file or searches for a vulnerable system.",
+          "Initial access: a person opens a malicious attachment, installs an unsafe app, enters credentials on a fake page or an attacker exploits a software weakness.",
+          "Expanded access: the attacker abuses permissions, stolen sessions, weak authentication or access to other connected accounts.",
+          "Impact: information may be copied, files disrupted, money stolen, accounts misused or the device enrolled in further malicious activity.",
+          "Persistence or repeat access: stolen credentials, recovery methods or remaining sessions may allow the attacker to return even after one suspicious app is removed."
         ]
       },
       {
         "type": "heading",
-        "text": "A device can be affected without obvious warning"
+        "text": "Common ways devices become compromised"
       },
       {
-        "type": "paragraph",
-        "text": "Some attacks are noisy, while others are designed to avoid attracting attention. The absence of pop-ups or visible damage does not prove that a device is safe. At the same time, an unfamiliar notification does not prove that an attacker has control. Use account alerts, application history, device settings and trusted security tools to investigate."
-      },
-      {
-        "type": "scenario",
-        "title": "A caller asks for remote access to fix a bank problem",
-        "setting": "A person receives a call from someone claiming to be a bank support officer.",
-        "situation": "The caller says a transfer is pending and instructs the person to install a remote-support application and read out the connection code.",
-        "evidence": [
-          "The call was unexpected.",
-          "The caller is asking for remote control of the device.",
-          "The caller wants access while banking applications may be available.",
-          "The bank's identity has not been independently verified."
-        ],
-        "decision": "Should the person install the tool and share the access code?",
-        "consequence": "Remote control may allow another person to view the screen, interact with applications or guide the user into approving a transaction.",
-        "response": "End the call. Contact the bank using the number on the card or official website reached independently. If remote access was already granted, disconnect the session and secure affected accounts from a trusted device."
+        "type": "bullet-list",
+        "title": "Recognise the route and the protective action",
+        "items": [
+          "Untrusted downloads: modified apps, cracked software and unofficial APK files can contain hidden code. Verify the publisher and source; do not disable protections to force an installation.",
+          "Phishing and fake sign-in pages: links can lead to pages that collect passwords or authentication codes. Reach important services through a known app or independently typed address.",
+          "Excessive permissions: an app may request access to contacts, SMS, accessibility, notifications, microphone or files without a clear need. Deny unnecessary access and review permissions regularly.",
+          "Unpatched software: outdated operating systems, browsers and apps may contain known weaknesses. Install updates through official settings and replace software that is no longer supported.",
+          "Weak or reused passwords: a password exposed in one service may be tried elsewhere. Use unique passwords and multi-factor authentication, especially for email and financial accounts.",
+          "Remote-access manipulation: an unsolicited caller may persuade a user to install a remote-control tool or reveal a session code. Never grant access based on an unexpected call.",
+          "Physical access: an unlocked or unattended device can expose messages, files, payment apps and account sessions. Use a strong screen lock and avoid sharing unlock credentials.",
+          "Insecure backups and synchronisation: cloud accounts or shared computers may expose copies of files even when the phone itself is protected. Secure the account and review who can access shared data.",
+          "Unsafe accessories and removable media: unknown storage devices or accessories may introduce risk or expose data. Use trusted equipment and avoid connecting unknown media to important devices."
+        ]
       },
       {
         "type": "heading",
-        "text": "Reduce the opportunities for compromise"
+        "text": "How attackers combine techniques"
+      },
+      {
+        "type": "paragraph",
+        "text": "Several routes can be combined. A fake delivery message may lead to a counterfeit website; the page may collect a password; the attacker may then attempt to sign in to the victim's email and reset other accounts. In another case, a fake support caller may use information from a phishing message to sound convincing before requesting remote access. A familiar logo, accurate personal detail or convincing caller ID does not prove the request is genuine."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake support call follows a suspicious banking message",
+        "setting": "A small-business owner in Port Harcourt receives an SMS claiming that a bank transfer has been placed on hold.",
+        "situation": "A caller soon claims to be from the bank's fraud team. The caller knows the approximate transfer amount, asks the owner to install a remote-support app and requests the connection code to 'reverse the block'.",
+        "evidence": [
+          "The SMS link was not independently verified.",
+          "The caller contacted the owner unexpectedly.",
+          "The caller requests remote control while banking services are accessible.",
+          "Knowing a transaction amount does not authenticate the caller.",
+          "The bank's identity and the alleged hold have not been confirmed through an official channel."
+        ],
+        "decision": "Should the owner install the tool and share the code to release the transfer?",
+        "consequence": "Remote access could expose screens and notifications or enable the caller to guide the owner into approving actions. The SMS and call may be parts of one coordinated social-engineering attempt.",
+        "response": "End the call and do not share a code. Contact the bank using the number on the card or an official channel reached independently. If remote access was already granted, end the session, disconnect the device if active misuse is suspected, contact the bank promptly and secure accounts from a separate trusted device."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise when a device or account may be at risk"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Signals that deserve investigation",
+        "items": [
+          "An unfamiliar app, extension or device profile appears after a download or support interaction.",
+          "A login alert, password-reset message or new session appears that you cannot explain.",
+          "An app requests privileges that do not match its purpose.",
+          "Security settings or recovery details change without your action.",
+          "A remote-access session is active unexpectedly or an unknown person has seen your screen.",
+          "A trusted security tool reports a specific threat or unusual activity."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "No single symptom proves that a device has been compromised. Battery drain, heat, slow performance and high data use can have ordinary explanations. Compare the timing of symptoms with recent downloads, messages, account alerts and settings changes. Use trusted checks and seek qualified help when evidence is unclear."
+      },
+      {
+        "type": "heading",
+        "text": "Interrupt the attack at the right point"
       },
       {
         "type": "steps",
-        "title": "Practical safeguards",
+        "title": "Protect yourself before and after a suspicious event",
         "items": [
-          "Install software only from sources you can verify.",
-          "Do not grant accessibility or device-administrator access to unfamiliar applications.",
-          "Never share remote-access codes with unsolicited callers.",
-          "Use unique passwords and strong authentication for important accounts.",
-          "Keep the operating system, browser and applications supported and updated.",
-          "Lock the device before handing it to another person.",
-          "Review account sessions and connected devices when you notice suspicious activity."
+          "Pause before opening an unexpected attachment, installing a file, granting a permission or approving a sign-in prompt.",
+          "Verify the sender, organisation and purpose through a contact route you locate independently.",
+          "Use official app stores and publisher links; keep the operating system, browser and apps updated.",
+          "Use unique passwords, multi-factor authentication and a strong device lock. Protect the email account used to recover other accounts.",
+          "Review app permissions, active account sessions and connected devices when something unexpected occurs.",
+          "If compromise is suspected, stop entering sensitive information and disconnect network access when active harm is occurring and it is safe to do so.",
+          "Use a separate trusted device to change exposed passwords, revoke unfamiliar sessions and contact banks or service providers.",
+          "Preserve relevant evidence and seek technical support before irreversible steps such as a factory reset, especially where fraud or workplace data is involved."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not trust urgent installation prompts",
-        "body": "An unexpected alert may be designed to make you install an untrusted application. Verify the warning through the device's official security settings or a trusted support channel."
+        "title": "A security code is not a support code",
+        "body": "One-time passwords, authenticator approvals, recovery codes and remote-access session codes can enable access or authorise actions. Do not disclose them to unsolicited callers or enter them into pages reached through suspicious links."
       },
       {
         "type": "professional-insight",
-        "title": "Think in attack paths",
-        "body": "A compromise often involves a chain: an attacker establishes contact, gains trust, obtains an initial action or access, then attempts to reach valuable accounts or data. Breaking any link—independent verification, permission denial, session revocation or account protection—can limit the impact."
+        "title": "Defence in depth breaks attack chains",
+        "body": "No single control prevents every compromise. Independent verification, least-privilege permissions, timely patching, unique credentials, strong authentication, backups and session monitoring provide overlapping protections. If one control fails, another may limit the attacker's progress."
+      },
+      {
+        "type": "practical-action",
+        "title": "Map your own device's exposure",
+        "body": "Choose one important device. Review its installed apps and permissions, confirm its operating system is supported and updated, check the security of the email account linked to it, and identify the official support contact for your bank or device maker. Remove unnecessary apps and write down one safe action you would take if you received an unexpected remote-access request."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "The first unsafe action is often preventable",
-        "body": "Pause before installing, approving, sharing a code or granting access. Verify the person and the request through a separate trusted channel."
+        "title": "Break the chain before access becomes impact",
+        "body": "Do not let urgency replace verification. Check the source, limit access, protect credentials and respond to suspicious activity through trusted channels."
       }
-    
-
-],
+    ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M18-L05-Q01",
-        "prompt": "Which request is a strong warning sign of remote-access abuse?",
+        "prompt": "Which sequence best describes a common social-engineering compromise?",
         "options": [
-          "A known colleague asks you to call back",
-          "An unsolicited caller asks you to install remote-control software and share a code",
-          "Your phone displays a normal system update",
-          "A trusted app requests an expected update"
+          "A verified update, a normal restart and a secure backup",
+          "A deceptive message, an unsafe action, access to information and possible account misuse",
+          "A strong password, a screen lock and a security review",
+          "A device warranty check followed by a software update"
         ],
         "correctOption": 1,
-        "explanation": "An unsolicited caller seeking remote control can gain access to sensitive screens and actions. Verify independently."
+        "explanation": "Attackers often use a deceptive contact to persuade someone to take an unsafe action, then try to use the resulting access or information."
       },
       {
         "id": "CT-A06-M18-L05-Q02",
-        "prompt": "Can a device be compromised without obvious pop-ups?",
+        "prompt": "An unsolicited caller asks you to install remote-control software and read out its connection code. What should you do?",
         "options": [
-          "No, malware always announces itself",
-          "Yes, some attacks are designed to be quiet",
-          "Only when the screen is broken",
-          "Only on public Wi-Fi"
+          "Share the code because the caller knows your bank name",
+          "Install it but keep the screen brightness low",
+          "Refuse, end the call and verify the claim with the organisation independently",
+          "Send the code to a friend for approval"
         ],
-        "correctOption": 1,
-        "explanation": "Some malicious activity is deliberately quiet. Use reliable evidence and account alerts rather than relying on visible symptoms alone."
+        "correctOption": 2,
+        "explanation": "Remote access can expose information and allow interaction with the device. An unexpected caller must not be trusted with control."
       },
       {
         "id": "CT-A06-M18-L05-Q03",
-        "prompt": "What is a good way to interrupt a social-engineering attack path?",
+        "prompt": "Why is reusing a password across several accounts dangerous?",
         "options": [
-          "Share the code quickly",
-          "Verify the request through a separate trusted channel",
-          "Install the suggested app",
-          "Disable all account alerts"
+          "A password exposed in one service may be tried against other accounts",
+          "It makes the device battery drain faster",
+          "It prevents software updates",
+          "It automatically disables screen locks"
         ],
-        "correctOption": 1,
-        "explanation": "Independent verification breaks the attacker's attempt to control the conversation and decision."
-      }
-    ,
+        "correctOption": 0,
+        "explanation": "Credential reuse allows attackers to try exposed passwords on other services. Unique passwords reduce this chain of risk."
+      },
       {
         "id": "CT-A06-M18-L05-Q04",
-        "prompt": "What is a safer response to a message urging you to install an unknown security app?",
+        "prompt": "You suspect a device and an online account may both be compromised. What is a sound response?",
         "options": [
-          "Install it immediately",
-          "Verify the claim independently and use trusted app sources",
-          "Disable device protection first",
-          "Share your unlock code with the sender"
+          "Only uninstall the last app and assume everything is safe",
+          "Use a separate trusted device to secure the account, revoke unfamiliar sessions and seek device support",
+          "Share your recovery codes with the caller",
+          "Immediately delete all evidence"
         ],
         "correctOption": 1,
-        "explanation": "Attackers may use fake alerts to persuade people to install malicious applications."
+        "explanation": "Device cleanup does not automatically secure online accounts. Protect credentials and sessions separately, while preserving useful evidence."
       }
     ]
   },
