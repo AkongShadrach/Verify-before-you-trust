@@ -97,3 +97,44 @@
 .ct-lesson-practical h3 {
   color: #f7fafc !important;
 }
+
+
+/* Lesson completion and forward navigation stay aligned on one row. */
+.ct-lesson-completion-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.ct-lesson-next-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid rgba(83,198,189,.48);
+  border-radius: 9px;
+  background: linear-gradient(135deg,rgba(83,198,189,.2),rgba(69,196,230,.12));
+  color: #a9eee3;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 850;
+  text-decoration: none;
+  transition: background .2s ease,border-color .2s ease,opacity .2s ease;
+}
+.ct-lesson-next-button:hover:not(.is-locked) {
+  border-color: #69d2c7;
+  background: rgba(83,198,189,.24);
+}
+.ct-lesson-next-button.is-locked {
+  opacity: .42;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+@media(max-width:480px) {
+  .ct-lesson-completion-actions { align-items: stretch; }
+  .ct-lesson-complete-button,.ct-lesson-next-button { flex: 1 1 100%; }
+}
