@@ -1043,7 +1043,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     }
   ]
 },
-  {
+  "CT-A06-M22-L05": {
   "lessonId": "CT-A06-M22-L05",
   "version": "1.0",
   "estimatedMinutes": 22,
