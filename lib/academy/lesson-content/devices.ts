@@ -142,6 +142,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "title": "Do not use one code for every purpose",
         "body": "Reusing your device passcode as a bank PIN or account password increases the impact if someone observes or obtains it. Keep device unlock credentials separate from financial and online account credentials."
       },
+      {
       "type": "scenario",
         "title": "A phone is borrowed during a busy day",
         "setting": "A small business owner in Ugep gives a colleague a phone briefly to make a call while banking and messaging applications remain signed in.",
@@ -338,6 +339,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "type": "paragraph",
         "text": "Enable automatic updates where appropriate and where the device is supported. Review update notifications rather than dismissing them indefinitely. For critical devices, schedule regular checks and make sure that applications which handle money, identity or work data are also kept current. If you manage several devices, maintain a simple inventory showing each device, its software version, support status and last update date."
       },
+      {
       "type": "scenario",
         "title": "A fake urgent Android update",
         "setting": "A learner receives an SMS saying their phone will lose access to mobile banking unless they install a security patch from a shortened link.",
