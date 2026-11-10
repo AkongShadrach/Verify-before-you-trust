@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import { getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
+import { ACADEMY_MODULES, getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
 import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
 import "../../../../academy-v2.css";
 
@@ -49,7 +49,7 @@ export default function AcademyLessonPage() {
   }
 
   const { module, lesson } = record;
-  const lessonContent = getAcademyLessonContent(lesson.id);
+  const lessonContent = getAcademyLessonContent(lesson.id);\n  const orderedLessons = ACADEMY_MODULES.flatMap((academyModule) => academyModule.lessons.map((academyLesson) => ({ module: academyModule, lesson: academyLesson })));\n  const currentLessonIndex = orderedLessons.findIndex((item) => item.lesson.id === lesson.id);\n  const nextLesson = currentLessonIndex >= 0 ? orderedLessons[currentLessonIndex + 1] : undefined;\n  const nextLessonHref = nextLesson?.lesson.title ? `/pi/dashboard/academy/module/${nextLesson.module.slug}/lessons/${nextLesson.lesson.id}` : undefined;
 
   return (
     <main className="ct-dashboard-app ct-academy-app">
@@ -65,7 +65,7 @@ export default function AcademyLessonPage() {
             <div className="ct-academy-lesson-tags"><span>{lesson.id}</span><span>{lessonContent?.estimatedMinutes ?? 10} minute lesson</span><span>{progressLoading ? "Checking progress…" : completed ? "Completed" : "In progress"}</span></div>
           </section>
           {lessonContent
-            ? <LessonContentRenderer content={lessonContent} lessonId={lesson.id} completed={completed} onCompleted={() => setCompleted(true)} />
+            ? <LessonContentRenderer content={lessonContent} lessonId={lesson.id} completed={completed} onCompleted={() => setCompleted(true)} nextLessonHref={nextLessonHref} nextLessonLabel={nextLesson ? "Next lesson" : "Back to Academy"} />
             : <article className="ct-academy-module-overview-card ct-academy-content-production">
                 <span className="ct-eyebrow">LESSON CONTENT PRODUCTION</span>
                 <h2>This lesson is registered in the Academy curriculum.</h2>
