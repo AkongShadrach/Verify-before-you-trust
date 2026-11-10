@@ -612,145 +612,209 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M25-L04": {
-    "lessonId": "CT-A07-M25-L04",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Blockchain verification means checking transaction data against the correct network rather than relying on a sender's screenshot or a wallet notification. A blockchain explorer can help you inspect a transaction, but you must select the correct network and use a trustworthy explorer for that network."
-      },
-      {
-        "type": "heading",
-        "text": "Understand blockchain explorers"
-      },
-      {
-        "type": "paragraph",
-        "text": "A blockchain explorer is a search and display service that reads blockchain data and presents blocks, transactions, addresses, token transfers and other network information. Explorers are interfaces to network data; they are not the blockchain itself, and a third-party explorer can have outages, indexing delays or display errors."
-      },
-      {
-        "type": "bullet-list",
-        "title": "What to inspect",
-        "items": [
-          "Network name: confirm that the explorer corresponds to the chain used by the sender.",
-          "Transaction hash: locate the exact transaction rather than a similar-looking record.",
-          "Status: distinguish pending, included, confirmed, failed or other network-specific states.",
-          "From and to: compare the sender and recipient addresses with the intended transfer.",
-          "Asset and amount: confirm the token identity and quantity recorded.",
-          "Block and time: inspect inclusion details and confirmation or finality indicators where available.",
-          "Application receipt: confirm the receiving wallet or service credited the expected amount."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Understand confirmations and finality"
-      },
-      {
-        "type": "paragraph",
-        "text": "Networks differ in how they produce blocks, confirmations and finality. On some networks, additional blocks reduce the likelihood of a transaction being reorganised; others use different finality mechanisms. There is no universal confirmation count that is safe for every network or every transaction value. Exchanges and services may apply their own deposit thresholds."
-      },
-      {
-        "type": "scenario",
-        "title": "A deposit is visible but not credited",
-        "setting": "A user in Ugep sends a digital asset to an exchange deposit address.",
-        "situation": "A block explorer shows the transaction included, but the exchange account still displays a pending deposit.",
-        "evidence": [
-          "The transaction is visible on the correct network.",
-          "The exchange may require additional confirmations or indexing time.",
-          "The exchange may support a different network or asset contract than the one used.",
-          "The receiving platform's deposit rules determine when it credits the account."
-        ],
-        "decision": "Should the user submit another transfer immediately?",
-        "consequence": "A duplicate payment may be sent unnecessarily, or the second transfer may repeat the same network mismatch.",
-        "response": "Do not send again until the first transfer is understood. Check the exchange's official deposit instructions, network support and confirmation requirements; provide the transaction hash through its genuine support process if the expected processing time has passed."
-      },
-      {
-        "type": "heading",
-        "text": "Verify using a trusted explorer"
-      },
-      {
-        "type": "steps",
-        "title": "Independent transaction verification",
-        "items": [
-          "Identify the network from the wallet or original payment instruction.",
-          "Reach an explorer through the network's official documentation or another independently trusted source.",
-          "Search the exact transaction hash; do not rely on a screenshot of the result.",
-          "Check the status, recipient address, asset identity and amount.",
-          "Review block inclusion and network-specific confirmation or finality information.",
-          "Compare the explorer result with the recipient wallet or service's deposit requirements.",
-          "If the result is unclear, wait or contact the provider through its official support route instead of repeating the payment."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A transaction appearing in an explorer does not always mean a recipient has credited it",
-        "body": "It may be pending, included but awaiting confirmations, sent to the wrong address or network, or not supported by the receiving service. Verify the full context."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Explorer data needs network context",
-        "body": "Analysts verify the chain, transaction hash, receipt status, event logs, token contract and block finality model. They also account for explorer indexing delays and distinguish network-level success from an exchange's internal crediting process."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Use the correct network explorer and check the full record",
-        "body": "Verify the exact transaction, recipient, asset, amount and network-specific status. Then confirm receipt with the destination service."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M25-L04-Q01",
-        "prompt": "What is a blockchain explorer?",
-        "options": [
-          "A service that displays and searches blockchain data",
-          "A wallet recovery phrase",
-          "A bank payment guarantee",
-          "A tool that reverses transactions"
-        ],
-        "correctOption": 0,
-        "explanation": "Explorers provide an interface for inspecting blockchain records."
-      },
-      {
-        "id": "CT-A07-M25-L04-Q02",
-        "prompt": "Why is there no universal safe confirmation count?",
-        "options": [
-          "Networks use different confirmation and finality mechanisms",
-          "All networks have identical block times",
-          "Confirmations are only visual effects",
-          "A wallet chooses the recipient"
-        ],
-        "correctOption": 0,
-        "explanation": "Finality and confirmation requirements vary by network and service."
-      },
-      {
-        "id": "CT-A07-M25-L04-Q03",
-        "prompt": "A transaction is visible on an explorer but an exchange has not credited it. What should you do?",
-        "options": [
-          "Send the same amount again immediately",
-          "Check the exchange's official network and confirmation requirements before acting",
-          "Assume the exchange stole it",
-          "Share your recovery phrase with support"
-        ],
-        "correctOption": 1,
-        "explanation": "The exchange may require confirmations or additional indexing; understand the first transfer before repeating it."
-      },
-      {
-        "id": "CT-A07-M25-L04-Q04",
-        "prompt": "Which details should be checked in an explorer?",
-        "options": [
-          "Exact hash, network, recipient, asset, amount and status",
-          "Only the sender's display name",
-          "Only the transaction's colour",
-          "Only the current token price"
-        ],
-        "correctOption": 0,
-        "explanation": "The transaction record must match the intended payment across all relevant fields."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M25-L04",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Blockchain verification means checking transaction data against the correct network rather than relying on a sender's screenshot, wallet notification or verbal claim. A blockchain explorer can help you inspect a transaction, but you must select the correct network, identify the exact transaction and understand what its status actually means."
+    },
+    {
+      "type": "heading",
+      "text": "Understand how blockchain records are verified"
+    },
+    {
+      "type": "paragraph",
+      "text": "A blockchain is a distributed ledger maintained according to a network's consensus rules. Nodes or validators check transactions against protocol requirements, and accepted transactions are included in the network's records. Depending on the blockchain, transactions may be grouped into blocks or another data structure. The network's consensus mechanism determines how participants agree on the valid history."
+    },
+    {
+      "type": "paragraph",
+      "text": "A blockchain explorer is a search and display service that reads blockchain data and presents blocks, transactions, addresses, token transfers and other network information. Explorers are interfaces to network data; they are not the blockchain itself. A third-party explorer can experience outages, indexing delays, incomplete token labels or display errors. For important checks, use a reputable explorer reached through the network's official documentation or another independently trusted source."
+    },
+    {
+      "type": "heading",
+      "text": "Understand the transaction hash"
+    },
+    {
+      "type": "paragraph",
+      "text": "A transaction hash, sometimes called a transaction ID, is an identifier derived from the transaction data using the network's hashing method. It allows a user or analyst to locate a transaction record on the relevant network. A hash is not a password, proof of the recipient's identity or a guarantee that the transaction succeeded. A hash from one network may not identify the same transaction on another network."
+    },
+    {
+      "type": "paragraph",
+      "text": "Treat a transaction hash as public transaction information. Sharing it may reveal addresses, amounts and activity associated with the transaction. It is generally not equivalent to sharing a private key or recovery phrase, but consider privacy before posting it publicly."
+    },
+    {
+      "type": "heading",
+      "text": "What to inspect in an explorer"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Transaction verification fields",
+      "items": [
+        "Network: confirm that the explorer corresponds to the exact chain used by the sender.",
+        "Transaction hash: search for the exact identifier rather than a similar-looking record.",
+        "Status: distinguish pending, included, confirmed, failed or other network-specific states.",
+        "From and to: compare sender and recipient addresses with the intended transfer.",
+        "Asset identity: confirm the native asset or token contract, not just a ticker symbol.",
+        "Amount: compare the recorded quantity and token units with the agreed payment.",
+        "Fee: review the network fee where the explorer exposes it.",
+        "Block and timestamp: inspect inclusion details and relevant confirmation or finality indicators.",
+        "Logs or events: for token and smart-contract transactions, inspect relevant execution results where appropriate.",
+        "Application receipt: confirm that the receiving wallet, exchange or service credited the expected amount."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand confirmations and finality"
+    },
+    {
+      "type": "paragraph",
+      "text": "Networks differ in how they produce blocks, confirmations and finality. On some networks, additional blocks reduce the likelihood that a transaction will be reorganised; others use consensus mechanisms with explicit finality rules. A transaction may be included in a block without yet meeting the finality threshold expected by a particular service. There is no universal confirmation count that is safe for every network or every transaction value."
+    },
+    {
+      "type": "paragraph",
+      "text": "Exchanges, payment providers and merchants may apply their own deposit thresholds, risk checks and processing times. These requirements are service policies, not universal blockchain rules. Check the receiving service's official deposit instructions for the exact asset and network. Do not rely on a confirmation count copied from advice about a different blockchain."
+    },
+    {
+      "type": "scenario",
+      "title": "A deposit is visible but not credited",
+      "setting": "A user in Ugep sends a digital asset to an exchange deposit address.",
+      "situation": "A block explorer shows the transaction included, but the exchange account still displays a pending deposit. The user considers sending the same amount again because the seller is asking for payment confirmation.",
+      "evidence": [
+        "The transaction is visible on the correct network.",
+        "The exchange may require additional confirmations or indexing time.",
+        "The exchange may support a different network or asset contract than the one used.",
+        "The receiving platform's deposit rules determine when it credits the account.",
+        "A second transfer could create a duplicate payment without resolving the first transaction."
+      ],
+      "decision": "Should the user submit another transfer immediately?",
+      "consequence": "A duplicate payment may be sent unnecessarily, or the second transfer may repeat the same network or asset mismatch.",
+      "response": "Do not send again until the first transfer is understood. Check the exchange's official deposit instructions, network support and confirmation requirements. If the stated processing period has passed, contact support through the genuine official route and provide the transaction hash and relevant details without disclosing wallet secrets."
+    },
+    {
+      "type": "heading",
+      "text": "Verify using a trusted explorer"
+    },
+    {
+      "type": "steps",
+      "title": "Independent transaction verification",
+      "items": [
+        "Identify the network from the wallet or original payment instruction.",
+        "Reach an explorer through the network's official documentation or another independently trusted source; avoid sponsored lookalike links and unsolicited support links.",
+        "Select the correct network and search the exact transaction hash.",
+        "Check whether the record is pending, included, failed or finalised according to that network's terminology.",
+        "Compare the sender and recipient addresses with the intended transfer.",
+        "Verify the asset identity, token contract where relevant, amount and fee.",
+        "Review block inclusion, timestamp and network-specific confirmation or finality information.",
+        "For smart-contract or token transfers, inspect the relevant execution result or transfer event when available and when you understand the data.",
+        "Compare the explorer result with the recipient wallet or service's deposit requirements.",
+        "If the result is unclear, preserve the hash and records, then contact the provider through its official support route instead of repeating the payment."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Distinguish network success from service credit"
+    },
+    {
+      "type": "paragraph",
+      "text": "A transaction can succeed on-chain while an exchange or merchant account still shows a pending deposit. The service may need additional confirmations, indexing, compliance checks or manual review. A transfer can also be recorded on a network that the receiving service does not support. In those cases, the explorer's record and the service's internal crediting status answer different questions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Do not assume that a service has received usable funds just because an explorer displays a successful transaction. Confirm that the exact destination, asset and network match the service's instructions, and use its official support process if the deposit is not credited within the stated timeframe."
+    },
+    {
+      "type": "heading",
+      "text": "Avoid explorer-related scams"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Warning signs",
+      "items": [
+        "A stranger sends a link to a fake explorer that imitates a trusted service.",
+        "A website asks for your recovery phrase or private key to display a transaction.",
+        "A support agent asks you to connect a wallet and sign an unexplained message to release a deposit.",
+        "A screenshot is presented instead of a verifiable transaction hash.",
+        "A search result uses a different network from the one involved in the transfer.",
+        "A website promises to reverse or recover a completed transfer after an upfront fee."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "An explorer result does not automatically mean the recipient has been credited",
+      "body": "The transaction may be pending, included but awaiting confirmations, sent to the wrong address or network, or unsupported by the receiving service. Verify the complete context."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Explorer data needs network and execution context",
+      "body": "Analysts verify the chain, transaction hash, execution status, receipt or event logs, token contract and block finality model. They also account for explorer indexing delays and distinguish network-level success from an exchange's internal crediting process."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Verify the correct network and the full transaction record",
+      "body": "Check the exact hash, recipient, asset, amount and network-specific status. Then confirm receipt with the destination service."
+    },
+    {
+      "type": "practical-action",
+      "title": "Practise transaction verification without connecting a wallet",
+      "text": "Use a reputable public blockchain explorer and a publicly documented example transaction. Identify its network, hash, sender, recipient, asset, amount, status and block information. Compare what the explorer says with the meaning of pending, included and finalised on that network. Do not connect a wallet, sign a message, enter a recovery phrase or send funds."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M25-L04-Q01",
+      "prompt": "What is a blockchain explorer?",
+      "options": [
+        "A service that searches and displays blockchain data",
+        "A wallet recovery phrase",
+        "A bank payment guarantee",
+        "A tool that reverses completed transactions"
+      ],
+      "correctOption": 0,
+      "explanation": "An explorer provides an interface for inspecting network records such as transactions, blocks and addresses; it is not the blockchain itself."
+    },
+    {
+      "id": "CT-A07-M25-L04-Q02",
+      "prompt": "Why is there no universal safe confirmation count for every cryptocurrency transfer?",
+      "options": [
+        "All networks use identical block times",
+        "Networks and receiving services use different confirmation and finality requirements",
+        "Confirmations are only decorative labels",
+        "A transaction hash determines the recipient's identity"
+      ],
+      "correctOption": 1,
+      "explanation": "Consensus and finality mechanisms vary between networks, and exchanges or services may set their own deposit thresholds."
+    },
+    {
+      "id": "CT-A07-M25-L04-Q03",
+      "prompt": "A transaction is visible on the correct explorer, but an exchange has not credited it. What should you do first?",
+      "options": [
+        "Send the same amount again immediately",
+        "Check the exchange's official network support and confirmation requirements",
+        "Share your recovery phrase with support",
+        "Assume the transaction has been reversed"
+      ],
+      "correctOption": 1,
+      "explanation": "The exchange may require more confirmations or processing time. Understand the first transfer and follow the service's official deposit guidance before considering another payment."
+    },
+    {
+      "id": "CT-A07-M25-L04-Q04",
+      "prompt": "Which set of details provides the strongest basic check that an explorer record matches an intended payment?",
+      "options": [
+        "The sender's display name and profile picture",
+        "The exact hash, correct network, recipient, asset, amount and status",
+        "The token's current market price and logo",
+        "The number of comments on a transaction screenshot"
+      ],
+      "correctOption": 1,
+      "explanation": "The transaction must match the intended payment across its network, identifier, destination, asset, quantity and status."
+    }
+  ]
+},
   "CT-A07-M25-L05": {
     "lessonId": "CT-A07-M25-L05",
     "version": "1.0",
