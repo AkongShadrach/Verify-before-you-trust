@@ -85,9 +85,22 @@ export default function LessonContentRenderer({
           </article>;
         })}
         <div className="ct-lesson-completion">
-          <button type="button" className="ct-lesson-complete-button" disabled={!allAnswered || completed || saving} onClick={completeLesson}>
-            {saving ? "Saving lesson progress…" : completed ? "✓ Lesson completed" : "Complete lesson"}
-          </button>
+          <div className="ct-lesson-completion-actions">
+            <button type="button" className="ct-lesson-complete-button" disabled={!allAnswered || completed || saving} onClick={completeLesson}>
+              {saving ? "Saving lesson progress…" : completed ? "✓ Lesson completed" : "Complete lesson"}
+            </button>
+            {nextLessonHref ? (
+              <Link
+                className={`ct-lesson-next-button${completed ? "" : " is-locked"}`}
+                href={nextLessonHref}
+                aria-disabled={!completed}
+                tabIndex={completed ? 0 : -1}
+                onClick={(event) => { if (!completed) event.preventDefault(); }}
+              >
+                {nextLessonLabel} <span aria-hidden="true">→</span>
+              </Link>
+            ) : null}
+          </div>
           {!allAnswered && !completed ? <small>Answer and check every question to complete this lesson.</small> : null}
           {progressMessage ? <p role="status">{progressMessage}</p> : null}
         </div>
