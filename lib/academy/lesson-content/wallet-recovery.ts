@@ -1,0 +1,842 @@
+import type { AcademyLessonContentRecord } from "./lesson-content";
+
+export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A07-M24-L01": {
+    "lessonId": "CT-A07-M24-L01",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A cryptocurrency wallet is a tool for managing the keys and instructions used to interact with digital assets on a blockchain. Understanding what a wallet stores—and what it does not store—is the first step in protecting your assets. Your recovery phrase can restore control of a wallet, so it must be treated as a highly sensitive secret."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a wallet does"
+      },
+      {
+        "type": "paragraph",
+        "text": "Most self-custody wallets do not hold coins or tokens as files inside the phone. Assets are recorded on a blockchain. The wallet manages cryptographic keys that allow the user to view balances and authorise transactions. The wallet application is an interface to those keys and the relevant blockchain network."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Important wallet concepts",
+        "items": [
+          "Public address: an identifier that can be shared to receive assets, although sharing it may reveal transaction history.",
+          "Private key: secret cryptographic material that authorises control over an account or address.",
+          "Recovery phrase: a human-readable sequence of words from which wallet keys can be restored, according to the wallet's design.",
+          "Wallet application: software that helps manage keys, addresses, networks and transactions.",
+          "Custodial wallet: a provider controls the keys on the customer's behalf; access and recovery depend on the provider's policies."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Self-custody and custodial services differ"
+      },
+      {
+        "type": "paragraph",
+        "text": "With self-custody, you are responsible for protecting the recovery material and approving transactions. Losing the recovery phrase may mean losing the ability to restore access if the device is lost or damaged. With a custodial service, the provider manages key custody, but the account may be subject to its authentication, withdrawal, compliance and recovery procedures. Neither model removes the need to verify the service and protect access."
+      },
+      {
+        "type": "scenario",
+        "title": "A new wallet on a replacement phone",
+        "setting": "A student in Calabar replaces a damaged phone and wants to restore a self-custody wallet.",
+        "situation": "A person in a cryptocurrency group offers to help restore the wallet and asks the student to send the recovery words privately.",
+        "evidence": [
+          "The recovery phrase can restore wallet control.",
+          "The helper is not an independently verified wallet provider.",
+          "A legitimate recovery process should not require disclosure to a stranger.",
+          "The student's urgency may make them overlook the risk."
+        ],
+        "decision": "Should the student send the phrase to receive assistance?",
+        "consequence": "The recipient may restore the wallet on another device and transfer the assets without permission.",
+        "response": "Do not share the phrase. Use the wallet's official documentation and verified application, and enter recovery material only into the genuine wallet recovery flow on a trusted device."
+      },
+      {
+        "type": "heading",
+        "text": "Know what a wallet can and cannot guarantee"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet interface can display balances, request signatures and broadcast transactions, but it cannot guarantee that a recipient is honest, a token is valuable or a smart contract is safe. A transaction signed by the user may be irreversible or difficult to reverse. Check the action and destination before approving."
+      },
+      {
+        "type": "steps",
+        "title": "Establish safe wallet foundations",
+        "items": [
+          "Choose a wallet from its official website or a verified app-store publisher.",
+          "Understand whether the service is custodial or self-custody before depositing assets.",
+          "Protect the device with a strong screen lock and current security updates.",
+          "Keep recovery material private and offline using a storage method appropriate to the threat and recovery needs.",
+          "Never share recovery words, private keys, passwords, PINs or one-time codes with a person claiming to provide support.",
+          "Verify network, recipient address, asset and transaction details before signing.",
+          "Keep a safe recovery plan that does not depend on one fragile device or one untrusted helper."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Your recovery phrase can transfer control",
+        "body": "Anyone who obtains a valid recovery phrase may be able to restore the wallet elsewhere. Do not send it through chat, email, forms, screenshots or support conversations."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Wallet security is key management",
+        "body": "Security reviews distinguish key custody, signing authority, device security, network configuration and transaction intent. A secure device does not protect a phrase that has already been disclosed, and a well-protected phrase does not make a malicious transaction safe to sign."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Understand your wallet before funding it",
+        "body": "Know who controls the keys, how recovery works and which actions require your signature. Protect the recovery phrase as the key to your wallet."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M24-L01-Q01",
+        "prompt": "Where are cryptocurrency balances generally recorded?",
+        "options": [
+          "Only inside the phone's wallet app",
+          "On the relevant blockchain",
+          "Inside a recovery phrase document",
+          "In the phone SIM card"
+        ],
+        "correctOption": 1,
+        "explanation": "The blockchain records asset state; the wallet manages keys and provides an interface."
+      },
+      {
+        "id": "CT-A07-M24-L01-Q02",
+        "prompt": "What does a self-custody wallet mean?",
+        "options": [
+          "The wallet provider always controls the keys",
+          "The user is responsible for controlling and protecting the keys",
+          "No recovery method is needed",
+          "Transactions can always be reversed"
+        ],
+        "correctOption": 1,
+        "explanation": "In self-custody, the user controls key material and is responsible for its protection."
+      },
+      {
+        "id": "CT-A07-M24-L01-Q03",
+        "prompt": "Why should you never send a recovery phrase to a group helper?",
+        "options": [
+          "It is a public wallet address",
+          "It may allow the recipient to restore and control the wallet",
+          "It only identifies the phone model",
+          "It is required for every transfer"
+        ],
+        "correctOption": 1,
+        "explanation": "A recovery phrase can provide access to the wallet and its assets."
+      },
+      {
+        "id": "CT-A07-M24-L01-Q04",
+        "prompt": "What should you verify before signing a transaction?",
+        "options": [
+          "Only the wallet's colour theme",
+          "The network, recipient, asset, amount and requested action",
+          "Only the sender's profile photo",
+          "The phone battery percentage"
+        ],
+        "correctOption": 1,
+        "explanation": "Signing authorises an action; check its details and purpose before approval."
+      }
+    ]
+  },
+  "CT-A07-M24-L02": {
+    "lessonId": "CT-A07-M24-L02",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A wallet recovery phrase—also called a seed phrase or mnemonic phrase in many wallet systems—is a sequence of words used to restore wallet access. It is not an ordinary password and should not be treated as information to share with customer support. Anyone who obtains it may be able to recreate the wallet's key material."
+      },
+      {
+        "type": "heading",
+        "text": "Understand recovery phrases"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many wallets use a standardised process to convert entropy into a sequence of words and derive cryptographic keys. The exact wallet design matters: not every wallet uses the same recovery format, derivation paths or optional passphrase features. Follow the wallet's official documentation when creating or restoring a wallet."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What a recovery phrase is—and is not",
+        "items": [
+          "It is sensitive recovery material that can restore wallet access in compatible wallet software.",
+          "It is not a public address and should never be posted publicly.",
+          "It is not safe to share with a wallet developer, moderator, friend or support agent.",
+          "It is not protected merely because it is stored in a password-protected chat or cloud note.",
+          "It does not prove that a website, token, support agent or transaction is legitimate."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recovery phrase versus optional wallet passphrase"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some wallet standards and applications support an additional passphrase that changes the derived wallet. This is sometimes informally called a 25th word, but it is not simply another word appended to every wallet's recovery phrase. If the wallet uses this feature, the phrase and the additional passphrase may both be needed to restore the intended wallet. Losing or mistyping the additional passphrase can lead to a different wallet. Do not enable or rely on an advanced feature unless you understand its recovery implications."
+      },
+      {
+        "type": "scenario",
+        "title": "A screenshot requested by a support agent",
+        "setting": "A wallet user in Lagos contacts a social media account claiming to be official wallet support.",
+        "situation": "The account asks for a screenshot of the recovery words to diagnose a synchronisation problem.",
+        "evidence": [
+          "The support contact began through social media.",
+          "The request asks for a complete recovery phrase.",
+          "A screenshot can be copied, backed up or forwarded.",
+          "Wallet synchronisation should not require the support agent to know the recovery phrase."
+        ],
+        "decision": "Should the user send the screenshot if the account has the wallet logo?",
+        "consequence": "The phrase may be captured and used to restore the wallet on another device.",
+        "response": "Do not send it. End the conversation and contact support using the wallet's official website or in-app help route. Never expose the phrase during troubleshooting."
+      },
+      {
+        "type": "heading",
+        "text": "Protect the phrase from digital exposure"
+      },
+      {
+        "type": "steps",
+        "title": "Safe handling principles",
+        "items": [
+          "Create or view the phrase only in the genuine wallet application on a trusted device.",
+          "Keep it away from screenshots, screen recordings, clipboard history, messaging apps and email.",
+          "Do not type it into websites, online forms, search engines or public recovery tools.",
+          "Do not store it in ordinary cloud notes or unencrypted documents accessible from multiple accounts.",
+          "Use a secure offline backup method and protect it from theft, fire, water and accidental disposal.",
+          "Limit who can physically access the backup and plan how legitimate heirs or trusted successors could recover it when appropriate.",
+          "Test your recovery plan carefully with a low-risk process before relying on it for significant assets."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A recovery phrase is not a customer-support credential",
+        "body": "No legitimate helper needs you to disclose the phrase in chat, email, a form or a screenshot. Enter it only into the genuine wallet recovery process you initiated."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Recovery security includes availability and confidentiality",
+        "body": "A backup must remain secret, but it must also remain recoverable when the original device is lost. Security planning balances confidentiality, physical durability, access control and tested recovery procedures. A backup that is exposed—or a backup that cannot be found—does not provide reliable protection."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Keep recovery words private and recoverable",
+        "body": "Protect the phrase from digital exposure, unauthorised access and physical loss. Follow wallet-specific recovery guidance."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M24-L02-Q01",
+        "prompt": "What is the main purpose of a wallet recovery phrase?",
+        "options": [
+          "To display the wallet's public price",
+          "To restore wallet access and derive key material in compatible wallet software",
+          "To confirm a bank transfer",
+          "To identify the SIM card"
+        ],
+        "correctOption": 1,
+        "explanation": "A recovery phrase is wallet recovery material, not a public identifier."
+      },
+      {
+        "id": "CT-A07-M24-L02-Q02",
+        "prompt": "A support agent asks for a screenshot of your recovery phrase. What should you do?",
+        "options": [
+          "Send it if the account has a logo",
+          "Refuse and contact support through a verified official route",
+          "Send only half first",
+          "Post it in a private group"
+        ],
+        "correctOption": 1,
+        "explanation": "The phrase must not be disclosed to support agents or other people."
+      },
+      {
+        "id": "CT-A07-M24-L02-Q03",
+        "prompt": "What is sometimes called an optional '25th word'?",
+        "options": [
+          "A universal extra word required by every wallet",
+          "An optional passphrase feature supported by some wallet standards or applications",
+          "A public transaction hash",
+          "A wallet's display name"
+        ],
+        "correctOption": 1,
+        "explanation": "Some wallets support an additional passphrase; it is not universal and changes recovery behaviour."
+      },
+      {
+        "id": "CT-A07-M24-L02-Q04",
+        "prompt": "Which is a safer way to back up a recovery phrase?",
+        "options": [
+          "A screenshot in a public cloud album",
+          "A message to yourself",
+          "A carefully protected offline backup with a tested recovery plan",
+          "A post in a wallet support group"
+        ],
+        "correctOption": 2,
+        "explanation": "A secure offline backup reduces exposure to common online account and device risks."
+      }
+    ]
+  },
+  "CT-A07-M24-L03": {
+    "lessonId": "CT-A07-M24-L03",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Recovery phrase theft is often achieved through deception rather than advanced cryptography. Attackers impersonate wallet support, build fake claim pages, distribute malicious applications or pressure users to reveal their words. Recognising these patterns is essential because a stolen phrase can allow an attacker to restore the wallet elsewhere."
+      },
+      {
+        "type": "heading",
+        "text": "Common theft techniques"
+      },
+      {
+        "type": "bullet-list",
+        "title": "How attackers try to obtain recovery material",
+        "items": [
+          "Fake support: an impostor claims to fix a wallet, verify an account or recover missing assets.",
+          "Phishing websites: cloned wallet pages request recovery words under the guise of synchronisation, migration or security checks.",
+          "Fake airdrops and giveaways: a reward claim requires users to enter a phrase or connect to a deceptive site.",
+          "Malicious apps and extensions: software imitates a wallet or captures sensitive input.",
+          "Impersonated community moderators: attackers contact users privately after seeing a help request.",
+          "Remote-access manipulation: a caller persuades a user to share their screen or install remote-control software."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the attacker's pressure tactics"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers commonly combine authority, urgency, fear and reward. They may claim that funds are frozen, a wallet will expire, a migration is incomplete or a limited reward will disappear. A countdown, official-looking badge or technical vocabulary does not prove that the request is genuine."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake wallet migration notice",
+        "setting": "A Pi and cryptocurrency community member in Cross River sees a post announcing an urgent wallet migration.",
+        "situation": "A linked page uses familiar branding and says the wallet will be suspended unless the user enters the recovery phrase before midnight.",
+        "evidence": [
+          "The notice is shared by an unverified account.",
+          "The destination is not confirmed through official project channels.",
+          "The page asks for the recovery phrase.",
+          "The deadline creates fear and discourages independent verification."
+        ],
+        "decision": "Should the member enter the phrase to avoid losing access?",
+        "consequence": "The attacker may restore the wallet and transfer assets; the deadline is designed to rush the decision.",
+        "response": "Do not enter the phrase. Close the page, check announcements through independently reached official channels and report the impersonation. Never use a recovery link supplied only by the suspicious message."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise suspicious requests"
+      },
+      {
+        "type": "steps",
+        "title": "Stop when you see these behaviours",
+        "items": [
+          "A person asks you to reveal or photograph recovery words.",
+          "A website requests the phrase to claim a reward, verify identity or unlock a balance.",
+          "A stranger offers guaranteed recovery of funds in exchange for a phrase or upfront payment.",
+          "An application asks for recovery material outside the expected wallet restoration process.",
+          "A caller asks you to install remote-access software or share your screen while opening a wallet.",
+          "A message says you must act immediately and must not contact official support independently."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet may legitimately ask you to enter recovery material when you deliberately restore that wallet in its genuine application. The distinction is who initiated the process, whether the software is authentic and whether you are entering the phrase locally into the expected recovery flow—not sending it to another person or an unverified website."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A recovery phrase entered into a fake page may be compromised immediately",
+        "body": "Do not assume that deleting browser history or closing the tab removes the exposure. If you entered the phrase, treat the wallet as compromised and follow a safe incident response plan."
+      },
+      {
+        "type": "professional-insight",
+        "title": "The attack surface includes people and interfaces",
+        "body": "Investigations should consider the initial message, impersonated identity, domain, application source, remote-access tools and transaction history. Preserve evidence and avoid revisiting malicious pages from the affected device."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Urgency is not proof of authority",
+        "body": "No giveaway, support agent or migration notice should persuade you to disclose recovery words. Verify announcements independently."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M24-L03-Q01",
+        "prompt": "Which is a common recovery phrase theft method?",
+        "options": [
+          "A fake support agent asking for the phrase",
+          "A public wallet address receiving funds",
+          "A blockchain block confirmation",
+          "A normal device screen lock"
+        ],
+        "correctOption": 0,
+        "explanation": "Impersonated support is a common social-engineering method."
+      },
+      {
+        "id": "CT-A07-M24-L03-Q02",
+        "prompt": "A migration page threatens wallet suspension unless you enter your phrase tonight. What is the safest response?",
+        "options": [
+          "Enter the phrase before the deadline",
+          "Stop and verify the announcement through independently reached official channels",
+          "Send the phrase to the moderator",
+          "Install the page's browser extension"
+        ],
+        "correctOption": 1,
+        "explanation": "Urgency and requests for recovery material are strong warning signs."
+      },
+      {
+        "id": "CT-A07-M24-L03-Q03",
+        "prompt": "When might entering a recovery phrase be expected?",
+        "options": [
+          "When an unknown caller requests it",
+          "When you deliberately restore your wallet inside its genuine application",
+          "When claiming an unsolicited prize",
+          "When a social media moderator asks"
+        ],
+        "correctOption": 1,
+        "explanation": "A genuine, user-initiated wallet recovery flow may require the phrase locally."
+      },
+      {
+        "id": "CT-A07-M24-L03-Q04",
+        "prompt": "What should you do if you entered your phrase into a fake website?",
+        "options": [
+          "Only clear browser history",
+          "Treat the wallet as compromised and follow a safe response plan",
+          "Wait for the attacker to contact you",
+          "Share the phrase with another helper"
+        ],
+        "correctOption": 1,
+        "explanation": "Closing the page does not undo phrase disclosure; the wallet's control material must be treated as exposed."
+      }
+    ]
+  },
+  "CT-A07-M24-L04": {
+    "lessonId": "CT-A07-M24-L04",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Secure recovery-phrase storage protects against both digital theft and physical loss. The right method depends on the value at risk, the environment, the number of people who need legitimate recovery access and the consequences of losing the backup. The goal is to keep the phrase confidential while ensuring it can still be recovered when needed."
+      },
+      {
+        "type": "heading",
+        "text": "Choose storage based on realistic risks"
+      },
+      {
+        "type": "paragraph",
+        "text": "A written offline backup can avoid exposure to cloud accounts and malware, but it can be photographed, stolen, damaged or destroyed. A durable metal backup may withstand some environmental damage, but it still needs physical access control. No storage material is automatically secure; consider who can reach it and how you will recover it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Storage risks to consider",
+        "items": [
+          "Cloud notes and email may be exposed if the account is compromised.",
+          "Screenshots and phone galleries can sync to other devices or services.",
+          "Paper can be lost, damaged by water or fire, or seen by visitors.",
+          "Physical storage can be stolen or accessed by someone with the key or combination.",
+          "Splitting a phrase incorrectly can make recovery impossible or create dangerous false confidence.",
+          "A backup known to nobody else may become inaccessible if the owner dies or becomes incapacitated."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A phrase stored in a phone gallery",
+        "setting": "A small business owner in Abuja stores wallet recovery words in a screenshot for convenience.",
+        "situation": "The phone gallery synchronises with a cloud account also used on a shared family computer. The owner later receives an unfamiliar login alert.",
+        "evidence": [
+          "The recovery phrase exists as an image.",
+          "The gallery may synchronise beyond the phone.",
+          "The cloud account is used on a shared device.",
+          "An unfamiliar login alert may indicate account exposure."
+        ],
+        "decision": "Is deleting the screenshot from the phone enough?",
+        "consequence": "A synced copy or backup may remain accessible, and the account itself may be compromised.",
+        "response": "Treat the phrase as exposed if unauthorised access is plausible. From a trusted device, assess the wallet and move assets to a newly secured wallet if appropriate, following careful transaction verification. Secure the cloud account and remove exposed copies where possible, but do not assume deletion reverses disclosure."
+      },
+      {
+        "type": "heading",
+        "text": "Build a recoverable offline backup"
+      },
+      {
+        "type": "steps",
+        "title": "Storage planning checklist",
+        "items": [
+          "Select a wallet and understand its exact recovery format and any optional passphrase feature.",
+          "Create the backup in a private environment, away from cameras, screen sharing and untrusted devices.",
+          "Use a durable offline medium suitable for the physical risks in your location.",
+          "Store the backup in a controlled location protected from casual access, theft and environmental damage.",
+          "Avoid making unnecessary copies; account for every copy and who can access it.",
+          "Consider a documented inheritance or emergency-access arrangement without exposing the phrase to unnecessary people.",
+          "Test the recovery procedure with a low-risk wallet or approved process before relying on the backup for significant value.",
+          "Review storage condition and access arrangements periodically."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand advanced backup methods carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some wallet ecosystems support multisignature arrangements or standardised secret-sharing schemes. These can reduce dependence on one secret or one person, but they introduce setup, coordination and recovery complexity. Do not improvise by dividing words into arbitrary pieces or using an unfamiliar online splitter. Use only well-documented, compatible mechanisms that you understand and can recover."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not upload recovery words to test a backup",
+        "body": "Never use an unknown website, online form or public recovery checker to validate a phrase. Test recovery only through the genuine wallet software and a controlled, low-risk process."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Storage is a lifecycle, not a one-time decision",
+        "body": "A robust key-management plan documents creation, access, backup, rotation or migration where supported, incident response and recovery testing. Physical security and operational availability matter as much as secrecy."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Protect confidentiality and recoverability together",
+        "body": "Choose a durable, controlled offline backup, minimise copies and test the recovery plan safely."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M24-L04-Q01",
+        "prompt": "What is a major risk of storing a recovery phrase as a phone screenshot?",
+        "options": [
+          "It may sync to cloud services or be exposed through the device",
+          "It automatically expires after a day",
+          "It changes the blockchain address",
+          "It prevents wallet restoration"
+        ],
+        "correctOption": 0,
+        "explanation": "Screenshots can be copied, synced and exposed through compromised accounts or devices."
+      },
+      {
+        "id": "CT-A07-M24-L04-Q02",
+        "prompt": "What should a secure backup plan balance?",
+        "options": [
+          "Confidentiality and recoverability",
+          "Public sharing and convenience only",
+          "Maximum number of screenshots",
+          "Storage without any access plan"
+        ],
+        "correctOption": 0,
+        "explanation": "A backup must stay secret while remaining accessible to its legitimate owner when needed."
+      },
+      {
+        "id": "CT-A07-M24-L04-Q03",
+        "prompt": "How should you test recovery?",
+        "options": [
+          "Paste the phrase into an unknown online checker",
+          "Use genuine wallet software in a controlled, low-risk process",
+          "Send the phrase to a moderator",
+          "Upload it to a public cloud document"
+        ],
+        "correctOption": 1,
+        "explanation": "Test only through the authentic wallet recovery process and avoid exposing the phrase to third parties."
+      },
+      {
+        "id": "CT-A07-M24-L04-Q04",
+        "prompt": "Why is arbitrary splitting of recovery words risky?",
+        "options": [
+          "It can make the phrase impossible to restore and create false confidence",
+          "It makes the phrase public",
+          "It guarantees better encryption",
+          "It removes the need for a backup"
+        ],
+        "correctOption": 0,
+        "explanation": "Improvised splitting can cause loss or exposure; use only understood, documented schemes."
+      }
+    ]
+  },
+  "CT-A07-M24-L05": {
+    "lessonId": "CT-A07-M24-L05",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Fake wallet support scams exploit the fact that people often seek help when a wallet appears stuck, a transaction is delayed or an asset is missing. Attackers imitate official teams and offer urgent assistance. Their objective may be to obtain a recovery phrase, private key, login code, remote access or an unauthorised transaction approval."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise fake support channels"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common impersonation patterns",
+        "items": [
+          "An account sends you a private message immediately after you post a wallet problem publicly.",
+          "A support profile uses a copied logo, similar username or fake verification badge.",
+          "A caller claims to be a developer, validator, moderator or wallet security officer.",
+          "A website advertises a recovery service and requests an upfront fee or recovery phrase.",
+          "A support agent asks you to install remote-access software or share your screen.",
+          "A helper sends a link to a form that requests wallet secrets or asks you to sign an unfamiliar transaction."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A genuine organisation may provide public documentation, ticketing or in-app support. Verify the channel through the organisation's official website or application reached independently. A social profile, group membership, badge or confident technical language does not independently prove authority."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake administrator contacts a user",
+        "setting": "A wallet user in Port Harcourt asks a public community group why a token balance is not visible.",
+        "situation": "A new account with an administrator-style name sends a private message, claims the wallet needs validation and provides a link requesting the recovery phrase.",
+        "evidence": [
+          "The user did not initiate a private support request.",
+          "The account's identity has not been verified.",
+          "The link requests recovery material.",
+          "The proposed validation is not explained in official documentation."
+        ],
+        "decision": "Should the user follow the link because the account knows the user's wallet issue?",
+        "consequence": "The page may steal the recovery phrase and allow the attacker to take control of the wallet.",
+        "response": "Do not open the link or share secrets. Report and block the account, then use official support instructions reached independently. If the phrase was entered, treat the wallet as compromised."
+      },
+      {
+        "type": "heading",
+        "text": "Verify support safely"
+      },
+      {
+        "type": "steps",
+        "title": "A trusted support process",
+        "items": [
+          "Start from the wallet or project's official website, verified application or published documentation.",
+          "Navigate to the support route yourself instead of relying on an unsolicited direct message.",
+          "Check the exact domain and account identity; beware of lookalike usernames and copied profiles.",
+          "Describe the issue without including recovery phrases, private keys, passwords, PINs or one-time codes.",
+          "Do not install remote-access tools or share control of your device at a stranger's request.",
+          "Do not sign transactions you cannot understand or independently verify.",
+          "Keep a record of the support ticket and report impersonation through the genuine organisation's reporting route."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand legitimate troubleshooting boundaries"
+      },
+      {
+        "type": "paragraph",
+        "text": "Support may ask for non-secret diagnostic details such as the wallet application version, public transaction hash, public address or a redacted error message. Even public information can reveal activity, so share only what is necessary. Never provide private keys or recovery phrases. Be cautious with screenshots: inspect them for personal details, QR codes, account identifiers and secret recovery material before sharing."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "No support agent should need your recovery phrase or private key",
+        "body": "Do not disclose wallet secrets, OTPs or PINs to anyone claiming to be support. Do not approve unfamiliar transactions to prove ownership."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Support impersonation is a social-engineering incident",
+        "body": "Preserve the account handle, message, URL, timestamp and any transaction request. Report through the genuine platform and community moderation route. Do not engage the suspected actor to investigate or threaten them."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "You choose the support channel",
+        "body": "Reach support independently, share only necessary non-secret diagnostics and reject requests for wallet secrets or remote control."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M24-L05-Q01",
+        "prompt": "A new account privately messages you after you post a wallet problem and asks for your phrase. What is this likely to be?",
+        "options": [
+          "A required wallet procedure",
+          "A fake support or impersonation attempt",
+          "A blockchain confirmation",
+          "A normal public address check"
+        ],
+        "correctOption": 1,
+        "explanation": "Unsolicited private support that requests recovery material is a strong scam indicator."
+      },
+      {
+        "id": "CT-A07-M24-L05-Q02",
+        "prompt": "How should you reach genuine wallet support?",
+        "options": [
+          "Use the link sent by an unknown direct message",
+          "Navigate from the official website or application reached independently",
+          "Search for a random support number",
+          "Ask the stranger to verify themselves"
+        ],
+        "correctOption": 1,
+        "explanation": "Independently reach the official support route rather than trusting unsolicited contacts."
+      },
+      {
+        "id": "CT-A07-M24-L05-Q03",
+        "prompt": "Which diagnostic detail may be shareable when necessary, unlike a private key?",
+        "options": [
+          "Recovery phrase",
+          "Private key",
+          "Public transaction hash",
+          "Wallet password"
+        ],
+        "correctOption": 2,
+        "explanation": "A public transaction hash can be useful for troubleshooting, though share only what is necessary."
+      },
+      {
+        "id": "CT-A07-M24-L05-Q04",
+        "prompt": "A support agent asks you to approve an unfamiliar transaction to verify ownership. What should you do?",
+        "options": [
+          "Approve it immediately",
+          "Refuse and independently verify the request",
+          "Share your OTP instead",
+          "Install remote access software"
+        ],
+        "correctOption": 1,
+        "explanation": "Do not sign transactions you cannot understand and verify."
+      }
+    ]
+  },
+  "CT-A07-M24-L06": {
+    "lessonId": "CT-A07-M24-L06",
+    "version": "1.0",
+    "estimatedMinutes": 15,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "If a recovery phrase may have been exposed, act as though someone else could restore the wallet. The priority is to protect remaining assets, avoid further disclosure and preserve useful evidence. Moving assets can be time-sensitive, but rushing into an unfamiliar recovery tool or transaction can create another loss."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise possible exposure"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Treat the wallet as at risk if",
+        "items": [
+          "You typed the phrase into a website or form that was not the genuine wallet recovery flow.",
+          "You sent the phrase through chat, email, a screenshot or a support conversation.",
+          "An unknown person saw or photographed the phrase.",
+          "A suspicious application or remote-access session may have captured it.",
+          "A person claims to have restored the wallet or you see transactions you did not authorise."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet may show no immediate sign of theft even after a phrase is exposed. An attacker may wait before moving assets. Do not rely on an unchanged balance as proof that the phrase remains secret."
+      },
+      {
+        "type": "scenario",
+        "title": "A phrase entered into a fake migration form",
+        "setting": "A user in Lagos realises that a website shared in a community group was fraudulent.",
+        "situation": "The user entered the recovery phrase into the form but has not yet noticed an outgoing transaction.",
+        "evidence": [
+          "The phrase was disclosed to an unverified website.",
+          "The wallet may be restored by another person.",
+          "The absence of an outgoing transaction does not prove safety.",
+          "The user may need to move remaining assets and secure related accounts."
+        ],
+        "decision": "Should the user wait until funds disappear before acting?",
+        "consequence": "Waiting may give an attacker time to transfer assets or exploit connected services.",
+        "response": "Use a trusted device and genuine wallet software to assess the wallet. If the phrase is compromised, create a new wallet with a new recovery phrase and carefully transfer remaining assets to it after verifying the network, destination and fees. Do not reuse the exposed phrase."
+      },
+      {
+        "type": "heading",
+        "text": "Respond in a controlled sequence"
+      },
+      {
+        "type": "steps",
+        "title": "Immediate response plan",
+        "items": [
+          "Stop communicating with the suspected scammer and do not disclose additional information.",
+          "Use a trusted, updated device and genuine wallet software; avoid the suspected website or application.",
+          "Create a new wallet with a completely new recovery phrase, generated securely in authentic software.",
+          "Protect the new phrase using a secure offline backup before transferring assets.",
+          "Verify the new wallet address through the wallet interface and, where practical, a trusted second check.",
+          "Transfer remaining assets only after checking the correct network, asset, destination and fees; consider a small test transfer where appropriate and feasible.",
+          "Review token approvals, connected applications and account sessions using trusted interfaces; revoke suspicious permissions where supported.",
+          "Secure related email, exchange and social accounts if their credentials or recovery methods may also have been exposed.",
+          "Preserve messages, URLs, timestamps, transaction hashes and wallet addresses as evidence.",
+          "Report the incident to the relevant wallet provider, exchange, platform and appropriate authorities."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the limits of recovery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Blockchain transactions are generally difficult or impossible to reverse once confirmed. A wallet provider or exchange may be able to flag an address or assist with an investigation, but no support agent can guarantee that funds will be recovered. Be alert for recovery scammers who contact victims and demand another fee or secret to retrieve stolen assets."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never move assets using instructions from an unsolicited recovery agent",
+        "body": "A second scam often follows the first. Do not share the new phrase, private key, OTP or PIN, and do not install remote-access software for someone promising guaranteed recovery."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Preserve evidence while prioritising containment",
+        "body": "Record the incident timeline, affected wallet addresses, transaction hashes, domains, application names and communication handles. Keep original messages where possible. Avoid altering or deleting evidence before recording it, but do not delay urgent containment when assets remain at risk."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Exposed phrase means new wallet, not a new password",
+        "body": "Create a fresh wallet with new recovery material, move remaining assets carefully and preserve evidence. Never reuse the exposed phrase."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M24-L06-Q01",
+        "prompt": "You entered your recovery phrase into a fake website but no funds have moved. What should you assume?",
+        "options": [
+          "The wallet is safe because the balance is unchanged",
+          "The phrase may be compromised and the wallet is at risk",
+          "The phrase expires automatically",
+          "Only the website password is affected"
+        ],
+        "correctOption": 1,
+        "explanation": "An attacker may restore the wallet later; an unchanged balance does not prove safety."
+      },
+      {
+        "id": "CT-A07-M24-L06-Q02",
+        "prompt": "What is the appropriate destination after a recovery phrase is compromised?",
+        "options": [
+          "A wallet with a completely new recovery phrase",
+          "The same wallet restored with the exposed phrase",
+          "An address sent by the scammer",
+          "A public exchange support form asking for the phrase"
+        ],
+        "correctOption": 0,
+        "explanation": "Create a new wallet with new recovery material and transfer remaining assets carefully."
+      },
+      {
+        "id": "CT-A07-M24-L06-Q03",
+        "prompt": "Which evidence should you preserve?",
+        "options": [
+          "Only the scammer's profile picture",
+          "Messages, URLs, timestamps, transaction hashes and wallet addresses",
+          "Your new recovery phrase",
+          "Your wallet PIN in a public report"
+        ],
+        "correctOption": 1,
+        "explanation": "These details can support reporting and investigation; never include secrets in the evidence shared publicly."
+      },
+      {
+        "id": "CT-A07-M24-L06-Q04",
+        "prompt": "What should you do if someone promises guaranteed recovery for an upfront fee and your new phrase?",
+        "options": [
+          "Pay immediately",
+          "Reject the request; it may be a recovery scam",
+          "Send half the phrase",
+          "Install remote access software"
+        ],
+        "correctOption": 1,
+        "explanation": "Recovery scams often target victims again by promising guaranteed retrieval in exchange for money or secrets."
+      }
+    ]
+  }
+};
