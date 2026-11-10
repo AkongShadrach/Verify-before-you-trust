@@ -236,6 +236,180 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
       { id: "CT-A01-M02-L02-Q03", prompt: "An established supplier sends new bank details and says payment must be made in thirty minutes. What should the business do?", options: ["Pay the new account because the supplier name is familiar", "Verify the change using a previously established supplier contact and follow payment approvals", "Reply asking the sender to promise the account is correct", "Split the payment between the old and new accounts"], correctOption: 1, explanation: "A change of payment destination must be independently verified. Urgency and familiar branding do not authenticate the request." },
       { id: "CT-A01-M02-L02-Q04", prompt: "What should you do when a deadline may be genuine but the message carrying it is unverified?", options: ["Ignore the deadline and every related service", "Follow the message link so you do not miss out", "Send the requested details first and verify later", "Check the deadline and process through an official channel you locate independently"], correctOption: 3, explanation: "Real deadlines should be handled promptly through trusted official routes, not by obeying an unverified message." }
     ]
+  },
+  {
+    "lessonId": "CT-A01-M02-L03",
+    "version": "1.0",
+    "estimatedMinutes": 17,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Fear and emotional manipulation are powerful because they target what people care about: their safety, family, reputation, livelihood and sense of belonging. A scammer may threaten arrest, expose private information, claim a loved one is in danger or make a person feel guilty for asking questions. The goal is to replace careful judgement with an emotional reaction. You can take a threat seriously without accepting the sender's identity, story or instructions as genuine."
+      },
+      {
+        "type": "heading",
+        "text": "How fear is used to control decisions"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fear-based messages often present a serious consequence and then offer one immediate action that supposedly prevents it. The sender may claim that an account will be blocked, a police case opened, a private photograph released, a school admission cancelled or a relative harmed unless money or information is supplied. The threat is designed to make the recipient focus on stopping the danger rather than verifying who is making the claim."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common emotional manipulation patterns",
+        "items": [
+          "Threats and intimidation: claiming that arrest, account closure, public exposure or another penalty is imminent.",
+          "Fear for family: pretending that a child, spouse, parent or relative is in danger and demanding immediate help.",
+          "Guilt and obligation: saying that refusal to pay or share information proves that you do not care.",
+          "Shame and embarrassment: threatening to expose private conversations, images or alleged wrongdoing.",
+          "False authority: using police, court, bank, school or government language to make an unverified demand sound official.",
+          "Isolation: instructing you not to tell family, colleagues, a lawyer, your bank or the organisation being impersonated."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Separate the emotion from the evidence"
+      },
+      {
+        "type": "paragraph",
+        "text": "A message can make you afraid, but the strength of that feeling does not establish that the claim is true. Separate three things: what the sender claims has happened, what evidence is actually available, and what action the sender wants you to take. Check each independently. A familiar photograph, copied logo, official-sounding title or detailed personal information can be used to make a false story feel convincing."
+      },
+      {
+        "type": "steps",
+        "title": "Use the FACT check when a message frightens you",
+        "items": [
+          "F — Freeze the risky response. Do not transfer money, disclose a code, click a threat link, send private images or install an app while distressed.",
+          "A — Ask what is known. Write down the exact claim and distinguish direct evidence from statements made by the sender.",
+          "C — Confirm independently. Contact the relative, institution or service through a number, app or website you already know to be genuine.",
+          "T — Tell an appropriate trusted person. For serious threats, seek support from a trusted family member, supervisor, bank, legal adviser or relevant authority through independently verified channels."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The fake police payment demand",
+        "setting": "A small business owner in Calabar receives a call from someone claiming to be an officer investigating a complaint.",
+        "situation": "The caller mentions the owner's business name and says a warrant will be issued unless ₦85,000 is transferred immediately to a personal bank account. The caller warns the owner not to contact a lawyer or visit the station because doing so will make the situation worse.",
+        "evidence": [
+          "The caller's identity and authority have not been independently established.",
+          "The demand includes a short payment deadline and a threat of arrest.",
+          "The payment is requested to a personal account rather than through a verified official process.",
+          "The caller discourages independent advice and contact with the relevant institution."
+        ],
+        "decision": "Should the owner transfer the money to avoid arrest, or verify the claim through an independent route?",
+        "consequence": "A transfer may reward an impersonator, while the owner remains uncertain about whether any genuine complaint exists. The instruction not to seek advice isolates the target from people who could help verify the claim.",
+        "response": "Do not transfer money or provide sensitive information during the call. End the conversation, record the caller's number and preserve messages. If the allegation may be genuine, contact the relevant police formation or appropriate authority using independently obtained official contact details and seek qualified legal advice where necessary. Do not rely on the caller's number or payment instructions."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not pay to make a threat disappear",
+        "body": "A demand for urgent payment under threat of arrest, prosecution or public exposure is a serious warning sign. Do not assume a caller is an authorised official because they know your name or business. Verify the matter independently and seek appropriate support."
+      },
+      {
+        "type": "heading",
+        "text": "When the fear involves someone you love"
+      },
+      {
+        "type": "paragraph",
+        "text": "Family-emergency scams exploit care and concern. A sender may use a copied profile photograph, a compromised account or a new number to claim that a relative has been injured, detained, stranded or kidnapped. They may demand secrecy and immediate payment. If a person may genuinely be in danger, respond promptly through safe channels: call the relative using a previously saved number, contact another trusted person who can check, and involve appropriate emergency authorities where necessary. Do not let the suspicious sender control which checks you are allowed to make."
+      },
+      {
+        "type": "scenario",
+        "title": "A frightening message from a supposed relative",
+        "setting": "A parent in Ugep receives a WhatsApp voice note from an unfamiliar number using the name and photograph of the parent's adult child.",
+        "situation": "The sender sounds distressed and claims to have been involved in an accident. They demand ₦150,000 for urgent treatment and say the parent must not call because the phone is about to go off. A second message says that delaying could cost a life.",
+        "evidence": [
+          "The message comes from a number that is not saved as the child's known number.",
+          "The sender discourages a direct call and demands immediate payment.",
+          "No hospital, location or independent contact has confirmed the story.",
+          "The emotional language is intended to make the parent feel that verification is dangerous."
+        ],
+        "decision": "How can the parent respond urgently while avoiding payment to an impostor?",
+        "consequence": "Sending money to an unverified account may cause financial loss and still do nothing to help the relative if the emergency is fabricated.",
+        "response": "Call the child on a previously saved number and contact another trusted family member who may know their location. If the child cannot be reached and there is a credible safety concern, contact the relevant hospital or emergency authority through independently verified details. Do not use only the contact information supplied by the sender, and do not transfer funds until the situation and destination are verified."
+      },
+      {
+        "type": "heading",
+        "text": "Responding to blackmail and threats of exposure"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blackmailer may threaten to publish private messages, photographs, account information or fabricated allegations unless money, more images or account access is provided. Paying does not guarantee that the material will be deleted; it may lead to repeated demands. Do not send additional material or credentials. Preserve relevant messages, usernames, payment details and timestamps. Use the platform's reporting and account-security processes, and seek help from trusted people or appropriate authorities. If intimate images or threats involving a child are involved, do not redistribute the material; seek urgent guidance from appropriate authorities and specialist support."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Emotional pressure is part of the attack surface",
+        "body": "In security operations, social engineering is assessed by the behaviour it attempts to trigger: disclosure, payment, access approval, secrecy or bypass of procedure. Fear and guilt can be as effective as technical deception. Responders should preserve evidence, establish a safe communication channel, verify the underlying claim and avoid blaming the person targeted. Organisational procedures should make it easy to escalate threats without informal payments or unauthorised disclosure."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare before an emotional emergency",
+        "items": [
+          "Agree with family members how emergencies will be confirmed, including a second trusted contact.",
+          "Save official contact details for your bank, school, employer and other important services before you need them.",
+          "Never treat a caller's display name, profile photograph or knowledge of personal details as proof of identity.",
+          "For threats involving money, account access or private information, pause and involve a trusted person before acting.",
+          "Preserve the original messages, account details and timestamps; avoid editing or publicly reposting sensitive evidence.",
+          "If you feel unsafe or overwhelmed, move to a safe place and seek help from a trusted person or appropriate authority."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "A strong emotion is not proof",
+        "body": "Take genuine safety concerns seriously, but verify the person, claim and requested action separately. You do not have to obey an unverified threat in order to protect someone you love. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A01-M02-L03-Q01",
+        "prompt": "A caller threatens arrest unless you transfer money to a personal account immediately. What is the safest first response?",
+        "options": [
+          "Transfer the money to avoid trouble",
+          "Share your bank details so the caller can confirm your identity",
+          "End the call and verify the claim through independently obtained official channels",
+          "Ask the caller to send a payment link"
+        ],
+        "correctOption": 2,
+        "explanation": "A threat and deadline do not establish official authority. Do not pay or disclose information; verify the matter independently and seek appropriate advice."
+      },
+      {
+        "id": "CT-A01-M02-L03-Q02",
+        "prompt": "A WhatsApp message claims that your relative is in danger and tells you not to call them. What should you do?",
+        "options": [
+          "Transfer the requested amount immediately",
+          "Contact the relative or another trusted person using a previously verified route",
+          "Keep the matter secret because the sender requested it",
+          "Send your own OTP to prove you are family"
+        ],
+        "correctOption": 1,
+        "explanation": "Family-emergency claims should be checked through known contact routes. Secrecy and discouraging verification are warning signs."
+      },
+      {
+        "id": "CT-A01-M02-L03-Q03",
+        "prompt": "Someone threatens to publish private messages unless you pay. Which action is safest?",
+        "options": [
+          "Pay once and assume the material will be deleted",
+          "Send more private material to negotiate",
+          "Preserve evidence, avoid further disclosure and seek trusted platform or authority support",
+          "Delete every message before recording any details"
+        ],
+        "correctOption": 2,
+        "explanation": "Payment does not guarantee deletion and may invite further demands. Preserve evidence and use trusted reporting and support channels."
+      },
+      {
+        "id": "CT-A01-M02-L03-Q04",
+        "prompt": "Which statement best describes fear-based social engineering?",
+        "options": [
+          "Fear proves that the threat is genuine",
+          "A familiar profile photograph verifies the sender",
+          "The target should obey first and verify later",
+          "Fear is used to trigger rushed action, so the claim and requested action must be checked independently"
+        ],
+        "correctOption": 3,
+        "explanation": "Emotional pressure is a manipulation technique, not evidence. Separate the claim, available evidence and requested action before responding."
+      }
+    ]
   }
-
 };
