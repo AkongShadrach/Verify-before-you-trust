@@ -2392,6 +2392,96 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "A managed device may contain evidence or information subject to organisational and legal requirements. Follow the authorised response process before erasing."
       }
     ]
+  },
+  "CT-A06-M21-L04": {
+    lessonId: "CT-A06-M21-L04",
+    version: "1.0",
+    estimatedMinutes: 22,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "When a phone, tablet or computer is lost, stolen or accessed by someone else, the device is only one part of the incident. The accounts connected to it may still be reachable through active sessions, saved passwords, trusted-device approvals, recovery messages or a phone number. Securing those accounts quickly can prevent a missing device from becoming an email takeover, financial loss or wider identity compromise." },
+      { type: "heading", text: "Think beyond the missing device" },
+      { type: "paragraph", text: "A device may contain signed-in accounts even when you do not remember entering a password recently. Applications often keep sessions active to make everyday use convenient. A thief who can unlock the device, or who gains access through an exposed session, may be able to read messages, impersonate you, change account settings or request password resets elsewhere. A remote lock helps protect the physical device, but it does not automatically terminate every session or secure every account." },
+      { type: "bullet-list", title: "Prioritise accounts by their ability to cause further harm", items: ["Primary email accounts used for password resets, security alerts and account recovery.", "Mobile network accounts and phone numbers used to receive verification messages.", "Banking, payment, mobile-money and cryptocurrency services.", "Password managers, authenticator applications and passkey or trusted-device controls.", "Messaging and social media accounts that can be used to impersonate you or contact others.", "Cloud storage, work accounts and services containing personal, customer or organisational data."] },
+      { type: "heading", text: "Start from a trusted device and network" },
+      { type: "paragraph", text: "Use a device you trust and a network you consider safe. Navigate independently to the official website or application of each service. Do not follow sign-in links in unexpected messages claiming to help recover the missing device. If your primary phone number may be compromised, avoid relying on SMS sent to that number as your only way to secure accounts. Use an alternative recovery method that you control and contact the mobile operator through an official channel." },
+      { type: "steps", title: "Establish a secure response point", items: ["Use a trusted computer or another person's device only with their permission, and avoid saving credentials on it.", "Use a secure network and manually enter the official address of the service you need.", "Make sure the recovery email account or alternative authentication method you plan to use is itself secure.", "Keep a written incident timeline and provider reference numbers in a private location.", "If a work device is involved, notify the authorised IT or security team and follow its incident process."] },
+      { type: "heading", text: "Secure your primary email first" },
+      { type: "paragraph", text: "Email is often the control centre for digital identity. It may receive password-reset links, sign-in alerts, invoices, identity documents and private correspondence. If an attacker controls the email account, they may be able to reset other accounts even after the missing phone has been locked. Check the account's recent activity, signed-in devices, recovery email addresses, phone numbers, forwarding rules and connected applications." },
+      { type: "steps", title: "Email account containment", items: ["Access the email provider through its official website or application from a trusted device.", "Change the password if it may have been stored on or exposed through the missing device. Use a unique password.", "Review active sessions and sign out the missing device and any session you do not recognise.", "Check recovery email addresses, phone numbers, forwarding rules, filters and delegated access for unauthorised changes.", "Review recent security alerts and account activity, noting unfamiliar sign-ins or changes.", "Enable or verify strong multi-factor authentication using a method that is not dependent solely on the missing device or number.", "Secure the recovery account and store backup codes safely outside the missing device."] },
+      { type: "callout", tone: "principle", title: "Protect the account that protects the others", body: "A secure primary email account makes it harder for an attacker to reset other services. Prioritise it early, then review the accounts that depend on it." },
+      { type: "heading", text: "Revoke sessions and trusted-device access" },
+      { type: "paragraph", text: "Many services provide a security page showing devices, browsers or sessions that have accessed the account. Remove the missing device and revoke sessions you cannot identify. Some services distinguish between signing out of one device, revoking all sessions, removing a trusted device and deleting an account. Read the service's official instructions so you choose the correct control." },
+      { type: "paragraph", text: "Changing a password may invalidate some sessions, but not every service handles sessions in the same way. Do not assume a password change has removed all access. Where available, use the explicit sign-out-everywhere or revoke-session function and verify the result. Review connected applications, app-specific passwords, API tokens and delegated access if the account supports them." },
+      { type: "heading", text: "Protect financial and payment services" },
+      { type: "paragraph", text: "If a missing device contained banking or payment applications, contact the bank or provider promptly using a verified telephone number, official application or branch. Explain that the device is missing and ask what steps are available to suspend mobile access, block cards or tokens, reset mobile banking registration, revoke trusted-device authorisations and monitor transactions. Procedures differ between providers, so follow their official advice." },
+      { type: "steps", title: "Financial account response", items: ["Contact the bank or payment provider through an official channel from a separate device.", "Report any unauthorised transaction immediately and request a case or complaint reference.", "Ask whether mobile-app access, saved cards, payment tokens or trusted-device approvals should be suspended or reset.", "Review recent transfers, card transactions, beneficiaries and account-profile changes.", "Change exposed banking credentials through the provider's official process.", "Keep transaction alerts and evidence, and follow the provider's instructions for disputes and recovery."] },
+      { type: "paragraph", text: "For cryptocurrency services, distinguish between a custodial exchange account and a self-custody wallet. Contact an exchange through its official security process if its account session or device access may be exposed. A self-custody wallet's recovery phrase is not a customer-support password. Never send a phrase or private key to anyone claiming to freeze, recover or secure the wallet. If a secret phrase may have been exposed, treat the wallet as compromised and follow trusted wallet guidance to protect remaining assets." },
+      { type: "heading", text: "Secure your mobile number and messaging accounts" },
+      { type: "paragraph", text: "If the missing device contains your SIM or eSIM, contact the mobile operator to report the loss and ask about suspending the line, replacing the SIM and protecting the account against unauthorised replacement or number porting. Verify the operator's identity checks and keep the reference number. A replacement SIM may restore your number, but it does not by itself secure email, banking or messaging sessions." },
+      { type: "paragraph", text: "Messaging services may offer linked-device lists, session controls, PINs or registration locks. Use the official service to review linked devices and remove the missing one. Warn close contacts through another verified channel if there is a risk that someone may impersonate you, request money or distribute malicious links from your account." },
+      { type: "heading", text: "Secure work, cloud and social accounts" },
+      { type: "paragraph", text: "For a work device, the employer may be able to revoke corporate sessions, disable a managed account, rotate credentials or issue a remote wipe through approved management tools. Do not attempt to bypass those controls or independently erase a managed device. Report the loss promptly, especially if it held customer information, confidential documents, administrator access or regulated data." },
+      { type: "bullet-list", title: "Further checks", items: ["Review cloud-storage sharing links and remove links that should no longer be active.", "Revoke access for connected applications you do not recognise or no longer need.", "Review social-media sessions, recovery details, administrator roles and advertising or business account access.", "Check collaboration tools, remote-access services and work VPN sessions.", "Review password-manager devices and authenticator recovery options.", "Notify the organisation's privacy, compliance or security contact if personal or customer data may be involved."] },
+      { type: "scenario", title: "A missing phone and an unexpected bank alert", setting: "A trader in Abuja discovers that a phone containing email, messaging and mobile-banking applications has disappeared during a busy market day.", situation: "From a trusted laptop, the trader sees a bank notification for a transfer they did not make. A friend also reports receiving a message asking for an urgent loan from the trader's messaging account.", evidence: ["The phone is missing and its current location is uncertain.", "A financial transaction has been reported that the trader did not authorise.", "The messaging account may be used to impersonate the trader.", "The trader has access to a separate trusted laptop and can contact providers."], decision: "Should the trader wait to recover the phone before securing accounts, or contain the accounts and report the transaction immediately?", consequence: "Waiting may allow further transfers, password resets or fraudulent messages. A device location search alone cannot stop account misuse.", response: "The trader should contact the bank immediately through an official channel and report the transaction, secure the primary email account, revoke the missing device's sessions, contact the mobile operator, remove the missing device from messaging and other account lists, and warn contacts through a separate trusted channel. Preserve alerts and reference numbers." },
+      { type: "heading", text: "Preserve evidence while containing the incident" },
+      { type: "paragraph", text: "Keep relevant bank alerts, security notifications, suspicious messages, device-finding reports, support reference numbers and a timeline of actions. Record what was observed and when; avoid editing original messages or deleting evidence that may be needed for an investigation. If you take screenshots, store them securely and avoid sharing personal account details publicly. Follow official reporting procedures for suspected fraud, identity theft or workplace data exposure." },
+      { type: "steps", title: "Verify that account recovery is complete", items: ["Confirm that the primary email password and recovery methods are under your control.", "Confirm that the missing device's sessions and trusted-device access have been revoked where supported.", "Check that no unfamiliar recovery email, phone number, forwarding rule or connected application remains.", "Confirm with the bank or payment provider that reported transactions and access restrictions have been handled.", "Verify that the mobile operator has secured the line and completed any requested SIM replacement or suspension.", "Check messaging, social, cloud and work accounts for suspicious activity and unauthorised changes.", "Re-enable or configure strong authentication on a replacement device using official instructions.", "Continue monitoring important accounts and keep the incident references until the matter is resolved."] },
+      { type: "callout", tone: "warning", title: "Expect follow-up recovery scams", body: "After a device loss or financial incident, criminals may pose as bank staff, mobile operators, police officers, wallet support agents or recovery specialists. They may know some details about the incident. Independently contact each organisation using a verified channel, and never disclose passwords, one-time codes, private keys or recovery phrases." },
+      { type: "professional-insight", title: "Identity containment must be coordinated", body: "Incident responders map the missing device to identities, sessions, recovery channels, financial services and organisational access. They revoke exposed access, preserve evidence, communicate with service owners and verify each control rather than assuming one password change resolves the incident." },
+      { type: "callout", tone: "takeaway", title: "Secure identities, not just hardware", body: "Use a trusted device to protect primary email, revoke sessions, contact financial and mobile providers, secure messaging and work accounts, preserve evidence and verify recovery. The missing device may be recovered later; account containment should not wait." },
+      { type: "practical-action", title: "Build your account-containment priority list", text: "List the accounts that would cause the greatest harm if accessed through your phone or computer. Mark the official recovery route for each, identify how to revoke its sessions and record a separate provider contact method. Store the list securely without including passwords, one-time codes or recovery phrases." }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A06-M21-L04-Q01",
+        prompt: "Why should a person secure their primary email account early after losing a phone?",
+        options: [
+          "Email is always the only account on a phone",
+          "Email may be used to reset passwords and control recovery for many other accounts",
+          "Changing an email password automatically blocks every bank card",
+          "Email security makes a missing device appear on a map"
+        ],
+        correctOption: 1,
+        explanation: "Primary email often receives password-reset links and security alerts. If it is compromised, an attacker may take over other accounts."
+      },
+      {
+        id: "CT-A06-M21-L04-Q02",
+        prompt: "After changing a password, what should you do if the service provides a separate session-revocation option?",
+        options: [
+          "Assume every session has already ended",
+          "Share the new password with the person who found the device",
+          "Use the official security page to revoke the missing device's session and verify the result",
+          "Delete the email account immediately"
+        ],
+        correctOption: 2,
+        explanation: "Session handling differs by service. Explicitly revoke the missing device's session where supported and check the account's device list."
+      },
+      {
+        id: "CT-A06-M21-L04-Q03",
+        prompt: "You notice an unauthorised bank transfer after your phone goes missing. What is the priority?",
+        options: [
+          "Contact the bank or payment provider immediately through an official channel and report the transaction",
+          "Wait until the phone is recovered",
+          "Post your banking details online to ask for help",
+          "Send your PIN to a caller claiming to be bank support"
+        ],
+        correctOption: 0,
+        explanation: "Prompt reporting allows the provider to advise on account restrictions, transaction disputes and further protection. Never disclose PINs or authentication codes."
+      },
+      {
+        id: "CT-A06-M21-L04-Q04",
+        prompt: "What should you do if a self-custody wallet recovery phrase may have been exposed through a missing device?",
+        options: [
+          "Send the phrase to a recovery agent for verification",
+          "Assume uninstalling the wallet makes the phrase secret again",
+          "Reuse the same phrase in a new wallet without checking",
+          "Treat the wallet as compromised and follow trusted wallet guidance to secure remaining assets"
+        ],
+        correctOption: 3,
+        explanation: "An exposed recovery phrase should no longer be trusted as secret. Never disclose it to support agents; use official wallet guidance to protect remaining assets."
+      }
+    ]
   }
 ,
 };
