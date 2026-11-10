@@ -484,136 +484,240 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A06-M23-L03": {
-    "lessonId": "CT-A06-M23-L03",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A suspicious website may use a misleading domain, imitate a trusted brand, redirect visitors through several pages or ask for information unrelated to the task. Website verification means collecting enough independent evidence to decide whether to proceed, stop or report."
-      },
-      {
-        "type": "heading",
-        "text": "Look beyond the logo"
-      },
-      {
-        "type": "paragraph",
-        "text": "Check the domain carefully. Attackers may use misspellings, extra characters, lookalike letters, misleading subdomains or names that place a trusted brand beside unrelated words. A page at a subdomain such as bank.example.attacker.test belongs to the registrable domain attacker.test, not necessarily to the bank named at the beginning."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Warning signs worth investigating",
-        "items": [
-          "A domain that differs slightly from the organisation's known domain.",
-          "A brand name placed in a subdomain or path to create a false impression.",
-          "Unsolicited requests for passwords, card PINs, OTPs or wallet recovery phrases.",
-          "Urgent threats, guaranteed rewards or pressure to pay immediately.",
-          "Contact details that cannot be confirmed through an independent official source.",
-          "Unexpected redirects, downloads or permission requests."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A cloned mobile banking login",
-        "setting": "A trader in Ugep searches for a bank's online portal after receiving a message about an account upgrade.",
-        "situation": "A search result opens a page with the bank's logo, but the domain includes extra words and the page asks for the card PIN and an OTP before showing account information.",
-        "evidence": [
-          "The link came from an unsolicited message.",
-          "The domain does not match the bank's known address.",
-          "The page asks for secrets that should not be disclosed to a person or generic form.",
-          "The upgrade message has not been confirmed by the bank."
-        ],
-        "decision": "Should the trader complete the form because the page looks familiar?",
-        "consequence": "The information may be collected by an attacker for unauthorised transactions or account takeover.",
-        "response": "Close the page without entering information. Open the bank's official app or type a known address, and contact the bank through a verified support channel. If details were submitted, report the exposure immediately."
-      },
-      {
-        "type": "heading",
-        "text": "Verify through independent evidence"
-      },
-      {
-        "type": "steps",
-        "title": "A practical website-verification sequence",
-        "items": [
-          "Do not use the suspicious page's own phone number, email address or support link as your only verification source.",
-          "Reach the organisation through a known app, saved bookmark, official document or independently confirmed contact method.",
-          "Compare the domain exactly with the address published by the organisation through its trusted channels.",
-          "Check the organisation's identity and relevant authorisation through official registers or regulators where the activity requires it.",
-          "Look for consistent contact details, policies and business information, while remembering that these can also be copied.",
-          "Treat unusual payment instructions, urgency and requests for authentication secrets as reasons to stop.",
-          "If evidence remains uncertain, do not proceed; report the link to the impersonated organisation or relevant platform."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Never provide your PIN, OTP or recovery phrase to prove that a website is genuine",
-        "body": "A legitimate verification process should not require you to disclose secrets to an unknown sender or support agent. Stop if a page asks for credentials unrelated to the service's normal sign-in process."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Use multiple signals, not a single reputation score",
-        "body": "Threat analysts correlate URL structure, domain and certificate context, redirect chains, hosting indicators, page content and reputation intelligence. Reputation feeds can be incomplete or delayed. A clean result is not proof of safety, and a suspicious indicator should be interpreted with context."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify the domain and the organisation independently",
-        "body": "Do not trust a website because it uses a familiar logo, appears in search results or has a secure connection."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M23-L03-Q01",
-        "prompt": "Which is the strongest way to verify a bank website?",
-        "options": [
-          "Trust the logo and colours",
-          "Use the bank's independently reached official app or known domain",
-          "Follow the first sponsored search result",
-          "Use a link from an unknown message"
-        ],
-        "correctOption": 1,
-        "explanation": "Reach the bank through a known trusted channel rather than the suspicious page."
-      },
-      {
-        "id": "CT-A06-M23-L03-Q02",
-        "prompt": "What is a misleading subdomain example?",
-        "options": [
-          "A domain published by the organisation",
-          "bank.example.attacker.test, where the registrable domain is attacker.test",
-          "A saved official bookmark",
-          "A known bank application"
-        ],
-        "correctOption": 1,
-        "explanation": "The rightmost registrable domain determines the site owner; brand text earlier in the hostname can mislead."
-      },
-      {
-        "id": "CT-A06-M23-L03-Q03",
-        "prompt": "A page asks for your card PIN and OTP to activate an account upgrade. What should you do?",
-        "options": [
-          "Enter them quickly",
-          "Stop and contact the bank through a verified channel",
-          "Send the details to the page's support chat",
-          "Post them for verification"
-        ],
-        "correctOption": 1,
-        "explanation": "Do not disclose authentication secrets through unsolicited or unverified forms."
-      },
-      {
-        "id": "CT-A06-M23-L03-Q04",
-        "prompt": "Why should you not rely on one URL reputation result?",
-        "options": [
-          "Reputation data may be incomplete or delayed",
-          "A clean result proves the site is safe",
-          "A reputation result confirms business registration",
-          "A reputation result replaces domain checking"
-        ],
-        "correctOption": 0,
-        "explanation": "Threat intelligence is useful evidence but does not guarantee that a site is safe."
-      }
-    ]
-  },
+  "lessonId": "CT-A06-M23-L03",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A suspicious website may imitate a trusted brand, use a misleading domain, redirect visitors through several pages or request information unrelated to the task. A convincing design is easy to copy. Website verification means examining the address, the context in which you reached the page, its behaviour and the organisation behind it before deciding whether to proceed, stop or report."
+    },
+    {
+      "type": "heading",
+      "text": "Look beyond the logo and page design"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fraudulent websites often copy familiar logos, colours, product photographs, login layouts and customer-service language. Some even copy genuine terms and contact details. Visual similarity is weak evidence because a page can be reproduced without the organisation's permission. Begin with the full address in the browser, then verify the organisation through a separate trusted channel."
+    },
+    {
+      "type": "heading",
+      "text": "Read the complete domain name"
+    },
+    {
+      "type": "paragraph",
+      "text": "A web address can contain a scheme such as https, a hostname, an optional port, a path, query parameters and a fragment. The hostname is especially important. Identify the actual registered domain rather than assuming that a familiar brand word anywhere in the address makes it official. In a hostname such as bank.example.attacker.test, the registrable domain is attacker.test; the word bank is only part of a subdomain."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Domain warning signs",
+      "items": [
+        "Misspellings, added or missing letters, substituted characters or repeated words.",
+        "Extra terms such as login, secure, verify or support attached to a brand name in an unfamiliar domain.",
+        "A familiar brand appearing only in a subdomain or in the page path, while the registered domain belongs to someone else.",
+        "Unusual domain endings or a domain that differs from the address published by the organisation.",
+        "Lookalike characters from other alphabets that make a hostname appear similar to a genuine one.",
+        "A shortened URL or link preview that does not reveal the final destination."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Be careful with internationalised domain names. Some characters from different writing systems can look almost identical to Latin letters. Browsers apply display and safety rules, but users should still compare the hostname with an independently confirmed official address. Do not assume that a familiar-looking spelling is genuine."
+    },
+    {
+      "type": "heading",
+      "text": "Understand subdomains, paths and search results"
+    },
+    {
+      "type": "paragraph",
+      "text": "A subdomain appears before the registered domain, while a path appears after the domain and first slash. Attackers can place a brand name in a subdomain or path to make an address look reassuring. Search results can also contain sponsored advertisements, copied business listings or newly created sites. Search ranking is not proof of ownership, safety or regulatory approval. Check the complete destination before interacting."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, a search for a bank may display an advertisement that resembles the bank's login page. The advertisement label does not certify the destination. Prefer the bank's official app, a saved bookmark you created from a verified source, or an address independently published by the bank. Never choose a login page solely because it appears first in search."
+    },
+    {
+      "type": "heading",
+      "text": "Assess the context and the request"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Questions to ask before proceeding",
+      "items": [
+        "Did I expect this website or link, and does the reason for visiting make sense?",
+        "Who sent the link, and can I verify that sender independently?",
+        "Does the website request only information needed for the service?",
+        "Is there pressure to act immediately, pay a fee, claim a prize or avoid an alleged penalty?",
+        "Does the payment destination match the organisation and transaction I intended?",
+        "Does the page ask for a PIN, one-time password, private key or recovery phrase that should never be disclosed?",
+        "Are its contact details and organisational claims independently verifiable?"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Watch for copied identities and false claims"
+    },
+    {
+      "type": "paragraph",
+      "text": "A suspicious website may impersonate a bank, government agency, courier, school, employer, charity, investment company, online shop or cryptocurrency platform. It may display registration numbers, testimonials, certificates, badges or photographs that have been copied or fabricated. Treat these as claims to verify, not as proof. Check registration or authorisation through the relevant official register or regulator where applicable, and contact the organisation through independently obtained details."
+    },
+    {
+      "type": "paragraph",
+      "text": "For Nigerian services, do not assume that a displayed CAC number, government logo, NIN reference or financial-service badge proves legitimacy. Check the relevant official source and make sure the name and details match the actual entity. A registration record alone may not authorise a business to provide a regulated financial or investment service."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise suspicious page behaviour"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Behaviour that should make you pause",
+      "items": [
+        "A login form appears after an unexpected redirect to an unfamiliar domain.",
+        "A page repeatedly opens pop-ups, new tabs or unrelated advertisements.",
+        "A website triggers an unexpected download or asks you to install an extension or application.",
+        "A page requests broad device permissions that do not match its purpose.",
+        "A payment page changes the beneficiary or requests payment to an unrelated personal account.",
+        "A page displays fake virus alerts, countdowns or threats designed to prevent you from closing it.",
+        "The site asks you to disable security tools, ignore browser warnings or share your screen with an unknown support agent."
+      ]
+    },
+    {
+      "type": "scenario",
+      "title": "A cloned mobile banking login",
+      "setting": "A trader in Ugep searches for a bank's online portal after receiving a message about an account upgrade.",
+      "situation": "A sponsored search result opens a page displaying the bank's logo. The address contains extra words and an unrelated registered domain. The page requests the trader's card PIN and a one-time password before showing account information.",
+      "evidence": [
+        "The account-upgrade message was unsolicited and has not been confirmed by the bank.",
+        "The hostname does not match the bank's independently confirmed official domain.",
+        "The search result is an advertisement, not proof that the destination is genuine.",
+        "The form requests sensitive authentication details unrelated to a safe account-verification process."
+      ],
+      "decision": "Should the trader complete the form because the page looks familiar and appeared in search results?",
+      "consequence": "The information could be captured by an attacker and used in an attempted account takeover or unauthorised transaction.",
+      "response": "Close the page without entering details. Open the bank's official application or independently confirmed website and contact verified support. If credentials or codes were already disclosed, contact the bank immediately and follow its account-security instructions."
+    },
+    {
+      "type": "heading",
+      "text": "Verify through independent evidence"
+    },
+    {
+      "type": "steps",
+      "title": "A practical website-verification sequence",
+      "items": [
+        "Pause and do not enter information while the destination is uncertain.",
+        "Inspect the full hostname and identify the actual registered domain; do not rely on brand text in a subdomain or path.",
+        "Reach the organisation through a known official app, a trusted bookmark or contact details independently obtained from a reliable source.",
+        "Compare the address exactly with the domain published through the organisation's trusted channels.",
+        "Verify relevant business registration, professional status or regulatory authorisation through the appropriate official source.",
+        "Check whether the request, payment method and information being collected are proportionate to the service.",
+        "If the evidence is incomplete or inconsistent, do not proceed; report the suspicious page to the impersonated organisation, browser or relevant platform."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Use reputation and URL-checking tools carefully"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser protections and reputable URL-reputation services can help identify known phishing, malware or deceptive pages. They are useful supporting evidence, not guarantees. New malicious sites may not yet appear in a database, a legitimate site may have been compromised after its last review, and different services may return different results. A clean result does not override a suspicious domain, unexpected message or inappropriate request."
+    },
+    {
+      "type": "paragraph",
+      "text": "Do not submit private or personalised links to public scanning services if they contain access tokens, password-reset codes, private document identifiers or other sensitive information. For a suspicious link, preserve the message and report it through the appropriate provider. If you are part of an organisation, follow its approved security-reporting process."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Never disclose secrets to prove that a website is genuine",
+      "body": "Do not provide your card PIN, one-time code, account password, private key or wallet recovery phrase to an unknown sender, support agent or unexpected form. Stop if a page asks for secrets outside the service's normal, verified sign-in process."
+    },
+    {
+      "type": "heading",
+      "text": "What to do if you have already interacted"
+    },
+    {
+      "type": "steps",
+      "title": "Respond based on what you shared",
+      "items": [
+        "If you only opened the page, close it and avoid further interaction or downloads.",
+        "If you entered a password, navigate independently to the genuine service, change the password and review active sessions and recovery details.",
+        "If you disclosed a one-time code or approved an unexpected login, contact the service provider immediately and secure the account.",
+        "If you submitted card or banking details, contact your bank or payment provider through its official channel without delay.",
+        "If you installed a file or application, stop using it and seek help from trusted technical support; do not enter further credentials on the potentially affected device.",
+        "Keep the original message, full URL, screenshots and relevant times as evidence, while protecting personal information.",
+        "Report the impersonation to the organisation and the platform where the link was distributed."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Correlate multiple indicators",
+      "body": "Threat analysts examine URL structure, registrable domains, certificate context, DNS and hosting information, redirect chains, page content, scripts, reputation intelligence and the circumstances in which a link was delivered. Each indicator has limitations. A clean reputation result or valid certificate is not proof of safety; decisions should be based on multiple independent signals and the potential impact of proceeding."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Verify the domain and the organisation independently",
+      "body": "Do not trust a website because it uses a familiar logo, appears near the top of search results or has HTTPS. Inspect the actual domain, question unexpected requests and use trusted channels to confirm the organisation."
+    },
+    {
+      "type": "practical-action",
+      "title": "Compare a website address with an official source",
+      "text": "Choose a familiar public service that you are authorised to visit. Read its complete hostname and identify its registered domain. Then obtain the organisation's official web address from a separate trusted source and compare the two. Do not sign in, submit personal information, pay money or download files during this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M23-L03-Q01",
+      "prompt": "Which is the strongest way to reach and verify your bank's online service?",
+      "options": [
+        "Trust a page because it displays the bank's logo",
+        "Use the bank's independently reached official app or confirmed domain",
+        "Choose the first sponsored search result",
+        "Follow a login link from an unknown message"
+      ],
+      "correctOption": 1,
+      "explanation": "An independently confirmed official app or domain avoids relying on an unsolicited link, copied branding or sponsored placement."
+    },
+    {
+      "id": "CT-A06-M23-L03-Q02",
+      "prompt": "What is the actual registered domain in the hostname bank.example.attacker.test?",
+      "options": [
+        "bank.example",
+        "example.attacker",
+        "attacker.test",
+        "bank.example.attacker.test"
+      ],
+      "correctOption": 2,
+      "explanation": "The registrable domain is attacker.test. The preceding text is made up of subdomains and does not make the address a bank-owned domain."
+    },
+    {
+      "id": "CT-A06-M23-L03-Q03",
+      "prompt": "A page asks for your card PIN and one-time password to activate an account upgrade. What should you do?",
+      "options": [
+        "Enter them quickly before the offer expires",
+        "Send the details to the page's support chat",
+        "Stop and contact the bank through an independently verified channel",
+        "Share the details with a friend to confirm the page"
+      ],
+      "correctOption": 2,
+      "explanation": "Do not disclose authentication secrets through an unsolicited or unverified form. Contact the bank using its official application or verified support channel."
+    },
+    {
+      "id": "CT-A06-M23-L03-Q04",
+      "prompt": "Why should you not rely on a single clean URL-reputation result?",
+      "options": [
+        "Reputation data can be incomplete or delayed, and a legitimate site may later be compromised",
+        "A clean result proves that a business is registered",
+        "A reputation result confirms that every payment is safe",
+        "A reputation result replaces checking the domain and the request"
+      ],
+      "correctOption": 0,
+      "explanation": "Reputation services are useful supporting evidence, but new threats may not be listed and compromised sites can change. Combine independent checks."
+    }
+  ]
+},
   "CT-A06-M23-L04": {
     "lessonId": "CT-A06-M23-L04",
     "version": "1.0",
