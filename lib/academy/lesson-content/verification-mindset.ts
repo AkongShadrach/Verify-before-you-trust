@@ -159,5 +159,163 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "HTTPS protects the connection in transit. It does not by itself establish that a website is legitimate or belongs to the organisation it claims to represent."
       }
     ]
+  },
+  {
+    lessonId: "CT-A01-M01-L02",
+    version: "1.0",
+    estimatedMinutes: 14,
+    contentStatus: "draft",
+    blocks: [
+      {
+        type: "lead",
+        text: "A convincing appearance can influence your first impression, but it cannot establish that a message, document, profile, payment alert or website is genuine. Evidence is information that can be checked and that directly supports a particular claim. This lesson develops the habit of separating what something looks like from what it actually proves."
+      },
+      {
+        type: "heading",
+        text: "Appearance is a clue, not confirmation"
+      },
+      {
+        type: "paragraph",
+        text: "Fraudulent content can copy logos, colours, signatures, profile photographs, letterheads and familiar writing styles. A screenshot can be edited, an email display name can be changed, and a social profile can imitate a real person. These features may help you decide what to investigate, but they are weak evidence of identity or authenticity because an impostor can reproduce them."
+      },
+      {
+        type: "bullet-list",
+        title: "Common appearances that can mislead",
+        items: [
+          "A bank logo on a text message does not prove the bank sent it.",
+          "A familiar display name or profile photo does not prove who controls the account.",
+          "A payment receipt image does not prove that funds reached your account.",
+          "A certificate or offer letter does not prove that the issuing organisation recognises it.",
+          "A padlock or HTTPS connection does not prove that a website is the genuine website of the named organisation."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Ask what the evidence actually proves"
+      },
+      {
+        type: "paragraph",
+        text: "Evidence should be assessed against a specific claim. A screenshot may prove that someone created or possesses an image; it does not necessarily prove the event depicted happened. A caller's knowledge of personal details may show that the caller has access to those details; it does not establish their authority. An email arriving from a familiar display name does not prove that the genuine account owner sent it. Avoid allowing one piece of evidence to prove more than it can support."
+      },
+      {
+        type: "steps",
+        title: "Evaluate evidence in five steps",
+        items: [
+          "State the exact claim being made, such as 'the transfer has arrived' or 'this person represents my bank'.",
+          "Identify the source of the evidence and whether that source can be independently trusted.",
+          "Check whether the evidence is current, complete and relevant to the claim.",
+          "Look for independent confirmation from the actual service, organisation, account or person involved.",
+          "Decide whether the evidence is sufficient for the risk of the action. If it is not, pause and seek stronger confirmation."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Prefer evidence from the authoritative source"
+      },
+      {
+        type: "paragraph",
+        text: "The strongest practical confirmation usually comes from the system or organisation responsible for the fact being checked. To confirm a bank transfer, inspect the receiving account's transaction history or contact the bank through its official channel. To confirm a job offer, contact the employer through contact details independently obtained from its established website or office. To confirm a person's unusual request, use a previously verified number or a separate trusted communication channel."
+      },
+      {
+        type: "heading",
+        text: "Check context, not just isolated details"
+      },
+      {
+        type: "paragraph",
+        text: "Genuine information can be copied and used in a misleading context. An old payment receipt may be presented as a new payment. A real company name may appear on a fake recruitment advert. A legitimate website may be linked from a fraudulent message in a way that hides a different destination. Check dates, amounts, account identifiers, recipient details, the exact web address and whether the request fits the normal process. A detail that is accurate in isolation may still not validate the whole request."
+      },
+      {
+        type: "scenario",
+        title: "The payment alert that looks official",
+        setting: "A phone accessories seller in Calabar is waiting for a customer to pay ₦85,000 for a device.",
+        situation: "The customer shows the seller a screenshot with the bank's logo, the seller's name, the amount and a successful transaction message. The customer says the banking app is slow and asks to take the phone immediately.",
+        evidence: [
+          "The seller can see only an image on the customer's phone.",
+          "The seller's own banking app has not shown a matching incoming transaction.",
+          "The screenshot contains the expected name and amount, but those details can be edited or reused.",
+          "The customer is applying pressure to release the device before confirmation."
+        ],
+        decision: "Does the screenshot prove that the seller has received ₦85,000?",
+        consequence: "If the seller treats the image as proof and releases the device, the payment may never arrive. The seller may lose both the product and the opportunity to resolve the transaction before handover.",
+        response: "Do not release the device based only on the screenshot. Check the receiving account or merchant transaction record directly. If the transaction is pending or absent, explain that the goods can be released after confirmed payment. Keep the interaction calm and retain relevant records if a dispute arises."
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "Do not confuse a copy with the original record",
+        body: "A screenshot, forwarded message, printed document or screen recording can be useful context, but it is not automatically an authoritative record. Confirm important facts at the source that controls them."
+      },
+      {
+        type: "professional-insight",
+        title: "Evidence quality should match decision impact",
+        body: "Security teams distinguish indicators from confirmation. A suspicious logo mismatch may be an indicator; an independently verified account record is stronger evidence of a transaction. For high-impact actions, such as changing supplier bank details, granting administrator access or disclosing sensitive records, require stronger confirmation and an auditable approval process."
+      },
+      {
+        type: "practical-action",
+        title: "Practise separating appearance from proof",
+        items: [
+          "Choose a recent message, payment claim or online offer and write down exactly what it claims.",
+          "List the visible features that make it look genuine, then identify which of those features an impostor could copy.",
+          "Identify the authoritative source that could confirm the claim independently.",
+          "For any important payment, access or identity request, wait for that confirmation before acting."
+        ]
+      },
+      {
+        type: "callout",
+        tone: "takeaway",
+        title: "Evidence must support the exact claim",
+        body: "Do not ask only whether something looks genuine. Ask what it proves, who can verify it and whether that verification is independent. Appearance may attract attention; evidence should guide the decision."
+      }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A01-M01-L02-Q01",
+        prompt: "A message contains a bank logo and the bank's familiar colours. What does this establish?",
+        options: [
+          "The bank definitely sent the message",
+          "The message is safe to follow",
+          "Only that the message displays copied or familiar branding; the sender still needs verification",
+          "That the account mentioned in the message exists"
+        ],
+        correctOption: 2,
+        explanation: "Branding can be copied. It is a clue to investigate, not proof of the sender's identity or the message's legitimacy."
+      },
+      {
+        id: "CT-A01-M01-L02-Q02",
+        prompt: "A customer shows a screenshot of a successful transfer, but no payment appears in your receiving account. What is the strongest next step?",
+        options: [
+          "Release the goods because the screenshot looks official",
+          "Confirm the transaction through your own bank or merchant account records",
+          "Accept the customer's explanation that the bank is delayed",
+          "Ask the customer to send the screenshot to another person"
+        ],
+        correctOption: 1,
+        explanation: "The receiving account or official transaction record is the appropriate source for confirming whether funds arrived."
+      },
+      {
+        id: "CT-A01-M01-L02-Q03",
+        prompt: "Why should evidence be checked against the exact claim being made?",
+        options: [
+          "Because one genuine detail proves every part of a request",
+          "Because evidence may support a limited fact without proving the wider claim",
+          "Because screenshots are always false",
+          "Because official organisations never use digital messages"
+        ],
+        correctOption: 1,
+        explanation: "A real company name, accurate personal detail or copied receipt may be genuine in isolation but does not prove the whole request is authentic."
+      },
+      {
+        id: "CT-A01-M01-L02-Q04",
+        prompt: "Which is generally the strongest way to verify an unusual request from someone claiming to be a colleague?",
+        options: [
+          "Trust the display name and profile photo",
+          "Reply in the same suspicious conversation",
+          "Use a previously verified contact method or separate trusted channel",
+          "Accept the request if its wording sounds familiar"
+        ],
+        correctOption: 2,
+        explanation: "A separate, previously verified communication route helps confirm the person's identity without relying on the potentially compromised channel."
+      }
+    ]
   }
 };
