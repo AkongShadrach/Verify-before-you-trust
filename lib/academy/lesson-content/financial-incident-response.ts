@@ -4,7 +4,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
   "CT-A09-M31-L01": {
     "lessonId": "CT-A09-M31-L01",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -74,6 +74,195 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "A bank or legitimate support representative should not need you to reveal an OTP, PIN, password or full card security code in order to report a suspicious transaction."
       },
       {
+        "type": "heading",
+        "text": "Understand the scope of a financial incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "A financial incident is not limited to money disappearing from a bank account. It may involve unauthorised access to a payment application, exposure of card details, fraudulent use of a SIM-linked account, manipulation of a POS transaction, a compromised merchant account or a payment instruction changed through email impersonation. Some incidents begin with a technical compromise, while others rely on deception. The response should identify what was affected, stop further exposure and report through the institution responsible for the affected service."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Financial services and channels that may be affected",
+        "items": [
+          "Bank accounts accessed through mobile, internet or branch banking.",
+          "Debit and credit cards used online, at ATMs or through POS terminals.",
+          "Mobile-money and wallet services linked to a phone number.",
+          "Merchant and agent accounts used to receive customer payments.",
+          "Cryptocurrency exchange accounts and custodial wallet services.",
+          "Business payment platforms, supplier portals and invoice workflows."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish unauthorised activity from a transaction problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every unfamiliar entry proves fraud. A merchant may appear under a payment processor's name, a pending authorisation may later disappear, and a delayed reversal may take time to display. A duplicate notification is not always a duplicate debit. Compare the amount, date, time, status and transaction reference in the institution's official records. If the transaction is not yours or you suspect credentials have been misused, report it promptly even while the institution investigates its status."
+      },
+      {
+        "type": "steps",
+        "title": "Verify a suspicious financial entry",
+        "items": [
+          "Open the bank or payment provider's official application independently.",
+          "Check the transaction status rather than relying only on an SMS or push notification.",
+          "Compare the amount, currency, date, time, reference and merchant or recipient details.",
+          "Check whether the entry is pending, completed, reversed or duplicated.",
+          "Consider whether a household member or authorised user may have made the payment, without assuming that they did.",
+          "If you still do not recognise or authorise it, report it as suspected unauthorised activity through a verified channel.",
+          "Keep the original notification and transaction details for the investigation."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Verify the record, not just the alert",
+        "body": "Messages can be delayed, spoofed or incomplete. Confirm suspicious activity in the official account record and contact the institution independently."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise warning signs around a financial account"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Possible indicators of compromise or fraud",
+        "items": [
+          "Transfers, withdrawals, card purchases or merchant payments you did not authorise.",
+          "Unexpected OTPs, password-reset messages or sign-in notifications.",
+          "A sudden loss of mobile network service that may indicate a SIM-related problem.",
+          "A changed phone number, email address, device or recovery setting that you did not approve.",
+          "New beneficiaries, saved cards, payment mandates or transfer limits.",
+          "A request to move funds to a so-called safe account to prevent fraud.",
+          "A caller or message asking for a PIN, OTP, password or full card security details."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Take immediate protective action"
+      },
+      {
+        "type": "paragraph",
+        "text": "When you suspect active financial compromise, do not wait for repeated losses before reporting it. Contact the relevant bank, card issuer, wallet provider or payment service using a verified channel. Explain that the activity is unauthorised or suspicious and ask which protective measures are available for the affected account or payment instrument. Depending on the circumstances, the institution may advise blocking a card, restricting digital transactions, changing credentials, disabling a payment mandate or securing a wallet. Follow the institution's instructions and keep a record of the actions taken."
+      },
+      {
+        "type": "steps",
+        "title": "First-response sequence",
+        "items": [
+          "Stop interacting with suspicious callers, links, messages or payment instructions.",
+          "Use a trusted device and independently open the provider's official application or website.",
+          "Contact the responsible institution's verified fraud or customer-support channel immediately.",
+          "Identify the affected account, card, wallet, transaction and approximate time of the incident.",
+          "Ask what temporary restrictions or protective controls are appropriate.",
+          "Secure exposed credentials and linked email or phone recovery channels using official controls.",
+          "Preserve transaction records, alerts, messages and the institution's complaint reference.",
+          "Follow up through the institution's documented process and record each response."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Reject the safe-account instruction",
+        "body": "A caller who tells you to transfer your money to a different account to keep it safe may be attempting to steal it. End the contact and verify any concern directly with your bank."
+      },
+      {
+        "type": "heading",
+        "text": "Protect authentication and personal information"
+      },
+      {
+        "type": "paragraph",
+        "text": "Never disclose a banking PIN, password, OTP, card PIN, CVV or recovery code to someone who contacts you. A genuine investigation may require identity checks, but those checks should take place through the institution's established process. Do not install remote-access software or share your screen because an unsolicited caller says it is necessary to reverse a transaction. If you have already disclosed a secret, tell the institution and treat the credential as exposed."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the Nigerian payment context"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Nigeria, a person may encounter transfers between bank accounts, instant payment notifications, card transactions, ATM withdrawals, POS purchases, agent banking and mobile or online payment services. The customer may interact with a sending bank, receiving bank, card issuer, merchant, payment service provider or agent. Report to the institution that holds the affected account or issued the payment instrument, and ask it to explain the applicable complaint route. If the issue involves a merchant or agent, preserve the location, terminal or receipt details where available. Do not assume that a social media contact or unofficial recovery agent can intervene in the payment system."
+      },
+      {
+        "type": "scenario",
+        "title": "A POS amount differs from the agreed purchase",
+        "setting": "A customer in Ugep pays for household items at a local shop using a bank card.",
+        "situation": "The customer agrees to pay ₦18,500, but the banking application later shows a completed POS debit of ₦81,500. The printed receipt is still available.",
+        "evidence": [
+          "The amount shown in the official account record differs from the agreed amount.",
+          "The customer has a receipt and transaction notification.",
+          "The POS terminal or merchant details may help identify the payment.",
+          "The customer has not yet reported the discrepancy."
+        ],
+        "decision": "What should the customer do before assuming the difference will correct itself?",
+        "consequence": "Delay may make it harder to establish the details promptly, and the customer may lose important evidence.",
+        "response": "Preserve the receipt and transaction reference, verify the completed debit in the official banking application and contact the card-issuing bank through a verified channel to dispute the amount. Do not disclose the card PIN or OTP to the merchant or an unsolicited caller."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve records without exposing secrets"
+      },
+      {
+        "type": "paragraph",
+        "text": "Useful records include the transaction reference, amount, date and time, recipient or merchant details, terminal information, receipts, relevant messages and the institution's case number. Keep original records where possible and make clear notes about what happened and when. Redact account numbers or personal information before sharing records publicly. Never include a PIN, password, OTP, CVV, private key or wallet recovery phrase in a complaint attachment or public post."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A safe incident record should include",
+        "items": [
+          "A factual timeline of when the activity was noticed and reported.",
+          "The transaction reference, amount, currency, date and time.",
+          "The merchant, recipient, channel or terminal details visible in official records.",
+          "The account or payment instrument affected, described without publishing secrets.",
+          "Copies of relevant receipts, notifications and communications.",
+          "The institution contacted, complaint reference and instructions received.",
+          "A record of protective actions taken and any follow-up date provided."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand reporting and recovery expectations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Reporting quickly is important, but it does not guarantee that money will be returned. The institution may need to investigate the transaction, contact another provider or follow a formal dispute process. The outcome can depend on the payment type, transaction status, timing, evidence and applicable rules. Ask for the institution's expected next steps and complaint escalation route. Be cautious of anyone who promises a guaranteed refund in exchange for a fee, OTP or private account information."
+      },
+      {
+        "type": "scenario",
+        "title": "A mobile banking customer receives an unexpected OTP",
+        "setting": "A teacher in Calabar receives an OTP while preparing dinner and has not opened the banking application.",
+        "situation": "A few minutes later, an unknown caller claims that a transfer is pending and asks the teacher to read out the code so it can be cancelled.",
+        "evidence": [
+          "The OTP was not requested by the account holder.",
+          "The caller initiated contact and has not been independently verified.",
+          "The caller asks for a secret authentication code.",
+          "The teacher can contact the bank through its official application."
+        ],
+        "decision": "How should the teacher respond to the OTP and the call?",
+        "consequence": "Sharing the OTP may authorise an action the account holder did not intend.",
+        "response": "Do not disclose the code. End the call, check the account through the official application and contact the bank independently to report the unexpected OTP and request guidance on securing the account."
+      },
+      {
+        "type": "heading",
+        "text": "Know when to escalate"
+      },
+      {
+        "type": "paragraph",
+        "text": "Escalate immediately when funds are still leaving the account, the account is inaccessible, a card or SIM may be compromised, an attacker is impersonating you, or a business payment instruction has been changed. Contact the institution responsible for the affected service and follow its formal complaint process. If the institution does not resolve the complaint, ask for its official escalation route and consult the relevant regulator's current consumer complaint guidance. Keep the record factual and avoid posting sensitive account information online."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a personal financial incident response card",
+        "items": [
+          "List the official applications and verified contact routes for your main financial institutions.",
+          "Identify where to report a lost card, unauthorised transfer or suspected account takeover.",
+          "Write down the non-secret transaction details you should preserve during an incident.",
+          "Record the steps you would take if you received an unexpected OTP or lost mobile network service.",
+          "Identify which linked email and phone accounts must also be secured.",
+          "Write a short rule for rejecting callers who ask for PINs, passwords, OTPs or remote access.",
+          "Describe how you would record a complaint reference and follow up.",
+          "Keep this response card somewhere accessible without storing passwords or authentication codes on it."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Financial incidents may involve multiple systems",
         "body": "A disputed debit can involve the customer's bank, card scheme, acquiring institution, merchant, POS provider or payment switch. Accurate references and a clear timeline help the relevant institutions investigate the transaction path."
@@ -85,56 +274,56 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Verify through official channels, protect remaining funds and keep the records needed for a formal investigation."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A09-M31-L01-Q01",
-        "prompt": "What is a financial security incident?",
-        "options": [
-          "Any change in account theme",
-          "An event that may expose money, payment credentials or financial accounts to unauthorised use",
-          "A scheduled bank statement",
-          "A normal merchant notification"
-        ],
-        "correctOption": 1,
-        "explanation": "Financial incidents affect money, payment credentials or financial account access."
-      },
-      {
-        "id": "CT-A09-M31-L01-Q02",
-        "prompt": "What should you do when you see a debit you did not authorise?",
-        "options": [
-          "Wait for another debit",
-          "Contact the financial institution promptly through a verified channel",
-          "Share the OTP with a caller",
-          "Delete the notification"
-        ],
-        "correctOption": 1,
-        "explanation": "Prompt reporting allows the institution to advise on protective measures."
-      },
-      {
-        "id": "CT-A09-M31-L01-Q03",
-        "prompt": "Which information is useful to preserve?",
-        "options": [
-          "PIN and password",
-          "Transaction reference, amount, time and merchant details",
-          "OTP and card security code",
-          "Banking password screenshot"
-        ],
-        "correctOption": 1,
-        "explanation": "Non-secret transaction details support investigation and dispute handling."
-      },
-      {
-        "id": "CT-A09-M31-L01-Q04",
-        "prompt": "Does reporting an unauthorised transaction guarantee a refund?",
-        "options": [
-          "Yes, always",
-          "No; reporting is important but recovery depends on the case and applicable process",
-          "Only if an agent is paid",
-          "Yes, if the caller promises it"
-        ],
-        "correctOption": 1,
-        "explanation": "Reporting supports investigation but cannot guarantee recovery."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A09-M31-L01-Q01",
+          "prompt": "What is a financial security incident?",
+          "options": [
+            "Any change in account theme",
+            "A scheduled bank statement",
+            "A normal merchant notification",
+            "An event that may expose money, payment credentials or financial accounts to unauthorised use"
+          ],
+          "correctOption": 3,
+          "explanation": "Financial incidents affect money, payment credentials or financial account access."
+        },
+        {
+          "id": "CT-A09-M31-L01-Q02",
+          "prompt": "What should you do when you see a debit you did not authorise?",
+          "options": [
+            "Contact the financial institution promptly through a verified channel",
+            "Wait for another debit",
+            "Share the OTP with a caller",
+            "Delete the notification"
+          ],
+          "correctOption": 0,
+          "explanation": "Prompt reporting allows the institution to advise on protective measures."
+        },
+        {
+          "id": "CT-A09-M31-L01-Q03",
+          "prompt": "Which information is useful to preserve?",
+          "options": [
+            "PIN and password",
+            "OTP and card security code",
+            "Transaction reference, amount, time and merchant details",
+            "Banking password screenshot"
+          ],
+          "correctOption": 2,
+          "explanation": "Non-secret transaction details support investigation and dispute handling."
+        },
+        {
+          "id": "CT-A09-M31-L01-Q04",
+          "prompt": "Does reporting an unauthorised transaction guarantee a refund?",
+          "options": [
+            "Yes, always",
+            "No; reporting is important but recovery depends on the case and applicable process",
+            "Only if an agent is paid",
+            "Yes, if the caller promises it"
+          ],
+          "correctOption": 1,
+          "explanation": "Reporting supports investigation but cannot guarantee recovery."
+        }
+      ]
   },
   "CT-A09-M31-L02": {
     "lessonId": "CT-A09-M31-L02",
