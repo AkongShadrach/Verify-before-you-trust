@@ -252,145 +252,237 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A06-M23-L02": {
-    "lessonId": "CT-A06-M23-L02",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A secure website connection helps protect information exchanged between your browser and a website. Understanding HTTPS and TLS is important, but the encrypted connection is only one part of website verification. You must still confirm that you are communicating with the intended organisation."
-      },
-      {
-        "type": "heading",
-        "text": "What HTTPS and TLS do"
-      },
-      {
-        "type": "paragraph",
-        "text": "HTTPS is HTTP carried over TLS. TLS helps protect data in transit against interception and alteration, and certificates support authentication of the server for the domain being visited. Your browser checks certificate information and the domain name. A valid certificate does not certify that the site is ethical, financially sound or safe to trust with every kind of information."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Understand the difference",
-        "items": [
-          "HTTPS/TLS: protects communication between the browser and the server for the requested domain.",
-          "Certificate: supports authentication of the server identity for that domain under the browser's trust model.",
-          "Website legitimacy: whether the domain and service really belong to the organisation claimed, and whether its activity is trustworthy.",
-          "Business or regulatory status: requires separate checks through appropriate official sources."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Read browser security indicators carefully"
-      },
-      {
-        "type": "paragraph",
-        "text": "A browser may show a padlock or another connection indicator when a secure connection is established. The appearance of the indicator varies by browser and version. Open the browser's site information when you need connection details, but do not treat the icon as an endorsement of the site's claims."
-      },
-      {
-        "type": "scenario",
-        "title": "A fake investment portal uses HTTPS",
-        "setting": "A young professional in Abuja receives a referral to an online investment portal promising unusually high guaranteed returns.",
-        "situation": "The site displays HTTPS and a valid certificate. It also asks for a national identity number, bank details and an upfront activation fee.",
-        "evidence": [
-          "The promised return is unusually high and described as guaranteed.",
-          "The operator's identity has not been independently verified.",
-          "The page requests sensitive personal and financial information.",
-          "The secure connection only authenticates the domain connection, not the investment claim."
-        ],
-        "decision": "Does the HTTPS indicator make it safe to submit the information?",
-        "consequence": "The user may disclose sensitive information or pay a fraudulent operator through an encrypted connection.",
-        "response": "Do not submit the information or pay. Verify the operator, registration and relevant authorisation through official sources, and independently confirm the domain and contact details."
-      },
-      {
-        "type": "heading",
-        "text": "Respond to certificate warnings"
-      },
-      {
-        "type": "paragraph",
-        "text": "A certificate warning may appear because the certificate is expired, does not match the domain, is not trusted or the device clock is incorrect. It can also indicate interception or a wrong destination. Do not bypass the warning on banking, email, payment or other sensitive services. Check the device date and time and reach the service through a verified address or trusted support channel."
-      },
-      {
-        "type": "steps",
-        "title": "Verify a secure connection",
-        "items": [
-          "Check the exact domain in the address bar, including spelling and subdomains.",
-          "Open the browser's site information to inspect the connection status when needed.",
-          "Do not ignore certificate or privacy warnings on sensitive services.",
-          "If a warning appears, stop entering information and verify the address and device date/time.",
-          "Use the organisation's official website or a known support route to report persistent connection problems.",
-          "Separately verify the organisation, offer and requested information; TLS does not prove business legitimacy."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Never treat HTTPS as proof of legitimacy",
-        "body": "Fraudulent websites can obtain valid TLS certificates. Encryption protects the connection to the domain; it does not prove who operates the service or whether its claims are true."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Certificate validation has a defined scope",
-        "body": "Analysts review certificate validity periods, hostname matching, issuer trust and chain validation, but they also investigate domain ownership context, redirects, application behaviour and business identity. A valid TLS session is necessary for many services, not sufficient evidence of trustworthiness."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Check the connection and the organisation",
-        "body": "Use HTTPS, respect browser warnings and independently verify the website's identity and purpose."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M23-L02-Q01",
-        "prompt": "What does HTTPS primarily protect?",
-        "options": [
-          "The connection and data exchanged with the requested domain",
-          "The honesty of every business using the domain",
-          "The user's investment returns",
-          "All files downloaded from the internet"
-        ],
-        "correctOption": 0,
-        "explanation": "HTTPS with TLS protects data in transit and authenticates the server for the domain."
-      },
-      {
-        "id": "CT-A06-M23-L02-Q02",
-        "prompt": "A fraudulent site has a valid certificate. What does that establish?",
-        "options": [
-          "The business is licensed",
-          "The offer is genuine",
-          "The connection to that domain can be authenticated under the browser's trust model",
-          "The site cannot collect personal data"
-        ],
-        "correctOption": 2,
-        "explanation": "A valid certificate does not verify the business or its claims."
-      },
-      {
-        "id": "CT-A06-M23-L02-Q03",
-        "prompt": "What should you do when a banking website displays an unexpected certificate warning?",
-        "options": [
-          "Ignore it and continue",
-          "Stop and verify the address and issue through trusted guidance",
-          "Enter your password to test it",
-          "Disable browser security"
-        ],
-        "correctOption": 1,
-        "explanation": "Do not bypass certificate warnings on sensitive services."
-      },
-      {
-        "id": "CT-A06-M23-L02-Q04",
-        "prompt": "Which item requires a check separate from HTTPS?",
-        "options": [
-          "Whether the organisation is legitimate and authorised",
-          "Whether TLS protects data in transit",
-          "Whether the browser can validate a certificate",
-          "Whether the connection uses HTTPS"
-        ],
-        "correctOption": 0,
-        "explanation": "Business identity and regulatory status require independent verification."
-      }
-    ]
-  },
+  "lessonId": "CT-A06-M23-L02",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A secure website connection helps protect information exchanged between your browser and a website. Understanding HTTPS, TLS and digital certificates helps you recognise what a browser can verify—and what it cannot. Encryption is important, but it does not prove that a website belongs to the organisation it claims to represent or that its offers are honest."
+    },
+    {
+      "type": "heading",
+      "text": "What happens when you connect to a website"
+    },
+    {
+      "type": "paragraph",
+      "text": "When you visit a website, your browser locates the domain and establishes a connection to a server. For an HTTPS website, the browser and server use Transport Layer Security (TLS) to negotiate a protected session. The process includes checks that help the browser establish that it is communicating with a server presenting a certificate valid for the requested domain. Once established, TLS helps protect information travelling between your browser and that server."
+    },
+    {
+      "type": "paragraph",
+      "text": "This protection matters when you sign in, submit forms, make payments or access private information. Without appropriate transport protection, information may be exposed to interception or alteration on an untrusted network. HTTPS is therefore an essential baseline for modern websites, but it is not a complete security assessment of the service."
+    },
+    {
+      "type": "heading",
+      "text": "Understand HTTPS, TLS and certificates"
+    },
+    {
+      "type": "bullet-list",
+      "title": "The terms have different roles",
+      "items": [
+        "HTTP is the protocol browsers use to request and exchange web content.",
+        "HTTPS is HTTP carried over a protected TLS connection.",
+        "TLS is the security protocol that helps encrypt data in transit, detect tampering and authenticate the server endpoint.",
+        "A digital certificate binds a domain name to a public key and contains identity and validity information that the browser can check.",
+        "A certificate authority (CA) is an entity trusted by the browser or operating system to issue certificates under defined validation rules."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Certificate validation commonly includes checking whether the certificate is within its validity period, whether it matches the hostname being visited, whether its issuing chain leads to a trusted authority and whether the certificate has other validation problems. The exact checks and browser interface vary. A valid certificate generally confirms control or validation of a domain under the certificate process; it does not automatically establish the legal identity, honesty or quality of the business operating the site."
+    },
+    {
+      "type": "heading",
+      "text": "What encryption protects—and what it does not"
+    },
+    {
+      "type": "bullet-list",
+      "title": "HTTPS can help protect",
+      "items": [
+        "Information sent between your browser and the website server against ordinary network interception.",
+        "The integrity of data in transit, helping detect unauthorised changes to the connection's traffic.",
+        "Authentication of the server for the domain in the address bar, subject to certificate validation."
+      ]
+    },
+    {
+      "type": "bullet-list",
+      "title": "HTTPS does not guarantee",
+      "items": [
+        "That the website is operated by the famous brand named in its logo or page content.",
+        "That a seller will deliver goods or a financial platform will honour its promises.",
+        "That an investment, charity, job offer or cryptocurrency service is genuine or authorised.",
+        "That the website itself is free from malware, fraud, data misuse or poor security practices.",
+        "That information is safe after it reaches the website operator or is stored on its systems."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "principle",
+      "title": "Encryption protects a connection, not a business claim",
+      "body": "A secure connection to a fraudulent domain is still a secure connection to the wrong destination. Verify who operates the site and why it needs your information."
+    },
+    {
+      "type": "heading",
+      "text": "Read browser connection indicators"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browsers may show a padlock, tune or site-information icon, or another visual indicator to describe connection security. The appearance and wording differ between browsers and versions. You can usually open the site-information panel from the address bar to review connection details and permissions. Do not interpret the icon as a recommendation, business endorsement or guarantee that a page is safe."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pay attention to the complete hostname in the address bar. A certificate can be valid for a deceptive domain that resembles a bank or popular service. For example, a criminal may register a lookalike domain and obtain a valid certificate for it. The browser can correctly confirm the connection to that lookalike domain while the visitor mistakenly believes it belongs to the real organisation."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise certificate and privacy warnings"
+    },
+    {
+      "type": "paragraph",
+      "text": "A browser may warn that a certificate has expired, does not match the domain, is not trusted or cannot be validated. The cause might be a website configuration error, an incorrect device date or time, a captive portal on a public network, or a more serious connection problem. In some situations, an attacker or misconfigured network may interfere with the connection. You do not need to diagnose the cause before protecting yourself: stop and do not enter sensitive information."
+    },
+    {
+      "type": "steps",
+      "title": "What to do when a warning appears",
+      "items": [
+        "Do not select an option that bypasses the warning, especially for banking, email, payments, health or government services.",
+        "Check that your device date, time and time zone are correct.",
+        "Close the page and independently type a known official address or use a trusted bookmark.",
+        "If the warning persists, contact the organisation through a verified support channel or wait until the issue is resolved.",
+        "On a public Wi-Fi network, check whether the network requires a legitimate sign-in page; do not enter banking or email credentials into an unexpected portal.",
+        "Do not install a certificate or security application simply because a pop-up tells you to. Obtain technical guidance from a trusted administrator when a managed network genuinely requires configuration."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand mixed content and website security"
+    },
+    {
+      "type": "paragraph",
+      "text": "A secure page may load some images, scripts or other resources from an unprotected HTTP address. This is often described as mixed content. Modern browsers block or upgrade many insecure resources, but behaviour varies by resource and browser. Mixed content can weaken the protection of a page and, depending on the resource, may expose users to tampering or privacy risks. If a browser reports that a page is not fully secure, avoid sensitive activity until the issue is resolved."
+    },
+    {
+      "type": "paragraph",
+      "text": "A secure connection also cannot prevent every form of website compromise. A legitimate website may contain a vulnerable application, malicious advertising, compromised third-party scripts or stolen administrator credentials. Users should still keep devices and browsers updated, use unique passwords and multi-factor authentication, and avoid downloading unexpected files."
+    },
+    {
+      "type": "scenario",
+      "title": "A fake investment portal has a valid certificate",
+      "setting": "A young professional in Abuja receives a referral to an online investment portal promising unusually high guaranteed returns.",
+      "situation": "The site displays HTTPS and a valid certificate. It asks for a national identity number, bank details and an upfront activation fee before the user can view an investment dashboard.",
+      "evidence": [
+        "The promised returns are unusually high and described as guaranteed.",
+        "The operator's identity and regulatory status have not been independently verified.",
+        "The page requests sensitive personal and financial information before providing meaningful details.",
+        "The secure connection authenticates the domain connection; it does not verify the investment claim."
+      ],
+      "decision": "Does HTTPS make it safe to submit the information and pay the activation fee?",
+      "consequence": "The user could disclose sensitive identity and banking information or transfer money to a fraudulent operator over an encrypted connection.",
+      "response": "Do not submit information or pay. Independently verify the operator, its registration and any required authorisation through relevant official sources. Confirm the domain and contact details separately, and treat guaranteed high returns and pressure to pay as serious warning signs."
+    },
+    {
+      "type": "heading",
+      "text": "Verify the organisation separately"
+    },
+    {
+      "type": "steps",
+      "title": "A two-part verification check",
+      "items": [
+        "First inspect the connection: confirm the address is HTTPS and that the browser shows no certificate or privacy warning.",
+        "Read the full domain carefully and make sure it is the independently confirmed official address—not a lookalike.",
+        "Second inspect the organisation: confirm its identity, contact details, business purpose and relevant registration or authorisation through independent sources.",
+        "Check whether the requested information and payment method are proportionate to the service.",
+        "Reach support using contact details obtained independently, not phone numbers or links supplied only by the suspicious page.",
+        "If the service is unfamiliar or high risk, do not proceed until you can establish who operates it and what protections apply."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Protect information after it reaches the website"
+    },
+    {
+      "type": "paragraph",
+      "text": "TLS protects data while it travels between your browser and the server, but the receiving organisation may store or process that information. A website can have HTTPS and still collect excessive data, store it insecurely or share it in ways you did not expect. Read privacy information where appropriate, share only what is necessary and avoid submitting highly sensitive information to services whose identity and purpose you cannot verify."
+    },
+    {
+      "type": "paragraph",
+      "text": "For accounts that support it, use a unique password and enable multi-factor authentication. A password manager can help avoid entering credentials on a lookalike domain. Never disclose a one-time code, card PIN, private key or cryptocurrency recovery phrase to someone who contacts you unexpectedly. A legitimate secure connection does not make an inappropriate request safe."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Certificate validation is one control in a larger trust assessment",
+      "body": "Security practitioners distinguish transport security from application security, domain identity and organisational legitimacy. They review hostname matching, certificate validity and trust chains, then correlate those signals with domain context, redirects, page behaviour and the business's independently verifiable identity. A green or secure connection indicator is not a substitute for that broader assessment."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not bypass browser warnings",
+      "body": "A warning may have several causes, but bypassing it removes an important protection. Stop, verify the address and use a trusted route to resolve the issue before sharing sensitive information."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Check both the connection and the destination",
+      "body": "Use HTTPS, respect certificate warnings, inspect the complete domain and independently verify the organisation. Encryption is necessary for safe browsing, but it is not proof that a website deserves your trust."
+    },
+    {
+      "type": "practical-action",
+      "title": "Inspect connection information without submitting data",
+      "text": "Visit a familiar public website that you are authorised to access. Open your browser's site-information panel and locate its connection or certificate information. Note the exact domain and whether the browser reports a secure connection. Then compare the domain with an independently obtained official source. Do not bypass warnings, install certificates or enter personal information for this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M23-L02-Q01",
+      "prompt": "What does HTTPS using TLS primarily provide when your browser connects to a website?",
+      "options": [
+        "Proof that the organisation is honest and legally authorised",
+        "Protection of data in transit and authentication of the server for the requested domain",
+        "A guarantee that every file on the website is safe",
+        "A guarantee that the website will never be compromised"
+      ],
+      "correctOption": 1,
+      "explanation": "TLS helps protect data in transit and authenticate the server for the domain, subject to certificate validation. It does not certify the organisation's honesty or the security of every page and file."
+    },
+    {
+      "id": "CT-A06-M23-L02-Q02",
+      "prompt": "A suspicious investment website has HTTPS and a valid certificate. What can you reasonably conclude?",
+      "options": [
+        "The investment is genuine and its returns are guaranteed",
+        "The operator is authorised by financial regulators",
+        "The connection to that domain can be authenticated, but the operator and offer still need independent verification",
+        "The website cannot collect or misuse submitted information"
+      ],
+      "correctOption": 2,
+      "explanation": "A valid certificate does not establish that the business is legitimate, authorised or trustworthy. Verify the operator and offer separately."
+    },
+    {
+      "id": "CT-A06-M23-L02-Q03",
+      "prompt": "Your browser displays a certificate warning on your bank's login page. What should you do?",
+      "options": [
+        "Stop, avoid entering credentials and reach the bank through a trusted verified address or support channel",
+        "Ignore the warning because banks always use certificates",
+        "Disable browser security until the page loads",
+        "Enter your password to see whether the login works"
+      ],
+      "correctOption": 0,
+      "explanation": "Do not bypass certificate warnings on sensitive services. Verify the address and resolve the issue through a trusted route before proceeding."
+    },
+    {
+      "id": "CT-A06-M23-L02-Q04",
+      "prompt": "Which statement correctly describes the limits of HTTPS?",
+      "options": [
+        "It guarantees the website stores submitted data safely",
+        "It confirms that every product advertised is genuine",
+        "It proves the website has no malicious scripts",
+        "It protects the connection in transit but does not prove the site's business claims or data-handling practices"
+      ],
+      "correctOption": 3,
+      "explanation": "HTTPS protects communication between the browser and server, but the operator may still be fraudulent, compromised or careless with information after receiving it."
+    }
+  ]
+},
   "CT-A06-M23-L03": {
     "lessonId": "CT-A06-M23-L03",
     "version": "1.0",
