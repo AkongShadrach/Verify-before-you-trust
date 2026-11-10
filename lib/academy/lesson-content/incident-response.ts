@@ -1636,7 +1636,7 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A08-M29-L06": {
     "lessonId": "CT-A08-M29-L06",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1716,6 +1716,239 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Keep passwords, OTPs, recovery phrases and private keys out of the plan. Store recovery material separately using a secure method."
       },
       {
+        "type": "heading",
+        "text": "Understand what your plan is designed to do"
+      },
+      {
+        "type": "paragraph",
+        "text": "A personal incident response plan is a practical guide for the first hours of a security problem. It helps you remember what to protect, which trusted contacts to use, how to avoid common mistakes and where to record important facts. It is not a guarantee that an attack will never happen, a substitute for professional assistance or a place to store passwords and wallet secrets. Keep it short enough to use under pressure and detailed enough to guide your first safe decisions."
+      },
+      {
+        "type": "bullet-list",
+        "title": "The plan should answer five questions",
+        "items": [
+          "What matters most? Identify the accounts, devices, financial services, records and people that would cause the greatest harm if compromised.",
+          "How will I get help? Record independently verified support routes and trusted people who can assist.",
+          "What should I do first? Write simple steps for a lost device, compromised account, suspicious transaction or exposed information.",
+          "What evidence should I preserve? Note how to record alerts, dates, transaction references and relevant messages without exposing secrets.",
+          "How will I continue if my main phone or email is unavailable? Identify safe alternative access and communication arrangements."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Map your most important digital assets"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the accounts and services that control access to other things. Your primary email may reset social, cloud and financial accounts. Your phone number may receive authentication messages. A password manager may contain credentials for many services. A business administrator account may control staff access and customer information. A self-custody wallet may be controlled by a recovery phrase. Record the service name, purpose, recovery dependency and official support route—but never write the secret itself in the plan."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Prioritise assets by their role",
+        "items": [
+          "Identity and recovery: primary email, mobile number, password manager and identity-provider accounts.",
+          "Financial: bank accounts, cards, payment applications, mobile money and cryptocurrency exchange accounts.",
+          "Personal and communication: social media, messaging, photo storage and cloud documents.",
+          "Devices: phones, laptops, tablets and any device used to approve sign-ins or payments.",
+          "Work and education: organisation email, school platforms, shared drives and administrator-managed accounts.",
+          "Digital assets: self-custody wallets, hardware wallets and the trusted documentation needed to use them safely."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare independent ways to communicate"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your email account or phone is compromised, messages sent through that same account may reach the attacker. Choose at least one trusted alternative route for contacting family, your employer, your bank or other essential providers. Store official support details in a protected offline location and verify them before an incident. Do not rely on phone numbers sent by an unknown caller, a suspicious message or a search advertisement."
+      },
+      {
+        "type": "steps",
+        "title": "Prepare trusted contact routes",
+        "items": [
+          "Identify a trusted person who can help you communicate if your primary device is lost.",
+          "Record official support routes for your bank, mobile operator and important account providers.",
+          "Check each contact route using the provider's genuine website, application, card or official documentation.",
+          "Save essential details in a protected offline location that is accessible when your main phone is unavailable.",
+          "Agree on a simple way for family or colleagues to verify an urgent request that appears to come from you.",
+          "Avoid publishing the contact list or storing it in an account that depends entirely on the device it is meant to protect."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Write short response playbooks for likely incidents"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Lost or stolen phone",
+        "items": [
+          "Use a trusted alternative device to contact the mobile operator through a verified route.",
+          "Ask about suspending the SIM or protecting the number if unauthorised use is suspected.",
+          "Contact financial providers if banking or payment applications may be exposed.",
+          "Secure primary email and important accounts, revoke sessions where supported and use official device-finding or locking features.",
+          "Record when and where the device was last known to be safe and what actions were taken."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Compromised email or social account",
+        "items": [
+          "Use a trusted device and open the provider's official application or known website address.",
+          "Review unfamiliar sessions, recovery details, forwarding rules and connected applications.",
+          "Secure the account and revoke unauthorised access using official controls.",
+          "Secure the email or phone recovery channels that protect other accounts.",
+          "Warn contacts through another trusted channel if fraudulent messages may have been sent."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Suspicious bank or payment transaction",
+        "items": [
+          "Do not share an OTP, PIN, password or card security code with a caller or message sender.",
+          "Contact the bank or payment provider using an independently verified official route.",
+          "Ask what protective steps are available and report the transaction promptly.",
+          "Preserve the transaction reference, amount, time and relevant notification.",
+          "Keep the case or report reference and follow the provider's official dispute process."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Exposed cryptocurrency wallet recovery phrase",
+        "items": [
+          "Assume the phrase may be compromised if it was entered into an untrusted website or disclosed to another person.",
+          "Do not enter it into another recovery service or share it with anyone claiming to provide support.",
+          "Use a trusted device and genuine wallet documentation to establish a new secure wallet where appropriate.",
+          "Verify the destination address and network carefully before moving any remaining assets.",
+          "Record transaction identifiers and beware of unsolicited recovery offers or upfront-fee demands."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Plan for evidence and incident notes"
+      },
+      {
+        "type": "paragraph",
+        "text": "A simple incident log can help you explain what happened to a bank, provider, employer or technical responder. Record facts rather than assumptions. Include the time and date, what you observed, the account or device involved, the action taken and the reference number provided by a service provider. Store the record securely and share it only with people who need it. Redact account numbers and personal information when they are not required."
+      },
+      {
+        "type": "steps",
+        "title": "Use a simple incident log format",
+        "items": [
+          "Date and time: when the event was noticed, including the time zone if relevant.",
+          "Observation: what happened, such as an unfamiliar sign-in, missing phone or unrecognised transaction.",
+          "Affected asset: the account, device, service or person involved.",
+          "Evidence: alert, message, transaction reference or screenshot stored securely.",
+          "Action: what was done, by whom and at what time.",
+          "Contact: the verified provider or responsible person notified and any case reference.",
+          "Outstanding risk: what is not yet known and what needs to be checked next."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Keep facts separate from assumptions",
+        "body": "Write 'a transfer of this amount appeared at this time' rather than naming an attacker without evidence. Accurate records help responders investigate and make decisions."
+      },
+      {
+        "type": "heading",
+        "text": "Protect your plan and recovery materials"
+      },
+      {
+        "type": "paragraph",
+        "text": "The plan itself may reveal which accounts matter and how you recover them. Protect it from public access and limit who can read it. Keep passwords, PINs, OTPs, private keys, wallet recovery phrases and full payment credentials out of ordinary notes. Use an appropriate password manager or secure physical storage for secrets, with a separate backup and access arrangements that do not depend on one lost device. Consider what a trusted person should be able to do and what must remain under your control."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Never include these secrets in the response plan",
+        "items": [
+          "Passwords or password-manager master passwords.",
+          "One-time passwords, authentication codes or banking PINs.",
+          "Cryptocurrency seed phrases, private keys or wallet backup files.",
+          "Full card numbers and security codes unless stored in a provider-approved secure system.",
+          "Security-question answers or other account recovery secrets.",
+          "Unprotected copies of identity documents or sensitive personal records."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare for work, school and family responsibilities"
+      },
+      {
+        "type": "paragraph",
+        "text": "A personal plan should distinguish between accounts you own and systems managed by an employer, school or service provider. Do not independently disable business systems, investigate other people's accounts or contact customers unless authorised. Record the correct internal reporting route and the person responsible for decisions. For family preparedness, agree how to verify urgent requests for money or sensitive information using a separate known channel. For children or dependants, use age-appropriate guidance and the organisation's safeguarding procedures where relevant."
+      },
+      {
+        "type": "scenario",
+        "title": "A family member receives an urgent money request",
+        "setting": "A family in Ugep receives a WhatsApp message that appears to come from a relative travelling outside the area.",
+        "situation": "The message claims the relative has lost a phone and needs an urgent transfer to a new account. The writing style is familiar, but the request arrives from a different number.",
+        "evidence": [
+          "The request involves urgent payment.",
+          "The message comes from an unfamiliar number.",
+          "The sender discourages calling and asks for secrecy.",
+          "The family has previously agreed on a separate way to verify unusual requests."
+        ],
+        "decision": "How should the family verify the request?",
+        "consequence": "Sending money without independent confirmation could transfer funds to an impersonator.",
+        "response": "Do not send money or share sensitive information based only on the message. Contact the relative through a previously known number or another trusted family member, and use the agreed verification method before taking action."
+      },
+      {
+        "type": "heading",
+        "text": "Test the plan before an incident occurs"
+      },
+      {
+        "type": "steps",
+        "title": "Run a short preparedness exercise",
+        "items": [
+          "Choose one realistic event, such as a lost phone, compromised email account or suspicious bank transfer.",
+          "Pretend your primary phone and email are unavailable.",
+          "Find the offline contact details and identify the first trusted person or provider to contact.",
+          "Explain the first three safe actions without using an unverified link or sharing a secret.",
+          "Locate the place where incident notes and non-secret evidence would be stored.",
+          "Check whether you can access essential accounts through a safe alternative method.",
+          "Write down any missing contact, unclear instruction or recovery dependency and correct the plan."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Review the plan as your digital life changes"
+      },
+      {
+        "type": "paragraph",
+        "text": "Review your plan after changing your phone number, bank, email provider, device, password manager, wallet or multi-factor method. Review it after a real incident, a failed recovery attempt or a change in family or work responsibilities. Check that support details are still official, backups are accessible and the people listed still have the right role. A plan that contains old contact details can create delay at exactly the wrong time."
+      },
+      {
+        "type": "scenario",
+        "title": "The recovery contact is no longer available",
+        "setting": "A small business owner in Calabar has kept an incident plan for two years.",
+        "situation": "The plan lists a former technology contractor as the only person to contact if the business email is compromised. The contractor no longer works with the business, and the support number for the email provider has changed.",
+        "evidence": [
+          "The named responder is no longer responsible.",
+          "The listed support details have not been verified recently.",
+          "The business has added new cloud and payment accounts since the plan was written.",
+          "The plan has never been tested."
+        ],
+        "decision": "What should the business do to make the plan useful again?",
+        "consequence": "During an incident, staff may contact the wrong person or waste time searching for a legitimate support route.",
+        "response": "Assign a current responsible contact, verify provider support details independently, add the new critical accounts and conduct a short tabletop exercise. Set a review date and update the plan when roles or services change."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create your personal incident response plan",
+        "items": [
+          "List your five most important accounts, devices or financial services and explain why each matters.",
+          "Identify which email address, phone number or administrator account can recover access to them.",
+          "Record at least one independently verified offline support route for your bank and mobile operator.",
+          "Choose a trusted alternative communication method if your primary phone or email is unavailable.",
+          "Write short first-response steps for a lost phone, compromised account and suspicious financial transaction.",
+          "Describe where you will securely record incident dates, alerts and transaction references.",
+          "Confirm that no password, OTP, PIN, private key or recovery phrase appears in the plan.",
+          "Identify who should be notified for any work or school account and what actions require their approval.",
+          "Test one scenario with your primary device unavailable and correct any gaps.",
+          "Set a reminder to review the plan whenever a device, provider, phone number or recovery method changes."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Preparedness reduces decision time",
         "body": "A tested contact list, defined responsibilities and known escalation route reduce confusion during an incident. Organisations should rehearse plans and update them after lessons learned."
@@ -1727,55 +1960,55 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Keep trusted contacts, safe recovery steps and evidence procedures ready—but never store wallet or account secrets in the plan."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M29-L06-Q01",
-        "prompt": "What makes a personal incident response plan useful?",
-        "options": [
-          "It stores every password in plain text",
-          "It lists trusted contacts, account priorities and safe response steps",
-          "It guarantees that incidents cannot occur",
-          "It depends entirely on the lost phone"
-        ],
-        "correctOption": 1,
-        "explanation": "A plan should make safe action possible when normal access is disrupted."
-      },
-      {
-        "id": "CT-A08-M29-L06-Q02",
-        "prompt": "Where should wallet recovery phrases be stored?",
-        "options": [
-          "Inside an ordinary incident checklist",
-          "In a secure, separate storage method, not in the response plan",
-          "In a public cloud document",
-          "In a support chat"
-        ],
-        "correctOption": 1,
-        "explanation": "The plan should point to secure storage without exposing the secret."
-      },
-      {
-        "id": "CT-A08-M29-L06-Q03",
-        "prompt": "Why should official support contacts be available offline?",
-        "options": [
-          "The primary phone or email may be lost or compromised",
-          "Offline contacts are always more accurate",
-          "They replace multi-factor authentication",
-          "They make transactions reversible"
-        ],
-        "correctOption": 0,
-        "explanation": "A separate contact route remains useful if the primary device or account is unavailable."
-      },
-      {
-        "id": "CT-A08-M29-L06-Q04",
-        "prompt": "When should an incident response plan be reviewed?",
-        "options": [
-          "Never after creation",
-          "When devices, providers, contact details or recovery methods change",
-          "Only after a major breach",
-          "Whenever a stranger requests it"
-        ],
-        "correctOption": 1,
-        "explanation": "Plans must reflect current accounts, providers and recovery arrangements."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M29-L06-Q01",
+          "prompt": "What makes a personal incident response plan useful?",
+          "options": [
+            "It stores every password in plain text",
+            "It guarantees that incidents cannot occur",
+            "It lists trusted contacts, account priorities and safe response steps",
+            "It depends entirely on the lost phone"
+          ],
+          "correctOption": 2,
+          "explanation": "A plan should make safe action possible when normal access is disrupted."
+        },
+        {
+          "id": "CT-A08-M29-L06-Q02",
+          "prompt": "Where should wallet recovery phrases be stored?",
+          "options": [
+            "In a secure, separate storage method, not in the response plan",
+            "Inside an ordinary incident checklist",
+            "In a public cloud document",
+            "In a support chat"
+          ],
+          "correctOption": 0,
+          "explanation": "The plan should point to secure storage without exposing the secret."
+        },
+        {
+          "id": "CT-A08-M29-L06-Q03",
+          "prompt": "Why should official support contacts be available offline?",
+          "options": [
+            "Offline contacts are always more accurate",
+            "They replace multi-factor authentication",
+            "They make transactions reversible",
+            "The primary phone or email may be lost or compromised"
+          ],
+          "correctOption": 3,
+          "explanation": "A separate contact route remains useful if the primary device or account is unavailable."
+        },
+        {
+          "id": "CT-A08-M29-L06-Q04",
+          "prompt": "When should an incident response plan be reviewed?",
+          "options": [
+            "Never after creation",
+            "When devices, providers, contact details or recovery methods change",
+            "Only after a major breach",
+            "Whenever a stranger requests it"
+          ],
+          "correctOption": 1,
+          "explanation": "Plans must reflect current accounts, providers and recovery arrangements."
+        }
+      ]
   }
 };
