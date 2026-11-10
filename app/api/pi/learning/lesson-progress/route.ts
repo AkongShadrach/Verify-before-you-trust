@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
   if (!lessonRecord || !lessonRecord.lesson.title) return error("That lesson is not currently available.", 404);
   const { module, lesson } = lessonRecord;
   const content = getAcademyLessonContent(lessonId);
-  if (!content || content.contentStatus === "draft" && action === "complete") {
+  if (!content) {
     return error("This lesson is not yet ready for completion.", 409);
   }
 
@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
   try {
     const { data: existing, error: readError } = await client
       .from(TABLE)
-      .select("status,completed_at")
+      .select("status,completed_at,knowledge_check_score,knowledge_check_total")
       .eq("pi_uid", session.uid)
       .eq("lesson_id", lessonId)
       .maybeSingle();
@@ -140,8 +140,8 @@ export async function POST(request: NextRequest) {
         success: true,
         completed: true,
         newlyCompleted: false,
-        score: existing ? score : 0,
-        total: questions.length,
+        score: existing.knowledge_check_score ?? score,
+        total: existing.knowledge_check_total ?? questions.length,
         xpAwarded: 0,
       }, { headers: { "Cache-Control": "no-store" } });
     }
