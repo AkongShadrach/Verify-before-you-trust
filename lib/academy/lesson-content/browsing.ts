@@ -1169,140 +1169,226 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A06-M23-L06": {
-    "lessonId": "CT-A06-M23-L06",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Safe browsing becomes effective when you use the same careful habits across everyday tasks: opening messages, searching for services, downloading files, signing in, paying bills and managing accounts. A repeatable routine helps you pause before a risky action and respond consistently when something looks wrong."
-      },
-      {
-        "type": "heading",
-        "text": "Build a routine around high-risk actions"
-      },
-      {
-        "type": "paragraph",
-        "text": "Not every page requires the same level of investigation. A public news article may need a quick domain check, while a page requesting bank details, identity documents, cryptocurrency access or business credentials deserves stronger verification. Match the depth of checking to the sensitivity of the information and the potential impact."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Pause especially before",
-        "items": [
-          "Entering passwords, one-time codes, card details or recovery information.",
-          "Making a payment or changing supplier bank details.",
-          "Downloading an executable, APK, browser extension or document from an unknown source.",
-          "Submitting identity documents or personal information.",
-          "Granting browser access to the camera, microphone, location or notifications.",
-          "Following urgent account, delivery, tax, grant or investment messages."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A grant application link arrives in a group",
-        "setting": "A community organiser in Cross River receives a message about a new grant programme shared in a WhatsApp group.",
-        "situation": "The link leads to a form using a familiar organisation's logo and requests an identity number, bank details and an application processing fee.",
-        "evidence": [
-          "The message has been forwarded several times.",
-          "The domain is not published on the organisation's known website.",
-          "The form requests payment before the programme is independently confirmed.",
-          "The contact details belong to an unverified messaging account."
-        ],
-        "decision": "Should the organiser forward the form to community members to avoid missing the deadline?",
-        "consequence": "Forwarding an unverified form can expose many people to identity theft or financial loss.",
-        "response": "Do not forward it. Contact the organisation through its independently verified website or official public channel, confirm whether the programme exists and report the suspicious link if it is an impersonation."
-      },
-      {
-        "type": "heading",
-        "text": "Use a simple verify-before-you-trust sequence"
-      },
-      {
-        "type": "steps",
-        "title": "The five checks",
-        "items": [
-          "STOP: Pause when a message or page creates urgency, promises an unusual reward or asks for sensitive information.",
-          "CHECK: Inspect the full domain, sender context, redirects and requested permissions.",
-          "VERIFY: Reach the organisation independently through an official app, known website, trusted document or confirmed contact route.",
-          "DECIDE: Proceed only when the destination, purpose and information request make sense; otherwise stop.",
-          "REPORT: Preserve the message and relevant details, then report suspected fraud through the provider, platform or appropriate authority."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "If you already interacted with a suspicious page"
-      },
-      {
-        "type": "paragraph",
-        "text": "Close the page and avoid further interaction. If you entered credentials, secure the affected account from a trusted device, change exposed passwords, revoke unfamiliar sessions and review recovery methods. If you disclosed card or banking details, contact the financial provider promptly. If a file was downloaded or installed, do not assume deleting it resolves the incident; assess device and account exposure and preserve evidence where necessary."
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Do not amplify an unverified link",
-        "body": "Before forwarding a grant, job, investment, delivery or account notice, verify that it is genuine. A well-intentioned forward can expose friends, customers or community members to the same scam."
-      },
-      {
-        "type": "professional-insight",
-        "title": "A good browsing routine is measurable",
-        "body": "Organisations can reinforce safe browsing through approved bookmarks, web filtering, browser updates, user reporting, endpoint protection and clear incident procedures. Metrics should measure reporting quality and risk reduction, not simply count how many warnings users clicked."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Stop. Check. Verify. Decide. Report.",
-        "body": "Use the same routine before sharing information, making payments or downloading files. When evidence is uncertain, do not proceed."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M23-L06-Q01",
-        "prompt": "What is the first step when a website or message pressures you to act urgently?",
-        "options": [
-          "STOP and pause before interacting",
-          "Forward it to everyone",
-          "Enter your details to test it",
-          "Disable browser warnings"
-        ],
-        "correctOption": 0,
-        "explanation": "Pausing interrupts urgency and gives you time to verify the request."
-      },
-      {
-        "id": "CT-A06-M23-L06-Q02",
-        "prompt": "A grant form uses a familiar logo but its domain is not confirmed. What should you do?",
-        "options": [
-          "Forward it immediately",
-          "Verify the programme through the organisation's official channel before sharing",
-          "Pay the processing fee",
-          "Upload identity documents first"
-        ],
-        "correctOption": 1,
-        "explanation": "Independent verification prevents the spread of fraudulent forms."
-      },
-      {
-        "id": "CT-A06-M23-L06-Q03",
-        "prompt": "If you entered your password into a suspicious website, what should you do?",
-        "options": [
-          "Assume closing the page is enough",
-          "Secure the account from a trusted device, change the exposed password and review sessions",
-          "Wait for another message",
-          "Share the password with a friend"
-        ],
-        "correctOption": 1,
-        "explanation": "Credentials may already be exposed. Secure the account and revoke unfamiliar access."
-      },
-      {
-        "id": "CT-A06-M23-L06-Q04",
-        "prompt": "What is the correct five-step browsing routine?",
-        "options": [
-          "Stop, Check, Verify, Decide, Report",
-          "Click, Pay, Share, Trust, Forget",
-          "Search, Install, Disable, Enter, Forward",
-          "Open, Ignore, Download, Approve, Close"
-        ],
-        "correctOption": 0,
-        "explanation": "The five checks provide a consistent process for evaluating risky web interactions."
-      }
-    ]
-  }
+  "lessonId": "CT-A06-M23-L06",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Safe browsing is not a single tool or one-time check. It is a repeatable set of decisions you use when opening messages, searching for services, signing in, paying bills, downloading files and managing online accounts. A practical routine helps you pause before risky actions, verify important destinations and respond consistently when something looks wrong."
+    },
+    {
+      "type": "heading",
+      "text": "Match your checks to the level of risk"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every website requires the same level of investigation. Reading a public news article is different from entering banking credentials, submitting identity documents or connecting a cryptocurrency wallet. Consider what information or access is at stake, whether money could be lost and how difficult the consequences would be to reverse. The more sensitive the action, the stronger your verification should be."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Pause and verify especially before",
+      "items": [
+        "Entering passwords, one-time codes, card details or account recovery information.",
+        "Making a payment, changing supplier bank details or paying an unexpected fee.",
+        "Downloading executable files, APKs, browser extensions or documents from unfamiliar sources.",
+        "Submitting identity documents, NIN details or other personal information.",
+        "Granting access to the camera, microphone, location, notifications or files.",
+        "Following urgent account, delivery, tax, grant, recruitment or investment messages.",
+        "Connecting a cryptocurrency wallet, signing a transaction or approving a token allowance."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Build a repeatable pre-browsing check"
+    },
+    {
+      "type": "steps",
+      "title": "Before opening or trusting a website",
+      "items": [
+        "Consider the context: were you expecting the link, and does the message or task make sense?",
+        "Inspect the complete domain rather than relying on the page logo, search position or link preview.",
+        "Reach important services through an official application, a trusted bookmark or an address independently confirmed through a reliable source.",
+        "Check whether the page requests only information and permissions necessary for the task.",
+        "Respect browser warnings and avoid unexpected downloads, extensions, pop-ups and redirects.",
+        "For financial, government, employment or investment services, verify the organisation and relevant authorisation through appropriate official sources.",
+        "If the destination or request remains uncertain, stop and use a separate verified contact route."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Use the STOP, CHECK, VERIFY, DECIDE, REPORT routine"
+    },
+    {
+      "type": "paragraph",
+      "text": "The five-step routine turns safe browsing into a practical habit. It can be used by individuals, families, schools, community groups and organisations before sharing information, making payments or acting on online instructions."
+    },
+    {
+      "type": "steps",
+      "title": "The five checks",
+      "items": [
+        "STOP: Pause when a message or page creates urgency, promises an unusual reward or asks for sensitive information. Do not let a deadline prevent careful checking.",
+        "CHECK: Inspect the full domain, sender context, redirects, browser warnings, downloads and requested permissions.",
+        "VERIFY: Reach the organisation independently through an official application, known website, trusted document or confirmed contact route.",
+        "DECIDE: Proceed only when the destination, purpose and information request make sense. If evidence is incomplete or inconsistent, do not proceed.",
+        "REPORT: Preserve the message and relevant details, then report suspected fraud through the provider, platform or appropriate authority."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Keep your browser and device ready"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Routine maintenance that supports safer browsing",
+      "items": [
+        "Install browser and operating-system updates through official update mechanisms.",
+        "Use a reputable password manager and unique passwords for important accounts.",
+        "Enable multi-factor authentication where available, especially for email, banking and administrator accounts.",
+        "Review saved site permissions and revoke unnecessary camera, microphone, location and notification access.",
+        "Remove browser extensions you do not recognise or no longer need; install extensions only from trusted sources after checking their publisher and permissions.",
+        "Use built-in browser and device security protections; do not disable them to satisfy an unexpected website request.",
+        "Sign out of accounts on shared devices and avoid saving passwords or payment details on computers you do not control.",
+        "Keep recovery information and backup methods secure and separate from the device or account they protect."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Browse safely on shared and public devices"
+    },
+    {
+      "type": "paragraph",
+      "text": "A shared computer in a school, cybercafé, library or workplace may retain browser sessions, downloads, saved form entries or files after you leave. Avoid sensitive transactions on devices you do not control where possible. If you must use one, verify the address carefully, do not save credentials, sign out fully, close the session and remove locally downloaded sensitive files where authorised. Do not assume private browsing mode makes activity invisible to the device owner, network operator or websites."
+    },
+    {
+      "type": "paragraph",
+      "text": "On public Wi-Fi, confirm the network name with the venue and be cautious with unexpected sign-in portals. Avoid entering sensitive credentials into unfamiliar network pages. Use HTTPS and respect browser warnings, but remember that a secure connection does not prove the organisation is genuine. For high-risk work, follow your organisation's approved network and remote-access guidance."
+    },
+    {
+      "type": "heading",
+      "text": "Protect others by checking before forwarding"
+    },
+    {
+      "type": "paragraph",
+      "text": "A suspicious link can spread quickly through WhatsApp groups, community pages, workplace chats and social networks. Forwarding a message because it might be useful can expose many people to the same fraudulent form or fake offer. Before sharing a grant, job, investment, delivery or account notice, verify that the programme or service exists through its official channel. If you cannot confirm it, do not forward it as genuine. If warning others, avoid reposting a live malicious link; describe the risk and share a verified reporting route instead."
+    },
+    {
+      "type": "scenario",
+      "title": "A grant application link arrives in a community group",
+      "setting": "A community organiser in Cross River receives a message about a new grant programme shared in a WhatsApp group.",
+      "situation": "The link leads to a form using a familiar organisation's logo. It requests an identity number, bank details and an application processing fee, and claims that registration closes within a few hours.",
+      "evidence": [
+        "The message has been forwarded several times, but the original source is unclear.",
+        "The domain is not published on the organisation's independently confirmed website.",
+        "The form requests payment and sensitive personal information before the programme has been verified.",
+        "The contact details belong to an unverified messaging account and the deadline creates pressure."
+      ],
+      "decision": "Should the organiser forward the form to community members so they do not miss the deadline?",
+      "consequence": "Forwarding an unverified form could expose many people to identity theft, account compromise or financial loss. Familiar branding does not establish that the programme is genuine.",
+      "response": "Do not forward the form or pay the fee. Contact the organisation through its independently verified website or official public channel, confirm whether the programme exists and report the suspicious link if it is an impersonation. Share information with the group only after verification."
+    },
+    {
+      "type": "heading",
+      "text": "Respond if you already interacted with a suspicious page"
+    },
+    {
+      "type": "steps",
+      "title": "Take action based on what happened",
+      "items": [
+        "If you only opened the page, close it and avoid further interaction, downloads or permission approvals.",
+        "If you entered a password, reach the genuine service from a trusted device, change the exposed password and review active sessions and recovery methods.",
+        "If you disclosed a one-time code or approved an unexpected login, contact the service provider immediately and secure the account.",
+        "If you submitted card or banking details, contact your bank or payment provider promptly through an official channel.",
+        "If you connected a wallet or approved a transaction, review activity through the wallet's trusted interface and seek reputable assistance; never disclose the recovery phrase.",
+        "If you downloaded or installed a suspicious file, stop using the affected device for sensitive activity and seek trusted technical support. Deleting the file alone may not resolve the incident.",
+        "Preserve the original message, URL, screenshots and relevant timestamps. Report the incident to the provider, platform or appropriate authority."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Make safe browsing a shared organisational practice"
+    },
+    {
+      "type": "paragraph",
+      "text": "Schools, community organisations and businesses can support safe browsing by maintaining approved bookmarks for important services, keeping browsers updated, limiting unnecessary permissions, providing a simple reporting route and teaching staff how to recognise suspicious requests. Administrators should use approved web filtering and endpoint protections where appropriate, while ensuring users know how to report false positives and genuine threats."
+    },
+    {
+      "type": "paragraph",
+      "text": "Measure the quality of the process rather than simply counting warnings. Useful indicators include how quickly suspicious links are reported, whether users verify payment or account-change requests independently, whether browser updates are applied and whether incidents lead to practical improvements. A good reporting culture encourages early questions rather than blaming people who raise concerns."
+    },
+    {
+      "type": "professional-insight",
+      "title": "A good browsing routine is measurable and repeatable",
+      "body": "Security teams combine technical controls—browser updates, approved bookmarks, web filtering, endpoint protection and identity safeguards—with user reporting and incident procedures. They review patterns, improve training and measure risk reduction rather than rewarding users for clicking through warnings or treating every alert as a confirmed compromise."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not amplify an unverified link",
+      "body": "Before forwarding a grant, job, investment, delivery or account notice, verify that it is genuine. A well-intentioned forward can expose friends, customers or community members to the same scam."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Stop. Check. Verify. Decide. Report.",
+      "body": "Use the same routine before sharing information, making payments, signing in or downloading files. When evidence is uncertain, do not proceed."
+    },
+    {
+      "type": "practical-action",
+      "title": "Create your personal safe-browsing checklist",
+      "text": "Write down the official routes you use for your bank, primary email, government services and other important accounts. Confirm each address independently and save trusted bookmarks on your own device. Review browser updates and site permissions, then practise the five-step STOP, CHECK, VERIFY, DECIDE, REPORT routine using a harmless example. Do not open suspicious links or submit personal information during the exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M23-L06-Q01",
+      "prompt": "A website or message pressures you to act urgently and provide sensitive information. What should you do first?",
+      "options": [
+        "Stop and pause before interacting",
+        "Forward the message to everyone",
+        "Enter your details to test the page",
+        "Disable browser warnings"
+      ],
+      "correctOption": 0,
+      "explanation": "Pausing interrupts the pressure tactic and gives you time to inspect the destination and verify the request independently."
+    },
+    {
+      "id": "CT-A06-M23-L06-Q02",
+      "prompt": "A grant form uses a familiar organisation's logo, but its domain has not been confirmed. What is the safest next step?",
+      "options": [
+        "Forward it immediately so others can apply",
+        "Pay the processing fee before the deadline",
+        "Verify the programme through the organisation's independently reached official channel",
+        "Upload identity documents to see whether the form works"
+      ],
+      "correctOption": 2,
+      "explanation": "Independent confirmation helps establish whether the programme exists and whether the form is genuinely operated by the organisation."
+    },
+    {
+      "id": "CT-A06-M23-L06-Q03",
+      "prompt": "You entered your password into a suspicious website. Which response best reduces the risk of account takeover?",
+      "options": [
+        "Assume closing the page is enough",
+        "Wait to see whether another message arrives",
+        "Share the password with a friend for safekeeping",
+        "Secure the account through its genuine service, change the exposed password and review active sessions"
+      ],
+      "correctOption": 3,
+      "explanation": "The password may already have been captured. Change it through the genuine service and check for unfamiliar sessions and recovery changes."
+    },
+    {
+      "id": "CT-A06-M23-L06-Q04",
+      "prompt": "Which sequence represents the five-step safe-browsing routine taught in this lesson?",
+      "options": [
+        "Click, Pay, Share, Trust, Forget",
+        "Stop, Check, Verify, Decide, Report",
+        "Search, Install, Disable, Enter, Forward",
+        "Open, Ignore, Download, Approve, Close"
+      ],
+      "correctOption": 1,
+      "explanation": "The sequence provides a repeatable process for pausing, checking evidence, confirming the source, making a safe decision and reporting concerns."
+    }
+  ]
+}
 };
