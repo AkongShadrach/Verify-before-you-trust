@@ -655,7 +655,7 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
   "CT-A07-M27-L03": {
     "lessonId": "CT-A07-M27-L03",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -727,6 +727,215 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
         "tone": "warning",
         "title": "The same ticker does not mean the same network asset",
         "body": "A transfer can be visible on one blockchain but unsupported by the receiving wallet or exchange. Confirm compatibility before sending."
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish a network from a token standard"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blockchain network is the environment in which transactions and contract state are recorded. A token standard is a set of rules or interfaces that defines how a class of tokens behaves on that network. A familiar standard name does not make two assets identical, and support for a token standard on one network does not prove that a wallet or exchange supports every token using it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Keep these compatibility layers separate",
+        "items": [
+          "Network: the chain on which the asset and transaction exist.",
+          "Network identifier: the chain ID or equivalent value used to distinguish network contexts.",
+          "Token standard: the technical interface or rules followed by a token contract.",
+          "Contract or asset identifier: the network-specific reference for the exact asset.",
+          "Wallet support: whether the wallet can display and interact with that network and asset.",
+          "Recipient support: whether the receiving wallet, exchange or service can accept and credit the transfer.",
+          "Fee asset: the native asset required to pay transaction costs on the selected network."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand native, wrapped and bridged assets"
+      },
+      {
+        "type": "paragraph",
+        "text": "A native asset belongs to a network's protocol. A token issued through a contract exists within that network's application layer. A wrapped asset is a representation of another asset and may depend on reserves, custodians, smart contracts, validators or a bridge mechanism. The exact design varies. A wrapped token may track the value of an underlying asset, but its redemption and security depend on the system that issues and maintains the representation."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask about a wrapped asset",
+        "items": [
+          "Which underlying asset is it intended to represent?",
+          "On which network does the wrapped version exist?",
+          "Which contract or issuer creates and manages the representation?",
+          "What mechanism locks, holds or otherwise accounts for the underlying asset?",
+          "Who or what can authorise minting and redemption?",
+          "What happens if the bridge, custodian, validator set or contract is compromised?",
+          "Is there a documented redemption route and are there limits, fees or delays?"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "A wrapped asset adds dependencies",
+        "body": "Do not assume that a wrapped token has the same technical or operational risk as the underlying asset. Verify the issuer, bridge design, backing and redemption process."
+      },
+      {
+        "type": "heading",
+        "text": "Understand how cross-chain bridges work"
+      },
+      {
+        "type": "paragraph",
+        "text": "A bridge coordinates activity between separate networks. Depending on its architecture, it may lock an asset on a source chain and issue a representation on a destination chain, burn a representation before releasing an asset, use a set of validators to attest to events, or rely on other verification mechanisms. The details matter: the bridge is an additional system, not simply a change to the destination address."
+      },
+      {
+        "type": "steps",
+        "title": "A simplified lock-and-mint bridge flow",
+        "items": [
+          "The user selects a source network, asset and supported destination route.",
+          "The user checks the bridge's official application, contract details, fees and limits.",
+          "The user authorises the source-chain transaction after reviewing the exact asset and permissions.",
+          "The bridge mechanism detects or verifies the source-chain event according to its design.",
+          "The destination process issues or releases the corresponding asset representation.",
+          "The user checks the destination transaction and asset using a trusted explorer for that network.",
+          "The user confirms that the receiving wallet supports the resulting asset and knows the documented redemption route."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "This is only one common bridge pattern. Some bridges use different custody, validation, liquidity or messaging designs. Never assume that every bridge locks and mints in the same way; read the documentation for the exact service and route."
+      },
+      {
+        "type": "heading",
+        "text": "Verify the destination before initiating a transfer"
+      },
+      {
+        "type": "paragraph",
+        "text": "A destination address may be syntactically valid while the receiving service still cannot use or credit the asset. Exchanges and custodial services often support only selected networks for deposits and withdrawals. A self-custody wallet may support a network but not automatically display every token on it. A transfer can therefore be confirmed on-chain without appearing in the expected account interface."
+      },
+      {
+        "type": "steps",
+        "title": "A pre-transfer compatibility check",
+        "items": [
+          "Open the recipient's official deposit or receiving instructions independently.",
+          "Confirm the exact asset and network combination accepted by the recipient.",
+          "Check whether the recipient requires a memo, destination tag or other additional identifier.",
+          "Confirm that the destination address belongs to the selected network and service.",
+          "Check minimum deposit amounts, supported token contracts and any stated restrictions.",
+          "Identify the native asset needed for network fees and the source of those fees.",
+          "If using a bridge, confirm that the bridge supports the exact source and destination route.",
+          "Do not proceed if the recipient's instructions are unclear or inconsistent."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A valid address, but the wrong network",
+        "setting": "A trader in Port Harcourt prepares to deposit a stablecoin into a cryptocurrency exchange.",
+        "situation": "The exchange displays a deposit address and supports the stablecoin on one network. The sender's wallet offers a cheaper network with a similar-looking address format. A group member says the exchange will detect the transfer automatically.",
+        "evidence": [
+          "The exchange's official deposit page lists only the supported network for this asset.",
+          "The wallet's cheaper network is not listed in the exchange instructions.",
+          "Address format similarity does not establish deposit support.",
+          "The exchange may not monitor or credit deposits made through an unsupported route."
+        ],
+        "decision": "Should the trader choose the cheaper network because the address looks compatible?",
+        "consequence": "The transaction may be confirmed on a different chain while the exchange account remains uncredited, and recovery may be unavailable or costly.",
+        "response": "Do not send. Follow the exchange's exact asset and network instructions. If the required network or asset is not available in the wallet, resolve that compatibility issue through official channels before transferring."
+      },
+      {
+        "type": "heading",
+        "text": "Understand network fees and required assets"
+      },
+      {
+        "type": "paragraph",
+        "text": "A token transfer often requires the network's native asset to pay transaction fees. Holding the token alone may not be enough to send it. Different networks use different fee models and fee assets, and a bridge may charge a separate service fee in addition to source- and destination-network costs. Confirm the required asset and fee estimates before authorising an operation."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Fee checks before sending or bridging",
+        "items": [
+          "Identify the native fee asset for the source network.",
+          "Check whether a destination-network fee is also required.",
+          "Distinguish network fees from bridge, exchange or service fees.",
+          "Review whether fees are estimates and can change before confirmation.",
+          "Avoid websites or support agents asking for an unrelated payment to unlock a transfer.",
+          "Do not send extra funds to an address supplied through an unsolicited recovery message."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise cross-chain phishing and fake bridge services"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers exploit the complexity of networks and bridges by creating fake bridge pages, copied token contracts, fake support accounts and urgent messages about migration or synchronisation. They may ask users to connect a wallet, sign a message, approve token spending or disclose recovery material. A familiar logo or search advertisement is not proof that a bridge is official."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs",
+        "items": [
+          "A message claims that assets will be frozen unless the user bridges them immediately.",
+          "The bridge link comes from a direct message or an unsolicited group post.",
+          "The website asks for a recovery phrase or private key.",
+          "The transaction requests broad token-spending approval without a clear explanation.",
+          "The route, destination contract or supported network is absent from official documentation.",
+          "A supposed agent requests a separate fee to release funds from a bridge.",
+          "The page uses a lookalike domain or redirects to an unrelated site."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A fake migration page targets token holders",
+        "setting": "A community member in Cross River State sees a post claiming that a popular token is migrating to a new network.",
+        "situation": "The post links to a page with copied branding. It urges holders to connect their wallets and approve an unlimited spending permission before a countdown expires.",
+        "evidence": [
+          "The migration notice is not linked from the project's independently verified channels.",
+          "The destination domain differs from the official project domain.",
+          "The requested approval is broader than the user expected.",
+          "The countdown creates pressure without explaining the technical migration process."
+        ],
+        "decision": "Should the holder approve the request to avoid losing access to the token?",
+        "consequence": "The holder may grant a malicious contract permission to move tokens from the wallet.",
+        "response": "Stop and do not approve. Verify migration information through independently reached official project documentation, inspect the contract and permissions, and contact verified support if clarification is needed. Never share wallet secrets."
+      },
+      {
+        "type": "heading",
+        "text": "Investigate a transfer that has not arrived"
+      },
+      {
+        "type": "steps",
+        "title": "Evidence-led response to a missing cross-chain deposit",
+        "items": [
+          "Do not immediately repeat the transfer.",
+          "Obtain the source transaction hash and confirm the source network.",
+          "Inspect the transaction on a reputable source-chain explorer.",
+          "Check whether the bridge or transfer service reports a completed, pending or failed operation.",
+          "If a destination transaction exists, inspect it on the correct destination-chain explorer.",
+          "Compare the destination asset contract and recipient address with the receiving service's official instructions.",
+          "Contact verified service support with the transaction hash, network and relevant public details.",
+          "Keep screenshots and timestamps, but never include recovery phrases, private keys, passwords or OTPs."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "On-chain confirmation is not the same as exchange credit",
+        "body": "A source transaction can be confirmed while a bridge operation or receiving-service credit remains pending, unsupported or unsuccessful. Follow each stage using the correct network and official service records."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Model compatibility as an end-to-end dependency",
+        "body": "A successful transfer depends on more than address syntax. Analysts verify the source chain, source asset, bridge mechanism, destination chain, destination representation, recipient support and fee requirements. Each transition creates a separate point where assumptions can fail."
+      },
+      {
+        "type": "practical-action",
+        "title": "Build a network compatibility decision record",
+        "items": [
+          "Choose a hypothetical token transfer between two networks; do not initiate a real transaction.",
+          "Record the source network, network identifier and exact token contract or asset identifier.",
+          "Identify the destination network and confirm whether the receiving wallet or service supports the exact asset.",
+          "If a bridge is part of the scenario, document its official source, route, contract references and stated trust model.",
+          "List the source and destination fee assets and any additional service fees.",
+          "Write down the evidence that would confirm the source transaction and destination receipt.",
+          "Identify at least three conditions that would make you stop before sending.",
+          "Do not connect a wallet, sign a message, approve a contract or disclose wallet secrets during this exercise."
+        ]
       },
       {
         "type": "professional-insight",
