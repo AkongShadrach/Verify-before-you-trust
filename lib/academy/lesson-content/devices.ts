@@ -2214,6 +2214,95 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "An active session may be misused to impersonate you. Warn people independently and contain the account through its official security controls."
       }
     ]
+  },
+  "CT-A06-M21-L02": {
+    lessonId: "CT-A06-M21-L02",
+    version: "1.0",
+    estimatedMinutes: 22,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "Shared devices are common in homes, schools, offices, libraries, cybercafés and small businesses. A phone or computer may be used by several people, but that does not mean their accounts and information should be shared. A careless sign-in, saved password or forgotten session can allow the next user to access private messages, financial information or work systems. Safe shared-device use is about keeping each person's identity and data separate." },
+      { type: "heading", text: "What makes a device shared?" },
+      { type: "paragraph", text: "A shared device is any phone, tablet or computer that more than one person can use, whether access is occasional or routine. Examples include a family tablet, a school computer, an office workstation, a community centre computer or a cybercafé system. A device can also become temporarily shared when you lend your phone to someone to make a call, view a document or complete a task." },
+      { type: "paragraph", text: "The central risk is not simply that another person touches the device. It is that one user's active session, stored credentials, files, browsing history or notifications may remain available to the next user. Even a person you trust may accidentally open, copy, change or disclose information that was not intended for them." },
+      { type: "bullet-list", title: "Information that may remain exposed", items: ["Email, messaging and social media accounts that have not been signed out.", "Saved passwords, browser autofill data and password-manager access.", "Downloaded identity documents, photographs, work files and financial records.", "Cloud storage, synchronised contacts and browser history.", "Banking, payment, shopping and cryptocurrency sessions.", "One-time codes, account recovery messages and private notifications."] },
+      { type: "heading", text: "Use separate identities, not shared sign-ins" },
+      { type: "paragraph", text: "Where the operating system supports multiple user accounts or profiles, give each regular user a separate account protected by their own credentials. This helps separate files, settings and sessions. On a computer, sign in with your own operating-system profile rather than using another person's account. On a phone or tablet, use supported guest, multi-user or restricted-profile features where available." },
+      { type: "paragraph", text: "Not every device supports multiple profiles, and some workplace or school devices are managed centrally. Follow the owner's or organisation's access policy. If a separate profile is not available, avoid signing into sensitive accounts on the shared device unless necessary. Use a private session only as an additional privacy measure, not as a substitute for signing out or preventing local access." },
+      { type: "callout", tone: "principle", title: "One person, one account", body: "Do not share your personal password or leave your account open for the next user. Separate user identities make it easier to protect privacy, assign responsibility and remove access when someone no longer needs it." },
+      { type: "heading", text: "Before using a public or shared computer" },
+      { type: "steps", title: "A safer sign-in routine", items: ["Check that you are using the intended computer and that the owner permits the activity you plan to perform.", "Avoid public or untrusted computers for banking, cryptocurrency wallets, sensitive work or other high-impact activities where possible.", "If you must access an important service, use a trusted device instead whenever practical. Do not bypass organisational security controls.", "Use a separate account or browser profile if the system provides one and the owner allows it.", "Do not allow the browser to save your password or payment details. Decline prompts to remember the account on a shared device.", "Avoid downloading sensitive documents. If a download is essential, save it only to an approved location and remove the local copy when finished.", "Do not leave the device unattended while signed in. Lock the session if you must step away.", "Sign out of the service and close the session when finished."] },
+      { type: "paragraph", text: "A private or incognito browser window mainly limits what the browser stores locally after the window is closed. It does not make you anonymous to the website, network operator or monitoring software on the device. It does not prevent keylogging, screen capture, malicious extensions or someone observing what you type. Do not treat private browsing as a guarantee of safety." },
+      { type: "heading", text: "Protect passwords and authentication" },
+      { type: "paragraph", text: "Never ask a shared-device browser to remember your personal password. Browser autofill can make a later user's access easier, especially if the browser profile itself is not protected. Use a password manager only through a trusted, properly secured session and ensure that you sign out or lock it before leaving. Do not store recovery codes, authentication seeds or wallet recovery phrases in shared folders, public downloads or browser notes." },
+      { type: "paragraph", text: "Multi-factor authentication can reduce the impact of a stolen password, but the approval prompt must still be checked carefully. Never approve a sign-in you did not initiate. Avoid receiving a one-time code on a device or account that other users can access. Where possible, use passkeys or an authenticator method that is securely controlled by you, following the service's official guidance." },
+      { type: "heading", text: "Lending your personal phone safely" },
+      { type: "paragraph", text: "When lending a phone, decide exactly what the other person needs to do. If the device supports guest mode, app pinning, guided access or a restricted profile, use the appropriate feature to limit access to the intended application. The names and availability of these features vary by manufacturer and operating-system version. Check the official instructions for your model." },
+      { type: "steps", title: "Before handing over your phone", items: ["Open the specific application or screen the other person needs, rather than handing over unrestricted access to your unlocked home screen.", "Use a guest, restricted or app-pinning feature if available and appropriate.", "Hide sensitive notification previews on the lock screen where practical.", "Keep banking, password-manager, email and private messaging applications closed and protected.", "Do not disclose your screen-lock code or account passwords merely to make a quick task easier.", "Take the device back promptly and end the restricted session using the device's normal controls."] },
+      { type: "callout", tone: "warning", title: "A trusted person still does not need your password", body: "Sharing a passcode or leaving a session open removes an important boundary. If someone needs to use a service, use its approved separate-user or delegated-access feature rather than giving them your personal credentials." },
+      { type: "heading", text: "After using a shared device" },
+      { type: "steps", title: "Close the session properly", items: ["Sign out of each website and application you used, especially email, cloud storage and financial services.", "Close browser tabs and windows, including private windows, after signing out.", "Remove files you downloaded if the device owner permits and the files are no longer required. Empty the download or recycle location where appropriate, while respecting the owner's rules.", "Remove any temporary local documents or printouts containing personal information.", "Check that the browser did not save your password, payment details or address.", "If you used a password manager, sign out or lock it and confirm that the session is closed.", "On a service that offers a list of active sessions, review it later from your trusted device and revoke any session you do not recognise."] },
+      { type: "paragraph", text: "Closing a browser window is not always the same as signing out. Some services keep a persistent session until you explicitly sign out or revoke the session. If you are unsure whether you ended access, return from a trusted device, review the account's security or device list and terminate the shared-device session." },
+      { type: "heading", text: "Shared devices in schools and workplaces" },
+      { type: "paragraph", text: "Schools, offices and community organisations should provide clear rules for user accounts, access permissions, data storage and session closure. Staff and learners should use individual accounts where feasible, avoid sharing credentials and save documents only in approved locations. Administrators should configure automatic screen locking, managed updates, restricted privileges and appropriate session timeouts." },
+      { type: "professional-insight", title: "Shared-device controls are an organisational responsibility too", body: "IT teams should maintain an inventory of shared devices, apply supported security updates, separate standard users from administrators, manage browser and application policies, restrict unauthorised software and define procedures for temporary users. Logging should be proportionate, transparent and consistent with applicable privacy and workplace rules." },
+      { type: "scenario", title: "A cybercafé session remains open", setting: "A student in Calabar uses a cybercafé computer to access an email account and download a school document before an application deadline.", situation: "The student closes the browser tab but does not sign out. The next customer opens the browser and finds the email account still active. The account contains identity documents and messages used to reset other services.", evidence: ["The student used a public computer without a separate operating-system profile.", "The email session remained active after the tab was closed.", "Sensitive documents were downloaded to the computer.", "The next customer can access the previous user's account. "], decision: "What should the student and café operator do to reduce the exposure?", consequence: "The next customer may read messages, download private documents or use account recovery links to take over other services.", response: "The student should immediately use a trusted device to change the exposed password, review account activity, revoke the café session and secure recovery options. The café operator should end the session, remove temporary local files in line with the café's procedure, and review how shared accounts and browser profiles are managed." },
+      { type: "heading", text: "If you suspect a shared device exposed your account" },
+      { type: "paragraph", text: "Act from a trusted device, not from the computer or phone you suspect. Change the affected password through the official service, revoke the shared-device session and review recent sign-ins and recovery details. If the same password was reused elsewhere, change it on those services too. If financial or work information may have been exposed, contact the relevant provider or security team and follow its incident-reporting process." },
+      { type: "bullet-list", title: "Warning signs worth investigating", items: ["An account remains signed in after you believe you signed out.", "The browser offers to autofill credentials you did not intend to save.", "A security alert shows a device, location or sign-in time you cannot explain.", "Files or browser downloads remain on a public or shared computer.", "A password, recovery email or phone number has changed without your authorisation.", "Messages appear to have been read, sent or deleted without your action."] },
+      { type: "callout", tone: "takeaway", title: "Leave no active access behind", body: "Use separate profiles, keep credentials private, avoid sensitive work on untrusted devices and explicitly sign out. After a shared session, verify that accounts and local files are no longer exposed." },
+      { type: "practical-action", title: "Audit your shared-device habits", text: "Identify any shared computer, family device, school workstation or borrowed phone you use. Write down which accounts you access, whether separate profiles are available, how you sign out and how you can revoke a session later. Change one unsafe habit before your next shared-device session." }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A06-M21-L02-Q01",
+        prompt: "Why is closing a browser tab not enough when you finish using email on a public computer?",
+        options: [
+          "The computer will automatically delete all saved passwords",
+          "The website session may remain active until you explicitly sign out or revoke it",
+          "Closing a tab permanently disables the email account",
+          "The next user cannot open previously used websites"
+        ],
+        correctOption: 1,
+        explanation: "A service may maintain a persistent authenticated session after a tab is closed. Explicitly sign out and, if necessary, revoke the session from a trusted device."
+      },
+      {
+        id: "CT-A06-M21-L02-Q02",
+        prompt: "What is the safest way for several family members to use one computer regularly?",
+        options: [
+          "Use one shared administrator account and tell everyone the password",
+          "Save all passwords in the same browser profile",
+          "Create separate user accounts or profiles where the device supports them",
+          "Keep every account signed in so users can switch quickly"
+        ],
+        correctOption: 2,
+        explanation: "Separate profiles help keep each person's files, settings and sessions apart. Follow device-owner or organisational policy where profiles are managed."
+      },
+      {
+        id: "CT-A06-M21-L02-Q03",
+        prompt: "What does private or incognito browsing NOT guarantee?",
+        options: [
+          "That the browser will limit some local history storage",
+          "That a website or network operator cannot observe activity or that the device is free of monitoring software",
+          "That a private window can be closed",
+          "That the user can open a website"
+        ],
+        correctOption: 1,
+        explanation: "Private browsing mainly limits certain local browser records. It does not provide anonymity or protect against keyloggers, monitoring software or observation."
+      },
+      {
+        id: "CT-A06-M21-L02-Q04",
+        prompt: "You realise you left your email account signed in at a cybercafé. What is the best next step?",
+        options: [
+          "Wait to see whether the next customer sends a message",
+          "Post your password in a public group to ask for help",
+          "Use a trusted device to change an exposed password, revoke the session and review account activity",
+          "Assume the account is safe because you closed the browser tab"
+        ],
+        correctOption: 2,
+        explanation: "Secure the account from a trusted device, terminate the public-computer session and check for unauthorised changes or activity."
+      }
+    ]
   }
 ,
 };
