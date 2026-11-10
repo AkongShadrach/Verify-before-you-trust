@@ -1,38 +1,180 @@
 import type { AcademyLessonContentRecord } from "../lesson-content";
 
 export const SIM_LESSON_CONTENT: AcademyLessonContentRecord = {
-"CT-A06-M20-L01": {
-lessonId:"CT-A06-M20-L01",version:"1.0",estimatedMinutes:12,contentStatus:"draft",
-blocks:[
-{type:"lead",text:"Your SIM connects a mobile subscription to a phone number. That number may also receive banking alerts, account-recovery messages and one-time passwords. Protecting the SIM therefore helps protect more than your ability to make calls."},
-{type:"heading",text:"What a SIM does"},
-{type:"paragraph",text:"A Subscriber Identity Module (SIM), or its embedded equivalent, helps a device authenticate to a mobile network. The operator associates the subscription with a number and services. A SIM is not your bank account or online identity, but control of the number can influence how some services verify you."},
-{type:"bullet-list",title:"A mobile number may be linked to",items:["Banking alerts and some transaction-verification flows.","Email, social media and messaging account recovery.","Mobile money and other financial services, depending on the provider.","Work contacts, customer communications and identity records.","Password-reset and one-time-code delivery."]},
-{type:"paragraph",text:"Some services still use SMS codes; others support authenticator apps, passkeys, security keys or in-app approval. SMS is convenient but can be exposed through number takeover, device access or social engineering. Possession of a number is not proof that a person is the legitimate account owner."},
-{type:"scenario",title:"One number, several important accounts",setting:"A small business owner in Cross River State uses one number for customer calls, bank alerts and email recovery.",situation:"The owner assumes that a screen lock is enough to protect the number and every linked service.",evidence:["The mobile subscription is controlled by the network operator.","Some services still use SMS for recovery.","The email account can reset other accounts.","A screen lock does not prevent network-level or social-engineering attacks."],decision:"What should the owner protect in addition to the handset?",consequence:"If the number is transferred or its recovery channel manipulated, linked accounts may be exposed while the original phone remains locked.",response:"Ask the operator about account safeguards, protect email with strong authentication, use non-SMS factors where available and keep recovery details current."},
-{type:"steps",title:"Build a safer mobile-number setup",items:["Enable a SIM PIN if supported and store the PUK securely; repeated incorrect PIN attempts can lock the SIM.","Protect your operator account and personal identification details.","Ask your operator what safeguards exist for SIM replacement and number porting.","Use an authenticator app, passkey or security key instead of SMS where supported.","Protect email and other recovery channels linked to the number.","Never disclose an OTP, SIM PIN, PUK, banking PIN or password to an unsolicited caller or message."]},
-{type:"callout",tone:"warning",title:"An OTP is an authentication secret",body:"A caller claiming to represent a network provider, bank or regulator does not need you to read out a one-time code. Do not share it, even if the caller knows your name or number."},
-{type:"professional-insight",title:"Treat the number as an identity dependency",body:"Security teams map which accounts depend on SMS, which recovery channels can reset those accounts and how a mobile subscription can be changed. This helps prioritise stronger authentication and incident response."},
-{type:"callout",tone:"takeaway",title:"Protect the subscription and the accounts behind it",body:"Secure the operator account, reduce reliance on SMS and protect every important account linked to the number."}
-],
-knowledgeCheck:[
-{id:"CT-A06-M20-L01-Q01",prompt:"Why can SIM security affect more than phone calls?",options:["A number may receive recovery messages and banking alerts","A SIM stores every password","A SIM prevents all online fraud","A SIM replaces your bank account"],correctOption:0,explanation:"Services may connect a number to alerts or recovery, so number access can affect other accounts."},
-{id:"CT-A06-M20-L01-Q02",prompt:"What is the safest response to an unsolicited caller asking for an OTP?",options:["Read it out if they know your name","Share only half","Do not disclose it; independently contact the organisation if concerned","Send it by text"],correctOption:2,explanation:"An OTP is an authentication secret. Verify claims through a trusted channel without disclosing the code."},
-{id:"CT-A06-M20-L01-Q03",prompt:"Which is a stronger alternative to SMS verification when supported?",options:["A code requested by an unknown caller","A passkey or security key","A publicly shared recovery code","A predictable PIN"],correctOption:1,explanation:"Passkeys and security keys reduce reliance on a phone number as the authentication factor."}
-,
+"CT-A06-M20-L01":   {
+    "lessonId": "CT-A06-M20-L01",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
       {
-        "id": "CT-A06-M20-L01-Q04",
-        "prompt": "Which statement about a SIM is accurate?",
+        "type": "lead",
+        "text": "Your SIM connects a mobile subscription to a phone number. That number may also receive banking alerts, account-recovery messages and one-time passwords. Protecting the subscription therefore helps protect more than your ability to make calls. A SIM is one part of your mobile identity, not proof that every account linked to the number is secure."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a SIM does"
+      },
+      {
+        "type": "paragraph",
+        "text": "A Subscriber Identity Module (SIM), or its embedded equivalent (eSIM), contains information that helps a device and mobile operator authenticate a subscription to the network. The operator manages the number and associated services. A SIM does not store every password or automatically grant access to every account, but control of the number can influence services that rely on calls, SMS or number-based recovery."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A mobile number may be connected to",
+        "items": [
+          "Banking alerts and some transaction-verification processes.",
+          "Email, social media and messaging account recovery.",
+          "Mobile money and other financial services, depending on the provider.",
+          "Work contacts, customer communications and identity records.",
+          "Password-reset links, one-time codes and account notifications."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Different services use different authentication methods. Some still send SMS codes; others support authenticator apps, passkeys, security keys or in-app approval. SMS is convenient, but it depends on the security of the phone number and delivery channel. A message arriving on a phone is not, by itself, proof that the person requesting access is the legitimate account owner."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the risks around your number"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Ways a number can become exposed or misused",
+        "items": [
+          "Social engineering: a criminal persuades a user or support worker to reveal information or approve a change.",
+          "SIM swap: a mobile operator is tricked or manipulated into activating the victim's number on a different SIM or eSIM.",
+          "Unauthorised replacement or account changes: someone attempts to alter the subscription using stolen identity information.",
+          "Number porting abuse: a criminal attempts to move the number to another provider without the account holder's permission.",
+          "Physical access: someone with access to an unlocked phone or SIM may read messages or alter settings."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "These events are different from ordinary loss of mobile coverage. A network outage, damaged SIM, unpaid account or local coverage problem can also interrupt service. A sudden loss of signal is a reason to investigate promptly, not conclusive proof of a SIM swap."
+      },
+      {
+        "type": "heading",
+        "text": "Protect the SIM and operator account"
+      },
+      {
+        "type": "steps",
+        "title": "Build a safer mobile-number setup",
+        "items": [
+          "Set a SIM PIN if supported and understand how it works. A SIM PIN can restrict use of the SIM after a restart or insertion into another device; it does not stop a network-level SIM swap.",
+          "Keep the PUK code secure. Repeated incorrect SIM PIN attempts can lock the SIM and require the PUK to unlock it. Never guess the PUK repeatedly.",
+          "Protect the mobile operator's online account with a unique password and multi-factor authentication where available.",
+          "Ask the operator which identity checks, account PINs, port-out restrictions, replacement alerts or other safeguards it offers. Availability differs by provider and country.",
+          "Keep your identity records and account contact details accurate, and protect copies of identity documents.",
+          "Do not disclose OTPs, SIM PINs, PUKs, passwords or banking PINs to unsolicited callers or messages.",
+          "Use official operator channels to make or confirm changes to your subscription."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reduce reliance on SMS for important accounts"
+      },
+      {
+        "type": "paragraph",
+        "text": "Review the accounts that use your number for sign-in, password reset or recovery. Where a service supports it, consider a passkey, hardware security key or authenticator app. Keep recovery email accounts secure and ensure recovery options are current. Do not remove a recovery method until you have set up and tested a safe alternative; otherwise you could lock yourself out."
+      },
+      {
+        "type": "scenario",
+        "title": "One number protects a small business",
+        "setting": "A small-business owner in Cross River State uses one mobile number for customer calls, bank alerts, email recovery and business messaging.",
+        "situation": "The owner assumes a strong screen lock is enough to protect every service connected to the number. A caller claiming to be from the mobile operator asks for an OTP to prevent an alleged line suspension.",
+        "evidence": [
+          "The caller initiated contact and created urgency.",
+          "The caller asks for an authentication code.",
+          "Several important accounts rely on the same number.",
+          "A screen lock does not prevent network-level number changes or social engineering."
+        ],
+        "decision": "What should the owner do before responding to the caller?",
+        "consequence": "Sharing the code may help the caller access an account or approve an action. If the number is later transferred or its recovery channel manipulated, other linked accounts may also be at risk.",
+        "response": "Do not disclose the OTP or follow the caller's instructions. End the call and contact the operator using a number or channel obtained independently. Review account recovery settings and use stronger authentication for important services where available."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "An OTP is an authentication secret",
+        "body": "A caller claiming to represent a network provider, bank, regulator or delivery company does not need you to read out a one-time code. Do not share it, even if the caller knows your name, number or other personal details."
+      },
+      {
+        "type": "heading",
+        "text": "Know what a SIM PIN can and cannot do"
+      },
+      {
+        "type": "paragraph",
+        "text": "A SIM PIN helps prevent someone from using the SIM in another device without the PIN. It does not stop an attacker from persuading a mobile operator to replace or transfer the subscription, and it does not protect accounts whose passwords or recovery sessions have already been stolen. Use it as one layer alongside operator-account protection and strong authentication on linked services."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Treat the number as an identity dependency",
+        "body": "Security teams map which accounts depend on SMS, which recovery channels can reset those accounts and how a mobile subscription can be changed. This dependency mapping helps prioritise stronger authentication, operator safeguards and a response plan for suspected number takeover."
+      },
+      {
+        "type": "practical-action",
+        "title": "Map your phone-number dependencies",
+        "body": "List your most important accounts that use your mobile number for sign-in, alerts or recovery. Identify which support passkeys, security keys or authenticator apps. Secure the email account that can reset other services, then ask your operator which safeguards are available for SIM replacement and number porting. Do not share any OTP or SIM credentials while carrying out this review."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Protect the subscription and the accounts behind it",
+        "body": "Secure your operator account, reduce unnecessary reliance on SMS, protect recovery channels and verify every unexpected request for a code or subscription change."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M20-L01-Q01",
+        "prompt": "Why can SIM security affect more than phone calls?",
         "options": [
-          "It authenticates a subscription to a mobile network and may support access to number-linked services",
-          "It stores every password for every account",
-          "It guarantees that SMS recovery is secure",
-          "It proves the identity of whoever holds the phone"
+          "A number may receive recovery messages and banking alerts",
+          "A SIM stores every password for every account",
+          "A SIM prevents all online fraud",
+          "A SIM replaces a bank account"
         ],
         "correctOption": 0,
-        "explanation": "A SIM or embedded equivalent helps authenticate a mobile subscription; linked services may use the number for alerts or recovery."
+        "explanation": "Services may link a phone number to alerts or account recovery, so unauthorised control of the number can affect other accounts."
+      },
+      {
+        "id": "CT-A06-M20-L01-Q02",
+        "prompt": "What is the safest response to an unsolicited caller asking for an OTP?",
+        "options": [
+          "Read it out if the caller knows your name",
+          "Share only the last few digits",
+          "Do not disclose it; independently contact the organisation if concerned",
+          "Send it by text instead of speaking"
+        ],
+        "correctOption": 2,
+        "explanation": "An OTP is an authentication secret. Verify the caller's claim through a trusted channel without disclosing the code."
+      },
+      {
+        "id": "CT-A06-M20-L01-Q03",
+        "prompt": "Which is a stronger alternative to SMS verification when a service supports it?",
+        "options": [
+          "A code requested by an unknown caller",
+          "A passkey or security key",
+          "A recovery code shared publicly",
+          "A predictable personal PIN"
+        ],
+        "correctOption": 1,
+        "explanation": "Passkeys and security keys reduce reliance on control of a phone number as the authentication factor."
+      },
+      {
+        "id": "CT-A06-M20-L01-Q04",
+        "prompt": "What protection does a SIM PIN provide?",
+        "options": [
+          "It can restrict use of the SIM without the PIN but does not prevent a network-level SIM swap",
+          "It prevents every attempt to transfer a number",
+          "It encrypts every message sent to the phone",
+          "It proves the identity of whoever holds the handset"
+        ],
+        "correctOption": 0,
+        "explanation": "A SIM PIN can help protect the SIM if it is moved or the device restarts, but it does not stop an operator-level replacement or porting attack."
       }
-    ]},
+    ]
+  },
 "CT-A06-M20-L02":{
 lessonId:"CT-A06-M20-L02",version:"1.0",estimatedMinutes:13,contentStatus:"draft",
 blocks:[
