@@ -27,7 +27,9 @@ type ProfileData = {
   activity: Activity[];
 };
 
-const LEVEL_XP_THRESHOLDS = [0, 500, 1200, 2000, 3000, 4500, 6500, 10000, 14000, 19000, 25000, 32000, 40000, 50000, 62000, 76000, 92000, 110000, 132000, 160000];\n\nconst nav = [
+const LEVEL_XP_THRESHOLDS = [0, 500, 1200, 2000, 3000, 4500, 6500, 10000, 14000, 19000, 25000, 32000, 40000, 50000, 62000, 76000, 92000, 110000, 132000, 160000];
+
+const nav = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
   { label: "My profile", href: "/pi/dashboard/profile", Icon: UserRound },
   { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
