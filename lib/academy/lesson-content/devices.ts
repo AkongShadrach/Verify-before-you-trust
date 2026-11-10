@@ -440,141 +440,207 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M18-L04": {
+  "CT-A06-M18-L04":   {
     "lessonId": "CT-A06-M18-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Malware is software intentionally designed to perform harmful or unauthorised actions. It can steal information, spy on activity, disrupt a device, encrypt files or give an attacker a route into accounts and systems. Understanding how malware reaches a device helps reduce the chance of infection."
+        "text": "Malware is software intentionally designed to perform harmful or unauthorised actions. It may steal information, monitor activity, disrupt a device, encrypt files or create an unauthorised route into accounts and systems. This lesson explains the main forms of malware, how infection happens, what warning signs mean and how to respond without making the situation worse."
       },
       {
         "type": "heading",
-        "text": "Common categories of malware"
+        "text": "What malware can do"
+      },
+      {
+        "type": "paragraph",
+        "text": "Malware is a broad term rather than the name of one particular virus. Its purpose may be to compromise confidentiality (exposing information), integrity (changing or damaging information) or availability (preventing access to a device or service). Some malware is designed for one task; other campaigns combine several behaviours or download additional components after installation."
+      },
+      {
+        "type": "heading",
+        "text": "Common malware categories"
       },
       {
         "type": "bullet-list",
-        "title": "Examples include",
+        "title": "Recognise the different forms",
         "items": [
-          "Trojans: applications that appear useful or legitimate but perform hidden harmful actions.",
-          "Spyware: software designed to collect information or monitor activity without appropriate consent.",
-          "Ransomware: malware that blocks access to files or systems, often by encrypting data and demanding payment.",
-          "Credential stealers: tools that attempt to capture passwords, session tokens or other authentication data.",
-          "Worms: malware capable of spreading between systems, sometimes without a user opening each copy."
+          "Trojans disguise malicious behaviour inside software that appears useful or legitimate.",
+          "Spyware collects information or monitors activity without appropriate consent. Some forms target messages, browsing or credentials.",
+          "Ransomware blocks access to files or systems, often by encrypting data and demanding payment. Paying does not guarantee recovery.",
+          "Keyloggers attempt to record keystrokes, potentially capturing passwords and other sensitive entries.",
+          "Adware displays intrusive advertising; some variants also track users or redirect browsing.",
+          "Worms can spread between systems, sometimes without a user opening each copy.",
+          "Malicious browser extensions may read page content, alter searches or access data beyond what their function requires.",
+          "Stalkerware is a form of monitoring software used to track another person's activity without their informed consent. It can create serious personal-safety risks."
         ]
       },
       {
         "type": "paragraph",
-        "text": "These categories can overlap. A malicious application may collect credentials and also download additional components. The label matters less than understanding the behaviour, the access it has and the information that may have been exposed."
+        "text": "These categories can overlap. A Trojan may install spyware; a credential stealer may also collect session tokens. Focus on what the software can access and what may have been exposed, rather than relying only on its label."
       },
       {
         "type": "heading",
-        "text": "How malware reaches devices"
+        "text": "How devices become infected"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common infection routes",
+        "items": [
+          "Untrusted APKs, cracked software, modified applications and fake utility tools.",
+          "Attachments or links in phishing emails, SMS messages and messaging apps.",
+          "Fake updates that imitate operating-system, browser, banking or security notices.",
+          "Compromised websites or deceptive advertisements that lead to unsafe downloads.",
+          "Removable storage or files transferred from an already infected device.",
+          "Exploitation of unpatched software or insecure services.",
+          "Misuse of powerful permissions, accessibility services, device-administrator privileges or browser extensions.",
+          "Compromised accounts that allow an attacker to access cloud files, sessions or synchronised data."
+        ]
       },
       {
         "type": "paragraph",
-        "text": "Common routes include untrusted application packages, malicious email attachments, deceptive links, compromised websites, unsafe removable media and exploitation of unpatched software. Social engineering often plays a role: a person is persuaded to install a file, enable a powerful permission or ignore a security warning."
+        "text": "Social engineering often creates the opening. A person may be told that an urgent security update, loan approval, delivery notice or account verification requires an installation or permission. The message's urgency does not make the file trustworthy. Verify the publisher and purpose through a separate official channel."
       },
       {
         "type": "scenario",
         "title": "A fake loan application requests unusual access",
-        "setting": "A trader downloads a loan application from a link shared in a messaging group.",
-        "situation": "During setup, the app requests access to contacts, SMS, accessibility features and files before explaining why those permissions are necessary.",
+        "setting": "A small-business trader receives a loan offer through a messaging group and downloads an APK from a link.",
+        "situation": "During setup, the application demands access to contacts, SMS, files and accessibility features before explaining why those permissions are necessary. It says the loan will be rejected unless every request is approved.",
         "evidence": [
-          "The application source is not independently verified.",
-          "Several requested permissions appear unrelated to the advertised service.",
-          "The app pressures the user to grant every permission before use.",
-          "There is no clear, trustworthy publisher information."
+          "The download source is not independently verified.",
+          "The requested access appears excessive for the advertised service.",
+          "The app pressures the user to approve permissions immediately.",
+          "The publisher and privacy information cannot be confirmed."
         ],
-        "decision": "Should the user grant all permissions because the app says approval depends on it?",
-        "consequence": "Excessive access may expose contacts, messages or other sensitive information. The app's claims do not establish that the permissions are safe.",
-        "response": "Stop setup, deny unnecessary permissions and verify the publisher and service independently. If the app cannot be trusted, uninstall it and seek a legitimate provider."
+        "decision": "Should the trader grant every permission to continue the application?",
+        "consequence": "Excessive access may expose contacts, messages, files or account activity. The app's claims do not prove that the permissions are legitimate.",
+        "response": "Stop the setup. Do not grant unnecessary permissions or enter financial credentials. Verify the lender and application through independently located official channels; if the app cannot be verified, do not use it and remove it safely."
       },
       {
         "type": "heading",
-        "text": "Respond carefully to suspected infection"
+        "text": "Warning signs: investigate, do not jump to conclusions"
       },
       {
-        "type": "steps",
-        "title": "Initial response",
+        "type": "bullet-list",
+        "title": "Indicators worth checking",
         "items": [
-          "Stop entering passwords or payment details on a device you reasonably suspect is compromised.",
-          "Use a separate trusted device to secure critical accounts if account theft is suspected.",
-          "Review recently installed applications, permissions and device security alerts.",
-          "Use reputable built-in or trusted security tools and follow manufacturer guidance.",
-          "Preserve relevant evidence if fraud, harassment or a workplace incident may need investigation.",
-          "Seek qualified support before resetting a device when important evidence may be lost."
+          "Unfamiliar applications, browser extensions or device-management profiles appear without a clear explanation.",
+          "Unexpected pop-ups, redirects, changed browser settings or repeated security warnings occur.",
+          "An app has permissions or privileged access that do not match its purpose.",
+          "Security settings, accessibility permissions or administrator controls change unexpectedly.",
+          "Accounts report unfamiliar sign-ins, password-reset requests or sessions you do not recognise.",
+          "Files become inaccessible, names change unexpectedly or a ransom message appears.",
+          "A reputable security tool reports a specific threat or unusual activity."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not assume every unusual symptom is malware",
-        "body": "Battery drain, heat, pop-ups or slow performance can have many causes. Look for multiple indicators and reliable evidence. Avoid declaring surveillance based on one symptom."
+        "title": "One symptom is not proof of infection",
+        "body": "Battery drain, overheating, high data use or slow performance can have ordinary causes such as ageing batteries, background updates or poorly optimised apps. Treat them as prompts to investigate, not proof that someone is spying on you."
+      },
+      {
+        "type": "heading",
+        "text": "Respond safely to suspected malware"
+      },
+      {
+        "type": "steps",
+        "title": "A measured first-response process",
+        "items": [
+          "Stop entering passwords, payment details or recovery information on a device you reasonably suspect is compromised.",
+          "If there is active suspicious activity or a device is spreading malware, disconnect it from Wi-Fi and mobile data where safe and practical. Do not destroy or alter evidence unnecessarily.",
+          "Use a separate trusted device to secure important accounts if credentials or sessions may have been exposed. Change affected passwords, revoke unfamiliar sessions and review recovery methods.",
+          "Contact your bank or payment provider promptly through an independently verified channel if financial details or transactions may be affected.",
+          "Review recently installed apps, permissions, browser extensions and device security alerts. Use built-in protections or reputable security software obtained from an official source.",
+          "Preserve relevant messages, screenshots, dates, alerts and transaction references if fraud, harassment or a workplace incident may require investigation.",
+          "Seek qualified technical assistance when the device is managed by an employer, the threat persists, or the incident involves sensitive data or personal safety.",
+          "Consider a reset or reinstallation only after weighing evidence preservation and backup safety. A reset does not automatically secure compromised online accounts."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Avoid installing a random cleaner or antivirus app advertised by a pop-up or an unknown support contact. Such offers can be another route to infection. Use the device maker's guidance, built-in security features and reputable vendors; no single scanner can guarantee that every threat will be detected."
+      },
+      {
+        "type": "heading",
+        "text": "Special care when monitoring or stalkerware is suspected"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you suspect a partner, family member or another person is using monitoring software to control or track you, prioritise personal safety. Abruptly removing the software or changing settings may alert the person and increase risk. If possible, use a safer device they cannot access to contact a trusted support organisation or qualified professional and plan next steps. Do not investigate in a way that places you at greater risk."
       },
       {
         "type": "professional-insight",
-        "title": "Separate indicators from conclusions",
-        "body": "Incident responders establish a timeline, identify suspicious processes or applications, examine permissions and network activity where appropriate, and preserve evidence. A factory reset may remove some malicious software but can also destroy useful evidence and does not automatically secure compromised online accounts."
+        "title": "Separate indicators, evidence and conclusions",
+        "body": "A careful response establishes a timeline, identifies the affected device and accounts, reviews suspicious applications and privileges, and preserves relevant evidence. Technical indicators should be corroborated. Containment, malware removal, account recovery and incident reporting are related but separate tasks."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Protect the account as well as the device",
+        "body": "Removing malicious software does not undo data already copied, revoke stolen sessions or recover money automatically. Secure exposed accounts and contact affected providers independently."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete a malware-readiness check",
+        "body": "Review your device's installed applications and permissions, confirm automatic security updates are enabled where practical, remove software you no longer need, and identify the official support route for your device and bank. Keep a separate, reliable backup of important files."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Prevent unsafe installation before trying to clean up",
-        "body": "Use trusted sources, limit permissions, keep software updated and investigate unusual behaviour with evidence rather than panic."
+        "title": "Verify first, contain carefully, recover completely",
+        "body": "Use trusted sources, limit permissions, investigate multiple indicators and secure any accounts or information that may have been exposed."
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M18-L04-Q01",
-        "prompt": "What is malware?",
+        "prompt": "Which statement best describes malware?",
         "options": [
-          "Any application that uses mobile data",
+          "Any app that uses mobile data",
           "Software designed to perform harmful or unauthorised actions",
-          "A normal system update",
-          "A slow internet connection"
+          "A normal operating-system update",
+          "A weak Wi-Fi signal"
         ],
         "correctOption": 1,
-        "explanation": "Malware is malicious software. Its behaviour and purpose, not merely its presence on a device, define the risk."
+        "explanation": "Malware is malicious software. Its harmful purpose or behaviour distinguishes it from ordinary applications and device activity."
       },
       {
         "id": "CT-A06-M18-L04-Q02",
-        "prompt": "A loan app requests access to SMS, contacts and accessibility without a clear reason. What is the safest response?",
+        "prompt": "A loan app from an unverified link demands contacts, SMS and accessibility access without a clear reason. What is the safest response?",
         "options": [
-          "Grant everything",
-          "Share the app with friends",
-          "Stop and verify the app and its permissions independently",
-          "Disable the device lock"
+          "Grant everything because the offer is urgent",
+          "Forward the APK to friends for testing",
+          "Stop, avoid granting access and verify the provider independently",
+          "Disable built-in security protections"
         ],
         "correctOption": 2,
-        "explanation": "Unexpected or excessive permissions are a warning sign. Verify the app before granting access."
+        "explanation": "Unverified origin, excessive permissions and pressure are warning signs. Verify the publisher and necessity before installing or granting access."
       },
       {
         "id": "CT-A06-M18-L04-Q03",
-        "prompt": "Why should you be careful before factory-resetting a suspected compromised device?",
+        "prompt": "Your phone becomes hot and its battery drains quickly. What should you conclude?",
         "options": [
-          "A reset always exposes passwords",
-          "It may destroy evidence needed for an investigation",
-          "It automatically recovers stolen funds",
-          "It proves who installed malware"
+          "It is definitely infected with spyware",
+          "The phone has been hacked by a specific person",
+          "These symptoms justify checking, but do not prove malware by themselves",
+          "A factory reset is always the first step"
         ],
-        "correctOption": 1,
-        "explanation": "A reset can remove data and evidence. Consider preservation and account protection before taking irreversible steps."
-      }
-    ,
+        "correctOption": 2,
+        "explanation": "Battery and performance symptoms have many possible causes. Look for corroborating indicators and use trusted checks rather than assuming infection."
+      },
       {
         "id": "CT-A06-M18-L04-Q04",
-        "prompt": "Which behaviour may indicate a device infection but should be investigated rather than treated as proof by itself?",
+        "prompt": "If malware may have captured your account password, what is an important recovery step after containing the device?",
         "options": [
-          "Unexpected pop-ups or unfamiliar apps appearing",
-          "The screen turns off normally",
-          "A scheduled alarm rings",
-          "The phone connects to a known Wi-Fi network"
+          "Assume uninstalling the app revokes all sessions",
+          "Use a separate trusted device to change the exposed password and review active sessions",
+          "Share the password with the app's support contact",
+          "Ignore account alerts until the phone works normally"
         ],
-        "correctOption": 0,
-        "explanation": "Unexpected behaviour can be an indicator, but it should be assessed with other evidence and trusted security checks."
+        "correctOption": 1,
+        "explanation": "Removing malware does not reverse credential theft or revoke existing sessions. Secure the online account separately from a trusted device."
       }
     ]
   },
