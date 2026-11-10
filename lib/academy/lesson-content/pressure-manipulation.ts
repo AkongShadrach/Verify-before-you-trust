@@ -237,7 +237,7 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
       { id: "CT-A01-M02-L02-Q04", prompt: "What should you do when a deadline may be genuine but the message carrying it is unverified?", options: ["Ignore the deadline and every related service", "Follow the message link so you do not miss out", "Send the requested details first and verify later", "Check the deadline and process through an official channel you locate independently"], correctOption: 3, explanation: "Real deadlines should be handled promptly through trusted official routes, not by obeying an unverified message." }
     ]
   },
-  {
+  "CT-A01-M02-L03": {
     "lessonId": "CT-A01-M02-L03",
     "version": "1.0",
     "estimatedMinutes": 17,
@@ -412,7 +412,7 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
       }
     ]
   },
-  {
+  "CT-A01-M02-L04": {
     "lessonId": "CT-A01-M02-L04",
     "version": "1.0",
     "estimatedMinutes": 18,
@@ -590,7 +590,7 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
       }
     ]
   },
-  {
+  "CT-A01-M02-L05": {
     "lessonId": "CT-A01-M02-L05",
     "version": "1.0",
     "estimatedMinutes": 18,
@@ -777,7 +777,7 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
       }
     ]
   },
-  {
+  "CT-A01-M02-L06": {
     "lessonId": "CT-A01-M02-L06",
     "version": "1.0",
     "estimatedMinutes": 19,
