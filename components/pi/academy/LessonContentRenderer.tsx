@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { AcademyLessonContent, LessonContentBlock } from "@/lib/academy/lesson-content";
 
 function ContentBlock({ block, index }: { block: LessonContentBlock; index: number }) {
@@ -21,11 +22,15 @@ export default function LessonContentRenderer({
   lessonId,
   completed = false,
   onCompleted,
+  nextLessonHref,
+  nextLessonLabel = "Next lesson",
 }: {
   content: AcademyLessonContent;
   lessonId: string;
   completed?: boolean;
   onCompleted?: () => void;
+  nextLessonHref?: string;
+  nextLessonLabel?: string;
 }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
