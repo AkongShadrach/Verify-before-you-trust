@@ -1,0 +1,24 @@
+.ct-academy-module-overview-card{margin-top:28px;padding:24px;border:1px solid rgba(120,166,190,.18);border-radius:16px;background:linear-gradient(145deg,#102a3a,#0b202e)}
+.ct-academy-module-overview-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:22px}
+.ct-academy-module-overview-heading h2{margin:8px 0;color:#fff;font-size:1.35rem}
+.ct-academy-module-overview-heading p{max-width:690px;margin:0;color:#9fb3c1;font-size:.84rem;line-height:1.7}
+.ct-academy-module-state{padding:9px 12px;border:1px solid rgba(83,198,189,.24);border-radius:9px;color:#8fd7ce;font-size:.7rem;font-weight:750;white-space:nowrap}
+.ct-academy-lesson-list{display:grid;margin-top:22px;border-top:1px solid rgba(207,225,239,.1)}
+.ct-academy-lesson-row{display:flex;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid rgba(207,225,239,.1)}
+.ct-academy-lesson-row.is-pending{opacity:.72}
+.ct-academy-lesson-sequence{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(83,198,189,.22);border-radius:10px;color:#8fd7ce;font-size:.76rem;font-weight:850}
+.ct-academy-lesson-row-copy{min-width:0;flex:1;display:grid;gap:5px}
+.ct-academy-lesson-row-copy strong{color:#eaf2f8;font-size:.88rem}
+.ct-academy-lesson-row-copy small{color:#7891a1;font-size:.66rem;overflow-wrap:anywhere}
+.ct-academy-lesson-open,.ct-academy-lesson-pending{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;color:#8fd7ce;text-decoration:none;font-size:.72rem;font-weight:750}
+.ct-academy-lesson-pending{color:#a2aeb7}
+.ct-academy-module-footer-note{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:17px;border:1px solid rgba(83,198,189,.16);border-radius:11px;background:rgba(17,55,62,.2);color:#8fd7ce}
+.ct-academy-module-footer-note p{margin:0;color:#9fb3c1;font-size:.77rem;line-height:1.65}
+.ct-academy-content-production{display:grid;justify-items:start;gap:13px;max-width:850px;padding:30px}
+.ct-academy-production-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(83,198,189,.3);border-radius:13px;background:rgba(83,198,189,.08);color:#8fd7ce}
+.ct-academy-content-production h2{margin:0;color:#fff;font-size:1.35rem}
+.ct-academy-content-production>p{max-width:690px;margin:0;color:#9fb3c1;font-size:.86rem;line-height:1.8}
+.ct-academy-production-structure{display:grid;gap:11px;width:100%;margin-top:8px;padding-top:18px;border-top:1px solid rgba(207,225,239,.1)}
+.ct-academy-production-structure span{display:flex;align-items:center;gap:10px;color:#c8d8e2;font-size:.79rem}
+.ct-academy-production-structure svg{color:#53c6bd;flex:0 0 auto}
+@media(max-width:680px){.ct-academy-module-overview-card{padding:17px}.ct-academy-module-overview-heading{flex-direction:column}.ct-academy-module-state{white-space:normal}.ct-academy-lesson-row{align-items:flex-start;flex-wrap:wrap;gap:10px}.ct-academy-lesson-row-copy{flex-basis:calc(100% - 52px)}.ct-academy-lesson-open,.ct-academy-lesson-pending{margin-left:48px}.ct-academy-content-production{padding:20px}}
