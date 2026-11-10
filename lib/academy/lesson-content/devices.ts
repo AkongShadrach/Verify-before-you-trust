@@ -52,7 +52,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A06-M18-L02": {
     "lessonId": "CT-A06-M18-L02",
     "version": "1.0",
-    "estimatedMinutes": 12,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -86,7 +86,64 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "A person who knows your device passcode may be able to open messages, change account settings, approve actions or access information already available on the device. Treat the code as a private credential."
       },
       {
-        "type": "scenario",
+        {
+        "type": "heading",
+        "text": "Choose a lock method that resists guessing and observation"
+      },
+      {
+        "type": "paragraph",
+        "text": "A numeric PIN can be secure when it is sufficiently long, unique and not predictable. A longer alphanumeric password may offer stronger resistance, although it can be slower to enter. Avoid reusing an ATM PIN, banking password or a code used elsewhere. Do not choose a sequence that someone can infer from your birthday, address, phone number or public profile. When entering a passcode in public, shield the screen from nearby observers."
+      },
+      {
+        "type": "paragraph",
+        "text": "Patterns can be convenient, but repeated use may leave visible marks on a screen and simple shapes can be easy to guess. If you use a pattern, choose one that is not obvious and keep the screen clean. A device may limit attempts or introduce delays after repeated failures, but do not rely on those controls as a reason to choose a weak code."
+      },
+      {
+        "type": "heading",
+        "text": "Understand biometric unlock and its limits"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fingerprint and face recognition are designed to make unlocking convenient while keeping biometric templates within protected device components where supported. Their implementation differs across devices. Some face-unlock systems provide stronger protection than others, so consult the manufacturer's documentation to understand whether the feature is intended for high-security use. Biometrics should complement a strong fallback passcode, not encourage you to share that passcode."
+      },
+      {
+        "type": "paragraph",
+        "text": "Biometric access can also behave differently during travel, after a restart, after multiple failed attempts or when the device detects certain security conditions. Learn how to use the passcode fallback and how your device's emergency or lockdown options work. Do not assume that every biometric system offers identical protection or legal treatment in every jurisdiction."
+      },
+      {
+        "type": "heading",
+        "text": "Reduce what can be done from a locked screen"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Review lock-screen exposure",
+        "items": [
+          "Hide message content and one-time verification codes from notifications when the device is locked.",
+          "Review whether calls, quick replies, payment controls or smart-home actions can be used without unlocking.",
+          "Disable lock-screen shortcuts you do not need, especially if they expose sensitive functions.",
+          "Set automatic locking to a short, practical interval and lock the device manually before putting it away.",
+          "Check whether sensitive information appears on connected watches, car displays or other paired devices."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A lock screen may display useful information without unlocking the device. That convenience can also expose private messages, appointment details, account alerts or one-time codes to someone nearby. Configure notifications to show less detail while locked, and remember that paired devices may display the same information."
+      },
+      {
+        "type": "heading",
+        "text": "Use stronger access controls for work and shared devices"
+      },
+      {
+        "type": "paragraph",
+        "text": "For work devices, follow the organisation's device policy. It may require a minimum passcode length, automatic lock timing, encryption, multi-factor authentication or device management. Do not bypass these settings for convenience. On a shared computer, use an individual operating-system account and lock the session whenever you step away. Signing out of a website does not replace locking the entire device when other applications remain open."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not use one code for every purpose",
+        "body": "Reusing your device passcode as a bank PIN or account password increases the impact if someone observes or obtains it. Keep device unlock credentials separate from financial and online account credentials."
+      },
+      "type": "scenario",
         "title": "A phone is borrowed during a busy day",
         "setting": "A small business owner in Ugep gives a colleague a phone briefly to make a call while banking and messaging applications remain signed in.",
         "situation": "The colleague asks for the unlock code and says it is easier than waiting for the owner to unlock the phone each time.",
