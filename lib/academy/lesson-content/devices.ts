@@ -2571,6 +2571,98 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "The IMEI can support equipment identification and reporting through authorised channels. It does not replace SIM protection, device locking or account security."
       }
     ]
+  },
+  "CT-A06-M21-L06": {
+    lessonId: "CT-A06-M21-L06",
+    version: "1.0",
+    estimatedMinutes: 22,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "Recovering from a lost, stolen or compromised device is more than buying another phone or reinstalling applications. A safe recovery process protects your identity, restores trusted access, checks whether information was exposed and prevents the same compromise from following you to the replacement device. Move deliberately: contain the incident, prepare a trusted replacement, restore only what you need and verify that security controls work." },
+      { type: "heading", text: "Understand what recovery needs to achieve" },
+      { type: "paragraph", text: "A device may be missing permanently, physically damaged, infected with malicious software or suspected of being accessed by someone else. Each situation requires a slightly different response. A device that was merely misplaced may be recovered with little disruption. A stolen device containing active accounts may require account containment and a SIM replacement. A device suspected of compromise may need professional assessment before it is trusted again." },
+      { type: "bullet-list", title: "A complete recovery should address", items: ["Physical recovery or safe replacement of the device.", "Protection of email, financial, messaging, cloud and work accounts.", "SIM or eSIM replacement and mobile-number security where relevant.", "Preservation of evidence and reporting obligations.", "Safe restoration of personal data from trusted backups.", "Removal of old sessions, device registrations and unnecessary access.", "Verification that the replacement device is updated and protected."] },
+      { type: "heading", text: "Contain the incident before restoring normal use" },
+      { type: "paragraph", text: "Do not rush to sign every account into a replacement device while the incident is still active. First determine which device and accounts may be exposed. Use a trusted device to secure primary email, financial accounts and other important services. Revoke sessions and trusted-device approvals for the missing or compromised device, contact the mobile operator if the line may be at risk and notify an employer or school if the device is managed or contains organisational information." },
+      { type: "steps", title: "Containment checklist", items: ["Record when the loss or compromise was discovered and what symptoms or events were observed.", "Use official device-finding controls to locate, mark as lost or lock the device where supported.", "Secure the primary email and other accounts that can reset or authorise access to other services.", "Revoke the missing device's sessions and remove it from trusted-device lists where the services permit.", "Contact the mobile operator to suspend or replace a SIM or eSIM if necessary.", "Contact banks, payment services or exchanges if financial access may have been exposed.", "Notify the organisation's authorised IT or security team if work data or managed access is involved.", "Preserve relevant messages, alerts, transactions, support references and incident records."] },
+      { type: "callout", tone: "warning", title: "Do not restore a suspected compromise onto a new device", body: "If you suspect that a backup, account or synchronised application contains malicious content or unauthorised configuration, do not blindly restore everything. Establish what is trusted, follow official recovery guidance and seek qualified support where necessary." },
+      { type: "heading", text: "Choose a trustworthy replacement device" },
+      { type: "paragraph", text: "Obtain a replacement from a reputable retailer, manufacturer or authorised source. Check the model, condition, warranty and purchase documentation. For a second-hand device, ensure it has been legitimately released by its previous owner, is not still enrolled in another person's account or organisation, and can complete its normal setup without bypassing an activation lock or management restriction. A device that remains linked to an unknown account or organisation should not be treated as ready for use." },
+      { type: "bullet-list", title: "Before using a replacement", items: ["Confirm the device model and operating-system support lifecycle.", "Check that it can receive current security updates.", "Obtain a receipt and keep the serial number and IMEI, if applicable, in a secure record.", "Confirm that activation or account locks have been properly removed by the previous owner where relevant.", "Avoid devices with unexplained management profiles, unknown administrator accounts or modified security controls.", "Use official manufacturer setup and support instructions."] },
+      { type: "heading", text: "Set up the replacement securely" },
+      { type: "steps", title: "First setup sequence", items: ["Update the operating system using the official update mechanism before installing unnecessary applications.", "Set a strong screen lock or passcode and configure biometrics as an additional convenience where supported.", "Confirm encryption and built-in security protections are enabled.", "Install applications only from official stores or trusted organisational channels.", "Protect the primary email and device account with unique credentials and strong authentication.", "Configure the official device-finding service and check that it is associated with the correct account.", "Enable automatic locking and review lock-screen notification privacy.", "Install only the applications you need and review their permissions before granting access."] },
+      { type: "paragraph", text: "Avoid transferring every old setting without review. A replacement device is an opportunity to remove abandoned applications, old accounts, unnecessary permissions and unsafe convenience features. If the previous device was suspected of compromise, follow the manufacturer's and relevant security team's guidance on whether to restore a backup, reinstall applications individually or seek a clean rebuild." },
+      { type: "heading", text: "Restore information from trusted backups" },
+      { type: "paragraph", text: "A backup can restore photographs, contacts, documents and application data, but it should come from an account you control and trust. Confirm that the backup was created before the suspected compromise when possible. Review what will be restored, and do not restore unknown applications, profiles or configuration files simply because they are included in a backup. Some services synchronise data continuously, so investigate whether unwanted changes or files may have synchronised to the replacement." },
+      { type: "steps", title: "Safer restoration", items: ["Secure the cloud or backup account before connecting the replacement device.", "Confirm the backup date and source, and choose a known-good backup where possible.", "Restore essential personal files from trusted sources first.", "Reinstall applications from official stores rather than copying unknown installation files.", "Review restored account sessions, connected applications and sharing permissions.", "Scan or inspect files where appropriate and follow professional guidance if malware is suspected.", "Verify that important data is present and usable before retiring any remaining recovery copy."] },
+      { type: "callout", tone: "principle", title: "Restore data, not old weaknesses", body: "A replacement device should not inherit unnecessary applications, weak settings, unknown profiles or exposed credentials. Review each category of information before restoring it." },
+      { type: "heading", text: "Recover your SIM or eSIM safely" },
+      { type: "paragraph", text: "If your mobile line was in the missing device, contact the operator through its verified channel and follow the identity checks for suspension, replacement or eSIM reactivation. Confirm which old SIM or eSIM profile is disabled and whether additional account protections can be applied. Do not share a one-time code or account password with an unsolicited caller claiming to help activate the replacement." },
+      { type: "paragraph", text: "After the line is restored, check important services that use the phone number for account recovery. Confirm that the number is under your control and review account activity for changes made during the interruption. A replacement SIM restores access to the number; it does not automatically restore trust in every account that used the number." },
+      { type: "heading", text: "Reconnect accounts in a controlled order" },
+      { type: "steps", title: "Account restoration order", items: ["Start with the primary email and the account that manages the replacement device.", "Confirm recovery email addresses, phone numbers and authentication methods.", "Set up the password manager and authenticator using official recovery procedures.", "Restore banking and payment applications only after the provider confirms the account and device registration are secure.", "Reconnect messaging and social accounts, review linked devices and warn contacts if impersonation occurred.", "Restore work or school accounts only after the organisation authorises the replacement device.", "Review cloud storage, shared links, connected applications and trusted-device lists.", "Monitor sign-in alerts and transactions for unusual activity after recovery."] },
+      { type: "paragraph", text: "Some services may require additional identity checks, waiting periods or support review before allowing a new device to be trusted. Do not try to bypass these controls. Use the official recovery process, retain case references and be patient with security checks designed to prevent account takeover." },
+      { type: "heading", text: "Decide what to do with a recovered device" },
+      { type: "paragraph", text: "If a missing device is recovered, do not immediately assume it is safe. If it was out of your control, inspect it for unexpected accounts, applications, management profiles or changed settings. Follow official support guidance and consider a professional assessment if there are credible signs of compromise. Change credentials that may have been exposed and keep sessions revoked until the device has been assessed and safely re-enrolled." },
+      { type: "paragraph", text: "If the device belongs to an organisation, return it to the authorised IT or security team for inspection and re-enrolment. Do not independently reset, wipe or reconnect it to business systems if doing so could destroy evidence or violate incident procedures. If it is your personal device and you choose to reset it, understand that a factory reset removes local data and may not remove every account-side session or cloud-based threat." },
+      { type: "scenario", title: "Replacing a phone after a suspected compromise", setting: "A small business owner in Port Harcourt replaces a smartphone after it was stolen during a journey. The old phone held business email, customer conversations, banking applications and photographs of invoices.", situation: "The new phone arrives, and the owner wants to restore the entire old backup and sign in to every service immediately. The bank has not yet confirmed whether the old mobile-banking registration has been revoked, and the operator is still processing the SIM replacement.", evidence: ["The old device was outside the owner's control and may have been accessed.", "The primary email and business messaging sessions were active on the old phone.", "The operator has not yet confirmed completion of the SIM replacement.", "A backup exists, but its date and contents have not been reviewed.", "The business owner can contact the bank and operator through verified channels."], decision: "Should the owner restore everything immediately, or complete containment and verify the backup and replacement line first?", consequence: "An uncontrolled restore could reintroduce unwanted applications or settings, while premature sign-ins may create confusion about which device is trusted and leave exposed sessions active.", response: "Complete account containment first. Confirm SIM replacement and old-session revocation with the operator and providers, secure primary email, verify the backup's date and source, update and harden the new phone, then restore essential data and reconnect accounts in a controlled order. Notify customers through a verified channel if impersonation is possible." },
+      { type: "heading", text: "Close the incident and improve readiness" },
+      { type: "paragraph", text: "Recovery is not complete simply because a new phone works. Confirm that the missing device is no longer trusted, the SIM and important accounts are secure, financial issues have been reported, and important data has been restored. Review what made the incident more damaging than it needed to be. Update the lost-device plan, backup schedule, account recovery methods and organisational procedures." },
+      { type: "steps", title: "Final recovery verification", items: ["Confirm the old device's sessions and trusted-device approvals have been revoked where supported.", "Confirm the operator's status for the old SIM or eSIM and the replacement line.", "Verify that the replacement device is updated, locked, encrypted where supported and configured for finding.", "Check that only required applications, accounts and permissions are present.", "Verify that important files and contacts were restored from trusted backups.", "Check financial, email, messaging, cloud and work accounts for suspicious activity.", "Retain incident reports, transaction references and support case numbers securely.", "Update your device inventory and recovery plan for future incidents."] },
+      { type: "professional-insight", title: "Recovery is a controlled re-entry into trusted systems", body: "Security teams distinguish containment, eradication, restoration and post-incident review. They validate device integrity, rotate exposed credentials, revoke sessions, confirm identity and access controls, restore known-good data and monitor for recurrence. A replacement asset should not regain privileged access until it meets the organisation's security baseline." },
+      { type: "callout", tone: "takeaway", title: "Recover safely, not hurriedly", body: "Contain the incident first. Choose a trustworthy replacement, update and configure it, restore known-good data, reconnect accounts carefully and verify that old access has been removed." },
+      { type: "practical-action", title: "Prepare a replacement-device checklist", text: "Write a short checklist covering your official device-finding service, operator contact, primary email recovery, backup location, account-session revocation and the order in which you would reconnect important services. Store it securely without passwords, OTPs or recovery phrases." }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A06-M21-L06-Q01",
+        prompt: "What should generally happen before restoring all accounts and data to a replacement phone after a theft?",
+        options: [
+          "Contain the incident by securing important accounts and revoking exposed sessions",
+          "Sign in to every account immediately, even if the old sessions remain active",
+          "Share the new phone's passcode with the person who sold it",
+          "Disable all security updates until restoration is complete"
+        ],
+        correctOption: 0,
+        explanation: "Containment reduces the chance that the old device or exposed sessions can still be used. Secure accounts and recovery channels before reconnecting the replacement."
+      },
+      {
+        id: "CT-A06-M21-L06-Q02",
+        prompt: "What is the safest approach to restoring a backup after suspected device compromise?",
+        options: [
+          "Restore every application and setting without checking",
+          "Use a trusted backup, review its date and contents, and reinstall applications from official sources",
+          "Download replacement applications from links sent by unknown contacts",
+          "Restore the backup before securing the cloud account that stores it"
+        ],
+        correctOption: 1,
+        explanation: "A backup may contain unwanted files, settings or applications. Secure the backup account and restore known-good information selectively."
+      },
+      {
+        id: "CT-A06-M21-L06-Q03",
+        prompt: "After receiving a replacement SIM, what should you remember?",
+        options: [
+          "Every account that used the number is automatically secure",
+          "The old device's cloud sessions are automatically revoked",
+          "A replacement SIM restores the mobile line but does not by itself secure connected accounts",
+          "You no longer need to review account recovery settings"
+        ],
+        correctOption: 2,
+        explanation: "SIM replacement restores access to the number. Email, banking, messaging and other accounts still need independent security checks and session revocation."
+      },
+      {
+        id: "CT-A06-M21-L06-Q04",
+        prompt: "A recovered work phone may have been accessed while missing. What is the appropriate next step?",
+        options: [
+          "Immediately reconnect it to all business systems",
+          "Erase it without informing anyone",
+          "Give it to an unknown repairer to bypass its security controls",
+          "Follow the organisation's incident process and have the authorised IT or security team assess it before re-enrolment"
+        ],
+        correctOption: 3,
+        explanation: "A managed device may contain evidence and organisational access. The authorised team should assess it and restore it according to the organisation's security procedures."
+      }
+    ]
   }
 ,
 };
