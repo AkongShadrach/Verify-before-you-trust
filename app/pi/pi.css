@@ -745,3 +745,14 @@
 .ct-academy-module-card.is-completed{border-color:rgba(83,198,189,.48);background:linear-gradient(145deg,rgba(24,69,72,.72),#0a1c29)}
 .ct-academy-lesson-status{display:flex;align-items:center;gap:7px;margin-top:15px;color:#9bb1bd;font-size:.72rem;font-weight:800;letter-spacing:.035em}
 .ct-academy-module-card.is-completed .ct-academy-lesson-status{color:#7fe0d4}
+
+
+/* Academy learning-path titles: restore strong gold contrast on dark cards. */
+.ct-academy-path strong {
+  color: #e8c47e !important;
+  font-weight: 850;
+}
+.ct-academy-path:focus-visible {
+  outline: 2px solid #e8c47e;
+  outline-offset: 3px;
+}
