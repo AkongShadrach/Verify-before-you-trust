@@ -365,5 +365,199 @@ export const PASSWORD_SECURITY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "explanation": "Change credentials promptly when there is evidence or reasonable suspicion of exposure, and follow the service's incident guidance. Avoid predictable routine changes without a reason."
       }
     ]
+  },
+  "CT-A02-M03-L03": {
+    "lessonId": "CT-A02-M03-L03",
+    "version": "1.0",
+    "estimatedMinutes": 20,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Password reuse turns one compromised account into a possible route to many others. Attackers know that people often use the same password—or a small variation—on email, social media, shopping, work and financial services. This lesson explains how credential stuffing works, why reused passwords create a chain reaction, and how to break that chain before an incident spreads."
+      },
+      {
+        "type": "heading",
+        "text": "How one exposed password becomes many account attempts"
+      },
+      {
+        "type": "paragraph",
+        "text": "A service may suffer a data breach, or a criminal may obtain passwords through phishing, malware or a fake sign-in page. Stolen username-and-password pairs can then be tested automatically against other websites and applications. This technique is known as credential stuffing. It relies on password reuse: the attacker is not necessarily guessing a new password but trying a credential that worked somewhere else."
+      },
+      {
+        "type": "steps",
+        "title": "The credential-stuffing chain",
+        "items": [
+          "A password is exposed through a breach, phishing, malware or another compromise.",
+          "The attacker obtains a username and password pair, sometimes alongside an email address or phone number.",
+          "Automated tools test that pair against other popular services.",
+          "If the same password is reused, another account may be accessed without the attacker needing to guess a different password.",
+          "The attacker may change recovery details, steal information, send fraudulent messages or attempt to reach additional accounts."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "One password can create several points of failure",
+        "body": "A password reused on a low-profile website may also unlock an important account if the same credential is used there. The apparent importance of the original website does not limit the damage."
+      },
+      {
+        "type": "heading",
+        "text": "Why small variations are not enough"
+      },
+      {
+        "type": "paragraph",
+        "text": "Changing only the final number, adding a symbol or switching the first letter to uppercase does not reliably protect accounts. Attackers use predictable password patterns and variations when testing exposed credentials. If one password is 'ClubName2025!' and another is the same base with '2026!', the relationship may be easy to anticipate. Every account needs a genuinely distinct password, not a predictable variation of a shared template."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common reuse patterns to stop",
+        "items": [
+          "Using one password for email, social media and online shopping.",
+          "Using the same password for a personal and a work account.",
+          "Changing only the final digit or year for each new website.",
+          "Reusing an old password after changing a username or email address.",
+          "Sharing one household password across several people's accounts.",
+          "Using a password from an old, forgotten website on a new financial or business service."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect the accounts that can unlock others"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your primary email account deserves particular attention. It may receive password-reset links and security alerts for other services. If an attacker controls that inbox, they may be able to reset access to accounts connected to it. Secure your email with a unique, strong password, multi-factor authentication, current recovery details and regular session reviews. Apply the same care to your mobile network account and other services used for account recovery."
+      },
+      {
+        "type": "scenario",
+        "title": "A shopping-site breach reaches a business account",
+        "setting": "A small business owner in Ugep uses one familiar password for an online shopping account, business email and a social media page used to communicate with customers.",
+        "situation": "The shopping service later reports that customer credentials may have been exposed. The owner ignores the notice because the shopping account contains no payment card. A few days later, the owner receives an alert about an unfamiliar sign-in to the business email account.",
+        "evidence": [
+          "The same password was used on three separate services.",
+          "The shopping account's exposure may give an attacker a credential to test elsewhere.",
+          "The business email account can be used to reset access to other services.",
+          "An unfamiliar sign-in alert suggests the risk may already have moved beyond the original website."
+        ],
+        "decision": "What should the owner do first?",
+        "consequence": "If the owner delays, an attacker may use the email account to reset other passwords, impersonate the business or contact customers with fraudulent payment instructions.",
+        "response": "From a trusted device, secure the email account first using a new unique password, revoke unfamiliar sessions and enable multi-factor authentication. Then change the reused password everywhere it was used, using a different credential for each service. Review recovery details, forwarding rules and recent account activity. Follow the affected service's official breach guidance and warn customers if business communications may have been compromised."
+      },
+      {
+        "type": "heading",
+        "text": "A password breach is not proof that every account was accessed"
+      },
+      {
+        "type": "paragraph",
+        "text": "A breach notification means information may have been exposed; it does not automatically prove that an attacker successfully entered every account where the password was reused. However, reuse creates a real opportunity for further attempts. Respond promptly, check account activity and use the official service's security guidance. Avoid panic-driven actions such as clicking links in unexpected breach messages or calling phone numbers supplied in those messages."
+      },
+      {
+        "type": "heading",
+        "text": "Break the chain systematically"
+      },
+      {
+        "type": "steps",
+        "title": "A safe password-reuse recovery plan",
+        "items": [
+          "Use a trusted device and reach the service through its official app, saved bookmark or address typed manually.",
+          "Secure your primary email account first if its password was reused or it may be affected.",
+          "Change every account that used the exposed password; give each account a unique credential.",
+          "Use a reputable password manager to generate and store distinct random passwords.",
+          "Enable multi-factor authentication, prioritising email, financial, work and social media accounts.",
+          "Review active sessions, recent sign-ins, recovery email addresses, phone numbers and forwarding rules.",
+          "Check for unauthorised messages, transactions, profile changes or password-reset requests.",
+          "If you cannot access an account, use the service's official account-recovery process and contact its verified support channel."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Prioritise by account impact",
+        "body": "Secure accounts that can unlock or influence other accounts—especially primary email, mobile network access, financial services and work identity. Then work through every service where the exposed password was reused."
+      },
+      {
+        "type": "heading",
+        "text": "Do not create a new security problem while recovering"
+      },
+      {
+        "type": "paragraph",
+        "text": "Never send passwords or one-time codes to someone claiming to help with recovery. Do not install remote-access software at the request of an unexpected caller. Avoid password-reset links from unsolicited messages; navigate to the service independently. If money or business accounts may be affected, contact the relevant bank or provider through a verified channel and preserve suspicious messages and alerts as evidence."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Unique credentials reduce the blast radius",
+        "body": "Security teams treat credential reuse as a systemic risk because one breach can produce authentication attempts against many services. Unique passwords compartmentalise that risk. Multi-factor authentication, breached-password screening, rate limiting, bot detection, session controls and anomaly monitoring provide additional layers, but none makes password reuse a sound practice."
+      },
+      {
+        "type": "practical-action",
+        "title": "Audit your password reuse",
+        "items": [
+          "List your important accounts without writing their passwords in the list.",
+          "Identify any accounts that share a password or predictable password pattern.",
+          "Secure your primary email account with a unique password and multi-factor authentication.",
+          "Replace reused credentials on banking, business, work, social media and shopping accounts.",
+          "Use a password manager to create a different random password for each service.",
+          "Review active sessions and recovery details on your most important accounts.",
+          "Treat breach alerts as a prompt to verify through the service's official channel."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Do not let one breach become many",
+        "body": "A unique password for every account prevents a password exposed in one place from automatically becoming a key to another. Protect your email first, replace reused credentials and add multi-factor authentication."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M03-L03-Q01",
+        "prompt": "What is credential stuffing?",
+        "options": [
+          "Trying a stolen username-and-password pair on other services, often automatically",
+          "Creating a new password for every account",
+          "Sending a password-reset email to yourself",
+          "Encrypting a password manager vault"
+        ],
+        "correctOption": 0,
+        "explanation": "Credential stuffing uses credentials exposed elsewhere and tests them against other services, exploiting password reuse."
+      },
+      {
+        "id": "CT-A02-M03-L03-Q02",
+        "prompt": "Why is changing only the last digit of a reused password unsafe?",
+        "options": [
+          "It makes all accounts impossible to recover",
+          "Attackers can anticipate common variations and test them",
+          "It automatically shares the password with contacts",
+          "It disables multi-factor authentication"
+        ],
+        "correctOption": 1,
+        "explanation": "Predictable variations remain related to the original password. Every account needs a genuinely unique credential."
+      },
+      {
+        "id": "CT-A02-M03-L03-Q03",
+        "prompt": "Why should a primary email account receive special protection?",
+        "options": [
+          "It never receives suspicious messages",
+          "It cannot be used to reset other accounts",
+          "It may receive password-reset links and security alerts for other services",
+          "It is always safer than a bank account"
+        ],
+        "correctOption": 2,
+        "explanation": "Control of a primary email inbox may allow an attacker to reset passwords or intercept important account communications."
+      },
+      {
+        "id": "CT-A02-M03-L03-Q04",
+        "prompt": "You learn that a password you reused on several services may have been exposed. What is the safest response?",
+        "options": [
+          "Wait until every service confirms an attack",
+          "Change only the password on the original website",
+          "Keep the same password but add a symbol",
+          "Use a trusted device to secure key accounts, replace every reused password with a unique one, and review sessions"
+        ],
+        "correctOption": 3,
+        "explanation": "Secure key accounts, replace the exposed credential everywhere it was reused, enable MFA and review account activity and recovery settings."
+      }
+    ]
   }
 };
