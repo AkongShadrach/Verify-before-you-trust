@@ -4,7 +4,7 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
   "CT-A08-M30-L01": {
     "lessonId": "CT-A08-M30-L01",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -78,6 +78,192 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Email and phone accounts often control recovery for other services. If either is compromised, other accounts may also be at risk."
       },
       {
+        "type": "heading",
+        "text": "Understand the different forms of account compromise"
+      },
+      {
+        "type": "paragraph",
+        "text": "Account compromise is broader than someone discovering a password. An attacker may obtain a password, take over a logged-in session, change recovery information, abuse an authorised connection or persuade a provider to grant access. In some cases, the owner can still sign in while the attacker also has access. In others, the owner may be locked out after the attacker changes credentials or recovery details. Recognising these differences helps identify what must be checked and secured."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common compromise types",
+        "items": [
+          "Credential compromise: a password, PIN or other authentication secret is stolen or exposed.",
+          "Session compromise: an attacker obtains a valid login session and may access the account without knowing the password.",
+          "Recovery compromise: an attacker changes or controls the email address, phone number or other method used to regain access.",
+          "Permission compromise: a malicious or over-privileged connected application is allowed to access account data or perform actions.",
+          "Identity impersonation: an attacker convinces a provider, colleague or contact that they are the legitimate account owner.",
+          "Device-assisted compromise: malware, a stolen unlocked device or remote-access software exposes account activity.",
+          "Administrative compromise: an attacker obtains access to an account that can manage other users, settings or services."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the attacker's objectives"
+      },
+      {
+        "type": "bullet-list",
+        "title": "What an attacker may seek",
+        "items": [
+          "Financial gain through transfers, purchases, fraudulent invoices or cryptocurrency theft.",
+          "Identity information such as contact details, identity documents and private correspondence.",
+          "Access to other accounts through password resets and linked recovery channels.",
+          "Impersonation to deceive family members, customers, colleagues or business partners.",
+          "Sensitive business or school information that can be sold, leaked or used for extortion.",
+          "Long-term access through hidden sessions, forwarding rules, connected applications or newly created accounts.",
+          "Disruption by deleting data, changing settings or preventing the legitimate owner from signing in."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The visible activity may not reveal the full objective. A fraudulent message from a social account may be an attempt to steal money, while a compromised email account may be used quietly to monitor conversations and reset other accounts. Do not assume that changing one password has removed every access path."
+      },
+      {
+        "type": "heading",
+        "text": "Identify high-value accounts and dependencies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some accounts are more important because they control access to many others. Primary email, mobile-network accounts, password managers and administrator identities often have a high recovery impact. A compromised email account may receive password-reset links for banking, social media and cloud services. A phone number may receive authentication messages. A work administrator account may create users, change permissions or access shared records."
+      },
+      {
+        "type": "steps",
+        "title": "Map account dependencies",
+        "items": [
+          "Identify the affected account and the services or information it controls.",
+          "List the email addresses, phone numbers and authentication methods used to recover it.",
+          "Identify other accounts that use the same password or depend on the affected email or phone number.",
+          "Check whether the account can approve payments, manage users or access confidential information.",
+          "Determine whether connected applications or delegated users have access.",
+          "Prioritise accounts that can be used to reset or control other important accounts.",
+          "Record the dependency map without writing passwords, OTPs or recovery phrases into it."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Secure the root of account recovery",
+        "body": "An account may appear secure while its recovery email, phone number or administrator identity remains under attacker control. Review the full recovery chain."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise signs that an attacker may still have access"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Persistence indicators",
+        "items": [
+          "An unfamiliar session or device remains active after a password change.",
+          "A forwarding rule, inbox filter or automatic reply appears without authorisation.",
+          "A new recovery phone number, email address or multi-factor method has been added.",
+          "An unfamiliar connected application, delegated user or access token remains authorised.",
+          "Messages continue to be sent or settings continue to change after the owner regains access.",
+          "Security alerts show repeated sign-in attempts or new sessions.",
+          "A new administrator or secondary account appears unexpectedly."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A password change is important but may not automatically revoke every active session, application permission or recovery method. Use the provider's official security controls to review and revoke unfamiliar access. If the account is managed by an employer or school, follow its incident process and avoid making unauthorised administrative changes."
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish compromise from ordinary access problems"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Alternative explanations to consider",
+        "items": [
+          "A provider outage or maintenance window may prevent sign-in.",
+          "A forgotten password or expired session may trigger a normal recovery process.",
+          "A new phone, browser or travel location may generate an unfamiliar-device alert.",
+          "Mobile-network routing can make a sign-in location appear inaccurate.",
+          "A legitimate application update may request renewed permissions.",
+          "A provider may temporarily lock an account after repeated failed attempts."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Verify alerts by opening the provider's official application or entering its known website address yourself. Compare the alert with your actual activity and review the genuine account security page. Treat an unexplained successful sign-in, unauthorised settings change or messages sent without your knowledge as stronger evidence than an isolated failed login or unfamiliar location."
+      },
+      {
+        "type": "scenario",
+        "title": "The owner can still sign in, but the attacker may remain",
+        "setting": "A community organisation in Calabar regains access to its shared email account after a suspicious login.",
+        "situation": "The administrator changes the password and can sign in again. A colleague then notices that some incoming messages are being forwarded to an unfamiliar address.",
+        "evidence": [
+          "The account had an unexplained successful sign-in.",
+          "The password has been changed, but an unfamiliar forwarding rule remains.",
+          "The account contains sensitive organisational correspondence.",
+          "The administrator has not yet reviewed connected applications or active sessions."
+        ],
+        "decision": "Can the organisation assume the account is secure because the password was changed?",
+        "consequence": "The attacker may continue receiving copies of messages or retain access through another authorised connection.",
+        "response": "Use the provider's official security controls and the organisation's incident procedure to remove unauthorised forwarding, review sessions and connected applications, secure recovery methods and preserve relevant records. Confirm the account is safe before returning it to normal use."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the wider impact on people and organisations"
+      },
+      {
+        "type": "paragraph",
+        "text": "A compromised personal account can expose family conversations, photos, financial notifications and identity details. A compromised business account may expose customer records, invoices, supplier details or internal documents. A school account may provide access to learner or staff information. Consider the people who may be affected, the information involved and whether the account can be used to target others. Follow the relevant provider or organisation's reporting and privacy procedures."
+      },
+      {
+        "type": "scenario",
+        "title": "A compromised social account targets customers",
+        "setting": "A small business owner in Port Harcourt notices that the business social media page has posted an investment offer that the owner did not approve.",
+        "situation": "Customers begin sending messages asking whether the offer is genuine. The owner can still access the page, but an unfamiliar administrator is listed.",
+        "evidence": [
+          "A post was published without authorisation.",
+          "An unfamiliar administrator account has access.",
+          "Customers may be responding to a fraudulent offer.",
+          "The legitimate owner still has some access to the page."
+        ],
+        "decision": "What risks should the owner address beyond changing the password?",
+        "consequence": "The unauthorised administrator may continue publishing fraudulent content or regain access, while customers may lose money.",
+        "response": "Use the platform's official security and recovery process to review administrators, sessions and connected applications. Warn customers through a verified alternative channel, preserve the post and relevant records, and report the compromise to the platform."
+      },
+      {
+        "type": "heading",
+        "text": "Respond without exposing additional secrets"
+      },
+      {
+        "type": "steps",
+        "title": "Initial actions after suspected compromise",
+        "items": [
+          "Stop interacting with suspicious links, callers or support messages related to the incident.",
+          "Use a trusted device and navigate independently to the genuine provider.",
+          "Preserve relevant alerts and record the time and nature of the activity.",
+          "Secure the primary email and recovery channels if they may be affected.",
+          "Review active sessions, recovery methods, connected applications and account permissions.",
+          "Change exposed or reused passwords and revoke unauthorised access using official controls.",
+          "Contact the bank, mobile operator, employer or service provider if financial, phone or organisational systems are involved.",
+          "Warn contacts who may have received fraudulent messages through a separate trusted channel."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never share an OTP or recovery phrase to prove ownership",
+        "body": "A genuine provider should not need you to disclose your password, one-time code, PIN, private key or wallet recovery phrase to a caller or chat agent. Use official account-recovery controls instead."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create an account compromise exposure map",
+        "items": [
+          "Choose a fictional email, social media, banking or work account.",
+          "Identify the account's recovery email, phone number and authentication methods.",
+          "List other accounts that depend on the affected account or reuse the same password.",
+          "Identify any connected applications, delegated users or administrator permissions.",
+          "Describe what an attacker could access, change, impersonate or steal.",
+          "List the signs that would indicate the attacker still has access.",
+          "Write the first safe verification and containment actions.",
+          "Identify the provider or responsible organisation that should be notified."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Identity compromise can spread across services",
         "body": "Responders map account dependencies, sessions, recovery channels and delegated permissions. Containing the first compromised identity can prevent an attacker from using it to expand access."
@@ -89,56 +275,56 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Account compromise is not limited to a stolen password. Check sessions, recovery details, linked apps and accounts that depend on the affected identity."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M30-L01-Q01",
-        "prompt": "Which is a common route to account compromise?",
-        "options": [
-          "Password reuse after another service is breached",
-          "A normal screen brightness change",
-          "A scheduled software update",
-          "Using a strong unique password"
-        ],
-        "correctOption": 0,
-        "explanation": "Attackers may test exposed credentials against other services."
-      },
-      {
-        "id": "CT-A08-M30-L01-Q02",
-        "prompt": "Why is a compromised email account especially serious?",
-        "options": [
-          "It may control password resets for other accounts",
-          "It automatically encrypts all devices",
-          "It cannot receive security alerts",
-          "It has no connection to other services"
-        ],
-        "correctOption": 0,
-        "explanation": "Email often acts as a recovery channel for many other accounts."
-      },
-      {
-        "id": "CT-A08-M30-L01-Q03",
-        "prompt": "Does being unable to sign in prove an account has been compromised?",
-        "options": [
-          "Yes, always",
-          "No; outages, expired sessions or provider locks can also cause access problems",
-          "Only if the user is travelling",
-          "Yes, if a password was forgotten"
-        ],
-        "correctOption": 1,
-        "explanation": "Verify account activity and unauthorised changes before concluding that compromise occurred."
-      },
-      {
-        "id": "CT-A08-M30-L01-Q04",
-        "prompt": "What should be reviewed after suspected account compromise?",
-        "options": [
-          "Only the profile picture",
-          "Active sessions, recovery details and connected applications",
-          "Only the account theme",
-          "Only the number of followers"
-        ],
-        "correctOption": 1,
-        "explanation": "Attackers may retain access through sessions, recovery methods or delegated permissions."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M30-L01-Q01",
+          "prompt": "Which is a common route to account compromise?",
+          "options": [
+            "A normal screen brightness change",
+            "Password reuse after another service is breached",
+            "A scheduled software update",
+            "Using a strong unique password"
+          ],
+          "correctOption": 1,
+          "explanation": "Attackers may test exposed credentials against other services."
+        },
+        {
+          "id": "CT-A08-M30-L01-Q02",
+          "prompt": "Why is a compromised email account especially serious?",
+          "options": [
+            "It automatically encrypts all devices",
+            "It cannot receive security alerts",
+            "It has no connection to other services",
+            "It may control password resets for other accounts"
+          ],
+          "correctOption": 3,
+          "explanation": "Email often acts as a recovery channel for many other accounts."
+        },
+        {
+          "id": "CT-A08-M30-L01-Q03",
+          "prompt": "Does being unable to sign in prove an account has been compromised?",
+          "options": [
+            "No; outages, expired sessions or provider locks can also cause access problems",
+            "Yes, always",
+            "Only if the user is travelling",
+            "Yes, if a password was forgotten"
+          ],
+          "correctOption": 0,
+          "explanation": "Verify account activity and unauthorised changes before concluding that compromise occurred."
+        },
+        {
+          "id": "CT-A08-M30-L01-Q04",
+          "prompt": "What should be reviewed after suspected account compromise?",
+          "options": [
+            "Only the profile picture",
+            "Only the account theme",
+            "Active sessions, recovery details and connected applications",
+            "Only the number of followers"
+          ],
+          "correctOption": 2,
+          "explanation": "Attackers may retain access through sessions, recovery methods or delegated permissions."
+        }
+      ]
   },
   "CT-A08-M30-L02": {
     "lessonId": "CT-A08-M30-L02",
