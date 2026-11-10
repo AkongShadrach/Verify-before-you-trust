@@ -318,7 +318,7 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A08-M29-L02": {
     "lessonId": "CT-A08-M29-L02",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -400,6 +400,203 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Verify suspicious activity through the genuine service. But do not delay when independent evidence shows unauthorised access or active financial harm."
       },
       {
+        "type": "heading",
+        "text": "Recognise identity and account warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Signs that account control may have changed",
+        "items": [
+          "A password, recovery email, recovery phone number or multi-factor setting changes without the owner's action.",
+          "A new forwarding rule, inbox filter, delegated user or connected application appears unexpectedly.",
+          "Security notifications report successful sign-ins or new sessions that the owner cannot explain.",
+          "Messages, posts, payment requests or password-reset messages appear that the owner did not create.",
+          "Friends, customers or colleagues report unusual messages from the account.",
+          "The legitimate owner is unexpectedly signed out or cannot use the usual recovery method.",
+          "An account's profile, contact details, privacy settings or payment instructions change without authorisation."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "An attacker who gains access to email may use it to reset other accounts, intercept notifications or impersonate the owner. Treat unexpected changes to recovery details, forwarding rules and connected applications seriously. Verify them through the genuine provider, not through links or telephone numbers supplied in a suspicious alert."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise device and application indicators"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Possible device compromise indicators",
+        "items": [
+          "An unfamiliar application, browser extension or device-management profile appears.",
+          "A security tool, firewall or protection setting is disabled without an authorised reason.",
+          "The device displays persistent pop-ups, unexpected redirects or browser changes.",
+          "The device requests unusual accessibility, administrator or remote-control permissions.",
+          "Files become inaccessible, are renamed unexpectedly or display ransom instructions.",
+          "A device sends messages, opens applications or performs actions the user did not initiate.",
+          "Unexpected camera, microphone, location or account activity appears and cannot be explained by normal application use."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Battery drain, overheating, slow performance and high data usage are not proof of malware on their own. Updates, ageing batteries, poor network coverage and ordinary background activity can cause similar symptoms. Look for corroborating evidence such as unknown applications, changed permissions, security alerts or unauthorised account activity."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise financial and payment warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Possible financial incident indicators",
+        "items": [
+          "A bank, card, mobile-money or wallet transaction appears that the account holder did not authorise.",
+          "A beneficiary, withdrawal address, transaction limit or payment instruction changes unexpectedly.",
+          "A payment confirmation arrives for a transaction that does not appear in the genuine account record.",
+          "A bank or exchange sends a security notification about a new device, session or withdrawal request.",
+          "A POS or transfer dispute involves a mismatch between the amount shown, the amount authorised and the account statement.",
+          "A SIM loses service unexpectedly at the same time as password-reset or banking alerts.",
+          "A business supplier reports that payment instructions were changed through an email account."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not wait when money may still be moving",
+        "body": "If you identify an unauthorised transaction or active payment instruction, contact the relevant bank, payment provider or exchange immediately using an independently verified channel. Preserve the transaction reference and do not share OTPs or passwords with callers."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise data exposure and service disruption"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Information and availability indicators",
+        "items": [
+          "A private document, customer list or identity record appears in a location where it should not be accessible.",
+          "A file-sharing link becomes public or grants access to unknown people.",
+          "A colleague or customer receives confidential information that was not intended for them.",
+          "Important files are deleted, encrypted or modified unexpectedly.",
+          "A website, business application or shared service becomes unavailable alongside unusual security activity.",
+          "A system displays ransom instructions or demands payment to restore access.",
+          "A cloud account reports bulk downloads, sharing changes or deletion activity that no authorised user initiated."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A service outage can result from maintenance, infrastructure failure or network disruption rather than an attack. Check the provider's independently accessed service-status information and compare it with local evidence. If the outage occurs alongside unauthorised account changes, suspicious downloads or ransom messages, escalate it as a possible security incident."
+      },
+      {
+        "type": "heading",
+        "text": "Understand SIM and mobile-network warning signs"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unexpected loss of mobile service can have ordinary causes, including network outages, damaged SIM cards or coverage problems. It becomes more concerning when it occurs together with account recovery messages, banking notifications, unexpected OTP activity or reports that the phone number has been transferred or replaced. Contact the mobile network provider through an official route and secure important accounts through alternative trusted methods if a SIM takeover is suspected."
+      },
+      {
+        "type": "scenario",
+        "title": "A phone loses service during unusual account activity",
+        "setting": "A trader in Port Harcourt suddenly cannot make calls or receive SMS on a number linked to banking and email accounts.",
+        "situation": "At the same time, the trader receives an email notification about a password-reset attempt and a bank alert about a new device registration.",
+        "evidence": [
+          "The mobile service loss is unexpected.",
+          "A password-reset attempt was not initiated by the trader.",
+          "The bank reports an unfamiliar device registration.",
+          "The same phone number is used for account recovery and financial authentication."
+        ],
+        "decision": "Should the trader assume it is only a network fault and wait?",
+        "consequence": "If the number has been taken over, an attacker may attempt to receive authentication messages or reset linked accounts.",
+        "response": "Use another trusted phone or internet connection to contact the mobile provider and bank through verified channels. Ask the provider to check for unauthorised SIM replacement or number transfer, secure the bank account and preserve all alerts."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise social engineering and human warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "People and communication indicators",
+        "items": [
+          "A colleague is pressured to bypass normal approval procedures or share credentials.",
+          "A supplier suddenly changes bank details or requests urgent payment to a new account.",
+          "A supposed manager asks for gift cards, transfers or confidential files outside normal channels.",
+          "A support representative asks for remote access, recovery phrases or one-time codes.",
+          "A family member reports receiving messages that appear to come from a compromised account.",
+          "A person threatens account closure or financial loss unless the user acts immediately."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Social engineering can be the first sign of a wider incident even when no technical compromise has yet been confirmed. Preserve the request and verify it through a separate trusted channel. For workplace payment changes, use the organisation's established independent confirmation process rather than replying to the same email thread."
+      },
+      {
+        "type": "heading",
+        "text": "Correlate evidence instead of relying on one alert"
+      },
+      {
+        "type": "steps",
+        "title": "Build a clearer picture from multiple indicators",
+        "items": [
+          "Start with the original report or alert and record when it was received.",
+          "Verify the event inside the genuine account, device or service interface.",
+          "Compare the event with the user's known actions, devices, travel and normal activity.",
+          "Look for related evidence such as changed settings, unfamiliar sessions, outgoing messages or transaction records.",
+          "Check whether other people, accounts or devices report connected symptoms.",
+          "Record the source and time of each piece of evidence and note any uncertainty.",
+          "Escalate when multiple indicators support a credible risk or when the possible impact is urgent."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Correlated evidence is stronger than an isolated symptom",
+        "body": "An unfamiliar login location may be inaccurate. An unfamiliar successful login combined with changed recovery settings and messages the owner did not send is a much stronger warning pattern."
+      },
+      {
+        "type": "scenario",
+        "title": "A business supplier reports changed payment details",
+        "setting": "A small business in Calabar receives an invoice from a regular supplier with new bank details.",
+        "situation": "The email appears in the existing conversation and uses familiar wording. The supplier later calls using a known number and says no payment change was requested.",
+        "evidence": [
+          "The payment details differ from the previously verified supplier account.",
+          "The supplier independently denies making the change.",
+          "The email may have been sent from a compromised or spoofed account.",
+          "The requested transfer would be difficult to recover once completed."
+        ],
+        "decision": "Should the business pay because the message appears in a familiar email conversation?",
+        "consequence": "The payment may be diverted to an attacker-controlled account.",
+        "response": "Stop the payment, preserve the email and invoice, notify the relevant internal contact and investigate the account through the authorised IT or email provider process. Continue supplier payments only after independently verifying the correct details."
+      },
+      {
+        "type": "heading",
+        "text": "Respond proportionately when an indicator is confirmed"
+      },
+      {
+        "type": "steps",
+        "title": "Initial protective actions",
+        "items": [
+          "If an account change is unauthorised, secure the account through the genuine provider and review active sessions.",
+          "If a financial transaction is unauthorised, contact the bank, exchange or payment provider promptly through a verified route.",
+          "If a device may be infected, avoid using it for sensitive account changes and seek trusted technical assistance.",
+          "If information was exposed, identify what data and people may be affected and follow applicable reporting procedures.",
+          "If a business service is disrupted, notify the authorised incident contact and protect essential operations using approved procedures.",
+          "Preserve relevant evidence and record each action without including passwords, OTPs or recovery phrases.",
+          "Warn people who may be targeted using a separate trusted communication channel."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Classify a set of incident indicators",
+        "items": [
+          "Use a fictional or redacted set of alerts, messages or activity records.",
+          "Group each observation under account, device, financial, data, service, mobile-network or social-engineering indicators.",
+          "Mark which observations are confirmed, suspected or have a plausible ordinary explanation.",
+          "Identify which combinations provide stronger evidence of a possible incident.",
+          "For each credible risk, write one proportionate action that can reduce harm without relying on an unverified contact.",
+          "Identify the evidence that should be preserved and the appropriate person or organisation to notify.",
+          "Explain what additional information would help distinguish an ordinary fault from a security incident."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Correlate indicators across sources",
         "body": "A responder compares identity-provider logs, device events, transaction records and user reports. Several consistent indicators can raise confidence that an incident is occurring, while isolated alerts require validation."
@@ -411,56 +608,56 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Unfamiliar activity deserves attention. Confirm it through official channels, record what you find and escalate credible compromise."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M29-L02-Q01",
-        "prompt": "Which combination most strongly suggests an account may be compromised?",
-        "options": [
-          "A routine software update",
-          "An unfamiliar successful sign-in and messages sent without the owner's knowledge",
-          "A low battery warning",
-          "A single failed login from an unknown IP"
-        ],
-        "correctOption": 1,
-        "explanation": "An unexplained successful login combined with unauthorised account activity is strong evidence."
-      },
-      {
-        "id": "CT-A08-M29-L02-Q02",
-        "prompt": "How should you check a suspicious sign-in alert?",
-        "options": [
-          "Click the embedded link immediately",
-          "Open the official service independently and review account activity",
-          "Reply with your password",
-          "Forward your OTP"
-        ],
-        "correctOption": 1,
-        "explanation": "Independent navigation reduces the risk of following a phishing link."
-      },
-      {
-        "id": "CT-A08-M29-L02-Q03",
-        "prompt": "Does an unfamiliar location in a sign-in alert always prove an attacker is present?",
-        "options": [
-          "Yes, always",
-          "No; network routing, travel and provider data can affect location estimates",
-          "Only if the alert has a logo",
-          "It proves the account is safe"
-        ],
-        "correctOption": 1,
-        "explanation": "Location information can be imprecise; compare multiple indicators."
-      },
-      {
-        "id": "CT-A08-M29-L02-Q04",
-        "prompt": "What should you do if contacts receive fraudulent messages from your account?",
-        "options": [
-          "Ignore them",
-          "Secure the account and warn contacts through another trusted channel",
-          "Ask them to send money to test it",
-          "Delete all evidence"
-        ],
-        "correctOption": 1,
-        "explanation": "Contain the account and reduce harm to people who may be targeted."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M29-L02-Q01",
+          "prompt": "Which combination most strongly suggests an account may be compromised?",
+          "options": [
+            "A routine software update",
+            "A low battery warning",
+            "A single failed login from an unknown IP",
+            "An unfamiliar successful sign-in and messages sent without the owner's knowledge"
+          ],
+          "correctOption": 3,
+          "explanation": "An unexplained successful login combined with unauthorised account activity is strong evidence."
+        },
+        {
+          "id": "CT-A08-M29-L02-Q02",
+          "prompt": "How should you check a suspicious sign-in alert?",
+          "options": [
+            "Open the official service independently and review account activity",
+            "Click the embedded link immediately",
+            "Reply with your password",
+            "Forward your OTP"
+          ],
+          "correctOption": 0,
+          "explanation": "Independent navigation reduces the risk of following a phishing link."
+        },
+        {
+          "id": "CT-A08-M29-L02-Q03",
+          "prompt": "Does an unfamiliar location in a sign-in alert always prove an attacker is present?",
+          "options": [
+            "Yes, always",
+            "Only if the alert has a logo",
+            "No; network routing, travel and provider data can affect location estimates",
+            "It proves the account is safe"
+          ],
+          "correctOption": 2,
+          "explanation": "Location information can be imprecise; compare multiple indicators."
+        },
+        {
+          "id": "CT-A08-M29-L02-Q04",
+          "prompt": "What should you do if contacts receive fraudulent messages from your account?",
+          "options": [
+            "Ignore them",
+            "Secure the account and warn contacts through another trusted channel",
+            "Ask them to send money to test it",
+            "Delete all evidence"
+          ],
+          "correctOption": 1,
+          "explanation": "Contain the account and reduce harm to people who may be targeted."
+        }
+      ]
   },
   "CT-A08-M29-L03": {
     "lessonId": "CT-A08-M29-L03",
