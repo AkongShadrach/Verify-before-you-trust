@@ -776,5 +776,182 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
         "explanation": "Testimonials and screenshots can be fabricated or taken out of context. They are not a substitute for independent confirmation of the organisation and offer."
       }
     ]
+  },
+  {
+    "lessonId": "CT-A01-M02-L06",
+    "version": "1.0",
+    "estimatedMinutes": 19,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Manipulation rarely depends on one warning sign. A scammer may combine urgency, fear, authority, familiarity, secrecy and an attractive reward until a request feels too important to question. This final lesson brings those patterns together. Your task is to recognise when emotions or social pressure are shaping a decision, pause the risky action, test the evidence and choose a safe response."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the pattern, not just the individual warning sign"
+      },
+      {
+        "type": "paragraph",
+        "text": "A message may look ordinary when viewed in isolation. A familiar name may appear trustworthy, a deadline may seem reasonable and a small fee may sound manageable. But when several signals appear together—an unexpected request, a new payment destination, secrecy, pressure, credential requests or a reward that seems unusually generous—the overall pattern deserves careful scrutiny. Do not wait for proof of fraud before protecting yourself from an unsafe action."
+      },
+      {
+        "type": "bullet-list",
+        "title": "The manipulation signals to recognise",
+        "items": [
+          "Urgency: the sender says there is no time to check or consult anyone.",
+          "Fear: the sender threatens arrest, account closure, loss of money or harm to a loved one.",
+          "Authority: the sender claims to be a bank officer, police officer, manager, government official or technical support agent.",
+          "Familiarity: the sender uses a known name, photograph, writing style or compromised account.",
+          "Reward: the sender promises a grant, job, prize, investment return or crypto benefit in exchange for quick action.",
+          "Secrecy: the sender says not to tell family, colleagues, the bank or the organisation being impersonated.",
+          "Unusual action: the sender asks for money, a new beneficiary, an OTP, a password, a recovery phrase, remote access or an unexplained wallet approval."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Use a complete decision process"
+      },
+      {
+        "type": "steps",
+        "title": "The STOP–VERIFY–DECIDE method",
+        "items": [
+          "STOP — Interrupt the pressure. Do not pay, click, disclose credentials, install software or approve a transaction while the request is unverified.",
+          "IDENTIFY — State the claim and requested action in plain language. What is the sender saying has happened, and what do they want you to do?",
+          "EXAMINE — Look for manipulation signals and inconsistencies. Check the sender, destination, deadline, payment details and whether the request follows normal procedure.",
+          "VERIFY — Confirm the identity and claim through an independent channel you already trust. Do not use only the contact details supplied in the suspicious message.",
+          "CONSULT — For high-impact decisions, involve an appropriate trusted person, supervisor, bank or professional adviser through a known route.",
+          "DECIDE — Proceed only when the evidence supports the request and the action is safe. If it cannot be verified, refuse the risky action and report the contact.",
+          "PRESERVE — Keep relevant messages, sender details, transaction references and timestamps when suspicious activity needs to be reported."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The combined grant and bank-warning scam",
+        "setting": "A trader in Ugep receives a WhatsApp message claiming that a government empowerment grant has been approved in the trader's name.",
+        "situation": "The message promises ₦450,000 and displays an official-looking logo. It says the grant must be claimed within thirty minutes by paying a ₦5,000 release fee through a link. When the trader hesitates, a caller claims to be a bank security officer and warns that the trader's account may be blocked if the application is not completed. The caller asks for an OTP to 'protect' the account and says the discussion must remain confidential.",
+        "evidence": [
+          "The grant was not independently confirmed through the named institution's official channels.",
+          "The release fee is requested through a link supplied by the unverified message.",
+          "The short deadline and threat of account restriction create urgency and fear.",
+          "The caller claims bank authority but has not been authenticated.",
+          "The caller asks for an OTP and demands secrecy.",
+          "The grant claim and bank warning are being used together to push the trader towards payment and credential disclosure."
+        ],
+        "decision": "What should the trader do, and which parts of the request must be verified separately?",
+        "consequence": "Paying the fee may cause financial loss, while sharing the OTP may allow account access or a transaction. The combined story is designed to make two unverified claims reinforce each other.",
+        "response": "Do not pay, open the link or disclose the OTP. End the call and contact the bank through its official app or a trusted number obtained independently. Separately verify the grant with the named institution through its official channels. Preserve the message, caller details and payment instructions, and report the suspected impersonation."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "One believable detail does not validate the whole story",
+        "body": "A scammer may know your name, display a real logo or mention a genuine organisation. That does not authenticate the sender, prove the offer exists or make the requested action safe. Verify each important claim independently."
+      },
+      {
+        "type": "heading",
+        "text": "Choose the response that matches the risk"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every suspicious message requires the same response. A low-risk unsolicited promotion may simply be ignored and reported. A request for an OTP, password, wallet recovery phrase, remote access or payment requires immediate refusal and stronger protective steps. If you have already disclosed a code or approved a transaction, contact the relevant bank or service provider through a trusted channel as soon as possible, secure the affected account and follow its incident-reporting process. If a threat suggests immediate physical danger, move to safety and contact appropriate emergency support through independently verified details."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A practical response guide",
+        "items": [
+          "Unexpected prize or grant: do not pay or submit sensitive information until the programme and application channel are verified.",
+          "Threatening call or message: stop the conversation, preserve details and verify the alleged issue with the named institution independently.",
+          "Known person asking for money: confirm through a previously saved number or another trusted contact route.",
+          "Changed supplier or beneficiary details: hold payment and use established records and approval controls to confirm the change.",
+          "OTP, PIN or password request: do not disclose it; contact the service provider through its official channel if an account issue is alleged.",
+          "Wallet recovery or transaction request: do not share the recovery phrase or approve an unexplained signature; verify the project and transaction purpose independently.",
+          "Threat of blackmail or exposure: avoid further disclosure, preserve evidence and seek trusted platform or appropriate authority support."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "What if you have already acted?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not let embarrassment or fear delay containment. If money has been transferred, contact your bank or payment provider immediately and provide the transaction reference, time, amount and recipient details. Ask what protective or dispute steps are available; recovery is not guaranteed. If you shared an OTP or password, use a trusted device and official service channel to secure the account, change exposed credentials where appropriate, revoke unfamiliar sessions and review recovery methods. If a wallet recovery phrase was exposed, treat the wallet as compromised and seek trusted guidance to move remaining assets to a newly secured wallet; never enter the exposed phrase into a recovery website supplied by a stranger. Preserve original evidence and report the incident through relevant official channels."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Make decisions from verified evidence, not emotional intensity",
+        "body": "A useful security decision records the claim, the requested action, the source of evidence, the independent verification performed and the approval or escalation outcome. This reduces the influence of urgency, seniority and familiarity. In organisations, use dual control for sensitive payments, known contact directories, documented exception handling and clear incident-reporting routes. In personal settings, agree on family verification methods and keep trusted service contacts available before an emergency occurs."
+      },
+      {
+        "type": "practical-action",
+        "title": "Build your personal manipulation-resistance routine",
+        "items": [
+          "Save trusted contact details for your bank, employer, school and key service providers.",
+          "Agree with family members how urgent requests for money or help will be confirmed.",
+          "For work and business payments, require independent confirmation of new or changed beneficiary details.",
+          "Never disclose passwords, PINs, OTPs or wallet recovery phrases to someone who contacts you unexpectedly.",
+          "Pause when a request combines a deadline, threat, secrecy or unusually attractive reward.",
+          "Use a second trusted person or established approval process for high-impact decisions.",
+          "Keep suspicious messages and transaction evidence in a safe place and report them through appropriate channels.",
+          "If you have already acted, focus on containment and reporting rather than blame."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Make verification stronger than pressure",
+        "body": "Urgency, fear, authority, familiarity and rewards are not proof. Identify the claim, verify the person and process independently, and act only when the evidence supports it. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A01-M02-L06-Q01",
+        "prompt": "A grant message promises ₦450,000, demands a release fee and is followed by a caller asking for an OTP. What is the safest response?",
+        "options": [
+          "Pay the fee but keep the OTP private",
+          "Share the OTP because the caller claims to protect the bank account",
+          "Stop both requests, verify the grant and bank claim separately through trusted independent channels, and disclose no OTP",
+          "Forward the message to more people to ask whether they have received the grant"
+        ],
+        "correctOption": 2,
+        "explanation": "The reward, deadline, threat and OTP request are separate claims that must not be trusted as a package. Do not pay or disclose the code; verify each claim independently."
+      },
+      {
+        "id": "CT-A01-M02-L06-Q02",
+        "prompt": "Which combination should trigger the strongest caution?",
+        "options": [
+          "A published deadline on an official website that you reached independently",
+          "An unexpected request combining secrecy, a new payment destination and pressure to act immediately",
+          "A routine message confirming an action you initiated inside an official app",
+          "A colleague asking to arrange a meeting through the normal work calendar"
+        ],
+        "correctOption": 1,
+        "explanation": "Secrecy, changed payment details and immediate pressure combine to bypass normal verification and approval controls."
+      },
+      {
+        "id": "CT-A01-M02-L06-Q03",
+        "prompt": "You have already shared an OTP with a suspicious caller. What should you do?",
+        "options": [
+          "Wait to see whether money disappears",
+          "Delete the call log and message",
+          "Send the caller another code to cancel the first one",
+          "Contact the service provider through a trusted channel immediately, secure the account and follow its incident-response instructions"
+        ],
+        "correctOption": 3,
+        "explanation": "Treat the account as potentially compromised. Contact the provider promptly through an official channel and take protective steps without further engaging the caller."
+      },
+      {
+        "id": "CT-A01-M02-L06-Q04",
+        "prompt": "What is the best overall response when a request uses fear, authority, familiarity or rewards to influence you?",
+        "options": [
+          "Act first because the sender may be important",
+          "Reject every message that contains a deadline",
+          "Identify the claim and requested action, verify independently, consult when needed and proceed only when evidence supports it",
+          "Trust the request if at least one detail is correct"
+        ],
+        "correctOption": 2,
+        "explanation": "A structured process separates emotional pressure from evidence. Verify identity, claim and action independently, then decide based on what can be confirmed."
+      }
+    ]
   }
 };
