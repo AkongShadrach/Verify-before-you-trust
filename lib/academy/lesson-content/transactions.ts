@@ -420,144 +420,197 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M25-L03": {
-    "lessonId": "CT-A07-M25-L03",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "The amount displayed in a wallet is only one part of a transaction. Before sending, verify the asset, quantity, denomination, decimal precision, network fee and final amount the recipient is expected to receive. Small display differences can matter, especially when a wallet shows token units or a converted fiat estimate."
-      },
-      {
-        "type": "heading",
-        "text": "Understand asset units and decimals"
-      },
-      {
-        "type": "paragraph",
-        "text": "Many tokens represent amounts using a smallest base unit and a decimal setting. A wallet may display a human-readable amount while the underlying transaction uses an integer quantity in base units. Token decimals differ, and the same ticker symbol may be used by unrelated tokens. Confirm the token contract or recognised asset identity on the intended network."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Amount details to check",
-        "items": [
-          "Asset name and symbol, not ticker alone.",
-          "Correct blockchain network and token contract where applicable.",
-          "Quantity being sent and quantity expected to arrive.",
-          "Decimal precision and any conversion or rounding displayed by the wallet.",
-          "Network fee and whether it is paid in the native asset or another supported fee asset.",
-          "Any service, exchange or withdrawal fee charged separately from the network fee."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Distinguish amount from fee"
-      },
-      {
-        "type": "paragraph",
-        "text": "The amount sent to the recipient and the network fee are different values. Depending on the network and transaction type, the fee may be estimated, variable or paid in a native asset. Some services also charge withdrawal or processing fees. Review the complete summary before signing and ensure you have enough of the required fee asset."
-      },
-      {
-        "type": "scenario",
-        "title": "A token transfer with the wrong quantity",
-        "setting": "A trader in Lagos intends to pay a supplier the equivalent of a stated token amount.",
-        "situation": "The wallet displays a token with a familiar ticker, but its contract and network differ from the supplier's requested asset. The displayed fiat estimate also looks similar.",
-        "evidence": [
-          "The ticker symbol alone does not uniquely identify a token.",
-          "The network differs from the supplier's instructions.",
-          "The wallet shows a separate network fee.",
-          "The recipient has not confirmed acceptance of this token contract."
-        ],
-        "decision": "Should the trader send because the ticker and estimated value look correct?",
-        "consequence": "The supplier may not receive the expected asset, and recovery may be difficult or impossible.",
-        "response": "Cancel the transaction. Confirm the exact asset, contract or official token identifier, network, amount and fee with the supplier through a trusted channel before preparing a new transfer."
-      },
-      {
-        "type": "heading",
-        "text": "Review the transaction summary"
-      },
-      {
-        "type": "steps",
-        "title": "Amount verification",
-        "items": [
-          "Confirm the exact asset and network selected in the wallet.",
-          "Check the recipient's requested quantity and the wallet's displayed quantity.",
-          "Review token decimals, unit labels and any conversion shown.",
-          "Check whether the amount is inclusive or exclusive of network and service fees.",
-          "Compare the final transaction summary with the original payment instruction.",
-          "Stop if the wallet displays an unfamiliar token, unexpected fee or unexplained amount change.",
-          "After sending, verify the amount recorded on-chain and the amount credited by the recipient service."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A matching ticker does not guarantee a matching asset",
-        "body": "Different tokens can use the same or similar names and symbols. Verify the network and token contract or trusted asset identifier before sending."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Check raw units when investigating discrepancies",
-        "body": "Analysts compare token contract metadata, decimals, raw transaction values, fee fields and application display conversions. A user interface can round values or show fiat estimates that change with market prices; the on-chain quantity and asset identity remain essential evidence."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify the asset, quantity and total cost",
-        "body": "Check the exact token, network, amount, decimals and fees before authorising the transfer."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M25-L03-Q01",
-        "prompt": "Why is a token ticker symbol alone insufficient?",
-        "options": [
-          "Different tokens may use the same or similar symbols",
-          "A ticker always proves the issuer",
-          "A ticker confirms the network fee",
-          "A ticker makes transfers reversible"
-        ],
-        "correctOption": 0,
-        "explanation": "Verify the asset identity and contract on the correct network."
-      },
-      {
-        "id": "CT-A07-M25-L03-Q02",
-        "prompt": "What is the difference between transfer amount and network fee?",
-        "options": [
-          "They are always the same",
-          "The transfer amount goes to the recipient; the network fee compensates processing under network rules",
-          "The fee is the wallet password",
-          "The transfer amount is a transaction hash"
-        ],
-        "correctOption": 1,
-        "explanation": "Review recipient amount and fees separately."
-      },
-      {
-        "id": "CT-A07-M25-L03-Q03",
-        "prompt": "A wallet shows a familiar ticker on a different network from the supplier's instructions. What should you do?",
-        "options": [
-          "Send because the ticker matches",
-          "Cancel and confirm the exact asset and network",
-          "Increase the amount",
-          "Ignore the network field"
-        ],
-        "correctOption": 1,
-        "explanation": "The asset and network must match the recipient's supported destination."
-      },
-      {
-        "id": "CT-A07-M25-L03-Q04",
-        "prompt": "Why do token decimals matter?",
-        "options": [
-          "They determine how a base-unit quantity is represented for display",
-          "They identify the owner of an address",
-          "They reverse a transfer",
-          "They replace the transaction hash"
-        ],
-        "correctOption": 0,
-        "explanation": "Wallets display token quantities using the token's decimal precision."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M25-L03",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "The amount displayed in a wallet is only one part of a transaction. Before sending, verify the asset, quantity, denomination, decimal precision, network fee and final amount the recipient is expected to receive. Small display differences can matter, especially when a wallet shows token units or a converted fiat estimate."
+    },
+    {
+      "type": "heading",
+      "text": "Identify the exact asset before checking its amount"
+    },
+    {
+      "type": "paragraph",
+      "text": "A token name or ticker symbol is not a unique identifier. Different projects can use the same or similar names and symbols, and fake tokens may imitate established assets. Confirm the asset using the correct blockchain network and a trusted identifier, such as the official token contract address published by the project or receiving service. Do not select a token merely because its logo or ticker looks familiar."
+    },
+    {
+      "type": "paragraph",
+      "text": "Also distinguish a blockchain's native asset from a token issued on that blockchain. They may have different symbols, contract details and fee requirements. A recipient may support one version of an asset but not another, even when their names appear similar."
+    },
+    {
+      "type": "heading",
+      "text": "Understand units and decimal precision"
+    },
+    {
+      "type": "paragraph",
+      "text": "Many tokens represent balances using a smallest base unit and a decimal setting. A wallet may display a human-readable quantity while the underlying transaction stores an integer number of base units. For example, a token configured with 6 decimals represents 1 whole token as 1,000,000 base units. A token configured with 18 decimals represents 1 whole token as 1,000,000,000,000,000,000 base units. These are examples of unit conversion, not universal settings for every token."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wallet interfaces usually convert base units into a readable display. A wrong token selection, unexpected decimal setting, rounding or confusing unit label can make a transfer appear larger or smaller than intended. Review the quantity and denomination shown in the wallet before signing."
+    },
+    {
+      "type": "heading",
+      "text": "Amount details to check"
+    },
+    {
+      "type": "bullet-list",
+      "title": "A complete amount review",
+      "items": [
+        "Asset name and symbol, plus a trusted asset identifier or token contract where applicable.",
+        "Correct blockchain network and recipient compatibility.",
+        "Quantity being sent and quantity expected to arrive.",
+        "Unit labels and decimal precision used to display the quantity.",
+        "Whether the wallet rounds or truncates a displayed value.",
+        "Network fee and whether it is paid in the native asset or another supported fee asset.",
+        "Any exchange, withdrawal, merchant or service fee charged separately.",
+        "The final total deducted from your balance and the amount the recipient should receive."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Distinguish transfer amount from fees"
+    },
+    {
+      "type": "paragraph",
+      "text": "The amount sent to a recipient and the network fee are separate values. Depending on the network and transaction type, the fee may be estimated, variable or paid in a native asset. Some wallets deduct the fee in addition to the transfer amount; other transaction designs or services may account for it differently. Never assume the fee is included or excluded without reading the transaction summary."
+    },
+    {
+      "type": "paragraph",
+      "text": "A centralised exchange or payment service may add a withdrawal, conversion or processing fee. That charge is not necessarily the blockchain network fee. Check the service's confirmation screen and fee schedule, and compare the expected recipient amount with the amount that will actually leave your account."
+    },
+    {
+      "type": "scenario",
+      "title": "A token transfer with the wrong quantity and network",
+      "setting": "A trader in Lagos intends to pay a supplier an agreed amount of a stablecoin.",
+      "situation": "The wallet displays a token with a familiar ticker, but its contract and network differ from the supplier's instructions. The displayed fiat estimate looks similar, and the wallet also shows a separate network fee.",
+      "evidence": [
+        "The ticker symbol alone does not uniquely identify the token.",
+        "The selected network differs from the supplier's stated network.",
+        "The recipient has not confirmed acceptance of this token contract.",
+        "The displayed fiat estimate does not prove that the asset is the agreed one.",
+        "The network fee is a separate cost that must be reviewed."
+      ],
+      "decision": "Should the trader send because the ticker and estimated value look correct?",
+      "consequence": "The supplier may not receive the expected asset. The transfer may be difficult or impossible to recover, even if the token has a similar market value.",
+      "response": "Cancel the transaction. Confirm the exact asset, official token identifier or contract, network, quantity and fee with the supplier through a trusted channel. Prepare a new transaction only after the details match."
+    },
+    {
+      "type": "heading",
+      "text": "Review the transaction summary before signing"
+    },
+    {
+      "type": "steps",
+      "title": "Amount verification sequence",
+      "items": [
+        "Confirm the exact asset and network selected in the wallet.",
+        "Check the recipient's requested quantity and the wallet's displayed quantity.",
+        "Review the unit label and decimal precision; investigate any unexpected rounding or conversion.",
+        "Check whether the network fee is added to or deducted from the transfer amount.",
+        "Review any exchange, withdrawal or service charge separately.",
+        "Compare the final transaction summary with the original payment instruction.",
+        "Stop if the wallet displays an unfamiliar token, unexpected fee or unexplained amount change.",
+        "After sending, verify the asset and quantity recorded on-chain and the amount credited by the recipient service."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand fiat estimates and price movement"
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet may display an approximate value in naira, dollars or another currency. This estimate depends on a price source, market conditions and the conversion time. It may differ from the amount a recipient receives or the value available when a transaction settles. A fiat estimate is useful context, but it does not replace checking the exact token quantity and network."
+    },
+    {
+      "type": "paragraph",
+      "text": "For volatile assets, the market value can change between preparing a payment and the recipient receiving it. If a payment agreement is based on a fiat value, confirm the agreed pricing method, conversion time and required token quantity with the recipient. Avoid making assumptions from a rounded display."
+    },
+    {
+      "type": "heading",
+      "text": "Investigate amount discrepancies"
+    },
+    {
+      "type": "paragraph",
+      "text": "If a wallet display differs from an explorer or recipient record, compare the network, asset contract, raw transaction value, token decimals, transfer logs where relevant, fee fields and any service-side conversion. Check whether the receiving platform has credited the transaction or is waiting for its own processing requirements. Preserve the transaction hash and records rather than repeating a payment immediately."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "A matching ticker does not guarantee a matching asset",
+      "body": "Different tokens can use the same or similar names and symbols. Verify the network and trusted token identifier or contract before sending."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Check raw units when investigating discrepancies",
+      "body": "Analysts compare token contract metadata, decimals, raw transaction values, fee fields and application display conversions. A user interface can round values or show fiat estimates that change with market prices; the on-chain quantity and asset identity remain essential evidence."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Verify the asset, quantity and total cost",
+      "body": "Check the exact token, network, amount, decimals, recipient amount and fees before authorising the transfer."
+    },
+    {
+      "type": "practical-action",
+      "title": "Practise checking token units without sending funds",
+      "text": "Use a reputable public blockchain explorer or trusted wallet documentation to inspect a token's stated decimal precision. Work out how many base units represent one whole token for a 6-decimal and an 18-decimal example. Then review a public transaction and identify the asset, quantity and fee. Do not connect a wallet, sign a transaction or send cryptocurrency for this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M25-L03-Q01",
+      "prompt": "Why is a token ticker symbol alone insufficient to identify an asset?",
+      "options": [
+        "Different tokens may use the same or similar symbols",
+        "A ticker always proves the issuer's identity",
+        "A ticker confirms the network fee",
+        "A ticker makes transfers reversible"
+      ],
+      "correctOption": 0,
+      "explanation": "Names and symbols are not necessarily unique. Verify the token's trusted identifier or contract on the intended network."
+    },
+    {
+      "id": "CT-A07-M25-L03-Q02",
+      "prompt": "A token has 6 decimal places. How many base units represent 1 whole token?",
+      "options": [
+        "100 base units",
+        "10,000 base units",
+        "1,000,000 base units",
+        "1,000,000,000 base units"
+      ],
+      "correctOption": 2,
+      "explanation": "Six decimal places means one whole token is represented by 10⁶, or 1,000,000, smallest base units."
+    },
+    {
+      "id": "CT-A07-M25-L03-Q03",
+      "prompt": "What is the safest response when a wallet shows a familiar ticker on a different network from the supplier's instructions?",
+      "options": [
+        "Send because the ticker matches",
+        "Cancel and confirm the exact asset and network",
+        "Increase the amount to compensate",
+        "Ignore the network field"
+      ],
+      "correctOption": 1,
+      "explanation": "The asset and network must match the recipient's supported destination. A similar ticker or fiat estimate is not enough."
+    },
+    {
+      "id": "CT-A07-M25-L03-Q04",
+      "prompt": "Which statement best describes the network fee in a cryptocurrency transfer?",
+      "options": [
+        "It is always the same as the amount sent to the recipient",
+        "It is a separate processing cost whose asset and calculation depend on the network or transaction",
+        "It is the wallet's recovery password",
+        "It is the transaction hash displayed by an explorer"
+      ],
+      "correctOption": 1,
+      "explanation": "The network fee is distinct from the recipient's transfer amount. Its calculation and fee asset depend on the network and transaction design."
+    }
+  ]
+},
   "CT-A07-M25-L04": {
     "lessonId": "CT-A07-M25-L04",
     "version": "1.0",
