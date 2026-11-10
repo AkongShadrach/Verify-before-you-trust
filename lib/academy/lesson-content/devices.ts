@@ -1749,141 +1749,195 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M19-L05": {
+  "CT-A06-M19-L05":   {
     "lessonId": "CT-A06-M19-L05",
     "version": "1.0",
-    "estimatedMinutes": 12,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Sideloading means installing an application from outside the device's usual official app store. It can be legitimate in controlled development or enterprise environments, but it removes some of the familiar checks users rely on and makes source verification especially important."
+        "text": "Sideloading means installing an application package from outside the device's usual app-store route. It can be legitimate for controlled testing or organisation-managed software, but it shifts more responsibility to the person or organisation installing the app. An APK file, a familiar icon or a message from someone you know does not prove that the package is safe."
       },
       {
         "type": "heading",
-        "text": "Why people sideload applications"
+        "text": "Understand APK files and sideloading"
       },
       {
         "type": "paragraph",
-        "text": "A developer may test an app before public release. A business may distribute an internal tool to approved devices. A manufacturer or service provider may offer a package through an official channel. These are possible legitimate reasons, but the user should still be able to verify who supplied the file, why the method is required and how updates will be handled."
+        "text": "APK is the Android application package format used to distribute and install many Android apps. Sideloading commonly describes installing an Android package without obtaining it through the device's usual app-store process. The term is often used for Android APKs; other operating systems have their own installation and distribution methods. Do not assume every file labelled APK is malicious, but treat an unexpected package as untrusted until its source and integrity are established."
       },
       {
         "type": "heading",
-        "text": "Understand the risks"
+        "text": "Why organisations and developers may use sideloading"
       },
       {
         "type": "bullet-list",
-        "title": "Untrusted sideloaded packages may",
+        "title": "Legitimate situations can include",
         "items": [
-          "Imitate a legitimate application and collect login details.",
-          "Request sensitive permissions unrelated to their purpose.",
-          "Contain hidden code or download additional components.",
-          "Receive updates from an attacker-controlled source.",
-          "Bypass organisational approval and device-management controls."
+          "A developer testing an application before public release.",
+          "An organisation distributing an internal app to approved, managed devices.",
+          "A manufacturer or service provider supplying software through a documented official channel.",
+          "A controlled security or research environment using a test package."
         ]
       },
       {
         "type": "paragraph",
-        "text": "A warning that installation is from an unknown source is an important signal. Do not dismiss it simply because the person sharing the file says it is safe. A friend or colleague may have forwarded a file without verifying it."
-      },
-      {
-        "type": "scenario",
-        "title": "A modified streaming app is offered for free",
-        "setting": "A user sees a social media post advertising a premium streaming application unlocked for free.",
-        "situation": "The post provides an APK download and instructs users to disable built-in security checks if installation is blocked.",
-        "evidence": [
-          "The app is modified and not supplied by the service provider.",
-          "The download source is an unknown social media account.",
-          "The instructions ask users to weaken device protections.",
-          "The offer relies on a free premium benefit."
-        ],
-        "decision": "Should the user disable protections and install the modified package?",
-        "consequence": "The package may contain malware, collect credentials or compromise the device. The offer does not establish the file's integrity.",
-        "response": "Do not disable protections or install the file. Use the service's official application or website and report the suspicious promotion if appropriate."
+        "text": "A legitimate reason does not make every file safe. Confirm who authorised the installation, why the normal store route is not being used, which exact package and version are approved, and how updates and removal will be managed. For work or school devices, follow the organisation's IT policy and contact its administrator rather than bypassing controls."
       },
       {
         "type": "heading",
-        "text": "When sideloading is genuinely required"
+        "text": "Recognise the risks of untrusted APK files"
+      },
+      {
+        "type": "bullet-list",
+        "title": "An untrusted package may",
+        "items": [
+          "Imitate a genuine bank, wallet, messaging or government application to capture credentials.",
+          "Contain malicious code or download additional components after installation.",
+          "Request permissions that are unrelated to its advertised function.",
+          "Read or misuse data made available through granted permissions.",
+          "Be modified after the original developer released it, without the developer's knowledge.",
+          "Use an attacker-controlled update route to deliver later harmful versions.",
+          "Bypass organisational approval, device management and normal review processes."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "An installation warning is a reason to pause and understand the source, not a nuisance to dismiss. A friend, colleague or group administrator may forward a file without knowing where it came from. The sender's identity does not establish the package's origin."
+      },
+      {
+        "type": "heading",
+        "text": "Verify source, publisher and integrity"
       },
       {
         "type": "steps",
-        "title": "Verify before proceeding",
+        "title": "A controlled verification checklist",
         "items": [
-          "Confirm the need with the organisation or publisher using a known contact method.",
-          "Obtain the file from the publisher's official domain or approved device-management system.",
-          "Check any published digital signature or checksum using trusted instructions when available.",
-          "Confirm the package name, publisher and version with the responsible administrator.",
-          "Understand the permissions and how the application will receive future updates.",
-          "Re-enable any temporarily changed protection settings after the approved process."
+          "Confirm the installation is genuinely necessary and authorised by the responsible organisation or publisher.",
+          "Contact the publisher or administrator through a known official channel, not the phone number or link included only in the download message.",
+          "Obtain the package from the publisher's official domain or approved device-management system.",
+          "Confirm the exact application name, package identifier, version and expected publisher with the responsible source.",
+          "Where the publisher provides a digital signature or checksum, follow its official instructions to validate it. A checksum is useful only when compared with a value obtained independently from a trusted source.",
+          "Understand the requested permissions, special access and data the application handles.",
+          "Confirm how updates will be delivered, how the app will be supported and how it can be removed.",
+          "Keep built-in security protections enabled unless an authorised technical procedure has been independently confirmed and explains any temporary change."
         ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A checksum is a calculated value used to detect whether a file differs from the expected file. Matching a checksum published by an unknown download page proves little about the publisher's identity. Digital signatures can help establish that a package was signed by a particular signing key and has not changed since signing, but users still need a trustworthy way to confirm who controls that key. Verification is a chain of evidence, not a single badge."
+      },
+      {
+        "type": "scenario",
+        "title": "A free premium streaming APK arrives in a group chat",
+        "setting": "A student in Accra sees a message in a community group advertising a premium streaming application unlocked for free.",
+        "situation": "The message links to an APK hosted on an unfamiliar file-sharing page. Installation instructions tell the student to disable built-in security checks if the phone blocks the package.",
+        "evidence": [
+          "The download is not linked from the streaming provider's official website.",
+          "The sender cannot identify the developer or explain the package's origin.",
+          "The offer promises paid features for free and creates pressure to install quickly.",
+          "The instructions encourage the user to weaken device protections."
+        ],
+        "decision": "Should the student disable protections and install the APK because several group members say it works?",
+        "consequence": "The package could be modified to steal credentials, collect private information or compromise the device. Other users' claims do not verify the file's integrity or publisher.",
+        "response": "Do not install the package or disable protections. Use the provider's official app or website. If the file has already been installed, stop using it, assess account exposure from a trusted device, review device access and seek trusted technical assistance."
+      },
+      {
+        "type": "heading",
+        "text": "Understand installation prompts and security controls"
+      },
+      {
+        "type": "paragraph",
+        "text": "Android devices may require a user to allow a particular source, such as a browser or file manager, to install unknown apps. The exact setting and wording vary by Android version and manufacturer. This setting changes whether that source can initiate package installation; it does not certify the downloaded file as safe. Do not enable it simply because a webpage, unsolicited caller or message tells you to."
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not disable security controls to satisfy an unknown download page",
-        "body": "A request to turn off Play Protect or other built-in safeguards is a serious warning sign unless an authorised technical process has been independently confirmed."
+        "title": "Do not disable security protections for an unknown download",
+        "body": "A request to turn off built-in safeguards, ignore warnings or grant broad access is a serious reason to stop. Independently confirm any exceptional installation process with the authorised publisher or your organisation's IT team."
+      },
+      {
+        "type": "heading",
+        "text": "If you already installed an untrusted package"
+      },
+      {
+        "type": "steps",
+        "title": "Reduce exposure",
+        "items": [
+          "Stop using the app and do not enter further passwords, payment details or recovery phrases.",
+          "If sensitive accounts may be exposed, use a separate trusted device to change passwords, revoke active sessions and enable multi-factor authentication.",
+          "Contact banks, wallet providers or other affected services through independently verified channels if financial or account information was exposed.",
+          "Review permissions and special access granted to the app. If it has device-administrator or accessibility privileges, use trusted device-provider guidance or qualified support to remove them safely.",
+          "Uninstall the suspicious app after considering any safety, evidence or work-device requirements. Run built-in security checks and install system updates from trusted channels.",
+          "Preserve the file name, source link, messages, dates and screenshots where appropriate. Report the distribution link to the relevant platform or organisation."
+        ]
       },
       {
         "type": "professional-insight",
         "title": "Sideloading changes the trust model",
-        "body": "When an app bypasses the usual store route, the user or administrator takes on more responsibility for verifying origin, integrity, publisher identity and update distribution. This should be a deliberate controlled decision, not a casual shortcut."
+        "body": "When software bypasses the usual app-store route, the installer must establish provenance, integrity, publisher identity, permissions and update control. Organisations should distribute approved packages through controlled channels, document versions and signing keys, and provide a clear support and removal process."
+      },
+      {
+        "type": "practical-action",
+        "title": "Evaluate an APK offer without installing it",
+        "body": "Find an APK offer or installation message you have received, but do not open or install the file. Identify who published it, whether the publisher's official website confirms the distribution route, how the package's integrity could be checked and who will provide updates. If any of these points cannot be independently verified, treat the package as untrusted and do not install it."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Use sideloading only when the source and purpose are verified",
-        "body": "If you cannot confirm who supplied the package and why it is required, do not install it."
+        "title": "An APK is a file, not a trust certificate",
+        "body": "Only install a package when its source, publisher, integrity, purpose and update route have been verified. Never let urgency or a promised free benefit replace verification."
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L05-Q01",
-        "prompt": "What does sideloading generally mean on Android?",
+        "prompt": "What does sideloading generally mean in the context of Android applications?",
         "options": [
-          "Installing an app from outside the usual official app store",
-          "Updating a SIM card",
-          "Backing up photographs",
-          "Changing a screen lock"
+          "Installing an app from outside the device's usual app-store route",
+          "Updating the phone's SIM registration",
+          "Restoring photographs from a backup",
+          "Changing the device's screen-lock method"
         ],
         "correctOption": 0,
-        "explanation": "Sideloading is manual installation outside the usual app-store distribution route."
+        "explanation": "Sideloading generally refers to installing an Android application package outside the usual app-store distribution route."
       },
       {
         "id": "CT-A06-M19-L05-Q02",
-        "prompt": "A free modified app asks you to disable security checks before installation. What is the safest response?",
+        "prompt": "A free modified app asks you to disable built-in security checks before installing its APK. What is the safest response?",
         "options": [
-          "Disable checks and install",
-          "Do not install; use the official app source",
-          "Share the file with colleagues",
-          "Enter your email password"
+          "Disable the checks because the app is free",
+          "Do not install it and obtain software through the provider's verified channel",
+          "Forward the file to colleagues to see whether it works",
+          "Enter your email password to unlock the package"
         ],
         "correctOption": 1,
-        "explanation": "An unknown modified package and a request to weaken protections are strong warning signs."
+        "explanation": "An unknown modified package combined with pressure to weaken protections is a strong warning sign. Use the provider's independently verified distribution channel."
       },
       {
         "id": "CT-A06-M19-L05-Q03",
-        "prompt": "If an organisation legitimately requires sideloading, what should you verify?",
+        "prompt": "A publisher provides a checksum for an approved APK. What makes that checksum useful for integrity checking?",
         "options": [
-          "Only the app icon",
-          "The source, publisher, package integrity and update process",
-          "The number of social media likes",
-          "Whether the file name is short"
+          "It is compared with the downloaded file's checksum using the publisher's independently verified value",
+          "It is copied from the same untrusted download page as the APK",
+          "It proves that the app has no vulnerabilities",
+          "It confirms that every permission requested by the app is necessary"
         ],
-        "correctOption": 1,
-        "explanation": "A controlled installation requires verification of origin, integrity, publisher and future updates."
-      }
-    ,
+        "correctOption": 0,
+        "explanation": "Comparing the downloaded file's checksum with a value obtained independently from a trusted publisher source can reveal whether the file differs from the expected package."
+      },
       {
         "id": "CT-A06-M19-L05-Q04",
-        "prompt": "Before installing an APK supplied by another person, what should you verify?",
+        "prompt": "An organisation requires an internal APK for a work device. Which step is essential before installation?",
         "options": [
-          "Only the file name",
-          "The developer, source, integrity and whether the installation is genuinely necessary",
-          "Whether the sender uses a popular messaging app",
-          "Whether the icon looks attractive"
+          "Install any package with the organisation's logo",
+          "Ask a colleague to forward the newest file from a chat group",
+          "Confirm the exact package and version through the authorised administrator and approved distribution channel",
+          "Disable all device protections permanently"
         ],
-        "correctOption": 1,
-        "explanation": "An APK file extension does not establish that an application is authentic or safe."
+        "correctOption": 2,
+        "explanation": "An authorised administrator and controlled distribution channel can confirm which package and version are approved and explain the installation and update process."
       }
     ]
   },
