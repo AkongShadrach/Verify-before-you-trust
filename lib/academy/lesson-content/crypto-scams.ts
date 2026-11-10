@@ -634,7 +634,7 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M28-L03": {
     "lessonId": "CT-A07-M28-L03",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -703,6 +703,202 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "tone": "warning",
         "title": "Recovery scammers often target victims twice",
         "body": "Never pay an unsolicited agent or share wallet secrets because they promise guaranteed recovery. A genuine investigation does not require surrendering private keys."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the difference between tracing and recovery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Blockchain transaction tracing examines public ledger activity to follow transfers between addresses and identify possible service touchpoints. It can help establish a timeline and support an investigation. It does not automatically identify the person controlling an address, prove criminal intent, freeze an asset or return funds. Recovery may require cooperation from an exchange or custodian, legal authority, jurisdictional processes and timely reporting. Each case has different facts and outcomes are uncertain."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What a blockchain trace can and cannot establish",
+        "items": [
+          "Can show: publicly recorded transactions, amounts, timestamps, token contracts and address relationships.",
+          "Can help identify: possible interactions with exchanges, bridges or other services, subject to the quality of available data.",
+          "Cannot by itself prove: the real-world identity of an address controller.",
+          "Cannot by itself establish: why a person sent or received funds or whether a particular person committed an offence.",
+          "Cannot guarantee: that an exchange will freeze assets or that authorities can recover them.",
+          "Cannot reverse: a confirmed transaction simply because a tracing report identifies its path."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the main recovery-scam approaches"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common impersonation and payment tactics",
+        "items": [
+          "Fake blockchain investigator: claims to have traced funds and asks for a fee to release them.",
+          "Fake law-enforcement officer: uses fabricated badges, case numbers or official-looking documents.",
+          "Fake exchange recovery desk: asks the victim to move funds or disclose account credentials.",
+          "Fake lawyer or claims agent: promises a guaranteed refund after an advance payment.",
+          "Fake recovery software: requires installation, remote access or wallet connection.",
+          "Fake smart-contract recovery: asks the victim to approve a contract or send funds to a supposed recovery address.",
+          "Recovery chain: several accounts pose as separate experts but are controlled by the same fraud network."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A scammer may use genuine public transaction information to make a false offer appear credible. Knowing the victim's wallet address or transaction hash does not prove that the sender is connected to an exchange, law-enforcement body or recovery specialist. Verify the organisation and the contact independently."
+      },
+      {
+        "type": "heading",
+        "text": "Evaluate recovery claims with evidence"
+      },
+      {
+        "type": "steps",
+        "title": "Questions to ask before trusting a recovery claim",
+        "items": [
+          "Who exactly is offering the service, and can the organisation be independently verified?",
+          "How did the provider learn about the incident, and was the contact unsolicited?",
+          "Is the service tracing, incident response, legal representation or another clearly defined activity?",
+          "What evidence supports the claim that the funds reached a particular service or address?",
+          "What can the provider actually do, and what depends on an exchange, custodian or public authority?",
+          "Are the fees, scope, risks and limitations provided in writing before any engagement?",
+          "Does the provider ask for wallet secrets, remote access, unexplained signatures or payment to a personal wallet?",
+          "Can the claimed relationship with an exchange, regulator or law-enforcement agency be confirmed directly through that institution?"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Verify the service, not the success story",
+        "body": "Testimonials, screenshots, badges and transaction diagrams can be fabricated or taken out of context. Verify the provider's identity, legal standing, actual service and limitations through independent sources."
+      },
+      {
+        "type": "heading",
+        "text": "Understand upfront fees and staged payment demands"
+      },
+      {
+        "type": "paragraph",
+        "text": "A legitimate professional service may charge for clearly described work, but an unsolicited demand for a release fee, tax, activation payment or refundable deposit is a major warning sign. Scammers often begin with a small amount and then invent new charges when the victim has already paid. A payment to a private wallet does not become legitimate because the sender calls it a blockchain fee."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Payment demands that should trigger a stop",
+        "items": [
+          "A fee must be paid to a private wallet before the provider will disclose basic case information.",
+          "A supposed regulator or investigator asks for cryptocurrency to unlock a refund.",
+          "The amount increases after each payment because of new unexplained conditions.",
+          "The provider refuses to supply a written agreement, receipt or verifiable business details.",
+          "The provider says payment must be made immediately to avoid losing the recovery window.",
+          "The provider promises a guaranteed return that is unrelated to a documented legal or service process."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A fake investigator knows the victim's transaction hash",
+        "setting": "A small business owner in Port Harcourt reports a crypto loss in an online forum.",
+        "situation": "A person claiming to be a blockchain investigator sends the owner the exact transaction hash and says the funds have been located. The person requests an upfront payment to activate a recovery case.",
+        "evidence": [
+          "The transaction hash is public information and could have been obtained by anyone.",
+          "The investigator contacted the owner without a verified referral.",
+          "No independent organisation confirms the investigator's identity or authority.",
+          "The payment is requested before a clear written scope or limitations are supplied."
+        ],
+        "decision": "Does knowing the correct transaction hash prove that the investigator can recover the funds?",
+        "consequence": "The owner may pay a second fraudster who has only inspected public blockchain information.",
+        "response": "Do not pay based on the transaction hash. Independently verify the provider and its claimed authority, preserve the contact and transaction evidence, and use verified exchange or official reporting channels."
+      },
+      {
+        "type": "heading",
+        "text": "Use official channels after a cryptocurrency loss"
+      },
+      {
+        "type": "paragraph",
+        "text": "The right reporting route depends on where the transfer occurred, which services were involved and the victim's jurisdiction. Contact the exchange or custodial platform involved using contact details reached independently. If a bank, card or regulated payment service was used to fund the scam, contact that provider promptly as well. Report suspected criminal activity to the appropriate law-enforcement or cybercrime authority. A report may support an investigation, but it does not guarantee a refund or asset recovery."
+      },
+      {
+        "type": "steps",
+        "title": "Prepare a factual incident report",
+        "items": [
+          "Write a timeline of events with dates, times and time zone where known.",
+          "Record the public transaction hashes, networks, token identifiers, sending and receiving addresses.",
+          "Preserve messages, usernames, phone numbers, email addresses, domains and social-media profile links.",
+          "Keep bank, exchange or payment receipts and reference numbers where applicable.",
+          "Describe what was promised, what action was taken and what loss or exposure occurred.",
+          "Separate facts you can demonstrate from assumptions about the identity or location of the suspected operator.",
+          "Submit the report through a verified official channel and keep its reference number.",
+          "Do not include recovery phrases, private keys, passwords, OTPs or authentication backup codes."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect evidence and personal information"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep original messages and files where possible. Take screenshots that show relevant context, dates and sender details, but preserve the original records too. Do not edit transaction hashes or messages, and do not publish identity documents, private conversations or financial records in public groups. Share evidence only with verified service providers or authorities that need it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence handling principles",
+        "items": [
+          "Keep original files and message exports rather than relying only on cropped screenshots.",
+          "Record when and how each item was obtained.",
+          "Preserve full transaction hashes and the network on which they appear.",
+          "Keep a separate copy of relevant records in a secure location.",
+          "Redact unrelated personal information before sharing where appropriate.",
+          "Never attach wallet secrets or authentication codes to an incident report."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Respond when you have already paid a recovery scammer"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stop further payments and do not accept a new explanation for another fee. Preserve payment details and contact the sending bank, exchange or payment provider immediately through its official channel. Explain that the payment may be fraudulent and ask what options are available. If you shared credentials or wallet secrets, secure affected accounts and treat exposed wallet control material as compromised. Be alert to follow-on messages from people claiming they can recover the recovery fee."
+      },
+      {
+        "type": "scenario",
+        "title": "The recovery fee keeps increasing",
+        "setting": "A graduate in Calabar has already paid a supposed recovery consultant.",
+        "situation": "After receiving a fabricated case document, the consultant demands a second payment described as a tax clearance fee. When the graduate questions it, the consultant threatens to close the case and says the original payment will be lost.",
+        "evidence": [
+          "The consultant has introduced a new fee after the first payment.",
+          "The supposed case document cannot be verified with the named institution.",
+          "The payment is directed to a personal wallet.",
+          "Threats and urgency are being used to prevent independent checks."
+        ],
+        "decision": "Should the graduate pay the second fee to avoid losing the first payment?",
+        "consequence": "The graduate may lose even more money without any genuine recovery process taking place.",
+        "response": "Do not pay again. Preserve the messages, payment records and document, contact the payment provider through a verified channel, and report the suspected fraud to the appropriate authority. Do not engage with anyone offering another guaranteed recovery."
+      },
+      {
+        "type": "heading",
+        "text": "Secure remaining accounts and wallets"
+      },
+      {
+        "type": "steps",
+        "title": "Contain further exposure",
+        "items": [
+          "If a wallet recovery phrase or private key was exposed, treat the wallet as compromised and follow a safe migration process using a trusted device.",
+          "If an exchange password was exposed, change it through the official service and review active sessions and withdrawal settings.",
+          "Secure the email account and phone number used for account recovery.",
+          "Review unfamiliar token approvals and connected applications using trusted wallet guidance.",
+          "Remove suspicious applications or extensions through a safe device-maintenance process.",
+          "Enable appropriate multi-factor authentication and use unique passwords.",
+          "Do not allow a recovery agent to remotely control the device or wallet."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Assess a cryptocurrency recovery offer",
+        "items": [
+          "Use a fictional or redacted recovery offer; do not contact a suspected scammer.",
+          "Identify how the provider contacted the victim and what authority or expertise it claims.",
+          "Separate public transaction tracing from actual control over funds or legal recovery powers.",
+          "List the requested fees, documents, wallet actions, permissions and personal information.",
+          "Check the organisation and any claimed institutional relationship through independent official channels.",
+          "Identify unsupported guarantees, urgency, secrecy, threats and repeated payment demands.",
+          "Prepare a safe response that preserves evidence, stops further payment and uses verified reporting channels.",
+          "Do not disclose wallet secrets, connect a live wallet or pay a fee during this exercise."
+        ]
       },
       {
         "type": "professional-insight",
