@@ -2128,6 +2128,92 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "explanation": "Once a recovery phrase is exposed, it should no longer be trusted as secret. Seek official wallet guidance and secure remaining assets in a newly created wallet without disclosing its phrase."
       }
     ]
+  },
+  "CT-A06-M21-L01": {
+    lessonId: "CT-A06-M21-L01",
+    version: "1.0",
+    estimatedMinutes: 22,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "A lost or stolen device can expose far more than its purchase value. It may contain active email and messaging sessions, saved documents, payment applications, photographs, work information and access to accounts that can reset other accounts. The response must protect both the physical device and the digital identities connected to it. Preparation before a loss makes a fast, calm response much easier." },
+      { type: "heading", text: "Understand what is at risk when a device disappears" },
+      { type: "paragraph", text: "A device may be lost in a taxi, left at a workplace, stolen from a bag or taken during a break-in. The risk depends on whether it was locked, what information it stores, which accounts remain signed in and whether the device is protected by encryption and current security controls. A locked device with a strong passcode is not equivalent to an unlocked phone displaying an email inbox or banking application." },
+      { type: "bullet-list", title: "A missing device may expose", items: ["Active email, messaging, social media and cloud-storage sessions.", "Saved photographs, identity documents, contact lists and private files.", "Banking, payment, shopping and cryptocurrency applications.", "Authentication prompts, recovery messages and notifications visible on the lock screen.", "Work accounts, customer records, business communications and confidential documents.", "Access to other accounts through saved passwords, trusted-device approvals or recovery options."] },
+      { type: "paragraph", text: "Do not assume that a device is safe simply because it has a screen lock. A weak or shared passcode, an unlocked session, exposed notification previews or an account that remains signed in may still create risk. Equally, do not assume that every missing device has been accessed. Establish what happened and act on the level of risk." },
+      { type: "heading", text: "Distinguish a misplaced device from a stolen device" },
+      { type: "paragraph", text: "A misplaced device may be nearby or held by someone who intends to return it. A stolen device may be deliberately taken and could be targeted for its resale value, stored information or access to accounts. The first steps overlap: protect accounts, use official device-finding tools and record the incident. If theft or personal danger is involved, prioritise physical safety and report it through appropriate local channels rather than confronting a suspected thief." },
+      { type: "callout", tone: "warning", title: "Do not put yourself at risk to recover a device", body: "A location displayed by a device-finding service may be approximate, delayed or inaccurate. Do not visit a location or confront anyone based only on a map result. Share relevant information with appropriate authorities." },
+      { type: "heading", text: "Prepare before a device is lost" },
+      { type: "steps", title: "Set up your recovery controls in advance", items: ["Use a strong screen lock or passcode that is not shared with other people. Enable biometric unlocking only as a convenience alongside a secure passcode.", "Keep the operating system and applications updated through official settings.", "Enable the manufacturer's official device-finding service, if supported, and confirm which account controls it.", "Protect the account used for device finding with a unique password and strong authentication.", "Enable storage encryption and other built-in security protections where supported by the device.", "Keep important information backed up to an account you control, and periodically confirm that the backup can be restored.", "Record the device's make, model, serial number and IMEI where applicable, and store these details securely rather than publishing them.", "Know how to contact your mobile operator, bank and primary email provider from another device."] },
+      { type: "paragraph", text: "Device-finding and remote-lock services usually need to be configured before the loss. Their names, availability and functions vary by manufacturer, operating system, account region and device state. Consult the official documentation for your model. Do not install an unknown tracking application or share your account password with someone who offers to locate the device." },
+      { type: "heading", text: "Act quickly after discovering the loss" },
+      { type: "steps", title: "Immediate response priorities", items: ["Move to a safe place and note when and where you last had the device. If theft or danger is suspected, do not pursue the person or location yourself.", "Use another trusted device to access the manufacturer's official device-finding service. Check the last known location and available status without assuming the location is exact.", "If the device appears nearby and is likely misplaced, use an available sound or locate feature where safe. If it may be stolen, avoid direct confrontation.", "Use the official service to remotely lock or mark the device as lost, if that feature is available. Display only a safe contact method that does not expose another sensitive account.", "Contact your mobile operator to suspend or replace the SIM or eSIM if the device contains a mobile subscription and unauthorised use is possible.", "Secure important accounts from a trusted device. Prioritise primary email, financial services, messaging accounts and any service that can reset other accounts.", "Contact your bank or payment provider if cards, payment applications or banking sessions may be exposed. Ask about protecting the account and reviewing suspicious activity.", "Report theft to the appropriate authorities and provide identifying details and supporting records when requested."] },
+      { type: "paragraph", text: "The order may change depending on the circumstances. If you see active financial misuse, contact the financial provider immediately. If the phone number may be taken over, contact the operator through a separate trusted phone. If a work device is involved, notify the organisation's IT or security contact promptly and follow its incident procedure." },
+      { type: "heading", text: "Protect accounts even if the device is locked" },
+      { type: "paragraph", text: "A remote lock is useful, but it does not replace account security. A thief may already have seen information, know the passcode, or gain access through a session or recovery method. Review account activity and revoke sessions or trusted-device access for the missing device where the service allows it. Change exposed passwords from a trusted device and enable stronger authentication where supported." },
+      { type: "bullet-list", title: "Accounts to review", items: ["Primary email and cloud accounts that can reset other services.", "Banking, mobile-money, payment and cryptocurrency exchange accounts.", "Messaging and social media accounts that could be used to impersonate you.", "Work email, remote access, collaboration tools and business systems.", "Password managers, authenticator applications and accounts used to approve sign-ins.", "Shopping accounts that store payment details or personal delivery information."] },
+      { type: "callout", tone: "principle", title: "Locking the device and securing accounts are separate tasks", body: "Remote locking protects the missing device from further local use where supported. Revoking sessions, changing exposed credentials and contacting providers protect accounts that may remain accessible elsewhere." },
+      { type: "heading", text: "Understand remote lock and remote erase" },
+      { type: "paragraph", text: "A remote-lock or lost-device feature attempts to secure the device while preserving the possibility of recovery. A remote-erase feature may remove local information, but it can also make later recovery or evidence collection harder. Availability and behaviour differ between devices. Some devices must reconnect to a network before a pending command takes effect." },
+      { type: "paragraph", text: "Do not rush to erase a device if you may need local evidence for an investigation or if the organisation that owns it has a forensic response process. If sensitive data is at immediate risk, follow the device owner's incident policy and the manufacturer's official guidance. Remember that erasing the device does not automatically revoke every cloud session, cancel a SIM, recover money or secure accounts." },
+      { type: "scenario", title: "A phone goes missing after a customer visit", setting: "A small-business owner in Port Harcourt discovers that a smartphone is missing after leaving a customer's premises. The phone contains an active email account, business messaging, banking alerts and photographs of invoices.", situation: "The owner cannot call the phone. A colleague reports that a customer has received a message from the owner's account asking for an urgent deposit into a different bank account. The owner has access to a separate trusted laptop.", evidence: ["The device is missing and its current location is not confirmed.", "A contact reports a suspicious payment request from the owner's account.", "The phone contained active business and financial sessions.", "The owner can use a separate trusted device to contact providers."], decision: "Should the owner focus only on locating the phone, or also contain the accounts and warn customers?", consequence: "A location search alone may leave active sessions available. Customers may send money to a fraudster if the impersonation is not addressed quickly.", response: "Use the trusted laptop to access the manufacturer's official device-finding service and mark the device as lost or lock it if supported. Contact the mobile operator and bank through official channels, secure primary email and business accounts, revoke unfamiliar sessions, warn customers through another verified channel and preserve the suspicious message and provider references." },
+      { type: "heading", text: "Preserve useful information and follow up" },
+      { type: "paragraph", text: "Record the time the device was last seen, when the loss was discovered, the steps taken and the provider reference numbers. Preserve suspicious messages, sign-in alerts, transaction notifications and relevant device-finding information. If a work device or customer data is involved, report the incident through the organisation's established process. Do not post serial numbers, IMEI details, identity documents or account information publicly." },
+      { type: "steps", title: "Recovery and closure checklist", items: ["Confirm whether the device has been recovered, remotely locked or reported stolen.", "Confirm with the operator whether the SIM or eSIM has been suspended, replaced or otherwise secured.", "Review important accounts for new sessions, changed recovery details and suspicious activity.", "Check financial accounts and report unauthorised transactions through official dispute channels.", "Restore information only from backups and accounts you trust; update the device before returning it to normal use.", "If the device is not recovered, follow the manufacturer's and provider's process for removing it from trusted-device lists and replacing it.", "Keep the incident timeline, police or provider reports and case references in a secure location."] },
+      { type: "professional-insight", title: "Treat device loss as an access-control incident", body: "Incident responders assess the device's data classification, active sessions, authentication role, network connectivity and ownership. They coordinate device containment with identity-provider and application-session revocation. A lost device is not just an asset-tracking problem; it may be an access path into multiple systems." },
+      { type: "callout", tone: "takeaway", title: "Protect the device, the accounts and the people connected to them", body: "Prepare remote controls and backups before loss occurs. After a loss, use trusted channels to lock or locate the device, secure linked accounts, contact relevant providers, warn contacts and preserve evidence." },
+      { type: "practical-action", title: "Create your lost-device readiness note", text: "Record your device model, where to access its official finding service, the operator's support route, the accounts that need immediate protection and a trusted alternative contact method. Store the note securely and keep passwords, OTPs and recovery phrases out of it." }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A06-M21-L01-Q01",
+        prompt: "You discover that your phone is missing and it contains active email and banking sessions. What should you do alongside trying to locate it?",
+        options: [
+          "Wait until the phone is found before taking any account action",
+          "Use a trusted device to lock it where supported and secure important accounts through official channels",
+          "Post your account password online so someone can help",
+          "Install a tracking application sent by an unknown caller"
+        ],
+        correctOption: 1,
+        explanation: "Device containment and account protection are separate tasks. Use official tools from a trusted device and secure accounts that may remain accessible."
+      },
+      {
+        id: "CT-A06-M21-L01-Q02",
+        prompt: "Why should you avoid confronting someone at a location shown by a device-finding service?",
+        options: [
+          "The location may be approximate or delayed, and confrontation may put you in danger",
+          "The map always identifies the person holding the device",
+          "The location feature automatically proves theft",
+          "The device can only be found while you are nearby"
+        ],
+        correctOption: 0,
+        explanation: "Location information may not be exact or current. Prioritise personal safety and share relevant information with appropriate authorities."
+      },
+      {
+        id: "CT-A06-M21-L01-Q03",
+        prompt: "What is an important limitation of remote erasing a missing device?",
+        options: [
+          "It automatically cancels the mobile subscription",
+          "It guarantees that every cloud session is revoked",
+          "It may remove local evidence and does not by itself secure every connected account",
+          "It proves that the device has been recovered"
+        ],
+        correctOption: 2,
+        explanation: "Remote erase can remove local information, but account sessions, SIM service and cloud access may need separate actions. Consider evidence and organisational procedures before erasing."
+      },
+      {
+        id: "CT-A06-M21-L01-Q04",
+        prompt: "A colleague reports receiving a payment request from your missing phone's messaging account. What is the safest response?",
+        options: [
+          "Assume the message is genuine because it came from your number",
+          "Warn contacts through a separate trusted channel and secure the account from another device",
+          "Ask the colleague to send their password to verify the sender",
+          "Wait for the phone to reconnect before notifying anyone"
+        ],
+        correctOption: 1,
+        explanation: "An active session may be misused to impersonate you. Warn people independently and contain the account through its official security controls."
+      }
+    ]
   }
 ,
 };
