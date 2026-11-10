@@ -2,149 +2,233 @@ import type { AcademyLessonContentRecord } from "./lesson-content";
 
 export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M25-L01": {
-    "lessonId": "CT-A07-M25-L01",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A cryptocurrency transaction is an instruction submitted to a blockchain network to change the recorded state of assets or interact with a smart contract. Before trusting a payment or transfer claim, understand what the wallet requested, which network processed it and what the network actually recorded."
-      },
-      {
-        "type": "heading",
-        "text": "Understand the transaction lifecycle"
-      },
-      {
-        "type": "paragraph",
-        "text": "A wallet prepares a transaction and asks the user to approve it, usually by signing with the relevant private key. The wallet or connected service then broadcasts the signed transaction to a blockchain network. Nodes validate it according to that network's rules. It may wait in a pending queue, be included in a block or fail. The exact lifecycle and finality model differ between networks."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Core transaction terms",
-        "items": [
-          "Sender: the account or address from which the transaction is initiated.",
-          "Recipient: the destination address or contract specified by the transaction.",
-          "Asset and amount: the token or native asset and quantity involved.",
-          "Network: the blockchain on which the transaction is submitted.",
-          "Network fee: the fee paid or offered for processing the transaction, depending on network design.",
-          "Transaction status: a wallet or explorer's interpretation, such as pending, confirmed, failed or dropped.",
-          "Transaction hash: an identifier used to locate a particular transaction on a blockchain."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "A transaction is not the same as a payment claim"
-      },
-      {
-        "type": "paragraph",
-        "text": "A screenshot, SMS, email or sender's statement is not proof that a blockchain transfer succeeded. A transaction may be pending, may fail, may be sent on the wrong network or may reach an address different from the intended recipient. Verify the transaction on the correct network and confirm that the intended recipient received the expected asset."
-      },
-      {
-        "type": "scenario",
-        "title": "A customer shows a transfer screenshot",
-        "setting": "A small electronics seller in Calabar is selling a phone accessory through an online marketplace.",
-        "situation": "The buyer displays a wallet screenshot marked successful and asks to collect the item, but the seller's wallet balance has not changed.",
-        "evidence": [
-          "The screenshot can be edited or may refer to another transaction.",
-          "The seller has not independently checked the transaction hash.",
-          "The buyer may have selected a different network or token.",
-          "The seller's wallet does not show the expected incoming amount."
-        ],
-        "decision": "Should the seller release the item based only on the screenshot?",
-        "consequence": "The seller may hand over goods without receiving the expected asset.",
-        "response": "Do not rely on the screenshot. Ask for the public transaction hash if appropriate, independently check it on the correct network and verify the recipient address, asset, amount and status. Confirm receipt in the seller's own wallet."
-      },
-      {
-        "type": "heading",
-        "text": "Know what signing means"
-      },
-      {
-        "type": "paragraph",
-        "text": "Signing a transaction authorises the exact transaction data presented by the wallet, subject to the protocol and wallet implementation. A signature is not a generic approval that a website is safe. Read the destination, amount, network, fee and any contract interaction. If the wallet presents an unfamiliar or unclear request, stop and investigate before signing."
-      },
-      {
-        "type": "steps",
-        "title": "Before you trust a transfer",
-        "items": [
-          "Identify the blockchain network involved.",
-          "Check the sender and recipient addresses.",
-          "Confirm the asset and amount, including token units where relevant.",
-          "Review the fee and the action being signed.",
-          "After broadcast, obtain the transaction hash from the wallet or trusted service.",
-          "Verify the transaction independently on an appropriate network explorer.",
-          "Confirm the receiving wallet or service records the expected asset."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A screenshot or notification is not blockchain proof",
-        "body": "Verify the actual transaction on the correct network. Do not release goods, mark an invoice paid or deliver a service based only on a sender's screenshot."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Separate intent, broadcast and settlement",
-        "body": "A transaction can be correctly signed but sent to the wrong destination. It can be broadcast but remain pending, or be included and later treated differently under the network's finality rules. Analysts distinguish the user's intent, the signed payload, network inclusion and application-level receipt."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify what the network recorded",
-        "body": "Understand the transaction, inspect its network status and confirm the expected asset reached the intended destination."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M25-L01-Q01",
-        "prompt": "What does a blockchain transaction generally represent?",
-        "options": [
-          "A change or instruction recorded under a blockchain network's rules",
-          "A screenshot sent by the sender",
-          "A bank SMS alert",
-          "A wallet's profile picture"
-        ],
-        "correctOption": 0,
-        "explanation": "A transaction is an instruction processed by the network, not merely a claim or screenshot."
-      },
-      {
-        "id": "CT-A07-M25-L01-Q02",
-        "prompt": "A buyer shows a successful transfer screenshot, but your wallet shows no receipt. What should you do?",
-        "options": [
-          "Release the goods immediately",
-          "Verify the transaction hash, network, recipient, asset and amount independently",
-          "Trust the buyer's explanation",
-          "Ask for the buyer's wallet password"
-        ],
-        "correctOption": 1,
-        "explanation": "Check the transaction on the correct network and confirm receipt in your own wallet."
-      },
-      {
-        "id": "CT-A07-M25-L01-Q03",
-        "prompt": "What does signing a transaction mean?",
-        "options": [
-          "You have verified the website's honesty",
-          "You authorise the transaction data presented by the wallet",
-          "The recipient is guaranteed to be trustworthy",
-          "The transfer can always be reversed"
-        ],
-        "correctOption": 1,
-        "explanation": "Signing authorises a specific transaction; it does not certify the counterparty or website."
-      },
-      {
-        "id": "CT-A07-M25-L01-Q04",
-        "prompt": "Which stages should be distinguished when checking a transfer?",
-        "options": [
-          "Intent, broadcast, network inclusion and finality or receipt",
-          "Only screenshot creation",
-          "Only the sender's message",
-          "Wallet colour and logo"
-        ],
-        "correctOption": 0,
-        "explanation": "A transaction can be intended, broadcast, included and treated as final at different stages."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M25-L01",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A cryptocurrency transaction is an instruction submitted to a blockchain network to change the recorded state of assets or interact with a smart contract. Before trusting a payment or transfer claim, understand what the wallet requested, which network processed it and what the network actually recorded. A screenshot or notification may describe a transaction, but it is not the same as independently verified receipt."
+    },
+    {
+      "type": "heading",
+      "text": "Understand what a cryptocurrency transaction does"
+    },
+    {
+      "type": "paragraph",
+      "text": "A transaction may transfer a native cryptocurrency, move a token, interact with a smart contract, approve a contract to use tokens or perform another action supported by the blockchain. The transaction contains data that the network processes according to its protocol rules. The exact fields and processing steps differ between blockchains and transaction types."
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet is an interface for preparing and signing transactions. It does not itself create proof that a transfer has completed. The network processes the signed transaction, and a block explorer or other trusted network interface can help you inspect the result. A receiving business or individual should still confirm that the expected asset reached the intended address."
+    },
+    {
+      "type": "heading",
+      "text": "Understand the transaction lifecycle"
+    },
+    {
+      "type": "steps",
+      "title": "Typical stages of a transaction",
+      "items": [
+        "Preparation: the wallet constructs a transaction using the selected network, destination, asset, amount and other required data.",
+        "Review and signing: the user reviews the requested action and authorises it with the relevant key or wallet approval mechanism.",
+        "Broadcast: the signed transaction is submitted to the blockchain network, directly or through a connected service.",
+        "Validation: network nodes or validators check the transaction against protocol rules and available account state.",
+        "Pending or queued: the transaction may wait for processing, depending on network conditions and fee settings.",
+        "Inclusion: the transaction may be included in a block or other network record.",
+        "Confirmation and finality: the network provides evidence of inclusion and, according to its design, increasing confidence that the result will not be reversed.",
+        "Application-level receipt: the receiving wallet, exchange or merchant recognises the expected asset and credits or records it according to its own rules."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every network uses the same confirmation model. Some networks use probabilistic finality, where additional blocks increase confidence; others use different consensus and finality mechanisms. Exchanges and merchants may also require their own number of confirmations or internal checks. Do not assume that one universal confirmation count applies to every asset and network."
+    },
+    {
+      "type": "heading",
+      "text": "Know the essential transaction details"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Core transaction terms",
+      "items": [
+        "Sender: the account or address from which the transaction is initiated.",
+        "Recipient: the destination address or smart contract specified by the transaction.",
+        "Asset and amount: the native asset or token and quantity involved; token decimals can affect how displayed amounts are interpreted.",
+        "Network: the blockchain on which the transaction is submitted. Similar-looking addresses may exist on different networks.",
+        "Network fee: the fee paid or offered for processing the transaction, depending on the network design.",
+        "Transaction status: an explorer or wallet's interpretation, such as pending, confirmed, failed or dropped.",
+        "Transaction hash: a unique identifier used to locate a particular transaction on a blockchain.",
+        "Block or inclusion reference: information showing where the transaction was recorded on the network.",
+        "Confirmation or finality information: network-specific evidence about the transaction's inclusion and settlement confidence."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A transaction is not the same as a payment claim"
+    },
+    {
+      "type": "paragraph",
+      "text": "A screenshot, SMS, email, receipt image or sender's statement is not proof that a blockchain transfer succeeded. A screenshot can be edited, refer to a different transaction or show a transaction on the wrong network. A transfer may still be pending, may fail, may reach a different address or may involve a token that the recipient does not support. Verify the transaction on the correct network and confirm that the intended recipient received the expected asset."
+    },
+    {
+      "type": "scenario",
+      "title": "A customer shows a transfer screenshot",
+      "setting": "A small electronics seller in Calabar is selling a phone accessory through an online marketplace.",
+      "situation": "The buyer displays a wallet screenshot marked successful and asks to collect the item, but the seller's wallet balance has not changed. The buyer says network delays are normal and urges the seller to trust the screenshot.",
+      "evidence": [
+        "The screenshot can be edited or may refer to another transaction.",
+        "The seller has not independently checked the transaction hash.",
+        "The buyer may have selected a different network or token.",
+        "The seller's wallet does not show the expected incoming amount.",
+        "The buyer's urgency does not establish that payment has been received."
+      ],
+      "decision": "Should the seller release the item based only on the screenshot?",
+      "consequence": "The seller may hand over goods without receiving the expected asset or may later discover that the transaction failed or went to another address.",
+      "response": "Do not rely on the screenshot. Ask for the public transaction hash if appropriate, independently check it on the correct network and verify the recipient address, asset, amount and status. Confirm receipt in the seller's own wallet or merchant account before releasing the item."
+    },
+    {
+      "type": "heading",
+      "text": "Know what signing means"
+    },
+    {
+      "type": "paragraph",
+      "text": "Signing a transaction authorises the transaction data presented by the wallet, subject to the protocol and wallet implementation. It does not mean that the user has verified the website, recipient or smart contract as honest. Depending on the request, signing may transfer assets, interact with a contract or grant permissions that allow a contract to move tokens later."
+    },
+    {
+      "type": "paragraph",
+      "text": "Read the destination, amount, network, fee and any contract interaction. If the wallet presents an unfamiliar message, unlimited token allowance, unexpected network or unclear action, stop and investigate before signing. Never approve a transaction simply because a support agent, buyer or online guide tells you it is necessary."
+    },
+    {
+      "type": "heading",
+      "text": "Understand transaction status carefully"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Common status descriptions",
+      "items": [
+        "Pending: the transaction has been submitted or observed but has not yet reached the relevant completion stage.",
+        "Confirmed or included: the network has recorded the transaction in a block or equivalent structure; the meaning of confirmation depends on that network.",
+        "Finalised: the network's consensus rules indicate that the transaction has reached its finality condition.",
+        "Failed or reverted: the transaction was processed but the requested state change did not succeed; fees may still have been charged.",
+        "Dropped or replaced: a transaction may no longer be active in the expected way, for example after being replaced or removed from a node's pending pool.",
+        "Unknown: an explorer or wallet may not recognise the hash, network or transaction; check the network and source before drawing conclusions."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A status label from one wallet interface is not enough if the transaction is important. Check the hash on an appropriate explorer for the correct network, inspect the destination and value, and consider whether the receiving platform applies additional crediting or confirmation rules. A successful network transaction does not guarantee that an exchange, merchant or application will immediately display a balance."
+    },
+    {
+      "type": "heading",
+      "text": "Before you trust a transfer"
+    },
+    {
+      "type": "steps",
+      "title": "A practical verification sequence",
+      "items": [
+        "Identify the blockchain network involved and confirm that the receiving wallet or service supports it.",
+        "Check the sender and recipient addresses; compare the destination with the address obtained from the intended recipient through a trusted channel.",
+        "Confirm the asset and amount, including token units and decimals where relevant.",
+        "Review the fee and the action being signed, including any contract interaction or token approval.",
+        "After broadcast, obtain the transaction hash from the wallet or trusted service.",
+        "Open an appropriate blockchain explorer independently and select the correct network.",
+        "Verify that the hash, destination, asset, amount and status match the payment claim.",
+        "Confirm that the receiving wallet or service records the expected asset before treating the payment as complete."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "A screenshot or notification is not blockchain proof",
+      "body": "Verify the actual transaction on the correct network. Do not release goods, mark an invoice paid or deliver a service based only on a sender's screenshot or message."
+    },
+    {
+      "type": "heading",
+      "text": "Understand common transaction mistakes"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Errors that can lead to loss or confusion",
+      "items": [
+        "Wrong network: an asset is sent using a network the recipient does not support or monitor.",
+        "Wrong address: a copied address is incorrect, substituted by malware or belongs to another recipient.",
+        "Wrong asset: a token with a similar name or symbol is transferred instead of the intended asset.",
+        "Wrong amount: token decimals, units or an input error lead to an unexpected quantity.",
+        "Fee confusion: the user misunderstands the network fee or does not leave enough native asset for a required transaction.",
+        "False completion: a pending or failed transaction is treated as settled because a screenshot says successful.",
+        "Unintended approval: the user signs a contract permission that grants more access than expected."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Separate intent, broadcast, inclusion and settlement",
+      "body": "A transaction can be correctly signed but sent to the wrong destination. It can be broadcast but remain pending, be included but not yet satisfy an application's finality policy, or succeed on-chain without the receiving service crediting the user. Analysts distinguish the user's intent, the signed payload, network inclusion, consensus finality and application-level receipt."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Verify what the network recorded",
+      "body": "Understand the requested action, inspect the transaction on the correct network and confirm that the expected asset reached the intended destination. Never treat a payment claim as proof by itself."
+    },
+    {
+      "type": "practical-action",
+      "title": "Practise verifying a transaction without sending funds",
+      "text": "Use a trusted blockchain explorer and a publicly documented example transaction, or review a transaction hash from your own past activity. Identify the network, transaction status, sender, recipient, asset, amount and fee. Compare those details with the wallet's display. Do not connect your wallet, sign a message or send cryptocurrency as part of this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M25-L01-Q01",
+      "prompt": "What does a blockchain transaction generally represent?",
+      "options": [
+        "A change or instruction processed under a blockchain network's rules",
+        "A screenshot sent by the sender",
+        "A bank SMS alert",
+        "A wallet's profile picture"
+      ],
+      "correctOption": 0,
+      "explanation": "A transaction is an instruction processed by the network under its protocol rules, not merely a claim or screenshot."
+    },
+    {
+      "id": "CT-A07-M25-L01-Q02",
+      "prompt": "A buyer shows a successful transfer screenshot, but your wallet shows no receipt. What should you do?",
+      "options": [
+        "Release the goods immediately",
+        "Verify the transaction hash, network, recipient, asset and amount independently",
+        "Trust the buyer's explanation without checking",
+        "Ask for the buyer's wallet password"
+      ],
+      "correctOption": 1,
+      "explanation": "Check the transaction on the correct network and confirm that the expected asset reached your own receiving wallet or merchant account."
+    },
+    {
+      "id": "CT-A07-M25-L01-Q03",
+      "prompt": "What does signing a cryptocurrency transaction mean?",
+      "options": [
+        "You have verified the website's honesty",
+        "You authorise the transaction data presented by the wallet",
+        "The recipient is guaranteed to be trustworthy",
+        "The transfer can always be reversed"
+      ],
+      "correctOption": 1,
+      "explanation": "Signing authorises a specific transaction or requested action. It does not certify the counterparty, website or smart contract as safe."
+    },
+    {
+      "id": "CT-A07-M25-L01-Q04",
+      "prompt": "Which stages should be distinguished when checking a cryptocurrency transfer?",
+      "options": [
+        "Intent, broadcast, network inclusion and finality or application receipt",
+        "Only screenshot creation and delivery",
+        "Only the sender's message and profile",
+        "Wallet colour, logo and token icon"
+      ],
+      "correctOption": 0,
+      "explanation": "A transaction can be intended, broadcast, included and treated as final or credited by an application at different stages."
+    }
+  ]
+},
   "CT-A07-M25-L02": {
     "lessonId": "CT-A07-M25-L02",
     "version": "1.0",
