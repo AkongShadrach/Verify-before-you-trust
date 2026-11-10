@@ -328,7 +328,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
   "CT-A09-M31-L02": {
     "lessonId": "CT-A09-M31-L02",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -390,6 +390,188 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Do not share OTPs, PINs or passwords with anyone who contacts you. Contact the bank yourself using an independently verified channel."
       },
       {
+        "type": "heading",
+        "text": "Recognise the different forms of unauthorised bank activity"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unauthorised bank activity may appear as an instant transfer, scheduled payment, cardless withdrawal, ATM cash withdrawal, unfamiliar bill payment or change to a saved beneficiary. It may happen after credentials are stolen, a device is compromised, a SIM is taken over or a victim is manipulated into approving a transaction. Identify the channel shown in the bank's official record because the information needed to investigate may differ between transfer, card and cash activity."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Examples of activity to report",
+        "items": [
+          "A transfer to a person or business you do not recognise or did not approve.",
+          "An ATM withdrawal made when your card or account was not used by you.",
+          "A new beneficiary, standing instruction or scheduled payment you did not create.",
+          "A debit made after an unexpected password reset or sign-in alert.",
+          "A transaction carried out while your phone or SIM was missing.",
+          "A change to your account profile, transfer limit or contact details that you did not authorise."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Act quickly without relying on the suspicious contact"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use a different, trusted contact route from the one involved in the suspicious activity. Open the bank's official app yourself, use contact details from its verified website or use the number printed on your card. If the banking application is inaccessible or the phone may be compromised, contact the bank from another trusted device or phone. State that you suspect an unauthorised transaction and ask for the correct fraud-reporting process."
+      },
+      {
+        "type": "steps",
+        "title": "What to tell the bank",
+        "items": [
+          "Identify yourself using the bank's normal secure identity-verification process.",
+          "State clearly that you did not authorise the transaction or account change.",
+          "Provide the amount, date, approximate time, transaction reference and recipient details available in the official record.",
+          "Explain when you first noticed the activity and whether your card, phone, SIM or credentials were missing or exposed.",
+          "Identify any related OTPs, password-reset alerts or unfamiliar sign-in notifications without disclosing the codes themselves.",
+          "Ask whether the bank can block the affected card, restrict transfers, suspend digital access or apply another protective control.",
+          "Ask whether the payment can be traced, recalled or referred to the receiving institution, while understanding that success is not guaranteed.",
+          "Request a complaint reference, expected next steps and a safe way to provide supporting documents."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not wait for a second unauthorised transaction",
+        "body": "One unexplained debit can indicate that credentials or payment access are already exposed. Report it promptly and ask the bank how to prevent further activity."
+      },
+      {
+        "type": "heading",
+        "text": "Protect the account and remaining funds"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask the bank which controls are appropriate for the affected account. These may include temporarily blocking a card, disabling a compromised digital channel, restricting transfers, removing a fraudulent beneficiary or resetting access through a verified process. The available controls vary by institution and account type. Do not move money to an account suggested by an unsolicited caller. If you need to change a password or PIN, use the bank's official process from a trusted device and never disclose the new secret to another person."
+      },
+      {
+        "type": "steps",
+        "title": "Secure related access paths",
+        "items": [
+          "Tell the bank if the phone, SIM, card or device used for banking is lost or suspected to be compromised.",
+          "Secure the email account and phone number used for banking alerts and password recovery.",
+          "Contact the mobile operator through a verified channel if the SIM or number may have been taken over.",
+          "Change exposed passwords from a trusted device and review other accounts that reused them.",
+          "Review saved beneficiaries, transfer limits, scheduled payments and linked devices after the bank advises that it is safe.",
+          "Keep enough accessible funds for essential needs through a safe, bank-approved arrangement if the affected account is restricted."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Preserve transaction and communication evidence"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the official transaction record and any debit alert, receipt or statement entry. Record the exact time you noticed the incident, when you contacted the bank and the instructions you received. Save suspicious messages and caller details where lawful and safe. Do not edit screenshots in a way that changes their meaning, and do not post unredacted statements or account information publicly. Never include PINs, passwords, OTPs or full card security details in evidence shared with a support contact."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Useful non-secret evidence",
+        "items": [
+          "Transaction reference, amount, currency, date and time.",
+          "Recipient name or account details as displayed in the official record.",
+          "Transaction channel, such as mobile banking, internet banking, ATM or transfer.",
+          "Debit alerts, relevant statement entries and bank-issued receipts.",
+          "Dates and times of calls, chats or complaints made to the bank.",
+          "Complaint reference and the names or service identifiers provided through official support."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand what the bank may investigate"
+      },
+      {
+        "type": "paragraph",
+        "text": "The bank may review authentication records, transaction channel information, beneficiary details, timestamps, device or session information and communications with other institutions. It may ask questions to determine whether the transaction was authorised, disputed, induced by deception or caused by account compromise. Answer accurately. If you accidentally approved a transaction after being deceived, explain what happened rather than describing it as something you know did not occur. Accurate facts help the institution classify and investigate the case."
+      },
+      {
+        "type": "scenario",
+        "title": "A transfer is made after a suspicious phone call",
+        "setting": "A trader in Port Harcourt receives a call from someone claiming to be a bank security officer.",
+        "situation": "The caller persuades the trader to follow instructions in the banking application. Shortly afterwards, a transfer appears that the trader did not intend to make.",
+        "evidence": [
+          "The transfer is visible in the official banking application.",
+          "The trader was contacted by an unsolicited caller.",
+          "The trader followed instructions but did not intend to send money to the recipient.",
+          "The caller now asks for another OTP to reverse the payment."
+        ],
+        "decision": "How should the trader describe and report the incident?",
+        "consequence": "Sharing another OTP may enable further activity, while an inaccurate report may make it harder to understand how the transfer occurred.",
+        "response": "Do not share another code. Contact the bank through an independently verified channel, explain that the transfer followed a deceptive call and was not intended, provide the transaction details, request immediate protection and keep the complaint reference."
+      },
+      {
+        "type": "heading",
+        "text": "Follow the complaint process and escalate appropriately"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask the bank to explain its complaint stages, any required forms or documents, the expected response period and how to escalate an unresolved case. Keep copies of submissions and the case reference. If the response is delayed or unsatisfactory, use the bank's official escalation process and consult the current consumer complaint guidance of the relevant regulator. Do not rely on outdated deadlines or unofficial social media advice; confirm current requirements through official channels."
+      },
+      {
+        "type": "steps",
+        "title": "Manage the case after the initial report",
+        "items": [
+          "Write down the complaint reference and the date and time the report was received.",
+          "Submit requested records through the bank's verified channel.",
+          "Ask what action has been taken to protect the account and whether restrictions remain active.",
+          "Keep a dated log of calls, messages, visits and responses.",
+          "Follow up using the stated process and retain proof of each submission.",
+          "If the issue remains unresolved, request the bank's formal escalation route and consult the relevant regulator's current guidance."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Report facts, not assumptions",
+        "body": "Describe what you authorised, what you did not authorise, what you were told and what evidence is available. Let the institution investigate the transaction path."
+      },
+      {
+        "type": "heading",
+        "text": "Respond to suspected account takeover"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you cannot sign in, receive unexpected password-reset messages or see changed recovery details, tell the bank that account access itself may be compromised. Do not repeatedly attempt recovery through links sent by callers. Use the official account recovery route and ask the bank whether digital access should be temporarily restricted while the incident is investigated. Secure the linked email and phone number as separate recovery dependencies."
+      },
+      {
+        "type": "scenario",
+        "title": "A customer loses network service and sees a debit",
+        "setting": "A small business owner in Calabar suddenly loses mobile network service and later receives a debit notification from a trusted family member.",
+        "situation": "The owner did not initiate the transaction and cannot receive calls or SMS on the usual number. A message from an unknown number claims the SIM must be reactivated through a supplied link.",
+        "evidence": [
+          "The mobile number unexpectedly stopped receiving service.",
+          "A bank debit was not authorised by the account holder.",
+          "The owner cannot use the normal phone-based recovery channel.",
+          "The reactivation link came from an unverified sender."
+        ],
+        "decision": "What should the owner do first to protect the bank account and mobile number?",
+        "consequence": "If a SIM takeover or account compromise is underway, further account recovery or transactions may be attempted.",
+        "response": "Do not open the link. Contact the bank through a verified alternative channel and report the unauthorised debit and possible phone-number compromise. Contact the mobile operator independently to secure the number, then follow both providers' official recovery procedures."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid secondary recovery fraud"
+      },
+      {
+        "type": "paragraph",
+        "text": "People who have lost money may be targeted by fake investigators, bank insiders, lawyers or recovery agents. Be cautious of anyone who promises a guaranteed refund, requests an upfront fee, asks for an OTP or directs you to move funds. Do not pay to have a complaint registered through an unofficial contact. Continue through the bank's documented complaint and dispute process."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare an unauthorised bank transaction response checklist",
+        "items": [
+          "Identify the bank's official fraud-reporting route and an alternative verified contact method.",
+          "List the transaction details you would preserve without recording any secret credentials.",
+          "Write the first protective controls you would ask the bank about.",
+          "Identify the email address and phone number linked to banking recovery and how you would secure them.",
+          "Prepare a factual incident timeline using a fictional transaction.",
+          "Record how you would store the complaint reference and follow up.",
+          "Write a warning rule for OTP requests, safe-account instructions and upfront recovery fees.",
+          "Explain when you would escalate an unresolved complaint through the bank's formal process."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Time and transaction identifiers matter",
         "body": "Payment investigations rely on transaction references, timestamps, channel details and receiving institution information. Report promptly and keep the case reference for follow-up."
@@ -401,56 +583,56 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Report the unauthorised transfer immediately, refuse OTP requests and follow the bank's documented dispute process."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A09-M31-L02-Q01",
-        "prompt": "Where should you report an unauthorised bank transfer?",
-        "options": [
-          "A number sent by an unknown caller",
-          "The bank's independently verified official channel",
-          "A public comment thread",
-          "A recovery agent's private account"
-        ],
-        "correctOption": 1,
-        "explanation": "Use the bank's verified channels, not contact details supplied by an unsolicited caller."
-      },
-      {
-        "id": "CT-A09-M31-L02-Q02",
-        "prompt": "What should you do if a caller asks for an OTP to reverse a transfer?",
-        "options": [
-          "Share it quickly",
-          "Refuse and contact the bank independently",
-          "Send your PIN instead",
-          "Forward the OTP to a friend"
-        ],
-        "correctOption": 1,
-        "explanation": "An OTP may authorise an account action or transaction."
-      },
-      {
-        "id": "CT-A09-M31-L02-Q03",
-        "prompt": "Can a bank always reverse a completed transfer?",
-        "options": [
-          "Yes, in every case",
-          "No; options depend on payment type, timing and the institutions involved",
-          "Only if a social media post is made",
-          "Yes, after paying a recovery agent"
-        ],
-        "correctOption": 1,
-        "explanation": "A recall or trace may be possible in some circumstances but is not guaranteed."
-      },
-      {
-        "id": "CT-A09-M31-L02-Q04",
-        "prompt": "Why keep the bank's complaint reference?",
-        "options": [
-          "It replaces the transaction",
-          "It helps track the report and follow-up communications",
-          "It is a secret PIN",
-          "It guarantees a refund"
-        ],
-        "correctOption": 1,
-        "explanation": "The reference links subsequent enquiries to the reported incident."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A09-M31-L02-Q01",
+          "prompt": "Where should you report an unauthorised bank transfer?",
+          "options": [
+            "A number sent by an unknown caller",
+            "A public comment thread",
+            "The bank's independently verified official channel",
+            "A recovery agent's private account"
+          ],
+          "correctOption": 2,
+          "explanation": "Use the bank's verified channels, not contact details supplied by an unsolicited caller."
+        },
+        {
+          "id": "CT-A09-M31-L02-Q02",
+          "prompt": "What should you do if a caller asks for an OTP to reverse a transfer?",
+          "options": [
+            "Refuse and contact the bank independently",
+            "Share it quickly",
+            "Send your PIN instead",
+            "Forward the OTP to a friend"
+          ],
+          "correctOption": 0,
+          "explanation": "An OTP may authorise an account action or transaction."
+        },
+        {
+          "id": "CT-A09-M31-L02-Q03",
+          "prompt": "Can a bank always reverse a completed transfer?",
+          "options": [
+            "Yes, in every case",
+            "Only if a social media post is made",
+            "Yes, after paying a recovery agent",
+            "No; options depend on payment type, timing and the institutions involved"
+          ],
+          "correctOption": 3,
+          "explanation": "A recall or trace may be possible in some circumstances but is not guaranteed."
+        },
+        {
+          "id": "CT-A09-M31-L02-Q04",
+          "prompt": "Why keep the bank's complaint reference?",
+          "options": [
+            "It replaces the transaction",
+            "It helps track the report and follow-up communications",
+            "It is a secret PIN",
+            "It guarantees a refund"
+          ],
+          "correctOption": 1,
+          "explanation": "The reference links subsequent enquiries to the reported incident."
+        }
+      ]
   },
   "CT-A09-M31-L03": {
     "lessonId": "CT-A09-M31-L03",
