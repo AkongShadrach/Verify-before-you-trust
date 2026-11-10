@@ -317,5 +317,164 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "A separate, previously verified communication route helps confirm the person's identity without relying on the potentially compromised channel."
       }
     ]
+  },
+  {
+    lessonId: "CT-A01-M01-L03",
+    version: "1.0",
+    estimatedMinutes: 13,
+    contentStatus: "draft",
+    blocks: [
+      {
+        type: "lead",
+        text: "Before deciding whether to trust a message or act on a request, identify exactly what is being claimed. Many misleading messages combine a plausible fact with an unproven conclusion or a risky instruction. Separating those parts helps you investigate the right question instead of accepting the sender's entire story."
+      },
+      {
+        type: "heading",
+        text: "A message can contain several different claims"
+      },
+      {
+        type: "paragraph",
+        text: "Consider a message that says: 'Your bank account has been flagged, your funds will be frozen tonight, and you must use this link to restore access.' This contains multiple claims: that the account was flagged, that a freeze is scheduled, and that the supplied link is an authorised recovery route. Even if one detail is true, the other claims do not automatically become true. Treat each important statement as something that needs its own support."
+      },
+      {
+        type: "bullet-list",
+        title: "Separate the parts of a message",
+        items: [
+          "Fact claim: something the sender says has happened, such as a payment being made or an account being restricted.",
+          "Identity claim: who the sender says they are, such as a bank employee, recruiter or supplier.",
+          "Authority claim: what the sender says they are permitted to do or request.",
+          "Prediction or threat: what the sender says will happen if you do not act.",
+          "Instruction: what the sender wants you to do, such as click, pay, approve, install or disclose information."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Turn vague statements into checkable questions"
+      },
+      {
+        type: "paragraph",
+        text: "A vague statement such as 'your account is at risk' does not tell you what happened, which account is involved, when the event occurred or what evidence exists. Rewrite it as a precise question: 'Has my bank recorded a security restriction on my account today?' A specific question points towards a source that can answer it. It also makes it harder for an alarming message to push you into following an unrelated instruction."
+      },
+      {
+        type: "steps",
+        title: "A practical claim-identification method",
+        items: [
+          "Pause before following any instruction, especially one involving money, credentials, identity documents or account access.",
+          "Underline the exact statements that matter. Do not treat the entire message as one claim.",
+          "Separate factual statements from identity, authority, prediction and instruction claims.",
+          "Rewrite each important statement as a neutral question that could be answered with evidence.",
+          "Identify which source is responsible for confirming each question, then investigate before deciding what to do."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Do not let an instruction answer its own claim"
+      },
+      {
+        type: "paragraph",
+        text: "A message that says 'your account is blocked, so sign in here' is not proof that the account is blocked, and the supplied link is not proof of an authorised route. The sender is making a claim and offering a solution at the same time. Verify the underlying issue independently before considering any action. Use an official app, a known website address or contact details you already trust rather than relying on the message's own link or phone number."
+      },
+      {
+        type: "heading",
+        text: "Check what is missing"
+      },
+      {
+        type: "paragraph",
+        text: "Important gaps can include an unclear account or transaction reference, an unexplained change of payment details, a missing date, a vague organisation name, no verifiable contact route or a request that does not match the normal process. Missing information does not automatically prove fraud, but it means you do not yet have enough information to accept the claim. Ask for clarification through a trusted channel without sharing secrets or using contact details supplied only in the suspicious message."
+      },
+      {
+        type: "scenario",
+        title: "The urgent scholarship message",
+        setting: "A student in Ugep receives a WhatsApp message carrying a familiar education programme logo.",
+        situation: "The message claims that the student's scholarship application has been approved, that a ₦12,000 processing fee must be paid before midnight, and that payment should be made to a personal bank account. It also says the offer will be cancelled if the student contacts the programme office.",
+        evidence: [
+          "The message contains three separate claims: approval, a required fee and a deadline.",
+          "The sender has not provided a verifiable application reference or official notice.",
+          "The payment instruction points to an individual account rather than a confirmed programme payment channel.",
+          "The warning against contacting the programme office discourages independent checking."
+        ],
+        decision: "What should the student verify first, and should the payment instruction be treated as proof of approval?",
+        consequence: "If the student accepts the claims as one package, the student may pay a fraudster without ever having received a genuine scholarship offer.",
+        response: "Separate the approval claim from the fee, deadline and payment instructions. Check the application status with the programme using independently obtained official contact details. Do not pay or submit sensitive information until the programme confirms the offer and its legitimate process."
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "A demand is not evidence",
+        body: "A sender cannot prove that an account is blocked by telling you to click a link, or prove that a scholarship is approved by demanding a fee. Verify the underlying claim independently before following the proposed instruction."
+      },
+      {
+        type: "professional-insight",
+        title: "Claim decomposition improves incident triage",
+        body: "Analysts break an alert or report into discrete, testable assertions: what happened, which asset or identity is involved, when it happened, what evidence supports it and what action is being requested. This prevents an unverified assumption from becoming the basis for a response or escalation."
+      },
+      {
+        type: "practical-action",
+        title: "Break down a real-world message",
+        items: [
+          "Choose a message that asks you to pay, sign in, approve access or share information. Do not click its links or follow its instructions.",
+          "List each factual, identity, authority, prediction and instruction claim separately.",
+          "Rewrite the important claims as neutral questions.",
+          "Identify an independent source for each question and record what remains unconfirmed.",
+          "Make no high-impact decision while a critical claim remains unsupported."
+        ]
+      },
+      {
+        type: "callout",
+        tone: "takeaway",
+        title: "Know exactly what you are being asked to believe",
+        body: "Separate the story from the instruction. Turn each important claim into a clear question, verify it with the right source and do not allow urgency or a proposed solution to stand in for proof."
+      }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A01-M01-L03-Q01",
+        prompt: "A message says your bank account is restricted and instructs you to sign in through its link. What is the best way to assess it?",
+        options: [
+          "Treat the restriction and link as one confirmed fact",
+          "Separate the restriction claim from the instruction and check the account through an official route",
+          "Click the link to see whether the warning is genuine",
+          "Assume the message is genuine if it includes your name"
+        ],
+        correctOption: 1,
+        explanation: "The underlying account claim and the proposed sign-in route are separate claims. Verify the account status independently and do not rely on the message's link."
+      },
+      {
+        id: "CT-A01-M01-L03-Q02",
+        prompt: "Why should a long message containing several claims be broken into separate statements?",
+        options: [
+          "So that one true detail cannot make unrelated claims seem proven",
+          "So you can ignore every part of the message",
+          "Because every long message is fraudulent",
+          "So you can follow the sender's instructions faster"
+        ],
+        correctOption: 0,
+        explanation: "Each important statement needs evidence appropriate to that statement. One accurate detail does not validate the whole message."
+      },
+      {
+        id: "CT-A01-M01-L03-Q03",
+        prompt: "A scholarship message says an offer is approved but demands a fee and discourages contacting the programme office. What should the recipient do?",
+        options: [
+          "Pay quickly because the deadline is close",
+          "Ask the sender to confirm using the same WhatsApp account",
+          "Verify the application and payment process through independently obtained official programme contacts",
+          "Share their identity documents to prove eligibility"
+        ],
+        correctOption: 2,
+        explanation: "The approval, fee, deadline and payment destination are separate claims. The programme's independently verified channel should confirm the offer and legitimate process."
+      },
+      {
+        id: "CT-A01-M01-L03-Q04",
+        prompt: "Which is the most useful way to rewrite the vague claim 'your account is at risk'?",
+        options: [
+          "The sender must be an expert",
+          "Has my bank recorded a security restriction on my account today?",
+          "I should immediately use the link provided",
+          "My account will certainly be closed"
+        ],
+        correctOption: 1,
+        explanation: "A neutral, specific question can be checked with the organisation responsible for the account and avoids accepting the sender's interpretation."
+      }
+    ]
   }
 };
