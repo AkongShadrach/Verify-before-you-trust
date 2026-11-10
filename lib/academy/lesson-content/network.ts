@@ -230,7 +230,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Map and review one network you use",
-        "text": "Choose a home, school or workplace network you are authorised to review. Identify its router or access point, administrator contact, connected device groups, guest access method and update process. Note one improvement you can safely make or ask the network owner to implement. Do not attempt to access devices or settings without permission."
+        "items": ["Choose a home, school or workplace network you are authorised to review. Identify its router or access point, administrator contact, connected device groups, guest access method and update process. Note one improvement you can safely make or ask the network owner to implement. Do not attempt to access devices or settings without permission."]
       }
     ],
     "knowledgeCheck": [
@@ -492,7 +492,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Review your public Wi-Fi settings",
-        "text": "On a device you own, review saved Wi-Fi networks and automatic-connection settings. Remove networks you no longer trust, turn off unnecessary sharing and identify a safer alternative for banking or sensitive work when you are away from home."
+        "items": ["On a device you own, review saved Wi-Fi networks and automatic-connection settings. Remove networks you no longer trust, turn off unnecessary sharing and identify a safer alternative for banking or sensitive work when you are away from home."]
       }
     ],
     "knowledgeCheck": [
@@ -737,7 +737,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Review a network you are authorised to use",
-      "text": "Choose a home, school or workplace network you are permitted to review. Ask its owner or administrator how legitimate access points are identified, whether guest devices are isolated, who manages router updates and where suspicious network activity should be reported. Record one improvement for the responsible administrator. Do not scan, intercept or access devices or settings without explicit authorisation."
+      "items": ["Choose a home, school or workplace network you are permitted to review. Ask its owner or administrator how legitimate access points are identified, whether guest devices are isolated, who manages router updates and where suspicious network activity should be reported. Record one improvement for the responsible administrator. Do not scan, intercept or access devices or settings without explicit authorisation."]
     }
   ],
   "knowledgeCheck": [
@@ -989,7 +989,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Inspect the security of a familiar service",
-      "text": "On a device you own or are authorised to use, open a familiar official website or service. Review the browser's connection information, confirm the domain independently and identify what HTTPS can establish—and what it cannot establish—about the organisation. Do not bypass warnings, install certificates or change security settings for this exercise."
+      "items": ["On a device you own or are authorised to use, open a familiar official website or service. Review the browser's connection information, confirm the domain independently and identify what HTTPS can establish—and what it cannot establish—about the organisation. Do not bypass warnings, install certificates or change security settings for this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -1217,7 +1217,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Review sharing settings on one device",
-      "text": "On a device you own or are authorised to manage, review its network profile, firewall status, discovery and file-sharing settings. Check whether any shared folder is necessary and who can access it. Disable unnecessary sharing or ask the administrator to make the change. Do not inspect other users' devices or change systems without permission."
+      "items": ["On a device you own or are authorised to manage, review its network profile, firewall status, discovery and file-sharing settings. Check whether any shared folder is necessary and who can access it. Disable unnecessary sharing or ask the administrator to make the change. Do not inspect other users' devices or change systems without permission."]
     }
   ],
   "knowledgeCheck": [
@@ -1465,7 +1465,7 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Create your personal or workplace network checklist",
-      "text": "Write a short checklist for one network you own or are authorised to use. Include who manages it, how router and device updates are handled, how guest access is separated, which sharing features are necessary, how unfamiliar devices are confirmed and where suspicious activity should be reported. Ask the responsible administrator to review any technical changes. Do not access or reconfigure systems without permission."
+      "items": ["Write a short checklist for one network you own or are authorised to use. Include who manages it, how router and device updates are handled, how guest access is separated, which sharing features are necessary, how unfamiliar devices are confirmed and where suspicious activity should be reported. Ask the responsible administrator to review any technical changes. Do not access or reconfigure systems without permission."]
     }
   ],
   "knowledgeCheck": [
