@@ -656,145 +656,206 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M24-L04": {
-    "lessonId": "CT-A07-M24-L04",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Secure recovery-phrase storage protects against both digital theft and physical loss. The right method depends on the value at risk, the environment, the number of people who need legitimate recovery access and the consequences of losing the backup. The goal is to keep the phrase confidential while ensuring it can still be recovered when needed."
-      },
-      {
-        "type": "heading",
-        "text": "Choose storage based on realistic risks"
-      },
-      {
-        "type": "paragraph",
-        "text": "A written offline backup can avoid exposure to cloud accounts and malware, but it can be photographed, stolen, damaged or destroyed. A durable metal backup may withstand some environmental damage, but it still needs physical access control. No storage material is automatically secure; consider who can reach it and how you will recover it."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Storage risks to consider",
-        "items": [
-          "Cloud notes and email may be exposed if the account is compromised.",
-          "Screenshots and phone galleries can sync to other devices or services.",
-          "Paper can be lost, damaged by water or fire, or seen by visitors.",
-          "Physical storage can be stolen or accessed by someone with the key or combination.",
-          "Splitting a phrase incorrectly can make recovery impossible or create dangerous false confidence.",
-          "A backup known to nobody else may become inaccessible if the owner dies or becomes incapacitated."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A phrase stored in a phone gallery",
-        "setting": "A small business owner in Abuja stores wallet recovery words in a screenshot for convenience.",
-        "situation": "The phone gallery synchronises with a cloud account also used on a shared family computer. The owner later receives an unfamiliar login alert.",
-        "evidence": [
-          "The recovery phrase exists as an image.",
-          "The gallery may synchronise beyond the phone.",
-          "The cloud account is used on a shared device.",
-          "An unfamiliar login alert may indicate account exposure."
-        ],
-        "decision": "Is deleting the screenshot from the phone enough?",
-        "consequence": "A synced copy or backup may remain accessible, and the account itself may be compromised.",
-        "response": "Treat the phrase as exposed if unauthorised access is plausible. From a trusted device, assess the wallet and move assets to a newly secured wallet if appropriate, following careful transaction verification. Secure the cloud account and remove exposed copies where possible, but do not assume deletion reverses disclosure."
-      },
-      {
-        "type": "heading",
-        "text": "Build a recoverable offline backup"
-      },
-      {
-        "type": "steps",
-        "title": "Storage planning checklist",
-        "items": [
-          "Select a wallet and understand its exact recovery format and any optional passphrase feature.",
-          "Create the backup in a private environment, away from cameras, screen sharing and untrusted devices.",
-          "Use a durable offline medium suitable for the physical risks in your location.",
-          "Store the backup in a controlled location protected from casual access, theft and environmental damage.",
-          "Avoid making unnecessary copies; account for every copy and who can access it.",
-          "Consider a documented inheritance or emergency-access arrangement without exposing the phrase to unnecessary people.",
-          "Test the recovery procedure with a low-risk wallet or approved process before relying on the backup for significant value.",
-          "Review storage condition and access arrangements periodically."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Understand advanced backup methods carefully"
-      },
-      {
-        "type": "paragraph",
-        "text": "Some wallet ecosystems support multisignature arrangements or standardised secret-sharing schemes. These can reduce dependence on one secret or one person, but they introduce setup, coordination and recovery complexity. Do not improvise by dividing words into arbitrary pieces or using an unfamiliar online splitter. Use only well-documented, compatible mechanisms that you understand and can recover."
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Do not upload recovery words to test a backup",
-        "body": "Never use an unknown website, online form or public recovery checker to validate a phrase. Test recovery only through the genuine wallet software and a controlled, low-risk process."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Storage is a lifecycle, not a one-time decision",
-        "body": "A robust key-management plan documents creation, access, backup, rotation or migration where supported, incident response and recovery testing. Physical security and operational availability matter as much as secrecy."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Protect confidentiality and recoverability together",
-        "body": "Choose a durable, controlled offline backup, minimise copies and test the recovery plan safely."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M24-L04-Q01",
-        "prompt": "What is a major risk of storing a recovery phrase as a phone screenshot?",
-        "options": [
-          "It may sync to cloud services or be exposed through the device",
-          "It automatically expires after a day",
-          "It changes the blockchain address",
-          "It prevents wallet restoration"
-        ],
-        "correctOption": 0,
-        "explanation": "Screenshots can be copied, synced and exposed through compromised accounts or devices."
-      },
-      {
-        "id": "CT-A07-M24-L04-Q02",
-        "prompt": "What should a secure backup plan balance?",
-        "options": [
-          "Confidentiality and recoverability",
-          "Public sharing and convenience only",
-          "Maximum number of screenshots",
-          "Storage without any access plan"
-        ],
-        "correctOption": 0,
-        "explanation": "A backup must stay secret while remaining accessible to its legitimate owner when needed."
-      },
-      {
-        "id": "CT-A07-M24-L04-Q03",
-        "prompt": "How should you test recovery?",
-        "options": [
-          "Paste the phrase into an unknown online checker",
-          "Use genuine wallet software in a controlled, low-risk process",
-          "Send the phrase to a moderator",
-          "Upload it to a public cloud document"
-        ],
-        "correctOption": 1,
-        "explanation": "Test only through the authentic wallet recovery process and avoid exposing the phrase to third parties."
-      },
-      {
-        "id": "CT-A07-M24-L04-Q04",
-        "prompt": "Why is arbitrary splitting of recovery words risky?",
-        "options": [
-          "It can make the phrase impossible to restore and create false confidence",
-          "It makes the phrase public",
-          "It guarantees better encryption",
-          "It removes the need for a backup"
-        ],
-        "correctOption": 0,
-        "explanation": "Improvised splitting can cause loss or exposure; use only understood, documented schemes."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M24-L04",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Secure recovery-phrase storage protects against both digital theft and physical loss. The right method depends on the assets at risk, the environment, the people who may need legitimate recovery access and the consequences of losing the backup. The goal is to keep the phrase confidential while ensuring that you—or an authorised successor under a carefully planned arrangement—can recover it when needed."
+    },
+    {
+      "type": "heading",
+      "text": "Start with a realistic threat assessment"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before choosing a storage method, consider who might try to access the phrase, where it could be exposed and what could destroy or make it inaccessible. Think about theft, unauthorised visitors, fire, flooding, humidity, device compromise, cloud-account compromise and accidental disposal. Also consider whether you may need access during travel, illness or an emergency."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Storage risks to consider",
+      "items": [
+        "Cloud notes and email may be exposed if the account is compromised or shared across devices.",
+        "Screenshots and phone galleries can synchronise to other devices and services without the owner noticing.",
+        "Paper can be lost, damaged by water or fire, fade or be seen by visitors.",
+        "Physical storage can be stolen or accessed by someone who has a key, code or other access authority.",
+        "Unnecessary duplicate backups create more places that must be protected.",
+        "A backup known to nobody else may become inaccessible if the owner dies or becomes incapacitated.",
+        "Poorly planned splitting or encryption can make recovery impossible if instructions or required components are lost."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Compare common storage approaches"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Offline and digital options",
+      "items": [
+        "Paper backup: simple and offline, but vulnerable to water, fire, fading, theft and unauthorised viewing.",
+        "Durable physical backup: materials such as metal may withstand some environmental damage, but still require secure storage and controlled access.",
+        "Encrypted digital storage: can protect data when configured correctly, but introduces risks from weak passwords, malware, compromised devices, lost encryption keys and cloud synchronisation.",
+        "Password managers: some can store sensitive notes securely, but their suitability depends on the provider, account protection, device security and the user's threat model. A normal note or photo gallery is not equivalent.",
+        "Multiple backups: can improve resilience against loss, but every copy increases exposure and must be tracked and secured."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No material or product is automatically secure. A metal plate in an unlocked drawer can be less secure than a carefully controlled paper backup. A well-known storage product does not remove the need to verify its design, understand its limitations and protect the location where it is kept."
+    },
+    {
+      "type": "scenario",
+      "title": "A phrase stored in a phone gallery",
+      "setting": "A small business owner in Abuja stores wallet recovery words in a screenshot for convenience.",
+      "situation": "The phone gallery synchronises with a cloud account also used on a shared family computer. The owner later receives an unfamiliar login alert and realises the screenshot may have been backed up.",
+      "evidence": [
+        "The recovery phrase exists as an image on the phone.",
+        "The gallery may synchronise copies beyond the phone.",
+        "The cloud account is used on a shared device and may have other active sessions.",
+        "An unfamiliar login alert may indicate that the cloud account has been accessed by someone else."
+      ],
+      "decision": "Is deleting the screenshot from the phone enough to make the phrase safe again?",
+      "consequence": "A synced copy or backup may remain accessible, and the account itself may be compromised. Deleting one image does not reverse disclosure if another person has already copied it.",
+      "response": "Treat the phrase as exposed if unauthorised access is plausible. From a trusted device, follow the wallet's official guidance to secure assets in a newly generated wallet where appropriate. Secure the cloud account, review active sessions and remove exposed copies where possible, but do not assume deletion makes a disclosed phrase secret again."
+    },
+    {
+      "type": "heading",
+      "text": "Build a recoverable offline backup"
+    },
+    {
+      "type": "steps",
+      "title": "Storage planning checklist",
+      "items": [
+        "Understand the wallet's exact recovery format and any optional passphrase feature before making a backup.",
+        "Create or record the backup in a private environment, away from cameras, screen sharing and untrusted devices.",
+        "Choose a durable offline medium suitable for the physical risks in your location.",
+        "Store it in a controlled location protected from casual access, theft and environmental damage.",
+        "Avoid unnecessary copies; know where every authorised copy is and who can access it.",
+        "Use discreet labelling that does not advertise the presence of wallet recovery material.",
+        "Consider a documented inheritance or emergency-access arrangement that does not expose the phrase to unnecessary people.",
+        "Review the backup's physical condition and access arrangements periodically."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Protect access to the storage location"
+    },
+    {
+      "type": "paragraph",
+      "text": "Physical security matters even when the phrase is offline. Consider the people who can enter the room, open the cabinet or access the safe. Do not leave the backup visible during visitors' presence, routine cleaning, repairs or travel. If you use a safe or lockbox, understand who controls its keys or combination and how you would regain access if the mechanism fails."
+    },
+    {
+      "type": "paragraph",
+      "text": "For a household or small organisation, separate responsibilities carefully. A person who helps maintain a safe should not automatically receive access to the phrase itself. Where continuity is important, document a controlled process for authorised recovery and ensure the instructions do not accidentally reveal the secret to everyone who handles the document."
+    },
+    {
+      "type": "heading",
+      "text": "Understand advanced backup methods carefully"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some wallet ecosystems support multisignature arrangements or standardised secret-sharing schemes. Multisignature designs can require approvals from more than one key, while secret-sharing schemes can divide recovery authority into defined parts. These approaches can reduce dependence on one secret or one person, but they introduce setup, coordination and recovery complexity. They are not interchangeable and are not supported by every wallet."
+    },
+    {
+      "type": "paragraph",
+      "text": "Do not improvise by dividing words into arbitrary groups, changing their order or using an unfamiliar online splitter. Such methods may make restoration impossible, create hidden single points of failure or expose enough information for an attacker. Use only well-documented, compatible mechanisms that you understand and can recover, and seek qualified guidance for substantial holdings."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not upload recovery words to test a backup",
+      "body": "Never use an unknown website, online form, public recovery checker or messaging contact to validate a phrase. Test recovery only through the genuine wallet software and a controlled, low-risk process."
+    },
+    {
+      "type": "heading",
+      "text": "Test your recovery plan safely"
+    },
+    {
+      "type": "paragraph",
+      "text": "A backup is useful only if it can be restored when required. Read the wallet's official recovery instructions and understand which wallet version, network, account type and optional passphrase settings are relevant. A restored wallet may initially show a different account or no balance if the wrong network or derivation settings are selected; do not respond by entering the phrase into random tools."
+    },
+    {
+      "type": "steps",
+      "title": "A safer recovery-readiness review",
+      "items": [
+        "Locate the official recovery instructions through an independently verified wallet source.",
+        "Confirm that you know the wallet type and any additional recovery settings you deliberately configured.",
+        "Check that the backup is legible, complete and protected without exposing its contents to another person.",
+        "Where appropriate, practise with a separate low-value test wallet or an official recovery procedure before relying on the backup for significant assets.",
+        "Never conduct a recovery test on a public computer, shared device or website supplied by an unsolicited message.",
+        "Record non-secret instructions for authorised recovery, and store those instructions separately from the secret where practical."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Storage is a lifecycle, not a one-time decision",
+      "body": "A robust key-management plan documents generation, access control, backup, physical protection, recovery testing, authorised continuity and response to suspected exposure. Confidentiality, durability and operational availability must be considered together. A backup that is exposed—or a backup that cannot be found or restored—does not provide reliable protection."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Protect confidentiality and recoverability together",
+      "body": "Choose a durable, controlled backup method, minimise copies and maintain a recovery plan you understand. Never trade secrecy for convenience by storing recovery words in ordinary screenshots, chats or cloud notes."
+    },
+    {
+      "type": "practical-action",
+      "title": "Audit your recovery storage without revealing the phrase",
+      "text": "Review where your wallet recovery backup is kept, who can physically access it and what could damage or destroy it. Check whether any copy exists in screenshots, cloud notes, email or chat. Read the wallet's official recovery guidance and write down a non-secret plan for how you would locate and restore the backup. Do not photograph, copy, type or share the recovery phrase during this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M24-L04-Q01",
+      "prompt": "What is a major risk of storing a recovery phrase as a phone screenshot?",
+      "options": [
+        "It may synchronise to cloud services or be exposed through the device",
+        "It automatically expires after a day",
+        "It changes the blockchain address",
+        "It prevents every future wallet restoration"
+      ],
+      "correctOption": 0,
+      "explanation": "Screenshots can be copied or synchronised to other devices and accounts, increasing exposure if any of those systems are compromised."
+    },
+    {
+      "id": "CT-A07-M24-L04-Q02",
+      "prompt": "What should a secure recovery backup plan balance?",
+      "options": [
+        "Confidentiality and recoverability",
+        "Public sharing and convenience only",
+        "The largest possible number of duplicate copies",
+        "Storage with no plan for legitimate access"
+      ],
+      "correctOption": 0,
+      "explanation": "The backup must remain secret from unauthorised people while remaining available to its legitimate owner when recovery is needed."
+    },
+    {
+      "id": "CT-A07-M24-L04-Q03",
+      "prompt": "How should a user assess whether a wallet recovery plan works?",
+      "options": [
+        "Paste the phrase into an unknown online checker",
+        "Use genuine wallet software in a controlled, low-risk process",
+        "Send the phrase to a moderator for confirmation",
+        "Upload the phrase to a public cloud document"
+      ],
+      "correctOption": 1,
+      "explanation": "A controlled process using authentic wallet software avoids disclosing recovery material to unknown third parties or untrusted websites."
+    },
+    {
+      "id": "CT-A07-M24-L04-Q04",
+      "prompt": "Why can arbitrary splitting of recovery words be dangerous?",
+      "options": [
+        "It can make restoration impossible and create false confidence",
+        "It automatically encrypts every part",
+        "It guarantees that no person can recover the wallet",
+        "It removes the need to protect each stored part"
+      ],
+      "correctOption": 0,
+      "explanation": "Improvised splitting is not a standard recovery method and can lose essential ordering or information. Use only documented, compatible schemes that you understand."
+    }
+  ]
+},
   "CT-A07-M24-L05": {
     "lessonId": "CT-A07-M24-L05",
     "version": "1.0",
