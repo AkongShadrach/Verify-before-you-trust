@@ -197,7 +197,7 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Practise checking a familiar website",
-      "text": "Choose a familiar public website or service that you are authorised to visit. Read its complete domain, identify how you reached it and review the information and permissions it requests. Compare the address with an independently obtained official source. Do not submit personal details, download files or change security settings for this exercise."
+      "items": ["Choose a familiar public website or service that you are authorised to visit. Read its complete domain, identify how you reached it and review the information and permissions it requests. Compare the address with an independently obtained official source. Do not submit personal details, download files or change security settings for this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -429,7 +429,7 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Inspect connection information without submitting data",
-      "text": "Visit a familiar public website that you are authorised to access. Open your browser's site-information panel and locate its connection or certificate information. Note the exact domain and whether the browser reports a secure connection. Then compare the domain with an independently obtained official source. Do not bypass warnings, install certificates or enter personal information for this exercise."
+      "items": ["Visit a familiar public website that you are authorised to access. Open your browser's site-information panel and locate its connection or certificate information. Note the exact domain and whether the browser reports a secure connection. Then compare the domain with an independently obtained official source. Do not bypass warnings, install certificates or enter personal information for this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -664,7 +664,7 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Compare a website address with an official source",
-      "text": "Choose a familiar public service that you are authorised to visit. Read its complete hostname and identify its registered domain. Then obtain the organisation's official web address from a separate trusted source and compare the two. Do not sign in, submit personal information, pay money or download files during this exercise."
+      "items": ["Choose a familiar public service that you are authorised to visit. Read its complete hostname and identify its registered domain. Then obtain the organisation's official web address from a separate trusted source and compare the two. Do not sign in, submit personal information, pay money or download files during this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -903,7 +903,7 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Review your browser's security and site permissions",
-      "text": "On your own device, open the browser's settings and locate its security or privacy protections and site-permission controls. Review which websites have permission to send notifications or access location, camera and microphone. Revoke permissions you no longer need. Do not visit suspicious websites, bypass warnings or install anything for this exercise."
+      "items": ["On your own device, open the browser's settings and locate its security or privacy protections and site-permission controls. Review which websites have permission to send notifications or access location, camera and microphone. Revoke permissions you no longer need. Do not visit suspicious websites, bypass warnings or install anything for this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -1114,7 +1114,7 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Review a link without exposing private information",
-      "text": "Choose a public, non-personal link from a trusted organisation or an example supplied in a security-awareness exercise. Inspect the visible destination and, where your browser provides it, preview the link before opening it. If you use an approved link-expansion tool, never submit a password-reset, invitation or personalised access URL. Record what makes the destination trustworthy or uncertain; do not enter credentials or download files."
+      "items": ["Choose a public, non-personal link from a trusted organisation or an example supplied in a security-awareness exercise. Inspect the visible destination and, where your browser provides it, preview the link before opening it. If you use an approved link-expansion tool, never submit a password-reset, invitation or personalised access URL. Record what makes the destination trustworthy or uncertain; do not enter credentials or download files."]
     }
   ],
   "knowledgeCheck": [
@@ -1337,7 +1337,7 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Create your personal safe-browsing checklist",
-      "text": "Write down the official routes you use for your bank, primary email, government services and other important accounts. Confirm each address independently and save trusted bookmarks on your own device. Review browser updates and site permissions, then practise the five-step STOP, CHECK, VERIFY, DECIDE, REPORT routine using a harmless example. Do not open suspicious links or submit personal information during the exercise."
+      "items": ["Write down the official routes you use for your bank, primary email, government services and other important accounts. Confirm each address independently and save trusted bookmarks on your own device. Review browser updates and site permissions, then practise the five-step STOP, CHECK, VERIFY, DECIDE, REPORT routine using a harmless example. Do not open suspicious links or submit personal information during the exercise."]
     }
   ],
   "knowledgeCheck": [
