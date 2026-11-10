@@ -1567,156 +1567,185 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M19-L04": {
+  "CT-A06-M19-L04":   {
     "lessonId": "CT-A06-M19-L04",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Fake and malicious applications often imitate trusted services. They may copy names, icons, colours, screenshots or support language to persuade users to install them or enter sensitive information."
+        "text": "Fake and malicious applications imitate trusted services to persuade people to install them, disclose credentials or grant access to private information. They may copy logos, colours, screenshots, names and support language. A convincing appearance is not proof of a genuine publisher or safe software."
       },
       {
         "type": "heading",
-        "text": "How imitation applications deceive users"
+        "text": "Understand how fake applications deceive"
       },
       {
         "type": "bullet-list",
-        "title": "Common techniques include",
+        "title": "Common imitation and deception methods",
         "items": [
-          "Lookalike names that differ by one character or word.",
-          "Copied logos and screenshots from genuine applications.",
-          "Fake customer-support or bank applications promoted through messages.",
-          "Counterfeit wallet applications that ask for recovery phrases or private information.",
-          "Apps that request excessive permissions or redirect users to unrelated websites.",
-          "Fake update prompts that encourage users to install a separate package."
+          "Lookalike names that differ by a character, punctuation mark or extra word.",
+          "Copied logos, screenshots, ratings or descriptions from a genuine application.",
+          "Fake banking, delivery, investment, government or customer-support apps promoted through messages and advertisements.",
+          "Counterfeit cryptocurrency wallets that request recovery phrases, private keys or wallet connection approvals.",
+          "Apps that request permissions unrelated to their stated purpose or redirect users to unrelated websites.",
+          "Fake update notices that send users to a separate download rather than the app's normal update channel.",
+          "Imitation apps that use a genuine organisation's name while being published by an unrelated developer."
         ]
       },
       {
         "type": "paragraph",
-        "text": "An application may also be genuine but unsafe for a particular purpose, poorly maintained or published by an organisation you cannot verify. The objective is not to assume every unfamiliar app is malicious; it is to establish enough evidence before trusting it with sensitive access."
+        "text": "Not every unfamiliar application is malicious, and a genuine app can still have poor privacy practices or weak security. Assess the evidence: publisher identity, distribution source, permissions, privacy information, update history and whether the service provider independently confirms the listing."
       },
       {
         "type": "heading",
-        "text": "Verify the publisher independently"
-      },
-      {
-        "type": "paragraph",
-        "text": "Do not rely only on the app's own About page, logo or contact details. Visit the service provider's official website by typing a known address or using a trusted bookmark. Check whether the provider links to the same store listing. Compare the publisher identity, application name and support information. Be cautious if the app asks you to move a conversation to an unrelated messaging account."
-      },
-      {
-        "type": "scenario",
-        "title": "A fake bank app appears in a search result",
-        "setting": "A customer searches for a mobile banking application and sees two listings with similar names and logos.",
-        "situation": "One listing has a slightly different publisher name and asks the customer to enter card details before showing any account information.",
-        "evidence": [
-          "The publisher name differs from the bank's verified identity.",
-          "The listing does not appear on the bank's official website.",
-          "The app requests sensitive information unusually early.",
-          "The support link leads to a personal messaging account."
-        ],
-        "decision": "Which listing should the customer install?",
-        "consequence": "Installing an imitation app may expose credentials, card information or one-time codes to an attacker.",
-        "response": "Do not install the suspicious listing. Open the bank's official website independently and follow its app-store link. If the customer has already entered information, contact the bank through a trusted channel and secure the affected account."
-      },
-      {
-        "type": "heading",
-        "text": "Warning signs to recognise"
-      },
-      {
-        "type": "bullet-list",
-        "title": "Pause when you notice",
-        "items": [
-          "A publisher name that does not match the service provider.",
-          "Requests for passwords, card PINs or one-time codes outside the expected secure sign-in flow.",
-          "A wallet app requesting a recovery phrase for routine support or verification.",
-          "Promises of guaranteed rewards, urgent account restoration or exclusive access.",
-          "Poorly explained permissions or unusual redirections.",
-          "Support contacts that cannot be verified independently."
-        ]
+        "text": "Verify the publisher and listing independently"
       },
       {
         "type": "steps",
-        "title": "What to do when an app looks suspicious",
+        "title": "A verification process before installation",
         "items": [
-          "Do not install it or enter sensitive information.",
-          "Compare the listing with the provider's official website and trusted store page.",
-          "Report the listing through the store's reporting process when appropriate.",
-          "If already installed, stop using it and review the permissions and account exposure.",
-          "Secure affected accounts from a trusted device if credentials or recovery details were entered.",
-          "Preserve relevant messages and screenshots if fraud occurred."
+          "Start from the service provider's official website by typing a known address yourself or using a trusted bookmark.",
+          "Find the app link published on that official website and follow it to the relevant app store.",
+          "Compare the exact app name, developer or publisher identity and product details. Similar names are not enough.",
+          "Review the publisher's other apps, support information, privacy disclosures and update history. Treat these as evidence to assess, not guarantees.",
+          "Check whether requested permissions make sense for the app's features and whether the app asks for sensitive information unusually early.",
+          "Be cautious of reviews or ratings that appear repetitive, generic or unusually promotional; ratings alone do not establish authenticity.",
+          "If the provider does not confirm the listing, do not install it. Contact the provider using contact details obtained independently."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Store verification features, developer labels and review processes vary. An app appearing in an official store is not a guarantee that it is harmless. Conversely, a legitimate organisation may distribute an app through a managed workplace or other controlled channel. Verify the specific distribution route with the organisation rather than assuming every alternative route is fraudulent."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise dangerous requests"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Stop and investigate if an app",
+        "items": [
+          "Requests your banking PIN, password or one-time code through an unexpected form or chat.",
+          "Asks for a cryptocurrency recovery phrase or private key for routine support, verification or an airdrop.",
+          "Claims that you must install a separate app to receive a refund, unlock a grant or restore an account.",
+          "Pressures you to disable device protections or grant accessibility, notification or device-administrator access without a clear need.",
+          "Uses support contacts, payment details or website addresses that cannot be confirmed through the organisation's official channel.",
+          "Promises guaranteed investment returns, urgent rewards or exclusive access in exchange for sensitive information or payment."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "Two similar banking applications appear in a search",
+        "setting": "A customer in Johannesburg searches for a mobile banking app and sees two listings with similar names and logos.",
+        "situation": "One listing has a developer name that differs slightly from the bank's known identity. It asks for card details before displaying any account information and provides a support link to a personal messaging account.",
+        "evidence": [
+          "The developer identity does not match the bank's verified publisher information.",
+          "The bank's official website does not link to this listing.",
+          "The app requests sensitive financial details unusually early.",
+          "The support contact cannot be independently connected to the bank."
+        ],
+        "decision": "Should the customer install the listing because its logo and screenshots look familiar?",
+        "consequence": "An imitation app may capture login credentials, card information or one-time codes and use them to access accounts or conduct fraud.",
+        "response": "Do not install the suspicious listing. Open the bank's official website independently and follow its app-store link. If information has already been entered, contact the bank through a trusted channel, secure the affected account and report the incident."
+      },
+      {
+        "type": "heading",
+        "text": "Cryptocurrency and financial app warning signs"
+      },
+      {
+        "type": "paragraph",
+        "text": "A fake wallet or exchange app can be particularly damaging because a recovery phrase or private key may give another person control of the assets. A legitimate support representative should not need you to disclose your recovery phrase. Be cautious of apps claiming to validate a wallet by importing its secret phrase, or asking you to approve an unfamiliar transaction or connection. Read transaction and permission details before approving anything."
+      },
+      {
+        "type": "heading",
+        "text": "If you have already installed a suspicious app"
+      },
+      {
+        "type": "steps",
+        "title": "Contain the risk and recover safely",
+        "items": [
+          "Stop entering information and do not follow further instructions from the app or its promoter.",
+          "If safe to do so, disconnect the device from networks while you assess the situation; avoid actions that could create additional personal risk or destroy needed evidence.",
+          "Use a separate trusted device to change exposed passwords, starting with email and financial accounts, and enable multi-factor authentication where available.",
+          "Contact your bank, wallet provider or affected service through independently verified channels. Ask about blocking transactions, sessions or cards where relevant.",
+          "Review the app's permissions and special access. If it has accessibility or device-administrator privileges, follow trusted device-provider guidance to remove them safely.",
+          "Uninstall the app once evidence and safety needs have been considered. Run the device's built-in security checks and install updates from trusted channels.",
+          "Preserve the app name, listing details, messages, receipts, dates and screenshots. Report the listing to the store and relevant service provider."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not grant access based on appearance",
-        "body": "A polished interface or familiar logo does not prove an application is legitimate. Verify its source, developer and requested permissions."
+        "title": "Never disclose a wallet recovery phrase",
+        "body": "A recovery phrase or private key can give control over a cryptocurrency wallet. Do not enter it into an unfamiliar app, send it to support or share it with someone promising to recover funds."
       },
       {
         "type": "professional-insight",
         "title": "Brand imitation is a trust attack",
-        "body": "The attacker is borrowing the reputation of a known organisation. Verification must therefore focus on the publisher and distribution source, not only the visual appearance of the app."
+        "body": "Attackers borrow an organisation's reputation to bypass careful decision-making. Technical appearance, store presence and positive ratings are only pieces of evidence. Independent confirmation of the publisher and distribution route is stronger than trusting the app's own claims."
+      },
+      {
+        "type": "practical-action",
+        "title": "Verify one app you already use",
+        "body": "Choose a banking, messaging, shopping or wallet app on your device. Visit the provider's official website independently and check whether it links to the exact installed listing. Compare the publisher and review the permissions. Do not uninstall a work-managed or essential app until you understand its role and have a safe alternative."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "A familiar logo is not proof of a genuine application",
-        "body": "Verify the exact publisher and store listing through the provider's official channel before trusting the app."
+        "title": "Verify the source, not just the appearance",
+        "body": "A familiar logo, polished screen or high rating can be copied. Confirm the publisher and listing independently before installation or disclosure of sensitive information."
       }
-    
-
-],
+    ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L04-Q01",
-        "prompt": "What is the strongest way to verify a bank app listing?",
+        "prompt": "What is the strongest practical way to confirm that a banking app listing is the one recommended by the bank?",
         "options": [
-          "Trust the logo",
-          "Install whichever listing appears first",
-          "Open the bank's official website independently and follow its app-store link",
-          "Ask an unknown commenter"
+          "Trust the logo and colours",
+          "Install the first result in a search",
+          "Open the bank's official website independently and follow its app link",
+          "Choose the listing with the most promotional screenshots"
         ],
         "correctOption": 2,
-        "explanation": "The provider's independently reached official website can direct you to its legitimate application listing."
+        "explanation": "Following the app link from the bank's independently verified website helps confirm the listing the bank itself recommends."
       },
       {
         "id": "CT-A06-M19-L04-Q02",
-        "prompt": "Why are fake apps effective?",
+        "prompt": "Why can a fake application look convincing to a user?",
         "options": [
-          "They always have more features",
-          "They imitate the appearance and identity of trusted services",
-          "They cannot access personal data",
-          "They are always distributed by phone manufacturers"
+          "It can copy the branding and interface of a trusted service",
+          "It must be approved by the genuine service provider",
+          "It cannot collect information from a device",
+          "It always has more security features than the genuine app"
         ],
-        "correctOption": 1,
-        "explanation": "Imitation apps borrow familiar branding to make users lower their guard."
+        "correctOption": 0,
+        "explanation": "Copying familiar names, logos and screens can make an imitation appear trustworthy even when its publisher is unrelated."
       },
       {
         "id": "CT-A06-M19-L04-Q03",
-        "prompt": "A wallet app asks for your recovery phrase for routine support. What should you do?",
+        "prompt": "A wallet app requests your recovery phrase for routine customer support. What should you do?",
         "options": [
-          "Enter it to verify ownership",
-          "Send it to the support agent",
-          "Stop and verify the app; never disclose the recovery phrase",
-          "Post it in the app review"
+          "Enter it to prove ownership",
+          "Send it privately to the support agent",
+          "Stop and verify the app; keep the recovery phrase secret",
+          "Post it in a review so other users can check it"
         ],
         "correctOption": 2,
-        "explanation": "A recovery phrase controls wallet recovery and must remain secret. Do not disclose it to support contacts or unfamiliar apps."
-      }
-    ,
+        "explanation": "A recovery phrase can give control over wallet assets. It must not be disclosed to support contacts or unfamiliar applications."
+      },
       {
         "id": "CT-A06-M19-L04-Q04",
-        "prompt": "Which clue deserves investigation before trusting an application?",
+        "prompt": "Which combination is the most useful evidence when assessing an unfamiliar app?",
         "options": [
-          "The developer identity and requested permissions do not match the claimed service",
-          "The app has a familiar colour",
-          "The app icon looks professional",
-          "A friend forwarded the download link"
+          "A familiar icon and a forwarded download link",
+          "Publisher identity, independent provider confirmation and permission fit",
+          "A high rating and a large number of screenshots",
+          "A promise of rewards and a short installation time"
         ],
-        "correctOption": 0,
-        "explanation": "Impersonated apps may copy branding; verify developer identity, source, permissions and independent reputation."
+        "correctOption": 1,
+        "explanation": "Independent publisher confirmation and a sensible permission profile provide more meaningful evidence than appearance or promotional claims."
       }
     ]
   },
