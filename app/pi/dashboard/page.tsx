@@ -6,7 +6,8 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
 
-type PiUser = { uid: string; username: string };\ntype PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number };
+type PiUser = { uid: string; username: string };
+type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number };
 
 const navItems = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
@@ -21,7 +22,8 @@ const navItems = [
 
 export default function CyberTrustDashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<PiUser | null>(null);\n  const [progress, setProgress] = useState<PiProgress | null>(null);
+  const [user, setUser] = useState<PiUser | null>(null);
+  const [progress, setProgress] = useState<PiProgress | null>(null);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -38,7 +40,10 @@ export default function CyberTrustDashboardPage() {
           router.replace("/pi/onboarding");
           return;
         }
-        if (active) {\n          setUser(data.user);\n          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0 });\n        }
+        if (active) {
+          setUser(data.user);
+          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0 });
+        }
       })
       .catch(() => router.replace("/"))
       .finally(() => { if (active) setLoading(false); });
