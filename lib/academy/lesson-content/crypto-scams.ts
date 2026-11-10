@@ -966,7 +966,7 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M28-L04": {
     "lessonId": "CT-A07-M28-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1034,6 +1034,187 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "tone": "warning",
         "title": "Support staff do not need your wallet recovery phrase",
         "body": "Anyone asking for a recovery phrase, private key or OTP to provide support should be treated as untrusted."
+      },
+      {
+        "type": "heading",
+        "text": "Understand how fake support finds its targets"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers monitor public posts, community groups and comment sections for people describing wallet errors, delayed transfers, account restrictions or lost access. They may copy a real support profile, create a lookalike account, compromise an existing account or use a familiar community name. They then approach the person when the person is worried and more likely to accept urgent help. A scammer may know the project's terminology without having any official role."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Where impersonators operate",
+        "items": [
+          "Replies beneath public posts asking for help with wallets or transactions.",
+          "Direct messages on social networks after a person joins a crypto discussion.",
+          "Messaging groups using copied logos, administrator labels or similar display names.",
+          "Lookalike websites and search advertisements that imitate a wallet's help centre.",
+          "Email messages that copy the wording and layout of genuine service notices.",
+          "Phone calls or voice notes from people claiming to be technical support.",
+          "Fake job, ambassador or verification programmes that request account access."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish identity signals from real authorisation"
+      },
+      {
+        "type": "paragraph",
+        "text": "A logo, profile photograph, username, follower count, group badge or administrator label is not proof of authority. Similar-looking usernames may differ by a character, punctuation mark or hidden Unicode character. A genuine account can also be compromised. Stronger verification comes from independently navigating to an official website or application and checking whether the same support process or contact is recognised there."
+      },
+      {
+        "type": "steps",
+        "title": "Verify an organisation and its support route",
+        "items": [
+          "Close the message and navigate to the organisation's official website or application using a known bookmark or independently verified address.",
+          "Locate the support or help section from within that official service.",
+          "Compare the exact domain and contact details; do not rely on a link supplied by the person contacting you.",
+          "If the organisation publishes official social accounts, reach them through links on its independently verified website.",
+          "Ask the official channel whether the support case, representative or process exists.",
+          "Treat a refusal to verify, pressure to stay in a private chat or demand for secrecy as a warning sign.",
+          "Remember that a matching display name or copied case number does not establish that the original contact is genuine."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Verify through a separate route",
+        "body": "Do not use the suspicious message to verify itself. Find the organisation independently and confirm the contact using a channel that the suspected impersonator does not control."
+      },
+      {
+        "type": "heading",
+        "text": "Know what support may reasonably request"
+      },
+      {
+        "type": "paragraph",
+        "text": "A support team may need enough information to understand a technical problem. Depending on the service, this can include the application version, device model, operating system, approximate time of an error, a public wallet address, a transaction hash or a screenshot with sensitive details removed. Provide only what is necessary through a verified support channel. A public address or transaction hash can still reveal financial activity, so avoid posting it publicly unless there is a clear reason."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Information that must remain private",
+        "items": [
+          "Wallet recovery or seed phrase, including individual words from it.",
+          "Private keys or exported wallet files that provide signing control.",
+          "One-time passwords, authentication codes and backup codes.",
+          "Wallet, exchange or email passwords and account PINs.",
+          "Screen-sharing or remote-control access that exposes accounts or signing prompts.",
+          "Unnecessary identity documents, financial statements or personal records.",
+          "A request to sign a message or transaction that you do not understand and did not independently initiate."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise dangerous support instructions"
+      },
+      {
+        "type": "bullet-list",
+        "title": "High-risk actions disguised as troubleshooting",
+        "items": [
+          "Moving assets to a so-called temporary, secure or synchronisation wallet.",
+          "Entering a recovery phrase into a website, form, chat or support application.",
+          "Installing an unknown APK, browser extension or remote-access application.",
+          "Scanning a QR code that opens a wallet connection or payment request.",
+          "Approving a token allowance or signing a transaction to supposedly validate the wallet.",
+          "Disabling security settings or multi-factor authentication to complete a support process.",
+          "Sharing a screen while opening a wallet, password manager, email inbox or banking application."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet signature is not automatically harmless. Depending on the network and request, a signature or approval may authorise a transaction, grant token spending permission or expose the user to a malicious contract. Read the wallet's displayed details and reject unexpected requests. If the meaning is unclear, stop and seek help through independently verified documentation or support."
+      },
+      {
+        "type": "scenario",
+        "title": "A copied support profile in a Pi community",
+        "setting": "A community member asks publicly about a wallet synchronisation issue.",
+        "situation": "An account using a familiar project logo and a nearly identical administrator name sends a private message. It offers to synchronise the wallet and asks the member to enter the recovery phrase into a form.",
+        "evidence": [
+          "The contact was unsolicited and moved the conversation into a private channel.",
+          "The account name contains a subtle difference from the known community account.",
+          "The form requests the wallet recovery phrase.",
+          "The claimed synchronisation process cannot be confirmed through an independently opened official support route."
+        ],
+        "decision": "Should the member complete the form because the profile looks familiar?",
+        "consequence": "Submitting the phrase could give the impersonator control of the wallet and any assets it can access.",
+        "response": "Do not open or complete the form. Preserve the message, report the impersonating account to the platform and verify the wallet issue through the official application or independently located support documentation."
+      },
+      {
+        "type": "heading",
+        "text": "Handle phone calls, voice notes and screen sharing safely"
+      },
+      {
+        "type": "paragraph",
+        "text": "A confident voice, professional language or knowledge of a transaction does not prove that a caller works for a wallet provider. Caller ID and profile names can be misleading. End an unexpected call and initiate contact through a verified support route. Never read an OTP aloud, share a screen containing secrets or install remote-control software because a caller says it is required."
+      },
+      {
+        "type": "scenario",
+        "title": "A caller claims to be exchange security staff",
+        "setting": "A trader in Lagos receives a call shortly after posting about a delayed crypto withdrawal.",
+        "situation": "The caller knows the exchange's name and claims a withdrawal is blocked by a security check. The caller asks the trader to share a screen and read out a code sent to the trader's phone.",
+        "evidence": [
+          "The call was not requested by the trader.",
+          "The caller asks for a one-time authentication code.",
+          "Screen sharing could expose account balances, messages and security settings.",
+          "The claimed case can be checked by contacting the exchange through its official application."
+        ],
+        "decision": "Should the trader follow the caller's instructions to release the withdrawal?",
+        "consequence": "The caller may use the code or screen access to take over the account or authorise unauthorised activity.",
+        "response": "End the call, do not disclose the code and contact the exchange independently. Review account sessions and security notifications through the official service."
+      },
+      {
+        "type": "heading",
+        "text": "Respond if you have already interacted with fake support"
+      },
+      {
+        "type": "steps",
+        "title": "Contain the incident according to what happened",
+        "items": [
+          "If you only replied to a message, stop the conversation, avoid opening further links and report the account.",
+          "If you opened a link but entered nothing or installed nothing, close it and avoid further interaction; review the device and browser for unexpected downloads or permissions.",
+          "If you disclosed a password or OTP, use a trusted device to secure the affected account, revoke unknown sessions and contact the service through its verified route.",
+          "If you disclosed a recovery phrase or private key, treat the associated wallet as compromised and arrange a safe migration to a newly generated wallet using a trusted device.",
+          "If you installed remote-access software, disconnect the session, remove unauthorised access safely and seek trusted technical assistance to check the device.",
+          "If you signed a transaction or token approval, inspect the relevant activity using trusted wallet and network tools and follow verified guidance to revoke risky permissions where possible.",
+          "Preserve messages, account names, phone numbers, domains, transaction hashes and payment records.",
+          "Notify relevant exchanges, payment providers or authorities when funds or accounts may have been compromised."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not let fake support supervise your recovery",
+        "body": "After an incident, scammers may return as a second support agent or recovery specialist. Secure accounts through independently verified channels and never give the original contact another opportunity to control the process."
+      },
+      {
+        "type": "scenario",
+        "title": "A business is asked to install a support application",
+        "setting": "A small business operator in Ugep reports that a wallet app is not displaying a token balance.",
+        "situation": "A supposed support technician sends an APK file and offers to guide the operator through a remote session. The technician says the business must disable phone security warnings because the file is a special diagnostic tool.",
+        "evidence": [
+          "The technician's identity has not been independently confirmed.",
+          "The application is supplied directly by an unsolicited contact rather than an official app store or verified developer route.",
+          "The request asks the user to bypass device security warnings.",
+          "Remote access could expose business accounts and financial information."
+        ],
+        "decision": "Should the operator install the file to fix the display problem?",
+        "consequence": "The application could be malicious or give the impersonator access to sensitive business information.",
+        "response": "Do not install the file or disable security protections. Delete or quarantine the unsolicited download, use the wallet's official troubleshooting documentation and contact verified support independently."
+      },
+      {
+        "type": "practical-action",
+        "title": "Audit a suspicious wallet-support conversation",
+        "items": [
+          "Use a fictional or redacted support conversation; do not contact the suspected account.",
+          "Identify who initiated the conversation and whether the support route was independently verified.",
+          "Compare the displayed identity with an official source without trusting links in the message.",
+          "Mark every request for passwords, recovery phrases, OTPs, remote access, installations, signatures or transfers.",
+          "Separate reasonable diagnostic details from information that could expose account control or private activity.",
+          "Decide what to do if the user has only clicked, disclosed a credential, installed software or signed a wallet request.",
+          "Write a safe response that ends the interaction and redirects the user to independently verified support.",
+          "List the evidence to preserve and the relevant account or platform to notify."
+        ]
       },
       {
         "type": "professional-insight",
