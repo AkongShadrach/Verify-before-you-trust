@@ -1065,144 +1065,196 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M24-L06": {
-    "lessonId": "CT-A07-M24-L06",
-    "version": "1.0",
-    "estimatedMinutes": 15,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "If a recovery phrase may have been exposed, act as though someone else could restore the wallet. The priority is to protect remaining assets, avoid further disclosure and preserve useful evidence. Moving assets can be time-sensitive, but rushing into an unfamiliar recovery tool or transaction can create another loss."
-      },
-      {
-        "type": "heading",
-        "text": "Recognise possible exposure"
-      },
-      {
-        "type": "bullet-list",
-        "title": "Treat the wallet as at risk if",
-        "items": [
-          "You typed the phrase into a website or form that was not the genuine wallet recovery flow.",
-          "You sent the phrase through chat, email, a screenshot or a support conversation.",
-          "An unknown person saw or photographed the phrase.",
-          "A suspicious application or remote-access session may have captured it.",
-          "A person claims to have restored the wallet or you see transactions you did not authorise."
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "A wallet may show no immediate sign of theft even after a phrase is exposed. An attacker may wait before moving assets. Do not rely on an unchanged balance as proof that the phrase remains secret."
-      },
-      {
-        "type": "scenario",
-        "title": "A phrase entered into a fake migration form",
-        "setting": "A user in Lagos realises that a website shared in a community group was fraudulent.",
-        "situation": "The user entered the recovery phrase into the form but has not yet noticed an outgoing transaction.",
-        "evidence": [
-          "The phrase was disclosed to an unverified website.",
-          "The wallet may be restored by another person.",
-          "The absence of an outgoing transaction does not prove safety.",
-          "The user may need to move remaining assets and secure related accounts."
-        ],
-        "decision": "Should the user wait until funds disappear before acting?",
-        "consequence": "Waiting may give an attacker time to transfer assets or exploit connected services.",
-        "response": "Use a trusted device and genuine wallet software to assess the wallet. If the phrase is compromised, create a new wallet with a new recovery phrase and carefully transfer remaining assets to it after verifying the network, destination and fees. Do not reuse the exposed phrase."
-      },
-      {
-        "type": "heading",
-        "text": "Respond in a controlled sequence"
-      },
-      {
-        "type": "steps",
-        "title": "Immediate response plan",
-        "items": [
-          "Stop communicating with the suspected scammer and do not disclose additional information.",
-          "Use a trusted, updated device and genuine wallet software; avoid the suspected website or application.",
-          "Create a new wallet with a completely new recovery phrase, generated securely in authentic software.",
-          "Protect the new phrase using a secure offline backup before transferring assets.",
-          "Verify the new wallet address through the wallet interface and, where practical, a trusted second check.",
-          "Transfer remaining assets only after checking the correct network, asset, destination and fees; consider a small test transfer where appropriate and feasible.",
-          "Review token approvals, connected applications and account sessions using trusted interfaces; revoke suspicious permissions where supported.",
-          "Secure related email, exchange and social accounts if their credentials or recovery methods may also have been exposed.",
-          "Preserve messages, URLs, timestamps, transaction hashes and wallet addresses as evidence.",
-          "Report the incident to the relevant wallet provider, exchange, platform and appropriate authorities."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Understand the limits of recovery"
-      },
-      {
-        "type": "paragraph",
-        "text": "Blockchain transactions are generally difficult or impossible to reverse once confirmed. A wallet provider or exchange may be able to flag an address or assist with an investigation, but no support agent can guarantee that funds will be recovered. Be alert for recovery scammers who contact victims and demand another fee or secret to retrieve stolen assets."
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Never move assets using instructions from an unsolicited recovery agent",
-        "body": "A second scam often follows the first. Do not share the new phrase, private key, OTP or PIN, and do not install remote-access software for someone promising guaranteed recovery."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Preserve evidence while prioritising containment",
-        "body": "Record the incident timeline, affected wallet addresses, transaction hashes, domains, application names and communication handles. Keep original messages where possible. Avoid altering or deleting evidence before recording it, but do not delay urgent containment when assets remain at risk."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Exposed phrase means new wallet, not a new password",
-        "body": "Create a fresh wallet with new recovery material, move remaining assets carefully and preserve evidence. Never reuse the exposed phrase."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M24-L06-Q01",
-        "prompt": "You entered your recovery phrase into a fake website but no funds have moved. What should you assume?",
-        "options": [
-          "The wallet is safe because the balance is unchanged",
-          "The phrase may be compromised and the wallet is at risk",
-          "The phrase expires automatically",
-          "Only the website password is affected"
-        ],
-        "correctOption": 1,
-        "explanation": "An attacker may restore the wallet later; an unchanged balance does not prove safety."
-      },
-      {
-        "id": "CT-A07-M24-L06-Q02",
-        "prompt": "What is the appropriate destination after a recovery phrase is compromised?",
-        "options": [
-          "A wallet with a completely new recovery phrase",
-          "The same wallet restored with the exposed phrase",
-          "An address sent by the scammer",
-          "A public exchange support form asking for the phrase"
-        ],
-        "correctOption": 0,
-        "explanation": "Create a new wallet with new recovery material and transfer remaining assets carefully."
-      },
-      {
-        "id": "CT-A07-M24-L06-Q03",
-        "prompt": "Which evidence should you preserve?",
-        "options": [
-          "Only the scammer's profile picture",
-          "Messages, URLs, timestamps, transaction hashes and wallet addresses",
-          "Your new recovery phrase",
-          "Your wallet PIN in a public report"
-        ],
-        "correctOption": 1,
-        "explanation": "These details can support reporting and investigation; never include secrets in the evidence shared publicly."
-      },
-      {
-        "id": "CT-A07-M24-L06-Q04",
-        "prompt": "What should you do if someone promises guaranteed recovery for an upfront fee and your new phrase?",
-        "options": [
-          "Pay immediately",
-          "Reject the request; it may be a recovery scam",
-          "Send half the phrase",
-          "Install remote access software"
-        ],
-        "correctOption": 1,
-        "explanation": "Recovery scams often target victims again by promising guaranteed retrieval in exchange for money or secrets."
-      }
-    ]
-  }
+  "lessonId": "CT-A07-M24-L06",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "If a recovery phrase may have been exposed, act as though someone else could restore the wallet. The priority is to protect remaining assets, prevent further disclosure and preserve useful evidence. Moving assets can be time-sensitive, but rushing into an unfamiliar recovery tool, address or transaction can create another loss. A calm, ordered response helps you contain the incident without handing control to a second scammer."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise possible recovery-phrase exposure"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Treat the wallet as at risk if",
+      "items": [
+        "You typed the phrase into a website or form that was not the genuine wallet recovery flow.",
+        "You sent the phrase through chat, email, a screenshot or a support conversation.",
+        "An unknown person saw, photographed or copied the phrase.",
+        "A suspicious application, browser extension or remote-access session may have captured it.",
+        "A person claims to have restored the wallet or you see transactions you did not authorise.",
+        "A device containing an unprotected digital copy of the phrase may have been accessed by someone else."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet may show no immediate sign of theft even after a phrase is exposed. An attacker may restore the wallet on another device and wait before moving assets. Do not rely on an unchanged balance, an empty transaction history or the fact that the suspicious page has been closed as proof that the phrase remains secret."
+    },
+    {
+      "type": "heading",
+      "text": "Prioritise safety before taking action"
+    },
+    {
+      "type": "paragraph",
+      "text": "Do not continue using the suspicious website, application or remote-access session. Avoid entering the exposed phrase again, and do not send it to someone who claims to investigate. Use a trusted device and genuine wallet software reached independently. If you suspect the device itself is compromised, use a different trusted device for sensitive recovery steps and seek qualified assistance where necessary."
+    },
+    {
+      "type": "scenario",
+      "title": "A phrase entered into a fake migration form",
+      "setting": "A user in Lagos realises that a website shared in a community group was fraudulent.",
+      "situation": "The user entered the recovery phrase into the form but has not yet noticed an outgoing transaction. A person claiming to be a recovery specialist sends a message offering to secure the wallet for a fee.",
+      "evidence": [
+        "The phrase was disclosed to an unverified website.",
+        "The wallet may be restored by another person even if the visible balance has not changed.",
+        "The new recovery specialist contacted the user without being independently verified.",
+        "The user may need to move remaining assets and secure related accounts."
+      ],
+      "decision": "Should the user wait until funds disappear before acting, or follow the stranger's instructions?",
+      "consequence": "Waiting may give an attacker time to transfer assets, while following the stranger's instructions may expose the wallet to another scam.",
+      "response": "Do not wait for a theft to appear and do not trust the unsolicited recovery specialist. Use a trusted device and genuine wallet software to assess the wallet. If the phrase is compromised, create a new wallet with a completely new recovery phrase and carefully transfer remaining assets after verifying the network, destination and fees."
+    },
+    {
+      "type": "heading",
+      "text": "Respond in a controlled sequence"
+    },
+    {
+      "type": "steps",
+      "title": "Immediate containment plan",
+      "items": [
+        "Stop communicating with the suspected scammer and do not disclose additional information.",
+        "Stop using the suspected website, application, browser extension or remote-access session.",
+        "Use a trusted, updated device and genuine wallet software reached independently.",
+        "Create a new wallet with a completely new recovery phrase generated securely in authentic software; do not reuse the exposed phrase.",
+        "Protect the new phrase with a secure offline backup before relying on the new wallet.",
+        "Verify the new wallet address through the genuine wallet interface and, where practical, a trusted independent check.",
+        "Check the correct blockchain network, asset, destination and transaction fees before transferring remaining assets; consider a small test transfer where appropriate and feasible.",
+        "Review other accounts and addresses that may be derived from the exposed phrase, not only the currently visible account.",
+        "Review connected applications and token approvals through trusted interfaces; revoke suspicious permissions where supported, while recognising that this does not make an exposed phrase safe again.",
+        "Secure related email, exchange and social accounts if their credentials, devices or recovery methods may also have been exposed.",
+        "Preserve messages, URLs, timestamps, transaction hashes and wallet addresses as evidence without including secret recovery material.",
+        "Report the incident to the relevant wallet provider, exchange, platform and appropriate authorities through verified channels."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand asset transfers and transaction risks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Moving assets from a compromised wallet to a newly generated wallet can reduce the attacker's opportunity to take remaining funds, but the process must be handled carefully. Confirm the receiving address and network, and beware of clipboard malware that replaces a copied address. Verify the first and last characters and use the wallet's trusted interface or another reliable check. Never send assets to an address supplied by the suspected attacker or an unsolicited recovery agent."
+    },
+    {
+      "type": "paragraph",
+      "text": "Different assets and networks may require different steps. Some tokens need a small amount of the network's native asset to pay transaction fees. A token approval may also remain active after a transfer. Follow the wallet and network's official documentation, and seek qualified assistance if you cannot confidently identify the assets, networks or permissions involved."
+    },
+    {
+      "type": "heading",
+      "text": "Preserve evidence without exposing more secrets"
+    },
+    {
+      "type": "steps",
+      "title": "Evidence to record",
+      "items": [
+        "Write down when and how the phrase may have been exposed, using a timeline.",
+        "Save the suspicious message, sender handle, email address, website domain and relevant timestamps.",
+        "Record public wallet addresses, transaction hashes, asset names, network names and amounts involved.",
+        "Keep original communications where possible and note any application or extension installed during the incident.",
+        "Do not include the recovery phrase, private keys, passwords, PINs or one-time codes in screenshots, reports or messages.",
+        "Avoid revisiting malicious pages or altering the affected device unnecessarily; prioritise containment if assets remain at risk."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand the limits of recovery"
+    },
+    {
+      "type": "paragraph",
+      "text": "Blockchain transactions are generally difficult or impossible to reverse once confirmed. A wallet provider or exchange may be able to flag an address, secure an account or assist an investigation, but no support agent can guarantee that funds will be recovered. Contact relevant exchanges promptly through verified channels if stolen assets reach a service they operate, and provide transaction evidence without revealing wallet secrets."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Beware of recovery scams after the first incident",
+      "body": "A second scam often follows the first. Do not share the new phrase, private key, OTP or PIN, pay an unexpected recovery fee, install remote-access software or move funds to an address supplied by someone promising guaranteed recovery."
+    },
+    {
+      "type": "heading",
+      "text": "Secure related accounts and prevent repeat exposure"
+    },
+    {
+      "type": "paragraph",
+      "text": "If the incident involved a compromised phone, computer, email account or cloud backup, address those risks too. Update the device, remove suspicious applications, review account sessions and change affected passwords from a trusted device. Enable appropriate multi-factor authentication for custodial exchange and email accounts. These measures support recovery, but they do not replace creating a new wallet when its recovery phrase has been exposed."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Preserve evidence while prioritising containment",
+      "body": "A structured incident response records the timeline, affected wallet addresses, transaction hashes, domains, application names and communication handles. Keep original evidence where possible and separate public diagnostic information from secrets that grant control. Do not delay urgent containment when assets remain at risk, but avoid destroying devices or records that may support a later investigation."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "An exposed phrase requires new recovery material",
+      "body": "Treat the old phrase as permanently compromised. Create a fresh wallet with new recovery material, secure remaining assets carefully, protect related accounts and preserve evidence. Never reuse the exposed phrase."
+    },
+    {
+      "type": "practical-action",
+      "title": "Prepare a recovery-phrase exposure response plan",
+      "text": "Write a short incident checklist that identifies the trusted device you would use, the official wallet recovery documentation, how you would create a new wallet, how you would verify a receiving address and where you would report suspicious activity. List the evidence you would preserve without including secrets. Do not disclose or enter any real recovery phrase as part of this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M24-L06-Q01",
+      "prompt": "You entered your recovery phrase into a fake website but no funds have moved. What should you assume?",
+      "options": [
+        "The wallet is safe because the balance is unchanged",
+        "The phrase may be compromised and the wallet is at risk",
+        "The phrase expires automatically after the website closes",
+        "Only the website password is affected"
+      ],
+      "correctOption": 1,
+      "explanation": "An attacker may restore the wallet later. An unchanged balance does not prove that the recovery phrase remains secret."
+    },
+    {
+      "id": "CT-A07-M24-L06-Q02",
+      "prompt": "What should you use to replace a wallet whose recovery phrase has been compromised?",
+      "options": [
+        "A newly created wallet with completely new recovery material",
+        "The same wallet restored with the exposed phrase",
+        "An address supplied by the suspected scammer",
+        "A public support form that asks for the old phrase"
+      ],
+      "correctOption": 0,
+      "explanation": "A new wallet with newly generated recovery material removes reliance on the exposed phrase. Remaining assets should be transferred carefully to the verified new address."
+    },
+    {
+      "id": "CT-A07-M24-L06-Q03",
+      "prompt": "Which evidence is useful to preserve during a wallet-compromise incident?",
+      "options": [
+        "Only the scammer's profile picture",
+        "Messages, URLs, timestamps, transaction hashes and public wallet addresses",
+        "Your new recovery phrase",
+        "Your wallet PIN in a public report"
+      ],
+      "correctOption": 1,
+      "explanation": "These records can support platform reports and investigations. Never include recovery phrases, private keys or authentication secrets in shared evidence."
+    },
+    {
+      "id": "CT-A07-M24-L06-Q04",
+      "prompt": "Someone promises guaranteed recovery of stolen cryptocurrency in exchange for an upfront fee and your new recovery phrase. What should you do?",
+      "options": [
+        "Pay immediately and provide the phrase",
+        "Reject the request because it may be a recovery scam",
+        "Send only half of the new phrase",
+        "Install remote-access software so the person can help"
+      ],
+      "correctOption": 1,
+      "explanation": "Recovery scammers often target victims again by promising guaranteed retrieval in exchange for money, secrets or remote access."
+    }
+  ]
+}
 };
