@@ -56,3 +56,9 @@
 .ct-lesson-feedback.is-correct{border:1px solid rgba(54,201,167,.25);background:rgba(54,201,167,.08);color:#9ce8d1}
 .ct-lesson-feedback.is-incorrect{border:1px solid rgba(229,174,80,.25);background:rgba(229,174,80,.08);color:#f0d5a3}
 @media(max-width:680px){.ct-lesson-lead,.ct-lesson-block,.ct-lesson-scenario,.ct-lesson-insight,.ct-lesson-practical,.ct-lesson-knowledge-check{padding:17px}.ct-lesson-paragraph{font-size:.86rem}.ct-lesson-heading{font-size:1.18rem}}
+
+.ct-lesson-completion{display:grid;justify-items:start;gap:9px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(207,225,239,.1)}
+.ct-lesson-complete-button{padding:12px 17px;border:1px solid rgba(83,198,189,.4);border-radius:9px;background:rgba(83,198,189,.12);color:#9ce8d1;font:inherit;font-size:.8rem;font-weight:850;cursor:pointer}
+.ct-lesson-complete-button:disabled{opacity:.55;cursor:not-allowed}
+.ct-lesson-completion>small{color:#849eae;font-size:.7rem}
+.ct-lesson-completion>p{margin:0;color:#a9dcd1;font-size:.78rem;line-height:1.7}
