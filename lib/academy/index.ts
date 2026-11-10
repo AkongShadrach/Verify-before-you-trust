@@ -2,9 +2,11 @@ export * from "./types";
 export * from "./curriculum";
 export { ACADEMY_LESSON_CONTENT } from "./lesson-content/devices";
 export { SIM_LESSON_CONTENT } from "./lesson-content/sim";
+export { LOST_DEVICE_LESSON_CONTENT } from "./lesson-content/lost-devices";
 import { ACADEMY_LESSON_CONTENT } from "./lesson-content/devices";
 import { SIM_LESSON_CONTENT } from "./lesson-content/sim";
+import { LOST_DEVICE_LESSON_CONTENT } from "./lesson-content/lost-devices";
 
 export function getAcademyLessonContent(lessonId: string) {
-  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId];
+  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId];
 }
