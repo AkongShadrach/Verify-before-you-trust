@@ -1254,7 +1254,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
   "CT-A09-M31-L05": {
     "lessonId": "CT-A09-M31-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1325,6 +1325,198 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "A genuine bank can explain its official protection process. Do not move funds to an account supplied by an unsolicited caller or message."
       },
       {
+        "type": "heading",
+        "text": "Understand the purpose of financial containment"
+      },
+      {
+        "type": "paragraph",
+        "text": "Containment aims to prevent additional unauthorised activity while the incident is investigated. It does not guarantee that money already transferred will be recovered. The safest actions depend on what was exposed: a card may need to be blocked, a banking session revoked, a transfer channel restricted, or a compromised email or phone account secured. Work with each provider through a channel you independently verify."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Identify what may still be exposed",
+        "items": [
+          "Bank accounts and mobile or internet banking sessions.",
+          "Debit and credit cards, including cards stored in apps or merchant accounts.",
+          "New beneficiaries, scheduled transfers, standing orders and direct debits.",
+          "Email accounts used for password resets, transaction alerts or account recovery.",
+          "Phone numbers and SIM cards used to receive authentication messages.",
+          "Devices that may contain active banking sessions or remote-access software.",
+          "Other wallets, payment services or accounts that reuse the same password or recovery method."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prioritise actions based on the type of exposure"
+      },
+      {
+        "type": "steps",
+        "title": "A practical containment sequence",
+        "items": [
+          "If a card is lost or its details are exposed, contact the issuer and request a block or replacement.",
+          "If banking access may be compromised, ask the provider to revoke active sessions, reset access or restrict affected channels.",
+          "If unauthorised beneficiaries or payment instructions appear, ask the institution to disable or review them.",
+          "If the phone or SIM may be compromised, contact the mobile operator through its verified channel and secure the number.",
+          "If email is exposed, secure it from a trusted device, change its password and review recovery details and active sessions.",
+          "If a device may be controlled by an attacker, stop using it for financial activity and seek trusted technical assistance.",
+          "Review linked payment services and notify each provider whose account or payment method may be exposed.",
+          "Keep a record of each action, provider, case reference and instruction."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Secure the account recovery chain"
+      },
+      {
+        "type": "paragraph",
+        "text": "A bank account may be protected by more than its banking password. An attacker who controls the email address or phone number used for recovery may be able to request password resets or intercept alerts. Secure these channels as well as the financial account. Use a trusted device, create unique passwords, enable available multi-factor authentication and check that recovery phone numbers and email addresses still belong to you."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Review email and phone recovery settings",
+        "items": [
+          "Check email forwarding rules, recovery addresses and unfamiliar signed-in sessions.",
+          "Change reused passwords on other services, starting with email and financial accounts.",
+          "Ask the mobile operator to investigate unexpected SIM replacement, loss of service or account changes.",
+          "Set or update account security protections with the operator where available.",
+          "Do not share an OTP or SIM replacement code with anyone who contacts you unexpectedly.",
+          "Use a different trusted device if the original phone or computer may be compromised."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not install remote-access apps for a supposed bank investigation",
+        "body": "An unsolicited caller may ask you to install an app, share your screen or read out a code to secure your funds. These actions can expose banking sessions and authentication messages. End the interaction and contact the provider independently."
+      },
+      {
+        "type": "heading",
+        "text": "Review payment routes and pending obligations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Look for unfamiliar beneficiaries, saved cards, scheduled payments, direct debits and recurring subscriptions. Ask the institution how to pause or cancel suspicious instructions safely. Do not cancel every legitimate payment without considering essential obligations; identify the suspicious item and get provider guidance. For business accounts, notify authorised finance personnel and follow the organisation's approval and incident procedures."
+      },
+      {
+        "type": "scenario",
+        "title": "A compromised email threatens a business account",
+        "setting": "A small retailer in Ugep discovers an unfamiliar banking transfer and notices that its finance mailbox has an unknown forwarding rule.",
+        "situation": "The owner changes the banking password but continues using the same email account to receive password-reset links. The attacker may still control the mailbox and an active banking session.",
+        "evidence": [
+          "An unfamiliar transaction appears in the bank account.",
+          "The mailbox contains a forwarding rule the owner did not create.",
+          "The bank account uses that email address for recovery and alerts.",
+          "The owner has not yet confirmed whether other sessions remain active."
+        ],
+        "decision": "Is changing only the banking password enough?",
+        "consequence": "The attacker may use the compromised mailbox or an existing session to regain access or interfere with recovery.",
+        "response": "Contact the bank through its verified channel and ask about session revocation and account restrictions. Secure the mailbox from a trusted device, remove unauthorised forwarding and sessions, update recovery settings and change reused credentials."
+      },
+      {
+        "type": "heading",
+        "text": "Protect funds without creating another transfer risk"
+      },
+      {
+        "type": "paragraph",
+        "text": "A real provider may offer account restrictions, card blocking, transfer limits or other protective controls. Ask the provider what is available and how to activate it. Do not transfer funds to a personal account, unfamiliar account or destination supplied by a caller or message. If you are advised to move money for a legitimate reason, independently verify the instruction with the institution using a known official contact route before taking action."
+      },
+      {
+        "type": "scenario",
+        "title": "A caller offers a safe account",
+        "setting": "A shop owner in Onitsha receives a call shortly after reporting an unauthorised debit.",
+        "situation": "The caller claims to be from the bank's fraud unit and instructs the owner to transfer the remaining balance to a temporary safe account to protect it.",
+        "evidence": [
+          "The caller initiated contact.",
+          "The destination account is supplied by the caller.",
+          "The instruction requires a new transfer.",
+          "The owner has not verified the caller with the bank."
+        ],
+        "decision": "Should the owner move the remaining money as instructed?",
+        "consequence": "The owner may transfer the remaining funds directly to the fraudster.",
+        "response": "Do not transfer money. End the call and contact the bank through its independently verified channel. Ask the bank what official account-protection measures are available."
+      },
+      {
+        "type": "heading",
+        "text": "Check other accounts and services"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fraudsters may test the same credentials or personal details across multiple services. Review other bank accounts, payment apps, mobile-money wallets, exchange accounts and merchant profiles that share a password, card or recovery channel. Notify affected providers if there is evidence of exposure. Avoid making speculative changes that could lock you out; use each provider's documented recovery and security process."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Monitor for signs of continuing access",
+        "items": [
+          "Unfamiliar login alerts, devices or active sessions.",
+          "New beneficiaries, changed limits or altered contact information.",
+          "Unexpected password-reset messages or authentication prompts.",
+          "Small test transactions, unfamiliar merchant charges or repeated payment attempts.",
+          "Unexpected loss of mobile network service or SIM-related notifications.",
+          "New email forwarding rules, deleted alerts or changed recovery details.",
+          "Messages from people pretending to be bank staff, investigators or recovery agents."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Coordinate containment for organisations"
+      },
+      {
+        "type": "paragraph",
+        "text": "In a business, tell the authorised finance lead and relevant security or management contact promptly. Use an established incident channel and limit information to people who need it. Review who can approve payments, who can add beneficiaries and whether a second approval is required. If a staff mailbox or device is compromised, suspend or revoke access according to the organisation's response procedure and preserve relevant records. Do not share banking credentials in group chats."
+      },
+      {
+        "type": "scenario",
+        "title": "A staff member's phone is lost after a banking alert",
+        "setting": "A cooperative in Calabar uses a staff member's phone for payment notifications and account access.",
+        "situation": "The phone is misplaced after the staff member receives an unexpected login alert. The cooperative is unsure whether the device is locked or whether a banking session remains active.",
+        "evidence": [
+          "The device is missing.",
+          "An unexpected login alert was received shortly before the loss.",
+          "The phone may contain an active financial session.",
+          "The organisation has other authorised officers who can contact the provider."
+        ],
+        "decision": "What should the cooperative prioritise?",
+        "consequence": "An active session or accessible recovery channel may allow additional unauthorised activity.",
+        "response": "Have an authorised officer contact the bank through its verified channel, report the device and suspicious alert, ask about session revocation and account protections, contact the mobile operator about the SIM, and follow the organisation's device and incident procedures."
+      },
+      {
+        "type": "heading",
+        "text": "Keep a containment record and reassess"
+      },
+      {
+        "type": "steps",
+        "title": "Record each protective action",
+        "items": [
+          "List the affected account, card, device or recovery channel without recording secrets.",
+          "Record the provider contacted, verified channel used and time of contact.",
+          "Write down the action requested and the provider's response.",
+          "Store case references and any instructions or deadlines.",
+          "Record whether sessions, cards, beneficiaries or payment channels were restricted.",
+          "Review account activity at intervals advised by the provider and report new suspicious events.",
+          "Confirm that essential legitimate payments and account access remain manageable."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Contain the whole access chain",
+        "body": "Protect exposed cards and accounts, secure email and phone recovery channels, review payment routes and use only verified provider processes. Never move money to an unverified safe account."
+      },
+      {
+        "type": "practical-action",
+        "title": "Build a remaining-funds protection plan",
+        "items": [
+          "Use a fictional case involving an unauthorised debit and identify which financial accounts may still be exposed.",
+          "List the cards, devices, email addresses, phone numbers and payment services connected to those accounts.",
+          "Prioritise the first three containment actions and explain why each is urgent.",
+          "Draft the questions you would ask the bank about card blocks, session revocation, beneficiary controls and transfer restrictions.",
+          "Write a safe plan for securing the associated email account and SIM without sharing authentication codes.",
+          "Identify suspicious scheduled payments, beneficiaries or saved payment methods that need provider review.",
+          "Create a simple incident log with provider, action, time, case reference and next follow-up.",
+          "Explain how you would recognise and reject a fake safe-account or remote-access instruction."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Containment must include payment dependencies",
         "body": "Financial access can depend on email, phone numbers, SIM security, saved cards and trusted devices. A complete response protects these dependencies as well as the visible bank account."
@@ -1336,56 +1528,56 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Block or restrict exposed access using official channels. Never transfer money to an unverified safe account."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A09-M31-L05-Q01",
-        "prompt": "A caller tells you to transfer your remaining balance to a safe account. What should you do?",
-        "options": [
-          "Transfer immediately",
-          "Refuse and contact the bank through an independently verified channel",
-          "Ask the caller for another account",
-          "Share your PIN"
-        ],
-        "correctOption": 1,
-        "explanation": "A safe-account transfer request from an unsolicited caller is a common fraud tactic."
-      },
-      {
-        "id": "CT-A09-M31-L05-Q02",
-        "prompt": "Which linked service should be secured after suspected banking fraud?",
-        "options": [
-          "Only social media entertainment accounts",
-          "Email and phone accounts used for financial recovery and authentication",
-          "Only the phone wallpaper",
-          "Only public profile settings"
-        ],
-        "correctOption": 1,
-        "explanation": "Email and phone channels may be used to reset or authenticate financial accounts."
-      },
-      {
-        "id": "CT-A09-M31-L05-Q03",
-        "prompt": "What should be reviewed after financial compromise?",
-        "options": [
-          "New beneficiaries, standing instructions and saved payment methods",
-          "Only the account profile image",
-          "Only the bank branch location",
-          "Only the phone ringtone"
-        ],
-        "correctOption": 0,
-        "explanation": "Attackers may create payment routes that enable further loss."
-      },
-      {
-        "id": "CT-A09-M31-L05-Q04",
-        "prompt": "How should account restrictions or card blocks be requested?",
-        "options": [
-          "Through an unsolicited caller",
-          "Through the financial institution's verified official channel",
-          "Through a public social post",
-          "Through a recovery agent"
-        ],
-        "correctOption": 1,
-        "explanation": "Use the institution's own verified processes for protective actions."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A09-M31-L05-Q01",
+          "prompt": "A caller tells you to transfer your remaining balance to a safe account. What should you do?",
+          "options": [
+            "Transfer immediately",
+            "Ask the caller for another account",
+            "Refuse and contact the bank through an independently verified channel",
+            "Share your PIN"
+          ],
+          "correctOption": 2,
+          "explanation": "A safe-account transfer request from an unsolicited caller is a common fraud tactic."
+        },
+        {
+          "id": "CT-A09-M31-L05-Q02",
+          "prompt": "Which linked service should be secured after suspected banking fraud?",
+          "options": [
+            "Email and phone accounts used for financial recovery and authentication",
+            "Only social media entertainment accounts",
+            "Only the phone wallpaper",
+            "Only public profile settings"
+          ],
+          "correctOption": 0,
+          "explanation": "Email and phone channels may be used to reset or authenticate financial accounts."
+        },
+        {
+          "id": "CT-A09-M31-L05-Q03",
+          "prompt": "What should be reviewed after financial compromise?",
+          "options": [
+            "Only the account profile image",
+            "Only the bank branch location",
+            "Only the phone ringtone",
+            "New beneficiaries, standing instructions and saved payment methods"
+          ],
+          "correctOption": 3,
+          "explanation": "Attackers may create payment routes that enable further loss."
+        },
+        {
+          "id": "CT-A09-M31-L05-Q04",
+          "prompt": "How should account restrictions or card blocks be requested?",
+          "options": [
+            "Through an unsolicited caller",
+            "Through the financial institution's verified official channel",
+            "Through a public social post",
+            "Through a recovery agent"
+          ],
+          "correctOption": 1,
+          "explanation": "Use the institution's own verified processes for protective actions."
+        }
+      ]
   },
   "CT-A09-M31-L06": {
     "lessonId": "CT-A09-M31-L06",
