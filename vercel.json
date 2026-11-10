@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "feature/pi-network-integration": false
+    }
+  }
+}
