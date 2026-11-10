@@ -828,90 +828,147 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M18-L06": {
+  "CT-A06-M18-L06":   {
     "lessonId": "CT-A06-M18-L06",
     "version": "1.0",
-    "estimatedMinutes": 12,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Device security becomes more reliable when it is part of a repeatable routine. A routine reduces dependence on memory and helps you notice changes before they become serious incidents."
+        "text": "Device security becomes more reliable when it is part of a repeatable routine. A good routine protects the device, the accounts connected to it and the information stored on it. It also prepares you to respond calmly if a phone is lost, stolen, damaged or suspected of compromise."
       },
       {
         "type": "heading",
-        "text": "Daily, weekly and occasional checks"
+        "text": "Build a routine around everyday habits"
       },
       {
         "type": "bullet-list",
-        "title": "A practical schedule",
+        "title": "Daily habits",
         "items": [
-          "Daily: lock the device when not in use, avoid unknown links and do not approve unexpected prompts.",
-          "Weekly: review recent downloads and remove applications you no longer need.",
-          "Monthly: check for operating-system and application updates, review sensitive permissions and confirm backups are working.",
-          "After a suspicious event: review account sessions, change exposed credentials from a trusted device and preserve relevant evidence.",
-          "When replacing a device: transfer data through trusted tools, secure the new device and wipe the old one using the manufacturer's instructions."
+          "Lock your device whenever it is not in use and set automatic locking after a short period.",
+          "Do not leave a phone, tablet or laptop unattended in public or lend an unlocked device to someone you do not trust.",
+          "Pause before opening unexpected links, installing files or approving sign-in and permission prompts.",
+          "Keep your device physically secure during travel, work and public activities.",
+          "Avoid entering sensitive information while someone is watching your screen or when using an untrusted device."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Weekly and monthly reviews",
+        "items": [
+          "Review recently installed apps and remove software you no longer need.",
+          "Check sensitive app permissions, accessibility access and device-administrator privileges.",
+          "Install operating-system, browser and application updates through official settings; address critical updates promptly rather than waiting for a scheduled review.",
+          "Review important account sign-in alerts, active sessions and connected devices.",
+          "Confirm that backups are completing and periodically test restoration of important files.",
+          "Check that your recovery email and phone number are still accessible and protected."
         ]
       },
       {
         "type": "paragraph",
-        "text": "The schedule is a guide, not a guarantee. Critical updates or suspicious activity should be addressed when discovered rather than waiting for a monthly check. Business devices may need a formal policy, central management and documented responsibilities."
+        "text": "A schedule is a guide, not a guarantee. Respond to a credible security alert or critical update when it appears. Work and school devices may require additional rules, approved software, central management and support from an authorised administrator."
       },
       {
         "type": "heading",
-        "text": "Backups are part of device security"
+        "text": "Protect your backups"
       },
       {
         "type": "paragraph",
-        "text": "A backup helps you recover information after loss, damage, theft or some forms of malware. It is only useful if it is current, restorable and protected. Secure the account that stores the backup, use available encryption controls and periodically confirm that important files can actually be restored."
-      },
-      {
-        "type": "scenario",
-        "title": "A phone is lost while travelling",
-        "setting": "A learner travelling between Calabar and Ugep realises their phone is missing.",
-        "situation": "The device contains active email, messaging and financial app sessions.",
-        "evidence": [
-          "The phone may be outside the learner's physical control.",
-          "The learner can access email and mobile accounts from another trusted device.",
-          "Remote location and locking features may be available if configured earlier."
-        ],
-        "decision": "What should the learner do first?",
-        "consequence": "Waiting may allow someone who obtains the device to attempt access, while panic actions can make recovery harder.",
-        "response": "Use a trusted device to locate or lock the phone if the feature is available, contact the mobile provider if the SIM may be misused, secure critical accounts and review active sessions. Report theft where appropriate and preserve relevant information."
-      },
-      {
-        "type": "heading",
-        "text": "Prepare before an incident happens"
+        "text": "A backup helps restore information after loss, damage, theft or some forms of malware. It is useful only if it is current, complete enough for your needs, protected from unauthorised access and restorable. Secure the account that stores cloud backups with a unique password and strong authentication. Keep a separate backup for particularly important files where practical, and avoid leaving the only copy connected to a device that could be affected by ransomware."
       },
       {
         "type": "steps",
-        "title": "Create your personal device-security checklist",
+        "title": "Make backups dependable",
         "items": [
-          "Confirm that the screen lock and automatic-lock settings are enabled.",
-          "Know where to find the official update screen.",
-          "Know how to locate, lock or erase the device remotely, if supported.",
-          "Keep recovery methods for email and critical accounts current.",
-          "Protect backups and test that important data can be restored.",
-          "Keep a record of device make, model and IMEI in a secure place for legitimate support or theft reporting.",
-          "Know how to contact your mobile provider and financial institutions through trusted channels."
+          "Choose which information matters: photos, documents, contacts, work files and other essential records.",
+          "Use a trusted backup service or storage device and understand how synchronisation and deletion work.",
+          "Protect the backup account with strong authentication and updated recovery details.",
+          "Keep backup software and storage devices secure; disconnect offline copies when they are not being updated if practical.",
+          "Periodically restore a small sample of files to confirm that the backup works.",
+          "Do not assume that synchronisation is the same as a separate backup; accidental deletion or malicious changes may synchronise too."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare for loss or theft before it happens"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your phone disappears, time matters. Preparation makes it easier to locate or lock the device, protect accounts and contact the right providers. Learn the official device-finding process while you still have access to the phone. Confirm that remote-finding features are enabled where appropriate and that you can sign in to the associated account from another trusted device."
+      },
+      {
+        "type": "steps",
+        "title": "Prepare your recovery information",
+        "items": [
+          "Know how to use the manufacturer's official find, lock or erase feature, if supported.",
+          "Keep the recovery email and phone number for your main device account current and protected.",
+          "Record the device make, model, serial number and IMEI in a secure place for legitimate support or theft reporting.",
+          "Know how to contact your mobile network provider to suspend a SIM or report suspected SIM misuse.",
+          "Know how to contact banks and payment providers through official channels to protect financial accounts.",
+          "Keep essential data backed up and understand how to restore it to a replacement device."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "An IMEI is an identifier, not a live tracking tool",
-        "body": "An IMEI can help identify a mobile device in legitimate carrier or law-enforcement processes. It does not let an ordinary person independently see the phone's live GPS location. Use official device-finding features for location where available."
+        "title": "An IMEI is an identifier, not a public tracking service",
+        "body": "An IMEI can help identify a mobile device in legitimate carrier, support or law-enforcement processes. It does not let an ordinary person independently view a phone's live GPS location. Use official device-finding features for location where available, and be cautious of websites or individuals promising to track any phone by IMEI."
+      },
+      {
+        "type": "scenario",
+        "title": "A phone goes missing during a journey",
+        "setting": "A learner travelling between Calabar and Ugep realises their Android phone is missing after leaving a vehicle.",
+        "situation": "The phone contains active email, messaging and financial app sessions. The learner has access to a separate trusted device and previously enabled the manufacturer's device-finding feature.",
+        "evidence": [
+          "The missing phone may be outside the learner's physical control.",
+          "The device may contain active sessions and personal information.",
+          "Remote location or locking may be available if configured earlier.",
+          "The learner can contact the mobile provider and financial institutions through official channels."
+        ],
+        "decision": "What should the learner prioritise instead of waiting and repeatedly calling the missing phone?",
+        "consequence": "Delay may give an unauthorised person time to attempt access. Panic actions or sharing account credentials with an unknown recovery service can create additional risk.",
+        "response": "Use a trusted device to access the official device-finding service and lock the phone if possible. Contact the mobile provider if SIM misuse is a concern, secure critical accounts, revoke unfamiliar sessions and notify financial providers if necessary. Report theft through appropriate local channels and preserve relevant details."
+      },
+      {
+        "type": "heading",
+        "text": "Know what to do after a suspicious event"
+      },
+      {
+        "type": "steps",
+        "title": "A calm response checklist",
+        "items": [
+          "Stop using a device for sensitive activity if you reasonably suspect active compromise.",
+          "Use a separate trusted device to change exposed passwords and revoke unfamiliar account sessions.",
+          "Contact your bank or payment provider promptly through an independently verified channel if financial information may be exposed.",
+          "Preserve messages, screenshots, alerts, transaction references and a simple timeline if an investigation may be needed.",
+          "Seek qualified support before a factory reset when evidence may matter or the device belongs to an organisation.",
+          "After recovery, reinstall apps only from verified sources, restore clean backups and review account recovery methods."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Create a routine that fits your life"
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful routine should be realistic. A personal phone may need a short weekly review; a business device may need documented checks, approved applications, update deadlines and a clear incident contact. Assign responsibility where devices are shared. Make sure family members or colleagues know not to disclose passcodes, one-time codes or recovery phrases to unsolicited callers."
       },
       {
         "type": "professional-insight",
-        "title": "A routine creates evidence of normal behaviour",
-        "body": "When users know which apps are installed, which permissions are expected and which accounts are connected, unusual changes are easier to identify. Organisations can extend this into an asset register, patch schedule, mobile-device policy and incident-response checklist."
+        "title": "A baseline makes unusual changes easier to detect",
+        "body": "Knowing which applications, permissions, accounts and devices are expected creates a reference point. Organisations can formalise this through an asset register, patch schedule, mobile-device policy, backup testing and incident-response procedure. Individuals can apply the same principle with a simple checklist and periodic review."
+      },
+      {
+        "type": "practical-action",
+        "title": "Set up your personal device-security routine",
+        "body": "Today, check your screen lock and automatic-lock settings, review installed apps and sensitive permissions, confirm updates are enabled, verify your backup, and locate the official remote-lock instructions. Save your network provider's and bank's official contact routes somewhere accessible without relying on the missing device."
       },
       {
         "type": "callout",
         "tone": "takeaway",
         "title": "Prepare while the device is still in your hands",
-        "body": "A secure device routine combines prevention, recovery preparation and periodic review. Do not wait until a phone is missing to learn how its recovery controls work."
+        "body": "A strong routine combines everyday prevention, reliable backups, account protection and a rehearsed recovery plan. Do not wait until a device is missing to discover how its security and recovery features work."
       }
     ],
     "knowledgeCheck": [
@@ -925,7 +982,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
           "Testing replaces screen locks"
         ],
         "correctOption": 0,
-        "explanation": "A backup is valuable only if it contains the information you need and can be restored when required."
+        "explanation": "A backup is valuable only if it contains the information you need and can actually be restored when required."
       },
       {
         "id": "CT-A06-M18-L06-Q02",
@@ -934,10 +991,10 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
           "Showing live GPS location to anyone",
           "Identifying a mobile device in legitimate carrier or support processes",
           "Unlocking every phone",
-          "Recovering a wallet phrase"
+          "Recovering a wallet recovery phrase"
         ],
         "correctOption": 1,
-        "explanation": "IMEI is a device identifier. It is not a public live-location tracking service."
+        "explanation": "An IMEI is a device identifier. It is not a public live-location tracking service."
       },
       {
         "id": "CT-A06-M18-L06-Q03",
@@ -950,19 +1007,18 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 1,
         "explanation": "Prepare recovery and remote-lock options in advance so you can respond quickly if a device goes missing."
-      }
-    ,
+      },
       {
         "id": "CT-A06-M18-L06-Q04",
-        "prompt": "Which combination best supports an ongoing device security routine?",
+        "prompt": "Which combination best supports an ongoing device-security routine?",
         "options": [
-          "Updates, strong screen lock, trusted apps and regular account reviews",
+          "Updates, a strong screen lock, trusted apps, protected backups and regular account reviews",
           "One antivirus installation with no further checks",
           "Sharing passcodes with family groups",
           "Ignoring unexpected security alerts"
         ],
         "correctOption": 0,
-        "explanation": "Device security relies on several maintained safeguards rather than a single application."
+        "explanation": "Device security relies on several maintained safeguards rather than a single application or one-time action."
       }
     ]
   }
