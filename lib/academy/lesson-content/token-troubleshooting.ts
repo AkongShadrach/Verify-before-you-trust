@@ -1353,7 +1353,7 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
   "CT-A07-M27-L05": {
     "lessonId": "CT-A07-M27-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1425,6 +1425,181 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
         "tone": "warning",
         "title": "No generic recovery website needs your recovery phrase",
         "body": "A phrase can restore wallet control. Enter it only into the genuine wallet recovery process you deliberately initiated—not into a recovery service or support form."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what wallet recovery actually means"
+      },
+      {
+        "type": "paragraph",
+        "text": "The word recovery is used for several different situations, and they should not be confused. Restoring a wallet means regaining access to an existing wallet using its legitimate recovery method. Recovering a missing display means investigating why an asset is not visible in the interface. Investigating a transfer means tracing public transaction records. Recovering stolen assets is a different matter: it may involve exchanges, law enforcement, legal processes or other parties, and success is never guaranteed."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Four situations scammers deliberately mix together",
+        "items": [
+          "Wallet restoration: using the genuine wallet's documented process to regain access to an existing wallet.",
+          "Display troubleshooting: checking network, address, token identifier and wallet indexing when an asset is not visible.",
+          "Transaction investigation: examining public transaction hashes and relevant network records to understand what happened.",
+          "Stolen-asset recovery: attempting to identify, freeze or lawfully recover assets after theft, which depends on facts, jurisdictions and third parties."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "A transaction investigation is not a promise of recovery",
+        "body": "A specialist may be able to trace public blockchain activity or help prepare evidence. That does not mean the specialist can control an address, reverse a confirmed transfer or guarantee that funds will be returned."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the common recovery-scam lifecycle"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recovery fraud frequently follows an earlier loss. Scammers may find victims in public complaint posts, comment sections, messaging groups or fake support channels. They use the victim's urgency and emotional distress to create a second opportunity for theft. Some impersonate investigators, wallet developers, exchange staff, regulators or lawyers. Others claim to have discovered funds linked to the victim's address."
+      },
+      {
+        "type": "steps",
+        "title": "How a follow-on recovery scam can unfold",
+        "items": [
+          "A person reports a lost token, compromised wallet or failed transfer in a public forum.",
+          "A fake support account contacts the person privately and claims to have a special recovery route.",
+          "The account requests transaction details and may ask for a recovery phrase, private key or remote access.",
+          "The scammer introduces an activation, tax, gas, verification or release fee.",
+          "After payment, the scammer demands additional fees or disappears.",
+          "The victim's wallet may also be compromised if signing authority or recovery material was disclosed."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Spot technical claims that do not make sense"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers use technical vocabulary to make fabricated services appear credible. They may refer to blockchain synchronisation, wallet validation, liquidity unlocking, node activation, smart-contract repair or administrator intervention. A technical-sounding explanation is not evidence. Ask what exact system is involved, what public evidence supports the claim, and whether the process is documented by the wallet, exchange or network."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Claims that require strong independent verification",
+        "items": [
+          "A person can reverse any confirmed transaction by contacting a blockchain administrator.",
+          "A website can unlock any token simply by connecting a wallet.",
+          "A wallet needs its recovery phrase entered into a third-party synchronisation portal.",
+          "A payment to a private address will release funds already held by a smart contract.",
+          "A secret recovery tool can access assets from any public wallet address.",
+          "A guaranteed recovery percentage is available before the service has examined the evidence.",
+          "A countdown or temporary recovery window means the victim must pay immediately."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Evaluate a recovery provider without surrendering control"
+      },
+      {
+        "type": "steps",
+        "title": "A safer provider assessment",
+        "items": [
+          "Do not respond through the unsolicited message; independently find the organisation's official contact details.",
+          "Verify the organisation's legal identity, location, relevant professional credentials and track record through independent sources.",
+          "Ask for a written explanation of the service, its limits, fees, risks and the evidence it needs.",
+          "Ask whether the work is investigation, legal representation, exchange liaison or another specific service.",
+          "Reject any request for recovery phrases, private keys, wallet passwords, OTPs or unrestricted remote access.",
+          "Do not sign a transaction or message unless you understand exactly what it authorises and why it is needed.",
+          "Check any claimed relationship with an exchange, wallet provider, regulator or law-enforcement body directly with that institution.",
+          "Avoid upfront payments to personal accounts or unrelated wallets, especially where the provider promises guaranteed results.",
+          "Keep written records and obtain independent legal or consumer-protection advice where significant funds are involved."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A legitimate professional may need public information such as a transaction hash, public wallet address, timestamps, correspondence or proof of an exchange account. Share only what is necessary through a verified channel. Public does not mean risk-free: transaction records can reveal financial activity and should be handled carefully."
+      },
+      {
+        "type": "heading",
+        "text": "Understand wallet permissions and signature risks"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every dangerous request asks for a recovery phrase. A fake recovery page may ask a user to connect a wallet and approve token spending, sign a transaction, or sign a message that the user does not understand. A connection alone does not always transfer assets, but subsequent approvals or signatures can grant authority or execute actions. Read the wallet's prompt and transaction details, verify the destination contract and reject requests that cannot be explained."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Never treat these actions as harmless verification",
+        "items": [
+          "Approving a token allowance for an unknown contract.",
+          "Signing a transaction that transfers assets or changes permissions.",
+          "Signing an unfamiliar message that claims to validate ownership.",
+          "Importing a wallet into an unverified application or browser extension.",
+          "Installing remote-control software at the request of an unknown agent.",
+          "Sharing a screen while entering a password, recovery phrase or one-time code."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The recovery agent who asks for a small release fee",
+        "setting": "A trader in Port Harcourt posts about a transfer sent to a fraudulent address.",
+        "situation": "A person claiming to be a blockchain investigator says the funds have been located and can be returned after a small network activation payment. The person sends a wallet address and a screenshot of a supposed recovery dashboard.",
+        "evidence": [
+          "The investigator contacted the trader without being asked.",
+          "The dashboard is not independently verifiable through an official institution.",
+          "The payment is requested to a personal wallet address.",
+          "The provider promises a return before explaining any lawful or technical mechanism.",
+          "The provider says another fee will be required if the first payment is delayed."
+        ],
+        "decision": "Should the trader pay the activation fee to secure the recovered funds?",
+        "consequence": "The trader may lose additional money to a second scam and expose more personal or financial information.",
+        "response": "Do not pay. Preserve the messages, account identifiers, domain and payment details. Independently contact the relevant exchange or service and report the incident through appropriate verified channels. Treat the claimed recovery dashboard as untrusted."
+      },
+      {
+        "type": "heading",
+        "text": "Respond if recovery material has already been disclosed"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a recovery phrase or private key has been entered into an untrusted site, assume the wallet may be compromised. Do not continue communicating with the scammer or use the compromised device to enter new secrets. From a clean, trusted device, seek the genuine wallet provider's security guidance. If assets remain, a carefully planned move to a newly created secure wallet may reduce further exposure, but this is a high-risk action: verify the destination, network, device and transaction details, and seek qualified help if uncertain. Never send additional funds to a recovery agent."
+      },
+      {
+        "type": "steps",
+        "title": "Immediate response to possible wallet-secret exposure",
+        "items": [
+          "Stop entering information into the suspicious page and disconnect from the scammer's session.",
+          "Do not share additional phrases, keys, passwords, OTPs or identity documents.",
+          "Use a trusted device and genuine wallet software to assess whether the wallet may be compromised.",
+          "If assets remain, consider a secure migration to a newly generated wallet using independently verified guidance; do not rush or use a destination supplied by the scammer.",
+          "Review token approvals and connected applications using trusted tools and official instructions.",
+          "Change reused passwords and secure related email or exchange accounts; enable strong multi-factor authentication where available.",
+          "Contact the relevant exchange or wallet provider through verified channels and provide necessary public evidence.",
+          "Preserve transaction hashes, timestamps, domains, messages and payment records.",
+          "Report the incident to the appropriate law-enforcement or cybercrime reporting channel in your jurisdiction."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not pay to recover a recovery phrase",
+        "body": "A phrase or private key that has been exposed should be treated as compromised. A stranger cannot make it safe again by charging a fee or synchronising it."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence and protect yourself from repeat targeting"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the original messages, usernames, phone numbers, email addresses, website domains, transaction hashes, wallet addresses and payment receipts. Record dates and times and avoid editing original evidence. Do not publish your full identity documents or sensitive financial details in public groups. After reporting, be cautious of anyone who claims to have obtained the case file and offers a private recovery arrangement."
+      },
+      {
+        "type": "practical-action",
+        "title": "Audit a wallet recovery offer",
+        "items": [
+          "Use a hypothetical recovery offer or a redacted example; do not contact a suspected scammer.",
+          "Identify the organisation and determine whether the contact was unsolicited.",
+          "List every requested item: public transaction details, personal information, wallet connection, signature, recovery phrase, payment or remote access.",
+          "Check the claimed recovery process against the wallet or exchange's independently reached official documentation.",
+          "Separate what the provider can plausibly investigate from what it claims it can guarantee.",
+          "Record the red flags and evidence that would need independent verification.",
+          "Write a safe response: stop engagement, preserve evidence and contact the relevant provider through a verified channel.",
+          "Do not connect a live wallet, sign a message, disclose secrets or pay a fee during this exercise."
+        ]
       },
       {
         "type": "professional-insight",
