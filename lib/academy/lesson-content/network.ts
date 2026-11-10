@@ -1043,135 +1043,234 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     }
   ]
 },
-  "CT-A06-M22-L05": {
-    "lessonId": "CT-A06-M22-L05",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Shared networks are common in homes, schools, cafés, offices and community spaces. The fact that several people use the same internet connection does not mean every device should be able to reach every other device. Safe use combines sensible network settings with careful account and file-sharing behaviour."
-      },
-      {
-        "type": "heading",
-        "text": "Understand the security issue"
-      },
-      {
-        "type": "paragraph",
-        "text": "On a shared network, devices may discover one another or expose file sharing, printers, remote administration or media services. The risk is not that every person on the network can automatically read all traffic; modern encryption and operating-system protections matter. However, unnecessary services and weak local credentials can create avoidable access paths."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Keep these points in mind",
-        "items": [
-          "Shared networks can expose unnecessary local services.",
-          "File sharing should be disabled when it is not needed.",
-          "Public network profiles and host firewalls reduce unwanted access.",
-          "Sensitive documents require controlled sharing, not open network folders."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A school laptop joins a community hotspot",
-        "setting": "A teacher uses a personal laptop on a shared hotspot during a school outreach event in Yakurr.",
-        "situation": "The laptop has file sharing enabled from a previous home network, and a folder containing student documents is shared with broad permissions.",
-        "evidence": [
-          "The network includes devices belonging to other event participants.",
-          "The laptop is using a broad sharing configuration.",
-          "The folder contains personal student information.",
-          "The sharing permission is not needed for the current task."
-        ],
-        "decision": "Should the teacher leave file sharing enabled for convenience?",
-        "consequence": "Other devices may be able to discover or access the shared folder, depending on the network and operating-system controls.",
-        "response": "Turn off unnecessary sharing, use a private or trusted network profile only when appropriate, restrict folder permissions and transfer documents through an approved secure service."
-      },
-      {
-        "type": "heading",
-        "text": "Practical protection"
-      },
-      {
-        "type": "steps",
-        "title": "Use a shared network with fewer exposed services",
-        "items": [
-          "Set the device's network profile to public or untrusted when connecting to a network you do not control, where the operating system offers this setting.",
-          "Disable file, printer and media sharing when they are not required.",
-          "Use unique account passwords and avoid sharing local administrator credentials.",
-          "Keep firewall protections enabled and apply system updates.",
-          "Share documents through an approved secure service with access limited to intended recipients.",
-          "Avoid connecting unknown USB devices or accepting unexpected file transfers.",
-          "Disconnect from networks you no longer need and remove untrusted saved networks."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Do not expose other people's information",
-        "body": "Only share student, customer or colleague information through approved channels and with appropriate permission. A public or community network is not an appropriate place to make sensitive folders broadly accessible."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Protect data at the endpoint",
-        "body": "Network segmentation helps, but endpoint configuration still matters. Analysts review host firewalls, local services, identity permissions, share access control lists and data classification. A shared network should not become a reason to expose sensitive files."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify before you trust",
-        "body": "Limit discovery and sharing, keep firewalls enabled and give files access only to intended people."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M22-L05-Q01",
-        "prompt": "What is a sensible setting when connecting to an unfamiliar public network?",
-        "options": [
-          "Enable broad file sharing",
-          "Use a public or untrusted network profile where supported",
-          "Disable the firewall",
-          "Share administrator credentials"
-        ],
-        "correctOption": 1,
-        "explanation": "A public profile generally reduces device discoverability and sharing exposure."
-      },
-      {
-        "id": "CT-A06-M22-L05-Q02",
-        "prompt": "Why should unused file sharing be disabled?",
-        "options": [
-          "It reduces unnecessary paths to local files",
-          "It makes Wi-Fi faster in every case",
-          "It hides the device's IMEI",
-          "It prevents all phishing"
-        ],
-        "correctOption": 0,
-        "explanation": "Services that are not needed should not be exposed on shared networks."
-      },
-      {
-        "id": "CT-A06-M22-L05-Q03",
-        "prompt": "How should sensitive school or customer documents be shared?",
-        "options": [
-          "Through an approved service with access limited to intended recipients",
-          "In a public network folder",
-          "Using an open guest account",
-          "By posting them in a group chat"
-        ],
-        "correctOption": 0,
-        "explanation": "Sensitive information requires controlled access and an approved sharing process."
-      },
-      {
-        "id": "CT-A06-M22-L05-Q04",
-        "prompt": "Does sharing a Wi-Fi network automatically mean every user can read all device traffic?",
-        "options": [
-          "Yes, always",
-          "No; encryption and device protections matter, but unnecessary services still create risk",
-          "Yes, if the network is public",
-          "Only if the phone is Android"
-        ],
-        "correctOption": 1,
-        "explanation": "Avoid overstating the risk: encryption protects much traffic, while exposed local services may still be vulnerable."
-      }
-    ]
-  },
+  {
+  "lessonId": "CT-A06-M22-L05",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Shared networks are used in homes, schools, cafés, hotels, offices, libraries and community spaces. They make connectivity convenient, but a shared internet connection should not mean unrestricted access between every connected device. Safe use requires attention to the network itself, the settings on your device, the information you share and the accounts you access."
+    },
+    {
+      "type": "heading",
+      "text": "Understand what shared network means"
+    },
+    {
+      "type": "paragraph",
+      "text": "A shared network is one used by multiple people or devices, often with different owners and levels of trust. A home network may include family phones, smart televisions, visitors and work laptops. A school or office network may connect staff computers, printers, cameras, student devices and guest phones. A public hotspot may connect people who have no relationship with one another. The network operator, configuration and protections vary from place to place."
+    },
+    {
+      "type": "paragraph",
+      "text": "Being on the same Wi-Fi does not automatically allow everyone to read all traffic or open every device. Encryption, operating-system firewalls, authentication and network isolation can prevent many forms of access. However, exposed file shares, weak local passwords, outdated services and unsafe device settings may create opportunities for unauthorised access. Treat a network you do not control as untrusted unless its owner provides clear, verified guidance."
+    },
+    {
+      "type": "heading",
+      "text": "Choose the right network profile"
+    },
+    {
+      "type": "paragraph",
+      "text": "Many computers let you classify a network as private or public. The names and behaviour differ by operating system, but the general purpose is to apply different discovery and sharing defaults. A private profile may allow trusted devices to discover one another and share printers or files. A public profile is generally more restrictive and is appropriate for unfamiliar networks such as café or airport Wi-Fi."
+    },
+    {
+      "type": "steps",
+      "title": "Before using an unfamiliar network",
+      "items": [
+        "Select the public or untrusted profile where your device offers this setting.",
+        "Keep the built-in firewall enabled; do not disable it to solve a connection problem without trusted technical guidance.",
+        "Turn off network discovery and file, printer or media sharing unless there is a clear need.",
+        "Disable automatic connection to unknown wireless networks.",
+        "Confirm the network name with the venue or network owner through a trusted channel.",
+        "Avoid saving a shared network password on devices that other people can access."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Control file and printer sharing"
+    },
+    {
+      "type": "paragraph",
+      "text": "File sharing allows people or devices to access selected folders over a network. Printer sharing and media discovery provide similar convenience. These features should be enabled only when needed, and permissions should identify who is allowed to use them. A folder shared with broad access may expose documents to more people than intended, particularly if the device joins a network with many unfamiliar users."
+    },
+    {
+      "type": "paragraph",
+      "text": "Do not assume that a folder is private because its name is difficult to guess. Use account-based access controls, limit permissions to the smallest appropriate group and remove shares when they are no longer required. Avoid sharing an entire drive when only one file or folder needs to be transferred. On a work or school device, follow the organisation's approved file-sharing process."
+    },
+    {
+      "type": "heading",
+      "text": "Protect sensitive information on shared networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sensitive information includes identity documents, student records, customer details, financial records, passwords, health information and confidential business files. A public folder, open network share or device-to-device transfer is not an appropriate default location for such information. Use an approved service that supports authentication, access restrictions and appropriate retention controls. Confirm the recipient before sharing and remove access when the task is complete."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Convenience is not permission",
+      "body": "Do not expose student, customer, colleague or family information to other network users simply because sharing is easier. Share only what is necessary, with the intended recipients and through an approved channel."
+    },
+    {
+      "type": "heading",
+      "text": "Use accounts and devices safely"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use separate user accounts where practical, lock your screen when stepping away and avoid using administrator privileges for everyday tasks. A network password does not authenticate someone to your laptop or protect files after a person gains access to an unlocked device. Keep operating systems, browsers and applications updated, and use unique passwords and multi-factor authentication for important accounts."
+    },
+    {
+      "type": "paragraph",
+      "text": "Be cautious with shared computers. Do not save passwords in a browser on a public or borrowed device, leave accounts signed in or download sensitive documents to a shared desktop. Sign out of services, close private sessions and remove local copies when permitted and appropriate. If you cannot establish that a device is under your control, avoid using it for banking, sensitive work or account recovery."
+    },
+    {
+      "type": "heading",
+      "text": "Handle printers, USB devices and local transfers carefully"
+    },
+    {
+      "type": "paragraph",
+      "text": "A shared printer may retain queued documents or print confidential pages where other people can collect them. Confirm the printer and collection point before sending sensitive material, and follow workplace procedures for secure printing. Do not connect an unknown USB drive or accept unexpected file transfers just because another person is on the same network. Files received from others should be treated cautiously and scanned using trusted security tools where available."
+    },
+    {
+      "type": "heading",
+      "text": "Use public Wi-Fi with care"
+    },
+    {
+      "type": "paragraph",
+      "text": "Public Wi-Fi is useful, but the network name, sign-in page and operator should be verified. A fake hotspot can imitate a venue's network. Use secure HTTPS connections, check the exact domain, and stop if a browser displays a certificate warning. A VPN may add protection for traffic between your device and a trusted VPN endpoint, but it does not make fraudulent websites safe or protect a compromised device."
+    },
+    {
+      "type": "steps",
+      "title": "A safer public Wi-Fi routine",
+      "items": [
+        "Ask venue staff or consult official venue instructions to confirm the exact network name and any sign-in process.",
+        "Do not enter bank, email or workplace passwords into an unexpected captive portal.",
+        "Use your mobile data or another trusted connection for sensitive activity if the public network cannot be verified.",
+        "Keep device sharing and discovery disabled while connected to unfamiliar networks.",
+        "Avoid accepting unknown certificates, installing profiles or downloading applications to gain access.",
+        "Disconnect when finished and remove the saved network if you do not expect to use it again."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand guest networks and network isolation"
+    },
+    {
+      "type": "paragraph",
+      "text": "A well-configured guest network provides internet access without allowing visitors to reach private household or business devices. Some routers offer client isolation, which limits communication between devices on the same wireless network. These controls are useful but depend on the equipment and configuration; the presence of a guest network name alone does not prove that isolation is correctly enabled."
+    },
+    {
+      "type": "paragraph",
+      "text": "Businesses should keep payment terminals, administrative systems, servers and staff devices separate from visitor access where practical. Schools should consider the different needs of staff, students, visitors and critical systems. Complex network separation should be designed and maintained by authorised personnel. Users should not change router or firewall settings without permission."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise unusual behaviour and report it"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unexpected prompts to share files, unfamiliar devices appearing in a local discovery list, repeated login requests, or a printer receiving documents you did not send may warrant attention. These signs can also have benign explanations, such as shared equipment, software updates or configuration mistakes. Record what you observed and contact the network owner or IT support rather than attempting to access unknown devices."
+    },
+    {
+      "type": "scenario",
+      "title": "Student records on a community hotspot",
+      "setting": "A teacher supporting a school outreach activity in Yakurr uses a personal laptop on a community hotspot.",
+      "situation": "The laptop still has file sharing enabled from a previous home setup. A folder containing student attendance records is shared broadly, although the teacher only needs to upload one report to the school's approved system.",
+      "evidence": [
+        "The hotspot is used by people whose devices the teacher does not control.",
+        "The shared folder contains personal student information.",
+        "The folder permissions are broader than the current task requires.",
+        "The school already provides an approved service for submitting the report."
+      ],
+      "decision": "What should the teacher do before continuing the task?",
+      "consequence": "Depending on device and network protections, unnecessary sharing may make the folder discoverable or accessible to unintended users and expose student information.",
+      "response": "Disable unnecessary file sharing, restrict access to the student records and use the school's approved service to submit only the required report. If the information may already have been exposed, notify the school’s authorised data or IT contact and follow its incident process."
+    },
+    {
+      "type": "heading",
+      "text": "Respond if you may have exposed information"
+    },
+    {
+      "type": "steps",
+      "title": "Contain and report a possible exposure",
+      "items": [
+        "Stop the unnecessary sharing or disconnect from the unfamiliar network if it is safe to do so.",
+        "Restrict or remove the affected share using settings you are authorised to manage.",
+        "Notify the data owner, school, employer or network administrator promptly, especially if personal or regulated information is involved.",
+        "Record which files or accounts may have been exposed, when the event occurred and what actions you took.",
+        "If credentials may have been exposed, change them from a trusted device and review active sessions.",
+        "Preserve relevant logs or screenshots according to the organisation's evidence-handling rules; do not delete records needed for investigation.",
+        "Follow the organisation's reporting and notification requirements rather than deciding alone that the incident is harmless."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Shared networks require layered controls",
+      "body": "Security teams combine network segmentation and guest isolation with endpoint firewalls, identity-based access, least privilege, data classification and secure collaboration tools. They review who can access each share, whether the service is necessary and whether access is removed when roles or tasks change. A network control cannot replace appropriate permissions on the device and the data."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Share less, restrict access and verify the network",
+      "body": "Use public profiles on unfamiliar networks, keep firewalls enabled, disable unnecessary discovery and sharing, protect sensitive files and report suspicious activity through authorised channels."
+    },
+    {
+      "type": "practical-action",
+      "title": "Review sharing settings on one device",
+      "text": "On a device you own or are authorised to manage, review its network profile, firewall status, discovery and file-sharing settings. Check whether any shared folder is necessary and who can access it. Disable unnecessary sharing or ask the administrator to make the change. Do not inspect other users' devices or change systems without permission."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M22-L05-Q01",
+      "prompt": "You connect a personal laptop to an unfamiliar café Wi-Fi network. Which network profile is generally the safer choice where the operating system offers public and private profiles?",
+      "options": [
+        "Public or untrusted profile",
+        "Private profile with broad discovery",
+        "Domain profile with shared administration",
+        "Any profile after hiding the device name"
+      ],
+      "correctOption": 0,
+      "explanation": "A public profile generally applies more restrictive discovery and sharing defaults for networks you do not control."
+    },
+    {
+      "id": "CT-A06-M22-L05-Q02",
+      "prompt": "A folder contains confidential student records, but the teacher only needs to send one report. What is the safest approach?",
+      "options": [
+        "Share the entire folder with everyone on the local network",
+        "Copy the folder to a public shared drive",
+        "Use the school's approved service and give access only to intended recipients",
+        "Rename the folder so other users will not notice it"
+      ],
+      "correctOption": 2,
+      "explanation": "The approved service and limited permissions reduce unnecessary exposure; sharing an entire folder is broader than the task requires."
+    },
+    {
+      "id": "CT-A06-M22-L05-Q03",
+      "prompt": "Why should file and printer sharing be disabled when they are not needed on an unfamiliar network?",
+      "options": [
+        "It guarantees that the device cannot be infected",
+        "It reduces unnecessary services and access paths available to other network users",
+        "It prevents the internet provider from seeing any metadata",
+        "It automatically encrypts every file on the device"
+      ],
+      "correctOption": 1,
+      "explanation": "Disabling unneeded sharing reduces discoverability and potential access paths; it does not guarantee protection against every threat."
+    },
+    {
+      "id": "CT-A06-M22-L05-Q04",
+      "prompt": "A shared Wi-Fi network contains several unfamiliar devices. Which statement is most accurate?",
+      "options": [
+        "Every connected user can automatically read all traffic",
+        "Every connected device can automatically open every other device",
+        "A shared network is always compromised",
+        "Encryption and device protections limit many risks, but exposed local services can still create vulnerabilities"
+      ],
+      "correctOption": 3,
+      "explanation": "Being on the same Wi-Fi does not automatically expose all traffic or devices; encryption, firewalls and permissions matter, while unnecessary exposed services still need attention."
+    }
+  ]
+},
   "CT-A06-M22-L06": {
     "lessonId": "CT-A06-M22-L06",
     "version": "1.0",
