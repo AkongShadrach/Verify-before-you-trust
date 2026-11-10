@@ -974,7 +974,7 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A08-M29-L04": {
     "lessonId": "CT-A08-M29-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1049,6 +1049,183 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Do not wipe or reset affected devices as a first reaction. Preserve evidence and involve the responsible technical team, especially in business or safety-critical environments."
       },
       {
+        "type": "heading",
+        "text": "Choose the right containment boundary"
+      },
+      {
+        "type": "paragraph",
+        "text": "Containment should be broad enough to stop the threat but narrow enough to avoid unnecessary damage. A single compromised personal account may require session revocation and credential recovery. A business laptop showing signs of ransomware may need network isolation by authorised IT staff. If several systems share credentials, cloud storage or network access, responders must consider whether the incident has moved beyond the first device."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Match containment to the affected asset",
+        "items": [
+          "Email or social account: use the official security controls to end unfamiliar sessions, secure recovery methods and prevent further impersonation.",
+          "Bank or payment account: contact the provider through a verified channel, request appropriate account protection and pause suspicious transactions.",
+          "Cryptocurrency wallet: treat a disclosed recovery phrase as compromised; seek safe transfer guidance from trusted wallet documentation and never share the phrase again.",
+          "Personal device: stop sensitive activity and seek trusted technical help; avoid installing unverified cleaners or remote-access tools.",
+          "Business endpoint: follow the organisation's isolation procedure and notify the authorised incident team.",
+          "Cloud or shared service: use approved administrative controls to restrict affected access while preserving audit records.",
+          "Public-facing website: escalate to the authorised hosting or security team before making changes that could erase logs or disrupt legitimate users."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Contain account compromise"
+      },
+      {
+        "type": "steps",
+        "title": "Secure an account using trusted access",
+        "items": [
+          "Use a device you believe is safe and access the service through its official application or a known address.",
+          "If you can still sign in, review active sessions and revoke sessions you cannot recognise.",
+          "Change the password to a unique one that is not reused elsewhere, following the provider's recovery guidance.",
+          "Check recovery email addresses, phone numbers, multi-factor methods, forwarding rules and connected applications for unauthorised changes.",
+          "Enable or restore strong multi-factor authentication using a method supported by the provider.",
+          "Secure the email account and phone number used to recover other important accounts.",
+          "Notify contacts who may have received fraudulent messages, using a separate trusted channel.",
+          "If access has been lost, use the official account-recovery process and warn the provider about suspected compromise."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not change passwords from a device you still suspect is compromised",
+        "body": "A malicious application or remote-access attacker may capture new credentials. Use a trusted device and seek technical assistance where necessary."
+      },
+      {
+        "type": "heading",
+        "text": "Contain financial and cryptocurrency incidents"
+      },
+      {
+        "type": "paragraph",
+        "text": "Speed matters when money may still be moving. Contact the bank, card issuer, mobile-money provider, exchange or payment service using contact details independently obtained from its official source. Ask what protective steps are available, such as blocking a card, restricting transfers, securing a profile or flagging a transaction. Provide transaction references and relevant times, but never disclose a password, OTP, PIN or recovery phrase to someone claiming to help."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Financial containment priorities",
+        "items": [
+          "Pause or stop a pending payment where the provider's process allows it.",
+          "Report unauthorised transactions immediately and request a case or reference number.",
+          "Secure compromised banking, email and mobile-network accounts that may enable further access.",
+          "Preserve receipts, transaction IDs, wallet addresses and relevant timestamps.",
+          "For cryptocurrency, understand that confirmed blockchain transfers are generally difficult or impossible to reverse; alert the relevant exchange or service promptly if one is involved.",
+          "Beware of recovery agents who demand upfront fees, remote access or secret credentials."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A suspicious transfer from a mobile banking account",
+        "setting": "A market trader in Port Harcourt notices a transfer notification for a transaction they did not authorise.",
+        "situation": "The trader still has access to the banking application and is receiving calls from someone claiming to be bank support who asks for an OTP to stop the transfer.",
+        "evidence": [
+          "A transaction was not authorised by the account holder.",
+          "The caller's identity has not been verified.",
+          "The caller is requesting a one-time authentication code.",
+          "The account may remain exposed to further transactions."
+        ],
+        "decision": "What should the trader do immediately?",
+        "consequence": "Sharing the OTP could authorise another transaction or give the caller additional account access.",
+        "response": "End the call without sharing any code. Contact the bank using the number in its official application, card or independently verified website. Report the transaction, request appropriate account protection and preserve the transaction reference and alert."
+      },
+      {
+        "type": "heading",
+        "text": "Contain suspected malware and ransomware"
+      },
+      {
+        "type": "paragraph",
+        "text": "For a personal device, stop entering passwords or conducting financial activity on it and seek help from a trusted technician. For an organisation, notify the authorised response team and follow its isolation procedure. Disconnecting a device from Wi-Fi or wired networks may reduce communication or spread, but do not improvise on medical, industrial, public-safety or other critical systems. Follow the responsible operator's emergency instructions."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Actions to avoid during malware containment",
+        "items": [
+          "Do not download random removal tools or decryptors from search results or social media.",
+          "Do not delete ransom notes, suspicious files or system logs simply to make the screen look normal.",
+          "Do not connect backup drives to a device that may still be infected.",
+          "Do not continue using shared folders or removable media without guidance.",
+          "Do not power off or restart critical equipment unless the authorised response procedure directs it.",
+          "Do not pay a ransom or negotiate on behalf of an organisation without authorised decision-makers and expert advice."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Contain data exposure and impersonation"
+      },
+      {
+        "type": "steps",
+        "title": "Reduce further exposure",
+        "items": [
+          "Identify the exposed link, account, folder or communication channel.",
+          "Use authorised controls to revoke public sharing or restrict access where safe.",
+          "Preserve the sharing settings, relevant access records and a copy of the notification.",
+          "Notify the organisation's privacy, security or incident lead if personal or confidential information may be involved.",
+          "Warn affected people only through an approved communication route and avoid publishing sensitive details.",
+          "Check whether the exposed information enables password resets, impersonation, financial fraud or physical risk.",
+          "Follow the organisation's incident reporting and legal requirements; do not make unsupported claims about the number of affected people."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A public link exposes learner records",
+        "setting": "A school staff member discovers that a cloud folder containing learner records can be opened by anyone with its link.",
+        "situation": "The folder was shared to make a report easier to distribute. The staff member does not know who has opened or downloaded the files.",
+        "evidence": [
+          "The folder contains personal information.",
+          "The sharing setting permits access beyond the intended recipients.",
+          "The link may already have been forwarded.",
+          "The number of people who accessed the information is not yet known."
+        ],
+        "decision": "How can the school reduce exposure without destroying useful records?",
+        "consequence": "Leaving the link public may allow further access, while deleting the folder could destroy information needed to understand the incident.",
+        "response": "Notify the authorised school technology or privacy lead. Use approved controls to restrict the link, preserve relevant sharing and access records, identify the information involved and follow the school's reporting procedure."
+      },
+      {
+        "type": "heading",
+        "text": "Coordinate containment in an organisation"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Good coordination practices",
+        "items": [
+          "Assign a clear incident lead or use the organisation's established escalation structure.",
+          "Give staff simple instructions about what to stop, what to preserve and whom to contact.",
+          "Use a trusted communication channel if email or collaboration accounts may be compromised.",
+          "Record who approved significant containment decisions and when they occurred.",
+          "Coordinate with service providers, banks, hosting companies or network operators through verified contacts.",
+          "Keep containment actions proportionate to the affected system and its operational importance.",
+          "Avoid public speculation, blame or disclosure of sensitive technical details."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Authority matters",
+        "body": "Only people with the appropriate responsibility should make disruptive changes to organisational systems. An employee who notices an incident should report it promptly and follow safe instructions rather than independently administering the network."
+      },
+      {
+        "type": "heading",
+        "text": "Record containment actions and reassess"
+      },
+      {
+        "type": "paragraph",
+        "text": "Containment is not complete simply because one alert disappears. Confirm whether the unauthorised activity has stopped, whether other accounts or devices remain exposed and whether new evidence changes the scope. Keep a concise action log with the time, person responsible, system affected, action taken, reason and result. This helps the response team avoid repeating risky steps and provides a reliable handover to investigation and recovery."
+      },
+      {
+        "type": "practical-action",
+        "title": "Build a safe containment plan",
+        "items": [
+          "Choose a fictional incident involving an account, device, payment, data exposure or business service.",
+          "Identify the asset at risk and whether the threat is still active.",
+          "Select the narrowest safe containment action that can reduce further harm.",
+          "Identify who is authorised to carry out or approve the action.",
+          "Name the trusted device, provider or communication channel that should be used.",
+          "List evidence that must be preserved before, during or after containment.",
+          "Identify one action that should not be taken because it could destroy evidence or create safety or operational harm.",
+          "Write how you would confirm that the immediate exposure has been reduced and when the risk should be reassessed."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Containment decisions are environment-specific",
         "body": "Responders balance lateral movement, data exfiltration, service availability and evidence preservation. Isolation can reduce spread, but poorly planned shutdowns may destroy volatile evidence or interrupt essential services."
@@ -1060,56 +1237,56 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Stop ongoing exposure, use authorised controls, preserve evidence and involve the right response team."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M29-L04-Q01",
-        "prompt": "What is the main purpose of containment?",
-        "options": [
-          "To punish the attacker",
-          "To limit ongoing exposure and prevent additional harm",
-          "To erase every log",
-          "To restore all systems immediately"
-        ],
-        "correctOption": 1,
-        "explanation": "Containment limits the incident; eradication and recovery are separate stages."
-      },
-      {
-        "id": "CT-A08-M29-L04-Q02",
-        "prompt": "A staff member sees ransomware on a work computer. What is the safest response?",
-        "options": [
-          "Run an unknown decryption tool",
-          "Notify the authorised response team and follow safe isolation guidance",
-          "Delete the ransom note and logs",
-          "Continue using shared folders"
-        ],
-        "correctOption": 1,
-        "explanation": "Unauthorised experimentation can worsen spread or destroy evidence."
-      },
-      {
-        "id": "CT-A08-M29-L04-Q03",
-        "prompt": "Why should a user avoid wiping an affected device immediately?",
-        "options": [
-          "It may destroy evidence needed to understand and investigate the incident",
-          "It always makes the device faster",
-          "It automatically restores backups",
-          "It is required by every provider"
-        ],
-        "correctOption": 0,
-        "explanation": "Evidence and logs may be important for investigation and recovery decisions."
-      },
-      {
-        "id": "CT-A08-M29-L04-Q04",
-        "prompt": "Should an ordinary employee disconnect a critical safety system without guidance?",
-        "options": [
-          "Yes, always",
-          "No; follow the responsible emergency procedure and prioritise physical safety",
-          "Only if a chat group recommends it",
-          "Yes, then delete the logs"
-        ],
-        "correctOption": 1,
-        "explanation": "Containment must account for safety, authority and operational impact."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M29-L04-Q01",
+          "prompt": "What is the main purpose of containment?",
+          "options": [
+            "To punish the attacker",
+            "To limit ongoing exposure and prevent additional harm",
+            "To erase every log",
+            "To restore all systems immediately"
+          ],
+          "correctOption": 1,
+          "explanation": "Containment limits the incident; eradication and recovery are separate stages."
+        },
+        {
+          "id": "CT-A08-M29-L04-Q02",
+          "prompt": "A staff member sees ransomware on a work computer. What is the safest response?",
+          "options": [
+            "Run an unknown decryption tool",
+            "Delete the ransom note and logs",
+            "Continue using shared folders",
+            "Notify the authorised response team and follow safe isolation guidance"
+          ],
+          "correctOption": 3,
+          "explanation": "Unauthorised experimentation can worsen spread or destroy evidence."
+        },
+        {
+          "id": "CT-A08-M29-L04-Q03",
+          "prompt": "Why should a user avoid wiping an affected device immediately?",
+          "options": [
+            "It may destroy evidence needed to understand and investigate the incident",
+            "It always makes the device faster",
+            "It automatically restores backups",
+            "It is required by every provider"
+          ],
+          "correctOption": 0,
+          "explanation": "Evidence and logs may be important for investigation and recovery decisions."
+        },
+        {
+          "id": "CT-A08-M29-L04-Q04",
+          "prompt": "Should an ordinary employee disconnect a critical safety system without guidance?",
+          "options": [
+            "Yes, always",
+            "Only if a chat group recommends it",
+            "No; follow the responsible emergency procedure and prioritise physical safety",
+            "Yes, then delete the logs"
+          ],
+          "correctOption": 2,
+          "explanation": "Containment must account for safety, authority and operational impact."
+        }
+      ]
   },
   "CT-A08-M29-L05": {
     "lessonId": "CT-A08-M29-L05",
