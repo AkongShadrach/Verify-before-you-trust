@@ -6,7 +6,7 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
 
-type PiUser = { uid: string; username: string };
+type PiUser = { uid: string; username: string };\ntype PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number };
 
 const navItems = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
@@ -21,7 +21,7 @@ const navItems = [
 
 export default function CyberTrustDashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<PiUser | null>(null);
+  const [user, setUser] = useState<PiUser | null>(null);\n  const [progress, setProgress] = useState<PiProgress | null>(null);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -38,7 +38,7 @@ export default function CyberTrustDashboardPage() {
           router.replace("/pi/onboarding");
           return;
         }
-        if (active) setUser(data.user);
+        if (active) {\n          setUser(data.user);\n          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0 });\n        }
       })
       .catch(() => router.replace("/"))
       .finally(() => { if (active) setLoading(false); });
@@ -93,9 +93,9 @@ export default function CyberTrustDashboardPage() {
           </section>
 
           <section className="ct-home-stats" aria-label="Your CyberTrust progress">
-            <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>XP tracking</strong><span>Begins with your first eligible activity</span></div><b>—</b></article>
-            <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Learning progress</strong><span>Your completed lessons will appear here</span></div><b>—</b></article>
-            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><ShieldCheck size={21}/></span><div><strong>Security practice</strong><span>Challenge results will be tracked here</span></div><b>—</b></article>
+            <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>Total experience</strong><span>Level {progress?.current_level ?? "—"}</span></div><b>{progress ? progress.total_xp.toLocaleString() : "—"}</b></article>
+            <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Lessons completed</strong><span>{progress?.lessons_started ?? "—"} lessons started</span></div><b>{progress?.lessons_completed ?? "—"}</b></article>
+            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><ShieldCheck size={21}/></span><div><strong>Challenge accuracy</strong><span>{progress?.challenges_attempted ?? "—"} attempts recorded</span></div><b>{progress ? progress.challenges_completed : "—"}</b></article>
           </section>
 
           <section className="ct-home-section">
