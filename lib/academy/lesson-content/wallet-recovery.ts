@@ -439,143 +439,222 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M24-L03": {
-    "lessonId": "CT-A07-M24-L03",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Recovery phrase theft is often achieved through deception rather than advanced cryptography. Attackers impersonate wallet support, build fake claim pages, distribute malicious applications or pressure users to reveal their words. Recognising these patterns is essential because a stolen phrase can allow an attacker to restore the wallet elsewhere."
-      },
-      {
-        "type": "heading",
-        "text": "Common theft techniques"
-      },
-      {
-        "type": "bullet-list",
-        "title": "How attackers try to obtain recovery material",
-        "items": [
-          "Fake support: an impostor claims to fix a wallet, verify an account or recover missing assets.",
-          "Phishing websites: cloned wallet pages request recovery words under the guise of synchronisation, migration or security checks.",
-          "Fake airdrops and giveaways: a reward claim requires users to enter a phrase or connect to a deceptive site.",
-          "Malicious apps and extensions: software imitates a wallet or captures sensitive input.",
-          "Impersonated community moderators: attackers contact users privately after seeing a help request.",
-          "Remote-access manipulation: a caller persuades a user to share their screen or install remote-control software."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Understand the attacker's pressure tactics"
-      },
-      {
-        "type": "paragraph",
-        "text": "Scammers commonly combine authority, urgency, fear and reward. They may claim that funds are frozen, a wallet will expire, a migration is incomplete or a limited reward will disappear. A countdown, official-looking badge or technical vocabulary does not prove that the request is genuine."
-      },
-      {
-        "type": "scenario",
-        "title": "A fake wallet migration notice",
-        "setting": "A Pi and cryptocurrency community member in Cross River sees a post announcing an urgent wallet migration.",
-        "situation": "A linked page uses familiar branding and says the wallet will be suspended unless the user enters the recovery phrase before midnight.",
-        "evidence": [
-          "The notice is shared by an unverified account.",
-          "The destination is not confirmed through official project channels.",
-          "The page asks for the recovery phrase.",
-          "The deadline creates fear and discourages independent verification."
-        ],
-        "decision": "Should the member enter the phrase to avoid losing access?",
-        "consequence": "The attacker may restore the wallet and transfer assets; the deadline is designed to rush the decision.",
-        "response": "Do not enter the phrase. Close the page, check announcements through independently reached official channels and report the impersonation. Never use a recovery link supplied only by the suspicious message."
-      },
-      {
-        "type": "heading",
-        "text": "Recognise suspicious requests"
-      },
-      {
-        "type": "steps",
-        "title": "Stop when you see these behaviours",
-        "items": [
-          "A person asks you to reveal or photograph recovery words.",
-          "A website requests the phrase to claim a reward, verify identity or unlock a balance.",
-          "A stranger offers guaranteed recovery of funds in exchange for a phrase or upfront payment.",
-          "An application asks for recovery material outside the expected wallet restoration process.",
-          "A caller asks you to install remote-access software or share your screen while opening a wallet.",
-          "A message says you must act immediately and must not contact official support independently."
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "A wallet may legitimately ask you to enter recovery material when you deliberately restore that wallet in its genuine application. The distinction is who initiated the process, whether the software is authentic and whether you are entering the phrase locally into the expected recovery flow—not sending it to another person or an unverified website."
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A recovery phrase entered into a fake page may be compromised immediately",
-        "body": "Do not assume that deleting browser history or closing the tab removes the exposure. If you entered the phrase, treat the wallet as compromised and follow a safe incident response plan."
-      },
-      {
-        "type": "professional-insight",
-        "title": "The attack surface includes people and interfaces",
-        "body": "Investigations should consider the initial message, impersonated identity, domain, application source, remote-access tools and transaction history. Preserve evidence and avoid revisiting malicious pages from the affected device."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Urgency is not proof of authority",
-        "body": "No giveaway, support agent or migration notice should persuade you to disclose recovery words. Verify announcements independently."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M24-L03-Q01",
-        "prompt": "Which is a common recovery phrase theft method?",
-        "options": [
-          "A fake support agent asking for the phrase",
-          "A public wallet address receiving funds",
-          "A blockchain block confirmation",
-          "A normal device screen lock"
-        ],
-        "correctOption": 0,
-        "explanation": "Impersonated support is a common social-engineering method."
-      },
-      {
-        "id": "CT-A07-M24-L03-Q02",
-        "prompt": "A migration page threatens wallet suspension unless you enter your phrase tonight. What is the safest response?",
-        "options": [
-          "Enter the phrase before the deadline",
-          "Stop and verify the announcement through independently reached official channels",
-          "Send the phrase to the moderator",
-          "Install the page's browser extension"
-        ],
-        "correctOption": 1,
-        "explanation": "Urgency and requests for recovery material are strong warning signs."
-      },
-      {
-        "id": "CT-A07-M24-L03-Q03",
-        "prompt": "When might entering a recovery phrase be expected?",
-        "options": [
-          "When an unknown caller requests it",
-          "When you deliberately restore your wallet inside its genuine application",
-          "When claiming an unsolicited prize",
-          "When a social media moderator asks"
-        ],
-        "correctOption": 1,
-        "explanation": "A genuine, user-initiated wallet recovery flow may require the phrase locally."
-      },
-      {
-        "id": "CT-A07-M24-L03-Q04",
-        "prompt": "What should you do if you entered your phrase into a fake website?",
-        "options": [
-          "Only clear browser history",
-          "Treat the wallet as compromised and follow a safe response plan",
-          "Wait for the attacker to contact you",
-          "Share the phrase with another helper"
-        ],
-        "correctOption": 1,
-        "explanation": "Closing the page does not undo phrase disclosure; the wallet's control material must be treated as exposed."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M24-L03",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Recovery phrase theft is often achieved through deception rather than advanced cryptography. Attackers impersonate wallet support, build fake claim pages, distribute malicious applications, exploit exposed devices or pressure users into revealing their words. A valid phrase may allow an attacker to restore the wallet elsewhere and control assets associated with it. Learning the attack patterns helps you recognise the request before disclosure occurs."
+    },
+    {
+      "type": "heading",
+      "text": "Understand why recovery phrases are targeted"
+    },
+    {
+      "type": "paragraph",
+      "text": "A recovery phrase can provide access to the cryptographic keys used by a wallet. Unlike a password reset for an ordinary website, disclosure may allow an attacker to create a separate wallet installation and act independently of the victim's device. Changing an application password or deleting a suspicious message does not make an exposed phrase secret again."
+    },
+    {
+      "type": "paragraph",
+      "text": "Attackers often target people when they are worried, excited or confused: after a failed transfer, a wallet update, an account migration announcement, a new token launch or a public request for technical help. They may monitor public groups and contact users privately, using details from the conversation to make their approach seem credible."
+    },
+    {
+      "type": "heading",
+      "text": "Common recovery phrase theft techniques"
+    },
+    {
+      "type": "bullet-list",
+      "title": "How attackers try to obtain recovery material",
+      "items": [
+        "Fake support: an impostor claims to fix a wallet, verify an account, reverse a transaction or recover missing assets.",
+        "Phishing websites: cloned wallet pages request recovery words under the guise of synchronisation, migration, validation or security checks.",
+        "Fake airdrops and giveaways: a reward claim asks users to enter a phrase or approve a deceptive wallet connection.",
+        "Malicious applications and browser extensions: software imitates a genuine wallet or captures sensitive information entered by the user.",
+        "Impersonated community moderators: attackers contact users privately after seeing a help request in a public group.",
+        "Remote-access manipulation: a caller persuades a user to install remote-control software or share a screen while opening wallet settings.",
+        "Fake technical tools: websites claim to check wallet health, validate a phrase or scan a transaction but collect the recovery words."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Recognise the psychology behind the attack"
+    },
+    {
+      "type": "paragraph",
+      "text": "Scammers commonly combine authority, urgency, fear, curiosity and reward. They may claim that funds are frozen, a wallet will expire, a migration is incomplete, a security incident requires immediate action or a limited reward will disappear. A countdown, official-looking badge, familiar logo or technical vocabulary does not prove that the request is genuine."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Pressure tactics to notice",
+      "items": [
+        "Urgency: a short deadline is used to prevent you from checking independently.",
+        "Fear: the message threatens suspension, loss of funds or permanent account closure.",
+        "Authority: the sender claims to be a developer, administrator, exchange employee or security investigator.",
+        "Reward: a bonus, airdrop or investment opportunity is offered in exchange for a quick action.",
+        "Isolation: the sender tells you not to contact official support or discuss the request with anyone else.",
+        "Blame or shame: the attacker makes you feel responsible for a technical problem and pushes you to comply."
+      ]
+    },
+    {
+      "type": "scenario",
+      "title": "A fake wallet migration notice",
+      "setting": "A Pi and cryptocurrency community member in Cross River sees a post announcing an urgent wallet migration.",
+      "situation": "A linked page uses familiar branding and says the wallet will be suspended unless the user enters the recovery phrase before midnight. A person claiming to be a moderator sends a private message offering to guide the process.",
+      "evidence": [
+        "The notice is shared by an unverified account and the destination domain has not been independently confirmed.",
+        "The page asks for the recovery phrase rather than directing users to an independently verified official application.",
+        "The moderator initiated an unsolicited private conversation.",
+        "The deadline and threat of suspension are designed to discourage independent verification."
+      ],
+      "decision": "Should the member enter the phrase to avoid losing access?",
+      "consequence": "The attacker may restore the wallet and transfer assets. The deadline is a pressure tactic, not evidence that the migration is genuine.",
+      "response": "Do not enter the phrase. Close the page, reach official project or wallet channels independently, compare the announcement with verified information and report the impersonation. Never use a recovery link supplied only by the suspicious message."
+    },
+    {
+      "type": "heading",
+      "text": "Inspect suspicious websites and applications safely"
+    },
+    {
+      "type": "paragraph",
+      "text": "Look carefully at the complete domain name, not just the logo, page design or words in the link. Attackers may use misspellings, extra words, misleading subdomains, lookalike characters or unrelated domain endings. A padlock or HTTPS connection only indicates an encrypted connection to that site; it does not prove that the site is genuine or trustworthy."
+    },
+    {
+      "type": "paragraph",
+      "text": "Download wallet software only through independently verified official sources. Check the publisher and application details, and be cautious of sponsored search results, links in group chats and files sent by strangers. Do not install unknown APKs, browser extensions or remote-access tools to resolve a wallet problem."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise suspicious requests"
+    },
+    {
+      "type": "steps",
+      "title": "Stop when you see these behaviours",
+      "items": [
+        "A person asks you to reveal, photograph or paste recovery words into a conversation.",
+        "A website requests the phrase to claim a reward, verify identity, synchronise a wallet or unlock a balance.",
+        "A stranger offers guaranteed recovery of funds in exchange for a phrase, private key or upfront payment.",
+        "An application asks for recovery material outside the expected wallet restoration process you deliberately initiated.",
+        "A caller asks you to install remote-access software or share your screen while opening wallet recovery information.",
+        "A message says you must act immediately and must not contact official support independently.",
+        "A supposed investigator asks you to move funds to a temporary or safe wallet they control."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Distinguish legitimate wallet recovery from a theft attempt"
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet may legitimately ask you to enter recovery material when you deliberately restore that wallet in its genuine application or trusted hardware-device workflow. The distinction is who initiated the process, whether the software is authentic and whether you are entering the phrase locally into the expected recovery flow. It is not the same as sending the phrase to another person, entering it into a link from a message or submitting it to a website claiming to validate ownership."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "A recovery phrase entered into a fake page may be compromised immediately",
+      "body": "Do not assume that deleting browser history, changing a wallet app password or closing the tab removes the exposure. If you entered the phrase into an untrusted page or application, treat the wallet as compromised and follow a safe incident-response plan."
+    },
+    {
+      "type": "heading",
+      "text": "Respond when you suspect a theft attempt"
+    },
+    {
+      "type": "steps",
+      "title": "If you have not disclosed the phrase",
+      "items": [
+        "Stop interacting with the suspicious person, page or application.",
+        "Do not click further links, download files or install remote-access tools.",
+        "Reach the wallet or project through independently verified official channels.",
+        "Report the fake account, domain or application to the relevant platform and wallet provider.",
+        "Preserve evidence such as messages, URLs, account names and timestamps without copying the recovery phrase into the evidence.",
+        "Warn affected contacts or community administrators through a trusted channel, without forwarding the malicious link as if it were safe."
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "If you already entered or shared the phrase",
+      "items": [
+        "Assume the phrase is exposed; do not use it again or send it to anyone offering to investigate.",
+        "If you still control the assets, use a trusted device and official wallet guidance to create a new wallet with newly generated recovery material.",
+        "Move assets to the new wallet after carefully verifying its address and network; do not move funds to an address supplied by the suspected attacker.",
+        "Check other accounts and networks derived from the exposed phrase, not only the account visible on the screen.",
+        "Preserve transaction IDs, destination addresses, messages and timestamps. Do not publish the recovery phrase.",
+        "Contact relevant exchanges or platforms through verified channels if funds have moved; provide transaction evidence and act promptly."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Blockchain transfers are often difficult or impossible to reverse. Be cautious of anyone who promises guaranteed recovery, asks for another payment to unlock funds or requests the new wallet's recovery phrase. Such follow-up approaches may be recovery scams targeting someone who has already suffered a loss."
+    },
+    {
+      "type": "professional-insight",
+      "title": "The attack surface includes people, devices and interfaces",
+      "body": "An investigation should consider the initial message, impersonated identity, domain, application source, permissions, remote-access tools and subsequent transaction history. Preserve evidence without exposing additional secrets, isolate compromised devices where appropriate and use independently verified channels for incident response."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Urgency is not proof of authority",
+      "body": "No giveaway, support agent, migration notice or recovery specialist should persuade you to disclose recovery words. Verify announcements independently and keep control of your wallet recovery process."
+    },
+    {
+      "type": "practical-action",
+      "title": "Practise identifying a recovery-phrase theft attempt",
+      "text": "Review a suspicious wallet-support or migration message without clicking its links. Identify the sender, domain, requested action, urgency tactic and any request for secret information. Decide how you would verify the announcement through an independently reached official channel. Do not enter, copy or share any real recovery phrase during this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M24-L03-Q01",
+      "prompt": "Which behaviour is a common social-engineering method for stealing a wallet recovery phrase?",
+      "options": [
+        "A fake support agent asks the user to disclose the phrase",
+        "A public receiving address is used to accept a transfer",
+        "A blockchain explorer displays a confirmed transaction",
+        "A device screen lock is enabled"
+      ],
+      "correctOption": 0,
+      "explanation": "Impersonated support is used to persuade victims to reveal recovery material that can restore wallet control."
+    },
+    {
+      "id": "CT-A07-M24-L03-Q02",
+      "prompt": "A migration page threatens wallet suspension unless you enter your recovery phrase tonight. What is the safest response?",
+      "options": [
+        "Enter the phrase before the deadline",
+        "Stop and verify the announcement through independently reached official channels",
+        "Send the phrase to the moderator who shared the notice",
+        "Install the browser extension linked on the page"
+      ],
+      "correctOption": 1,
+      "explanation": "A deadline and threat do not establish legitimacy. Independently verify the announcement and never enter a phrase into an untrusted page."
+    },
+    {
+      "id": "CT-A07-M24-L03-Q03",
+      "prompt": "In which situation may entering a recovery phrase be an expected part of wallet use?",
+      "options": [
+        "An unknown caller requests it during troubleshooting",
+        "You deliberately restore your wallet inside its genuine application",
+        "A social media moderator asks you to prove ownership",
+        "An unsolicited prize page requests it"
+      ],
+      "correctOption": 1,
+      "explanation": "A genuine, user-initiated wallet restoration may require entering the phrase locally in the authentic wallet recovery flow."
+    },
+    {
+      "id": "CT-A07-M24-L03-Q04",
+      "prompt": "You entered your recovery phrase into a fake website. What should you do next?",
+      "options": [
+        "Only clear the browser history and continue using the same wallet",
+        "Treat the wallet as compromised and follow a safe response plan",
+        "Wait for the website operator to contact you",
+        "Send the phrase to another helper for confirmation"
+      ],
+      "correctOption": 1,
+      "explanation": "Closing the page or clearing history does not undo disclosure. The phrase must be treated as exposed, and assets should be secured using trusted wallet-specific guidance."
+    }
+  ]
+},
   "CT-A07-M24-L04": {
     "lessonId": "CT-A07-M24-L04",
     "version": "1.0",
