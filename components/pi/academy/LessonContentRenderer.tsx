@@ -12,7 +12,8 @@ function ContentBlock({ block, index }: { block: LessonContentBlock; index: numb
   if (block.type === "scenario") return <section className="ct-lesson-scenario" key={index}><span>REALISTIC SCENARIO</span><h3>{block.title}</h3><p><strong>Setting:</strong> {block.setting}</p><p><strong>Situation:</strong> {block.situation}</p><div><strong>Evidence to examine</strong><ul>{block.evidence.map((item) => <li key={item}>{item}</li>)}</ul></div><p><strong>Decision point:</strong> {block.decision}</p><p><strong>Possible consequence:</strong> {block.consequence}</p><p><strong>Safer response:</strong> {block.response}</p></section>;
   if (block.type === "steps") return <section className="ct-lesson-block" key={index}><h3>{block.title}</h3><ol>{block.items.map((item) => <li key={item}>{item}</li>)}</ol></section>;
   if (block.type === "professional-insight") return <aside className="ct-lesson-insight" key={index}><span>PROFESSIONAL INSIGHT</span><h3>{block.title}</h3><p>{block.body}</p></aside>;
-  return <section className="ct-lesson-practical" key={index}><span>PRACTICAL ACTION</span><h3>{block.title}</h3><ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul></section>;
+  if (block.type === "practical-action") return <section className="ct-lesson-practical" key={index}><span>PRACTICAL ACTION</span><h3>{block.title}</h3><ul>{block.items.map((item: string) => <li key={item}>{item}</li>)}</ul></section>;
+  return null;
 }
 
 export default function LessonContentRenderer({
