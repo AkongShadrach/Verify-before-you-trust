@@ -49,7 +49,11 @@ export default function AcademyLessonPage() {
   }
 
   const { module, lesson } = record;
-  const lessonContent = getAcademyLessonContent(lesson.id);\n  const orderedLessons = ACADEMY_MODULES.flatMap((academyModule) => academyModule.lessons.map((academyLesson) => ({ module: academyModule, lesson: academyLesson })));\n  const currentLessonIndex = orderedLessons.findIndex((item) => item.lesson.id === lesson.id);\n  const nextLesson = currentLessonIndex >= 0 ? orderedLessons[currentLessonIndex + 1] : undefined;\n  const nextLessonHref = nextLesson?.lesson.title ? `/pi/dashboard/academy/module/${nextLesson.module.slug}/lessons/${nextLesson.lesson.id}` : "/pi/dashboard/academy";
+  const lessonContent = getAcademyLessonContent(lesson.id);
+  const orderedLessons = ACADEMY_MODULES.flatMap((academyModule) => academyModule.lessons.map((academyLesson) => ({ module: academyModule, lesson: academyLesson })));
+  const currentLessonIndex = orderedLessons.findIndex((item) => item.lesson.id === lesson.id);
+  const nextLesson = currentLessonIndex >= 0 ? orderedLessons[currentLessonIndex + 1] : undefined;
+  const nextLessonHref = nextLesson?.lesson.title ? `/pi/dashboard/academy/module/${nextLesson.module.slug}/lessons/${nextLesson.lesson.id}` : "/pi/dashboard/academy";
 
   return (
     <main className="ct-dashboard-app ct-academy-app">
