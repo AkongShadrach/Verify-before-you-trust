@@ -1447,146 +1447,380 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M26-L06": {
     "lessonId": "CT-A07-M26-L06",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 26,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Verifying network and transaction information means confirming that data belongs to the intended blockchain and matches the action you plan to take. Wallet displays, RPC responses and explorer pages are useful, but important decisions should be checked against trusted network documentation and independent evidence."
+        "text": "A transaction hash, a wallet notification or an explorer screenshot is not enough on its own to prove that a payment reached the intended destination. Reliable verification connects the network identity, transaction record, asset, recipient and receiving service requirements. This lesson builds a repeatable method for checking that evidence before you declare a transfer successful."
       },
       {
         "type": "heading",
-        "text": "Verify network identity"
+        "text": "Start with the correct network context"
       },
       {
         "type": "paragraph",
-        "text": "Start with the network name and chain ID shown by the wallet. Compare these with official network documentation. Check the configured RPC endpoint and explorer domain, and confirm that the explorer is displaying the same network. Do not assume that a familiar name or logo proves the configuration is correct."
+        "text": "Every transaction belongs to a particular blockchain network or ledger. Before searching for a transaction, identify the network the sender actually used. Confirm whether it is mainnet, testnet or another environment, and compare its network identifier with authoritative documentation. A valid hash on the wrong network does not establish that the intended recipient has been paid."
       },
       {
         "type": "bullet-list",
-        "title": "Network details to compare",
+        "title": "Establish network identity",
         "items": [
-          "Network name and chain ID or network identifier.",
-          "Official RPC endpoint or independently evaluated provider.",
-          "Explorer domain and supported network.",
-          "Native currency symbol and fee asset.",
-          "Supported token standards and contract addresses.",
-          "Mainnet or testnet environment.",
-          "The recipient service's supported network and deposit requirements."
+          "Network name and chain ID or other network identifier, where applicable.",
+          "Mainnet, testnet or private-network environment.",
+          "The endpoint or provider used to obtain the data and its provenance.",
+          "An explorer that explicitly supports the same network.",
+          "The relevant asset contract or official asset identifier, where tokens are involved.",
+          "The recipient's supported network and deposit requirements."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Verify context before interpreting evidence",
+        "body": "A transaction hash is meaningful only when you know which network to search. Similar-looking addresses and token symbols do not make separate networks interchangeable."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a transaction hash proves"
+      },
+      {
+        "type": "paragraph",
+        "text": "A transaction hash, sometimes called a transaction ID, is a value used to identify a submitted transaction on a particular network. It lets a user or analyst locate a transaction record. Possessing a hash does not prove that the transaction succeeded, reached the intended recipient, received sufficient confirmation or satisfied a merchant's deposit rules."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A hash alone does not prove",
+        "items": [
+          "That the transaction is on the intended network.",
+          "That it was accepted or included in a block.",
+          "That it succeeded rather than reverted or failed.",
+          "That the recipient address is correct.",
+          "That the asset contract or token is genuine.",
+          "That the receiving exchange or service has credited the deposit.",
+          "That the payment is final under the network's rules."
         ]
       },
       {
         "type": "heading",
-        "text": "Cross-check transaction information"
+        "text": "Read the transaction record carefully"
       },
       {
         "type": "paragraph",
-        "text": "For a transaction, compare the exact hash, network, status, sender, recipient, asset, amount, fee and timestamp. If a token transfer uses a smart contract, verify the token contract or trusted asset identifier. If the receiving service has internal deposit rules, confirm its requirements through official support."
+        "text": "When you open a transaction on a trusted explorer, inspect the record rather than relying on a green status label or a screenshot. Explorer terminology varies by network. Some networks expose a transaction receipt and execution status; others use different confirmation or finality models. Interpret the fields according to the network's documentation."
       },
       {
-        "type": "scenario",
-        "title": "A network mismatch in a deposit instruction",
-        "setting": "A Nigerian freelancer receives a payment in digital assets from an overseas client.",
-        "situation": "The client sends a transaction hash and says the transfer is complete. The hash is visible on an explorer, but the network differs from the network listed in the freelancer's receiving instructions.",
-        "evidence": [
-          "The hash resolves to a transaction on a different network.",
-          "The receiving service's deposit page lists specific supported networks.",
-          "The transaction amount and token ticker alone do not establish compatibility.",
-          "The client has not confirmed the discrepancy through a separate channel."
-        ],
-        "decision": "Should the freelancer mark the invoice paid because the hash is real?",
-        "consequence": "The payment may not be credited by the receiving service and could require a difficult recovery process.",
-        "response": "Do not mark it paid until the mismatch is resolved. Check the receiving service's official network support and ask the client to clarify through the established payment channel. Preserve the hash and transaction details."
-      },
-      {
-        "type": "heading",
-        "text": "Use independent verification thoughtfully"
-      },
-      {
-        "type": "steps",
-        "title": "A complete verification workflow",
+        "type": "bullet-list",
+        "title": "Important transaction fields",
         "items": [
-          "Identify the intended network and whether it is mainnet or testnet.",
-          "Confirm network identifiers and endpoints through official documentation.",
-          "Verify the wallet is connected to the intended network before preparing the transaction.",
-          "Check the recipient's full address and supported asset/network combination.",
-          "Review the transaction details in the wallet before signing.",
-          "After broadcast, search the exact hash on a trusted explorer for that network.",
-          "Compare on-chain details with the original instruction and receiving service requirements.",
-          "Keep records of the transaction and report inconsistencies through verified channels."
+          "Transaction hash: the identifier you searched for; compare it character for character with the supplied hash.",
+          "Status: pending, confirmed, failed, reverted or another network-specific state.",
+          "Block or ledger reference: where the transaction was recorded, if included.",
+          "From or sender: the account that initiated the transaction.",
+          "To or recipient: the destination account or contract; for token transfers, inspect the transfer event or decoded call too.",
+          "Asset: native coin or token, including the token contract or trusted asset identifier where relevant.",
+          "Amount: the exact quantity and units, not merely an approximate fiat display.",
+          "Network fee: the fee paid or charged for processing; this is not necessarily part of the amount received.",
+          "Timestamp: the explorer's recorded time, interpreted with its timezone and network context.",
+          "Confirmations or finality indicator: evidence of how far the transaction has progressed under that network's rules."
         ]
       },
       {
+        "type": "heading",
+        "text": "Distinguish transaction states"
+      },
+      {
         "type": "paragraph",
-        "text": "Independent checks should be genuinely independent. Two websites that use the same data provider may repeat the same error. For high-value activity, consider checking official documentation, a trusted explorer and the receiving provider's own records. Never expose private keys or recovery phrases while seeking verification."
+        "text": "A wallet may display a transaction immediately after it is submitted, before the network has included it in a block. Status labels differ across networks and interfaces, so read the explorer's explanation and the chain's finality model. Do not treat a pending state as completed payment."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common status meanings",
+        "items": [
+          "Pending: the transaction has been submitted or observed but is not yet included or settled according to the network's process.",
+          "Confirmed or included: the transaction has been recorded in a block or ledger update; additional confirmations may still matter.",
+          "Failed or reverted: the transaction did not complete the intended state change, although a network fee may still have been charged.",
+          "Finalised: the network's finality rules indicate that the record has reached the relevant final state; the exact meaning depends on the chain.",
+          "Dropped or replaced: a transaction may no longer be active in the expected way, for example after a replacement or expiry mechanism; verify current network behaviour."
+        ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not mark a payment complete from a hash alone",
-        "body": "The transaction must be on the correct network and match the intended recipient, asset and amount. The receiving service may have additional confirmation requirements."
+        "title": "Pending is not paid",
+        "body": "Do not release goods, close an invoice or announce receipt solely because a sender shows a pending transaction or a newly generated hash. Apply the recipient's confirmation requirements."
+      },
+      {
+        "type": "heading",
+        "text": "Verify native-asset and token transfers differently"
+      },
+      {
+        "type": "paragraph",
+        "text": "A native-asset transfer may be represented directly in the transaction's value field. A token transfer is commonly executed through a token contract, so the transaction's top-level destination may be the token contract rather than the recipient. Inspect the decoded transaction details or transfer events to identify the actual token, recipient and amount."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Token-specific checks",
+        "items": [
+          "Verify the token contract address or official asset identifier on the correct network.",
+          "Check the transfer event or decoded call for the recipient and amount.",
+          "Distinguish token decimals and base units from the human-readable display.",
+          "Check for multiple transfer events if one transaction performs several actions.",
+          "Do not rely on a token name, ticker, logo or price alone; unrelated tokens can imitate familiar assets."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Check the recipient, not just the sender's claim"
+      },
+      {
+        "type": "paragraph",
+        "text": "Compare the destination shown in the transaction record with the exact address or deposit instructions supplied by the recipient. For a business or exchange, verify that the receiving account supports that asset on that network and whether a memo, tag or other reference is required. A transfer to a valid address can still be wrong for the intended service."
+      },
+      {
+        "type": "steps",
+        "title": "Recipient and payment comparison",
+        "items": [
+          "Obtain the recipient's current deposit instructions through its official application or independently verified website.",
+          "Compare the full destination address, not only the first and last few characters shown in a cropped screenshot.",
+          "Confirm the exact asset and network combination accepted by the recipient.",
+          "Check whether a memo, destination tag, payment reference or other identifier is required.",
+          "Compare the on-chain amount with the invoice or expected payment, accounting for units and any fees.",
+          "Confirm the receiving service's stated confirmation threshold and crediting process."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A freelancer receives a payment hash",
+        "setting": "A freelance designer in Port Harcourt is expecting payment from a client for completed work.",
+        "situation": "The client sends a transaction hash and a screenshot showing a successful transfer. The designer searches the hash and finds a real transaction, but the explorer shows a different network and a token with a similar ticker to the agreed asset.",
+        "evidence": [
+          "The hash resolves to a real transaction, but on a network not listed in the payment agreement.",
+          "The token ticker resembles the agreed asset, but its contract identifier is different.",
+          "The recipient service only supports deposits on the agreed network.",
+          "The screenshot does not show the full destination or token contract."
+        ],
+        "decision": "Should the designer mark the invoice as paid because the hash exists and the screenshot says successful?",
+        "consequence": "The designer may release work or close the invoice even though the intended receiving account has not received a supported deposit.",
+        "response": "Do not mark the invoice paid yet. Verify the network, token contract, recipient address and amount against the original instructions. Ask the client to resolve the mismatch through the established payment channel and confirm receipt with the receiving service."
+      },
+      {
+        "type": "heading",
+        "text": "Use more than one source intelligently"
+      },
+      {
+        "type": "paragraph",
+        "text": "Independent verification can reduce reliance on one faulty interface, but opening several websites does not automatically create independent evidence. Different explorers may use the same underlying node provider or indexing service. Understand what each source can establish and whether it shares the same data dependency."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Useful evidence sources",
+        "items": [
+          "Official network documentation for chain identity, finality and transaction interpretation.",
+          "A reputable explorer that supports the exact network and exposes transaction details.",
+          "A second independent explorer or provider for cross-checking important observations.",
+          "The wallet's own transaction history, treated as an interface record rather than sole proof.",
+          "The recipient's official deposit history or merchant system for application-level crediting.",
+          "A verified support channel when a service's deposit requirements or status remain unclear."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A complete transaction verification workflow"
+      },
+      {
+        "type": "steps",
+        "title": "Follow these checks in order",
+        "items": [
+          "Identify the intended network and confirm the mainnet or testnet environment.",
+          "Obtain the exact transaction hash from the sender or wallet history.",
+          "Navigate independently to a trusted explorer for that network; do not rely on an unsolicited explorer link.",
+          "Search the exact hash and confirm that the record belongs to the expected network.",
+          "Inspect the status, block or ledger reference, and confirmation or finality information.",
+          "Compare sender, recipient, asset, token contract, amount, units and fee with the original instruction.",
+          "For token transfers, inspect the actual transfer event or decoded action rather than assuming the top-level transaction destination is the recipient.",
+          "Compare the destination and asset/network combination with the recipient's official requirements.",
+          "Cross-check material details with another suitably independent source when the value or risk justifies it.",
+          "Confirm application-level receipt with the receiving service before marking the payment complete.",
+          "Preserve the hash and relevant evidence, and document any unresolved discrepancy."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise misleading proof of payment"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common forms of false or incomplete proof",
+        "items": [
+          "A cropped screenshot hiding the network, recipient or asset contract.",
+          "A genuine transaction hash from an unrelated network.",
+          "A pending transaction presented as completed.",
+          "A successful transaction that sends a different token or amount.",
+          "A transfer to the wrong address or an unsupported deposit network.",
+          "A fake explorer page that imitates a known service.",
+          "A wallet notification or edited image without independently verifiable transaction data.",
+          "A real on-chain transfer that has not yet been credited by the recipient's service."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A real transaction can still be the wrong payment",
+        "body": "Authenticity of the transaction record and correctness of the payment are separate questions. Verify both before accepting a payment as complete."
+      },
+      {
+        "type": "heading",
+        "text": "Understand confirmation and finality"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some networks provide probabilistic confirmation, where confidence increases as more blocks are built on top of the transaction. Other networks use protocol mechanisms that provide stronger finality under defined assumptions. Exchanges and merchants may set their own confirmation thresholds to manage risk. Do not invent a universal number of confirmations; follow the network's and recipient's documented requirements."
       },
       {
         "type": "professional-insight",
-        "title": "Verification is a chain of evidence",
-        "body": "A reliable assessment connects the configured network identity, endpoint provenance, transaction record, asset contract, recipient address and application-level receipt. Record discrepancies rather than silently assuming that a familiar interface is correct."
+        "title": "Separate on-chain status from business settlement",
+        "body": "An analyst should report what the chain shows and what the receiving service confirms as distinct findings. A transaction can be included on-chain while a centralised exchange deposit remains pending review, below its confirmation threshold or unsupported. Record the source and time for each conclusion."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve a clear evidence record"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a payment is disputed, retain enough information to reproduce the verification without exposing secrets. Record the network, hash, explorer domain, timestamp checked and the fields that matched or differed. Keep original screenshots and messages where safe, but do not treat them as substitutes for independently retrieved records."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence checklist",
+        "items": [
+          "Exact transaction hash and network identifier.",
+          "Trusted explorer domain and time of inspection.",
+          "Status, block reference and confirmation or finality information.",
+          "Sender, recipient, asset contract or identifier, amount and fee.",
+          "Original payment instruction or invoice and the receiving service's supported network.",
+          "Any discrepancy, follow-up communication and support case reference."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Respond when the evidence does not match"
+      },
+      {
+        "type": "steps",
+        "title": "A safe discrepancy response",
+        "items": [
+          "Pause the payment decision; do not release goods, credentials or completed deliverables based only on incomplete proof.",
+          "Record the exact mismatch, such as wrong network, recipient, asset, amount or transaction state.",
+          "Recheck the transaction on the correct network using an independently reached trusted explorer.",
+          "Ask the sender to clarify through the existing trusted communication channel; do not use new contact details supplied in a suspicious message.",
+          "Confirm deposit requirements and receipt directly with the recipient service.",
+          "Preserve records and escalate suspected fraud through verified support or reporting channels.",
+          "Do not share recovery phrases, private keys or one-time codes while resolving the issue."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The transaction is confirmed but the deposit is missing",
+        "setting": "A small online retailer in Calabar accepts a digital-asset payment for an order.",
+        "situation": "The transaction appears confirmed on a trusted explorer and the amount seems correct. The retailer's exchange account has not credited the deposit. The sender insists that the retailer should release the goods immediately.",
+        "evidence": [
+          "The transaction is confirmed on-chain on the expected network.",
+          "The receiving exchange's deposit history does not show a completed credit.",
+          "The exchange's published policy requires additional confirmations or a supported deposit route.",
+          "The sender's screenshot does not establish that the exchange has credited the account."
+        ],
+        "decision": "Should the retailer release the goods solely because the explorer says confirmed?",
+        "consequence": "The retailer may take on avoidable settlement risk if the receiving service has not completed its own deposit process.",
+        "response": "Follow the retailer's payment policy and the exchange's documented confirmation requirements. Preserve the hash and on-chain evidence, check the deposit status through the official account and verified support, and release the order only when the required receipt condition is met."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid unsafe verification shortcuts"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Never use these shortcuts",
+        "items": [
+          "Do not enter a recovery phrase into an explorer or transaction-verification website.",
+          "Do not install unknown browser extensions or mobile applications to reveal a transaction.",
+          "Do not connect a wallet just to inspect public transaction data.",
+          "Do not sign a message or transaction to prove that you received a payment.",
+          "Do not assume that a sender's screenshot, voice note or urgency establishes settlement.",
+          "Do not resend funds merely because a transaction is pending; first determine its actual network state and replacement rules."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Verify a public transaction without using a wallet",
+        "items": [
+          "Choose a publicly documented transaction on a blockchain network, or use a sample hash supplied by your instructor.",
+          "Independently navigate to a reputable explorer that supports the correct network.",
+          "Record the network, hash, status, block reference and confirmation or finality information shown.",
+          "Identify the sender, recipient, asset and amount; for a token transfer, inspect the contract or transfer event.",
+          "Compare the record with a sample payment instruction and mark each field as match, mismatch or not verifiable.",
+          "Cross-check one or more material details through an independent source where available, and note any shared data-provider limitations.",
+          "Write a short conclusion distinguishing what the blockchain record proves from what a receiving service would still need to confirm.",
+          "Do not connect a wallet, sign anything, enter secrets or send funds during this exercise."
+        ]
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Cross-check the network and the transaction",
-        "body": "Use authoritative network details, a trusted explorer and the recipient's own requirements before treating a transfer as complete."
+        "title": "Verify the network, the transaction and the receipt",
+        "body": "A reliable payment decision checks the correct chain, exact transaction, status, recipient, asset and amount—and then confirms that the receiving service has credited it under its own rules. Stop, verify and preserve evidence before you trust the claim."
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M26-L06-Q01",
-        "prompt": "What is a useful first check when verifying a wallet's network?",
+        "prompt": "What does a transaction hash establish by itself?",
         "options": [
-          "Compare the chain ID and network details with official documentation",
-          "Check only the network logo",
-          "Trust the last website visited",
-          "Share the recovery phrase"
+          "That the intended recipient has received final payment",
+          "An identifier that can be used to locate a transaction record on a particular network",
+          "That a transaction succeeded on every blockchain",
+          "That an exchange has credited a deposit"
         ],
-        "correctOption": 0,
-        "explanation": "Network identity should be compared with authoritative configuration details."
+        "correctOption": 1,
+        "explanation": "A hash identifies a transaction record. You must still verify its network, status, details and whether the recipient's service has credited it."
       },
       {
         "id": "CT-A07-M26-L06-Q02",
-        "prompt": "Why is a transaction hash on a different network not sufficient proof of payment?",
+        "prompt": "A token transfer appears in an explorer, but the top-level transaction destination is a contract address. What should you inspect?",
         "options": [
-          "The recipient may not support that network or asset",
-          "A hash always expires after one minute",
-          "All networks share one ledger",
-          "A hash is a private key"
+          "Only the sender's wallet balance",
+          "The token transfer event or decoded action to identify the actual recipient and amount",
+          "The token logo alone",
+          "The sender's screenshot"
         ],
-        "correctOption": 0,
-        "explanation": "The transfer must match the recipient's supported network and asset."
+        "correctOption": 1,
+        "explanation": "Token transfers are commonly executed through a token contract. Inspect the transfer event or decoded call to verify the recipient, asset and amount."
       },
       {
         "id": "CT-A07-M26-L06-Q03",
-        "prompt": "What makes independent verification stronger?",
+        "prompt": "An explorer shows a transaction as pending. What is the safest conclusion?",
         "options": [
-          "Checking multiple sources that do not all rely on the same data provider",
-          "Opening the same explorer in several tabs",
-          "Relying only on a screenshot",
-          "Asking the sender to confirm their own claim"
+          "The payment is final",
+          "The recipient has definitely been credited",
+          "The transaction has not yet reached the relevant completed state; verify its progress and recipient requirements",
+          "The sender must immediately submit the same payment again"
         ],
-        "correctOption": 0,
-        "explanation": "Independent sources reduce the chance of repeating one provider's error."
+        "correctOption": 2,
+        "explanation": "Pending is not the same as confirmed or finalised. Follow the network's status model and the recipient's documented requirements."
       },
       {
         "id": "CT-A07-M26-L06-Q04",
-        "prompt": "Which set best describes a complete transaction check?",
+        "prompt": "A transaction is confirmed on-chain, but the receiving exchange has not credited the deposit. What should the recipient do?",
         "options": [
-          "Network, hash, status, sender, recipient, asset, amount and fee",
-          "Only the ticker symbol",
-          "Only the sender's name",
-          "Only the wallet's displayed fiat value"
+          "Treat the exchange deposit as complete without checking",
+          "Follow the exchange's official deposit requirements and confirm receipt through its account or verified support",
+          "Share a recovery phrase with the sender",
+          "Ignore the network and asset details"
         ],
-        "correctOption": 0,
-        "explanation": "A complete check compares all transaction fields with the intended payment."
+        "correctOption": 1,
+        "explanation": "On-chain confirmation and application-level crediting are separate. Confirm the receiving service's network, asset and confirmation requirements."
       }
     ]
   }
+
 };
