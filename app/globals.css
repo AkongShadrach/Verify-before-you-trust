@@ -14425,3 +14425,17 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   top:1rem!important;
 }
 
+
+
+/* Academy curriculum cards: give module titles a clear dark-ink colour on light cards. */
+.learn-module-card h3,
+.learn-module-detail-card h2,
+.learn-journey-step strong {
+  color: #12324a !important;
+}
+
+.learn-module-card > p,
+.learn-module-detail-card > p,
+.learn-journey-step small {
+  color: #526575;
+}
