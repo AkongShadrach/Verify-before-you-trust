@@ -175,7 +175,7 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Practise verifying a transaction without sending funds",
-      "text": "Use a trusted blockchain explorer and a publicly documented example transaction, or review a transaction hash from your own past activity. Identify the network, transaction status, sender, recipient, asset, amount and fee. Compare those details with the wallet's display. Do not connect your wallet, sign a message or send cryptocurrency as part of this exercise."
+      "items": ["Use a trusted blockchain explorer and a publicly documented example transaction, or review a transaction hash from your own past activity. Identify the network, transaction status, sender, recipient, asset, amount and fee. Compare those details with the wallet's display. Do not connect your wallet, sign a message or send cryptocurrency as part of this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -365,7 +365,7 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Practise an address verification without sending funds",
-      "text": "Open a trusted wallet's receive screen or a reputable public blockchain explorer and inspect a public example address. Identify its network and format, then practise comparing the full address with a separate trusted record. Do not send funds, connect a wallet to an unfamiliar site or reveal a private key or recovery phrase."
+      "items": ["Open a trusted wallet's receive screen or a reputable public blockchain explorer and inspect a public example address. Identify its network and format, then practise comparing the full address with a separate trusted record. Do not send funds, connect a wallet to an unfamiliar site or reveal a private key or recovery phrase."]
     }
   ],
   "knowledgeCheck": [
@@ -557,7 +557,7 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Practise checking token units without sending funds",
-      "text": "Use a reputable public blockchain explorer or trusted wallet documentation to inspect a token's stated decimal precision. Work out how many base units represent one whole token for a 6-decimal and an 18-decimal example. Then review a public transaction and identify the asset, quantity and fee. Do not connect a wallet, sign a transaction or send cryptocurrency for this exercise."
+      "items": ["Use a reputable public blockchain explorer or trusted wallet documentation to inspect a token's stated decimal precision. Work out how many base units represent one whole token for a 6-decimal and an 18-decimal example. Then review a public transaction and identify the asset, quantity and fee. Do not connect a wallet, sign a transaction or send cryptocurrency for this exercise."]
     }
   ],
   "knowledgeCheck": [
@@ -761,7 +761,7 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
     {
       "type": "practical-action",
       "title": "Practise transaction verification without connecting a wallet",
-      "text": "Use a reputable public blockchain explorer and a publicly documented example transaction. Identify its network, hash, sender, recipient, asset, amount, status and block information. Compare what the explorer says with the meaning of pending, included and finalised on that network. Do not connect a wallet, sign a message, enter a recovery phrase or send funds."
+      "items": ["Use a reputable public blockchain explorer and a publicly documented example transaction. Identify its network, hash, sender, recipient, asset, amount, status and block information. Compare what the explorer says with the meaning of pending, included and finalised on that network. Do not connect a wallet, sign a message, enter a recovery phrase or send funds."]
     }
   ],
   "knowledgeCheck": [
