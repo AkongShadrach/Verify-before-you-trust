@@ -527,93 +527,228 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M26-L03": {
     "lessonId": "CT-A07-M26-L03",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "RPC means Remote Procedure Call. In blockchain applications, an RPC interface allows a wallet or application to request information from a node or compatible service and, where supported, submit signed transactions to a network. RPC endpoints are important infrastructure, so the source and configuration should be verified."
+        "text": "RPC means Remote Procedure Call. It is a communication method that allows one computer program to request a service or operation from another program. In blockchain applications, an RPC interface lets wallets and decentralised applications communicate with a blockchain node or network service. Understanding RPCs helps you recognise where wallet data comes from, how transactions are relayed and why an endpoint should be chosen carefully."
       },
       {
         "type": "heading",
-        "text": "Understand RPC in practical terms"
+        "text": "Understand Remote Procedure Call"
       },
       {
         "type": "paragraph",
-        "text": "A wallet may use RPC methods to request the current block number, retrieve account information, estimate fees, query contract data or broadcast a signed transaction. The endpoint acts as a communication route to a network node or service. It does not itself create the user's private key or replace the wallet's signing process."
+        "text": "A remote procedure call allows software to ask another system to perform a defined operation and return a result. The requesting application does not need to run the requested operation locally. It sends a request to a service over a communication channel, and the service responds if it supports the requested method and the request is valid."
+      },
+      {
+        "type": "paragraph",
+        "text": "In blockchain environments, RPC commonly refers to the interface through which a wallet, website or application communicates with a node or an infrastructure provider. Many Ethereum-compatible networks expose JSON-RPC methods. Other blockchain ecosystems may use different protocols, method names or API designs, so do not assume every chain uses identical RPC conventions."
+      },
+      {
+        "type": "heading",
+        "text": "What is an RPC endpoint?"
+      },
+      {
+        "type": "paragraph",
+        "text": "An RPC endpoint is the network address or service location an application contacts to send supported requests. It may be operated by a blockchain project, a node operator, an infrastructure company or an organisation running its own node. Wallet settings may label this address as an RPC URL or endpoint."
       },
       {
         "type": "bullet-list",
-        "title": "What an RPC endpoint may provide",
+        "title": "An RPC endpoint can help an application",
         "items": [
-          "Network information such as chain ID or current block height.",
-          "Account balances and transaction-related data.",
-          "Smart-contract call results and event information, depending on the service.",
-          "Fee estimates and gas-related information on supported networks.",
-          "Broadcasting of already signed transactions.",
-          "Access to node or provider-specific features, rate limits and availability."
+          "Request network information such as a chain ID or current block height.",
+          "Retrieve account balances and transaction-related data, depending on the network and supported methods.",
+          "Read smart-contract state or call contract functions that do not require a transaction to be signed.",
+          "Estimate transaction fees or gas requirements on supported networks.",
+          "Submit or broadcast an already signed transaction to the network.",
+          "Retrieve logs, receipts or other blockchain data made available by the node or provider."
         ]
       },
       {
         "type": "heading",
-        "text": "Understand what an RPC provider can observe"
+        "text": "Understand the difference between a node and an RPC provider"
       },
       {
         "type": "paragraph",
-        "text": "An RPC provider may observe requests, IP addresses, queried addresses, timing and other metadata depending on its service and logging practices. A provider can return incomplete, delayed or manipulated data if it is malicious or compromised. Wallet signatures and independent verification remain important. Never assume that an endpoint is trustworthy simply because it responds successfully."
+        "text": "A blockchain node is software participating in a blockchain network. Depending on its configuration, it may validate data, maintain chain state, relay transactions or serve requests. An RPC provider operates infrastructure that exposes an API or endpoint for applications to access network functionality. The provider may run its own nodes, manage a distributed fleet of nodes or use other infrastructure arrangements."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Related terms",
+        "items": [
+          "Node: software and infrastructure participating in a blockchain network.",
+          "RPC interface: the defined methods an application can call to request information or operations.",
+          "RPC endpoint: the address through which an application reaches an RPC service.",
+          "RPC provider: the organisation or operator making the endpoint available.",
+          "Wallet: software or hardware that manages keys and lets a user interact with blockchain networks.",
+          "Explorer: a separate user-facing service for searching and displaying blockchain records; it may use node or provider data behind the scenes."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "How an RPC request works"
+      },
+      {
+        "type": "steps",
+        "title": "A simplified request and response",
+        "items": [
+          "A wallet or application needs information, such as the current block number or an account balance.",
+          "The application prepares a request using a method supported by the network's RPC interface.",
+          "The request is sent to the configured RPC endpoint.",
+          "The node or provider processes the request or obtains the relevant data from its infrastructure.",
+          "The service returns a response, an error or an indication that the request cannot be fulfilled.",
+          "The wallet or application interprets the response and displays or uses the result."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A response means the endpoint returned data for the request. It does not, by itself, prove that the provider is honest, that the data is complete or that the application has independently verified it. Applications should handle errors, stale responses and inconsistent data rather than treating every successful response as unquestionable truth."
+      },
+      {
+        "type": "heading",
+        "text": "RPC and transaction broadcasting"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet commonly uses an RPC endpoint to submit a signed transaction to a network. The wallet prepares the transaction and the user reviews and signs it using the wallet or trusted signing device. The signed transaction is then sent to the endpoint for broadcast. The endpoint can relay the signed transaction, but it should not need the user's recovery phrase or private key to do so."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "An RPC endpoint is not your wallet key",
+        "body": "An RPC URL is a communication address. It is not a recovery phrase or private key. Keep signing authority inside the wallet or trusted signing device, and never disclose wallet secrets to an RPC operator."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what an RPC provider may see"
+      },
+      {
+        "type": "paragraph",
+        "text": "Depending on its design and logging practices, an RPC provider may observe request metadata such as the user's IP address, timing, queried public addresses, method calls and application-specific identifiers. Some providers require API keys or usage tokens, which should be protected. Review the provider's privacy, retention, security and service terms before relying on it."
+      },
+      {
+        "type": "paragraph",
+        "text": "A provider that controls the response path may return delayed, incomplete or misleading information, restrict access or fail to relay a transaction. This does not mean every third-party RPC provider is malicious. It means the endpoint is part of the trust and availability model and should be selected and monitored appropriately."
+      },
+      {
+        "type": "heading",
+        "text": "RPC endpoints can differ in reliability and trust"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask about an endpoint",
+        "items": [
+          "Who operates the endpoint, and how did you obtain its address?",
+          "Is the provider identified in official network documentation or independently reputable?",
+          "Does the endpoint support the intended network and chain identifier?",
+          "Does the provider publish security, privacy, data-retention and service-availability information?",
+          "Does it require an API key, and how should that credential be stored?",
+          "Are there rate limits, usage restrictions or service fees?",
+          "Can important results be cross-checked using another trusted source or node?"
+        ]
       },
       {
         "type": "scenario",
         "title": "A stranger recommends a faster RPC",
-        "setting": "A crypto user in Port Harcourt complains that wallet balances load slowly.",
-        "situation": "A stranger in a chat group sends a custom RPC URL and says it will unlock faster transfers and higher rewards.",
+        "setting": "A cryptocurrency user in Port Harcourt notices that wallet balances are loading slowly.",
+        "situation": "A person in a chat group sends a custom RPC URL and promises faster transfers and access to a special token reward if the user adds it to the wallet.",
         "evidence": [
-          "The endpoint source is an unsolicited contact.",
-          "The provider and privacy policy are unknown.",
-          "The claimed reward is unrelated to ordinary RPC operation.",
-          "Changing endpoints may affect the data and network connection the wallet uses."
+          "The endpoint was supplied through an unsolicited message.",
+          "The provider's identity and operational practices are unknown.",
+          "The claimed reward is not an ordinary function of an RPC endpoint.",
+          "Changing the endpoint changes the service from which the wallet requests network data.",
+          "The user has not compared the proposed chain ID or endpoint with official network documentation."
         ],
-        "decision": "Should the user add the endpoint to improve wallet performance?",
-        "consequence": "The user may rely on an untrusted provider that can mislead the wallet's data requests or collect connection metadata.",
-        "response": "Do not add it based on the message. Check the network's official documentation or a reputable provider's published endpoint details. Verify the chain ID and understand the provider's terms and trust assumptions."
+        "decision": "Should the user add the endpoint because the stranger claims it is faster and offers a reward?",
+        "consequence": "The user may rely on an untrusted service that can provide misleading data, restrict requests or collect connection metadata. The reward claim may also lead to a separate phishing or malicious-signature attempt.",
+        "response": "Do not add it based on the message. Verify the network's official documentation and the provider's identity independently. Compare the chain ID and endpoint details, review privacy and usage terms, and evaluate any reward link or transaction request as a separate security risk."
       },
       {
         "type": "heading",
-        "text": "RPC is not the same as a wallet key"
+        "text": "Recognise suspicious RPC instructions"
       },
       {
-        "type": "paragraph",
-        "text": "An RPC URL is an endpoint address, not a recovery phrase or private key. However, some providers issue API keys or access tokens that should be protected. A compromised endpoint can still create risk by returning misleading information, censoring requests, exposing metadata or disrupting access. Signing should remain within a trusted wallet or signing device."
+        "type": "bullet-list",
+        "title": "Warning signs",
+        "items": [
+          "An endpoint is sent by an unknown person or through an unsolicited direct message.",
+          "The operator promises guaranteed rewards, free funds or special wallet access for changing RPC settings.",
+          "The setup page requests a recovery phrase, private key, wallet password or one-time code.",
+          "The chain ID or network name conflicts with official documentation.",
+          "The endpoint domain imitates a known provider or contains suspicious spelling.",
+          "The instructions tell you to ignore wallet warnings or sign an unexplained transaction.",
+          "The provider's identity, privacy terms and operational purpose cannot be established."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "How to evaluate an RPC endpoint safely"
       },
       {
         "type": "steps",
-        "title": "Evaluate an RPC endpoint",
+        "title": "A safe endpoint verification routine",
         "items": [
-          "Obtain the endpoint from the network's official documentation or a provider you have independently evaluated.",
-          "Confirm the expected network name and chain identifier.",
-          "Check whether the endpoint requires an API key and protect that key from public repositories and client-side exposure where appropriate.",
-          "Review provider ownership, privacy, logging, availability and rate-limit terms.",
-          "Avoid endpoints supplied through unsolicited messages, ads or unknown wallet support accounts.",
-          "Use a trusted explorer or another independent source to cross-check important transaction details.",
-          "Remove endpoints you no longer use and investigate unexpected network changes."
+          "Identify the blockchain network you intend to use.",
+          "Find network documentation through an independently verified official project website.",
+          "Check whether the proposed RPC endpoint is listed or whether the provider is otherwise independently reputable.",
+          "Compare the network identifier or chain ID returned by the endpoint with the authoritative network details.",
+          "Review the provider's privacy policy, security practices, rate limits and API-key requirements.",
+          "Protect any provider API key and avoid publishing it in client-side code or public repositories when the provider requires it to remain secret.",
+          "For important actions, cross-check relevant network data through a trusted explorer or another independent source.",
+          "Do not sign a transaction merely because an endpoint or website recommends it."
         ]
+      },
+      {
+        "type": "heading",
+        "text": "What RPC cannot do"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Do not attribute these powers to an ordinary RPC endpoint",
+        "items": [
+          "It does not automatically know or recover a user's private key.",
+          "It does not need a recovery phrase to return public blockchain information.",
+          "It cannot guarantee that a transaction will be included, confirmed or finalised.",
+          "It cannot reverse a confirmed blockchain transfer simply because a user requests it.",
+          "It does not make a testnet transaction into a mainnet payment.",
+          "It does not prove that a displayed balance or contract response is correct merely by returning a successful response."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The exact capabilities of an endpoint depend on the network, its supported methods and the provider's configuration. Some services offer additional indexing, analytics or transaction-submission features. Check the documented capabilities rather than assuming that every RPC endpoint behaves the same way."
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "An RPC response is not independent proof of truth",
-        "body": "A malicious or faulty provider may return misleading or incomplete data. Cross-check important information using trusted independent sources and never disclose wallet recovery material to an RPC provider."
+        "title": "Never disclose wallet secrets to an RPC provider",
+        "body": "A legitimate RPC endpoint needs a network request, not your recovery phrase or private key. Any person or page asking for those secrets in order to configure an endpoint or check a balance should be treated as unsafe."
       },
       {
         "type": "professional-insight",
-        "title": "RPC trust is an infrastructure dependency",
-        "body": "Applications should consider provider availability, privacy, rate limits, chain identity, data integrity and fallback behaviour. High-assurance systems may compare independent providers or operate their own nodes, depending on requirements and resources."
+        "title": "RPC is part of the application's trust boundary",
+        "body": "Developers and security analysts should assess endpoint provenance, transport security, authentication, rate limits, response validation, availability and privacy. High-value applications may use redundant providers or self-operated nodes and compare critical results. Signing authority should remain separate from ordinary read and broadcast infrastructure."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify the endpoint before trusting its responses",
-        "body": "Use documented providers, confirm network identity, protect API credentials and cross-check important data."
+        "title": "Know where your wallet gets its network information",
+        "body": "An RPC endpoint connects an application to blockchain infrastructure. Verify who operates it, which network it serves and what information it can access before trusting it."
+      },
+      {
+        "type": "practical-action",
+        "title": "Inspect an RPC configuration without sending funds",
+        "items": [
+          "Choose a blockchain network and locate its official documentation independently.",
+          "Identify an RPC endpoint listed by the network or a provider whose identity you can verify.",
+          "Record the network identifier, endpoint domain and any documented authentication requirements; do not publish secret API keys.",
+          "Explain which wallet actions may use RPC requests, such as reading balances or broadcasting signed transactions.",
+          "List metadata an RPC provider may observe and identify where you would review its privacy practices.",
+          "Describe how you would cross-check a critical transaction or balance using a trusted explorer or independent provider.",
+          "Do not enter a recovery phrase, private key or wallet password, and do not sign or broadcast a transaction during this exercise."
+        ]
       }
     ],
     "knowledgeCheck": [
@@ -622,48 +757,48 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
         "prompt": "What does RPC stand for?",
         "options": [
           "Remote Procedure Call",
-          "Recovery Phrase Code",
-          "Random Payment Confirmation",
-          "Registered Private Chain"
+          "Rapid Payment Confirmation",
+          "Registered Protocol Chain",
+          "Remote Private Credential"
         ],
         "correctOption": 0,
-        "explanation": "RPC means Remote Procedure Call."
+        "explanation": "RPC means Remote Procedure Call, a method for one program to request an operation or information from another system."
       },
       {
         "id": "CT-A07-M26-L03-Q02",
-        "prompt": "What does a blockchain RPC endpoint commonly allow an application to do?",
+        "prompt": "In a blockchain wallet, what is an RPC endpoint primarily used for?",
         "options": [
-          "Request network data and submit signed transactions",
-          "Recover a private key from a wallet",
-          "Guarantee that a token has value",
-          "Reverse confirmed transactions"
+          "Providing a communication route for supported requests to a blockchain node or service",
+          "Storing the user's recovery phrase on a public server",
+          "Guaranteeing that every transaction is reversible",
+          "Setting the market price of every token"
         ],
         "correctOption": 0,
-        "explanation": "RPC interfaces expose node or provider methods for data queries and transaction broadcast."
+        "explanation": "The endpoint lets the wallet or application send supported network requests and may relay signed transactions."
       },
       {
         "id": "CT-A07-M26-L03-Q03",
-        "prompt": "Why should you evaluate an RPC provider?",
+        "prompt": "A stranger offers a custom RPC URL and asks for your recovery phrase to activate it. What is the safest response?",
         "options": [
-          "It may observe request metadata and return incomplete or misleading data",
-          "It always controls the wallet's private key",
-          "It guarantees investment profit",
-          "It replaces network consensus"
+          "Stop and reject the request because RPC configuration does not require recovery words",
+          "Enter the phrase if the endpoint has a professional logo",
+          "Share only the first half of the phrase",
+          "Send the phrase privately to the provider"
         ],
         "correctOption": 0,
-        "explanation": "RPC providers are infrastructure dependencies with privacy, availability and data-integrity implications."
+        "explanation": "An RPC endpoint is a communication service and does not need the wallet's recovery phrase or private key."
       },
       {
         "id": "CT-A07-M26-L03-Q04",
-        "prompt": "Where should you obtain an RPC endpoint?",
+        "prompt": "Why might a security-conscious application cross-check important blockchain data through another trusted source?",
         "options": [
-          "From an unsolicited chat message",
-          "From official network documentation or an independently evaluated provider",
-          "From a random pop-up",
-          "From a fake wallet support account"
+          "An RPC provider may return incomplete, delayed or misleading data",
+          "Every RPC provider always returns identical data",
+          "A second source automatically reverses failed transactions",
+          "An RPC endpoint cannot access public blockchain information"
         ],
-        "correctOption": 1,
-        "explanation": "Use trusted, documented sources and verify the network identity."
+        "correctOption": 0,
+        "explanation": "Cross-checking can help identify stale or inconsistent responses and reduce reliance on a single data provider."
       }
     ]
   },
