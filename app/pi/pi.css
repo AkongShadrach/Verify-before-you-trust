@@ -739,3 +739,9 @@
 .ct-academy-complete-button{width:100%;min-height:48px;margin-top:12px;padding:12px 16px;border:1px solid rgba(83,198,189,.45);border-radius:11px;background:linear-gradient(135deg,#53c6bd,#83ded4);color:#06202a;font:inherit;font-weight:850;cursor:pointer}
 .ct-academy-complete-button:disabled{background:rgba(83,198,189,.13);border-color:rgba(83,198,189,.2);color:#91dcd3;cursor:default}
 .ct-academy-progress-message{margin:12px 0 0!important;color:#8fd7ce!important;font-size:.82rem!important}
+
+
+/* Academy saved lesson states */
+.ct-academy-module-card.is-completed{border-color:rgba(83,198,189,.48);background:linear-gradient(145deg,rgba(24,69,72,.72),#0a1c29)}
+.ct-academy-lesson-status{display:flex;align-items:center;gap:7px;margin-top:15px;color:#9bb1bd;font-size:.72rem;font-weight:800;letter-spacing:.035em}
+.ct-academy-module-card.is-completed .ct-academy-lesson-status{color:#7fe0d4}
