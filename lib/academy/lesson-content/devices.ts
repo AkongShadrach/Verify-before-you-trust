@@ -2482,6 +2482,95 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "An exposed recovery phrase should no longer be trusted as secret. Never disclose it to support agents; use official wallet guidance to protect remaining assets."
       }
     ]
+  },
+  "CT-A06-M21-L05": {
+    lessonId: "CT-A06-M21-L05",
+    version: "1.0",
+    estimatedMinutes: 22,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "The International Mobile Equipment Identity, usually called the IMEI, is a device identifier used by mobile networks and industry systems to distinguish cellular equipment. It can be useful when reporting a lost or stolen phone, checking device records or contacting a mobile operator. But an IMEI is not a live GPS tracker, a password, proof of ownership by itself or a guarantee that a device can be recovered. Understanding what it can and cannot do helps you use it safely." },
+      { type: "heading", text: "What an IMEI identifies" },
+      { type: "paragraph", text: "An IMEI is a unique equipment identifier assigned to a cellular device. It is commonly a 15-digit number and is associated with the mobile equipment rather than being the phone number assigned to a SIM. A phone number identifies a subscriber line or service; a SIM or eSIM profile contains subscriber credentials; and the IMEI identifies the cellular equipment presented to the network. These identifiers serve different purposes and should not be confused." },
+      { type: "bullet-list", title: "Understand the difference", items: ["IMEI: identifies cellular equipment for network and device-management purposes.", "Phone number: identifies the mobile line or service through which calls and messages are routed.", "SIM or eSIM: contains subscriber credentials and network profile information used to authenticate a mobile subscription.", "Serial number: a manufacturer-assigned identifier used for product support, warranty and inventory purposes.", "Account identifier: identifies a person or organisation within a service such as email, banking or a device-finding platform."] },
+      { type: "paragraph", text: "Some devices that support more than one SIM or cellular line may have more than one IMEI. The number of identifiers depends on the device design and cellular capabilities. A Wi-Fi-only tablet may not have an IMEI because it does not operate as cellular equipment. Always check the manufacturer's documentation for the exact model." },
+      { type: "heading", text: "Where to find your IMEI safely" },
+      { type: "paragraph", text: "Many cellular phones display the IMEI in the device settings, often under About phone, About device or a similar information screen. Some models display it when a standard device-information code is entered in the phone dialler; availability varies by manufacturer and model. The original packaging, purchase record or manufacturer account may also contain the identifier. A mobile operator or authorised service centre may be able to help confirm the equipment details after verifying your identity." },
+      { type: "steps", title: "Record your device identifiers before a loss", items: ["Open the device's official settings and find the model and IMEI information.", "If the phone has multiple IMEIs, record each one and label which cellular slot or line it belongs to.", "Record the serial number and model separately; do not label the serial number as an IMEI.", "Compare the details with the original packaging or purchase documentation where available.", "Store the information in a secure password manager or protected personal record that you can access from another trusted device.", "Keep a purchase receipt or other ownership evidence separately from the identifier list."] },
+      { type: "callout", tone: "warning", title: "Do not publish your IMEI", body: "An IMEI is a sensitive device identifier. Avoid posting it publicly, sharing it in open social-media comments or sending it to unknown people. Provide it only through verified operator, manufacturer, insurer, law-enforcement or authorised service channels when there is a legitimate need." },
+      { type: "heading", text: "What an IMEI can help with" },
+      { type: "paragraph", text: "A mobile operator may use an IMEI in equipment records and may be able to apply network-level restrictions to a reported device, subject to its processes, available systems and applicable rules. An IMEI may help distinguish the reported equipment from the SIM or phone number used in it. It can also be useful when making a theft report, submitting an insurance claim or asking an authorised service provider to confirm a device's identity." },
+      { type: "paragraph", text: "In some countries and network environments, operators or authorised bodies use equipment identity registers or blocking arrangements to prevent certain reported devices from accessing participating networks. Coverage, sharing arrangements, eligibility and procedures differ. A block may not work across every network or country, and it does not necessarily stop use of the device over Wi-Fi or prevent access to data already stored on it." },
+      { type: "heading", text: "What an IMEI cannot do by itself" },
+      { type: "bullet-list", title: "Important limitations", items: ["It does not provide an ordinary user with a live map or GPS location of a phone.", "It does not reveal the name or identity of the person currently holding a device.", "It does not unlock a phone, reveal its passcode or provide access to its contents.", "It does not automatically suspend a SIM, cancel a mobile number or secure online accounts.", "It does not guarantee that a reported device will be blocked on every network or recovered by authorities.", "It does not prove ownership without supporting records such as a receipt, account record or formal report."] },
+      { type: "paragraph", text: "Mobile networks may process equipment identifiers as part of network operations, but access to network records and location-related information is controlled by operators and applicable law. Ordinary users cannot lawfully obtain another person's private network location simply by knowing an IMEI. Be cautious of websites, applications or individuals claiming that entering a number will reveal a phone's exact live location." },
+      { type: "callout", tone: "principle", title: "An identifier is not a tracking service", body: "The IMEI can help authorised organisations identify equipment and process a report. Use the manufacturer's official finding service for supported device-location features, and contact your operator about network-level protection." },
+      { type: "heading", text: "Use the IMEI when reporting a missing device" },
+      { type: "steps", title: "A responsible reporting process", items: ["Use a trusted device to access the manufacturer's official device-finding service and consider remote locking where available.", "Contact your mobile operator using its official support channel and report the missing device and affected SIM or eSIM.", "Ask whether the operator can suspend the line, replace the SIM and record or restrict the reported equipment identifier under its procedures.", "Provide the IMEI only through the verified channel and ask what documentation or proof of ownership is required.", "Report suspected theft to the appropriate authorities and provide the IMEI, model, serial number, purchase evidence and incident details as requested.", "Keep the operator and report reference numbers, dates and names or service identifiers of the channels used.", "Secure email, financial, messaging and work accounts independently; an equipment report does not replace account containment."] },
+      { type: "paragraph", text: "A report should be factual. State when and where the device was last seen, whether theft is suspected, the make and model, the identifier and the actions already taken. Do not invent a location or accuse a person based on a device-finding estimate. Follow the operator's and authorities' instructions about additional evidence." },
+      { type: "heading", text: "Understand IMEI tampering and suspicious services" },
+      { type: "paragraph", text: "Be wary of people who offer to change, rewrite, clone or remove an IMEI to bypass a device restriction, hide the origin of a phone or evade network controls. Altering equipment identifiers may be unlawful or prohibited under applicable rules and can interfere with network integrity, investigations, warranty or device support. Do not attempt to alter an identifier or pay an unknown technician to do so." },
+      { type: "paragraph", text: "A seller who refuses to provide ordinary purchase documentation, whose device details do not match its packaging, or who pressures you to buy a phone with a questionable network status deserves additional scrutiny. Check the device through the operator or authorised channels available in your country, and obtain a proper receipt. An online IMEI-check website may have incomplete or outdated data; a clean result is not a guarantee that a device is legitimate or will remain unblocked." },
+      { type: "scenario", title: "A stolen phone and a fake tracking offer", setting: "A student in Enugu reports a missing smartphone after travelling home. A person on social media claims they can trace any phone's exact location using only its IMEI for a fee.", situation: "The person asks the student to send the IMEI, phone number, email password and an advance payment. They promise to recover the device within an hour.", evidence: ["The service is offered by an unknown social-media account.", "The person asks for credentials that are not needed to report an equipment identifier.", "The promise of exact live location from an IMEI alone is unsupported.", "The student has access to the mobile operator and the manufacturer's official device-finding service."], decision: "Should the student pay the account and disclose credentials, or use verified reporting and recovery channels?", consequence: "The student may lose money, expose accounts and provide a criminal with further personal information without receiving a legitimate location service.", response: "Do not pay or share passwords, codes or unnecessary identifiers. Use the official device-finding service, contact the mobile operator about the SIM and equipment report, report suspected theft through appropriate channels, preserve the social-media messages and secure linked accounts." },
+      { type: "heading", text: "IMEI, privacy and responsible handling" },
+      { type: "paragraph", text: "An IMEI can be linked to a particular device and may be associated with subscriber or network records when used. Treat it as personal or sensitive operational information. Share it only when needed for a legitimate support, ownership, insurance, reporting or law-enforcement process. Verify the recipient independently and use an official portal, branch or published support route." },
+      { type: "paragraph", text: "Do not use an IMEI to try to identify, locate or monitor another person. Do not access operator systems, buy leaked records or use a tracking service that claims to bypass privacy protections. Requests for network information should be handled by authorised organisations under the relevant legal process." },
+      { type: "heading", text: "Build a complete device record" },
+      { type: "bullet-list", title: "Keep these details securely", items: ["Manufacturer, model and colour or other distinguishing description.", "IMEI or IMEIs for cellular equipment, labelled correctly.", "Serial number and purchase receipt or invoice.", "Date of purchase and seller or authorised retailer details.", "Mobile operator and line information, stored separately from passwords.", "Official device-finding service and account recovery route.", "Operator support route and any insurance or workplace asset reference."] },
+      { type: "professional-insight", title: "Equipment identity is one part of incident handling", body: "A device incident may involve equipment identifiers, subscriber records, account sessions, location evidence and ownership records. Each data source has different access controls and evidential value. Analysts should document the source and time of each record, preserve original evidence and avoid claiming that an IMEI alone proves location, user identity or criminal conduct." },
+      { type: "callout", tone: "takeaway", title: "Record it, protect it and report it correctly", body: "Know your device's IMEI before a loss. Keep it private, provide it only to verified channels and understand that it helps identify equipment rather than independently tracking a phone or securing accounts." },
+      { type: "practical-action", title: "Create a secure device identity record", text: "On a cellular device you own, locate the IMEI in the official settings and record it alongside the model, serial number and purchase evidence. If there are multiple IMEIs, label each one. Store the record securely and do not post it publicly or use an unverified tracking service." }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A06-M21-L05-Q01",
+        prompt: "What does an IMEI primarily identify?",
+        options: [
+          "The mobile subscriber's personal identity",
+          "The cellular equipment or device",
+          "The user's email account",
+          "The SIM's phone number"
+        ],
+        correctOption: 1,
+        explanation: "The IMEI is an equipment identifier. It is distinct from the phone number, SIM or eSIM subscriber credentials and online account identifiers."
+      },
+      {
+        id: "CT-A06-M21-L05-Q02",
+        prompt: "A website claims it can show the exact live GPS location of any phone when you enter its IMEI. What is the safest conclusion?",
+        options: [
+          "The claim is reliable because IMEIs are unique",
+          "The website can identify the current phone owner automatically",
+          "An IMEI alone is not an ordinary public live-tracking service; use official device-finding and operator channels",
+          "You should provide your email password to activate the location"
+        ],
+        correctOption: 2,
+        explanation: "An IMEI may help authorised organisations identify equipment, but it does not give ordinary users a live GPS location. Unverified tracking claims can be scams."
+      },
+      {
+        id: "CT-A06-M21-L05-Q03",
+        prompt: "Why should you keep your IMEI private and share it only through verified channels?",
+        options: [
+          "It is a sensitive identifier that may be linked to a specific device and its records",
+          "It is the same as a one-time banking code",
+          "Publishing it makes the phone battery run down",
+          "It is required to unlock every mobile application"
+        ],
+        correctOption: 0,
+        explanation: "The IMEI identifies equipment and may be associated with network or ownership records. Share it only when there is a legitimate need with a verified recipient."
+      },
+      {
+        id: "CT-A06-M21-L05-Q04",
+        prompt: "After your phone is stolen, which response makes appropriate use of its IMEI?",
+        options: [
+          "Post it publicly and ask strangers to trace it",
+          "Give it to an unknown person who promises to change it",
+          "Use it as a substitute for changing exposed account passwords",
+          "Provide it to your verified mobile operator or appropriate authorities as part of a report"
+        ],
+        correctOption: 3,
+        explanation: "The IMEI can support equipment identification and reporting through authorised channels. It does not replace SIM protection, device locking or account security."
+      }
+    ]
   }
 ,
 };
