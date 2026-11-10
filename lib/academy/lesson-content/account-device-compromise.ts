@@ -1623,7 +1623,7 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
   "CT-A08-M30-L06": {
     "lessonId": "CT-A08-M30-L06",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1686,6 +1686,201 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Sessions, recovery channels, forwarding rules and connected applications may provide continued access. Review them explicitly after recovery."
       },
       {
+        "type": "heading",
+        "text": "Understand attacker persistence"
+      },
+      {
+        "type": "paragraph",
+        "text": "An attacker may retain access through more than a password. Existing browser or application sessions, added recovery addresses, unknown phone numbers, app passwords, mailbox forwarding, delegated access, OAuth permissions, linked devices or administrator accounts can survive a password change. Some services also have separate sign-in tokens or trusted-device settings. Post-recovery work must examine the access paths supported by the specific provider rather than assuming that one password reset has removed every foothold."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Persistence points to review",
+        "items": [
+          "Active sessions, remembered browsers and devices.",
+          "Recovery email addresses, phone numbers, passkeys and multi-factor methods.",
+          "Mailbox rules, forwarding addresses, delegates and automatic replies.",
+          "Connected applications, OAuth grants, app passwords and third-party integrations.",
+          "New administrators, shared users, linked accounts and device-management profiles.",
+          "Security questions, backup codes and other recovery mechanisms where supported."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Re-establish a trusted identity"
+      },
+      {
+        "type": "steps",
+        "title": "Complete the account security reset",
+        "items": [
+          "Use a trusted, updated device and navigate to the provider's official security settings.",
+          "Set a unique password that has not been used on another service.",
+          "Review the full list of active sessions and revoke those that are unknown or no longer needed.",
+          "Check recovery email addresses and phone numbers; remove unauthorised entries and confirm each remaining method is controlled by the owner.",
+          "Review multi-factor authentication, passkeys, authenticator devices and backup codes; replace methods that may have been exposed.",
+          "Inspect forwarding rules, filters, delegates, app passwords and connected applications, removing unauthorised access.",
+          "Review recent security events and account activity for changes that require further investigation.",
+          "Store new recovery codes securely and update the account recovery plan."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not destroy useful evidence unnecessarily",
+        "body": "Before removing suspicious rules, applications or settings, preserve relevant details when an investigation or organisational procedure requires it. Record what was found and when it was removed."
+      },
+      {
+        "type": "heading",
+        "text": "Secure linked accounts and downstream access"
+      },
+      {
+        "type": "paragraph",
+        "text": "An account compromise can affect other services that trust the recovered identity. Review accounts that use the compromised email address or phone number for password resets, share the same password, or were accessed from the affected device. Prioritise financial services, cryptocurrency accounts, cloud storage, business administration and accounts holding personal information. Change exposed credentials, revoke suspicious sessions and verify payment or recovery settings through each provider's official controls."
+      },
+      {
+        "type": "steps",
+        "title": "Review accounts connected to the incident",
+        "items": [
+          "Identify services that use the recovered email address or phone number for sign-in or password resets.",
+          "Change passwords that were reused or may have been exposed.",
+          "Review recent sign-ins, recovery settings, linked devices and payment instructions on important services.",
+          "Contact banks or payment providers immediately if unauthorised financial activity is identified.",
+          "Check cryptocurrency exchange and wallet access separately; never disclose a recovery phrase or private key to a recovery agent.",
+          "Remove unknown sessions and integrations from each affected service.",
+          "Record which accounts were reviewed, what changes were made and which require follow-up."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Harden a replacement or recovered device"
+      },
+      {
+        "type": "paragraph",
+        "text": "A device should be trusted before it is used to manage important accounts. Apply operating-system and application updates from official sources, use a strong screen lock and enable device encryption where supported. Install only necessary applications from official stores or verified provider distribution channels. Review device administrator privileges, accessibility permissions, browser extensions, profiles and remote-management tools. If malware or unauthorised remote access is suspected, seek qualified assessment before restoring sensitive data or entering credentials."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Device security baseline",
+        "items": [
+          "Current operating-system and security updates.",
+          "Strong screen lock and automatic locking.",
+          "Device encryption and secure backup where supported.",
+          "Applications installed from official or verified sources.",
+          "No unknown administrator profiles, remote-control tools or suspicious accessibility permissions.",
+          "Secure screen notifications and lock-screen privacy settings.",
+          "A verified backup and a documented method for restoring the device."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Restore data without restoring the compromise"
+      },
+      {
+        "type": "paragraph",
+        "text": "Select a backup that is appropriate to the incident timeline and comes from a source you trust. Avoid restoring unknown applications, configuration profiles or files that may have introduced the compromise. Where possible, restore essential documents separately and inspect them before reconnecting to sensitive systems. Keep an untouched copy of relevant incident evidence where required. For an organisation-managed device, follow the approved re-imaging and re-enrolment process."
+      },
+      {
+        "type": "scenario",
+        "title": "A shared mailbox remains exposed after a password reset",
+        "setting": "A small organisation in Calabar regains access to its shared email account after an incident.",
+        "situation": "The administrator changes the password but an unfamiliar forwarding rule remains, and an old application still has permission to read messages.",
+        "evidence": [
+          "The account owner can sign in with the new password.",
+          "Messages are still being forwarded to an unknown address.",
+          "A connected application has mailbox permissions.",
+          "The mailbox contains sensitive customer correspondence."
+        ],
+        "decision": "What must be done before the incident can be treated as contained?",
+        "consequence": "The attacker or an unauthorised third party may continue receiving messages even though the password has changed.",
+        "response": "Preserve relevant details, remove the unauthorised forwarding rule and application permission, revoke unknown sessions, verify recovery methods, review linked accounts and monitor for further suspicious activity."
+      },
+      {
+        "type": "heading",
+        "text": "Validate recovery with evidence"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not close an incident solely because the owner can log in. Confirm that known unauthorised access paths have been removed, recovery details are controlled by the owner, linked accounts have been reviewed and the device is safe for use. Review security alerts and activity over an appropriate period. A lack of new alerts is useful but does not prove that no data was accessed earlier. Document what was checked, what remains uncertain and who accepted any residual risk."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Post-recovery validation checklist",
+        "items": [
+          "The owner can authenticate using a trusted device and unique credentials.",
+          "Unknown sessions, devices and connected applications have been reviewed and revoked where appropriate.",
+          "Recovery email addresses, phone numbers and multi-factor methods are verified.",
+          "Forwarding rules, delegates, app passwords and permissions are authorised.",
+          "Important linked accounts and financial activity have been checked.",
+          "The replacement or recovered device meets the required security baseline.",
+          "Backups are verified and sensitive data has been restored safely.",
+          "Contacts or customers affected by impersonation have received appropriate warnings.",
+          "Outstanding risks, notifications and follow-up actions are recorded."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Monitor for recurrence and suspicious activity"
+      },
+      {
+        "type": "paragraph",
+        "text": "Enable available sign-in and security notifications and review them through the provider's official interface. Watch for unexpected password-reset messages, unfamiliar devices, new recovery details, suspicious sent messages, payment changes or renewed account lockouts. If the same indicators return, treat them as a possible continuing incident rather than repeatedly changing passwords without investigating the cause. Escalate to the provider or qualified security support when the source of access is unclear."
+      },
+      {
+        "type": "steps",
+        "title": "Set a practical monitoring routine",
+        "items": [
+          "Review security alerts and recent sign-in activity after recovery.",
+          "Check important financial and business accounts for unauthorised changes.",
+          "Confirm that contacts are no longer receiving fraudulent messages from the recovered identity.",
+          "Keep a dated record of suspicious events and actions taken.",
+          "Escalate repeated or unexplained access attempts through verified support channels.",
+          "Reassess account recovery methods and backups after the incident is closed."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Complete an incident review and improve resilience"
+      },
+      {
+        "type": "paragraph",
+        "text": "A short review helps identify how the compromise happened and what would reduce the chance of recurrence. Consider whether a reused password, phishing message, lost device, SIM-swap event, malicious application or weak recovery process contributed. Focus on verifiable evidence, not blame. Update relevant procedures, staff guidance, backup arrangements and account ownership records. For organisations, record decisions, responsible owners and deadlines for outstanding improvements."
+      },
+      {
+        "type": "scenario",
+        "title": "A community organisation restores its administrator account",
+        "setting": "A youth organisation in Yakurr recovers the administrator account for its public social media page.",
+        "situation": "Members can sign in again, but the incident involved unauthorised posts and an unfamiliar page manager. The organisation also uses the same email account to administer a shared cloud drive.",
+        "evidence": [
+          "The social page is accessible to the legitimate administrator.",
+          "An unknown manager may still have page privileges.",
+          "The connected email account controls access to shared files.",
+          "Members may have received fraudulent messages during the incident."
+        ],
+        "decision": "What should the organisation do before declaring the recovery complete?",
+        "consequence": "The unknown manager could continue changing the page, and the connected cloud drive may remain exposed.",
+        "response": "Review and remove unauthorised page roles, sessions and integrations, secure the linked email and cloud accounts, preserve incident records, warn affected members through a verified channel and document remaining risks."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Close the incident only after validation",
+        "body": "Successful sign-in is one recovery milestone. Account control, removal of unauthorised persistence, linked-account security, device trust and appropriate monitoring must also be addressed."
+      },
+      {
+        "type": "practical-action",
+        "title": "Perform a post-recovery security review",
+        "items": [
+          "Choose an account that has recently been recovered or use a fictional account for practice.",
+          "List every sign-in session, recovery method and connected application that should be reviewed.",
+          "Identify linked services that could be reached through the account.",
+          "Create a checklist for securing the device used to manage the account.",
+          "Define what evidence would demonstrate that unauthorised access has been removed.",
+          "Write a short monitoring plan covering alerts, account activity and financial changes.",
+          "Identify who should approve closure if the account belongs to an organisation.",
+          "Record one improvement that would reduce the chance of the same incident recurring."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Recovery should end with validation",
         "body": "A responder validates account control, revokes persistence, checks downstream identities, restores trusted devices and monitors for recurrence. The incident is not closed merely because the owner can sign in again."
@@ -1697,55 +1892,55 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Remove retained access, verify recovery settings, secure linked accounts and watch for repeat compromise."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M30-L06-Q01",
-        "prompt": "Why is changing a password alone insufficient after account compromise?",
-        "options": [
-          "An attacker may retain sessions, forwarding rules or connected app access",
-          "Passwords do not protect accounts",
-          "The provider deletes all sessions automatically",
-          "It makes backups unusable"
-        ],
-        "correctOption": 0,
-        "explanation": "Other persistence mechanisms may continue to provide access."
-      },
-      {
-        "id": "CT-A08-M30-L06-Q02",
-        "prompt": "What should be checked after recovering an account?",
-        "options": [
-          "Only the profile photo",
-          "Sessions, recovery methods, forwarding rules and connected applications",
-          "Only the account's theme",
-          "Only the contact count"
-        ],
-        "correctOption": 1,
-        "explanation": "Review all routes that could allow continued access."
-      },
-      {
-        "id": "CT-A08-M30-L06-Q03",
-        "prompt": "Where should replacement-device applications be obtained?",
-        "options": [
-          "An unknown APK website",
-          "Official stores or verified provider distribution channels",
-          "A link from an unsolicited support agent",
-          "A random file-sharing group"
-        ],
-        "correctOption": 1,
-        "explanation": "Official distribution channels reduce the risk of installing modified applications."
-      },
-      {
-        "id": "CT-A08-M30-L06-Q04",
-        "prompt": "When can an account be considered more securely recovered?",
-        "options": [
-          "Immediately after one successful login",
-          "After access is validated, unauthorised persistence is removed and monitoring is in place",
-          "After deleting all logs",
-          "After paying an unlock agent"
-        ],
-        "correctOption": 1,
-        "explanation": "Recovery includes validation, removal of retained access and monitoring."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M30-L06-Q01",
+          "prompt": "Why is changing a password alone insufficient after account compromise?",
+          "options": [
+            "Passwords do not protect accounts",
+            "An attacker may retain sessions, forwarding rules or connected app access",
+            "The provider deletes all sessions automatically",
+            "It makes backups unusable"
+          ],
+          "correctOption": 1,
+          "explanation": "Other persistence mechanisms may continue to provide access."
+        },
+        {
+          "id": "CT-A08-M30-L06-Q02",
+          "prompt": "What should be checked after recovering an account?",
+          "options": [
+            "Only the profile photo",
+            "Only the account's theme",
+            "Only the contact count",
+            "Sessions, recovery methods, forwarding rules and connected applications"
+          ],
+          "correctOption": 3,
+          "explanation": "Review all routes that could allow continued access."
+        },
+        {
+          "id": "CT-A08-M30-L06-Q03",
+          "prompt": "Where should replacement-device applications be obtained?",
+          "options": [
+            "Official stores or verified provider distribution channels",
+            "An unknown APK website",
+            "A link from an unsolicited support agent",
+            "A random file-sharing group"
+          ],
+          "correctOption": 0,
+          "explanation": "Official distribution channels reduce the risk of installing modified applications."
+        },
+        {
+          "id": "CT-A08-M30-L06-Q04",
+          "prompt": "When can an account be considered more securely recovered?",
+          "options": [
+            "Immediately after one successful login",
+            "After deleting all logs",
+            "After access is validated, unauthorised persistence is removed and monitoring is in place",
+            "After paying an unlock agent"
+          ],
+          "correctOption": 2,
+          "explanation": "Recovery includes validation, removal of retained access and monitoring."
+        }
+      ]
   }
 };
