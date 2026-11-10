@@ -589,5 +589,192 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
         "explanation": "A person may be correctly identified but still lack permission to approve a payment or access particular information. Both identity and authority must be checked."
       }
     ]
+  },
+  {
+    "lessonId": "CT-A01-M02-L05",
+    "version": "1.0",
+    "estimatedMinutes": 18,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Promises of money, jobs, grants, prizes, investment returns and exclusive opportunities can make people overlook warning signs. Scammers use the possibility of gain to create excitement, fear of missing out and pressure to act. The promise may be attractive, but it is not evidence that the opportunity exists. Before paying a fee, submitting personal information or connecting a wallet, verify who is offering the opportunity, what the terms are and whether the promised benefit is real."
+      },
+      {
+        "type": "heading",
+        "text": "Why rewards make people vulnerable"
+      },
+      {
+        "type": "paragraph",
+        "text": "A reward can make a request feel like a shortcut to solving a financial problem or improving a person's future. A message may promise a grant, scholarship, job placement, giveaway, airdrop or unusually high investment return. The sender may use a countdown, limited slots, testimonials or screenshots of supposed winners to make the offer seem popular and urgent. These features can be fabricated. The central question is not how attractive the reward sounds, but whether the organisation, offer, process and requested action can be independently verified."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common reward-based manipulation tactics",
+        "items": [
+          "Fake grants and empowerment programmes that request registration, activation or processing fees.",
+          "Prize and giveaway messages claiming that you have won a competition you did not enter.",
+          "Job offers promising unusually high pay but requiring payment for recruitment, training or equipment through an unverified contact.",
+          "Investment schemes promising guaranteed or unusually high returns with little or no risk.",
+          "Crypto airdrops and token giveaways asking for wallet connections, recovery phrases or suspicious transaction approvals.",
+          "Referral schemes that promise rewards for recruiting friends before the underlying product or business is verified.",
+          "Fake testimonials, winner lists and payment screenshots designed to create social proof."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the psychology behind the promise"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers may combine several emotional triggers. Greed is not the only factor: a grant may appear to offer relief, a scholarship may represent a long-awaited opportunity, and a job may seem like a route out of unemployment. Fear of missing out encourages people to act before checking. Social proof makes an offer appear safe because others supposedly participated. Reciprocity may be used when a sender claims that a small fee is required to release a much larger benefit. Recognising these techniques helps you pause without blaming yourself for finding the offer appealing."
+      },
+      {
+        "type": "steps",
+        "title": "Use the REWARD verification test",
+        "items": [
+          "R — Recognise the promise. Identify exactly what is being offered, its value and what you must do or provide to receive it.",
+          "E — Establish the organisation. Find the real organisation independently and check whether the offer is announced through its established official channels.",
+          "W — Weigh the conditions. Read eligibility rules, fees, deadlines, risks and privacy terms. Be cautious of guaranteed returns, unexplained charges or pressure to recruit others.",
+          "A — Authenticate the process. Confirm application, payment and selection steps using contact details you obtain independently.",
+          "R — Reject unsafe requests. Do not disclose passwords, OTPs, PINs or wallet recovery phrases, install unknown apps or approve unexplained wallet transactions.",
+          "D — Document and decide. Preserve the offer and relevant details. Proceed only when the organisation, offer and process are supported by reliable evidence."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The ₦300,000 youth empowerment grant",
+        "setting": "A graduate in Yakurr sees a forwarded message in a WhatsApp community group advertising a ₦300,000 youth empowerment grant.",
+        "situation": "The message uses the name and logo of a recognised public institution. It says applicants must complete a form within one hour, provide their NIN and bank details, and pay a ₦4,000 verification fee to secure a place. A comment below claims that someone has already received the money.",
+        "evidence": [
+          "The forwarded message does not establish that the institution created or authorised the programme.",
+          "The application link is not independently confirmed as an official application channel.",
+          "The form requests sensitive identity and banking information.",
+          "The fee is demanded before the applicant has verified the programme or its selection process.",
+          "The one-hour deadline and testimonial are being used to encourage immediate action."
+        ],
+        "decision": "Should the graduate submit personal details and pay the fee before the deadline?",
+        "consequence": "The applicant may lose the fee and expose identity and financial information to an unknown operator. The copied logo and testimonial do not prove that the grant is genuine.",
+        "response": "Do not pay or submit the form yet. Locate the institution's official website or verified public communication independently. Confirm the programme name, eligibility, application dates, fees and application portal through an authoritative channel. If the offer cannot be confirmed, do not proceed and report the message to the group administrators and relevant platform."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A fee does not guarantee a reward",
+        "body": "A request for an activation, clearance, release or processing fee is not proof that a grant or prize exists. Verify the programme and its payment rules independently before sending money or identity information."
+      },
+      {
+        "type": "heading",
+        "text": "Job and scholarship offers that exploit hope"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fraudulent recruiters may copy a real company's name, advertise a position that does not exist or offer selection without a credible assessment. They may request payment for an interview, placement, compulsory training, medical checks or equipment through a personal account. Scholarship scams can use similar tactics, asking for application or award-release fees while impersonating a school, foundation or government programme. A genuine opportunity should have a verifiable organisation, a clear process and terms that can be confirmed outside the message that advertised it. Do not assume every fee is fraudulent, but independently verify the fee, recipient and official policy before paying."
+      },
+      {
+        "type": "scenario",
+        "title": "The guaranteed remote job offer",
+        "setting": "A job seeker in Calabar receives an email offering a remote data-entry position with a well-known company.",
+        "situation": "The sender says the applicant has been selected without an interview and must pay ₦18,500 to a personal bank account for an onboarding certificate and work equipment delivery. The email uses the company's logo and says the offer will be withdrawn if payment is not received that day.",
+        "evidence": [
+          "The sender's email address and recruitment authority have not been verified.",
+          "The applicant has not confirmed the vacancy on the company's official careers channel.",
+          "The offer skips the expected selection process and requires payment to a personal account.",
+          "The short deadline pressures the applicant to pay before checking.",
+          "The logo alone does not establish that the company sent the email."
+        ],
+        "decision": "Should the applicant pay to secure the job?",
+        "consequence": "The applicant may lose money and disclose personal information to an impersonator. The supposed employer may continue requesting additional fees.",
+        "response": "Do not pay or send identity documents yet. Find the company's careers page independently and confirm the vacancy and recruitment process. Contact the organisation through an independently located official channel if necessary. Preserve the email and report it if it is impersonation."
+      },
+      {
+        "type": "heading",
+        "text": "Crypto rewards, airdrops and investment promises"
+      },
+      {
+        "type": "paragraph",
+        "text": "Crypto-related offers can be especially risky because a wallet connection or transaction approval may grant access to assets or authorise an irreversible transfer. A fake airdrop page may imitate a real project and ask for a recovery phrase, private key or signature. A supposed investment manager may promise fixed daily returns or guaranteed profit and display fabricated account balances. Never enter a recovery phrase into a website or share it with a person claiming to distribute rewards. Before interacting with a token or airdrop, verify the project through its independently confirmed official channels, check the domain carefully, understand what a wallet signature or approval permits, and avoid transactions you cannot explain."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never reveal a wallet recovery phrase to claim a reward",
+        "body": "A recovery phrase gives control over the wallet. No legitimate airdrop, giveaway or support agent needs you to send it in a chat or enter it into an unverified claim page. Stop if a reward requires you to disclose it."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Reward manipulation exploits decision incentives",
+        "body": "In security awareness and fraud analysis, reward-based lures are assessed by the action they seek: payment, identity disclosure, credential submission, wallet connection, transaction approval or recruitment of others. Validate the sponsoring entity, the legitimacy of the opportunity and the safety of the requested workflow separately. A legitimate brand can be impersonated, and a genuine opportunity can still be delivered through an unsafe third-party channel. Use independent confirmation and documented approval before acting."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a safe opportunity-checking routine",
+        "items": [
+          "Search for grants, jobs, scholarships and public programmes through the sponsoring organisation's official channels, not only forwarded messages.",
+          "Check whether the opportunity was one you entered or applied for before accepting a claim that you have won.",
+          "Verify every fee, payment recipient and policy independently before paying.",
+          "Do not share NIN details, bank credentials, OTPs or wallet recovery phrases with an unverified recruiter or reward agent.",
+          "For crypto offers, inspect the domain and understand the wallet connection, signature or approval before proceeding.",
+          "Treat guaranteed returns, secret offers, pressure to recruit others and unexplained charges as reasons for stronger scrutiny.",
+          "Keep copies of suspicious messages, payment instructions and contact details so they can be reported."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the opportunity before pursuing the reward",
+        "body": "A promise of money, employment, a scholarship or crypto rewards should never replace evidence. Confirm the organisation, offer and process independently before paying, sharing information or approving access. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A01-M02-L05-Q01",
+        "prompt": "A forwarded grant message promises ₦300,000 but asks for a verification fee and NIN details before a one-hour deadline. What is the safest response?",
+        "options": [
+          "Pay quickly so you do not lose the slot",
+          "Submit the form because the logo looks official",
+          "Verify the programme, application channel and fee through the institution's independently located official channels",
+          "Ask the group member who forwarded it to confirm the bank account"
+        ],
+        "correctOption": 2,
+        "explanation": "A forwarded message, logo and deadline do not authenticate a programme. Confirm the organisation, offer, portal and payment rules independently before sharing information or money."
+      },
+      {
+        "id": "CT-A01-M02-L05-Q02",
+        "prompt": "A supposed employer offers you a job without an interview but requests payment to a personal account for onboarding. What should you do?",
+        "options": [
+          "Pay because the company logo appears on the email",
+          "Verify the vacancy and recruitment process through the company's official careers channel before paying or sharing documents",
+          "Send your bank login details to complete onboarding",
+          "Recruit two friends to confirm that the offer is popular"
+        ],
+        "correctOption": 1,
+        "explanation": "Impersonators can copy logos and job descriptions. Independently confirm the vacancy, recruiter and any official fees through the organisation's established channels."
+      },
+      {
+        "id": "CT-A01-M02-L05-Q03",
+        "prompt": "A crypto airdrop page asks you to enter your wallet recovery phrase to claim tokens. What should you do?",
+        "options": [
+          "Enter the phrase if the token reward is valuable",
+          "Send the phrase to the project's support account",
+          "Share only half of the recovery phrase",
+          "Stop and do not disclose the phrase; verify the project and claim process independently"
+        ],
+        "correctOption": 3,
+        "explanation": "A recovery phrase gives control over the wallet. Never disclose it to claim an airdrop or receive support. Verify the project and understand any wallet interaction before proceeding."
+      },
+      {
+        "id": "CT-A01-M02-L05-Q04",
+        "prompt": "Why do scammers use testimonials, winner screenshots and limited-time rewards?",
+        "options": [
+          "To create social proof and fear of missing out so people act before checking",
+          "To provide independent proof that the offer is genuine",
+          "To make payments reversible",
+          "To show that the organisation has legal authority"
+        ],
+        "correctOption": 0,
+        "explanation": "Testimonials and screenshots can be fabricated or taken out of context. They are not a substitute for independent confirmation of the organisation and offer."
+      }
+    ]
   }
 };
