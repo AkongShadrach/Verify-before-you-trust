@@ -14,6 +14,7 @@ export { INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/incident-resp
 export { ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT } from "./lesson-content/account-device-compromise";
 export { FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/financial-incident-response";
 export { EVIDENCE_REPORTING_RECOVERY_LESSON_CONTENT } from "./lesson-content/evidence-reporting-recovery";
+export { BUSINESS_SECURITY_FOUNDATIONS_LESSON_CONTENT } from "./lesson-content/business-security-foundations";
 import { ACADEMY_LESSON_CONTENT } from "./lesson-content/devices";
 import { SIM_LESSON_CONTENT } from "./lesson-content/sim";
 import { LOST_DEVICE_LESSON_CONTENT } from "./lesson-content/lost-devices";
@@ -28,7 +29,8 @@ import { INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/incident-resp
 import { ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT } from "./lesson-content/account-device-compromise";
 import { FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT } from "./lesson-content/financial-incident-response";
 import { EVIDENCE_REPORTING_RECOVERY_LESSON_CONTENT } from "./lesson-content/evidence-reporting-recovery";
+import { BUSINESS_SECURITY_FOUNDATIONS_LESSON_CONTENT } from "./lesson-content/business-security-foundations";
 
 export function getAcademyLessonContent(lessonId: string) {
-  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId] ?? NETWORK_LESSON_CONTENT[lessonId] ?? BROWSING_LESSON_CONTENT[lessonId] ?? WALLET_RECOVERY_LESSON_CONTENT[lessonId] ?? TRANSACTION_LESSON_CONTENT[lessonId] ?? NETWORKS_RPC_LESSON_CONTENT[lessonId] ?? TOKEN_TROUBLESHOOTING_LESSON_CONTENT[lessonId] ?? CRYPTO_SCAMS_LESSON_CONTENT[lessonId] ?? INCIDENT_RESPONSE_LESSON_CONTENT[lessonId] ?? ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT[lessonId] ?? FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT[lessonId] ?? EVIDENCE_REPORTING_RECOVERY_LESSON_CONTENT[lessonId];
+  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId] ?? NETWORK_LESSON_CONTENT[lessonId] ?? BROWSING_LESSON_CONTENT[lessonId] ?? WALLET_RECOVERY_LESSON_CONTENT[lessonId] ?? TRANSACTION_LESSON_CONTENT[lessonId] ?? NETWORKS_RPC_LESSON_CONTENT[lessonId] ?? TOKEN_TROUBLESHOOTING_LESSON_CONTENT[lessonId] ?? CRYPTO_SCAMS_LESSON_CONTENT[lessonId] ?? INCIDENT_RESPONSE_LESSON_CONTENT[lessonId] ?? ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT[lessonId] ?? FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT[lessonId] ?? EVIDENCE_REPORTING_RECOVERY_LESSON_CONTENT[lessonId] ?? BUSINESS_SECURITY_FOUNDATIONS_LESSON_CONTENT[lessonId];
 }
