@@ -1291,7 +1291,7 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A08-M29-L05": {
     "lessonId": "CT-A08-M29-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1370,6 +1370,207 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "A connected backup may have been affected by the same incident. Verify its integrity and obtain qualified guidance before restoring or wiping systems."
       },
       {
+        "type": "heading",
+        "text": "Confirm that recovery can safely begin"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recovery is not simply switching a device back on or signing in again. Before restoration, establish that the immediate threat has been contained, the affected systems and accounts are understood well enough to make safe decisions, and the recovery source can be trusted. If an attacker still controls an administrator account, remote-access tool, email recovery channel or network service, restored systems may be compromised again."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to answer before recovery",
+        "items": [
+          "Has the known unauthorised activity stopped, and how was that confirmed?",
+          "Are affected accounts, devices and services identified, including connected systems?",
+          "Has the likely entry point or active access path been addressed?",
+          "Have relevant logs, alerts, messages and transaction records been preserved?",
+          "Are recovery backups or installation sources independent of the affected environment?",
+          "Are exposed passwords, tokens, keys and recovery methods identified for replacement?",
+          "Who is authorised to approve restoration and communicate that services are safe to use?"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not confuse a quiet system with a clean system",
+        "body": "An attacker may stop activity temporarily or lose one access path while retaining another. Look for reliable confirmation and involve qualified responders before reconnecting important systems."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence before changing the environment"
+      },
+      {
+        "type": "paragraph",
+        "text": "Reinstallation, factory reset, log deletion and restoration can change or remove information that responders need. Before making destructive changes, preserve relevant records using the organisation's process or a qualified specialist's guidance. For a personal user, keep original alerts, emails, transaction references and a written timeline. Do not attempt complex forensic collection if doing so could worsen the incident or exceed your authority."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Useful recovery-related records",
+        "items": [
+          "The date and time the incident was discovered and when important actions were taken.",
+          "Security alerts, sign-in notifications and relevant account activity records.",
+          "Transaction references, payment receipts, wallet addresses and blockchain transaction IDs where relevant.",
+          "Device identifiers and a description of unusual behaviour, without exposing passwords or secret keys.",
+          "Backup names, creation dates, storage locations and verification results.",
+          "The names or roles of people who approved containment, restoration or credential changes.",
+          "A record of what has been changed, rebuilt, restored or left offline."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Evaluate backups and recovery sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "A backup should be assessed for integrity, age, completeness and exposure. A copy stored on the same computer or continuously connected drive may have been encrypted, deleted or altered by the same attacker. A cloud backup may also be affected if the compromised account controlled it. Use an independent, trusted environment and approved scanning or validation procedures. Do not assume a file is clean solely because it has a familiar name or was created before the incident."
+      },
+      {
+        "type": "steps",
+        "title": "Check a backup before relying on it",
+        "items": [
+          "Identify the backup's source, creation time, owner and storage location.",
+          "Determine whether the backup was connected to or accessible from affected systems during the incident.",
+          "Check that the storage account and administrative controls have not been compromised.",
+          "Verify integrity using approved checks, such as trusted provider validation or organisation-approved integrity checks.",
+          "Scan or test restoration in an isolated environment where qualified staff can do so safely.",
+          "Confirm that required files and configurations are present and that the backup predates the compromise where appropriate.",
+          "Document limitations and obtain approval before using the backup for production restoration."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Plan credential and access recovery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Credential changes should happen from a trusted device and in a deliberate order. Secure the primary email account and recovery phone number because they may control password resets for other services. Revoke unauthorised sessions, replace exposed passwords and rotate affected API keys, access tokens, certificates or service credentials through the authorised process. Do not reuse a password that may have been exposed, and do not paste secrets into tickets, chat messages or incident reports."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Access items that may need review or replacement",
+        "items": [
+          "Passwords for affected accounts and any other account where the same password was reused.",
+          "Active sessions, remembered devices and trusted browser sessions.",
+          "Recovery email addresses, phone numbers and multi-factor authentication methods.",
+          "API keys, application passwords, service tokens and cloud access credentials.",
+          "Administrator and privileged user accounts, including delegated access.",
+          "Remote-access tools, connected applications, mailbox forwarding rules and authorised devices.",
+          "Wallet recovery phrases or private keys that may have been disclosed, handled only through trusted wallet procedures."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Prioritise the accounts that control other accounts",
+        "body": "Secure primary email, mobile-number recovery and administrator access before treating downstream accounts as fully trusted. Otherwise, an attacker may use a remaining recovery path to regain access."
+      },
+      {
+        "type": "heading",
+        "text": "Rebuild and restore in a controlled way"
+      },
+      {
+        "type": "steps",
+        "title": "A safer restoration sequence",
+        "items": [
+          "Use official installation media, trusted software repositories or the organisation's approved deployment images.",
+          "Apply supported security updates before exposing the restored system to untrusted networks.",
+          "Remove or disable unnecessary accounts, services, extensions and remote-access paths.",
+          "Restore only the required data from a verified source, following the approved sequence.",
+          "Recreate access using unique credentials, multi-factor authentication and least-privilege permissions.",
+          "Validate configurations, security tools, network rules and backup jobs before returning the system to normal use.",
+          "Test essential business or personal functions in a controlled way and record the results.",
+          "Reconnect systems in stages with monitoring and an agreed rollback or escalation plan."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For a business, restoration should be coordinated with system owners and the incident lead. A critical service may need a staged return so that one clean system is validated before dependent services reconnect. For a personal device, use the manufacturer's or provider's official recovery guidance and seek qualified support if there is uncertainty about persistent malware or account compromise."
+      },
+      {
+        "type": "heading",
+        "text": "Special considerations for cryptocurrency wallets"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet recovery phrase or private key is a control secret, not merely a password for an application. If it has been entered into an untrusted website, sent to another person or stored in an exposed location, assume it may be compromised. Use a trusted device and the wallet's genuine documentation to create a new wallet with a newly generated phrase. Verify the application, network and destination address carefully before moving remaining assets. Never type the exposed phrase into a recovery service, browser form or support chat, and never assume changing the app PIN protects the old wallet."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Beware of fake recovery assistance",
+        "body": "Scammers target people after wallet theft or account compromise. Do not pay an unsolicited recovery agent, install remote-access software for a stranger or disclose a phrase, private key, password or OTP."
+      },
+      {
+        "type": "scenario",
+        "title": "A business backup may share the same compromise",
+        "setting": "A small business in Calabar discovers that its shared files were encrypted after a staff account was compromised.",
+        "situation": "The manager finds a backup drive that was connected to the file server throughout the incident and wants to restore it immediately so staff can resume work.",
+        "evidence": [
+          "The backup drive was accessible from the affected environment.",
+          "The cause and full scope of the compromise are still under investigation.",
+          "The backup has not been tested or checked for integrity.",
+          "The business needs its records but must avoid restoring malicious or encrypted content."
+        ],
+        "decision": "What should happen before the backup is used?",
+        "consequence": "Restoring an affected backup may reintroduce encrypted or malicious files and cause another outage.",
+        "response": "Keep the backup separate, preserve the affected systems and involve the authorised technical responder. Verify the backup's integrity and test restoration in an isolated environment before approving its use."
+      },
+      {
+        "type": "heading",
+        "text": "Validate recovery before declaring the incident resolved"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Recovery validation checks",
+        "items": [
+          "Confirm that the original suspicious activity has stopped and no known unauthorised session remains.",
+          "Check that restored data is complete, usable and from a trusted source.",
+          "Verify that security updates, protection tools and access controls are active.",
+          "Confirm that exposed credentials and recovery methods have been replaced or secured.",
+          "Test important account, business and user functions with authorised people.",
+          "Check that backups, logging and alerts are operating as expected.",
+          "Agree who will monitor the restored environment and how new suspicious activity will be escalated."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare for a monitored return to normal operations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Recovery should include a period of heightened monitoring. Watch for repeated sign-in attempts, newly created accounts, unusual outbound traffic, unexpected payment instructions, altered security settings or recurrence of the original symptoms. Keep a record of monitoring ownership and the conditions that would trigger renewed containment. A service should be declared restored only by the responsible owner or incident lead, based on evidence that it is operating safely."
+      },
+      {
+        "type": "scenario",
+        "title": "A compromised email account appears normal again",
+        "setting": "A community organisation in Yakurr regains access to its email account after an unauthorised sign-in.",
+        "situation": "The password has been changed, but the team has not reviewed forwarding rules, connected applications or recovery phone numbers. Members are ready to resume sending sensitive documents.",
+        "evidence": [
+          "The account can be accessed again.",
+          "Other access paths have not yet been reviewed.",
+          "The organisation has not confirmed that unfamiliar sessions were revoked.",
+          "Sensitive documents are regularly exchanged through the account."
+        ],
+        "decision": "Is successful sign-in enough to declare recovery complete?",
+        "consequence": "An attacker may retain access through a forwarding rule, connected application or recovery method and continue receiving information.",
+        "response": "Review account settings, revoke unauthorised sessions and connected access, secure recovery methods and validate the account through the provider's official controls. Resume sensitive use only after the responsible person confirms the account is secure."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare a pre-recovery decision checklist",
+        "items": [
+          "Choose a fictional incident involving a compromised account, infected device, data exposure or wallet compromise.",
+          "List the evidence that must be preserved before any reset, wipe or restoration.",
+          "Identify the likely entry point and the access paths that must be closed.",
+          "Describe how the backup or recovery source will be checked for integrity and exposure.",
+          "List credentials, sessions and recovery methods that need to be secured or replaced.",
+          "Write the order in which systems or accounts should be restored and who must approve each step.",
+          "Define the tests that will show the restored service is safe and usable.",
+          "Specify what activity should be monitored and who will respond if suspicious activity returns."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Recovery is a controlled return to trust",
         "body": "A recovery plan validates the restoration source, removes persistence, rotates exposed credentials, rebuilds controls and monitors for recurrence. Restoring service without addressing the root cause can allow the incident to return."
@@ -1381,56 +1582,56 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Preserve evidence, verify backups, remove the cause and monitor restored accounts and systems."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M29-L05-Q01",
-        "prompt": "Why should a backup connected during a suspected malware incident be checked before restoration?",
-        "options": [
-          "It may have been affected by the same compromise",
-          "All USB drives are automatically clean",
-          "It always contains the newest files",
-          "It removes the need to investigate"
-        ],
-        "correctOption": 0,
-        "explanation": "Connected backups may be exposed to the same malware or unauthorised changes."
-      },
-      {
-        "id": "CT-A08-M29-L05-Q02",
-        "prompt": "What should happen before restoring normal operations?",
-        "options": [
-          "Restore immediately without checking",
-          "Confirm containment, assess the cause and verify clean recovery sources",
-          "Delete all evidence",
-          "Reconnect every device at once"
-        ],
-        "correctOption": 1,
-        "explanation": "Recovery should follow containment and assessment."
-      },
-      {
-        "id": "CT-A08-M29-L05-Q03",
-        "prompt": "If a wallet recovery phrase is exposed, is changing the wallet app password sufficient?",
-        "options": [
-          "Yes, always",
-          "No; treat the wallet as compromised and follow trusted wallet recovery guidance",
-          "Yes, if the phone is restarted",
-          "No action is possible"
-        ],
-        "correctOption": 1,
-        "explanation": "The phrase may allow wallet restoration independently of the app password."
-      },
-      {
-        "id": "CT-A08-M29-L05-Q04",
-        "prompt": "Why monitor after recovery?",
-        "options": [
-          "To detect repeat access or unresolved weaknesses",
-          "To guarantee that no attack can ever happen",
-          "To delete old transaction records",
-          "To avoid applying updates"
-        ],
-        "correctOption": 0,
-        "explanation": "Monitoring can reveal persistence, recurrence or incomplete remediation."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M29-L05-Q01",
+          "prompt": "Why should a backup connected during a suspected malware incident be checked before restoration?",
+          "options": [
+            "All USB drives are automatically clean",
+            "It always contains the newest files",
+            "It removes the need to investigate",
+            "It may have been affected by the same compromise"
+          ],
+          "correctOption": 3,
+          "explanation": "Connected backups may be exposed to the same malware or unauthorised changes."
+        },
+        {
+          "id": "CT-A08-M29-L05-Q02",
+          "prompt": "What should happen before restoring normal operations?",
+          "options": [
+            "Restore immediately without checking",
+            "Confirm containment, assess the cause and verify clean recovery sources",
+            "Delete all evidence",
+            "Reconnect every device at once"
+          ],
+          "correctOption": 1,
+          "explanation": "Recovery should follow containment and assessment."
+        },
+        {
+          "id": "CT-A08-M29-L05-Q03",
+          "prompt": "If a wallet recovery phrase is exposed, is changing the wallet app password sufficient?",
+          "options": [
+            "No; treat the wallet as compromised and follow trusted wallet recovery guidance",
+            "Yes, always",
+            "Yes, if the phone is restarted",
+            "No action is possible"
+          ],
+          "correctOption": 0,
+          "explanation": "The phrase may allow wallet restoration independently of the app password."
+        },
+        {
+          "id": "CT-A08-M29-L05-Q04",
+          "prompt": "Why monitor after recovery?",
+          "options": [
+            "To guarantee that no attack can ever happen",
+            "To delete old transaction records",
+            "To detect repeat access or unresolved weaknesses",
+            "To avoid applying updates"
+          ],
+          "correctOption": 2,
+          "explanation": "Monitoring can reveal persistence, recurrence or incomplete remediation."
+        }
+      ]
   },
   "CT-A08-M29-L06": {
     "lessonId": "CT-A08-M29-L06",
