@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, BookOpen, CheckCircle2, ChevronRight, Circle, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_PATHS, getAcademyModule } from "@/lib/academy";
-import "../academy-v2.css";
+import "../../academy-v2.css";
 
 type ProgressRecord = { module_slug: string; completed_at: string | null };
 
