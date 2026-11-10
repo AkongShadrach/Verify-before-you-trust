@@ -1024,144 +1024,187 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
   }
 ,
 
-  "CT-A06-M19-L01": {
+  "CT-A06-M19-L01":   {
     "lessonId": "CT-A06-M19-L01",
     "version": "1.0",
-    "estimatedMinutes": 12,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "An application can access sensitive parts of your phone and the accounts you use on it. Download safety is the process of checking where an app comes from, who publishes it, what it is meant to do and whether the requested access makes sense before installing it."
+        "text": "An application can access sensitive parts of your device and the accounts you use on it. Download safety means checking the source, publisher, purpose and requested access before installation—and continuing to review the app after it is installed. A familiar name, attractive icon or recommendation from a friend is not enough to establish that an app is genuine."
       },
       {
         "type": "heading",
-        "text": "Start with the source"
+        "text": "Start with a trusted distribution source"
       },
       {
         "type": "paragraph",
-        "text": "For most Android users, the official Google Play Store is the usual starting point for installing applications. Apple users normally use the App Store. Some device manufacturers and organisations provide additional trusted stores or managed installation systems. The correct source depends on the device and its management policy, but an unfamiliar link in a chat group is not a substitute for a trusted distribution channel."
+        "text": "For most Android users, Google Play is the usual starting point; Apple users generally use the App Store. Device manufacturers and employers may provide other approved stores or managed installation systems. The appropriate route depends on the device and its management policy. An unsolicited link in a message or community group should not replace a distribution channel you can verify independently."
       },
       {
         "type": "paragraph",
-        "text": "An app appearing in an official store is a useful signal, not a guarantee that the app is safe or suitable. Review the publisher, app name, update history, permissions, privacy information and independent reputation. Be alert to lookalike names and copied logos. A familiar icon can be copied easily."
+        "text": "An official-store listing is a useful signal, not a guarantee that an application is safe, accurate or suitable. Listings can be misleading, developers can change ownership, and legitimate apps can later introduce risky behaviour. Review the app itself and the organisation behind it rather than treating the store as the only check."
       },
       {
         "type": "heading",
-        "text": "Check the app before installation"
+        "text": "Verify the exact app and its publisher"
+      },
+      {
+        "type": "steps",
+        "title": "Check identity before tapping install",
+        "items": [
+          "Start from the official website or trusted store for the service you actually need; avoid links in unsolicited messages and advertisements.",
+          "Compare the exact app name, developer or publisher, icon and description with information published by the provider through an independently reached official channel.",
+          "Check the developer's other apps, support details and privacy information. Be cautious when the publisher identity is vague or unrelated to the service being claimed.",
+          "Look for a credible update history and whether the app is actively maintained. A recent publication date alone does not prove safety.",
+          "Read reviews critically. Repeated generic praise, sudden clusters of reviews or complaints about unexpected charges and access deserve caution; reviews are not proof either way.",
+          "Check whether the app directs you to an unrelated website, asks you to leave the store or tells you to disable built-in protections.",
+          "If an organisation requires a special app, confirm the request with its IT or support team using a contact route you already know."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the app's purpose and data needs"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask what the application is meant to do and what information it genuinely needs. A navigation app may reasonably need location while navigation is active; a photo editor may need access to selected photos. A simple torch or wallpaper app usually has no obvious reason to demand access to SMS, contacts or accessibility services. Context matters: permissions should be proportionate to the app's stated function."
       },
       {
         "type": "bullet-list",
-        "title": "Questions to ask",
+        "title": "Questions to ask before installation",
         "items": [
-          "Is this the exact application I intended to install?",
-          "Can I verify the publisher through an independent official website?",
-          "Do the requested permissions fit the app's purpose?",
-          "Does the app have a credible update history and support information?",
-          "Are the reviews detailed and varied, or do they look repetitive and artificial?",
-          "Does the app pressure me to leave the official store or disable security protections?"
+          "Do I need this app, or can I use the provider's official website instead?",
+          "Does the publisher match the organisation I intend to use?",
+          "Are the requested permissions relevant to the app's core function?",
+          "Can I understand what data is collected and why?",
+          "Is there a clear privacy notice and a way to contact the publisher?",
+          "Does the app demand sensitive information or access before explaining the service?",
+          "Does the offer rely on urgency, guaranteed rewards or pressure to install immediately?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise deceptive download tactics"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs",
+        "items": [
+          "A message says your bank, wallet or phone will stop working unless you install an attached file immediately.",
+          "A social media post promises free premium access, a grant or a reward in exchange for installing an unknown app.",
+          "The download page imitates a familiar brand but the domain or publisher does not match the official provider.",
+          "The installer asks you to disable security protections or ignore an operating-system warning.",
+          "The app asks for a wallet recovery phrase, bank PIN, one-time password or unrelated credentials.",
+          "A supposed support agent sends a direct download link instead of directing you to an independently verifiable source."
         ]
       },
       {
         "type": "scenario",
         "title": "A fake wallet app is shared in a community group",
-        "setting": "A community member shares a link claiming to be a new official wallet update with a bonus for early users.",
-        "situation": "The link opens an unfamiliar download page and offers an APK rather than directing users to a verified store listing.",
+        "setting": "Members of a cryptocurrency community receive a message announcing a new official wallet update and a bonus for early users.",
+        "situation": "The link opens an unfamiliar download page offering an APK. The message says the bonus expires soon and several group members claim they have already installed it.",
         "evidence": [
-          "The link was shared in a group, not through a verified wallet channel.",
-          "The publisher identity is unclear.",
-          "The offer uses urgency and a reward to encourage installation.",
-          "The download source is not the app store already used by the learner."
+          "The link was shared in a group rather than through a verified wallet channel.",
+          "The publisher identity and download domain are unclear.",
+          "Urgency and a reward are used to encourage installation.",
+          "The file bypasses the store listing the learner normally uses.",
+          "A wallet application can expose valuable credentials or recovery material if it is fraudulent."
         ],
-        "decision": "Should the learner install the file because several group members recommend it?",
-        "consequence": "A malicious or imitation wallet app could collect sensitive information or trick the user into entering a recovery phrase.",
-        "response": "Do not install from the group link. Open the wallet provider's official website independently and follow its verified download instructions. Never enter a recovery phrase into an app or page whose authenticity has not been established."
+        "decision": "Should the learner install the file because other group members recommend it?",
+        "consequence": "An imitation or malicious wallet app could collect information, redirect transactions or trick the user into entering a recovery phrase. Group popularity does not establish authenticity.",
+        "response": "Do not install from the group link. Open the wallet provider's official website independently and follow its verified download instructions. Never disclose a recovery phrase or enter it into an unfamiliar app or page. Warn the group through an appropriate channel if the link appears fraudulent."
       },
       {
         "type": "heading",
-        "text": "Avoid shortcuts that bypass verification"
+        "text": "Use a safer installation process"
       },
       {
         "type": "steps",
-        "title": "A safer download process",
+        "title": "Before, during and after installation",
         "items": [
-          "Search for the app from the device's trusted store rather than following an unsolicited download link.",
-          "Confirm the publisher name and cross-check it against the provider's official website.",
-          "Read the permission requests and privacy information before installation.",
-          "Keep the device's built-in security protections enabled.",
-          "Decline installation if the app asks you to disable protections without a clear, independently verified reason.",
-          "After installation, review permissions and update settings."
+          "Confirm that the application is necessary and identify the trusted distribution route.",
+          "Verify the exact publisher and listing through the provider's independently reached official website.",
+          "Review the app description, privacy information, update history and permissions before installing.",
+          "Keep built-in device security protections enabled; do not bypass warnings to satisfy an unknown download page.",
+          "If the source or publisher cannot be verified, stop and ask the provider through an established support channel.",
+          "After installation, grant only permissions needed for the feature you are using and choose limited or one-time access where the operating system offers it.",
+          "Keep the app updated through its trusted distribution channel and review permissions again if its features or behaviour change.",
+          "If you later discover the app is suspicious, stop entering sensitive information, review its access and secure any exposed accounts from a separate trusted device."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "A familiar app name does not prove authenticity",
-        "body": "Lookalike applications can copy names, icons and screenshots. Check the developer and distribution source before installing."
+        "title": "Do not share secrets to test an application",
+        "body": "A legitimate-looking app should never be trusted with a bank PIN, one-time password or cryptocurrency recovery phrase simply because it claims to verify your account. Stop and confirm the request independently."
       },
       {
         "type": "professional-insight",
-        "title": "The supply chain begins before installation",
-        "body": "Application risk includes the publisher, development process, distribution channel, update mechanism and permissions. A legitimate application can also become risky if its account is compromised or a later update is malicious, so continue reviewing it after installation."
+        "title": "Application trust is a lifecycle decision",
+        "body": "The supply chain begins before installation and continues through updates, publisher account security, permissions and data handling. A trusted source reduces risk but does not remove the need to monitor behaviour and review access over time."
+      },
+      {
+        "type": "practical-action",
+        "title": "Perform a pre-installation verification",
+        "body": "Choose one app you plan to install or already use. Find its publisher through the provider's official website, compare the store listing, read its permission and privacy information, and decide whether each requested access is necessary. If you cannot establish the publisher or purpose, do not install it."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify the publisher and source before you install",
-        "body": "A familiar logo, group recommendation or urgent message is not proof that an application is genuine."
+        "title": "Verify the publisher, source and purpose before installing",
+        "body": "A familiar logo, high download count, group recommendation or urgent offer is not proof that an application is genuine. Stop, verify independently and grant only necessary access."
       }
-    
-
-],
+    ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L01-Q01",
-        "prompt": "What is the best first step when you want to install a mobile application?",
+        "prompt": "What is the strongest starting point when you want to install a mobile application?",
         "options": [
-          "Install the first APK found in a group chat",
-          "Use a trusted app store or organisation-approved source",
-          "Disable all security protections",
-          "Choose the app with the brightest icon"
+          "An APK link forwarded in a group chat",
+          "A trusted app store or organisation-approved source, checked against the publisher's official channel",
+          "The first search advertisement",
+          "A file sent by an unknown support agent"
         ],
         "correctOption": 1,
-        "explanation": "A trusted distribution source reduces the risk of installing an imitation or modified package."
+        "explanation": "A trusted distribution source and an independent publisher check reduce the risk of installing an imitation or modified package."
       },
       {
         "id": "CT-A06-M19-L01-Q02",
-        "prompt": "Does an official app-store listing guarantee an application is safe?",
+        "prompt": "Does an official app-store listing guarantee that an application is safe and suitable?",
         "options": [
-          "Yes, in every case",
-          "No; publisher, permissions and reputation still need review",
-          "Only if it has a logo",
-          "Only if it is free"
+          "Yes, every listed app is guaranteed safe",
+          "No; publisher identity, purpose, permissions and behaviour still need review",
+          "Yes, if the icon looks familiar",
+          "Only if the app is free"
         ],
         "correctOption": 1,
-        "explanation": "Store review is one signal, not a guarantee. Continue evaluating the publisher and app behaviour."
+        "explanation": "Store review is one useful signal, not a complete guarantee. Continue checking the developer, requested access and app behaviour."
       },
       {
         "id": "CT-A06-M19-L01-Q03",
-        "prompt": "A wallet download link is shared in a messaging group. What should you do?",
+        "prompt": "A wallet download link is shared in a messaging group with a promise of a bonus. What should you do?",
         "options": [
-          "Install it because others shared it",
+          "Install it because other members recommend it",
           "Enter your recovery phrase to test it",
-          "Verify the download through the wallet provider's official channel",
-          "Forward it to more groups"
+          "Verify the download through the wallet provider's independently reached official channel",
+          "Forward the link to more groups"
         ],
         "correctOption": 2,
-        "explanation": "Use a separate, verified source. Never trust an installation link merely because it is popular in a group."
-      }
-    ,
+        "explanation": "Popularity and rewards do not establish authenticity. Use a separate verified source and never disclose a recovery phrase to an unfamiliar app."
+      },
       {
         "id": "CT-A06-M19-L01-Q04",
-        "prompt": "What is the safest starting point when choosing a mobile application?",
+        "prompt": "Which is a strong reason to stop an installation and investigate further?",
         "options": [
-          "A link from an unsolicited message",
-          "The official app store or developer's verified distribution channel",
-          "A random APK mirror",
-          "An advertisement promising free rewards"
+          "The app has a clear publisher and relevant permissions",
+          "The app asks you to disable built-in protections and install an unknown file urgently",
+          "The app is available through the provider's verified listing",
+          "The app explains why it needs a selected permission"
         ],
         "correctOption": 1,
-        "explanation": "Trusted distribution channels reduce exposure to impersonated or modified applications, though the app still needs evaluation."
+        "explanation": "An urgent request to bypass security protections and install an unknown file is a significant warning sign."
       }
     ]
   },
