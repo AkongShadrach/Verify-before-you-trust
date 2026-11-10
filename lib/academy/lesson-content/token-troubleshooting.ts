@@ -1,0 +1,844 @@
+import type { AcademyLessonContentRecord } from "./lesson-content";
+
+export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A07-M27-L01": {
+    "lessonId": "CT-A07-M27-L01",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A token may exist on a blockchain even when your wallet does not display it. Wallet interfaces use network data, token metadata and indexing services to decide what assets to show. A missing display is not automatically proof that funds have disappeared—and adding a token is not proof that it is genuine."
+      },
+      {
+        "type": "heading",
+        "text": "Understand token visibility"
+      },
+      {
+        "type": "paragraph",
+        "text": "A token is generally represented through a smart contract or another network-specific asset mechanism. A wallet may automatically display well-known assets but omit less common tokens until the user adds or enables their display. Some wallets also hide zero-balance assets, unsupported tokens or assets on networks that are not currently selected."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Why a token may not appear",
+        "items": [
+          "The wallet is connected to a different network from the one where the token exists.",
+          "The token is not included in the wallet's default asset list.",
+          "The wallet's token metadata or balance index has not updated.",
+          "The asset is unsupported by that wallet interface.",
+          "The token contract or asset identifier entered is incorrect.",
+          "The transfer has not completed, failed or was sent to another address."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Separate display from ownership"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet's asset list is an interface, not the definitive record of every token associated with an address. To investigate, identify the correct network and use a trusted explorer to check the address and token contract. Even then, a displayed token balance does not establish that the token is valuable, transferable or legitimate."
+      },
+      {
+        "type": "scenario",
+        "title": "A token disappears after changing networks",
+        "setting": "A user in Calabar opens a wallet after switching from one blockchain network to another.",
+        "situation": "A token that was previously visible no longer appears. A message in a group offers a website that promises to restore hidden tokens if the user enters their recovery phrase.",
+        "evidence": [
+          "The wallet's selected network changed.",
+          "The token may exist only on the previous network.",
+          "The suggested website is not an independently verified wallet service.",
+          "The recovery phrase is not required to check public token visibility."
+        ],
+        "decision": "Should the user enter the phrase to recover the display?",
+        "consequence": "The user may expose wallet control material to a phishing site while the original token remains safely recorded on-chain.",
+        "response": "Do not enter the phrase. Return to the expected network, inspect the address on a trusted explorer and consult the wallet's official token-display instructions."
+      },
+      {
+        "type": "heading",
+        "text": "Check before adding a token"
+      },
+      {
+        "type": "steps",
+        "title": "A safe visibility check",
+        "items": [
+          "Confirm the wallet address and selected blockchain network.",
+          "Check the relevant address on a trusted explorer for that exact network.",
+          "Look for the token contract or official asset identifier and the recorded balance.",
+          "Confirm the asset identity through official project documentation or another trusted source.",
+          "Use the wallet's supported token-import process only after verifying the contract and network.",
+          "Refresh or resynchronise the wallet using its official controls; do not install unknown recovery tools.",
+          "Remember that visibility does not prove market value, liquidity or project legitimacy."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not use a recovery phrase to fix a missing token display",
+        "body": "A token display problem should be investigated using public address, network and contract information. Never enter recovery words into a token checker or unsolicited recovery website."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Distinguish chain state from wallet indexing",
+        "body": "Analysts compare the chain's token contract and account state with the wallet's metadata and indexing layer. A discrepancy may be a display or indexing issue rather than a change in on-chain ownership."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "A hidden token is not automatically a lost token",
+        "body": "Check the network, address and verified token contract before taking action. Never disclose wallet secrets to restore a display."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M27-L01-Q01",
+        "prompt": "Why might a token not appear in a wallet?",
+        "options": [
+          "The wallet may be on another network or may not display the token by default",
+          "All tokens disappear after a phone restart",
+          "The recovery phrase has expired",
+          "A token cannot exist without a logo"
+        ],
+        "correctOption": 0,
+        "explanation": "Network selection, token support and indexing can affect wallet visibility."
+      },
+      {
+        "id": "CT-A07-M27-L01-Q02",
+        "prompt": "What is a reliable first step when a token is missing?",
+        "options": [
+          "Enter the recovery phrase into a checker",
+          "Check the address and correct network on a trusted explorer",
+          "Install an unknown recovery app",
+          "Send a small payment to the token website"
+        ],
+        "correctOption": 1,
+        "explanation": "Use public address and network information to investigate the on-chain record."
+      },
+      {
+        "id": "CT-A07-M27-L01-Q03",
+        "prompt": "Does a token appearing in a wallet prove that it is valuable or legitimate?",
+        "options": [
+          "Yes, always",
+          "No; display does not establish value, liquidity or legitimacy",
+          "Only if it has a logo",
+          "Only if the ticker is familiar"
+        ],
+        "correctOption": 1,
+        "explanation": "Wallet display is not an endorsement of the asset."
+      },
+      {
+        "id": "CT-A07-M27-L01-Q04",
+        "prompt": "What should never be entered into a token visibility website?",
+        "options": [
+          "A public token contract address",
+          "A public transaction hash",
+          "A wallet recovery phrase or private key",
+          "A public network name"
+        ],
+        "correctOption": 2,
+        "explanation": "Recovery material must remain secret and is not needed to check public token visibility."
+      }
+    ]
+  },
+  "CT-A07-M27-L02": {
+    "lessonId": "CT-A07-M27-L02",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Wallets display digital assets by combining blockchain data with token metadata and interface settings. The displayed name, ticker, logo, price estimate and balance may come from different sources. Understanding those layers helps you avoid confusing a familiar-looking token with an authentic asset."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the information a wallet displays"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common wallet display elements",
+        "items": [
+          "Asset name and ticker: labels used to identify an asset, but names and symbols can be duplicated.",
+          "Token contract or asset identifier: identifies a token on a particular network.",
+          "Balance: the quantity associated with an address according to the wallet's data source.",
+          "Fiat estimate: a market-price conversion that may be delayed, unavailable or inaccurate.",
+          "Logo and description: metadata that can be copied or supplied by third-party lists.",
+          "Transaction history: a wallet's view of transfers and activity, which may depend on indexing services."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Metadata is not proof"
+      },
+      {
+        "type": "paragraph",
+        "text": "Token names, logos, descriptions and price estimates can be supplied by project teams, token registries, market-data providers or wallet services. These labels help users navigate assets but are not cryptographic proof of issuer identity or legitimacy. Fake tokens can copy the name and logo of a known project."
+      },
+      {
+        "type": "scenario",
+        "title": "Two tokens share a familiar ticker",
+        "setting": "A user in Abuja searches a wallet for a popular token after receiving a message about a new distribution.",
+        "situation": "Several assets appear with the same ticker and similar logos. One has a different contract address and a price estimate that looks unusually high.",
+        "evidence": [
+          "Ticker symbols are not globally unique.",
+          "The contract address differs from the official token details.",
+          "A displayed price may be stale or manipulated.",
+          "The token was promoted through an unsolicited message."
+        ],
+        "decision": "Should the user choose the token with the familiar logo and highest price estimate?",
+        "consequence": "The user may add or interact with a counterfeit token or misleading contract.",
+        "response": "Do not select by logo, ticker or price. Confirm the exact network and token contract through official project documentation and trusted independent sources before adding or interacting with the asset."
+      },
+      {
+        "type": "heading",
+        "text": "Understand balance and price limitations"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet may show a balance but no fiat value when market data is unavailable. Conversely, a price estimate may appear even when liquidity is limited or a market is unreliable. A displayed fiat estimate does not mean that the asset can be sold at that price or that a buyer exists."
+      },
+      {
+        "type": "steps",
+        "title": "Read a wallet asset entry carefully",
+        "items": [
+          "Check the selected network before interpreting the asset list.",
+          "Inspect the token contract or network-specific asset identifier.",
+          "Compare the identifier with official project documentation.",
+          "Treat name, ticker, logo and description as labels, not proof.",
+          "Check the balance and transaction history on a trusted explorer when necessary.",
+          "Treat fiat prices as estimates and investigate liquidity separately before making financial decisions.",
+          "Avoid interacting with unknown token contracts simply because they appear in the wallet."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A logo and ticker can be copied",
+        "body": "Verify the token contract and network. Wallet metadata and displayed prices do not prove that an asset is official, safe or liquid."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Wallet UI combines multiple trust sources",
+        "body": "A wallet's display may depend on node responses, token metadata registries, price APIs and transaction indexers. Each layer has separate accuracy and trust assumptions; investigators compare identifiers and on-chain data rather than relying on visual presentation."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the asset identifier, not its appearance",
+        "body": "Check the exact network and token contract. Treat logos, tickers and fiat estimates as informational labels only."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M27-L02-Q01",
+        "prompt": "Which detail is more reliable for distinguishing tokens on the same network?",
+        "options": [
+          "Logo colour",
+          "Ticker symbol alone",
+          "The verified token contract or asset identifier",
+          "The wallet's display name"
+        ],
+        "correctOption": 2,
+        "explanation": "Token contracts or network-specific identifiers distinguish assets more reliably than copied labels."
+      },
+      {
+        "id": "CT-A07-M27-L02-Q02",
+        "prompt": "What does a wallet's fiat price estimate prove?",
+        "options": [
+          "That the asset can definitely be sold at that price",
+          "Only that the wallet has a price estimate from a data source",
+          "That the token is officially issued",
+          "That the contract is safe"
+        ],
+        "correctOption": 1,
+        "explanation": "A displayed price may be stale, unreliable or disconnected from actual liquidity."
+      },
+      {
+        "id": "CT-A07-M27-L02-Q03",
+        "prompt": "Two tokens share a ticker and logo. What should you compare?",
+        "options": [
+          "Their background colours",
+          "Their verified network and contract addresses",
+          "The order they appear in the list",
+          "The number of social media likes"
+        ],
+        "correctOption": 1,
+        "explanation": "Names and logos can be copied; verify the network and contract."
+      },
+      {
+        "id": "CT-A07-M27-L02-Q04",
+        "prompt": "Why can a wallet show a balance but no fiat value?",
+        "options": [
+          "Market-price data may be unavailable or unsupported",
+          "The token must be fraudulent",
+          "The wallet recovery phrase is wrong",
+          "The blockchain has stopped"
+        ],
+        "correctOption": 0,
+        "explanation": "Wallet balance data and price data may come from different services."
+      }
+    ]
+  },
+  "CT-A07-M27-L03": {
+    "lessonId": "CT-A07-M27-L03",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A token exists in a particular blockchain context. To display or transfer it correctly, the wallet and recipient must use a compatible network and asset identifier. Similar names, tickers or address formats do not guarantee that two tokens or networks are interchangeable."
+      },
+      {
+        "type": "heading",
+        "text": "Understand network compatibility"
+      },
+      {
+        "type": "paragraph",
+        "text": "A token contract is deployed on a specific blockchain. A token with the same name on another chain may be a separate asset, a wrapped representation or an unrelated counterfeit. Bridges can move representations of assets between networks, but they introduce additional contracts, validators or custodial assumptions that must be understood."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Compatibility details to verify",
+        "items": [
+          "The exact blockchain network and chain ID.",
+          "The token contract address or network-specific asset identifier.",
+          "The recipient wallet's support for that network and token.",
+          "The correct destination address for the selected network.",
+          "The native asset required to pay transaction fees.",
+          "Any bridge or wrapped-token mechanism involved in moving assets between networks."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand bridges and wrapped assets"
+      },
+      {
+        "type": "paragraph",
+        "text": "A bridge generally facilitates movement or representation of assets between networks. Depending on its design, it may lock assets, mint a wrapped representation, use validators or rely on other mechanisms. A wrapped token is not automatically identical in risk to the original asset. Verify the bridge, destination network, contract and redemption process before using it."
+      },
+      {
+        "type": "scenario",
+        "title": "A token sent on an unsupported network",
+        "setting": "A freelancer in Lagos asks a client to pay a token to a wallet address.",
+        "situation": "The client sends the correct-looking token ticker but uses a network that the freelancer's exchange deposit page does not list as supported.",
+        "evidence": [
+          "The ticker matches the invoice.",
+          "The selected network differs from the receiving service's instructions.",
+          "The exchange may not monitor or credit deposits on that network.",
+          "The transfer may be visible on-chain without being credited to the account."
+        ],
+        "decision": "Should the freelancer assume the exchange will automatically credit the deposit?",
+        "consequence": "The funds may remain inaccessible through the service or require a difficult recovery request.",
+        "response": "Do not assume compatibility. Check the exchange's official deposit instructions and contact its verified support with the transaction hash and network details. Do not send another payment until the issue is understood."
+      },
+      {
+        "type": "heading",
+        "text": "Check compatibility before transferring"
+      },
+      {
+        "type": "steps",
+        "title": "Network and token compatibility checklist",
+        "items": [
+          "Confirm the asset's official network and token contract.",
+          "Confirm the recipient supports that exact network and token.",
+          "Compare the destination address and network instructions supplied by the recipient.",
+          "Check the native fee asset needed to send or interact with the token.",
+          "If using a bridge, verify its official domain, supported routes, contracts, fees and risks.",
+          "Do not assume a token with the same ticker on another chain is interchangeable.",
+          "For exchange deposits, follow the exact network and memo or tag requirements published by the exchange."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "The same ticker does not mean the same network asset",
+        "body": "A transfer can be visible on one blockchain but unsupported by the receiving wallet or exchange. Confirm compatibility before sending."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Cross-chain transfers add trust assumptions",
+        "body": "A bridge introduces another system whose contracts, operators, validators or custody model may affect asset availability. Analysts evaluate both source and destination networks and the bridge mechanism rather than treating a cross-chain route as a simple address change."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Match the asset and network at both ends",
+        "body": "Confirm the exact token, contract, network and recipient support before transferring or bridging assets."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M27-L03-Q01",
+        "prompt": "Why is a token with the same ticker on another network not automatically interchangeable?",
+        "options": [
+          "It may be a separate token or wrapped representation with different contracts and risks",
+          "All networks share one token registry",
+          "Tickers determine private keys",
+          "A wallet address cannot receive tokens"
+        ],
+        "correctOption": 0,
+        "explanation": "Asset identity is network-specific; same symbols do not prove equivalence."
+      },
+      {
+        "id": "CT-A07-M27-L03-Q02",
+        "prompt": "What should you check before using a bridge?",
+        "options": [
+          "Only the displayed reward",
+          "The official bridge, supported route, contracts, fees and risks",
+          "Only the token logo",
+          "A link from an unknown support agent"
+        ],
+        "correctOption": 1,
+        "explanation": "Bridge operations introduce additional technical and trust assumptions."
+      },
+      {
+        "id": "CT-A07-M27-L03-Q03",
+        "prompt": "A deposit is visible on-chain but the exchange does not support that network. What is the best next step?",
+        "options": [
+          "Assume automatic credit",
+          "Check official deposit support and contact verified support with transaction details",
+          "Send the payment again",
+          "Share the recovery phrase"
+        ],
+        "correctOption": 1,
+        "explanation": "On-chain visibility does not guarantee that a receiving service supports or credits the asset."
+      },
+      {
+        "id": "CT-A07-M27-L03-Q04",
+        "prompt": "What must match before a token transfer?",
+        "options": [
+          "The recipient's supported network and exact asset",
+          "Only the ticker symbol",
+          "Only the fiat estimate",
+          "The wallet's theme"
+        ],
+        "correctOption": 0,
+        "explanation": "The network and token must be supported at the receiving end."
+      }
+    ]
+  },
+  "CT-A07-M27-L04": {
+    "lessonId": "CT-A07-M27-L04",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Wallet problems can arise from network selection, delayed indexing, application updates, token metadata, RPC availability or a genuine transaction issue. Safe troubleshooting begins with identifying the symptom and checking evidence—not installing unknown tools, revealing secrets or repeating a payment."
+      },
+      {
+        "type": "heading",
+        "text": "Common wallet problems"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Symptoms and possible explanations",
+        "items": [
+          "Balance not visible: wrong network, hidden token, unsupported asset or delayed indexing.",
+          "Transaction pending: network congestion, fee conditions or provider delay.",
+          "Wallet cannot connect: network outage, RPC failure, internet issue or application problem.",
+          "Token price missing: unsupported asset or unavailable market-data feed.",
+          "Transaction history incomplete: explorer or wallet indexing delay.",
+          "Unexpected approval or signature prompt: potentially risky contract interaction that needs careful review."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Troubleshoot in a safe order"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with low-risk checks: confirm the selected network, check connectivity, review the wallet's official service-status information and compare public transaction data on a trusted explorer. Avoid deleting wallet data, reinstalling applications or resetting devices until you understand how the wallet is backed up and can be restored safely."
+      },
+      {
+        "type": "scenario",
+        "title": "A wallet will not connect",
+        "setting": "A small business owner in Uyo opens a self-custody wallet before making a scheduled payment.",
+        "situation": "The wallet displays a connection error. A person in a chat group offers a modified wallet application that supposedly fixes the issue.",
+        "evidence": [
+          "The error may be caused by connectivity or an RPC provider outage.",
+          "The suggested application is not from the wallet's official source.",
+          "Installing modified wallet software may expose keys or transaction approvals.",
+          "The user has not checked official service-status information."
+        ],
+        "decision": "Should the user install the modified application to complete the payment quickly?",
+        "consequence": "The user may install malware or a fake wallet and expose wallet control material.",
+        "response": "Do not install it. Check internet access and official wallet status, use documented troubleshooting steps and contact support through a verified channel. Delay the payment if the wallet cannot be safely verified."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid risky troubleshooting shortcuts"
+      },
+      {
+        "type": "steps",
+        "title": "Safe troubleshooting sequence",
+        "items": [
+          "Record the exact error message and time without including secret information.",
+          "Confirm the wallet application is genuine and up to date through its official distribution channel.",
+          "Check internet connectivity and the selected network.",
+          "Review official network or wallet service-status information.",
+          "Check transaction status using the correct network explorer if a transfer is involved.",
+          "Follow official guidance for refresh, resynchronisation or endpoint changes.",
+          "Before clearing app data or reinstalling, confirm that you have a valid recovery method and understand its risks.",
+          "Reject unknown APKs, browser extensions, recovery websites and remote-access assistance.",
+          "Preserve relevant public transaction details and report unresolved issues through verified support."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand when to stop"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stop troubleshooting if a step asks for a recovery phrase outside the genuine wallet restoration flow, requests an unexplained signature, disables device protections or transfers control to an unknown person. A delayed balance or connection error does not justify exposing wallet secrets."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not reinstall or reset before confirming recovery access",
+        "body": "A self-custody wallet may become inaccessible if its local data is removed and the recovery material is unavailable. Confirm a safe recovery plan before destructive troubleshooting."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Troubleshooting should preserve evidence and key custody",
+        "body": "A sound workflow captures symptoms, checks provider status, compares network data and changes one variable at a time. It avoids exposing signing authority or destroying useful logs before the cause is understood."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Diagnose before changing or reinstalling",
+        "body": "Use official support, trusted network data and low-risk checks. Never trade wallet security for a quick fix."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M27-L04-Q01",
+        "prompt": "What is a safe first step when a wallet balance is not visible?",
+        "options": [
+          "Confirm the selected network and check the address on a trusted explorer",
+          "Install a modified wallet app",
+          "Enter the phrase into a balance checker",
+          "Send another transaction"
+        ],
+        "correctOption": 0,
+        "explanation": "Start with low-risk network and public-data checks."
+      },
+      {
+        "id": "CT-A07-M27-L04-Q02",
+        "prompt": "Why should you confirm recovery access before clearing app data?",
+        "options": [
+          "Removing local wallet data may make restoration necessary",
+          "It increases token value",
+          "It reverses transactions",
+          "It changes the blockchain"
+        ],
+        "correctOption": 0,
+        "explanation": "A self-custody wallet may need recovery material to restore access after local data is removed."
+      },
+      {
+        "id": "CT-A07-M27-L04-Q03",
+        "prompt": "A stranger offers a modified wallet APK to fix connection errors. What should you do?",
+        "options": [
+          "Install it immediately",
+          "Reject it and use official wallet troubleshooting and support",
+          "Send the stranger your recovery phrase",
+          "Disable device security"
+        ],
+        "correctOption": 1,
+        "explanation": "Modified or unverified wallet software can compromise keys and transactions."
+      },
+      {
+        "id": "CT-A07-M27-L04-Q04",
+        "prompt": "What is a sensible troubleshooting approach?",
+        "options": [
+          "Change many settings at once",
+          "Record the symptom and perform low-risk checks one at a time",
+          "Delete all transaction evidence",
+          "Approve every prompt"
+        ],
+        "correctOption": 1,
+        "explanation": "A controlled approach preserves evidence and reduces accidental harm."
+      }
+    ]
+  },
+  "CT-A07-M27-L05": {
+    "lessonId": "CT-A07-M27-L05",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Fake wallet recovery solutions target people who are worried about missing tokens, delayed transactions, lost access or incorrect network settings. Scammers promise to unlock funds, restore balances or repair wallets in exchange for money, recovery phrases, private keys or remote access."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise recovery-scam patterns"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common warning signs",
+        "items": [
+          "A website claims it can recover any lost cryptocurrency for a guaranteed fee.",
+          "A person asks for your recovery phrase or private key to synchronise a wallet.",
+          "A tool promises to reveal hidden tokens after you connect and sign an unexplained transaction.",
+          "A supposed support agent asks you to install remote-control software.",
+          "A service demands an upfront payment before explaining its process or identity.",
+          "A stranger claims to have special access to blockchain administrators who can reverse confirmed transactions."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand why the promises are misleading"
+      },
+      {
+        "type": "paragraph",
+        "text": "Public blockchain data can often be inspected, and wallet access can sometimes be restored using the wallet's legitimate recovery method. However, no generic website can guarantee recovery of assets sent to an attacker or reverse every confirmed transaction. A service that requests the recovery phrase gains the ability to restore the wallet and may take control of the assets."
+      },
+      {
+        "type": "scenario",
+        "title": "A hidden-token recovery service",
+        "setting": "A user in Calabar cannot see a token in a wallet and searches online for help.",
+        "situation": "A website advertises instant token recovery and asks the user to connect a wallet, enter the recovery phrase and pay an activation fee.",
+        "evidence": [
+          "The service is not linked from the wallet's official documentation.",
+          "It asks for the recovery phrase.",
+          "It guarantees recovery before inspecting the actual network or transaction.",
+          "It demands payment through an unrelated channel."
+        ],
+        "decision": "Should the user proceed because the service promises instant results?",
+        "consequence": "The phrase may be stolen and the activation fee may be lost, while the token display issue remains unresolved.",
+        "response": "Do not use the service. Check the network, address and token contract using trusted public sources, and contact the wallet provider through its official support channel if needed."
+      },
+      {
+        "type": "heading",
+        "text": "Separate legitimate recovery from fraudulent promises"
+      },
+      {
+        "type": "paragraph",
+        "text": "Legitimate wallet recovery normally follows the wallet's documented process and requires the user to restore access in authentic software. Legitimate technical support may help interpret an error or locate public transaction data, but should not ask for the recovery phrase, private key or wallet password. Be cautious of services that claim they can recover assets from any address or guarantee a refund."
+      },
+      {
+        "type": "steps",
+        "title": "Evaluate a wallet recovery offer",
+        "items": [
+          "Identify who operates the service and verify its identity through independent sources.",
+          "Check whether the wallet's official documentation describes the proposed recovery process.",
+          "Reject any request for recovery phrases, private keys, passwords, PINs or OTPs.",
+          "Do not install remote-access tools or share your screen with an unknown person.",
+          "Do not sign transactions or approvals you cannot understand.",
+          "Do not pay an unsolicited upfront fee for guaranteed recovery.",
+          "Preserve the offer, messages, domain and payment details for reporting."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "No generic recovery website needs your recovery phrase",
+        "body": "A phrase can restore wallet control. Enter it only into the genuine wallet recovery process you deliberately initiated—not into a recovery service or support form."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Recovery scams often follow the original incident",
+        "body": "Victims may be contacted again by people claiming to be investigators, blockchain agents or asset-recovery specialists. Incident responders should warn victims about follow-on fraud and direct them to verified providers and reporting routes."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Be sceptical of guaranteed recovery",
+        "body": "Verify the service, understand the documented process and never surrender wallet secrets or signing authority."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M27-L05-Q01",
+        "prompt": "Which is a strong sign of a fake wallet recovery service?",
+        "options": [
+          "It asks for the recovery phrase and guarantees instant recovery",
+          "It links to official wallet documentation",
+          "It explains public transaction lookup",
+          "It asks for a non-secret error message"
+        ],
+        "correctOption": 0,
+        "explanation": "Requests for recovery material and guaranteed recovery claims are major red flags."
+      },
+      {
+        "id": "CT-A07-M27-L05-Q02",
+        "prompt": "Can a generic recovery website guarantee reversal of every confirmed blockchain transfer?",
+        "options": [
+          "Yes, always",
+          "No; confirmed transfers are generally difficult or impossible to reverse",
+          "Yes, if it has a logo",
+          "Only if the user shares an OTP"
+        ],
+        "correctOption": 1,
+        "explanation": "There is no universal mechanism to reverse confirmed blockchain transfers."
+      },
+      {
+        "id": "CT-A07-M27-L05-Q03",
+        "prompt": "What should you do when a support service requests your private key?",
+        "options": [
+          "Provide it after paying",
+          "Reject the request and use official support",
+          "Send a screenshot instead",
+          "Enter it into a browser extension"
+        ],
+        "correctOption": 1,
+        "explanation": "Private keys and recovery phrases must remain secret."
+      },
+      {
+        "id": "CT-A07-M27-L05-Q04",
+        "prompt": "Why are victims of an initial scam often targeted again?",
+        "options": [
+          "Recovery scammers exploit the victim's urgency and desire to retrieve assets",
+          "The blockchain automatically publishes their password",
+          "Wallets require a second fee to unlock",
+          "Every support service is fraudulent"
+        ],
+        "correctOption": 0,
+        "explanation": "Follow-on scammers exploit distress and promise unrealistic recovery outcomes."
+      }
+    ]
+  },
+  "CT-A07-M27-L06": {
+    "lessonId": "CT-A07-M27-L06",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Safe wallet troubleshooting is a disciplined process: identify the symptom, verify the network and asset, consult trusted data, make only understood changes and preserve a path to recovery. It should never require you to disclose wallet secrets or trust an unsolicited recovery agent."
+      },
+      {
+        "type": "heading",
+        "text": "Use a structured troubleshooting workflow"
+      },
+      {
+        "type": "steps",
+        "title": "The six-stage process",
+        "items": [
+          "DESCRIBE: Record the symptom, wallet version, selected network and time of the problem without recording secrets.",
+          "VERIFY: Confirm the wallet is genuine, the network is correct and the relevant asset or transaction exists on a trusted explorer.",
+          "COMPARE: Check official network documentation, wallet support guidance and recipient requirements.",
+          "CHANGE CAREFULLY: Make one documented, reversible configuration change at a time; avoid unknown software and destructive resets.",
+          "RECHECK: Confirm whether the issue is resolved using trusted wallet and network information.",
+          "PRESERVE: Keep relevant error messages, transaction hashes and support records, and report suspicious activity."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Know when a problem is security-related"
+      },
+      {
+        "type": "paragraph",
+        "text": "A missing token or connection error may be an ordinary display or service problem. An unfamiliar transaction, unexpected token approval, unknown wallet extension or request for recovery material may indicate a security incident. If you suspect compromise, stop signing transactions, use a trusted device, protect related accounts and follow the wallet's documented incident guidance."
+      },
+      {
+        "type": "scenario",
+        "title": "A wallet issue becomes a security incident",
+        "setting": "A user in Cross River follows a video tutorial to add a custom token and network.",
+        "situation": "After the setup, the user notices an unfamiliar token approval and receives a private message from someone claiming to be able to reverse it if the user shares the recovery phrase.",
+        "evidence": [
+          "The network and token details came from an unverified tutorial.",
+          "The approval is unfamiliar and has not been reviewed.",
+          "The support message is unsolicited.",
+          "The request for recovery material is unsafe."
+        ],
+        "decision": "Should the user sign another transaction to let the helper reverse the approval?",
+        "consequence": "The user may authorise another harmful action or expose the wallet's recovery material.",
+        "response": "Do not sign or share secrets. Stop using the unverified configuration, inspect the approval through the wallet's trusted interface and official documentation, revoke it if appropriate and supported, and seek verified support. If the phrase may have been exposed, treat the wallet as compromised."
+      },
+      {
+        "type": "heading",
+        "text": "Keep a safe troubleshooting record"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Useful non-secret information",
+        "items": [
+          "Wallet application name and version.",
+          "Device operating system and approximate time of the issue.",
+          "Selected network name and chain ID.",
+          "Public wallet address, if necessary and appropriate to share.",
+          "Public transaction hash and relevant explorer reference.",
+          "Exact error message with personal or secret details redacted.",
+          "Changes already made and the source of each configuration detail."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not include recovery phrases, private keys, passwords, PINs, OTPs, API secrets or private invitation links in a support ticket. A public address and transaction hash may reveal financial activity, so share them only with a provider or investigator who needs them."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Stop if troubleshooting asks you to surrender control",
+        "body": "Never provide wallet secrets, install unknown recovery tools or approve an unexplained transaction just to fix a display or connection problem."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Safe troubleshooting is repeatable and auditable",
+        "body": "A good process records the initial state, evidence, change made, result and escalation. This helps distinguish configuration problems from compromise and prevents repeated risky experimentation."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify first, change carefully, preserve evidence",
+        "body": "Use official guidance and trusted network data. Protect key custody throughout the troubleshooting process."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M27-L06-Q01",
+        "prompt": "What is the first stage of safe wallet troubleshooting?",
+        "options": [
+          "Describe the symptom and record non-secret context",
+          "Install a recovery tool",
+          "Share the recovery phrase",
+          "Approve every wallet prompt"
+        ],
+        "correctOption": 0,
+        "explanation": "Record the problem and context before making changes."
+      },
+      {
+        "id": "CT-A07-M27-L06-Q02",
+        "prompt": "What should you do if an unfamiliar token approval appears?",
+        "options": [
+          "Sign another transaction from an unknown helper",
+          "Stop and inspect it through trusted wallet interfaces and documentation",
+          "Ignore it and share the phrase",
+          "Install a random browser extension"
+        ],
+        "correctOption": 1,
+        "explanation": "Unfamiliar approvals may be security-related and should be investigated safely."
+      },
+      {
+        "id": "CT-A07-M27-L06-Q03",
+        "prompt": "Which information is appropriate for a support record?",
+        "options": [
+          "Recovery phrase and private key",
+          "Public transaction hash and redacted error message",
+          "Wallet password and OTP",
+          "Private key screenshot"
+        ],
+        "correctOption": 1,
+        "explanation": "Non-secret diagnostic details can help support; secrets must never be included."
+      },
+      {
+        "id": "CT-A07-M27-L06-Q04",
+        "prompt": "What is the best troubleshooting principle?",
+        "options": [
+          "Make many changes quickly",
+          "Verify first, change carefully and preserve evidence",
+          "Trust every tutorial",
+          "Reset the wallet before checking recovery"
+        ],
+        "correctOption": 1,
+        "explanation": "A controlled, evidence-based process reduces accidental loss and supports investigation."
+      }
+    ]
+  }
+};
