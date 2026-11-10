@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
+import type { LessonKnowledgeCheckQuestion } from "@/lib/academy/lesson-content";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -135,15 +136,15 @@ export async function POST(request: NextRequest) {
       return error("Submit your answers to the lesson knowledge check.", 400);
     }
     const answers = rawAnswers as Record<string, unknown>;
-    const questions = content.knowledgeCheck;
-    if (!questions.length || questions.some((question) =>
+    const questions: LessonKnowledgeCheckQuestion[] = content.knowledgeCheck;
+    if (!questions.length || questions.some((question: LessonKnowledgeCheckQuestion) =>
       !Number.isInteger(answers[question.id]) ||
       (answers[question.id] as number) < 0 ||
       (answers[question.id] as number) >= question.options.length
     )) {
       return error("Answer every knowledge-check question before completing the lesson.", 400);
     }
-    const score = questions.reduce((total, question) => total + (answers[question.id] === question.correctOption ? 1 : 0), 0);
+    const score = questions.reduce((total: number, question: LessonKnowledgeCheckQuestion) => total + (answers[question.id] === question.correctOption ? 1 : 0), 0);
 
     if (existing?.status === "completed") {
       return NextResponse.json({
