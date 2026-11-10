@@ -133,7 +133,7 @@ export default function CyberTrustAcademyPage() {
                 return <article className={"ct-academy-module-card" + (isCompleted ? " is-completed" : "")} key={module.id}>
                   <div className="ct-academy-module-meta"><span>MODULE {module.number}</span><span>{path?.title ?? "Cybersecurity"}</span></div>
                   <h3>{module.title}</h3><p>{module.description}</p>
-                  <div className="ct-academy-module-outcome"><CheckCircle2 size={16}/><span>{titledLessons} of 6 lesson titles confirmed</span></div>
+                  <div className="ct-academy-module-outcome"><CheckCircle2 size={16}/><span>{titledLessons} of 6 lesson titles available</span></div>
                   <div className="ct-academy-lesson-status" aria-live="polite">
                     {isCompleted ? <><CheckCircle2 size={15}/> Legacy module completion recorded</> : isStarted ? "Learning activity recorded" : "Not started"}
                   </div>
