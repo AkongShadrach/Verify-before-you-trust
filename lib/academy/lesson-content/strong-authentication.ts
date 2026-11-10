@@ -1165,5 +1165,235 @@ export const STRONG_AUTHENTICATION_LESSON_CONTENT: AcademyLessonContentRecord = 
         "explanation": "An unexpected approval may have granted access to an attacker. Secure the account promptly, revoke sessions and authenticators as needed, review activity and report the event."
       }
     ]
+  },
+
+  "CT-A02-M04-L06": {
+    "lessonId": "CT-A02-M04-L06",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "An unexpected authentication prompt is a security signal, not an inconvenience to dismiss. It may mean that someone has obtained your password, is attempting to register a new device or is trying to access an account using your identity. The safest response is to stop, refuse activity you did not initiate, verify through a trusted route and take proportionate steps to protect the account. This lesson gives you a practical response process for unexpected MFA prompts and related sign-in alerts."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what an unexpected prompt may mean"
+      },
+      {
+        "type": "paragraph",
+        "text": "An MFA prompt can appear because a sign-in, device registration, password reset or sensitive account action is being attempted. If you did not start that action, another person may be trying to access your account. The request could be caused by an attacker who knows your password, a person entering the wrong username, an old device attempting to reconnect or a legitimate service process you do not recognise. You should not assume the cause. Treat the request as untrusted until you verify it independently."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Prompts and alerts that deserve attention",
+        "items": [
+          "An approval request appears when you are not signing in.",
+          "A one-time code arrives for a login, password reset or transaction you did not initiate.",
+          "You receive an alert that a new phone, browser or security key has been registered.",
+          "A service reports a sign-in from an unfamiliar device, location or session.",
+          "You are asked to confirm a change to your recovery email, phone number or authentication method.",
+          "Repeated prompts arrive after you have denied the earlier requests.",
+          "A caller or message contacts you immediately after an alert and asks you to approve, share or enter a code."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Your first response: do not approve"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you did not initiate the sign-in or action, deny the request where a deny option is provided. Do not approve it to make the notification disappear, and do not share an OTP or recovery code with anyone who contacts you. If the prompt has no clear deny option, do not interact with it; open the service independently and review its security guidance. Do not follow links, phone numbers or instructions supplied by an unexpected caller or message."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not test an unexpected prompt by approving it",
+        "body": "Approval may complete the sign-in or action that someone else initiated. You do not need to accept a request to find out who sent it. Deny it and investigate from the genuine service."
+      },
+      {
+        "type": "heading",
+        "text": "A practical response sequence"
+      },
+      {
+        "type": "steps",
+        "title": "Respond safely to an unexpected MFA prompt",
+        "items": [
+          "Stop and check whether you personally initiated the sign-in, reset, device enrolment or transaction.",
+          "Deny the prompt if you did not initiate the activity. Never share the code or approve a caller's request.",
+          "Record the time and the information shown in the alert, such as the service, device or approximate location, without exposing the code itself.",
+          "Open the service independently through its official application, trusted bookmark or known website address.",
+          "Review recent sign-in activity, active sessions, registered devices and authentication methods.",
+          "If the account may be exposed, use a trusted device to change the password and revoke unfamiliar sessions or devices.",
+          "Check recovery email addresses, phone numbers, forwarding rules and other security settings for unauthorised changes.",
+          "Report the event through the service's verified support channel or your organisation's security team."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Decide whether the account may already be compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "A denied prompt does not automatically mean that an attacker entered the account. It does indicate that an authentication attempt or account action may have occurred. Look for additional evidence: successful sign-ins you do not recognise, new devices, changed recovery details, unfamiliar sessions, messages you did not send, changed forwarding rules or actions you did not perform. A single alert may be a failed attempt; a successful unfamiliar session or changed security setting requires more urgent containment."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence to review",
+        "items": [
+          "Recent sign-in history, including time, device and approximate location where available.",
+          "Active sessions and devices currently authorised to access the account.",
+          "Newly registered MFA methods, passkeys, security keys or authenticator devices.",
+          "Password-reset and recovery-detail changes.",
+          "Email forwarding rules, mailbox delegates and connected applications.",
+          "Messages, transactions, files or settings changed without your knowledge.",
+          "Security notifications received before and after the unexpected prompt."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Secure the account if exposure is suspected"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you find evidence of unauthorised access, act from a device you reasonably trust. Change the account password to a new, unique password, revoke unfamiliar sessions and remove unrecognised authentication methods. Restore recovery details to values you control. If the primary email account is affected, secure it promptly because it may be used to reset other accounts. If the device you normally use may contain malware, do not use it to change sensitive credentials until it has been assessed and made safe."
+      },
+      {
+        "type": "steps",
+        "title": "Contain a suspected account compromise",
+        "items": [
+          "Use a separate trusted device and reach the service through its official channel.",
+          "Change the exposed password to a new unique credential, especially if the same password was used elsewhere.",
+          "Sign out unfamiliar sessions or use the service's option to sign out all sessions if appropriate.",
+          "Remove unknown devices, passkeys, security keys or authenticator registrations.",
+          "Check and restore recovery email addresses, phone numbers and other account-security settings.",
+          "Enable a strong authentication method and secure its recovery codes.",
+          "Review connected applications, forwarding rules, payment details and recent activity.",
+          "Notify the provider or organisational security team and follow their incident-response instructions."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Verify before contacting support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers may use a genuine alert as an opportunity to make contact. They can call or message immediately after a sign-in notification and claim to be helping you stop the attack. Do not rely on caller ID, a familiar display name or personal information as proof of identity. Use the contact details in the official application, on a payment card, in verified company documentation or on a website address you enter yourself. Legitimate support should not require you to disclose your password, PIN, OTP or recovery code."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Separate the alert from the person contacting you",
+        "body": "An authentication alert may be genuine while the caller offering to help is an impostor. Investigate the alert through the service itself, not through the contact who approached you."
+      },
+      {
+        "type": "heading",
+        "text": "Report and preserve useful evidence"
+      },
+      {
+        "type": "paragraph",
+        "text": "When reporting an unexpected prompt, provide the service or security team with the account involved, approximate time, alert wording, device details shown and actions you took. Preserve relevant notifications, emails, call logs and screenshots where safe. Do not include passwords, full OTPs, recovery codes or authenticator setup secrets in a report. If money, customer information or business systems may be affected, notify the relevant bank, provider or organisation promptly using verified channels."
+      },
+      {
+        "type": "scenario",
+        "title": "Unexpected sign-in prompts on a business email account",
+        "setting": "A programme coordinator at an organisation in Cross River State receives two MFA approval requests late in the evening while not using the work email account.",
+        "situation": "The coordinator denies both prompts. A WhatsApp message then arrives from someone using the organisation's logo and claiming to be the technology administrator. The sender says the coordinator must approve the next request so the IT team can identify the attacker.",
+        "evidence": [
+          "The coordinator did not initiate either sign-in.",
+          "The prompts arrived close together and were denied.",
+          "The WhatsApp sender has not been verified through the organisation's established support channel.",
+          "The sender is asking the coordinator to approve an action that the coordinator did not initiate.",
+          "The email account may provide access to programme records, partner communications and password-reset messages."
+        ],
+        "decision": "What should the coordinator do next to protect the account and report the attempted access?",
+        "consequence": "Approving the next request may grant an attacker access to organisational email and sensitive communications. The attacker could impersonate staff, target partners or use the inbox to reset access to other services.",
+        "response": "The coordinator should deny any further unexpected request and not follow the WhatsApp sender's instructions. Contact the organisation's technology lead through a known phone number or internal channel. From a trusted device, review sign-in activity, sessions, registered authenticators and recovery details. If the password may be compromised, change it and revoke unfamiliar sessions. Preserve the alerts and WhatsApp message for the security team, excluding any authentication secrets."
+      },
+      {
+        "type": "heading",
+        "text": "Prepare before an incident happens"
+      },
+      {
+        "type": "paragraph",
+        "text": "A response is faster when you already know where to find account activity, how to revoke sessions and which support channel is genuine. Set up a secure recovery method before losing access, keep important contact details available offline and understand how your service reports new-device registrations. Organisations should give staff a simple reporting route and make it clear that reporting a suspicious prompt is the right action, even if the employee is unsure whether it was an attack."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Unexpected prompts are identity-security telemetry",
+        "body": "Security teams should correlate MFA denials, repeated challenges, successful authentications, new authenticator registrations, password resets and session activity. A denial is not proof of compromise, but it can provide an early indicator of password exposure or an attempted identity attack. Response procedures should define when to revoke sessions, reset credentials, disable a compromised authenticator, notify affected users and preserve identity-provider logs. User reports should be treated as valuable incident evidence."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create your unexpected-prompt response plan",
+        "items": [
+          "Learn how to deny an unexpected MFA request on your important accounts.",
+          "Bookmark or identify the genuine security-settings page for your primary email and financial accounts.",
+          "Know where to review sign-in activity, active sessions and registered authentication methods.",
+          "Identify the verified support contact for your bank, workplace and important online services.",
+          "Keep recovery methods and codes secure so you can regain access without relying on an unknown caller.",
+          "If you receive an unexpected prompt, deny it and record the time and service involved.",
+          "If you suspect compromise, secure the account from a trusted device and revoke unfamiliar sessions and authenticators.",
+          "Report the event promptly and preserve alerts and messages without sharing passwords or codes."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Stop the request, verify the account, protect access",
+        "body": "An unexpected MFA prompt may be an early warning of an attempted account takeover. Deny what you did not initiate, investigate through the genuine service, contain any confirmed exposure and report the event. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M04-L06-Q01",
+        "prompt": "You receive an MFA approval request while you are not signing in. What should you do first?",
+        "options": [
+          "Approve it to identify the person signing in",
+          "Deny the request and investigate through the service's official channel",
+          "Send the code to a caller who offers to help",
+          "Ignore every future security notification"
+        ],
+        "correctOption": 1,
+        "explanation": "If you did not initiate the sign-in, deny the request. Then investigate independently through the genuine service rather than following instructions from an unexpected contact."
+      },
+      {
+        "id": "CT-A02-M04-L06-Q02",
+        "prompt": "Which finding is the strongest indication that an account may already have been accessed without permission?",
+        "options": [
+          "A single denied prompt with no other unusual activity",
+          "A normal sign-in from your recognised device",
+          "An unfamiliar successful session and a recovery email change you did not make",
+          "A reminder to update your password"
+        ],
+        "correctOption": 2,
+        "explanation": "An unfamiliar successful session combined with an unauthorised recovery-detail change suggests that access may have been gained and account control altered. Secure the account promptly."
+      },
+      {
+        "id": "CT-A02-M04-L06-Q03",
+        "prompt": "A person contacts you immediately after an MFA alert and claims to be support. How should you verify their identity?",
+        "options": [
+          "Use the contact details in the official service or your organisation's established channel",
+          "Trust the caller ID and logo displayed in the message",
+          "Give them your OTP so they can confirm your account",
+          "Follow the link they send because it refers to the alert"
+        ],
+        "correctOption": 0,
+        "explanation": "Caller ID, logos and personal details can be imitated. Contact support independently through a verified channel and never disclose authentication secrets."
+      },
+      {
+        "id": "CT-A02-M04-L06-Q04",
+        "prompt": "If you accidentally approve an unexpected MFA request and suspect account compromise, what is an appropriate response?",
+        "options": [
+          "Wait several days to see whether another prompt appears",
+          "Delete the notification and take no further action",
+          "Continue using the account without reviewing it",
+          "Use a trusted device to secure the account, revoke unfamiliar sessions and authenticators, and report the incident"
+        ],
+        "correctOption": 3,
+        "explanation": "An unexpected approval may have granted access. Secure the account from a trusted device, revoke suspicious access, review recovery settings and activity, and report the incident promptly."
+      }
+    ]
   }
 };
