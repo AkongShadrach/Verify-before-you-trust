@@ -160,7 +160,7 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  {
+  "CT-A01-M01-L02": {
     lessonId: "CT-A01-M01-L02",
     version: "1.0",
     estimatedMinutes: 14,
@@ -318,7 +318,7 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  {
+  "CT-A01-M01-L03": {
     lessonId: "CT-A01-M01-L03",
     version: "1.0",
     estimatedMinutes: 13,
@@ -477,7 +477,7 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  {
+  "CT-A01-M01-L04": {
     lessonId: "CT-A01-M01-L04",
     version: "1.0",
     estimatedMinutes: 14,
@@ -635,7 +635,7 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  {
+  "CT-A01-M01-L05": {
     lessonId: "CT-A01-M01-L05",
     version: "1.0",
     estimatedMinutes: 14,
@@ -809,7 +809,7 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  {
+  "CT-A01-M01-L06": {
     lessonId: "CT-A01-M01-L06",
     version: "1.0",
     estimatedMinutes: 15,
