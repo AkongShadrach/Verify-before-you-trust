@@ -4,7 +4,7 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
   "CT-A07-M27-L01": {
     "lessonId": "CT-A07-M27-L01",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -81,6 +81,182 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
         "type": "professional-insight",
         "title": "Distinguish chain state from wallet indexing",
         "body": "Analysts compare the chain's token contract and account state with the wallet's metadata and indexing layer. A discrepancy may be a display or indexing issue rather than a change in on-chain ownership."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the layers behind a wallet balance"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet commonly combines several sources of information before showing an asset. It uses the selected network to request account data, may query token contracts or an indexing service, and then presents the result with a name, ticker, logo and estimated value. These layers can update at different times. A delay or error in one layer can make the screen incomplete without changing the underlying network record."
+      },
+      {
+        "type": "bullet-list",
+        "title": "The main layers involved in token display",
+        "items": [
+          "Network selection: determines which blockchain's account and contract data the wallet requests.",
+          "Wallet address: identifies the account whose balances and activity are being viewed.",
+          "Token contract or asset identifier: distinguishes the particular token from other assets with similar names.",
+          "RPC or node connection: provides access to network data requested by the wallet.",
+          "Indexer or token list: helps the wallet discover, organise or search for supported assets.",
+          "Metadata: supplies presentation details such as a token name, ticker, decimals and logo.",
+          "Wallet interface: displays the collected information and may cache some results temporarily."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A problem in any one of these layers can affect what appears on screen. For example, an outdated token list may omit an asset, an indexer may be delayed, or the wallet may be showing a different account. This is why a reliable check starts with the network and address, then verifies the asset using independent public information."
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish a token from its name and logo"
+      },
+      {
+        "type": "paragraph",
+        "text": "A token's displayed name, ticker and logo are labels, not unique proof of identity. Different contracts can use the same or similar names and tickers. A fraudulent token can copy the branding of a recognised project and appear in a wallet after an unsolicited transfer. The contract address or network-specific asset identifier is a more useful technical reference, but it must still be checked against an independently reached official source."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "A familiar ticker is not an identity check",
+        "body": "Verify the network and exact contract or asset identifier. Do not rely on a logo, token name, ticker, displayed price or unsolicited message to decide that an asset is genuine."
+      },
+      {
+        "type": "heading",
+        "text": "Understand custom token import"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some wallets allow a user to add a token manually by entering its contract address or another supported asset identifier. This normally tells the wallet which asset to display; it does not create the token, transfer funds or prove that the project is legitimate. A malicious token can still be imported and displayed if the user supplies its contract details."
+      },
+      {
+        "type": "steps",
+        "title": "Verify a token before importing it",
+        "items": [
+          "Confirm the exact blockchain network on which the asset is meant to exist.",
+          "Obtain the contract address or asset identifier from the project's official documentation reached independently.",
+          "Compare the identifier character by character with the information shown by a reputable explorer for that network.",
+          "Check the token's on-chain details, including the contract address and available supply or holder information where relevant.",
+          "Check whether the wallet supports the token standard and network.",
+          "Use the wallet's official import function only after the identity checks are complete.",
+          "Treat an unfamiliar or unsolicited token as untrusted; do not visit links or sign transactions offered with it."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise misleading token metadata"
+      },
+      {
+        "type": "paragraph",
+        "text": "Token metadata is used to make an asset easier to recognise, but names, symbols and images can be chosen or supplied by the token creator or a data provider. A polished logo or a familiar project name does not prove that the contract belongs to that project. Metadata can also be missing, inconsistent or temporarily unavailable."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs when reviewing an unfamiliar token",
+        "items": [
+          "The token arrived unexpectedly and is accompanied by a message urging you to claim a reward.",
+          "The displayed name or ticker resembles a well-known asset but the contract identifier is different.",
+          "The token's website asks you to connect a wallet and approve an unexplained transaction to view or unlock it.",
+          "A supposed support agent asks for a recovery phrase, private key or one-time authentication code.",
+          "The asset's displayed price or value is presented as guaranteed despite no independently verifiable market.",
+          "The token directs you to a claim page, airdrop page or recovery tool that you did not seek out."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A familiar token name hides a different contract",
+        "setting": "A cryptocurrency user in Port Harcourt checks a wallet after receiving an unexpected token.",
+        "situation": "The wallet displays a ticker and logo resembling a popular project. A message says the token is a reward and instructs the user to visit a claim website and approve a transaction to unlock its value.",
+        "evidence": [
+          "The token arrived without the user requesting it.",
+          "Its contract identifier does not match the identifier published in the project's independently verified documentation.",
+          "The claim website was supplied only in the unsolicited message.",
+          "The requested approval has not been explained and may grant spending permissions."
+        ],
+        "decision": "Should the user connect the wallet and approve the claim transaction because the logo looks familiar?",
+        "consequence": "The user may authorise a malicious contract or expose the wallet to a phishing flow while the unsolicited token remains harmless if left untouched.",
+        "response": "Do not interact with the token or claim link. Compare the contract with official project information, inspect it through a reputable explorer and seek help through the wallet's independently verified support route if needed. Never sign an unexplained transaction."
+      },
+      {
+        "type": "heading",
+        "text": "Check whether the balance is actually recorded"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a token is missing, use a trusted explorer that supports the correct network. Search for the public wallet address and inspect the token or contract section. Confirm that the explorer is showing the correct chain, account and asset identifier. If the explorer shows no relevant balance, investigate the transaction history and destination details rather than assuming that the wallet interface alone can explain what happened."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Details to compare between wallet and explorer",
+        "items": [
+          "The selected network and its identifier.",
+          "The public wallet address, checked in full.",
+          "The token contract or asset identifier.",
+          "The displayed balance and the units or decimals used.",
+          "The transaction hash and its current status, if a transfer was expected.",
+          "The destination address recorded by the transaction.",
+          "Whether the explorer's information is current and whether the network is experiencing delays."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "An explorer result also needs context",
+        "body": "A public explorer is a useful verification source, but confirm that it is the correct explorer for the network and that you are inspecting the correct address and contract. A search result, copied link or token page from an unknown site is not sufficient proof."
+      },
+      {
+        "type": "heading",
+        "text": "Understand decimals and displayed quantities"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many token systems record balances in base units and use a decimal setting to present a human-readable quantity. A wallet or explorer converts the recorded integer into a displayed amount. If metadata is incorrect or a tool interprets decimals incorrectly, the quantity shown may be confusing or misleading. Do not make a payment, sale or transfer decision based only on a surprising display; compare the asset details and use trusted documentation."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, a token configured with six decimal places represents one whole token as one million base units. A token with eighteen decimal places uses a different scale. The decimal setting changes how the balance is displayed; it does not by itself establish the token's market value or legitimacy."
+      },
+      {
+        "type": "heading",
+        "text": "Use a controlled troubleshooting sequence"
+      },
+      {
+        "type": "steps",
+        "title": "A safe sequence for a missing or unexpected token",
+        "items": [
+          "Pause. Do not click unsolicited recovery, claim or synchronisation links.",
+          "Confirm the wallet account and selected network.",
+          "Check the public address on a reputable explorer for that network.",
+          "If a transfer was expected, obtain the transaction hash from the sender through a trusted channel and inspect its status and destination.",
+          "Verify the token contract or asset identifier using independent official information.",
+          "Check whether the wallet supports the network and asset, then follow its official display or import instructions.",
+          "Refresh the wallet only through its built-in controls or official documentation.",
+          "If the evidence remains inconsistent, contact verified wallet support with non-secret diagnostic details."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "Separate observation from conclusion",
+        "body": "A wallet screenshot records what an interface displayed at a particular moment. It does not independently prove token authenticity, ownership, liquidity or successful receipt. An analyst records the selected network, public address, contract identifier, transaction hash and source used for verification before concluding whether the issue is a display problem, a transfer problem or a suspicious asset."
+      },
+      {
+        "type": "practical-action",
+        "title": "Perform a safe token-visibility investigation",
+        "items": [
+          "Use a public example address or a wallet address you control; never publish private account information.",
+          "Select a reputable explorer for the exact blockchain network.",
+          "Identify the network, public address and token contract or asset identifier.",
+          "Compare the token identity with official project documentation reached independently.",
+          "Record whether the issue appears to be network selection, wallet support, metadata, indexing or transaction status.",
+          "Write down one safe next step and one action you must avoid.",
+          "Do not connect a wallet, sign a transaction, approve a contract, send funds or reveal a recovery phrase during this exercise."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the asset, not just the display",
+        "body": "A wallet screen is a useful interface, but it is not the final authority on token identity or value. Check the correct network, public address and exact asset identifier, and never use wallet secrets to solve a display problem."
       },
       {
         "type": "callout",
