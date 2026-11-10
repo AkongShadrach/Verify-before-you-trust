@@ -1615,7 +1615,7 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M28-L06": {
     "lessonId": "CT-A07-M28-L06",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1689,6 +1689,188 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "There is no generic recovery agent who can guarantee reversal of a confirmed transfer. Preserve evidence and report through verified channels."
       },
       {
+        "type": "heading",
+        "text": "Classify the incident before choosing a response"
+      },
+      {
+        "type": "paragraph",
+        "text": "A cryptocurrency incident can involve several separate events: a password disclosure, an exposed one-time code, a compromised email account, a leaked recovery phrase, a malicious token allowance, a signed message, an on-chain transaction or a completed transfer. Do not assume that every wallet connection means funds have moved, or that a completed transfer can be fixed by disconnecting a website. Establish what happened from wallet records, account activity and trusted network data before deciding on containment."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Match the exposure to the response",
+        "items": [
+          "Suspicious link opened only: close it, avoid downloads and permissions, and check for unexpected files or browser changes.",
+          "Password disclosed: change it through the genuine service from a trusted device, secure the linked email and review active sessions.",
+          "OTP or authentication code disclosed: contact the relevant service through its verified route, secure the account and revoke unknown sessions or devices.",
+          "Recovery phrase or private key disclosed: treat the wallet as compromised; a password change does not invalidate the exposed secret.",
+          "Token approval granted: inspect the spender and allowance through a trusted tool and revoke or reduce the permission where supported.",
+          "Transaction signed or submitted: inspect the exact transaction and resulting activity; preserve the hash and determine whether it confirmed.",
+          "Funds transferred: record the destination and transaction trail, then promptly notify relevant exchanges, custodians and authorities through verified channels."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect remaining wallet assets safely"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a recovery phrase or private key has been exposed, assume an attacker may be able to control the wallet. Create a new wallet using a trusted wallet application obtained from its independently verified source, ideally on a clean and trusted device. Generate a new recovery phrase and keep it private offline. Verify the destination address and network carefully before moving remaining assets. Never enter the old phrase into a website or give it to a support agent. If you are unsure how to migrate assets safely, pause and use the wallet provider's independently verified security guidance."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not move assets to an address supplied by a stranger",
+        "body": "A fake responder may claim that a temporary, secure or recovery wallet is needed. Only use a wallet you created and control, and verify its address independently before any transfer."
+      },
+      {
+        "type": "heading",
+        "text": "Contain account and device compromise"
+      },
+      {
+        "type": "steps",
+        "title": "Secure connected accounts",
+        "items": [
+          "Use a trusted device to secure the primary email account associated with exchanges and wallet services.",
+          "Change exposed passwords to unique credentials and use the service's official security settings.",
+          "Review active sessions, trusted devices, API keys, withdrawal addresses and account recovery methods.",
+          "Revoke unknown sessions, devices, application connections or API permissions where the service supports it.",
+          "Secure the phone number and SIM account used for authentication; contact the mobile provider if SIM-swap activity is suspected.",
+          "Remove suspicious browser extensions or applications using a safe device-maintenance process.",
+          "If remote access was granted, end the session and seek trusted technical assistance to assess the device before using it for sensitive accounts."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not rush to change every setting on a device that may still be controlled by an attacker. Use a separate trusted device where possible. If a business wallet or shared account is involved, notify the authorised security or management contact and coordinate changes so that evidence is preserved and other users are protected."
+      },
+      {
+        "type": "heading",
+        "text": "Inspect approvals and wallet activity"
+      },
+      {
+        "type": "steps",
+        "title": "Review on-chain exposure",
+        "items": [
+          "Identify the correct blockchain network and wallet address involved.",
+          "Locate the relevant transaction hash in a trusted block explorer or wallet activity view.",
+          "Determine whether the record is a connection, signature, approval or submitted transaction.",
+          "For token approvals, identify the token contract, spender address and authorised amount.",
+          "Check for subsequent token transfers or other activity associated with the suspicious spender.",
+          "Use a trusted and independently verified interface to revoke or reduce a risky allowance if the chain and token support it.",
+          "Inspect the revocation transaction before signing and understand that it may require a network fee.",
+          "Continue monitoring the wallet and document any further unauthorised activity."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Revoking an allowance can prevent future spending under that permission, but it does not reverse transfers that have already occurred. A disconnect action may remove a site's active connection in a wallet interface, but it does not necessarily revoke on-chain token approvals. Keep these controls distinct when assessing what remains exposed."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence with a reliable timeline"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Build an incident evidence pack",
+        "items": [
+          "Record the date, time and time zone of each important event.",
+          "Preserve full transaction hashes, public wallet addresses, network names and relevant contract addresses.",
+          "Save suspicious domains, URLs, social handles, phone numbers, email addresses and message content.",
+          "Keep screenshots of wallet prompts, account alerts and conversations, along with original message exports or files where available.",
+          "Save bank, mobile-money, card, exchange and payment receipts and reference numbers.",
+          "Record the exact actions taken, including links opened, applications installed, information disclosed and transactions signed.",
+          "Keep a note of every organisation contacted, the verified channel used and any report or case reference received."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Preserve original evidence and separate facts from assumptions",
+        "body": "Record what you observed and what the records show. Do not edit original files or claim that an address belongs to a named person unless that attribution is independently established."
+      },
+      {
+        "type": "heading",
+        "text": "Report through verified organisations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Contact the exchange, wallet provider or custodial service involved using a support route reached independently through its official website or application. If a bank, card, mobile-money or payment service funded the scam, notify that provider promptly and ask what protective or dispute options may be available. Report suspected criminal activity to the appropriate law-enforcement or cybercrime authority in your jurisdiction. In Nigeria, use official channels of the relevant law-enforcement or financial-crime agencies and verify the contact details independently. Reporting can support investigation and may help a service assess whether intervention is possible, but it does not guarantee that assets will be frozen or returned."
+      },
+      {
+        "type": "steps",
+        "title": "Make a clear report",
+        "items": [
+          "State when the incident began and summarise what happened in chronological order.",
+          "Explain which wallet, exchange, bank or payment service was involved without including passwords or wallet secrets.",
+          "Provide relevant public addresses, transaction hashes, network details and payment references.",
+          "Attach relevant messages, domains and screenshots while removing unrelated sensitive personal information.",
+          "Describe what has already been done to secure accounts and remaining assets.",
+          "Ask the receiving organisation what additional evidence it needs and how to preserve the case reference.",
+          "Keep copies of the report and all follow-up communications."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Avoid secondary recovery fraud"
+      },
+      {
+        "type": "paragraph",
+        "text": "After a loss, victims may be approached by people claiming to be investigators, lawyers, exchange employees, blockchain analysts or government officials. Some use real transaction information to make their claims convincing. Do not pay an unsolicited release fee, tax, activation charge or deposit. Do not share a recovery phrase, private key, OTP or remote access. Verify every organisation independently and understand that tracing funds is not the same as controlling, freezing or returning them."
+      },
+      {
+        "type": "scenario",
+        "title": "A victim is contacted by a second recovery scammer",
+        "setting": "A trader in Port Harcourt posts that a cryptocurrency transfer has gone to the wrong address.",
+        "situation": "A person claiming to be a blockchain investigator sends the trader a transaction hash and promises to retrieve the funds. The person requests an upfront fee and asks the trader to connect a wallet to a recovery portal.",
+        "evidence": [
+          "The transaction hash is public and does not prove the sender has special access.",
+          "The contact was unsolicited and the investigator's identity is unverified.",
+          "The fee is demanded before a documented service scope is supplied.",
+          "The recovery portal requests a wallet connection and an unexplained signature."
+        ],
+        "decision": "Should the trader pay and connect the wallet because the investigator knows the transaction hash?",
+        "consequence": "The trader may lose additional money or authorise a malicious wallet interaction.",
+        "response": "Do not pay or connect the wallet. Preserve the message, transaction hash and portal domain. Contact any relevant exchange or service through a verified route and report the suspected fraud."
+      },
+      {
+        "type": "scenario",
+        "title": "A small business discovers a compromised wallet phrase",
+        "setting": "A business in Calabar realises that an employee entered the organisation's wallet recovery phrase into a fake support form.",
+        "situation": "The business still has assets in the wallet and several staff members use the same device for routine operations. A supposed support agent says the phrase can be reset by paying a fee.",
+        "evidence": [
+          "The recovery phrase was entered into an untrusted website.",
+          "The wallet's assets may be accessible to anyone who obtained the phrase.",
+          "The support agent is asking for an additional payment.",
+          "The device and shared account practices may create further exposure."
+        ],
+        "decision": "Is changing the wallet password and paying the agent sufficient to secure the assets?",
+        "consequence": "The attacker may retain wallet control while the business loses time and potentially more funds.",
+        "response": "Do not pay the agent. Notify the authorised business lead, use a trusted clean device and verified wallet guidance to create a new wallet and safely secure remaining assets. Preserve evidence and review the shared device and account access."
+      },
+      {
+        "type": "heading",
+        "text": "Communicate responsibly after an incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "If other people may be affected, warn them through appropriate channels without publishing secrets or unverified accusations. A useful warning identifies the impersonating account or malicious domain, describes the behaviour and explains how people can reach the genuine service independently. For an organisation, coordinate public communication with the authorised response team and avoid sharing personal data or investigation details that could expose victims."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a cryptocurrency incident response plan",
+        "items": [
+          "Choose a fictional incident involving a leaked password, exposed recovery phrase, malicious approval or completed transfer.",
+          "Classify exactly what was exposed or authorised and identify what remains at risk.",
+          "Write the first three containment actions using trusted devices and verified service routes.",
+          "List the public transaction details, messages, timestamps and payment records that should be preserved.",
+          "Identify the exchange, payment provider or official reporting channel that may need to be contacted.",
+          "Explain which actions can reduce ongoing exposure and which actions cannot reverse a completed transfer.",
+          "Write a short warning for other affected users that contains no recovery phrase, password, OTP or unnecessary personal information.",
+          "Reject any proposed step that requires an unsolicited fee, secret disclosure or unexplained wallet signature."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Incident response must match the compromise",
         "body": "Responders distinguish credential compromise, seed exposure, malicious allowance, signed transaction and completed transfer. The evidence and containment actions differ; preserve a timeline and avoid making unverified changes."
@@ -1700,55 +1882,55 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Act through trusted devices and verified channels. Protect remaining assets and never surrender secrets to a recovery service."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M28-L06-Q01",
-        "prompt": "What should you do first when you suspect a malicious wallet approval?",
-        "options": [
-          "Approve another transaction from the agent",
-          "Stop signing, inspect the approval using trusted tools and preserve the transaction details",
-          "Delete all evidence",
-          "Pay a recovery fee"
-        ],
-        "correctOption": 1,
-        "explanation": "Stop further exposure and establish what permission was granted."
-      },
-      {
-        "id": "CT-A07-M28-L06-Q02",
-        "prompt": "If a wallet recovery phrase is exposed, what is true?",
-        "options": [
-          "Changing the wallet password alone restores security",
-          "The wallet should be treated as compromised and remaining assets secured using trusted guidance",
-          "The phrase expires automatically",
-          "No further action is needed"
-        ],
-        "correctOption": 1,
-        "explanation": "Anyone with the phrase may be able to restore wallet control."
-      },
-      {
-        "id": "CT-A07-M28-L06-Q03",
-        "prompt": "Which evidence should be preserved?",
-        "options": [
-          "Only the scammer's profile picture",
-          "Transaction hashes, addresses, domains, messages and timestamps",
-          "The recovery phrase",
-          "An OTP sent to the bank"
-        ],
-        "correctOption": 1,
-        "explanation": "Non-secret records support investigation and reporting."
-      },
-      {
-        "id": "CT-A07-M28-L06-Q04",
-        "prompt": "Does reporting a crypto fraud guarantee the funds will be recovered?",
-        "options": [
-          "Yes, always",
-          "No; reporting is important but recovery is not guaranteed",
-          "Only if the scammer promises to cooperate",
-          "Yes, after paying a processing fee"
-        ],
-        "correctOption": 1,
-        "explanation": "Reporting may support investigation or intervention, but cannot guarantee recovery."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A07-M28-L06-Q01",
+          "prompt": "What should you do first when you suspect a malicious wallet approval?",
+          "options": [
+            "Approve another transaction from the agent",
+            "Delete all evidence",
+            "Pay a recovery fee",
+            "Stop signing, inspect the approval using trusted tools and preserve the transaction details"
+          ],
+          "correctOption": 3,
+          "explanation": "Stop further exposure and establish what permission was granted."
+        },
+        {
+          "id": "CT-A07-M28-L06-Q02",
+          "prompt": "If a wallet recovery phrase is exposed, what is true?",
+          "options": [
+            "Changing the wallet password alone restores security",
+            "The wallet should be treated as compromised and remaining assets secured using trusted guidance",
+            "The phrase expires automatically",
+            "No further action is needed"
+          ],
+          "correctOption": 1,
+          "explanation": "Anyone with the phrase may be able to restore wallet control."
+        },
+        {
+          "id": "CT-A07-M28-L06-Q03",
+          "prompt": "Which evidence should be preserved?",
+          "options": [
+            "Transaction hashes, addresses, domains, messages and timestamps",
+            "Only the scammer's profile picture",
+            "The recovery phrase",
+            "An OTP sent to the bank"
+          ],
+          "correctOption": 0,
+          "explanation": "Non-secret records support investigation and reporting."
+        },
+        {
+          "id": "CT-A07-M28-L06-Q04",
+          "prompt": "Does reporting a crypto fraud guarantee the funds will be recovered?",
+          "options": [
+            "Yes, always",
+            "Only if the scammer promises to cooperate",
+            "No; reporting is important but recovery is not guaranteed",
+            "Yes, after paying a processing fee"
+          ],
+          "correctOption": 2,
+          "explanation": "Reporting may support investigation or intervention, but cannot guarantee recovery."
+        }
+      ]
   }
 };
