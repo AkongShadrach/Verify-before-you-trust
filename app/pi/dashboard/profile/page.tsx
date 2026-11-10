@@ -27,7 +27,7 @@ type ProfileData = {
   activity: Activity[];
 };
 
-const nav = [
+const LEVEL_XP_THRESHOLDS = [0, 500, 1200, 2000, 3000, 4500, 6500, 10000, 14000, 19000, 25000, 32000, 40000, 50000, 62000, 76000, 92000, 110000, 132000, 160000];\n\nconst nav = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
   { label: "My profile", href: "/pi/dashboard/profile", Icon: UserRound },
   { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
@@ -96,9 +96,13 @@ export default function CyberTrustProfilePage() {
       ? Math.round((p.correct_challenges / p.challenges_attempted) * 100) : 0;
     const lessonRate = p.lessons_started > 0
       ? Math.min(100, Math.round((p.lessons_completed / p.lessons_started) * 100)) : 0;
-    const xpPerLevel = 500;
-    const xpInLevel = p.total_xp % xpPerLevel;
-    return { challengeRate, lessonRate, xpPerLevel, xpInLevel, xpRemaining: xpPerLevel - xpInLevel };
+    const levelIndex = Math.max(0, Math.min(LEVEL_XP_THRESHOLDS.length - 1, p.current_level - 1));
+    const currentThreshold = LEVEL_XP_THRESHOLDS[levelIndex];
+    const nextThreshold = LEVEL_XP_THRESHOLDS[levelIndex + 1];
+    const maxLevelReached = nextThreshold === undefined;
+    const xpPerLevel = maxLevelReached ? 1 : nextThreshold - currentThreshold;
+    const xpInLevel = maxLevelReached ? 1 : Math.max(0, Math.min(xpPerLevel, p.total_xp - currentThreshold));
+    return { challengeRate, lessonRate, xpPerLevel, xpInLevel, xpRemaining: maxLevelReached ? 0 : xpPerLevel - xpInLevel, maxLevelReached };
   }, [data]);
 
   async function copyUid() {
@@ -162,9 +166,9 @@ export default function CyberTrustProfilePage() {
           </section>
 
           <section className="ct-profile-progress-card">
-            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">KEEP MOVING FORWARD</span><h2>Progress to level {progress.current_level + 1}</h2></div><strong>{Math.round((stats.xpInLevel / stats.xpPerLevel) * 100)}%</strong></div>
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">KEEP MOVING FORWARD</span><h2>{stats.maxLevelReached ? "Maximum level reached" : `Progress to level ${progress.current_level + 1}`}</h2></div><strong>{Math.round((stats.xpInLevel / stats.xpPerLevel) * 100)}%</strong></div>
             <div className="ct-profile-progress-track"><span style={{ width: (stats.xpInLevel / stats.xpPerLevel * 100) + "%" }} /></div>
-            <div className="ct-profile-progress-foot"><span>{stats.xpInLevel} / {stats.xpPerLevel} XP in this level</span><span>{stats.xpRemaining} XP to go</span></div>
+            <div className="ct-profile-progress-foot"><span>{stats.maxLevelReached ? "Level 20 completed" : `${stats.xpInLevel.toLocaleString()} / ${stats.xpPerLevel.toLocaleString()} XP in this level`}</span><span>{stats.maxLevelReached ? "Maximum level" : `${stats.xpRemaining.toLocaleString()} XP to go`}</span></div>
           </section>
 
           <section className="ct-profile-section-v2">
