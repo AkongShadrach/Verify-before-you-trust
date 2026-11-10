@@ -1941,134 +1941,191 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M19-L06": {
+  "CT-A06-M19-L06":   {
     "lessonId": "CT-A06-M19-L06",
     "version": "1.0",
-    "estimatedMinutes": 12,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Removing a suspicious application is one part of responding to a possible device-security problem. The process should be deliberate: stop the app's access, understand what information may have been exposed and secure connected accounts where necessary."
+        "text": "Removing a suspicious application is one part of responding to a possible device-security incident. A safe response must also consider what the app could access, whether it gained special privileges, whether account credentials or sessions were exposed and whether evidence needs to be preserved. Do not let the suspicious app or its operator guide your recovery."
       },
       {
         "type": "heading",
-        "text": "Do not rush into random cleanup tools"
+        "text": "Pause and assess before cleanup"
       },
       {
         "type": "paragraph",
-        "text": "If an application appears suspicious, avoid installing another cleaner or recovery app advertised by a pop-up. A second untrusted app can increase exposure. Use the device's built-in application settings and reputable security tools. If the device is managed by an employer or school, contact the authorised administrator before removing required software."
+        "text": "Stop interacting with the app. Do not enter more passwords, payment details, one-time codes or wallet recovery information. Avoid installing a second cleaner or recovery tool advertised by a pop-up or unsolicited caller. Use the device's built-in settings and reputable security tools. If the phone is managed by an employer or school, contact its authorised IT administrator before removing required software."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Consider the level of risk",
+        "items": [
+          "Was the app merely installed, or did you open it and grant permissions?",
+          "Did you enter a password, card detail, one-time code, identity document or cryptocurrency recovery phrase?",
+          "Did you approve accessibility, notification access, device-administrator privileges, a VPN or a management profile?",
+          "Are there signs of unexpected messages, transactions, account alerts, pop-ups or settings changes?",
+          "Is the device used for work, school, banking, safety or another sensitive purpose?"
+        ]
       },
       {
         "type": "heading",
-        "text": "A careful removal process"
+        "text": "Use a careful removal process"
       },
       {
         "type": "steps",
-        "title": "Review and remove an app safely",
+        "title": "Review and remove a suspicious app",
         "items": [
-          "If you suspect active misuse, stop interacting with the app and avoid entering sensitive information into it.",
-          "Review the app's permissions and note any unusual access that may be relevant.",
-          "Use the device settings to revoke permissions and uninstall the application where appropriate.",
-          "If the app has device-administrator or accessibility privileges, follow the operating system's process to revoke those privileges before uninstalling.",
-          "Run a security check using built-in or trusted security software.",
-          "Restart the device if the manufacturer's guidance recommends it, then review installed apps and settings again."
+          "Stop using the app and avoid following its instructions, support links or phone numbers.",
+          "If active misuse appears to be occurring, consider disconnecting the device from Wi-Fi and mobile data while you seek trusted help. Do not take steps that could put you or another person at risk.",
+          "Note the app's name, source, installation time, visible permissions and suspicious behaviour. Preserve relevant screenshots or messages if an incident may need investigation.",
+          "Review the app's permissions and special access in the device settings. Menu names vary by Android version and manufacturer.",
+          "If it has accessibility, device-administrator, notification, VPN or other special privileges, use the operating system's documented process or qualified support to revoke the privileges safely.",
+          "Uninstall the application through the device's normal settings once any evidence and safety needs have been considered.",
+          "Run a security check using built-in protections or a reputable security product obtained through a trusted source.",
+          "Restart the device if the manufacturer or trusted support guidance recommends it, then review installed apps, permissions and settings again."
         ]
       },
       {
         "type": "paragraph",
-        "text": "Menu names differ across Android versions and manufacturers. If the app cannot be removed, the device is managed, or you see signs of deeper compromise, use the manufacturer's support process or qualified technical assistance rather than following instructions from the suspicious app itself."
+        "text": "Some malicious apps resist normal removal because they have been granted special privileges, or because the device is managed. Do not follow instructions from the app being investigated. Use official manufacturer guidance, a trusted service centre or qualified technical assistance. Avoid random commands or reset instructions found in unverified posts."
       },
       {
         "type": "scenario",
-        "title": "An unfamiliar app cannot be uninstalled normally",
-        "setting": "A user notices an unfamiliar application and discovers it has been granted accessibility access and device-administrator privileges.",
-        "situation": "The app displays a message claiming that removal will damage the phone and directs the user to contact a number inside the app.",
+        "title": "An unfamiliar app resists removal",
+        "setting": "A small-business owner in Nairobi notices an unfamiliar app installed after opening a message that promised a delivery-tracking update.",
+        "situation": "The app has accessibility and device-administrator privileges. It displays a warning that removing it will damage the phone and tells the owner to call a number shown inside the app.",
         "evidence": [
-          "The app has powerful privileges.",
-          "The warning comes from the app being investigated.",
-          "The support number is not independently verified.",
-          "The app resists normal removal."
+          "The app has powerful privileges that the owner does not remember approving.",
+          "The warning and support number are supplied by the app under investigation.",
+          "The app resists normal removal.",
+          "The original download came from a message rather than the delivery company's verified channel."
         ],
-        "decision": "Should the user call the number displayed by the app?",
-        "consequence": "The contact may be controlled by the same operator and could lead to further manipulation or remote access.",
-        "response": "Do not trust the in-app contact. Use a separate trusted device to find official manufacturer support or qualified assistance. Follow the operating system's documented process to revoke privileges and remove the app."
+        "decision": "Should the owner call the number inside the app or follow its removal instructions?",
+        "consequence": "The contact may be controlled by the same operator and could lead to further manipulation, credential theft or remote access.",
+        "response": "Do not trust the in-app contact. Use a separate trusted device to find official manufacturer support or qualified assistance. Follow documented steps to revoke the app's privileges and remove it safely. Secure any accounts that may have been exposed."
       },
       {
         "type": "heading",
-        "text": "Protect accounts that may have been exposed"
+        "text": "Secure accounts separately"
       },
       {
         "type": "paragraph",
-        "text": "Uninstalling an application does not reverse information already collected or automatically revoke sessions stolen from an account. If you entered a password, payment detail or recovery credential into a suspicious app, use a separate trusted device to secure the affected account. Change exposed passwords, revoke unfamiliar sessions, review recovery methods and contact the relevant financial or service provider if necessary."
+        "text": "Uninstalling an app does not reverse information already collected, change passwords or automatically revoke sessions stolen from an account. If you entered credentials or financial details, use a separate trusted device to secure the affected accounts. Start with the email account used for password resets, then prioritise banking, payment, social and other important services."
+      },
+      {
+        "type": "steps",
+        "title": "Account recovery actions",
+        "items": [
+          "Change exposed passwords from a separate trusted device; use unique passwords for important accounts.",
+          "Use the service's official security settings to sign out unfamiliar sessions and revoke unknown devices or connected applications.",
+          "Review recovery email addresses, phone numbers, authentication methods and forwarding rules for changes you did not make.",
+          "Enable multi-factor authentication using a method supported by the service, and protect backup codes from disclosure.",
+          "Contact your bank or payment provider through a verified channel if card details, banking credentials or transactions may be affected. Ask about blocking cards, transfers or sessions where appropriate.",
+          "If a cryptocurrency recovery phrase or private key was exposed, treat the wallet as compromised. From a trusted device, seek the wallet provider's official guidance and move remaining assets to a newly secured wallet whose recovery phrase has never been exposed. Never share the new phrase with anyone.",
+          "Monitor account alerts and statements for unfamiliar activity and report suspected fraud promptly."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect evidence and know when to reset"
+      },
+      {
+        "type": "paragraph",
+        "text": "If money was stolen, someone was threatened, identity information was misused or a workplace system was affected, preserve relevant messages, dates, transaction references, app details and screenshots. Store copies safely. Do not publish sensitive evidence or forward malware to other people. A factory reset may remove useful evidence and may not secure accounts that were already compromised."
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not wipe a device before considering evidence",
-        "body": "If money was stolen, a person was threatened or a workplace system was affected, preserve relevant messages, dates and screenshots. A reset can remove evidence. Get appropriate assistance before taking irreversible action."
+        "title": "Do not factory-reset automatically",
+        "body": "A reset is disruptive and can erase information needed for investigation. Consider evidence, backups, device ownership and the nature of the incident first. If the device remains compromised or contains sensitive work data, seek qualified assistance or follow the organisation's incident-response process."
+      },
+      {
+        "type": "paragraph",
+        "text": "A factory reset may be appropriate in some cases, but it is not a universal cure. Follow official device guidance, make sure essential data is safely backed up where appropriate, and understand that restoring an infected app or unsafe backup could reintroduce the problem. Reinstall applications only from verified sources and review permissions again."
+      },
+      {
+        "type": "heading",
+        "text": "When to seek specialist assistance"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Escalate when",
+        "items": [
+          "The app cannot be removed or keeps returning after removal.",
+          "Accessibility, device-administrator or management privileges cannot be revoked.",
+          "You see signs of continuing unauthorised control, unexplained account activity or financial loss.",
+          "The device belongs to an employer, school or another organisation with an incident-response process.",
+          "You face stalking, threats or personal safety concerns; use a safer device and trusted local support rather than confronting the suspected operator."
+        ]
       },
       {
         "type": "professional-insight",
         "title": "Containment and recovery are separate tasks",
-        "body": "Removing a suspicious app addresses one possible entry point. Account recovery, session revocation, password changes, fraud reporting and evidence preservation may still be necessary."
+        "body": "Removing a suspicious application addresses one possible entry point. Complete recovery may also require session revocation, password resets, payment-provider intervention, identity-protection measures, evidence preservation and monitoring. Record what was observed and what actions were taken so a support team can assess the incident."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare a safe response plan",
+        "body": "Identify where your device's app-permission settings and built-in security checks are located. Save the official support route for your device manufacturer and your bank or key service providers. Decide which separate trusted device you could use to secure accounts if your main phone became unreliable. Do not install or run suspicious software as part of this exercise."
       },
       {
         "type": "callout",
         "tone": "takeaway",
         "title": "Remove the app and secure what it could access",
-        "body": "A clean uninstall is not the same as a complete recovery. Review permissions, accounts, sessions and evidence after removal."
+        "body": "A clean uninstall is not the same as a complete recovery. Review special privileges, protect accounts, preserve evidence when needed and seek trusted help if removal or safety is uncertain."
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L06-Q01",
-        "prompt": "An unfamiliar app has accessibility and device-administrator privileges. What should you do?",
+        "prompt": "An unfamiliar app has accessibility and device-administrator privileges and resists removal. What is the safest next step?",
         "options": [
-          "Follow the app's own support number",
+          "Call the support number displayed inside the app",
           "Use the operating system's documented process or trusted technical support",
-          "Grant more permissions",
-          "Ignore the issue"
+          "Grant the app additional permissions",
+          "Ignore the issue because the phone still works"
         ],
         "correctOption": 1,
-        "explanation": "Powerful privileges may need to be revoked through system settings. Use trusted guidance, not the suspicious app's contact details."
+        "explanation": "Special privileges can complicate removal. Use trusted system guidance or qualified support rather than contact details supplied by the suspicious app."
       },
       {
         "id": "CT-A06-M19-L06-Q02",
-        "prompt": "If you entered your email password into a suspicious app, what else is needed after uninstalling it?",
+        "prompt": "You entered your email password into a suspicious app and then uninstalled it. What else should you do?",
         "options": [
-          "Nothing; uninstalling reverses all exposure",
-          "Secure the account from a trusted device and review sessions",
-          "Delete all contacts",
-          "Change the wallpaper"
+          "Assume uninstalling reversed all exposure",
+          "Secure the email account from a separate trusted device and review active sessions",
+          "Delete your contacts to remove the password",
+          "Wait for the app to request another password"
         ],
         "correctOption": 1,
-        "explanation": "Credentials or sessions may already be exposed. Secure the online account independently."
+        "explanation": "The password or an authenticated session may already have been exposed. Change the password through the official service and revoke unfamiliar sessions."
       },
       {
         "id": "CT-A06-M19-L06-Q03",
-        "prompt": "Why might you delay a factory reset after a serious incident?",
+        "prompt": "Why might you delay a factory reset after a serious security incident?",
         "options": [
-          "A reset can remove evidence needed for investigation",
+          "A reset can erase evidence that may be needed for investigation",
+          "A reset automatically changes the phone's IMEI",
           "A reset always damages the battery",
-          "It prevents the phone from charging",
-          "It makes the IMEI change"
+          "A reset guarantees that stolen online sessions are revoked"
         ],
         "correctOption": 0,
-        "explanation": "A reset can erase useful evidence. Consider preservation and seek appropriate assistance before irreversible actions."
-      }
-    ,
+        "explanation": "A factory reset can remove local evidence. It also does not automatically secure accounts or revoke sessions already exposed."
+      },
       {
         "id": "CT-A06-M19-L06-Q04",
-        "prompt": "After removing a suspicious application, what else may be necessary?",
+        "prompt": "A cryptocurrency wallet recovery phrase may have been entered into a suspicious app. What should the user do?",
         "options": [
-          "Review permissions and secure any accounts or credentials that may have been exposed",
-          "Assume every stolen session is automatically revoked",
-          "Share your recovery phrase with support",
-          "Ignore unusual account activity"
+          "Send the phrase to customer support for confirmation",
+          "Assume uninstalling the app makes the phrase secret again",
+          "Treat the wallet as compromised and follow official guidance to secure remaining assets in a new wallet",
+          "Reuse the same phrase in several new wallet apps"
         ],
-        "correctOption": 0,
-        "explanation": "Uninstalling an app does not undo credential theft or revoke sessions already exposed; secure affected accounts separately."
+        "correctOption": 2,
+        "explanation": "Once a recovery phrase is exposed, it should no longer be trusted as secret. Seek official wallet guidance and secure remaining assets in a newly created wallet without disclosing its phrase."
       }
     ]
   }
