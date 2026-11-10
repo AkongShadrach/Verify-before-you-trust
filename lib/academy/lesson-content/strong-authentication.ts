@@ -446,5 +446,260 @@ export const STRONG_AUTHENTICATION_LESSON_CONTENT: AcademyLessonContentRecord = 
         "explanation": "Recovery codes and registered authenticators can be used to regain or approve access. If exposed or misused, they may undermine the protection provided by MFA."
       }
     ]
+  },
+
+  "CT-A02-M04-L03": {
+    "lessonId": "CT-A02-M04-L03",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Authenticator applications, SMS codes and security keys are common ways to add another layer to account sign-in. They do not provide identical protection. Understanding how each method works, what can go wrong and how to recover safely helps you choose the right option for your important accounts. This lesson compares these methods and shows how to use them without exposing the very secrets they are intended to protect."
+      },
+      {
+        "type": "heading",
+        "text": "Why the choice of authenticator matters"
+      },
+      {
+        "type": "paragraph",
+        "text": "An additional authentication method should provide evidence that is difficult for an attacker to obtain or imitate. Some methods deliver a code to a phone or inbox, some generate a code on an enrolled device, and others use cryptographic operations with a registered physical key or passkey. Convenience, availability, recovery and phishing resistance all matter. The strongest practical choice is one that the service supports, that fits the account's risk and that you can protect and recover securely."
+      },
+      {
+        "type": "heading",
+        "text": "SMS verification codes"
+      },
+      {
+        "type": "paragraph",
+        "text": "With SMS-based verification, a service sends a temporary code to a registered mobile number. The user enters the code during sign-in to demonstrate access to that phone number. This method is familiar and works on many basic phones, but the code travels through mobile messaging infrastructure and depends on control of the phone number and SIM."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Benefits and limitations of SMS codes",
+        "items": [
+          "They are widely supported and do not usually require a separate authenticator application.",
+          "They can be useful when a service does not offer stronger options.",
+          "SIM swap or number-porting fraud may allow an attacker to take control of a victim's number.",
+          "Messages may be exposed through compromised devices, message previews, account synchronisation or social engineering.",
+          "A code can be phished if a user is tricked into entering it on a fake page or reading it to an impostor.",
+          "Mobile coverage, roaming or delayed delivery can make codes unavailable when needed."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A text message is not proof that the caller is genuine",
+        "body": "A bank or service provider should not need you to read an unexpected OTP to a caller or send it through chat. Treat every code as a confidential authentication secret, even when the person asking knows your name, account details or phone number."
+      },
+      {
+        "type": "heading",
+        "text": "Authenticator applications"
+      },
+      {
+        "type": "paragraph",
+        "text": "An authenticator application is enrolled with an online account and generates time-based one-time passwords (TOTP) or, in some systems, event-based codes. During setup, the service and application establish a shared secret, often by scanning a QR code or entering a setup key. The application uses that secret and a time interval or event counter to generate short-lived codes. The service independently calculates or checks the expected code. The code should only be entered into the genuine service during a sign-in you initiated."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What to know about authenticator apps",
+        "items": [
+          "They reduce dependence on SMS delivery and the mobile number's messaging route.",
+          "The authenticator is linked to the account during enrolment; the setup QR code or secret must be protected.",
+          "A generated code can still be phished or relayed by an attacker in real time.",
+          "Losing or replacing the phone can create access problems if no secure recovery method exists.",
+          "Cloud backup or synchronisation features should be reviewed carefully and protected with strong account security.",
+          "The device running the authenticator should have a screen lock, current software and restricted access."
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "Set up an authenticator application safely",
+        "items": [
+          "Open the genuine service's security settings through its official application or known website.",
+          "Choose the authenticator-app option and follow the service's enrolment instructions.",
+          "Install the authenticator from a trusted app store and verify the app publisher.",
+          "Scan the QR code or enter the setup key only into the authenticator you selected; never send it to another person.",
+          "Enter the generated code into the genuine service to complete enrolment.",
+          "Save the service's recovery codes in a separate protected location and confirm how to replace a lost device.",
+          "Remove old or unrecognised authenticator registrations from the account's security settings."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hardware security keys"
+      },
+      {
+        "type": "paragraph",
+        "text": "A hardware security key is a physical authenticator that performs a cryptographic operation when a user signs in to a supported service. Depending on the key and service, it may connect through USB, NFC or another supported interface. Modern FIDO2 and WebAuthn security keys use public-key cryptography: the service stores a public key, while the private key remains protected by the authenticator. During sign-in, the key produces a response to a challenge from the service."
+      },
+      {
+        "type": "paragraph",
+        "text": "Because the authentication is bound to the genuine website origin, a correctly implemented security-key sign-in is strongly resistant to ordinary phishing pages. A fake website cannot simply ask the key to authenticate as the real website. Some keys require a touch, PIN or biometric user verification, depending on the model and service. Keep the key physically secure and enrol a backup key where the service supports it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Security key strengths and responsibilities",
+        "items": [
+          "Provides cryptographic proof rather than relying on a code that can be copied and replayed.",
+          "Offers strong resistance to common phishing attacks when the service uses the relevant standards correctly.",
+          "Requires a compatible device or connection method and a service that supports security keys.",
+          "Can be lost, damaged or unavailable, so recovery planning is essential.",
+          "Should be registered only through the genuine service and stored where unauthorised people cannot access it.",
+          "A backup key should be enrolled and stored securely if the service allows multiple keys."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Passkeys and the difference from a code"
+      },
+      {
+        "type": "paragraph",
+        "text": "A passkey is a phishing-resistant cryptographic credential that can be stored on a phone, computer, password manager or hardware security key. It uses a public-private key pair. The service keeps the public key, while the private key remains protected by the authenticator. A user may unlock the passkey with a fingerprint, face recognition or device PIN. The biometric or PIN generally unlocks the credential locally; it is not sent to the service as the password."
+      },
+      {
+        "type": "paragraph",
+        "text": "Passkeys are not the same as a six-digit one-time code. They do not require the user to copy a secret into a sign-in page, and their cryptographic operation is associated with the genuine service. Their availability and synchronisation behaviour depend on the platform and service. Users should understand how passkeys are backed up, synced or recovered and protect the account that manages them."
+      },
+      {
+        "type": "heading",
+        "text": "Compare methods before choosing"
+      },
+      {
+        "type": "bullet-list",
+        "title": "A practical comparison",
+        "items": [
+          "SMS code: easy to adopt and broadly supported, but exposed to phone-number takeover, message access and code phishing.",
+          "Authenticator application: reduces dependence on SMS and works without mobile coverage after enrolment, but the code can still be phished and the device needs secure recovery.",
+          "Hardware security key: strong phishing resistance through cryptographic challenge-response, but requires a compatible key, service support and a safe backup plan.",
+          "Passkey: strong phishing resistance and convenient device-based sign-in, but users must protect the device, passkey synchronisation account and recovery route."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Prefer phishing-resistant authentication where practical",
+        "body": "For high-impact accounts, use passkeys or hardware security keys where the genuine service supports them and you can manage recovery securely. If they are unavailable, an authenticator application is often a stronger choice than SMS, but every method still requires careful handling."
+      },
+      {
+        "type": "heading",
+        "text": "Protect the enrolment and recovery process"
+      },
+      {
+        "type": "paragraph",
+        "text": "Attackers may target the moment an authenticator is enrolled or replaced. A fraudulent support agent may ask you to scan a QR code, install an application, disclose a setup key or register a device they control. Only enrol an authenticator while signed in through the genuine service and while you are deliberately making the change. If you receive an unexpected notification that a new authenticator has been registered, treat it as a possible account-security incident."
+      },
+      {
+        "type": "steps",
+        "title": "A safe authenticator lifecycle",
+        "items": [
+          "Register authenticators only from the account's official security settings.",
+          "Do not share QR codes, setup keys, recovery codes or one-time codes.",
+          "Keep the device, application or physical key under your control.",
+          "Register a secure backup method if the service supports one.",
+          "Review enrolled authenticators and remove devices you no longer use.",
+          "When a device or key is lost, use the official process to revoke it and register a replacement.",
+          "After an unexpected enrolment or replacement alert, secure the account from a trusted device and review active sessions."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A fake support agent attempts to enrol an authenticator",
+        "setting": "A small business administrator in Port Harcourt receives a call after trying to access a company email account.",
+        "situation": "The caller claims the account's verification method is outdated and says the administrator must install a new authenticator application and scan a QR code sent through WhatsApp. The caller promises that this will prevent the account from being blocked.",
+        "evidence": [
+          "The contact is unsolicited and creates pressure by threatening account interruption.",
+          "The caller wants the administrator to use a QR code delivered through an unofficial channel.",
+          "The requested action would register an authenticator that may be controlled by the caller.",
+          "The administrator can inspect and change authentication methods through the genuine account security settings."
+        ],
+        "decision": "Should the administrator install the application and scan the caller's QR code to keep the account active?",
+        "consequence": "If the QR code contains an enrolment secret controlled by the attacker, the attacker may gain the ability to generate valid codes for the account. The administrator could unknowingly add an unauthorised authentication method and make account takeover easier.",
+        "response": "The administrator should end the call and not scan the QR code or disclose any code. They should access the email account through the official application or a known address, inspect registered authentication methods and active sessions, and remove anything unfamiliar. The organisation's verified IT or security contact should be informed. If the account may already be compromised, reset credentials and revoke sessions from a trusted device."
+      },
+      {
+        "type": "heading",
+        "text": "When a method is unavailable or compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "If an SMS code does not arrive, do not respond to unsolicited offers to help. Check the service's official guidance and confirm that the registered number is still under your control. If an authenticator phone is lost, use a protected backup method or the service's official recovery process. If a security key is missing, revoke it from the account when possible and use a separately enrolled backup. If you suspect that an authenticator secret or recovery code has been disclosed, replace the affected method and review account activity."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Authenticator selection should reflect risk and recoverability",
+        "body": "Security practitioners assess the assurance provided by an authenticator, its phishing resistance, device and key custody, enrolment controls, recovery dependencies and user-operational constraints. High-impact identities should use phishing-resistant authenticators where feasible, with controlled enrolment and tested recovery. Organisations should not treat SMS, authenticator codes, push approvals and cryptographic security keys as interchangeable simply because each adds a sign-in step."
+      },
+      {
+        "type": "practical-action",
+        "title": "Review your authentication methods",
+        "items": [
+          "Open the security settings of your primary email and financial accounts through their official channels.",
+          "Record which MFA methods are currently enabled without recording or sharing the secrets themselves.",
+          "Check whether passkeys or hardware security keys are supported for important accounts.",
+          "If using an authenticator application, confirm that you have a secure recovery route before changing phones.",
+          "Check that your registered phone number is still under your control and protected against unauthorised SIM replacement.",
+          "Review registered keys, phones and authenticator devices; remove anything unfamiliar or obsolete.",
+          "Store recovery codes separately in a protected location.",
+          "Never scan an enrolment QR code or enter a setup key because an unexpected caller or message instructs you to do so."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Choose carefully and protect the authenticator",
+        "body": "SMS codes, authenticator apps, security keys and passkeys work differently and offer different levels of protection. Prefer phishing-resistant methods where practical, secure every enrolment and plan for recovery before a device is lost. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M04-L03-Q01",
+        "prompt": "Which is an important limitation of SMS-based authentication codes?",
+        "options": [
+          "They can never be intercepted or disclosed",
+          "They depend on control of the registered phone number and can be exposed through SIM-swap fraud or social engineering",
+          "They are always phishing-resistant",
+          "They do not require a phone number"
+        ],
+        "correctOption": 1,
+        "explanation": "SMS codes depend on control of the registered number and can be exposed through SIM swap, message access or social engineering. Treat them as confidential secrets."
+      },
+      {
+        "id": "CT-A02-M04-L03-Q02",
+        "prompt": "What should you protect when enrolling an authenticator application?",
+        "options": [
+          "The QR code or setup key used to establish the authenticator",
+          "Only the colour and name of the application icon",
+          "A screenshot of the setup QR code shared with colleagues",
+          "The code sent by an unknown caller"
+        ],
+        "correctOption": 0,
+        "explanation": "The QR code or setup key contains the secret used to generate valid authenticator codes. It must be handled privately and never shared."
+      },
+      {
+        "id": "CT-A02-M04-L03-Q03",
+        "prompt": "Why are hardware security keys and passkeys strongly resistant to ordinary phishing?",
+        "options": [
+          "They send the same reusable password to every website",
+          "They require users to share a code with support staff",
+          "Their cryptographic authentication is associated with the genuine service rather than a copied sign-in page",
+          "They work only when the user disables device security"
+        ],
+        "correctOption": 2,
+        "explanation": "Passkeys and FIDO security keys use cryptographic authentication bound to the service's origin, preventing ordinary fake pages from simply collecting a reusable code or password."
+      },
+      {
+        "id": "CT-A02-M04-L03-Q04",
+        "prompt": "A caller sends you a QR code and asks you to scan it to register a new authenticator. What is the safest response?",
+        "options": [
+          "Scan it immediately because QR codes are safe",
+          "Send the resulting code to the caller",
+          "Install any authenticator application the caller recommends",
+          "Refuse, then inspect authentication settings through the genuine service"
+        ],
+        "correctOption": 3,
+        "explanation": "An enrolment QR code may contain a secret that allows an attacker to generate valid codes. Register authenticators only through the genuine service's official security settings."
+      }
+    ]
   }
 };
