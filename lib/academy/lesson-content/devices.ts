@@ -1208,61 +1208,71 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M19-L02": {
+  "CT-A06-M19-L02":   {
     "lessonId": "CT-A06-M19-L02",
     "version": "1.0",
-    "estimatedMinutes": 11,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Mobile applications reach users through several distribution methods. Understanding those methods helps you distinguish ordinary installation from higher-risk routes that may bypass store checks or organisational controls."
+        "text": "Mobile applications reach users through different distribution channels. These include official app stores, organisation-managed systems, direct publisher downloads, pre-installed software and manually installed packages. Understanding how each route works helps you decide who is responsible for checking the app, how its integrity is established and where future updates should come from."
       },
       {
         "type": "heading",
-        "text": "Common application distribution methods"
+        "text": "The main application distribution methods"
       },
       {
         "type": "bullet-list",
-        "title": "You may encounter",
+        "title": "Common routes",
         "items": [
-          "Official app stores operated by the device platform or manufacturer.",
-          "Enterprise or school-managed distribution, where an organisation controls approved applications.",
-          "Direct downloads from a publisher's official website.",
-          "Android package files (APK) installed manually, often called sideloading.",
-          "Pre-installed applications supplied with a device or by a mobile network operator."
+          "Official app stores: platforms such as Google Play and Apple's App Store provide a central listing, publisher information, update delivery and review processes. These checks reduce some risks but do not guarantee every app is safe.",
+          "Manufacturer stores: some device makers operate their own app marketplaces. Confirm that the store is genuinely supplied by the manufacturer and supported for your device.",
+          "Organisation-managed distribution: schools and employers may use mobile-device management (MDM), enterprise app catalogues or managed installation to deliver approved software to enrolled devices.",
+          "Direct publisher downloads: a software provider may distribute an installer from its own official website. Verify the domain and publisher independently, and understand how updates and integrity checks work.",
+          "Pre-installed applications: devices may arrive with software supplied by the manufacturer, network operator or seller. Review what is installed and whether it can be safely disabled or removed.",
+          "Manual installation or sideloading: a user installs a package obtained outside the usual app store. This may be legitimate in controlled situations, but requires stronger source, integrity and update verification."
         ]
       },
       {
+        "type": "heading",
+        "text": "Understand the role of the platform and publisher"
+      },
+      {
         "type": "paragraph",
-        "text": "These methods are not equally risky in every situation. An organisation may legitimately distribute an internal app through device management. A developer may provide a test build to a tester. The key questions are whether the source is authentic, whether the process is expected and whether the person installing the app understands the trust relationship."
+        "text": "An app store is a distribution intermediary. It may check submissions, provide developer details, scan packages, manage updates and offer a reporting process. The publisher remains responsible for the app's purpose, data practices, maintenance and security. Neither role removes the user's need to check whether the app is the correct one."
+      },
+      {
+        "type": "paragraph",
+        "text": "A store listing can be impersonated, a legitimate developer account can be compromised, or an app can change after an update. Treat the store as one part of a verification process. Check the developer against the service's official website, review the permissions and privacy information, and remain alert to unexpected changes."
       },
       {
         "type": "heading",
-        "text": "Understand what an APK is"
+        "text": "What is an APK and what does sideloading mean?"
       },
       {
         "type": "paragraph",
-        "text": "An Android Package Kit (APK) is an installation package format used by Android. An APK is not automatically malicious. The risk increases when a user installs a package from an unknown or unverified source, because the user may have fewer independent signals about the publisher, package integrity and update path."
+        "text": "An Android Package Kit (APK) is a file format used to distribute and install Android applications. Sideloading generally means installing an application from outside the device's usual app-store route. The file extension does not tell you whether the package is authentic, safe or authorised. A malicious file can use a convincing name and icon."
       },
       {
         "type": "paragraph",
-        "text": "A file name or app icon does not establish authenticity. Attackers can rename a file, copy branding or create a convincing installation screen. Where an organisation supplies a package, confirm the exact download location and integrity information through its established channel."
+        "text": "Sideloading is not automatically malicious. Developers may use it for testing, and organisations may distribute internal software through controlled systems. The important questions are whether the method is genuinely required, whether the source is verified, whether the package's integrity can be checked and whether future updates will come through a trusted process."
       },
       {
         "type": "scenario",
         "title": "A school staff member receives an attendance app file",
-        "setting": "A staff member at a secondary school receives an APK through a personal WhatsApp message from someone claiming to be an IT contractor.",
-        "situation": "The sender asks the staff member to allow installation from unknown sources and says the app is needed before the next school day.",
+        "setting": "A secondary-school staff member receives an APK through a personal WhatsApp message from someone claiming to be an IT contractor.",
+        "situation": "The sender asks the staff member to allow installation from an unknown source and says the app must be installed before the next school day. No official notice has been sent to school management.",
         "evidence": [
-          "The contractor's identity has not been verified through school management.",
+          "The contractor's identity has not been verified through the school.",
           "The file arrived through a personal messaging account.",
-          "There is no written deployment notice or support contact.",
-          "The installation requires changing a device security setting."
+          "There is no approved deployment notice or documented support contact.",
+          "The installation requires changing a device security setting.",
+          "The app may process staff or student information."
         ],
         "decision": "Should the staff member install the package to avoid delaying school work?",
-        "consequence": "The file may be an imitation or unauthorised application with access to student and staff information.",
-        "response": "Confirm the deployment with the school's authorised IT contact using a known channel. Request the approved installation instructions and do not change security settings based on the unsolicited message."
+        "consequence": "The file may be an imitation or unauthorised application that collects information or compromises the device. The urgency does not establish that the sender is authorised.",
+        "response": "Do not install it yet. Confirm the deployment with the school's authorised IT contact or management using a known channel. Request the approved source, installation instructions, data-handling information and support route."
       },
       {
         "type": "heading",
@@ -1270,40 +1280,64 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "paragraph",
-        "text": "An application needs a trustworthy update path as well as a trustworthy first download. If a package is installed manually, determine how future updates will be verified. Do not accept a later update from a new link simply because the first installation was legitimate."
+        "text": "The first installation is only the beginning of the app's lifecycle. Updates may contain security fixes, new features or changes to permissions. If an app is installed manually or through an organisation, establish how updates are authenticated and delivered. Do not trust a new download link simply because an earlier version came from a legitimate source."
       },
       {
         "type": "steps",
-        "title": "Before using a non-store installation method",
+        "title": "Evaluate a non-store installation method",
         "items": [
-          "Confirm that the organisation or publisher genuinely requires this method.",
-          "Verify the source through a known official website or administrator.",
-          "Confirm the app's publisher and package details where available.",
-          "Understand which device setting is being changed and restore safer defaults after the installation if appropriate.",
-          "Ask how updates and security notices will be delivered.",
-          "Avoid installing packages from file-sharing groups, unsolicited messages or unknown websites."
+          "Confirm with the publisher or authorised administrator that this installation method is genuinely required.",
+          "Reach the publisher's official website or organisation's deployment portal independently; do not rely solely on a forwarded link.",
+          "Confirm the application name, publisher, package identifier and version against trusted instructions.",
+          "Where available, verify the digital signature or checksum using the publisher's documented method. A checksum is useful only when the expected value comes from a trusted source.",
+          "Understand which device setting is being changed and why. Do not disable protections just because an unknown page requests it.",
+          "Confirm how future updates, security notices and support requests will be handled.",
+          "If the app is for work or school, follow the organisation's approved deployment process and do not bypass device-management controls."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand organisational distribution"
+      },
+      {
+        "type": "paragraph",
+        "text": "Managed distribution can help an organisation control which applications are installed, enforce security settings and remove access when a device is lost or an employee leaves. Users should recognise the difference between an expected instruction from an authorised IT team and an unsolicited message claiming to represent that team. Verify unusual installation requests through a known helpdesk or supervisor."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Good organisational practices",
+        "items": [
+          "Maintain an approved application catalogue and clear installation instructions.",
+          "Use managed deployment tools where appropriate instead of informal file sharing.",
+          "Verify publisher identity and package integrity before rollout.",
+          "Document who approves an app and what data it is allowed to access.",
+          "Provide a trusted update channel and a support contact for installation problems.",
+          "Remove access to organisational apps when devices are retired, lost or no longer authorised."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Sideloading changes the trust decision",
-        "body": "Installing outside the normal store can bypass some review and update protections. Do not treat a forwarded APK as safe merely because someone you know sent it."
+        "title": "Do not treat a forwarded APK as approved software",
+        "body": "A colleague, friend or group administrator may forward a file without checking it. Verify the sender's authority and the package source independently before changing device settings or installing it."
       },
       {
         "type": "professional-insight",
-        "title": "Distribution controls are part of endpoint governance",
-        "body": "In managed environments, approved application catalogues, mobile-device management and publisher verification help reduce software supply-chain risk. Users should not independently bypass an organisation's approved deployment process."
+        "title": "Distribution is part of software supply-chain security",
+        "body": "The trust chain includes the developer, build and signing process, distribution service, update mechanism and device on which the software runs. In managed environments, application catalogues, device management, publisher verification and documented approvals reduce the chance of unauthorised software entering the fleet."
+      },
+      {
+        "type": "practical-action",
+        "title": "Trace the source of an application",
+        "body": "Choose one app on your device. Identify how it was installed, verify its publisher through an official source, check where updates arrive from and identify the correct support channel. If you cannot establish its origin or update path, investigate before using it for sensitive activity."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "The file format does not prove the file is safe",
-        "body": "An APK is simply an Android package. Verify who supplied it, why it is needed and how its integrity and updates will be trusted."
+        "title": "Verify the route, not just the file",
+        "body": "An APK is a package format, not a safety certificate. Confirm who supplied the app, why the distribution method is being used and how its updates will remain trustworthy."
       }
-    
-
-],
+    ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L02-Q01",
@@ -1315,44 +1349,43 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
           "A bank transfer confirmation"
         ],
         "correctOption": 1,
-        "explanation": "APK is an Android installation package format. It is not inherently safe or malicious."
+        "explanation": "APK is an Android installation package format. It is not inherently safe or malicious; its source and integrity matter."
       },
       {
         "id": "CT-A06-M19-L02-Q02",
-        "prompt": "A school staff member receives an attendance app APK from an unknown WhatsApp contact. What should happen first?",
+        "prompt": "A school staff member receives an attendance-app APK from an unverified WhatsApp contact. What should happen first?",
         "options": [
           "Install it immediately",
           "Disable security settings",
-          "Verify the deployment with the school's authorised IT contact",
-          "Send it to students"
+          "Verify the deployment with the school's authorised IT contact through a known channel",
+          "Forward it to students"
         ],
         "correctOption": 2,
-        "explanation": "A known organisational channel should confirm the software and approved installation process."
+        "explanation": "The school must confirm the app and approved installation process through an authorised channel before the staff member installs it."
       },
       {
         "id": "CT-A06-M19-L02-Q03",
-        "prompt": "Why is the update method important after installing an app?",
+        "prompt": "Why is the update method important after an app is installed?",
         "options": [
           "Future updates can also be impersonated or modified",
           "Updates never affect security",
           "The app icon may change colour",
-          "It removes the need for permissions"
+          "It removes the need to review permissions"
         ],
         "correctOption": 0,
-        "explanation": "The application supply chain continues after installation. Verify future updates through a trusted channel."
-      }
-    ,
+        "explanation": "The software supply chain continues after installation. Future updates must also come through a trusted, verifiable channel."
+      },
       {
         "id": "CT-A06-M19-L02-Q04",
-        "prompt": "Why can an application downloaded outside an app store require extra caution?",
+        "prompt": "What is a key security concern when installing an application outside the usual app store?",
         "options": [
-          "Its source and integrity may be harder to verify",
-          "It is always harmless",
-          "It cannot request permissions",
-          "It automatically receives official updates"
+          "Its source, publisher and integrity may be harder to verify",
+          "It can never request permissions",
+          "It automatically receives official updates",
+          "It is always harmless if a friend sent it"
         ],
         "correctOption": 0,
-        "explanation": "Sideloaded applications may lack the same review, provenance and update protections as official distribution."
+        "explanation": "Sideloading may bypass familiar review and update protections, so users must verify origin, integrity and the update process."
       }
     ]
   },
