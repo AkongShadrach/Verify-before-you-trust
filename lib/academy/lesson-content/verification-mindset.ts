@@ -808,5 +808,169 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "A real supplier account or accurate invoice details do not prove a changed payment destination is genuine. Confirm the change independently before transferring money."
       }
     ]
+  },
+  {
+    lessonId: "CT-A01-M01-L06",
+    version: "1.0",
+    estimatedMinutes: 15,
+    contentStatus: "draft",
+    blocks: [
+      {
+        type: "lead",
+        text: "Verification is most effective when it becomes a normal part of how you use technology, communicate and make decisions. You do not need to investigate every harmless message in depth. You do need a consistent habit of pausing before high-impact actions, checking the right facts and keeping enough evidence to explain important decisions. This lesson turns the principles from this module into a practical daily routine."
+      },
+      {
+        type: "heading",
+        text: "Build a habit around risk, not fear"
+      },
+      {
+        type: "paragraph",
+        text: "A useful security habit is proportionate. Reading a public news article does not require the same checks as sending money, approving a login, changing a supplier's bank details or uploading identity documents. Focus your strongest verification on actions that could expose accounts, money, personal information, devices or other people. A short pause at the right moment is more useful than treating every notification as an emergency."
+      },
+      {
+        type: "bullet-list",
+        title: "Everyday moments to pause and verify",
+        items: [
+          "Before sending money, confirm the recipient, amount and payment destination.",
+          "Before signing in, inspect the domain and use the service's known official route.",
+          "Before sharing an OTP, PIN, password or recovery phrase, remember that legitimate support should not ask you to disclose these secrets.",
+          "Before installing an application, check the developer and use the official app store or provider channel.",
+          "Before approving an access prompt, confirm that you initiated the sign-in and recognise the device or action.",
+          "Before sharing identity documents, confirm who is requesting them, why they need them and how they will be handled."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Use a repeatable pause–check–decide routine"
+      },
+      {
+        type: "steps",
+        title: "A practical daily verification routine",
+        items: [
+          "Pause: notice pressure, urgency, unexpected changes or requests involving money, access or sensitive information.",
+          "Identify: state exactly what is being claimed and what action is being requested.",
+          "Check: assess the source, context and destination, and use an independent trusted channel where needed.",
+          "Decide: proceed only when the evidence is sufficient for the risk. If a key fact remains uncertain, delay or decline the action.",
+          "Record: for important transactions or incidents, retain the relevant reference, confirmation and time without exposing secrets."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Prepare trusted routes before you need them"
+      },
+      {
+        type: "paragraph",
+        text: "It is easier to verify under pressure when you have already identified the official apps, websites and contact methods you use. Save verified bank and service contacts, know how to reach your employer or school through established channels, and understand the normal approval process for important payments. Keep recovery information private and stored securely. Do not rely on a phone number, link or account merely because it appeared in a message asking you to act urgently."
+      },
+      {
+        type: "heading",
+        text: "Make verification part of shared routines"
+      },
+      {
+        type: "paragraph",
+        text: "Families, schools, community groups and businesses can agree on simple rules: confirm unusual requests for money by calling a known number; never share authentication secrets; verify changes to payment details using a separate approval route; and report suspicious messages without forwarding dangerous links as if they were safe. A shared routine makes it easier for people to pause without embarrassment and reduces the chance that one person's rushed decision harms others."
+      },
+      {
+        type: "heading",
+        text: "Keep useful records without creating new risks"
+      },
+      {
+        type: "paragraph",
+        text: "For important payments, account changes and security incidents, keep relevant transaction references, official confirmations, dates and the contact route used. Store records in a secure location with access limited to people who need them. Avoid keeping passwords, OTPs, PINs or recovery phrases in screenshots, chat messages or incident notes. If you need to report a suspicious message, preserve its details safely and use the platform or organisation's official reporting process."
+      },
+      {
+        type: "scenario",
+        title: "A family member receives an urgent money request",
+        setting: "A family WhatsApp group includes relatives who regularly help one another with school fees and emergencies.",
+        situation: "A message appears from a familiar relative's account asking for ₦65,000 immediately. It says the relative has changed phones, cannot take calls and needs the money sent to a new account. The message asks everyone not to delay by making a phone call.",
+        evidence: [
+          "The request involves an immediate transfer and a new beneficiary account.",
+          "The account is familiar, but the request asks people not to use a normal confirmation route.",
+          "The relative's identity and the reason for the changed payment details have not been confirmed independently.",
+          "The family has another previously verified phone number for the relative."
+        ],
+        decision: "What should the family do before sending money?",
+        consequence: "A compromised account or impersonator could use the family's trust and urgency to redirect money to a fraudster.",
+        response: "Do not transfer funds based on the message. Contact the relative using the previously verified number or another trusted family contact, confirm the request and beneficiary details, and only then decide whether to help. Agree that urgent requests for new payment details always require a callback."
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "Never trade security for speed",
+        body: "Urgency does not reduce the need for verification. If someone insists that you must skip a normal safety check, treat that pressure as a reason to pause rather than a reason to comply."
+      },
+      {
+        type: "professional-insight",
+        title: "Turn individual habits into operational controls",
+        body: "In professional environments, reliable verification is built into workflows through checklists, approval thresholds, callback procedures, access reviews, logging and incident reporting. These controls reduce dependence on memory and make secure behaviour repeatable across a team."
+      },
+      {
+        type: "practical-action",
+        title: "Create your personal verification routine",
+        items: [
+          "Choose three high-risk actions you perform regularly, such as making transfers, signing in or sharing documents.",
+          "For each action, write down the trusted source or route you will use to confirm it.",
+          "Set one rule for unusual requests, such as a callback to a previously verified number before paying a new beneficiary.",
+          "Identify where you will securely retain important transaction or incident references.",
+          "Share one practical verification rule with a family member, colleague or team."
+        ]
+      },
+      {
+        type: "callout",
+        tone: "takeaway",
+        title: "Make verification your normal response",
+        body: "Pause when the stakes are high, identify the claim, check through a trusted route and act only when the evidence is sufficient. A repeatable habit protects you more reliably than a moment of suspicion."
+      }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A01-M01-L06-Q01",
+        prompt: "Which action should receive the strongest verification before you proceed?",
+        options: [
+          "Reading a public article",
+          "Sending money to a new beneficiary account",
+          "Viewing a familiar contact's profile photo",
+          "Opening a previously saved offline note"
+        ],
+        correctOption: 1,
+        explanation: "A transfer to a new beneficiary can cause direct financial loss. Confirm the recipient and payment details through an independent trusted route before sending money."
+      },
+      {
+        id: "CT-A01-M01-L06-Q02",
+        prompt: "What is the best response when someone pressures you to skip a normal security check?",
+        options: [
+          "Comply because the request is urgent",
+          "Treat the pressure as a reason to pause and verify",
+          "Share your OTP to prove your identity",
+          "Use the link they provide to save time"
+        ],
+        correctOption: 1,
+        explanation: "Pressure to bypass a normal safeguard is a warning sign. Urgency does not replace verification."
+      },
+      {
+        id: "CT-A01-M01-L06-Q03",
+        prompt: "Which information is appropriate to retain as evidence of an important payment?",
+        options: [
+          "Your full banking password",
+          "An OTP used to approve the payment",
+          "The transaction reference, date and official confirmation",
+          "Your wallet recovery phrase"
+        ],
+        correctOption: 2,
+        explanation: "Transaction references, dates and official confirmations can support later review without exposing authentication secrets."
+      },
+      {
+        id: "CT-A01-M01-L06-Q04",
+        prompt: "How can a family make verification more consistent during urgent money requests?",
+        options: [
+          "Agree to send money first and ask questions later",
+          "Use only the account name shown in a message",
+          "Agree in advance to confirm unusual requests and new beneficiary details using a previously verified contact route",
+          "Avoid discussing security rules because they slow people down"
+        ],
+        correctOption: 2,
+        explanation: "A shared callback rule makes verification predictable and reduces the chance that an impersonator or compromised account can exploit urgency."
+      }
+    ]
   }
 };
