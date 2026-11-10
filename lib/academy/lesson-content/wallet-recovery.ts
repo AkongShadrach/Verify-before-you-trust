@@ -857,144 +857,213 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M24-L05": {
-    "lessonId": "CT-A07-M24-L05",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Fake wallet support scams exploit the fact that people often seek help when a wallet appears stuck, a transaction is delayed or an asset is missing. Attackers imitate official teams and offer urgent assistance. Their objective may be to obtain a recovery phrase, private key, login code, remote access or an unauthorised transaction approval."
-      },
-      {
-        "type": "heading",
-        "text": "Recognise fake support channels"
-      },
-      {
-        "type": "bullet-list",
-        "title": "Common impersonation patterns",
-        "items": [
-          "An account sends you a private message immediately after you post a wallet problem publicly.",
-          "A support profile uses a copied logo, similar username or fake verification badge.",
-          "A caller claims to be a developer, validator, moderator or wallet security officer.",
-          "A website advertises a recovery service and requests an upfront fee or recovery phrase.",
-          "A support agent asks you to install remote-access software or share your screen.",
-          "A helper sends a link to a form that requests wallet secrets or asks you to sign an unfamiliar transaction."
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "A genuine organisation may provide public documentation, ticketing or in-app support. Verify the channel through the organisation's official website or application reached independently. A social profile, group membership, badge or confident technical language does not independently prove authority."
-      },
-      {
-        "type": "scenario",
-        "title": "A fake administrator contacts a user",
-        "setting": "A wallet user in Port Harcourt asks a public community group why a token balance is not visible.",
-        "situation": "A new account with an administrator-style name sends a private message, claims the wallet needs validation and provides a link requesting the recovery phrase.",
-        "evidence": [
-          "The user did not initiate a private support request.",
-          "The account's identity has not been verified.",
-          "The link requests recovery material.",
-          "The proposed validation is not explained in official documentation."
-        ],
-        "decision": "Should the user follow the link because the account knows the user's wallet issue?",
-        "consequence": "The page may steal the recovery phrase and allow the attacker to take control of the wallet.",
-        "response": "Do not open the link or share secrets. Report and block the account, then use official support instructions reached independently. If the phrase was entered, treat the wallet as compromised."
-      },
-      {
-        "type": "heading",
-        "text": "Verify support safely"
-      },
-      {
-        "type": "steps",
-        "title": "A trusted support process",
-        "items": [
-          "Start from the wallet or project's official website, verified application or published documentation.",
-          "Navigate to the support route yourself instead of relying on an unsolicited direct message.",
-          "Check the exact domain and account identity; beware of lookalike usernames and copied profiles.",
-          "Describe the issue without including recovery phrases, private keys, passwords, PINs or one-time codes.",
-          "Do not install remote-access tools or share control of your device at a stranger's request.",
-          "Do not sign transactions you cannot understand or independently verify.",
-          "Keep a record of the support ticket and report impersonation through the genuine organisation's reporting route."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Understand legitimate troubleshooting boundaries"
-      },
-      {
-        "type": "paragraph",
-        "text": "Support may ask for non-secret diagnostic details such as the wallet application version, public transaction hash, public address or a redacted error message. Even public information can reveal activity, so share only what is necessary. Never provide private keys or recovery phrases. Be cautious with screenshots: inspect them for personal details, QR codes, account identifiers and secret recovery material before sharing."
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "No support agent should need your recovery phrase or private key",
-        "body": "Do not disclose wallet secrets, OTPs or PINs to anyone claiming to be support. Do not approve unfamiliar transactions to prove ownership."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Support impersonation is a social-engineering incident",
-        "body": "Preserve the account handle, message, URL, timestamp and any transaction request. Report through the genuine platform and community moderation route. Do not engage the suspected actor to investigate or threaten them."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "You choose the support channel",
-        "body": "Reach support independently, share only necessary non-secret diagnostics and reject requests for wallet secrets or remote control."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M24-L05-Q01",
-        "prompt": "A new account privately messages you after you post a wallet problem and asks for your phrase. What is this likely to be?",
-        "options": [
-          "A required wallet procedure",
-          "A fake support or impersonation attempt",
-          "A blockchain confirmation",
-          "A normal public address check"
-        ],
-        "correctOption": 1,
-        "explanation": "Unsolicited private support that requests recovery material is a strong scam indicator."
-      },
-      {
-        "id": "CT-A07-M24-L05-Q02",
-        "prompt": "How should you reach genuine wallet support?",
-        "options": [
-          "Use the link sent by an unknown direct message",
-          "Navigate from the official website or application reached independently",
-          "Search for a random support number",
-          "Ask the stranger to verify themselves"
-        ],
-        "correctOption": 1,
-        "explanation": "Independently reach the official support route rather than trusting unsolicited contacts."
-      },
-      {
-        "id": "CT-A07-M24-L05-Q03",
-        "prompt": "Which diagnostic detail may be shareable when necessary, unlike a private key?",
-        "options": [
-          "Recovery phrase",
-          "Private key",
-          "Public transaction hash",
-          "Wallet password"
-        ],
-        "correctOption": 2,
-        "explanation": "A public transaction hash can be useful for troubleshooting, though share only what is necessary."
-      },
-      {
-        "id": "CT-A07-M24-L05-Q04",
-        "prompt": "A support agent asks you to approve an unfamiliar transaction to verify ownership. What should you do?",
-        "options": [
-          "Approve it immediately",
-          "Refuse and independently verify the request",
-          "Share your OTP instead",
-          "Install remote access software"
-        ],
-        "correctOption": 1,
-        "explanation": "Do not sign transactions you cannot understand and verify."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M24-L05",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Fake wallet-support scams exploit the fact that people often seek help when a wallet appears stuck, a transaction is delayed, a balance is missing or a recovery process is confusing. Attackers imitate official teams and offer urgent assistance. Their objective may be to obtain a recovery phrase, private key, login code, remote access or an unauthorised transaction approval. A professional-looking profile is not proof of authority."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise fake support channels"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Common impersonation patterns",
+      "items": [
+        "An account sends a private message immediately after you post a wallet problem publicly.",
+        "A support profile uses a copied logo, similar username, fake verification badge or recently created account.",
+        "A caller claims to be a developer, validator, moderator, exchange employee or wallet security officer.",
+        "A website advertises a recovery service and requests an upfront fee, recovery phrase or private key.",
+        "A supposed helper asks you to install remote-access software, share your screen or hand over device control.",
+        "A support agent sends a form requesting wallet secrets or asks you to sign an unfamiliar transaction.",
+        "A person claims to have detected funds in your wallet and promises to unlock, reverse or retrieve them if you act quickly."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A genuine organisation may provide public documentation, ticketing, status updates or in-app support. Verify the channel through the organisation's official website or application reached independently. A social profile, group membership, badge, follower count or confident technical language does not independently prove authority. Scammers can copy public branding and use information from a user's posts to make a message sound personalised."
+    },
+    {
+      "type": "heading",
+      "text": "Understand why wallet users are targeted"
+    },
+    {
+      "type": "paragraph",
+      "text": "A delayed transfer, missing token, failed connection or unfamiliar network can make a user anxious. Scammers watch public communities for these moments and approach people with claims that they can validate a wallet, synchronise a balance or reverse a transaction. They may ask for a phrase first, or begin with harmless-looking questions before escalating to requests for secrets, payments or transaction approvals."
+    },
+    {
+      "type": "scenario",
+      "title": "A fake administrator contacts a user",
+      "setting": "A wallet user in Port Harcourt asks a public community group why a token balance is not visible.",
+      "situation": "A new account with an administrator-style name sends a private message, claims the wallet needs validation and provides a link requesting the recovery phrase. The account refers to the user's public post to appear knowledgeable.",
+      "evidence": [
+        "The user did not initiate a private support request.",
+        "The account's identity and authority have not been verified independently.",
+        "The link requests recovery material that should remain secret.",
+        "The proposed validation process is not explained in official documentation.",
+        "The account uses knowledge of a public complaint to create a false impression of trust."
+      ],
+      "decision": "Should the user follow the link because the account knows the user's wallet issue?",
+      "consequence": "The page may steal the recovery phrase and allow the attacker to restore and control the wallet on another device.",
+      "response": "Do not open the link or share secrets. Reach the wallet's official support route independently, report and block the impersonating account, and preserve the message and URL as evidence. If the phrase was entered, treat the wallet as compromised and follow a safe response plan."
+    },
+    {
+      "type": "heading",
+      "text": "Verify support safely"
+    },
+    {
+      "type": "steps",
+      "title": "A trusted support process",
+      "items": [
+        "Start from the wallet or project's official website, verified application or published documentation that you reach independently.",
+        "Navigate to the support route yourself instead of relying on an unsolicited direct message, advertisement or search result.",
+        "Check the exact domain and account identity; beware of lookalike usernames, copied profiles and misleading subdomains.",
+        "Describe the issue without including recovery phrases, private keys, passwords, PINs or one-time codes.",
+        "Share only the minimum non-secret diagnostic information needed to explain the issue.",
+        "Do not install remote-access tools or share control of your device at a stranger's request.",
+        "Do not sign transactions or approve token permissions you cannot understand and independently verify.",
+        "Keep a record of the support ticket and report impersonation through the genuine organisation's reporting route."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand legitimate troubleshooting boundaries"
+    },
+    {
+      "type": "paragraph",
+      "text": "Support may ask for non-secret diagnostic details such as the wallet application version, device type, public transaction hash, public receiving address or a redacted error message. A public address and transaction hash can reveal activity and balances, so share them only when necessary and with a verified support channel. Never provide private keys or recovery phrases. A legitimate troubleshooting process should not require an agent to take custody of your wallet secrets."
+    },
+    {
+      "type": "paragraph",
+      "text": "Screenshots can help explain an error, but inspect them before sharing. Remove or obscure recovery words, QR codes that encode sensitive information, personal details, account identifiers, email addresses and unrelated notifications. Do not share a full screen recording if it might reveal wallet recovery settings, one-time codes or other private information."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise dangerous requests beyond the recovery phrase"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Stop if a supposed helper asks you to",
+      "items": [
+        "Provide a one-time password, authenticator code, wallet PIN or account password.",
+        "Approve a transaction whose purpose, destination or permissions you do not understand.",
+        "Connect your wallet to an unfamiliar website to prove ownership or unlock a balance.",
+        "Install an APK, browser extension or remote-access tool from a message.",
+        "Transfer assets to a temporary, validation, escrow or safe address controlled by the helper.",
+        "Pay an unexpected recovery fee to release funds that the helper claims to have located.",
+        "Keep the conversation secret or avoid contacting the organisation through its published official channel."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "No support agent should need your recovery phrase or private key",
+      "body": "Do not disclose wallet secrets, OTPs or PINs to anyone claiming to be support. Do not approve unfamiliar transactions, connect to unknown sites or transfer funds to an address supplied by an unsolicited helper."
+    },
+    {
+      "type": "heading",
+      "text": "Respond to a suspected support impersonation"
+    },
+    {
+      "type": "steps",
+      "title": "If you have not shared secrets",
+      "items": [
+        "Stop the conversation and do not click further links or download files.",
+        "Reach the wallet provider or project through an independently verified support route.",
+        "Report the account, message, website or application to the genuine platform and community administrators.",
+        "Preserve the account handle, message, URL and timestamp without copying any wallet secrets into the evidence.",
+        "Review whether you shared public information that could reveal more about your holdings or activity.",
+        "Warn relevant community members through a trusted channel without presenting the malicious link as safe."
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "If you shared a phrase, code or approved an action",
+      "items": [
+        "Treat a disclosed recovery phrase or private key as compromised; do not reuse it or send it to another helper.",
+        "If assets remain under your control, use a trusted device and official wallet guidance to secure them in a newly generated wallet where appropriate.",
+        "If you disclosed an account password or one-time code, secure the associated account through its official recovery process and review active sessions.",
+        "If you approved a suspicious token permission or transaction, inspect the wallet's activity and use trusted documentation to understand whether the permission can be revoked.",
+        "Preserve transaction IDs, destination addresses, messages and timestamps. Do not publish the recovery phrase or private keys.",
+        "Contact relevant exchanges or platforms through verified channels promptly if assets have moved; provide evidence and avoid paying anyone who promises guaranteed recovery."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A transaction approval can have effects beyond the screen that displayed it. Some approvals grant a smart contract permission to move tokens, while a signed transfer may be difficult or impossible to reverse. If you are unsure what you approved, stop further activity and seek help through independently verified channels. Never let the same suspected helper guide the investigation."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Support impersonation is a social-engineering incident",
+      "body": "Preserve the account handle, message, URL, timestamp, application source and any transaction request. Distinguish public diagnostic data from secrets that grant access or signing authority. Report through the genuine platform and community moderation route. Do not engage the suspected actor to investigate, threaten them or reveal further information."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "You choose the support channel",
+      "body": "Reach support independently, share only necessary non-secret diagnostics and reject requests for wallet secrets, remote control, unexplained payments or unfamiliar transaction approvals."
+    },
+    {
+      "type": "practical-action",
+      "title": "Create a safe wallet-support routine",
+      "text": "Identify the official support route for your wallet using a source you reach independently. Write down the non-secret details you could safely prepare for a support request, such as the app version, device type and—only when necessary—a public transaction hash. Record the secrets you must never disclose. Do not contact an unverified support account or share real wallet credentials during this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M24-L05-Q01",
+      "prompt": "A new account privately messages you after you post a wallet problem and asks for your recovery phrase. What is this most likely to be?",
+      "options": [
+        "A required wallet verification procedure",
+        "A fake support or impersonation attempt",
+        "A normal blockchain confirmation",
+        "A routine public-address lookup"
+      ],
+      "correctOption": 1,
+      "explanation": "Unsolicited private support that requests recovery material is a strong impersonation and social-engineering warning sign."
+    },
+    {
+      "id": "CT-A07-M24-L05-Q02",
+      "prompt": "How should you reach genuine wallet support?",
+      "options": [
+        "Use the link sent by an unknown direct message",
+        "Navigate from the official website or application reached independently",
+        "Call a random support number found in a group chat",
+        "Ask the stranger who contacted you to verify their identity"
+      ],
+      "correctOption": 1,
+      "explanation": "Independently reach the organisation's official support route instead of trusting an unsolicited contact or link."
+    },
+    {
+      "id": "CT-A07-M24-L05-Q03",
+      "prompt": "Which diagnostic detail may be shareable with verified support when necessary, unlike a private key?",
+      "options": [
+        "The wallet recovery phrase",
+        "The private signing key",
+        "A public transaction hash",
+        "The wallet account password"
+      ],
+      "correctOption": 2,
+      "explanation": "A transaction hash is public blockchain information that can help locate a transaction. It may still reveal activity, so share it only when necessary and with a verified channel."
+    },
+    {
+      "id": "CT-A07-M24-L05-Q04",
+      "prompt": "A support agent asks you to approve an unfamiliar transaction to verify wallet ownership. What should you do?",
+      "options": [
+        "Approve it immediately to complete verification",
+        "Refuse and independently verify the request before taking any action",
+        "Share your one-time code instead",
+        "Install remote-access software so the agent can approve it"
+      ],
+      "correctOption": 1,
+      "explanation": "A transaction signature can authorise transfers or permissions. Do not approve an action you cannot understand and independently verify."
+    }
+  ]
+},
   "CT-A07-M24-L06": {
     "lessonId": "CT-A07-M24-L06",
     "version": "1.0",
