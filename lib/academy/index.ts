@@ -7,6 +7,7 @@ export { NETWORK_LESSON_CONTENT } from "./lesson-content/network";
 export { BROWSING_LESSON_CONTENT } from "./lesson-content/browsing";
 export { WALLET_RECOVERY_LESSON_CONTENT } from "./lesson-content/wallet-recovery";
 export { TRANSACTION_LESSON_CONTENT } from "./lesson-content/transactions";
+export { NETWORKS_RPC_LESSON_CONTENT } from "./lesson-content/networks-rpc";
 import { ACADEMY_LESSON_CONTENT } from "./lesson-content/devices";
 import { SIM_LESSON_CONTENT } from "./lesson-content/sim";
 import { LOST_DEVICE_LESSON_CONTENT } from "./lesson-content/lost-devices";
@@ -14,7 +15,8 @@ import { NETWORK_LESSON_CONTENT } from "./lesson-content/network";
 import { BROWSING_LESSON_CONTENT } from "./lesson-content/browsing";
 import { WALLET_RECOVERY_LESSON_CONTENT } from "./lesson-content/wallet-recovery";
 import { TRANSACTION_LESSON_CONTENT } from "./lesson-content/transactions";
+import { NETWORKS_RPC_LESSON_CONTENT } from "./lesson-content/networks-rpc";
 
 export function getAcademyLessonContent(lessonId: string) {
-  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId] ?? NETWORK_LESSON_CONTENT[lessonId] ?? BROWSING_LESSON_CONTENT[lessonId] ?? WALLET_RECOVERY_LESSON_CONTENT[lessonId] ?? TRANSACTION_LESSON_CONTENT[lessonId];
+  return ACADEMY_LESSON_CONTENT[lessonId] ?? SIM_LESSON_CONTENT[lessonId] ?? LOST_DEVICE_LESSON_CONTENT[lessonId] ?? NETWORK_LESSON_CONTENT[lessonId] ?? BROWSING_LESSON_CONTENT[lessonId] ?? WALLET_RECOVERY_LESSON_CONTENT[lessonId] ?? TRANSACTION_LESSON_CONTENT[lessonId] ?? NETWORKS_RPC_LESSON_CONTENT[lessonId];
 }

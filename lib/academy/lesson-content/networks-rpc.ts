@@ -1,0 +1,869 @@
+import type { AcademyLessonContentRecord } from "./lesson-content";
+
+export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A07-M26-L01": {
+    "lessonId": "CT-A07-M26-L01",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A blockchain network is a distributed system of computers that maintain and validate a shared record according to agreed protocol rules. Wallets, explorers, exchanges and decentralised applications connect to particular networks. Knowing which network you are using helps prevent wrong-network transfers, misleading balances and unsafe configuration changes."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the main network components"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blockchain network includes nodes that communicate, validate data and maintain the chain according to its consensus and protocol rules. Depending on the network, nodes may store the full chain, execute transactions, produce blocks or provide data to applications. A wallet usually connects through a node or a service that exposes network data and transaction submission methods."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Key network concepts",
+        "items": [
+          "Blockchain: a ledger or state system maintained by a network of participants under protocol rules.",
+          "Node: software that participates in the network by validating, storing, relaying or serving blockchain data.",
+          "Consensus: the protocol process used to agree on valid blocks or state transitions.",
+          "Native asset: the network's built-in asset, often used for transaction fees or other protocol functions.",
+          "Token: an asset represented through the network's token or smart-contract system.",
+          "Chain ID or network identifier: a value used by many networks and tools to distinguish a chain or network context.",
+          "Explorer: a service that presents blockchain data for inspection."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A wallet can connect to more than one network"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some wallet applications support several blockchains or compatible networks. The same application may display different accounts, balances and assets depending on the selected network. An address that looks similar across compatible networks does not mean the assets or transaction histories are interchangeable. Confirm the chain and asset context before acting."
+      },
+      {
+        "type": "scenario",
+        "title": "A token balance appears missing",
+        "setting": "A user in Lagos opens a wallet after receiving a token transfer.",
+        "situation": "The wallet shows no token balance on the selected network. A friend says the transfer failed and suggests entering the recovery phrase into a balance-checking website.",
+        "evidence": [
+          "The sender may have used a different network.",
+          "The wallet may not currently display the relevant network or token.",
+          "The transaction hash and destination address can help establish what happened.",
+          "An unknown website asking for a recovery phrase is unsafe."
+        ],
+        "decision": "Should the user enter the phrase into the website to reveal the balance?",
+        "consequence": "The user may expose wallet control material while the actual issue is simply a network or token display mismatch.",
+        "response": "Do not disclose the phrase. Check the transaction hash on the correct network using a trusted explorer, then consult the wallet's official instructions for supported networks and token display."
+      },
+      {
+        "type": "heading",
+        "text": "Understand network-specific behaviour"
+      },
+      {
+        "type": "paragraph",
+        "text": "Networks differ in address formats, transaction fees, block production, confirmation and finality, smart-contract compatibility and available tools. A token on one network is not automatically the same asset on another network, even if the name and ticker look alike. Bridges and wrapped assets introduce additional trust and technical assumptions."
+      },
+      {
+        "type": "steps",
+        "title": "Identify the network before acting",
+        "items": [
+          "Read the network name and identifier shown by the wallet or service.",
+          "Confirm that the recipient or platform supports that exact network and asset.",
+          "Use the network's official documentation to verify identifiers and configuration details.",
+          "Check the transaction or address on an explorer designed for that network.",
+          "Understand which asset is required to pay network fees.",
+          "Do not add an unfamiliar network or token using details supplied only by an unsolicited message."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Network selection changes where a transaction is processed",
+        "body": "Sending on the wrong network can result in funds not appearing in the expected wallet or service. Recovery depends on the network, destination and receiving provider; it is not guaranteed."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Network identity is part of transaction context",
+        "body": "Analysts correlate chain identifiers, node endpoints, block data, transaction hashes and asset contracts. An address alone is not enough to identify the network context of every transfer."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Know which blockchain you are using",
+        "body": "Verify the network, asset and recipient support before connecting a wallet, adding a token or sending funds."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M26-L01-Q01",
+        "prompt": "What is a blockchain network?",
+        "options": [
+          "A distributed system that maintains and validates shared ledger state under protocol rules",
+          "A single wallet screenshot",
+          "A private messaging group",
+          "A phone contact list"
+        ],
+        "correctOption": 0,
+        "explanation": "Blockchain networks use participating nodes and protocol rules to maintain shared state."
+      },
+      {
+        "id": "CT-A07-M26-L01-Q02",
+        "prompt": "Why can a token balance appear missing from a wallet?",
+        "options": [
+          "The wallet may be displaying a different network or may not show the token",
+          "All tokens disappear when a phone restarts",
+          "The recovery phrase expires daily",
+          "A blockchain has no transaction history"
+        ],
+        "correctOption": 0,
+        "explanation": "The asset may exist on another network or require the wallet to display the relevant token."
+      },
+      {
+        "id": "CT-A07-M26-L01-Q03",
+        "prompt": "Does the same-looking address mean two networks share the same asset balance?",
+        "options": [
+          "Yes, always",
+          "No; balances and transactions depend on the network context",
+          "Yes, all chains share one ledger",
+          "Only when the ticker is the same"
+        ],
+        "correctOption": 1,
+        "explanation": "Compatible address formats do not make separate blockchain ledgers interchangeable."
+      },
+      {
+        "id": "CT-A07-M26-L01-Q04",
+        "prompt": "What should you verify before sending an asset?",
+        "options": [
+          "The network, asset and recipient's support for that network",
+          "Only the token logo",
+          "Only the recipient's nickname",
+          "The phone's screen resolution"
+        ],
+        "correctOption": 0,
+        "explanation": "The intended network and asset must match the receiving destination."
+      }
+    ]
+  },
+  "CT-A07-M26-L02": {
+    "lessonId": "CT-A07-M26-L02",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Mainnet and testnet are different network environments. Mainnet is the live network where transactions use real network assets and may have real financial consequences. A testnet is designed for development, experimentation and testing, usually with test assets that have no intended market value."
+      },
+      {
+        "type": "heading",
+        "text": "Understand mainnet"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mainnet is the production blockchain environment. Transactions are processed under the live network's rules, and fees or asset transfers can have real consequences. Before signing a mainnet transaction, verify the chain, destination, asset, amount and requested action."
+      },
+      {
+        "type": "heading",
+        "text": "Understand testnet"
+      },
+      {
+        "type": "paragraph",
+        "text": "Testnets provide an environment for developers and users to test wallet connections, smart contracts and application behaviour without using mainnet assets. Testnet tokens are generally distributed for testing and should not be treated as real money. Testnets may be reset, become unavailable or change configuration, so do not assume testnet state or tokens will persist."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Mainnet and testnet compared",
+        "items": [
+          "Purpose: mainnet supports live network activity; testnet supports testing and development.",
+          "Assets: mainnet assets may have real value; testnet tokens are generally for testing and have no intended market value.",
+          "Risk: mainnet mistakes can cause financial loss; testnet mistakes are usually lower financial risk but can still expose credentials or personal information.",
+          "Data: testnet history and balances may be reset or differ from mainnet.",
+          "Configuration: each environment may have a distinct network name, identifier, RPC endpoint and explorer."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A developer tests a payment feature",
+        "setting": "A developer in Abuja is testing a wallet payment flow for a new application.",
+        "situation": "The wallet is connected to a testnet, but the developer assumes a test token balance proves the live payment system is ready for customer funds.",
+        "evidence": [
+          "The selected network is a test environment.",
+          "Testnet tokens do not represent a live customer payment.",
+          "Mainnet configuration and security controls have not been independently tested.",
+          "A successful test transaction does not guarantee production readiness."
+        ],
+        "decision": "Should the developer launch the payment feature because the testnet transaction succeeded?",
+        "consequence": "The production application may have wrong network settings, untested fee handling or unsafe transaction assumptions.",
+        "response": "Treat testnet success as one testing result only. Review production configuration, security controls, network identifiers, recipient handling and monitoring before a controlled mainnet release."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid environment confusion"
+      },
+      {
+        "type": "steps",
+        "title": "Check the environment before every test or transfer",
+        "items": [
+          "Read the selected network name in the wallet or application.",
+          "Confirm the network identifier and official endpoint from trusted documentation.",
+          "Check that the explorer belongs to the same environment.",
+          "Never assume testnet assets can be converted into mainnet value.",
+          "Use separate test and production configurations where practical.",
+          "Keep real recovery phrases and production secrets out of test forms and demonstration environments.",
+          "Before mainnet activity, review the transaction details as a real financial action."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Testnet success is not proof of mainnet safety",
+        "body": "A feature can work on testnet and still fail or behave differently on mainnet. Review production configuration and risk controls separately."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Environment separation is a security control",
+        "body": "Development teams should separate test and production endpoints, credentials, signing authority, monitoring and deployment approvals. Test assets and test accounts should not be mixed with production funds or secrets."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Know whether you are testing or transacting live",
+        "body": "Confirm the environment, network and asset before connecting, signing or sending."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M26-L02-Q01",
+        "prompt": "What is the main purpose of a testnet?",
+        "options": [
+          "To test applications and transactions in a development environment",
+          "To guarantee investment returns",
+          "To replace all mainnet activity",
+          "To store a user's recovery phrase"
+        ],
+        "correctOption": 0,
+        "explanation": "Testnets are intended for testing and development."
+      },
+      {
+        "id": "CT-A07-M26-L02-Q02",
+        "prompt": "What should you assume about testnet tokens?",
+        "options": [
+          "They always have the same value as mainnet assets",
+          "They are generally for testing and have no intended market value",
+          "They can always be withdrawn to a bank",
+          "They are proof of a successful mainnet payment"
+        ],
+        "correctOption": 1,
+        "explanation": "Testnet tokens are not intended to represent real-value mainnet assets."
+      },
+      {
+        "id": "CT-A07-M26-L02-Q03",
+        "prompt": "A testnet payment succeeds. Does that prove the mainnet payment feature is ready?",
+        "options": [
+          "Yes, no further checks are needed",
+          "No, production configuration and security controls need separate testing",
+          "Yes, because all networks are identical",
+          "Only if a screenshot is available"
+        ],
+        "correctOption": 1,
+        "explanation": "Testnet success does not guarantee production readiness."
+      },
+      {
+        "id": "CT-A07-M26-L02-Q04",
+        "prompt": "Which is a sound development practice?",
+        "options": [
+          "Use the same production secrets in public test forms",
+          "Separate test and production endpoints, credentials and signing authority",
+          "Use random RPC URLs from chat groups",
+          "Ignore the network identifier"
+        ],
+        "correctOption": 1,
+        "explanation": "Environment separation reduces accidental exposure and configuration mistakes."
+      }
+    ]
+  },
+  "CT-A07-M26-L03": {
+    "lessonId": "CT-A07-M26-L03",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "RPC means Remote Procedure Call. In blockchain applications, an RPC interface allows a wallet or application to request information from a node or compatible service and, where supported, submit signed transactions to a network. RPC endpoints are important infrastructure, so the source and configuration should be verified."
+      },
+      {
+        "type": "heading",
+        "text": "Understand RPC in practical terms"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet may use RPC methods to request the current block number, retrieve account information, estimate fees, query contract data or broadcast a signed transaction. The endpoint acts as a communication route to a network node or service. It does not itself create the user's private key or replace the wallet's signing process."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What an RPC endpoint may provide",
+        "items": [
+          "Network information such as chain ID or current block height.",
+          "Account balances and transaction-related data.",
+          "Smart-contract call results and event information, depending on the service.",
+          "Fee estimates and gas-related information on supported networks.",
+          "Broadcasting of already signed transactions.",
+          "Access to node or provider-specific features, rate limits and availability."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand what an RPC provider can observe"
+      },
+      {
+        "type": "paragraph",
+        "text": "An RPC provider may observe requests, IP addresses, queried addresses, timing and other metadata depending on its service and logging practices. A provider can return incomplete, delayed or manipulated data if it is malicious or compromised. Wallet signatures and independent verification remain important. Never assume that an endpoint is trustworthy simply because it responds successfully."
+      },
+      {
+        "type": "scenario",
+        "title": "A stranger recommends a faster RPC",
+        "setting": "A crypto user in Port Harcourt complains that wallet balances load slowly.",
+        "situation": "A stranger in a chat group sends a custom RPC URL and says it will unlock faster transfers and higher rewards.",
+        "evidence": [
+          "The endpoint source is an unsolicited contact.",
+          "The provider and privacy policy are unknown.",
+          "The claimed reward is unrelated to ordinary RPC operation.",
+          "Changing endpoints may affect the data and network connection the wallet uses."
+        ],
+        "decision": "Should the user add the endpoint to improve wallet performance?",
+        "consequence": "The user may rely on an untrusted provider that can mislead the wallet's data requests or collect connection metadata.",
+        "response": "Do not add it based on the message. Check the network's official documentation or a reputable provider's published endpoint details. Verify the chain ID and understand the provider's terms and trust assumptions."
+      },
+      {
+        "type": "heading",
+        "text": "RPC is not the same as a wallet key"
+      },
+      {
+        "type": "paragraph",
+        "text": "An RPC URL is an endpoint address, not a recovery phrase or private key. However, some providers issue API keys or access tokens that should be protected. A compromised endpoint can still create risk by returning misleading information, censoring requests, exposing metadata or disrupting access. Signing should remain within a trusted wallet or signing device."
+      },
+      {
+        "type": "steps",
+        "title": "Evaluate an RPC endpoint",
+        "items": [
+          "Obtain the endpoint from the network's official documentation or a provider you have independently evaluated.",
+          "Confirm the expected network name and chain identifier.",
+          "Check whether the endpoint requires an API key and protect that key from public repositories and client-side exposure where appropriate.",
+          "Review provider ownership, privacy, logging, availability and rate-limit terms.",
+          "Avoid endpoints supplied through unsolicited messages, ads or unknown wallet support accounts.",
+          "Use a trusted explorer or another independent source to cross-check important transaction details.",
+          "Remove endpoints you no longer use and investigate unexpected network changes."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "An RPC response is not independent proof of truth",
+        "body": "A malicious or faulty provider may return misleading or incomplete data. Cross-check important information using trusted independent sources and never disclose wallet recovery material to an RPC provider."
+      },
+      {
+        "type": "professional-insight",
+        "title": "RPC trust is an infrastructure dependency",
+        "body": "Applications should consider provider availability, privacy, rate limits, chain identity, data integrity and fallback behaviour. High-assurance systems may compare independent providers or operate their own nodes, depending on requirements and resources."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the endpoint before trusting its responses",
+        "body": "Use documented providers, confirm network identity, protect API credentials and cross-check important data."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M26-L03-Q01",
+        "prompt": "What does RPC stand for?",
+        "options": [
+          "Remote Procedure Call",
+          "Recovery Phrase Code",
+          "Random Payment Confirmation",
+          "Registered Private Chain"
+        ],
+        "correctOption": 0,
+        "explanation": "RPC means Remote Procedure Call."
+      },
+      {
+        "id": "CT-A07-M26-L03-Q02",
+        "prompt": "What does a blockchain RPC endpoint commonly allow an application to do?",
+        "options": [
+          "Request network data and submit signed transactions",
+          "Recover a private key from a wallet",
+          "Guarantee that a token has value",
+          "Reverse confirmed transactions"
+        ],
+        "correctOption": 0,
+        "explanation": "RPC interfaces expose node or provider methods for data queries and transaction broadcast."
+      },
+      {
+        "id": "CT-A07-M26-L03-Q03",
+        "prompt": "Why should you evaluate an RPC provider?",
+        "options": [
+          "It may observe request metadata and return incomplete or misleading data",
+          "It always controls the wallet's private key",
+          "It guarantees investment profit",
+          "It replaces network consensus"
+        ],
+        "correctOption": 0,
+        "explanation": "RPC providers are infrastructure dependencies with privacy, availability and data-integrity implications."
+      },
+      {
+        "id": "CT-A07-M26-L03-Q04",
+        "prompt": "Where should you obtain an RPC endpoint?",
+        "options": [
+          "From an unsolicited chat message",
+          "From official network documentation or an independently evaluated provider",
+          "From a random pop-up",
+          "From a fake wallet support account"
+        ],
+        "correctOption": 1,
+        "explanation": "Use trusted, documented sources and verify the network identity."
+      }
+    ]
+  },
+  "CT-A07-M26-L04": {
+    "lessonId": "CT-A07-M26-L04",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A wallet communicates with blockchain networks through a connection layer, often an RPC endpoint or a provider-managed service. The wallet uses this connection to read network information and broadcast signed transactions. Understanding the flow helps you recognise suspicious network changes and distinguish data access from transaction authorisation."
+      },
+      {
+        "type": "heading",
+        "text": "Follow a typical wallet connection"
+      },
+      {
+        "type": "steps",
+        "title": "A simplified transaction flow",
+        "items": [
+          "The user selects a blockchain network in the wallet.",
+          "The wallet connects to a configured node or RPC service for that network.",
+          "The wallet requests information such as chain ID, account balance, fee estimates or contract data.",
+          "The user reviews a proposed transaction in the wallet interface.",
+          "The wallet signs the transaction using the relevant key, ideally within a protected signing environment.",
+          "The signed transaction is sent to the network through an RPC provider or other broadcast route.",
+          "Network nodes validate and process the transaction according to protocol rules.",
+          "The wallet or explorer retrieves status information and displays the result."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Separate reading, signing and broadcasting"
+      },
+      {
+        "type": "paragraph",
+        "text": "Reading blockchain data does not normally require the wallet to reveal its private key to the RPC endpoint. Signing is a separate cryptographic operation performed by the wallet or signing device. Broadcasting sends the signed transaction to the network. This separation is important: an RPC provider may relay a signed transaction without possessing the key that created the signature."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Understand the responsibilities",
+        "items": [
+          "Wallet: manages account interaction and presents transaction details for user approval.",
+          "Signer: uses private key material to authorise transaction data.",
+          "RPC provider or node: supplies network data and may relay signed transactions.",
+          "Blockchain network: validates and processes transactions under protocol rules.",
+          "Explorer: presents network data for independent inspection, subject to its own indexing and availability."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A wallet shows a different network",
+        "setting": "A user in Calabar opens a wallet after following a tutorial shared online.",
+        "situation": "The tutorial instructs the user to add a custom network and paste an RPC URL. The wallet now displays a chain name and balance that differ from the user's expected network.",
+        "evidence": [
+          "The custom endpoint came from a third-party tutorial.",
+          "The displayed chain ID has not been checked against official documentation.",
+          "The user has not verified the explorer or native asset for the selected network.",
+          "A wallet can display data supplied by its configured endpoint."
+        ],
+        "decision": "Should the user sign a transaction because the wallet displays a balance?",
+        "consequence": "The user may sign on an unintended network or rely on misleading network data.",
+        "response": "Do not sign. Compare the chain ID and network details with official documentation, remove the unknown configuration if it cannot be verified and independently inspect any relevant transaction."
+      },
+      {
+        "type": "heading",
+        "text": "Know the limits of the wallet display"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet interface is a useful guide, but it may depend on endpoint data, token metadata, price feeds and application indexing. A displayed token name or fiat value is not proof that an asset is genuine or liquid. Review the transaction request and verify important facts using independent sources."
+      },
+      {
+        "type": "steps",
+        "title": "Before approving a wallet action",
+        "items": [
+          "Confirm the selected network and chain ID.",
+          "Check that the RPC endpoint is the intended trusted provider.",
+          "Read the full transaction details shown by the wallet.",
+          "Understand whether the action is a transfer, contract interaction, token approval or signature request.",
+          "Do not sign opaque messages or transactions you cannot explain.",
+          "After broadcast, verify the transaction hash on a trusted explorer for the same network."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Connecting a wallet is not the same as authorising a transaction",
+        "body": "A connection may expose public account information to an application. A later signature or approval can authorise an action. Read each request separately and reject anything you do not understand."
+      },
+      {
+        "type": "professional-insight",
+        "title": "A compromised read path can still mislead decisions",
+        "body": "Even if the RPC provider cannot sign for the user, manipulated balance, fee or contract data may influence what the user approves. Applications should validate chain identity, handle provider failures and avoid presenting unverified data as authoritative."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Know who reads, who signs and who broadcasts",
+        "body": "Keep signing under trusted wallet control, verify network configuration and inspect the transaction before approval."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M26-L04-Q01",
+        "prompt": "Which component normally performs the private-key signing operation?",
+        "options": [
+          "The wallet or trusted signing device",
+          "A public blockchain explorer",
+          "A random RPC website",
+          "A token price feed"
+        ],
+        "correctOption": 0,
+        "explanation": "Signing should occur in the wallet or trusted signing environment, not by disclosing the key to an RPC provider."
+      },
+      {
+        "id": "CT-A07-M26-L04-Q02",
+        "prompt": "What does an RPC provider commonly do in a wallet flow?",
+        "options": [
+          "Provides network data and may relay signed transactions",
+          "Creates the user's recovery phrase",
+          "Guarantees token value",
+          "Reverses transactions"
+        ],
+        "correctOption": 0,
+        "explanation": "RPC services provide node access and may broadcast signed transaction data."
+      },
+      {
+        "id": "CT-A07-M26-L04-Q03",
+        "prompt": "Why should you check the chain ID after adding a custom network?",
+        "options": [
+          "To confirm the wallet is connected to the intended network",
+          "To reveal the private key",
+          "To increase the token price",
+          "To cancel every pending transaction"
+        ],
+        "correctOption": 0,
+        "explanation": "Chain ID helps distinguish network contexts and detect configuration mistakes."
+      },
+      {
+        "id": "CT-A07-M26-L04-Q04",
+        "prompt": "What should you do with an opaque transaction request?",
+        "options": [
+          "Sign it to see what happens",
+          "Reject it until you understand the action and destination",
+          "Share your recovery phrase",
+          "Approve it if the website has a logo"
+        ],
+        "correctOption": 1,
+        "explanation": "Do not authorise actions you cannot understand or verify."
+      }
+    ]
+  },
+  "CT-A07-M26-L05": {
+    "lessonId": "CT-A07-M26-L05",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A suspicious network configuration can redirect a wallet's requests to an untrusted endpoint or cause the wallet to interact with an unintended chain. The danger is not limited to losing a balance display: misleading network data can influence transaction decisions, expose request metadata or disrupt access."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise configuration warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Potential red flags",
+        "items": [
+          "An RPC URL sent by an unsolicited contact or promoted as a secret reward unlock.",
+          "A chain ID that does not match the network's official documentation.",
+          "A network name or native currency symbol designed to imitate a familiar chain.",
+          "An explorer URL that belongs to an unrelated domain.",
+          "An endpoint that requests recovery phrases, private keys, wallet passwords or OTPs.",
+          "A tutorial that tells you to ignore wallet warnings or approve unexplained transactions.",
+          "Unexpected changes to the wallet's network list or default network."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand malicious and faulty endpoints"
+      },
+      {
+        "type": "paragraph",
+        "text": "An endpoint may be malicious, compromised, misconfigured or simply unreliable. It could return stale or manipulated data, fail to broadcast transactions, censor requests or collect metadata. A custom RPC is not automatically malicious, but it should be added only when the source and configuration are verified."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake RPC unlock offer",
+        "setting": "A user in Uyo sees a social media post promising access to a new token reward after adding a custom RPC.",
+        "situation": "The post supplies a network name, chain ID, RPC URL and explorer link. The details are not published in the project's official documentation.",
+        "evidence": [
+          "The reward is used to pressure users to configure a new endpoint.",
+          "The network details are not independently confirmed.",
+          "The explorer domain differs from the project's known website.",
+          "The post asks users to connect a wallet and sign a claim transaction."
+        ],
+        "decision": "Should the user add the network and sign the claim to receive the reward?",
+        "consequence": "The endpoint or linked application may mislead the user or induce an unsafe signature.",
+        "response": "Do not proceed. Verify network details through official project documentation reached independently. Treat the reward link and transaction request as separate risks; do not sign until the destination and action are understood."
+      },
+      {
+        "type": "heading",
+        "text": "Validate configuration before using it"
+      },
+      {
+        "type": "steps",
+        "title": "Network configuration checks",
+        "items": [
+          "Find the network's official documentation through an independently verified project website.",
+          "Compare the network name, chain ID, native currency symbol, RPC URL and explorer URL with the published details.",
+          "Check that the endpoint uses an expected secure transport and that its domain is correctly spelled.",
+          "Review whether the endpoint is operated by the network, a known infrastructure provider or an unknown third party.",
+          "Understand any API key, privacy, logging and rate-limit requirements.",
+          "Use a trusted explorer or independent provider to cross-check chain identity and important data.",
+          "Remove unknown or obsolete configurations and review the wallet's selected default network.",
+          "Never enter recovery words or private keys into a network setup page."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Respond if a suspicious endpoint was added"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stop using the configuration until verified. Do not sign new transactions based on its responses. Reconnect using an official or independently trusted endpoint, then check recent wallet activity and transaction history through a trusted explorer. If you signed a suspicious transaction, inspect the action and review token approvals or connected applications through the wallet's trusted interfaces."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Network setup must never require your recovery phrase",
+        "body": "An RPC endpoint needs network configuration, not your wallet recovery words. Any setup page or helper requesting them is unsafe."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Validate the full configuration tuple",
+        "body": "A network profile is more than a name and URL. Review chain ID, endpoint, explorer, native asset assumptions, supported methods and provider trust. A mismatch across these fields can cause misleading results or unsafe interactions."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify configuration from authoritative sources",
+        "body": "Do not trust network settings supplied only through chats, advertisements or unsolicited support messages."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M26-L05-Q01",
+        "prompt": "Which is a warning sign in a custom network setup?",
+        "options": [
+          "A chain ID that conflicts with official documentation",
+          "A network profile published in official documentation",
+          "A verified endpoint from a trusted provider",
+          "A known explorer linked by the network"
+        ],
+        "correctOption": 0,
+        "explanation": "A chain ID mismatch may indicate an incorrect or deceptive network configuration."
+      },
+      {
+        "id": "CT-A07-M26-L05-Q02",
+        "prompt": "A setup page asks for your recovery phrase to add an RPC. What should you do?",
+        "options": [
+          "Enter it to complete setup",
+          "Stop; RPC configuration does not require recovery words",
+          "Send it to the endpoint operator",
+          "Enter only half"
+        ],
+        "correctOption": 1,
+        "explanation": "Recovery phrases are not required to configure an RPC endpoint."
+      },
+      {
+        "id": "CT-A07-M26-L05-Q03",
+        "prompt": "What is the safest response to an RPC URL promoted through an unsolicited reward post?",
+        "options": [
+          "Add it and sign the reward transaction",
+          "Verify every network detail through official documentation before using it",
+          "Trust the number of likes",
+          "Share it with friends"
+        ],
+        "correctOption": 1,
+        "explanation": "Verify the source and configuration independently; evaluate transaction requests separately."
+      },
+      {
+        "id": "CT-A07-M26-L05-Q04",
+        "prompt": "If a suspicious RPC was added, what should you do?",
+        "options": [
+          "Keep signing transactions through it",
+          "Stop using it, reconnect through a trusted endpoint and review wallet activity",
+          "Share the recovery phrase with the provider",
+          "Delete all evidence immediately"
+        ],
+        "correctOption": 1,
+        "explanation": "Stop relying on unverified data and investigate any actions already taken."
+      }
+    ]
+  },
+  "CT-A07-M26-L06": {
+    "lessonId": "CT-A07-M26-L06",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Verifying network and transaction information means confirming that data belongs to the intended blockchain and matches the action you plan to take. Wallet displays, RPC responses and explorer pages are useful, but important decisions should be checked against trusted network documentation and independent evidence."
+      },
+      {
+        "type": "heading",
+        "text": "Verify network identity"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the network name and chain ID shown by the wallet. Compare these with official network documentation. Check the configured RPC endpoint and explorer domain, and confirm that the explorer is displaying the same network. Do not assume that a familiar name or logo proves the configuration is correct."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Network details to compare",
+        "items": [
+          "Network name and chain ID or network identifier.",
+          "Official RPC endpoint or independently evaluated provider.",
+          "Explorer domain and supported network.",
+          "Native currency symbol and fee asset.",
+          "Supported token standards and contract addresses.",
+          "Mainnet or testnet environment.",
+          "The recipient service's supported network and deposit requirements."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Cross-check transaction information"
+      },
+      {
+        "type": "paragraph",
+        "text": "For a transaction, compare the exact hash, network, status, sender, recipient, asset, amount, fee and timestamp. If a token transfer uses a smart contract, verify the token contract or trusted asset identifier. If the receiving service has internal deposit rules, confirm its requirements through official support."
+      },
+      {
+        "type": "scenario",
+        "title": "A network mismatch in a deposit instruction",
+        "setting": "A Nigerian freelancer receives a payment in digital assets from an overseas client.",
+        "situation": "The client sends a transaction hash and says the transfer is complete. The hash is visible on an explorer, but the network differs from the network listed in the freelancer's receiving instructions.",
+        "evidence": [
+          "The hash resolves to a transaction on a different network.",
+          "The receiving service's deposit page lists specific supported networks.",
+          "The transaction amount and token ticker alone do not establish compatibility.",
+          "The client has not confirmed the discrepancy through a separate channel."
+        ],
+        "decision": "Should the freelancer mark the invoice paid because the hash is real?",
+        "consequence": "The payment may not be credited by the receiving service and could require a difficult recovery process.",
+        "response": "Do not mark it paid until the mismatch is resolved. Check the receiving service's official network support and ask the client to clarify through the established payment channel. Preserve the hash and transaction details."
+      },
+      {
+        "type": "heading",
+        "text": "Use independent verification thoughtfully"
+      },
+      {
+        "type": "steps",
+        "title": "A complete verification workflow",
+        "items": [
+          "Identify the intended network and whether it is mainnet or testnet.",
+          "Confirm network identifiers and endpoints through official documentation.",
+          "Verify the wallet is connected to the intended network before preparing the transaction.",
+          "Check the recipient's full address and supported asset/network combination.",
+          "Review the transaction details in the wallet before signing.",
+          "After broadcast, search the exact hash on a trusted explorer for that network.",
+          "Compare on-chain details with the original instruction and receiving service requirements.",
+          "Keep records of the transaction and report inconsistencies through verified channels."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Independent checks should be genuinely independent. Two websites that use the same data provider may repeat the same error. For high-value activity, consider checking official documentation, a trusted explorer and the receiving provider's own records. Never expose private keys or recovery phrases while seeking verification."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not mark a payment complete from a hash alone",
+        "body": "The transaction must be on the correct network and match the intended recipient, asset and amount. The receiving service may have additional confirmation requirements."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Verification is a chain of evidence",
+        "body": "A reliable assessment connects the configured network identity, endpoint provenance, transaction record, asset contract, recipient address and application-level receipt. Record discrepancies rather than silently assuming that a familiar interface is correct."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Cross-check the network and the transaction",
+        "body": "Use authoritative network details, a trusted explorer and the recipient's own requirements before treating a transfer as complete."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M26-L06-Q01",
+        "prompt": "What is a useful first check when verifying a wallet's network?",
+        "options": [
+          "Compare the chain ID and network details with official documentation",
+          "Check only the network logo",
+          "Trust the last website visited",
+          "Share the recovery phrase"
+        ],
+        "correctOption": 0,
+        "explanation": "Network identity should be compared with authoritative configuration details."
+      },
+      {
+        "id": "CT-A07-M26-L06-Q02",
+        "prompt": "Why is a transaction hash on a different network not sufficient proof of payment?",
+        "options": [
+          "The recipient may not support that network or asset",
+          "A hash always expires after one minute",
+          "All networks share one ledger",
+          "A hash is a private key"
+        ],
+        "correctOption": 0,
+        "explanation": "The transfer must match the recipient's supported network and asset."
+      },
+      {
+        "id": "CT-A07-M26-L06-Q03",
+        "prompt": "What makes independent verification stronger?",
+        "options": [
+          "Checking multiple sources that do not all rely on the same data provider",
+          "Opening the same explorer in several tabs",
+          "Relying only on a screenshot",
+          "Asking the sender to confirm their own claim"
+        ],
+        "correctOption": 0,
+        "explanation": "Independent sources reduce the chance of repeating one provider's error."
+      },
+      {
+        "id": "CT-A07-M26-L06-Q04",
+        "prompt": "Which set best describes a complete transaction check?",
+        "options": [
+          "Network, hash, status, sender, recipient, asset, amount and fee",
+          "Only the ticker symbol",
+          "Only the sender's name",
+          "Only the wallet's displayed fiat value"
+        ],
+        "correctOption": 0,
+        "explanation": "A complete check compares all transaction fields with the intended payment."
+      }
+    ]
+  }
+};
