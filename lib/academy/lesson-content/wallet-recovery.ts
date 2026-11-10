@@ -2,147 +2,229 @@ import type { AcademyLessonContentRecord } from "./lesson-content";
 
 export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M24-L01": {
-    "lessonId": "CT-A07-M24-L01",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A cryptocurrency wallet is a tool for managing the keys and instructions used to interact with digital assets on a blockchain. Understanding what a wallet stores—and what it does not store—is the first step in protecting your assets. Your recovery phrase can restore control of a wallet, so it must be treated as a highly sensitive secret."
-      },
-      {
-        "type": "heading",
-        "text": "Understand what a wallet does"
-      },
-      {
-        "type": "paragraph",
-        "text": "Most self-custody wallets do not hold coins or tokens as files inside the phone. Assets are recorded on a blockchain. The wallet manages cryptographic keys that allow the user to view balances and authorise transactions. The wallet application is an interface to those keys and the relevant blockchain network."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Important wallet concepts",
-        "items": [
-          "Public address: an identifier that can be shared to receive assets, although sharing it may reveal transaction history.",
-          "Private key: secret cryptographic material that authorises control over an account or address.",
-          "Recovery phrase: a human-readable sequence of words from which wallet keys can be restored, according to the wallet's design.",
-          "Wallet application: software that helps manage keys, addresses, networks and transactions.",
-          "Custodial wallet: a provider controls the keys on the customer's behalf; access and recovery depend on the provider's policies."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Self-custody and custodial services differ"
-      },
-      {
-        "type": "paragraph",
-        "text": "With self-custody, you are responsible for protecting the recovery material and approving transactions. Losing the recovery phrase may mean losing the ability to restore access if the device is lost or damaged. With a custodial service, the provider manages key custody, but the account may be subject to its authentication, withdrawal, compliance and recovery procedures. Neither model removes the need to verify the service and protect access."
-      },
-      {
-        "type": "scenario",
-        "title": "A new wallet on a replacement phone",
-        "setting": "A student in Calabar replaces a damaged phone and wants to restore a self-custody wallet.",
-        "situation": "A person in a cryptocurrency group offers to help restore the wallet and asks the student to send the recovery words privately.",
-        "evidence": [
-          "The recovery phrase can restore wallet control.",
-          "The helper is not an independently verified wallet provider.",
-          "A legitimate recovery process should not require disclosure to a stranger.",
-          "The student's urgency may make them overlook the risk."
-        ],
-        "decision": "Should the student send the phrase to receive assistance?",
-        "consequence": "The recipient may restore the wallet on another device and transfer the assets without permission.",
-        "response": "Do not share the phrase. Use the wallet's official documentation and verified application, and enter recovery material only into the genuine wallet recovery flow on a trusted device."
-      },
-      {
-        "type": "heading",
-        "text": "Know what a wallet can and cannot guarantee"
-      },
-      {
-        "type": "paragraph",
-        "text": "A wallet interface can display balances, request signatures and broadcast transactions, but it cannot guarantee that a recipient is honest, a token is valuable or a smart contract is safe. A transaction signed by the user may be irreversible or difficult to reverse. Check the action and destination before approving."
-      },
-      {
-        "type": "steps",
-        "title": "Establish safe wallet foundations",
-        "items": [
-          "Choose a wallet from its official website or a verified app-store publisher.",
-          "Understand whether the service is custodial or self-custody before depositing assets.",
-          "Protect the device with a strong screen lock and current security updates.",
-          "Keep recovery material private and offline using a storage method appropriate to the threat and recovery needs.",
-          "Never share recovery words, private keys, passwords, PINs or one-time codes with a person claiming to provide support.",
-          "Verify network, recipient address, asset and transaction details before signing.",
-          "Keep a safe recovery plan that does not depend on one fragile device or one untrusted helper."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Your recovery phrase can transfer control",
-        "body": "Anyone who obtains a valid recovery phrase may be able to restore the wallet elsewhere. Do not send it through chat, email, forms, screenshots or support conversations."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Wallet security is key management",
-        "body": "Security reviews distinguish key custody, signing authority, device security, network configuration and transaction intent. A secure device does not protect a phrase that has already been disclosed, and a well-protected phrase does not make a malicious transaction safe to sign."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Understand your wallet before funding it",
-        "body": "Know who controls the keys, how recovery works and which actions require your signature. Protect the recovery phrase as the key to your wallet."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M24-L01-Q01",
-        "prompt": "Where are cryptocurrency balances generally recorded?",
-        "options": [
-          "Only inside the phone's wallet app",
-          "On the relevant blockchain",
-          "Inside a recovery phrase document",
-          "In the phone SIM card"
-        ],
-        "correctOption": 1,
-        "explanation": "The blockchain records asset state; the wallet manages keys and provides an interface."
-      },
-      {
-        "id": "CT-A07-M24-L01-Q02",
-        "prompt": "What does a self-custody wallet mean?",
-        "options": [
-          "The wallet provider always controls the keys",
-          "The user is responsible for controlling and protecting the keys",
-          "No recovery method is needed",
-          "Transactions can always be reversed"
-        ],
-        "correctOption": 1,
-        "explanation": "In self-custody, the user controls key material and is responsible for its protection."
-      },
-      {
-        "id": "CT-A07-M24-L01-Q03",
-        "prompt": "Why should you never send a recovery phrase to a group helper?",
-        "options": [
-          "It is a public wallet address",
-          "It may allow the recipient to restore and control the wallet",
-          "It only identifies the phone model",
-          "It is required for every transfer"
-        ],
-        "correctOption": 1,
-        "explanation": "A recovery phrase can provide access to the wallet and its assets."
-      },
-      {
-        "id": "CT-A07-M24-L01-Q04",
-        "prompt": "What should you verify before signing a transaction?",
-        "options": [
-          "Only the wallet's colour theme",
-          "The network, recipient, asset, amount and requested action",
-          "Only the sender's profile photo",
-          "The phone battery percentage"
-        ],
-        "correctOption": 1,
-        "explanation": "Signing authorises an action; check its details and purpose before approval."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M24-L01",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A cryptocurrency wallet is a tool for managing the keys and instructions used to interact with digital assets on a blockchain. Understanding what a wallet stores—and what it does not store—is the first step in protecting your assets. Your recovery phrase can restore control of a wallet, so it must be treated as a highly sensitive secret. Before receiving or buying digital assets, understand who controls the keys, how access is recovered and which actions you are being asked to approve."
+    },
+    {
+      "type": "heading",
+      "text": "Understand what a wallet does"
+    },
+    {
+      "type": "paragraph",
+      "text": "In most blockchain systems, coins and tokens are not stored as files inside a phone or computer. The blockchain records balances and transaction history associated with addresses. A wallet manages or accesses cryptographic keys that allow a user to view information and authorise transactions. The wallet application provides an interface to those keys and the relevant blockchain network."
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet may be a mobile application, desktop program, browser extension, hardware device or service provided by a company. The appearance of the interface does not tell you who controls the keys. Two applications that both display a balance may have very different custody, recovery and security arrangements. Understand the model before transferring funds or relying on the service."
+    },
+    {
+      "type": "heading",
+      "text": "Know the important wallet terms"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Core concepts",
+      "items": [
+        "Public address: an identifier used to receive assets. It can generally be shared, although sharing it may reveal transaction history and activity.",
+        "Private key: secret cryptographic material that authorises control over an account or address. It must remain private.",
+        "Recovery phrase: a human-readable sequence of words from which wallet keys can be restored, according to the wallet's design and derivation standard.",
+        "Wallet application: software or a device interface that helps manage keys, addresses, networks and transactions.",
+        "Seed or key derivation: a process by which wallet software derives one or more keys from protected recovery material.",
+        "Blockchain: the distributed ledger where the relevant asset balances and transactions are recorded."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand custodial and self-custody wallets"
+    },
+    {
+      "type": "paragraph",
+      "text": "With a self-custody wallet, you control the recovery material or signing keys and are responsible for protecting them. The provider of the wallet software may not be able to restore access if you lose the recovery phrase and every usable device. You must also verify transactions because the wallet cannot decide whether a recipient or contract is honest."
+    },
+    {
+      "type": "paragraph",
+      "text": "With a custodial wallet, a provider controls the keys on the customer's behalf. You generally access the service through an account, password and additional authentication. The provider may offer account recovery, but access, withdrawals and recovery depend on its policies, security and applicable requirements. Custody does not remove the need to verify the provider or protect account credentials."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Compare the responsibilities",
+      "items": [
+        "Self-custody: you hold the signing authority and must protect recovery material, devices and transaction approvals.",
+        "Custodial service: the provider holds or manages keys, while you protect account access and rely on the provider's operational controls and recovery process.",
+        "Some services use hybrid arrangements; read their documentation to understand who can sign transactions and who can restore access.",
+        "Neither model guarantees asset value, reversibility of transactions or protection from every scam."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand what a recovery phrase can do"
+    },
+    {
+      "type": "paragraph",
+      "text": "A recovery phrase is not simply a password or a customer reference number. In many wallet designs, it can be used to regenerate the cryptographic keys associated with the wallet. Someone who obtains a valid phrase may be able to restore the wallet on another compatible device and control the assets or accounts it protects. A device PIN or application password may lock one installation, but it does not necessarily protect a recovery phrase that has been disclosed."
+    },
+    {
+      "type": "paragraph",
+      "text": "Some wallet systems use additional recovery settings, passphrases or account-specific derivation choices. A phrase alone may not restore the exact same accounts if the wallet uses a different network, derivation path or additional secret. Follow the wallet's official recovery documentation, and never experiment by entering your phrase into an unfamiliar website or application."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Your recovery phrase can transfer control",
+      "body": "Anyone who obtains a valid recovery phrase may be able to restore the wallet elsewhere. Do not send it through chat, email, forms, screenshots, cloud notes or support conversations."
+    },
+    {
+      "type": "heading",
+      "text": "Choose and verify a wallet carefully"
+    },
+    {
+      "type": "steps",
+      "title": "Before installing or funding a wallet",
+      "items": [
+        "Identify the wallet's official website and verify the application publisher or hardware-device source independently.",
+        "Be cautious of sponsored search results, unsolicited links, fake support pages and lookalike app names.",
+        "Read the wallet's documentation to understand whether it is custodial or self-custody and how recovery works.",
+        "Check which blockchain networks and assets the wallet supports; a displayed token name does not prove that an asset is genuine.",
+        "Understand any fees, custody terms, withdrawal restrictions and recovery requirements before depositing assets.",
+        "Create the wallet only through its genuine application or device setup process, not through a link sent by an unknown person.",
+        "Do not fund the wallet until you understand how to protect access and safely recover it."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Protect the device and the recovery material"
+    },
+    {
+      "type": "paragraph",
+      "text": "A strong screen lock, device updates and reputable security protections reduce the risk of unauthorised access to the wallet application. They do not protect a recovery phrase that has been copied, photographed or disclosed. Keep recovery material private and use an offline storage method appropriate to your circumstances and recovery needs. Avoid storing an unencrypted phrase in screenshots, messaging applications, email drafts, cloud drives or ordinary notes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider physical risks as well as online threats. A paper backup can be damaged by water, fire or fading; a stored backup can be found by another person. More durable storage may introduce its own risks if it is poorly labelled, hidden in an inaccessible place or exposed to theft. Choose a method you can recover from safely, restrict access to it and make sure trusted continuity arrangements do not reveal the phrase to unauthorised people."
+    },
+    {
+      "type": "heading",
+      "text": "Understand what a wallet can and cannot guarantee"
+    },
+    {
+      "type": "paragraph",
+      "text": "A wallet interface can display balances, request signatures and broadcast transactions, but it cannot guarantee that a recipient is honest, a token is valuable or a smart contract is safe. A transaction signed by the user may be irreversible or difficult to reverse. Some approvals grant a contract permission to move certain tokens, potentially beyond one immediate transaction. Read the requested action and understand its scope before approving."
+    },
+    {
+      "type": "scenario",
+      "title": "A new wallet on a replacement phone",
+      "setting": "A student in Calabar replaces a damaged phone and wants to restore a self-custody wallet.",
+      "situation": "A person in a cryptocurrency group offers to help restore the wallet and asks the student to send the recovery words privately. The helper claims that this is the normal way to verify ownership.",
+      "evidence": [
+        "The recovery phrase can restore wallet control on another compatible device.",
+        "The helper is not an independently verified wallet provider or authorised support channel.",
+        "A legitimate recovery process should not require disclosure of the phrase to a stranger.",
+        "The student's urgency to regain access may make the request seem reasonable."
+      ],
+      "decision": "Should the student send the phrase to receive assistance?",
+      "consequence": "The recipient may restore the wallet on another device and transfer its assets without the student's permission. A device lock on the original phone would not prevent use of a phrase that has been disclosed.",
+      "response": "Do not share the phrase. Use the wallet's official documentation and verified application, and enter recovery material only into the genuine wallet recovery flow on a trusted device. If the phrase has already been disclosed, treat the wallet as compromised and seek trusted incident-response guidance."
+    },
+    {
+      "type": "heading",
+      "text": "Establish safe wallet foundations"
+    },
+    {
+      "type": "steps",
+      "title": "A practical protection checklist",
+      "items": [
+        "Choose a wallet through its independently verified official website or a verified app-store publisher.",
+        "Understand whether the service is custodial or self-custody and who controls the keys.",
+        "Protect the device with a strong screen lock, current security updates and appropriate security protections.",
+        "Keep recovery material private and offline using a storage method you can maintain and recover safely.",
+        "Never share recovery words, private keys, passwords, PINs or one-time codes with a person claiming to provide support.",
+        "Verify the network, recipient address, asset, amount and requested action before signing a transaction.",
+        "Review wallet connections and token approvals using the genuine wallet interface and revoke permissions you no longer need where supported.",
+        "Maintain a recovery plan that does not depend on one fragile device or one untrusted helper."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Recognise common wallet-support impersonation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Scammers may pose as wallet developers, exchange staff, community moderators, blockchain investigators or recovery specialists. They may contact users after seeing a public complaint about a lost transaction or a wallet problem. They can claim to synchronise a wallet, validate a balance, migrate an account or recover lost funds. Treat unsolicited help with caution, verify support channels independently and never disclose the recovery phrase or private key."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Wallet security is key management and transaction control",
+      "body": "Security reviews distinguish custody, key generation and storage, signing authority, device security, network configuration and transaction intent. A secure device does not protect a phrase that has already been disclosed, and a well-protected phrase does not make a malicious transaction safe to sign. Assess the complete lifecycle: creation, backup, use, recovery and incident response."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Understand your wallet before funding it",
+      "body": "Know who controls the keys, how recovery works and which actions require your signature. Protect the recovery phrase as a secret capable of restoring wallet control."
+    },
+    {
+      "type": "practical-action",
+      "title": "Identify your wallet's custody and recovery model",
+      "text": "Using the wallet's official documentation—not a link from a message—identify whether your wallet is custodial or self-custody, who controls the keys and what the official recovery process requires. Do not reveal, photograph, copy or enter your recovery phrase during this exercise. If you do not use a wallet, compare the documented models of two reputable wallet services without creating or funding an account."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M24-L01-Q01",
+      "prompt": "Where are cryptocurrency balances generally recorded in a self-custody wallet system?",
+      "options": [
+        "Only inside the phone's wallet application",
+        "On the relevant blockchain, associated with addresses",
+        "Inside the recovery phrase document",
+        "On the phone's SIM card"
+      ],
+      "correctOption": 1,
+      "explanation": "The blockchain records asset state and transactions. The wallet manages keys and provides an interface to interact with that network."
+    },
+    {
+      "id": "CT-A07-M24-L01-Q02",
+      "prompt": "What is the defining responsibility in a self-custody wallet?",
+      "options": [
+        "The wallet provider always controls the signing keys",
+        "The user is responsible for controlling and protecting the key or recovery material",
+        "The user never needs a recovery plan",
+        "The wallet guarantees that transactions can be reversed"
+      ],
+      "correctOption": 1,
+      "explanation": "In self-custody, the user controls the signing authority and must protect the keys and recovery material."
+    },
+    {
+      "id": "CT-A07-M24-L01-Q03",
+      "prompt": "Why should you never send a recovery phrase to a group helper?",
+      "options": [
+        "It is the same thing as a public receiving address",
+        "It may allow the recipient to restore and control the wallet",
+        "It only identifies the phone model",
+        "It is required for every ordinary transfer"
+      ],
+      "correctOption": 1,
+      "explanation": "A valid recovery phrase can allow someone to regenerate wallet keys on another device and gain control of the assets."
+    },
+    {
+      "id": "CT-A07-M24-L01-Q04",
+      "prompt": "What should you verify before signing a cryptocurrency transaction?",
+      "options": [
+        "Only the wallet's colour theme and display settings",
+        "The network, recipient, asset, amount and requested action",
+        "Only the sender's profile photo",
+        "The phone battery percentage"
+      ],
+      "correctOption": 1,
+      "explanation": "A signature authorises an action. Check the network, destination, asset, amount and permissions or contract action before approval."
+    }
+  ]
+},
   "CT-A07-M24-L02": {
     "lessonId": "CT-A07-M24-L02",
     "version": "1.0",
