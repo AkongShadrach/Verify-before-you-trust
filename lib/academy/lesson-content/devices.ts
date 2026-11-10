@@ -239,7 +239,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A06-M18-L03": {
     "lessonId": "CT-A06-M18-L03",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -267,7 +267,80 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "text": "A message that claims your phone is outdated and provides a download link is not a trusted update channel. Attackers can imitate device manufacturers, banks or app providers and offer modified installation files. Verify an update by opening device settings or the official application store independently."
       },
       {
-        "type": "scenario",
+        {
+        "type": "heading",
+        "text": "Understand the different kinds of updates"
+      },
+      {
+        "type": "paragraph",
+        "text": "Operating-system updates protect the core software that manages device hardware, accounts, files and network connections. Application updates protect individual programmes such as browsers, messaging tools, banking applications and cryptocurrency wallets. Firmware updates may protect components such as routers, storage devices and other connected equipment. Updating only one layer does not update every other layer."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Updates may include",
+        "items": [
+          "Security patches that correct weaknesses attackers could exploit.",
+          "Stability fixes that reduce crashes or unexpected behaviour.",
+          "Privacy and permission changes that affect how applications access data.",
+          "Compatibility improvements for newer services, networks or hardware.",
+          "Feature changes that may alter menus, settings or the way a task is completed."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Why delays create exposure"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a vulnerability becomes publicly known, attackers may develop or reuse methods to target devices that have not received the relevant fix. A device does not become compromised simply because an update is pending, but leaving important updates uninstalled can extend the period during which a known weakness remains available. Devices that handle banking, identity information, business systems or cryptocurrency should receive particular attention."
+      },
+      {
+        "type": "paragraph",
+        "text": "Some devices stop receiving security updates after the manufacturer or software provider ends support. An old device may continue to work normally while its known weaknesses remain unpatched. Check the support status of the exact model and operating-system version. If it is no longer supported, reduce sensitive use and plan to move important accounts to a supported device when practical."
+      },
+      {
+        "type": "heading",
+        "text": "Prepare for updates safely"
+      },
+      {
+        "type": "steps",
+        "title": "Before a major update",
+        "items": [
+          "Confirm that the update is offered through the device's own settings or an official manufacturer channel.",
+          "Check the model, operating-system version and release notes so you understand what is being installed.",
+          "Back up important files and confirm that the backup is recent and recoverable.",
+          "Ensure the device has sufficient battery or is connected to reliable power.",
+          "Use a trusted network and allow enough time for the update and restart to complete.",
+          "For a work-managed device, follow IT instructions and do not bypass approved testing or change windows."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A backup is important before a major upgrade because unexpected interruptions, compatibility problems or user mistakes can affect access to information. A backup should be protected by a strong account and, where possible, a separate recovery method. Do not assume that synchronisation is the same as a complete backup: deleting a file in one place may also delete the synchronised copy."
+      },
+      {
+        "type": "heading",
+        "text": "What to do when an update fails"
+      },
+      {
+        "type": "paragraph",
+        "text": "If an update fails, note the exact error and use the manufacturer's official troubleshooting guidance. Check available storage, network stability, battery level and device compatibility. Do not respond to a failed update by downloading a supposed repair tool from an advertisement, unsolicited message or unknown forum attachment. If the device is managed by an organisation, contact its IT team."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Authenticity matters as much as urgency",
+        "body": "A genuine update should be verifiable through a trusted update mechanism. A countdown, warning logo or message claiming that an account will be blocked does not make a download link legitimate."
+      },
+      {
+        "type": "heading",
+        "text": "Build an update habit"
+      },
+      {
+        "type": "paragraph",
+        "text": "Enable automatic updates where appropriate and where the device is supported. Review update notifications rather than dismissing them indefinitely. For critical devices, schedule regular checks and make sure that applications which handle money, identity or work data are also kept current. If you manage several devices, maintain a simple inventory showing each device, its software version, support status and last update date."
+      },
+      "type": "scenario",
         "title": "A fake urgent Android update",
         "setting": "A learner receives an SMS saying their phone will lose access to mobile banking unless they install a security patch from a shortened link.",
         "situation": "The link opens a page that imitates a familiar device brand and offers an APK file.",
