@@ -546,134 +546,251 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M22-L03": {
-    "lessonId": "CT-A06-M22-L03",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Attackers can abuse weak or misconfigured networks to intercept traffic, impersonate services, reach exposed devices or manipulate users into connecting to malicious infrastructure. Understanding the attack methods helps you recognise warning signs without assuming that every network problem is an attack."
-      },
-      {
-        "type": "heading",
-        "text": "Understand the security issue"
-      },
-      {
-        "type": "paragraph",
-        "text": "Common network-related threats include rogue access points, evil-twin hotspots, weak router administration, insecure services, traffic interception and DNS manipulation. The impact depends on the attacker's position, the protections in use and the applications communicating. Encryption and secure configuration reduce risk, but users must still verify destinations and avoid unsafe downloads."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Keep these points in mind",
-        "items": [
-          "A familiar Wi-Fi name does not prove that the access point is authorised.",
-          "Unexpected captive portals that request work or personal credentials should be treated cautiously.",
-          "Encryption reduces exposure but does not make every destination or network trustworthy.",
-          "Weak router administration and unnecessary exposed services increase the attack surface.",
-          "Report suspicious network behaviour to the network owner instead of attempting unauthorised tests."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A suspicious hotspot appears near a workplace",
-        "setting": "Staff at a business in Abuja notice a new Wi-Fi network with the same name as the office guest network.",
-        "situation": "The new network opens a sign-in page that asks users to enter their work email password. Several employees report that the page looks slightly different.",
-        "evidence": [
-          "The network was not announced by the IT administrator.",
-          "The sign-in page's domain does not match the organisation's normal sign-in domain.",
-          "The page requests credentials unexpectedly.",
-          "Employees are being urged to connect quickly."
-        ],
-        "decision": "Should staff enter credentials to avoid losing internet access?",
-        "consequence": "Credentials may be collected by an attacker operating an imitation access point or portal.",
-        "response": "Do not enter credentials. Disconnect, notify the authorised IT contact through a separate channel, and use the organisation's verified network instructions. If credentials were submitted, report it immediately and secure the account."
-      },
-      {
-        "type": "heading",
-        "text": "Practical protection"
-      },
-      {
-        "type": "steps",
-        "title": "Recognise common network attack patterns",
-        "items": [
-          "Rogue or evil-twin access point: an unauthorised hotspot imitates a legitimate network name.",
-          "Traffic interception: an attacker positioned on a communication path attempts to observe or alter traffic that is not adequately protected.",
-          "DNS manipulation: a device or network is given misleading name-resolution information that may direct it to an unintended destination.",
-          "Exposed services: unnecessary remote administration or file-sharing services provide additional entry points.",
-          "Credential harvesting: a fake captive portal or sign-in page collects account details."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Never test your suspicions by attacking the network",
-        "body": "Do not attempt to break into a hotspot, intercept another person's traffic or scan devices without permission. Report the evidence to the network owner or authorised security team."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Respond without making unsupported assumptions",
-        "body": "A suspicious SSID, unexpected portal or unusual redirect is an indicator that deserves investigation, not proof of a particular attacker or technique. Record the time, network name, observed page and affected device, then report through the authorised IT or security process. Analysts should corroborate observations with network logs and approved monitoring before drawing conclusions."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify before you trust",
-        "body": "Disconnect from suspicious networks, preserve observations and report through authorised channels."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M22-L03-Q01",
-        "prompt": "What is an evil-twin access point?",
-        "options": [
-          "A hotspot that imitates a legitimate wireless network",
-          "A router with two antennas",
-          "A device backup",
-          "A secure password manager"
-        ],
-        "correctOption": 0,
-        "explanation": "An evil-twin hotspot impersonates a trusted network to attract connections."
-      },
-      {
-        "id": "CT-A06-M22-L03-Q02",
-        "prompt": "A workplace Wi-Fi portal asks for credentials on an unfamiliar domain. What should you do?",
-        "options": [
-          "Enter the password quickly",
-          "Disconnect and verify with the authorised IT team",
-          "Disable MFA",
-          "Share the page with colleagues and ask them to test it"
-        ],
-        "correctOption": 1,
-        "explanation": "An unexpected sign-in domain is a reason to stop and verify independently."
-      },
-      {
-        "id": "CT-A06-M22-L03-Q03",
-        "prompt": "What is DNS manipulation intended to affect?",
-        "options": [
-          "How domain names are resolved to network destinations",
-          "The physical size of a router",
-          "A phone's battery capacity",
-          "The device's IMEI"
-        ],
-        "correctOption": 0,
-        "explanation": "DNS translates domain names into network records; manipulation may direct a user to an unintended destination."
-      },
-      {
-        "id": "CT-A06-M22-L03-Q04",
-        "prompt": "What should a learner do before testing a network for weaknesses?",
-        "options": [
-          "Obtain explicit authorisation and a defined scope",
-          "Scan every nearby device",
-          "Try default passwords on the router",
-          "Capture traffic from other users"
-        ],
-        "correctOption": 0,
-        "explanation": "Network testing must be authorised and limited to the agreed scope."
-      }
-    ]
-  },
+  {
+  "lessonId": "CT-A06-M22-L03",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "An insecure network can give an attacker opportunities to impersonate a trusted connection, observe exposed information, interfere with traffic or direct a user towards a deceptive service. These attacks do not all work in the same way: some target the wireless connection, some exploit weak network configuration, and others rely on users trusting a false sign-in page. This lesson explains the main patterns, the warning signs they may leave behind and the safe actions individuals and organisations can take."
+    },
+    {
+      "type": "heading",
+      "text": "Understand the attacker's position"
+    },
+    {
+      "type": "paragraph",
+      "text": "Network attacks are easier to understand when you ask where the attacker is positioned and what they can influence. An attacker may operate a nearby unauthorised hotspot, control a compromised router, use access to an insecure local network or simply send a victim to a malicious website. Being connected to the same Wi-Fi does not automatically mean an attacker can read all your information. The outcome depends on encryption, authentication, device configuration, application security and the attacker's actual access."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Questions that help assess a network threat",
+      "items": [
+        "Who controls the access point, router or network service?",
+        "Can the attacker influence the connection or only imitate its name?",
+        "Is the information protected by properly validated encryption?",
+        "Is a user being asked to install software, accept a certificate or disclose credentials?",
+        "What evidence is available, and who is authorised to investigate?"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Rogue access points and evil-twin hotspots"
+    },
+    {
+      "type": "paragraph",
+      "text": "A rogue access point is an unauthorised wireless access point connected to or operating near a network. It may be installed by an insider without approval, or operated by an outsider. An evil twin is a deceptive hotspot configured to imitate a legitimate Wi-Fi network. It may use a familiar network name, similar branding or a convincing sign-in page to attract users. A matching network name is not proof that two access points are operated by the same organisation."
+    },
+    {
+      "type": "paragraph",
+      "text": "If a device automatically joins an imitation hotspot, the attacker may be able to present deceptive pages, observe certain connection details or attempt to interfere with traffic that lacks adequate protection. Modern HTTPS protects the contents of properly validated web sessions against many forms of interception, but it does not make a fake portal legitimate. Users should not ignore certificate warnings or install unknown certificates just because a hotspot requests them."
+    },
+    {
+      "type": "heading",
+      "text": "Traffic interception and man-in-the-middle risks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Traffic interception describes attempts to observe communications as they travel between a device and a service. A man-in-the-middle attack occurs when an attacker positions themselves between communicating parties and attempts to relay, observe or alter information. The risk is greater when protocols are unencrypted, authentication is weak, a device trusts a malicious certificate, or a user is tricked into communicating with an impostor service."
+    },
+    {
+      "type": "paragraph",
+      "text": "Do not assume that every person sharing a Wi-Fi network can read passwords or messages. Properly implemented HTTPS and other end-to-end protections significantly limit what an ordinary network observer can see. However, network operators may still see some metadata, such as connection timing and destination information, and poorly protected applications or services can expose more. Users should keep applications updated, use trusted services and treat unexpected security prompts as a reason to stop."
+    },
+    {
+      "type": "callout",
+      "tone": "principle",
+      "title": "Encryption protects a connection, not your judgement",
+      "body": "A secure encrypted session can still connect you to a fraudulent website. Verify the domain, the requested action and the legitimacy of the service before sharing information."
+    },
+    {
+      "type": "heading",
+      "text": "DNS manipulation and misleading destinations"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Domain Name System (DNS) helps translate names such as a website domain into the network records needed to reach a service. DNS manipulation occurs when this resolution process is altered or misleading information is supplied. A user may be directed to an unintended destination even after entering a familiar-looking name. Causes can include compromised router settings, malicious software, unauthorised changes to DNS settings or interference with a network's name-resolution process."
+    },
+    {
+      "type": "paragraph",
+      "text": "A suspicious redirect or unexpected website is not by itself proof of DNS manipulation. Advertising redirects, mistyped addresses, browser extensions, captive portals and ordinary service errors can produce confusing behaviour too. Avoid entering credentials when the destination looks wrong. Use a trusted device and connection to verify the official address, and ask the network administrator or service provider to investigate persistent problems."
+    },
+    {
+      "type": "heading",
+      "text": "ARP spoofing and local network deception"
+    },
+    {
+      "type": "paragraph",
+      "text": "On many local networks, Address Resolution Protocol (ARP) helps devices associate local network addresses with hardware addresses. ARP spoofing or poisoning involves sending misleading local network information so that devices may associate an address with the wrong hardware destination. In some environments, this can help an attacker position themselves to observe or interfere with traffic. The technique is relevant mainly within a local network segment and does not mean that every Wi-Fi user can automatically intercept every other user's communications."
+    },
+    {
+      "type": "paragraph",
+      "text": "Defences depend on the environment and may include secure network design, client isolation on guest Wi-Fi, managed switches with appropriate protections, endpoint safeguards and monitoring by authorised administrators. Ordinary users should not attempt to reproduce the attack on a live network. Report unexpected security alerts or suspected interception through the approved support channel."
+    },
+    {
+      "type": "heading",
+      "text": "Weak services, exposed administration and network scanning"
+    },
+    {
+      "type": "paragraph",
+      "text": "Devices and routers may expose services for administration, file sharing, remote access or device discovery. Services that are unnecessary, outdated or poorly protected can increase the network's attack surface. An attacker who can reach an exposed service may attempt to exploit a known weakness or guess weak credentials. Remote administration exposed directly to the internet is particularly sensitive and should be disabled unless there is a justified, securely managed requirement."
+    },
+    {
+      "type": "paragraph",
+      "text": "Network scanning is a method administrators and security professionals may use, with permission, to identify reachable devices and services. The same activity can be used for reconnaissance by an attacker. A scan result is not proof that a device has been compromised, and an unfamiliar device name is not enough to identify its owner. Testing must have explicit authorisation, a defined scope and safeguards to avoid disrupting systems."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Configuration weaknesses worth addressing",
+      "items": [
+        "Default or shared router administrator passwords.",
+        "Outdated router firmware, operating systems or network services.",
+        "Unnecessary remote administration and open management interfaces.",
+        "Guest devices that can reach staff computers, servers or payment equipment.",
+        "Unprotected file sharing or services that no longer have a business purpose.",
+        "Weak authentication or missing access restrictions on network equipment."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Credential harvesting through network deception"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some network attacks focus less on technical interception and more on persuading a user to disclose information. A fake captive portal may claim that a user must sign in with an email, banking or workplace password before accessing Wi-Fi. A fraudulent support page may ask for a one-time code, recovery phrase or payment. These requests are not legitimate simply because they appear after connecting to a hotspot."
+    },
+    {
+      "type": "steps",
+      "title": "Respond to an unexpected network sign-in page",
+      "items": [
+        "Stop before entering any password, one-time code, recovery phrase or payment information.",
+        "Check the full domain and whether the venue or organisation actually uses that sign-in process.",
+        "Confirm the instructions with staff or an administrator through a separate, trusted channel.",
+        "Do not install certificates, configuration profiles or applications supplied by an unverified portal.",
+        "Disconnect and report the page if its identity or purpose cannot be confirmed.",
+        "If credentials were entered, report the exposure promptly and change them from a trusted device; revoke active sessions where available."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Recognise signs without jumping to conclusions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Possible warning signs include a new hotspot imitating a known network, a portal requesting unrelated credentials, repeated certificate warnings, unexpected DNS or proxy settings, or a router configuration change that nobody authorised. These observations justify caution and investigation, but they do not independently establish who is responsible or which attack technique occurred. Provider outages, misconfiguration, captive portals and device faults can produce similar symptoms."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not investigate by attacking back",
+      "body": "Do not intercept another person's traffic, try passwords on a router, scan devices or access network equipment without explicit permission. Preserve what you observed and report it to the network owner or authorised security team."
+    },
+    {
+      "type": "scenario",
+      "title": "A lookalike hotspot targets a business",
+      "setting": "A small accounting and POS services office in Port Harcourt provides guest Wi-Fi for visitors.",
+      "situation": "An employee sees two networks with nearly identical names. The newly visible network opens a portal requesting the employee's work email password and one-time verification code. A colleague says the signal is stronger on the new network and urges everyone to use it.",
+      "evidence": [
+        "The IT contact did not announce a new access point.",
+        "The portal domain differs from the organisation's approved sign-in domain.",
+        "The page asks for a work password and one-time code to provide guest internet.",
+        "The stronger signal does not establish that the hotspot is genuine."
+      ],
+      "decision": "What is the safest response before anyone signs in?",
+      "consequence": "Entering credentials and a one-time code could allow an impostor to capture authentication information or attempt account access.",
+      "response": "Do not use the suspicious hotspot or submit credentials. Confirm the approved network with the IT contact using a known channel, record the network name and portal address, and report the observation. If anyone entered details, notify the security contact immediately and secure the account from a trusted device."
+    },
+    {
+      "type": "heading",
+      "text": "A safe response and reporting process"
+    },
+    {
+      "type": "steps",
+      "title": "What individuals should do",
+      "items": [
+        "Disconnect from a network or portal that cannot be verified.",
+        "Switch to a trusted mobile connection or wait until a trusted network is available for sensitive activity.",
+        "Do not bypass browser warnings or approve unexpected certificate and profile installation requests.",
+        "Record the time, network name, displayed domain, warning text and affected device without collecting other users' private traffic.",
+        "Notify the venue, network owner, ISP or authorised IT/security contact through a verified channel.",
+        "If account information may have been exposed, use a trusted device to change the affected password, revoke sessions and review MFA and recovery settings.",
+        "Preserve relevant screenshots and alerts securely, following workplace evidence-handling rules."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Organisations should investigate using authorised records such as access-point inventories, router configuration history, DNS logs, endpoint alerts and approved network monitoring. They should establish what changed, which users or assets may be affected and whether sensitive services were reachable. Findings should distinguish observed facts from hypotheses. Escalate suspected exposure of payment systems, regulated information or business accounts according to the organisation's incident-response process."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Think in terms of attack surface and evidence",
+      "body": "A security analyst maps the network path, identifies trust boundaries and checks which controls protect each stage: wireless authentication, device configuration, name resolution, transport encryption, service authentication and access permissions. Analysts correlate multiple authorised data sources before attributing activity to a technique or actor. Good reporting records evidence, scope, time and uncertainty rather than presenting suspicion as fact."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Recognise the pattern, verify independently and report safely",
+      "body": "A copied network name, deceptive portal, unexpected redirect or exposed service deserves attention. Stop risky activity, use a trusted channel to verify, preserve observations and let authorised personnel investigate."
+    },
+    {
+      "type": "practical-action",
+      "title": "Review a network you are authorised to use",
+      "text": "Choose a home, school or workplace network you are permitted to review. Ask its owner or administrator how legitimate access points are identified, whether guest devices are isolated, who manages router updates and where suspicious network activity should be reported. Record one improvement for the responsible administrator. Do not scan, intercept or access devices or settings without explicit authorisation."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M22-L03-Q01",
+      "prompt": "What best describes an evil-twin hotspot?",
+      "options": [
+        "An unauthorised hotspot that imitates a legitimate Wi-Fi network",
+        "A router that supports two frequency bands",
+        "A normal guest network with a password",
+        "A device that automatically updates firmware"
+      ],
+      "correctOption": 0,
+      "explanation": "An evil twin imitates a trusted network name or appearance to attract connections; users should confirm the genuine network independently."
+    },
+    {
+      "id": "CT-A06-M22-L03-Q02",
+      "prompt": "A public Wi-Fi portal unexpectedly asks for your work password and one-time code. What should you do?",
+      "options": [
+        "Enter them because the portal appeared after connecting",
+        "Use the same password but omit the one-time code",
+        "Stop, disconnect and verify the process through a trusted channel",
+        "Ask another visitor to enter their credentials first"
+      ],
+      "correctOption": 2,
+      "explanation": "Unexpected credential requests may be credential harvesting. Verify the network and portal independently and never disclose one-time codes to an untrusted page."
+    },
+    {
+      "id": "CT-A06-M22-L03-Q03",
+      "prompt": "What is the purpose of DNS manipulation?",
+      "options": [
+        "To increase a router's wireless range",
+        "To alter name-resolution information so a device may reach an unintended destination",
+        "To encrypt every file stored on a phone",
+        "To identify a device's physical owner"
+      ],
+      "correctOption": 1,
+      "explanation": "DNS helps resolve domain names to network records. Manipulated responses or settings can misdirect a user, so unexpected destinations should be independently verified."
+    },
+    {
+      "id": "CT-A06-M22-L03-Q04",
+      "prompt": "You suspect a nearby network is intercepting traffic. Which response is appropriate?",
+      "options": [
+        "Capture other users' traffic to confirm the suspicion",
+        "Try default passwords on the router",
+        "Scan every device connected to the hotspot",
+        "Record observations and report them to the authorised network owner or security team"
+      ],
+      "correctOption": 3,
+      "explanation": "Investigation must be authorised. Preserve relevant observations and allow the network owner or security team to use approved monitoring and evidence."
+    }
+  ]
+},
   "CT-A06-M22-L04": {
     "lessonId": "CT-A06-M22-L04",
     "version": "1.0",
