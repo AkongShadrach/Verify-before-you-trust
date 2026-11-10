@@ -634,5 +634,179 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "Independence depends on the source's authority and whether it is genuinely separate from the original unverified claim, not simply on being another page or contact."
       }
     ]
+  },
+  {
+    lessonId: "CT-A01-M01-L05",
+    version: "1.0",
+    estimatedMinutes: 14,
+    contentStatus: "draft",
+    blocks: [
+      {
+        type: "lead",
+        text: "A trustworthy verification decision depends on more than recognising a familiar name or checking one detail. You must examine who is behind the information, the circumstances in which it was sent and the exact destination of any link, payment or requested action. Source, context and destination work together: a genuine source can be misrepresented, genuine information can be used out of context, and a safe-looking message can lead to an unsafe destination."
+      },
+      {
+        type: "heading",
+        text: "Check the source: who is responsible for this information?"
+      },
+      {
+        type: "paragraph",
+        text: "The source is the person, account, organisation, system or publication from which information appears to come. Look beyond the display name, logo or profile photograph. Ask whether the source is known, whether it has authority over the subject and whether the account or channel is the one the organisation actually uses. A genuine organisation's name copied into a message does not make that organisation the source."
+      },
+      {
+        type: "bullet-list",
+        title: "Source questions to ask",
+        items: [
+          "Who created or sent this information?",
+          "Does this person or organisation have authority to make the claim?",
+          "Is the account, email address, phone number or website genuinely associated with them?",
+          "Could the account have been impersonated or compromised?",
+          "Can the source be confirmed through a separate, established channel?"
+        ]
+      },
+      {
+        type: "heading",
+        text: "Check the context: does the information fit the situation?"
+      },
+      {
+        type: "paragraph",
+        text: "Context includes timing, purpose, history, audience and the surrounding events. A real invoice may be old, a genuine photograph may be used to advertise a false event, and a legitimate company announcement may be copied into a fake recruitment offer. Check whether the date, amount, recipient, application reference and requested action fit what you know. Consider whether the message unexpectedly changes a familiar process or introduces unusual urgency, secrecy or payment demands."
+      },
+      {
+        type: "paragraph",
+        text: "Context also matters when information is forwarded or cropped. A screenshot may omit the original sender, date, full web address or surrounding conversation. A real statement may be quoted selectively so that it appears to say something different. If important context is missing, obtain the original information from its source rather than filling the gaps with assumptions."
+      },
+      {
+        type: "heading",
+        text: "Check the destination: where will the action actually take you?"
+      },
+      {
+        type: "paragraph",
+        text: "A link's visible text may not match its actual destination. A QR code can hide a web address, a shortened link can conceal the final page, and a payment instruction can redirect money to a different beneficiary. Before opening a link or submitting information, inspect the actual domain carefully. Watch for misspellings, extra words, misleading subdomains and unexpected domain endings. HTTPS encrypts the connection to a site; it does not prove that the site belongs to the organisation it claims to represent."
+      },
+      {
+        type: "bullet-list",
+        title: "Destinations that deserve careful checking",
+        items: [
+          "A login page asking for bank, email or social media credentials.",
+          "A form requesting NIN, identity documents, card details or personal information.",
+          "A payment account or wallet address that differs from the expected recipient.",
+          "An application download or file hosted outside the provider's established channel.",
+          "A QR code or shortened link whose final destination is not clear."
+        ]
+      },
+      {
+        type: "steps",
+        title: "Use the source–context–destination check",
+        items: [
+          "Source: establish who is responsible for the claim and whether that source is genuine and authorised.",
+          "Context: check the date, purpose, surrounding conversation, expected process and whether the request makes sense.",
+          "Destination: inspect where the link, QR code, payment or download will actually lead.",
+          "Compare: make sure all three agree. A genuine source should not be used to justify an unrelated or suspicious destination.",
+          "Pause: if one critical part cannot be confirmed, do not submit information, transfer funds or grant access until it is resolved."
+        ]
+      },
+      {
+        type: "heading",
+        text: "One part can be genuine while another is unsafe"
+      },
+      {
+        type: "paragraph",
+        text: "Scams often combine real and false elements. A fraudulent advert may copy a genuine government programme name, use a real photograph of an event and direct applicants to a fake form. A real supplier's compromised account may send an invoice with accurate order details but a substituted bank account. Do not let accurate background information validate a new payment destination or an unrelated instruction. Evaluate each part of the request on its own merits."
+      },
+      {
+        type: "scenario",
+        title: "The genuine grant name and the fake application portal",
+        setting: "A youth organisation in Cross River State sees an online advert for a grant using the name and logo of a real development programme.",
+        situation: "The advert describes a real programme and includes a photograph from a previous event. It asks applicants to complete a form on a domain that contains the programme name with extra words, upload their NIN slip and pay a ₦5,000 registration fee to a personal account.",
+        evidence: [
+          "The programme name and logo belong to a real organisation.",
+          "The photograph appears to show a genuine earlier event, but it does not establish that this advert is official.",
+          "The application domain is not the programme's independently confirmed website.",
+          "The form requests sensitive identity information and the payment goes to a personal account."
+        ],
+        decision: "Does the genuine programme name make the application form and payment destination trustworthy?",
+        consequence: "Applicants may disclose identity information and send money to an unrelated person while believing they are applying to a real programme.",
+        response: "Separate the genuine programme identity from the advert, form and payment request. Visit the organisation's established website independently or contact its confirmed office to check whether the application is open and which portal and fees, if any, are authorised. Do not upload identity documents or pay until those details are confirmed."
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "HTTPS does not mean 'official'",
+        body: "A secure connection protects data in transit between your device and a website. It does not prove that the website is operated by your bank, employer, school, government agency or another trusted organisation."
+      },
+      {
+        type: "professional-insight",
+        title: "Analysts evaluate the whole chain",
+        body: "In security investigations, analysts assess provenance, surrounding events and the destination or infrastructure involved. A legitimate sender identity, a plausible story and a harmless-looking link are separate questions. Correlating them helps identify impersonation, compromised accounts, malicious redirects and payment substitution."
+      },
+      {
+        type: "practical-action",
+        title: "Inspect one real-world request",
+        items: [
+          "Choose an email, advert, invoice or message that contains a link, payment request or download. Do not open an untrusted destination just to investigate it.",
+          "Record who appears to be the source and how you can confirm that identity independently.",
+          "Check the date, purpose, expected process and whether the request fits the surrounding context.",
+          "Inspect the actual destination and compare it with the organisation's established domain or expected payment details.",
+          "Write down any mismatch and seek confirmation through a trusted route before acting."
+        ]
+      },
+      {
+        type: "callout",
+        tone: "takeaway",
+        title: "Source, context and destination must agree",
+        body: "Check who is behind the information, whether it fits the situation and where the requested action will lead. A genuine name, accurate detail or secure connection cannot make an unverified destination safe."
+      }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A01-M01-L05-Q01",
+        prompt: "An advert uses the name and logo of a real grant programme. What does that prove?",
+        options: [
+          "The advert is officially authorised",
+          "The application form is genuine",
+          "Only that the advert displays the programme's branding; its source and destination still need checking",
+          "That the registration fee is legitimate"
+        ],
+        correctOption: 2,
+        explanation: "Branding can be copied from a genuine programme. It does not establish who published the advert or whether its form and payment instructions are authorised."
+      },
+      {
+        id: "CT-A01-M01-L05-Q02",
+        prompt: "Why should you check the context of a forwarded screenshot or announcement?",
+        options: [
+          "Because forwarded content is always false",
+          "Because cropping or forwarding may remove dates, source details and information needed to interpret it accurately",
+          "Because the context is less important than the logo",
+          "Because a screenshot cannot contain genuine information"
+        ],
+        correctOption: 1,
+        explanation: "A screenshot may omit important surrounding details or be reused in a different situation. Check the original source and context before accepting its meaning."
+      },
+      {
+        id: "CT-A01-M01-L05-Q03",
+        prompt: "A website uses HTTPS and displays your bank's logo. What is the correct conclusion?",
+        options: [
+          "It is definitely the bank's official website",
+          "HTTPS proves the bank owns the domain",
+          "The connection is encrypted, but the site's identity and domain still need verification",
+          "It is safe to enter your password"
+        ],
+        correctOption: 2,
+        explanation: "HTTPS protects the connection but does not establish the operator's identity. Verify the domain through the bank's known official channel."
+      },
+      {
+        id: "CT-A01-M01-L05-Q04",
+        prompt: "A genuine supplier's invoice contains a new bank account number. What should you do?",
+        options: [
+          "Pay because the supplier and invoice are familiar",
+          "Check the new beneficiary details through a previously verified supplier contact and the normal approval process",
+          "Assume the bank account changed because the invoice says so",
+          "Send the payment to both the old and new accounts"
+        ],
+        correctOption: 1,
+        explanation: "A real supplier account or accurate invoice details do not prove a changed payment destination is genuine. Confirm the change independently before transferring money."
+      }
+    ]
   }
 };
