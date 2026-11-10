@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { AcademyLessonContent, LessonContentBlock } from "@/lib/academy/lesson-content";
 
 function ContentBlock({ block, index }: { block: LessonContentBlock; index: number }) {
@@ -15,9 +15,46 @@ function ContentBlock({ block, index }: { block: LessonContentBlock; index: numb
   return <section className="ct-lesson-practical" key={index}><span>PRACTICAL ACTION</span><h3>{block.title}</h3><ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul></section>;
 }
 
-export default function LessonContentRenderer({ content }: { content: AcademyLessonContent }) {
+export default function LessonContentRenderer({
+  content,
+  lessonId,
+  completed = false,
+  onCompleted,
+}: {
+  content: AcademyLessonContent;
+  lessonId: string;
+  completed?: boolean;
+  onCompleted?: () => void;
+}) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
+  const [saving, setSaving] = useState(false);
+  const [progressMessage, setProgressMessage] = useState("");
+  const allAnswered = useMemo(() => content.knowledgeCheck.length > 0 && content.knowledgeCheck.every((question) => answers[question.id] !== undefined && submitted[question.id]), [answers, submitted, content.knowledgeCheck]);
+
+  async function completeLesson() {
+    if (!allAnswered || completed || saving) return;
+    setSaving(true);
+    setProgressMessage("");
+    try {
+      const response = await fetch("/api/pi/learning/lesson-progress", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lessonId, action: "complete", answers }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Lesson progress could not be saved.");
+      setProgressMessage(data.newlyCompleted
+        ? `Lesson completed. Knowledge check: ${data.score}/${data.total}. No module XP is awarded at lesson level.`
+        : "This lesson was already completed. Your progress remains saved.");
+      onCompleted?.();
+    } catch (error) {
+      setProgressMessage(error instanceof Error ? error.message : "Lesson progress could not be saved. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <div className="ct-lesson-content">
@@ -25,7 +62,7 @@ export default function LessonContentRenderer({ content }: { content: AcademyLes
       <section className="ct-lesson-knowledge-check">
         <span>CHECK YOUR UNDERSTANDING</span>
         <h2>Knowledge check</h2>
-        <p>Choose an answer for each question. These practice questions provide feedback and do not award XP.</p>
+        <p>Answer every question and check your responses to record this lesson as completed. These practice questions do not award XP.</p>
         {content.knowledgeCheck.map((question, index) => {
           const selected = answers[question.id];
           const isSubmitted = Boolean(submitted[question.id]);
@@ -33,7 +70,7 @@ export default function LessonContentRenderer({ content }: { content: AcademyLes
           return <article className="ct-lesson-question" key={question.id}>
             <h3>{index + 1}. {question.prompt}</h3>
             <div className="ct-lesson-options">
-              {question.options.map((option, optionIndex) => <button type="button" key={option} className={selected === optionIndex ? "is-selected" : ""} onClick={() => { setAnswers((current) => ({ ...current, [question.id]: optionIndex })); setSubmitted((current) => ({ ...current, [question.id]: false })); }}>
+              {question.options.map((option, optionIndex) => <button type="button" key={option} className={selected === optionIndex ? "is-selected" : ""} aria-pressed={selected === optionIndex} onClick={() => { setAnswers((current) => ({ ...current, [question.id]: optionIndex })); setSubmitted((current) => ({ ...current, [question.id]: false })); }}>
                 <span>{String.fromCharCode(65 + optionIndex)}</span>{option}
               </button>)}
             </div>
@@ -41,6 +78,13 @@ export default function LessonContentRenderer({ content }: { content: AcademyLes
             {isSubmitted ? <p className={isCorrect ? "ct-lesson-feedback is-correct" : "ct-lesson-feedback is-incorrect"} role="status">{isCorrect ? "Correct. " : "Not quite. "} {question.explanation}</p> : null}
           </article>;
         })}
+        <div className="ct-lesson-completion">
+          <button type="button" className="ct-lesson-complete-button" disabled={!allAnswered || completed || saving} onClick={completeLesson}>
+            {saving ? "Saving lesson progress…" : completed ? "✓ Lesson completed" : "Complete lesson"}
+          </button>
+          {!allAnswered && !completed ? <small>Answer and check every question to complete this lesson.</small> : null}
+          {progressMessage ? <p role="status">{progressMessage}</p> : null}
+        </div>
       </section>
     </div>
   );
