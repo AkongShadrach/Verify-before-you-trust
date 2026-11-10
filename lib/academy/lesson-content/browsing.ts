@@ -958,140 +958,216 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A06-M23-L05": {
-    "lessonId": "CT-A06-M23-L05",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A redirect sends your browser from one web address to another. Redirects are common in legitimate services, such as payment processors and sign-in systems, but attackers can abuse them to hide a final destination, imitate a trusted brand or lead users to malicious pages."
-      },
-      {
-        "type": "heading",
-        "text": "Understand how redirects work"
-      },
-      {
-        "type": "paragraph",
-        "text": "A website may redirect a visitor for a normal reason: a page has moved, a user needs to sign in, a payment is being processed or a language-specific page is selected. A redirect is not automatically malicious. The important questions are whether the destination is expected, whether the transition is explained and whether the final domain is trustworthy."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Redirect-related warning signs",
-        "items": [
-          "A shortened or obscured link hides the destination before opening.",
-          "The browser passes through several unrelated domains without a clear reason.",
-          "The final page imitates a bank, wallet or government service on an unrelated domain.",
-          "A page opens unexpected pop-ups, downloads or permission prompts.",
-          "The destination asks for passwords, card PINs, OTPs or recovery phrases unexpectedly.",
-          "The URL changes after you enter credentials or submit a payment."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A wallet connection request changes destination",
-        "setting": "A cryptocurrency user in Nigeria follows a link shared in a community chat for a token claim.",
-        "situation": "The link passes through a short URL and then redirects to a site that imitates a wallet provider. The page asks the user to connect a wallet and enter a recovery phrase to validate eligibility.",
-        "evidence": [
-          "The original destination was hidden by a short link.",
-          "The final domain is not the wallet provider's known domain.",
-          "The page requests a recovery phrase.",
-          "The offer promises a token reward with a short claim deadline."
-        ],
-        "decision": "Should the user continue because the page uses familiar wallet branding?",
-        "consequence": "Disclosing a recovery phrase can give an attacker control over the wallet and its assets.",
-        "response": "Close the page. Never enter a recovery phrase into an unsolicited claim page or share it with support. Verify the campaign through official project channels reached independently, and inspect wallet permissions only through trusted wallet interfaces."
-      },
-      {
-        "type": "heading",
-        "text": "Inspect the destination without interacting"
-      },
-      {
-        "type": "steps",
-        "title": "Safer handling of suspicious redirects",
-        "items": [
-          "Avoid opening unexpected shortened links when the destination is unclear.",
-          "Use a reputable link-expansion or security-checking service only when appropriate, and do not submit private or access-controlled URLs to public scanners.",
-          "If a page redirects unexpectedly, stop before entering information or downloading files.",
-          "Check the final domain carefully and compare it with the service's official address.",
-          "Do not accept unexpected downloads, browser notifications or device permissions.",
-          "If credentials were entered, secure the account from a trusted device and revoke unfamiliar sessions.",
-          "Preserve the original message, visible URLs and timestamps for reporting."
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "Be careful when inspecting links: some URLs contain private access tokens, password-reset codes or invitation secrets. Do not paste such URLs into public analysis services or share them in public forums. Use an approved internal process or redact sensitive query values before seeking help."
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Never enter a wallet recovery phrase to complete a claim or connection",
-        "body": "A legitimate wallet connection should not require you to reveal the recovery phrase. Anyone who obtains it may be able to restore the wallet elsewhere."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Analyse the whole redirect chain",
-        "body": "Security analysts record the initial URL, each redirect response, the final destination, timestamps and relevant page behaviour. They use controlled environments and avoid exposing personal tokens or credentials. A redirect chain is evidence to assess, not proof of maliciousness by itself."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Check where the browser finally takes you",
-        "body": "A trusted-looking first link can end at an unrelated site. Verify the final domain and never disclose secrets to complete an unexpected process."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M23-L05-Q01",
-        "prompt": "Are all website redirects malicious?",
-        "options": [
-          "Yes, every redirect is an attack",
-          "No; redirects can be legitimate, but the final destination should be checked",
-          "Only redirects from banks are safe",
-          "Only redirects on mobile devices matter"
-        ],
-        "correctOption": 1,
-        "explanation": "Redirects are common in legitimate workflows; assess whether the destination is expected and trustworthy."
-      },
-      {
-        "id": "CT-A06-M23-L05-Q02",
-        "prompt": "A token-claim page asks for your wallet recovery phrase. What should you do?",
-        "options": [
-          "Enter it to prove ownership",
-          "Close the page and verify the campaign through official channels",
-          "Send it to the community moderator",
-          "Paste it into a public URL scanner"
-        ],
-        "correctOption": 1,
-        "explanation": "A recovery phrase must remain secret and should never be disclosed for a claim."
-      },
-      {
-        "id": "CT-A06-M23-L05-Q03",
-        "prompt": "Why should private reset or invitation URLs not be submitted to public scanners?",
-        "options": [
-          "They may contain access tokens or secrets",
-          "Scanners always delete accounts",
-          "The URL becomes shorter",
-          "It changes the website certificate"
-        ],
-        "correctOption": 0,
-        "explanation": "A private URL can contain tokens that grant access to an account or resource."
-      },
-      {
-        "id": "CT-A06-M23-L05-Q04",
-        "prompt": "What should you record when investigating a suspicious redirect?",
-        "options": [
-          "The initial URL, redirect sequence, final destination and timestamps",
-          "Only the page's background colour",
-          "Your account password",
-          "The OTP displayed on screen"
-        ],
-        "correctOption": 0,
-        "explanation": "The redirect chain and timing help establish what the browser was directed to."
-      }
-    ]
-  },
+  "lessonId": "CT-A06-M23-L05",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A redirect sends your browser from one web address to another. Redirects are common in legitimate services, including sign-in, payment processing and pages that have moved. Attackers can also abuse them to conceal a final destination, imitate a trusted organisation or lead visitors to phishing and malware pages. The key is not to fear every redirect, but to understand where the browser is taking you and whether that destination is expected."
+    },
+    {
+      "type": "heading",
+      "text": "Understand how redirects work"
+    },
+    {
+      "type": "paragraph",
+      "text": "A redirect occurs when a website or web application instructs the browser to request another address. It may happen because a page has moved, a user needs to sign in, a language or region is selected, or a payment service is handing the visitor back to a merchant. Redirects can be initiated by the server, by a web page or by application logic. A redirect is not automatically malicious; its context, sequence and final destination matter."
+    },
+    {
+      "type": "paragraph",
+      "text": "Some legitimate services use several domains. For example, a merchant may send a customer to a recognised payment provider and then return the customer to the merchant's confirmation page. The transition should make sense for the task. Unexpected changes to unrelated domains, requests for unusual secrets or downloads, and unexplained urgency deserve closer attention."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise suspicious redirect patterns"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Warning signs to investigate",
+      "items": [
+        "A shortened or obscured link hides the destination before opening.",
+        "The browser passes through several unrelated domains without a clear reason.",
+        "The final page imitates a bank, wallet, government service or delivery company on an unrelated domain.",
+        "The destination changes after you enter credentials, approve a sign-in or submit a payment.",
+        "A page opens unexpected pop-ups, downloads, browser notifications or device-permission prompts.",
+        "The page asks for a password, card PIN, one-time code, private key or recovery phrase unexpectedly.",
+        "A link uses urgency, a prize or a threat to pressure you into continuing."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand shortened links and tracking redirects"
+    },
+    {
+      "type": "paragraph",
+      "text": "URL-shortening services create shorter addresses that forward visitors to longer destinations. Organisations also use tracking links to measure clicks or route users through campaign systems. These services can be legitimate, but the visible short address may not reveal the final destination. Do not assume that a link is safe because it came from a familiar chat group or appears to use a recognised shortening service."
+    },
+    {
+      "type": "paragraph",
+      "text": "Where appropriate, use a reputable link-expansion or security-checking service to inspect an unfamiliar destination. Do not submit private or access-controlled URLs to public scanners. A password-reset link, invitation link or personalised document URL may contain tokens that grant access to an account or resource. Treat those values like secrets."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise malicious web-page behaviour"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Behaviours that should make you stop",
+      "items": [
+        "A page repeatedly redirects you to unrelated advertising, login or payment sites.",
+        "A fake alert claims your device is infected and tells you to call a number or install remote-access software.",
+        "A page opens unexpected tabs, downloads files or requests extensions.",
+        "The site asks you to disable browser protection or ignore a security warning.",
+        "A supposed wallet, bank or support page asks you to disclose authentication secrets.",
+        "A payment flow changes the beneficiary, amount or destination without a clear explanation.",
+        "A page prevents ordinary navigation or uses countdowns and repeated prompts to pressure you."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Some malicious pages attempt to abuse browser notifications so that alarming messages continue to appear after you leave the site. If you accidentally allowed notifications from an unfamiliar website, review your browser's site settings and revoke that permission. Do not click the notification to investigate it; open the browser settings directly."
+    },
+    {
+      "type": "heading",
+      "text": "Check the final destination"
+    },
+    {
+      "type": "steps",
+      "title": "Safer handling of an unexpected redirect",
+      "items": [
+        "Pause when a link or page takes you somewhere you did not expect.",
+        "Do not enter credentials, payment information or personal details while the destination is uncertain.",
+        "Read the complete final hostname and compare it with the official address of the service you intended to use.",
+        "Ask whether the redirect makes sense for the task—for example, a known payment provider during checkout.",
+        "If the final domain is unrelated or the request is unusual, close the page and reach the service independently.",
+        "Do not accept unexpected downloads, browser notifications, extensions or device permissions.",
+        "Preserve the original message, visible URLs, screenshots and timestamps for reporting, without sharing private tokens."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Protect sensitive information in URLs"
+    },
+    {
+      "type": "paragraph",
+      "text": "A URL may contain query parameters or fragments used for search, tracking, account recovery, invitations or access to a private resource. Some links contain password-reset tokens, session identifiers or other secrets. Anyone who obtains a valid access token may be able to use it, depending on the service. Do not paste personalised URLs into public forums, chat rooms or third-party scanners. If you need help, use an approved support process and remove sensitive values before sharing a link."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Never enter a wallet recovery phrase to complete a claim or connection",
+      "body": "A legitimate wallet connection should not require you to reveal your recovery phrase. Anyone who obtains it may be able to restore the wallet elsewhere and control its assets. Keep it offline and private."
+    },
+    {
+      "type": "scenario",
+      "title": "A wallet connection request changes destination",
+      "setting": "A cryptocurrency user in Nigeria follows a token-claim link shared in a community chat.",
+      "situation": "The link passes through a short URL and redirects to a page that imitates a wallet provider. The page asks the user to connect a wallet and enter a recovery phrase to validate eligibility before a short claim deadline.",
+      "evidence": [
+        "The original destination was hidden by a shortened link.",
+        "The final domain is not the wallet provider's independently confirmed domain.",
+        "The page requests a recovery phrase, which should never be disclosed to claim a reward.",
+        "The offer uses a short deadline to pressure the user."
+      ],
+      "decision": "Should the user continue because the page uses familiar wallet branding and promises a token reward?",
+      "consequence": "Disclosing the recovery phrase may allow an attacker to restore the wallet and transfer its assets. A redirect can deliver the victim to a convincing imitation page without making the page legitimate.",
+      "response": "Close the page and do not enter the phrase or approve unexpected wallet actions. Verify the campaign through official project channels reached independently. Use only the wallet's trusted interface to review connected applications and permissions. If the phrase was disclosed, treat the wallet as compromised and follow a trusted incident-response process."
+    },
+    {
+      "type": "heading",
+      "text": "If a redirect leads to a suspicious page"
+    },
+    {
+      "type": "steps",
+      "title": "Respond safely",
+      "items": [
+        "Close the suspicious tab and do not revisit the page merely to investigate it.",
+        "If you entered a password, open the genuine service independently, change the password and review active sessions and recovery details.",
+        "If you disclosed a one-time code or approved an unexpected login, contact the provider immediately.",
+        "If you entered card or banking details, notify your bank or payment provider through its official channel.",
+        "If you connected a wallet or approved a transaction, review activity using the wallet's trusted interface and seek reputable assistance; never share the recovery phrase with helpers.",
+        "If you downloaded or installed a file, stop using the affected device for sensitive activity and seek trusted technical support.",
+        "Preserve the original message, initial URL, final URL, screenshots and timestamps. Report the link to the platform and impersonated organisation."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "How security professionals examine redirect chains"
+    },
+    {
+      "type": "paragraph",
+      "text": "A redirect chain is the sequence of addresses and responses that takes a browser from its initial link to the final page. Analysts may record the initial URL, each redirect destination, response details, timestamps, page behaviour and the final hostname. They use controlled environments and approved tools, avoid exposing personal tokens or credentials, and distinguish suspicious behaviour from proof of compromise. Users should not repeatedly visit suspected pages or run unknown scripts to investigate them."
+    },
+    {
+      "type": "professional-insight",
+      "title": "Analyse the whole chain, not just the first link",
+      "body": "Security analysts correlate the original message, URL structure, redirect sequence, final domain, certificate context, page behaviour and threat-intelligence results. A redirect chain is evidence to assess, not proof of maliciousness by itself. Safe analysis protects credentials, access tokens and the analyst's own environment."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Check where the browser finally takes you",
+      "body": "A trusted-looking first link can end at an unrelated site. Verify the final domain, question unexpected requests and never disclose secrets to complete an unsolicited process."
+    },
+    {
+      "type": "practical-action",
+      "title": "Review a link without exposing private information",
+      "text": "Choose a public, non-personal link from a trusted organisation or an example supplied in a security-awareness exercise. Inspect the visible destination and, where your browser provides it, preview the link before opening it. If you use an approved link-expansion tool, never submit a password-reset, invitation or personalised access URL. Record what makes the destination trustworthy or uncertain; do not enter credentials or download files."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M23-L05-Q01",
+      "prompt": "Are all website redirects malicious?",
+      "options": [
+        "Yes, every redirect is an attack",
+        "No; redirects can be legitimate, but the final destination and context should be checked",
+        "Only redirects from financial websites are safe",
+        "Only redirects on mobile devices need attention"
+      ],
+      "correctOption": 1,
+      "explanation": "Legitimate services use redirects for sign-in, payments and moved pages. Check whether the transition is expected and whether the final destination is trustworthy."
+    },
+    {
+      "id": "CT-A06-M23-L05-Q02",
+      "prompt": "A token-claim page reached through a shortened link asks for your wallet recovery phrase. What should you do?",
+      "options": [
+        "Enter it to prove wallet ownership",
+        "Send it to the community moderator",
+        "Close the page and verify the campaign through independently reached official channels",
+        "Paste the phrase into a public URL scanner"
+      ],
+      "correctOption": 2,
+      "explanation": "A recovery phrase is a secret that can give someone control of the wallet. It must never be disclosed to claim a reward or prove eligibility."
+    },
+    {
+      "id": "CT-A06-M23-L05-Q03",
+      "prompt": "Why should a private password-reset or invitation URL not be submitted to a public link scanner?",
+      "options": [
+        "It may contain an access token or secret that grants access to an account or resource",
+        "A scanner automatically changes the website certificate",
+        "A scanner makes the URL expire immediately",
+        "The URL becomes too short to recognise"
+      ],
+      "correctOption": 0,
+      "explanation": "Personalised URLs can contain tokens or invitation secrets. Sharing them with a public service may expose access to the intended account or resource."
+    },
+    {
+      "id": "CT-A06-M23-L05-Q04",
+      "prompt": "Which information is useful when documenting a suspicious redirect for an authorised security team?",
+      "options": [
+        "The user's password and one-time code",
+        "Only the page's background colour",
+        "A private recovery phrase used to test the page",
+        "The initial URL, observed redirect sequence, final destination and timestamps, with secrets protected"
+      ],
+      "correctOption": 3,
+      "explanation": "The chain and its timing help establish where the browser was directed. Credentials, one-time codes and recovery phrases must never be included in the evidence."
+    }
+  ]
+},
   "CT-A06-M23-L06": {
     "lessonId": "CT-A06-M23-L06",
     "version": "1.0",
