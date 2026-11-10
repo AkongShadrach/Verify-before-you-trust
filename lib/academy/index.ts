@@ -1,3 +1,4 @@
+export { RECOGNISE_PHISHING_MESSAGES_LESSON_CONTENT } from "./lesson-content/recognise-phishing-messages";
 export * from "./types";
 export * from "./curriculum";
 export { VERIFICATION_MINDSET_LESSON_CONTENT } from "./lesson-content/verification-mindset";
