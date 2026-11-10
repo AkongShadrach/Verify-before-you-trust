@@ -1582,28 +1582,53 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
   "CT-A09-M31-L06": {
     "lessonId": "CT-A09-M31-L06",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "A clear financial incident record helps you explain what happened, support a bank dispute and track follow-up. Preserve original records and distinguish what you personally observed from what another person told you. Keep secrets out of the report and share sensitive transaction details only with appropriate verified institutions."
+        "text": "A clear financial incident record helps you explain what happened, support a bank dispute and track follow-up. Preserve original records, distinguish observed facts from assumptions, and keep a reliable chronology of every action. Documentation does not guarantee reimbursement, but it helps institutions and authorised investigators understand the event and assess the available response."
       },
       {
         "type": "heading",
-        "text": "Build a financial incident timeline"
+        "text": "Build a factual incident timeline"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the earliest relevant event and move forward in time. Record when the payment request arrived, when you authorised or rejected it, when the transaction occurred, when you noticed the problem and when you contacted the provider. Use the date, local time and time zone where relevant. If a time is approximate, label it as approximate instead of presenting it as exact."
       },
       {
         "type": "bullet-list",
         "title": "Record the key facts",
         "items": [
-          "When the suspicious event occurred and when you noticed it.",
-          "The account or payment instrument involved, described without exposing full credentials.",
-          "The transaction amount, currency, reference and displayed beneficiary or merchant.",
-          "The payment channel, such as mobile banking, card, POS, USSD or transfer.",
-          "What you authorised and what you did not authorise.",
-          "Relevant messages, calls, receipts, alerts and documents.",
-          "The time you contacted the institution, the case reference and the instructions received."
+          "The date and time of the suspicious event and when it was discovered.",
+          "The affected account or payment instrument, described without exposing full credentials.",
+          "The amount, currency, transaction reference and displayed beneficiary or merchant.",
+          "The payment channel, such as mobile banking, card, POS, USSD, transfer or digital wallet.",
+          "What you authorised, what you did not authorise and what remains uncertain.",
+          "Relevant calls, messages, receipts, alerts, emails and documents.",
+          "When each provider was contacted, the complaint reference and instructions received."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Separate facts, reports and assumptions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful report does not guess who committed the fraud or state unverified conclusions as facts. Write that a transaction was unfamiliar if you do not recognise it. If a supplier denied changing bank details, record when and how that denial was independently confirmed. Attribute information received from another person to that person. Mark unresolved details as unknown and update the record when verified information becomes available."
+      },
+      {
+        "type": "steps",
+        "title": "Create a chronological incident log",
+        "items": [
+          "Assign the incident a simple reference for your own records.",
+          "Enter the event date, time and time zone for each important development.",
+          "Describe what happened in neutral, factual language.",
+          "Identify the source of the information, such as a bank alert, receipt or phone call.",
+          "Record the action taken and the provider or person contacted.",
+          "Add the case reference, response and any promised next step.",
+          "Correct errors transparently by adding a dated note rather than silently altering the original entry."
         ]
       },
       {
@@ -1612,7 +1637,40 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
       },
       {
         "type": "paragraph",
-        "text": "Keep original receipts, bank alerts, emails, SMS messages and screenshots where possible. Do not edit the only copy or delete the original conversation. If you annotate a copy, retain the original separately. Record the source and time of each item. Redact passwords, PINs, OTPs, full card security codes and recovery phrases before sharing any evidence."
+        "text": "Keep original receipts, bank alerts, emails, SMS messages, chat records and screenshots where possible. Do not edit the only copy, crop away relevant context or delete the original conversation. If you need to annotate or redact a copy, retain the original separately and clearly label the working copy. Record where each item came from and when it was collected."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence that may support a financial incident report",
+        "items": [
+          "Bank statements, transaction notifications and official payment receipts.",
+          "Transaction references, session identifiers and merchant or terminal details.",
+          "Original emails, invoices, messages and relevant message headers where available.",
+          "Call logs and notes of conversations, including dates and the numbers used.",
+          "Screenshots that show the relevant content and surrounding context.",
+          "Provider complaint acknowledgements, case references and written responses.",
+          "A dated list of protective actions, documents submitted and follow-up contacts."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Preserve first; annotate a separate copy",
+        "body": "Keep original records unchanged where possible. If you need to highlight, crop or redact information for a particular recipient, work on a copy and retain the original securely."
+      },
+      {
+        "type": "heading",
+        "text": "Protect private information in evidence"
+      },
+      {
+        "type": "paragraph",
+        "text": "A statement, receipt or screenshot can expose sensitive financial and personal information. Share only the material needed by the verified institution or appropriate investigator, and use its secure submission channel. Redact passwords, PINs, OTPs, full card security codes, private keys and wallet recovery phrases. Do not publish full statements or identity documents on social media, and do not send authentication secrets to anyone claiming to investigate."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Evidence should not expose more than it proves",
+        "body": "Keep original records secure and redact authentication secrets before sharing copies. A legitimate bank or investigator does not need your PIN, OTP, password or wallet recovery phrase."
       },
       {
         "type": "scenario",
@@ -1631,45 +1689,125 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
       },
       {
         "type": "heading",
-        "text": "Track the complaint"
+        "text": "Track the complaint from first contact to resolution"
+      },
+      {
+        "type": "paragraph",
+        "text": "A complaint reference is the link between your incident record and the provider's case process. Record the reference exactly as supplied, the date and channel of submission, and any next steps or deadlines communicated. If you speak with a representative, note the date, time, department or identifier provided and a neutral summary of the advice. Ask for written confirmation when available."
       },
       {
         "type": "steps",
         "title": "Follow-up record",
         "items": [
           "Create a dated timeline of the event and every response action.",
-          "Keep the bank or provider's complaint reference and the channel used.",
-          "Record the names or reference identifiers of official representatives where provided.",
-          "Note documents submitted, deadlines communicated and responses received.",
-          "Ask for the institution's stated complaint escalation route if the issue remains unresolved.",
-          "Keep copies of formal complaints and written decisions.",
+          "Keep the bank or provider's complaint reference and the verified channel used.",
+          "Record the documents submitted and retain proof of submission.",
+          "Note the provider's stated response time, deadlines and any additional requirements.",
+          "Follow up through the official case channel and refer to the existing case number.",
+          "Ask for the documented complaint escalation route if the issue remains unresolved.",
+          "Keep copies of formal complaints, acknowledgements and written decisions.",
           "Report new unauthorised activity immediately rather than waiting for the original case to close."
         ]
       },
       {
         "type": "heading",
-        "text": "Protect private information in evidence"
+        "text": "Follow up without weakening the evidence"
       },
       {
         "type": "paragraph",
-        "text": "A transaction reference, beneficiary detail or account statement may reveal sensitive financial activity. Share only what the verified institution or appropriate investigator needs. Never attach a PIN, OTP, password, private key or wallet recovery phrase to a complaint."
+        "text": "When you receive an update, add it to the timeline with its source and date. If the provider asks for more information, submit only what is requested through the verified channel and keep a copy. If you disagree with a response, explain the specific issue, attach relevant evidence and ask what review or escalation process applies. Avoid repeatedly opening unrelated cases for the same event if the provider has instructed you to use one existing reference."
       },
       {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Evidence should not expose more than it proves",
-        "body": "Keep original records secure and redact authentication secrets. Do not post full statements, card details or transaction records publicly."
+        "type": "scenario",
+        "title": "A complaint receives no clear update",
+        "setting": "A trader in Port Harcourt reports an unauthorised transfer through the bank's official complaint channel.",
+        "situation": "The trader receives a case reference but hears nothing further. A social-media account claiming to be a bank escalation officer offers to speed up the investigation in exchange for the transaction receipt and an OTP.",
+        "evidence": [
+          "The bank's original complaint reference is available.",
+          "No verified update has been received through the bank's official channel.",
+          "The social-media account contacted the trader unexpectedly.",
+          "The account asks for an OTP and financial evidence through a private message."
+        ],
+        "decision": "How should the trader pursue the complaint?",
+        "consequence": "Sharing an OTP could expose the account to further compromise and sending records to an impersonator could disclose sensitive information.",
+        "response": "Do not reply with an OTP or sensitive documents. Preserve the suspicious message, return to the bank's verified complaint channel, quote the existing case reference and ask for a status update and the formal escalation route."
+      },
+      {
+        "type": "heading",
+        "text": "Escalate through the correct official route"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the provider's response is delayed or unsatisfactory, follow its formal complaint process and consult current guidance from the relevant regulator or official authority. The correct escalation route and any applicable timelines depend on the institution and payment service. For a Nigerian bank complaint, retain the bank's reference and evidence that its internal complaint process was used, then verify the current escalation requirements directly with the relevant official regulator. Do not rely on old posts, informal agents or people promising guaranteed recovery."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Before escalating a complaint",
+        "items": [
+          "Confirm the provider's official complaint process and any stated response timeline.",
+          "Keep the original case reference and copies of the complaint and supporting records.",
+          "Summarise what outcome you requested and what response you received.",
+          "Identify the specific unresolved issue and attach relevant evidence.",
+          "Check the current official regulator or authority guidance for eligibility and submission requirements.",
+          "Keep the escalation reference and continue recording updates."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A business prepares a formal escalation",
+        "setting": "A small business in Ugep has reported a fraudulent supplier payment to its bank and completed the bank's requested complaint steps.",
+        "situation": "The business receives a written response that does not address the transaction reference it supplied. The finance lead wants to escalate but has only scattered screenshots and no single timeline.",
+        "evidence": [
+          "The original complaint reference and bank response are available.",
+          "The transaction receipt and supplier email are preserved.",
+          "The bank's response does not address one material point.",
+          "The business has not yet organised its supporting records."
+        ],
+        "decision": "What should the finance lead prepare before using the formal escalation route?",
+        "consequence": "A disorganised submission may make the unresolved issue difficult to understand and delay review.",
+        "response": "Prepare a factual timeline, attach the original complaint and response, identify the unanswered point, include relevant transaction and communication evidence, and verify the current official escalation requirements."
+      },
+      {
+        "type": "heading",
+        "text": "Store incident records securely"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep incident files in a secure location with access limited to people who need them. Use a clear folder structure and descriptive filenames that include dates and document types without exposing full account numbers. Maintain a separate list of case references and follow-up dates. For an organisation, follow its retention, access-control and privacy policies. Do not forward sensitive evidence to personal accounts or public groups for convenience."
       },
       {
         "type": "professional-insight",
         "title": "A chronology improves dispute handling",
-        "body": "A structured record allows investigators to compare authorisation, settlement, merchant and notification times. Clear references reduce ambiguity when a case passes between teams or institutions."
+        "body": "A structured record allows authorised reviewers to compare transaction, authorisation, settlement, merchant and notification times. Clear references reduce ambiguity when a case passes between teams or institutions. Consistent evidence handling also helps an organisation learn from the incident and improve payment controls."
+      },
+      {
+        "type": "heading",
+        "text": "Close the incident record responsibly"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not mark a case resolved merely because a provider has acknowledged the complaint. Record the final written outcome, any reversal or reimbursement actually received, remaining disputed items and any protective controls still required. If the matter remains open, record the next action and follow-up date. After resolution, review how the incident occurred and identify a practical control that could reduce the chance of recurrence."
       },
       {
         "type": "callout",
         "tone": "takeaway",
         "title": "Keep a factual timeline and follow the case",
-        "body": "Preserve original evidence, record case references, protect sensitive information and escalate through the institution's documented process."
+        "body": "Preserve original evidence, record case references, protect sensitive information and escalate through the institution's documented process. Report new unauthorised activity immediately."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a complete financial incident case file",
+        "items": [
+          "Use a fictional unauthorised transfer or POS dispute and write a chronological incident timeline.",
+          "Separate confirmed facts, information reported by others and details that remain unknown.",
+          "List the transaction references, payment channel, amount, date and beneficiary or merchant details available.",
+          "Create an evidence inventory showing each item's source, date collected and secure storage location.",
+          "Explain how you would preserve original messages and receipts while making redacted copies for submission.",
+          "Draft a follow-up entry containing the provider, official channel, complaint reference, response and next action.",
+          "Write a short escalation summary identifying the unresolved issue and evidence that supports it.",
+          "List the secrets and sensitive details that must never appear in the report.",
+          "Define what evidence of an actual resolution would be recorded before closing the case."
+        ]
       }
     ],
     "knowledgeCheck": [
@@ -1682,7 +1820,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "PIN and OTP",
           "A guess about the suspect's identity"
         ],
-        "correctOption": 1,
+        "correctOption": 2,
         "explanation": "A factual timeline helps institutions reconstruct the event."
       },
       {
@@ -1694,7 +1832,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "They replace the bank's case reference",
           "They should be edited before storage"
         ],
-        "correctOption": 0,
+        "correctOption": 3,
         "explanation": "Original records help establish what was communicated and when."
       },
       {
@@ -1706,7 +1844,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "The transaction reference requested by the bank",
           "The merchant descriptor"
         ],
-        "correctOption": 1,
+        "correctOption": 0,
         "explanation": "Do not expose credentials or authentication secrets in incident evidence."
       },
       {
