@@ -7,7 +7,7 @@ import { ArrowLeft, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
 import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
-import "../../../academy-v2.css";
+import "../../../../academy-v2.css";
 
 type IndividualLessonProgress = { lesson_id: string; status: "started" | "completed"; completed_at: string | null };
 
@@ -42,7 +42,7 @@ export default function AcademyLessonPage() {
       body: JSON.stringify({ lessonId: params.lessonId, action: "start" }),
     }).catch(() => undefined);
     return () => { active = false; };
-  }, [params.lessonId, record]);
+  }, [params.lessonId]);
 
   if (!record || record.module.slug !== params.slug || !record.lesson.title) {
     return <main className="ct-dashboard-loading"><div className="ct-loading-mark">C</div><p>Lesson not found or its original title is awaiting recovery.</p><Link href="/pi/dashboard/academy">Return to the Academy</Link></main>;
