@@ -637,7 +637,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
   "CT-A09-M31-L03": {
     "lessonId": "CT-A09-M31-L03",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -709,6 +709,184 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Fraudsters may demand taxes, clearance charges or verification deposits. Verify every new payment request independently and never pay an unsolicited recovery agent."
       },
       {
+        "type": "heading",
+        "text": "Understand the payment path before reporting"
+      },
+      {
+        "type": "paragraph",
+        "text": "A fraudulent transfer may involve a sending bank, a receiving bank, a payment service provider, a mobile-money operator, a merchant or an exchange. The first report should normally go to the institution that sent or processed the payment from your account. If another provider handled the payment, report through that provider's official channel as well. Do not delay the initial report while trying to identify every institution involved."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Identify the payment channel",
+        "items": [
+          "Bank-to-bank transfer: capture the sending account's transaction reference and beneficiary details.",
+          "USSD or mobile banking: record the channel, date, time and confirmation message.",
+          "Card or POS payment: preserve the receipt, terminal or merchant details and card transaction reference.",
+          "Mobile money or payment wallet: contact the provider that holds the wallet and identify the receiving account if visible.",
+          "Cryptocurrency exchange transfer: report to the exchange if it processed the withdrawal and preserve the transaction hash and destination address.",
+          "Business payment platform: notify the account administrator and payment provider using approved incident channels."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare a complete and factual report"
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful report explains what happened in chronological order. State what you intended to pay, what actually happened, how the instruction was received, when the payment was made and when the fraud was discovered. Distinguish facts you can verify from details you only suspect. If you were deceived into approving a transfer, explain that accurately. Do not change the description to fit what you think the bank wants to hear."
+      },
+      {
+        "type": "steps",
+        "title": "Build the incident timeline",
+        "items": [
+          "Record when the original request, invoice or payment instruction arrived.",
+          "Record how you verified or failed to verify the recipient and payment details.",
+          "Record the time and amount of the transfer and the channel used.",
+          "Record when you first suspected fraud and what evidence led to that conclusion.",
+          "Record when you contacted the sending institution and the case reference issued.",
+          "Record subsequent contacts, instructions, submissions and responses.",
+          "Keep original messages, emails, invoices and receipts in their original form where possible."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Request specific action from the sending institution"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tell the institution that the payment is suspected to be fraudulent and ask what immediate steps it can take. Depending on the payment system and circumstances, it may be able to trace the transaction, send a notification to the receiving institution, request a recall, restrict access to the affected account or advise on a formal dispute. Ask whether it needs a signed complaint, identity verification or supporting documents. A request is not a guarantee that funds can be stopped or returned."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask the bank or provider",
+        "items": [
+          "Has the report been registered as suspected fraud, and what is its reference number?",
+          "Can the transaction be traced or a recall request initiated?",
+          "Can the receiving institution be notified urgently?",
+          "What documents or forms are required to continue the investigation?",
+          "What protective action should be taken on the sending account?",
+          "What is the expected next update and how should the case be followed up?",
+          "What is the formal complaint escalation route if the matter remains unresolved?"
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not contact the suspected recipient to negotiate a refund",
+        "body": "Direct contact may alert the fraudster, expose more personal information or lead to further manipulation. Preserve the details and let the financial institutions or appropriate authorities advise on the next steps."
+      },
+      {
+        "type": "heading",
+        "text": "Report payment redirection and impersonation"
+      },
+      {
+        "type": "paragraph",
+        "text": "In invoice or supplier fraud, an attacker may impersonate a known supplier, employee or executive and change payment details. Contact the genuine supplier or colleague through a previously known phone number or another independent channel to confirm what happened. Notify your own organisation's finance and security contacts. Preserve the original email, message headers where available, invoice versions and approval records. Do not rely on a reply within the same suspicious email thread as independent verification."
+      },
+      {
+        "type": "scenario",
+        "title": "A supplier's payment details are changed in an email thread",
+        "setting": "A small construction business in Port Harcourt receives an invoice that appears to be from a regular materials supplier.",
+        "situation": "An email in the existing thread requests payment to a new account. The finance officer transfers the funds, then calls the supplier using a saved number and learns that the supplier never changed its bank details.",
+        "evidence": [
+          "The new account details appeared only in the email instruction.",
+          "The supplier independently denies requesting the change.",
+          "The transfer is recent and has an identifiable transaction reference.",
+          "The email thread and invoice versions are still available."
+        ],
+        "decision": "What should the business report and preserve?",
+        "consequence": "The fraudulent payment may be harder to trace if reporting is delayed, and the same impersonation may target other suppliers or staff.",
+        "response": "Contact the sending bank immediately through its verified fraud channel, identify the transfer as suspected invoice redirection, request available trace or recall action, preserve the email and invoice records, notify internal finance and security leads, and warn the genuine supplier through the saved contact number."
+      },
+      {
+        "type": "heading",
+        "text": "Report cryptocurrency and digital-asset transfers accurately"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the payment involved a cryptocurrency exchange or custodial service, report through the exchange's official support and security process immediately. Preserve the asset, amount, network, destination address, transaction hash and time. If the transfer is already confirmed on a blockchain, a bank-style reversal may not be available. Do not give anyone a wallet recovery phrase or private key, and do not pay a person who claims they can reverse a confirmed blockchain transaction. If a bank transfer funded the exchange deposit, report that bank transaction separately to the sending institution."
+      },
+      {
+        "type": "heading",
+        "text": "Submit evidence safely"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence to retain and submit when requested",
+        "items": [
+          "Official transaction receipt, statement entry and transaction reference.",
+          "Beneficiary or recipient details as displayed by the provider.",
+          "Original invoice, payment request and relevant email or message.",
+          "Call logs and contact details relevant to the suspected deception.",
+          "Screenshots showing the relevant context, with unrelated sensitive details protected.",
+          "A dated incident timeline and the financial institution's complaint reference.",
+          "Copies of forms or documents submitted and proof of submission."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Submit records only through a verified provider channel. Keep an untouched copy of original evidence. Do not publish account statements, identity documents or full account details on social media. Redact passwords, PINs, OTPs, card security codes, wallet recovery phrases and unrelated personal information. If the provider requests identity documents, use its documented secure submission process."
+      },
+      {
+        "type": "heading",
+        "text": "Understand escalation and official reporting"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the payment institution does not resolve the matter, follow its formal complaint escalation process and consult current guidance from the relevant financial regulator or official law-enforcement channel. The appropriate route may depend on the type of institution, payment service and incident. For a Nigerian bank complaint, first use the bank's official complaint process and keep its reference and response records. Verify current regulator requirements directly rather than relying on old online posts or informal advice."
+      },
+      {
+        "type": "steps",
+        "title": "Manage a reported fraud case",
+        "items": [
+          "Keep the complaint reference and contact details for the institution's official case channel.",
+          "Submit any requested supporting records within the stated process.",
+          "Ask for confirmation that the report has been received and registered.",
+          "Follow up using the reference and keep a dated record of every update.",
+          "If the response is unsatisfactory, request the formal escalation route and applicable timelines.",
+          "Where appropriate, report suspected criminal activity to the relevant official authority and retain the report reference.",
+          "Continue monitoring the affected account and follow the provider's security instructions."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A victim is targeted by a fake recovery investigator",
+        "setting": "A resident in Calabar reports a fraudulent transfer to a bank and later receives a message from someone claiming to work with a financial-crime investigation team.",
+        "situation": "The sender promises to recover the funds if the victim pays an administrative fee and forwards a one-time banking code.",
+        "evidence": [
+          "The sender contacted the victim unexpectedly.",
+          "The sender requests an upfront fee outside the bank's complaint process.",
+          "The sender asks for a one-time authentication code.",
+          "The bank has already issued an official complaint reference."
+        ],
+        "decision": "Should the victim pay or provide the code to speed up recovery?",
+        "consequence": "The victim may lose additional money or give an attacker the ability to access the account.",
+        "response": "Do not pay or share the code. Preserve the message, block or report the sender as appropriate and continue the case through the bank's verified complaint channel and any appropriate official reporting route."
+      },
+      {
+        "type": "heading",
+        "text": "Protect against repeat payment fraud"
+      },
+      {
+        "type": "paragraph",
+        "text": "After reporting, review how the fraudulent instruction was trusted. Check whether a mailbox, supplier account, staff account or device was compromised. Update internal payment verification procedures, especially for new beneficiaries and changes to supplier bank details. Require independent confirmation using a known contact route and, for organisations, appropriate separation of payment preparation and approval. Warn relevant staff and suppliers without circulating sensitive account information."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare a formal fraudulent-transfer report",
+        "items": [
+          "Use a fictional payment-redirection incident and write a short factual timeline.",
+          "List the sending institution, payment channel, amount, time and transaction reference.",
+          "Record the beneficiary details as displayed, without inventing missing information.",
+          "Identify the original payment request and the evidence that suggests fraud.",
+          "Draft the questions you would ask about tracing, recall, receiving-bank notification and account protection.",
+          "List the evidence you would submit through the verified complaint channel.",
+          "Write down how you would store the case reference and follow up or escalate.",
+          "Identify one independent verification control that could prevent the same fraud from recurring."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Beneficiary details help the investigation",
         "body": "Payment references and receiving-account details allow institutions to identify the transaction route. A rapid report may support a trace or request to the receiving institution, but the outcome depends on timing and available controls."
@@ -720,56 +898,56 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Use official financial-institution processes, keep case references and avoid promises of guaranteed recovery."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A09-M31-L03-Q01",
-        "prompt": "What should you do immediately after discovering a fraudulent transfer?",
-        "options": [
-          "Contact the sending institution through its official fraud channel",
-          "Pay the recipient another fee",
-          "Delete the invoice",
-          "Wait several weeks"
-        ],
-        "correctOption": 0,
-        "explanation": "Prompt reporting gives the institution the earliest opportunity to assess available action."
-      },
-      {
-        "id": "CT-A09-M31-L03-Q02",
-        "prompt": "Which details help a bank investigate a transfer?",
-        "options": [
-          "Only the sender's profile photo",
-          "Transaction reference, time, amount and beneficiary details",
-          "The sender's OTP",
-          "A recovery phrase"
-        ],
-        "correctOption": 1,
-        "explanation": "Transaction identifiers and beneficiary information help trace the payment."
-      },
-      {
-        "id": "CT-A09-M31-L03-Q03",
-        "prompt": "What should you understand about a recall request?",
-        "options": [
-          "It guarantees a refund",
-          "It may be available but success is not guaranteed",
-          "It replaces formal reporting",
-          "It is performed by any social media agent"
-        ],
-        "correctOption": 1,
-        "explanation": "A recall depends on payment type, timing and receiving institution action."
-      },
-      {
-        "id": "CT-A09-M31-L03-Q04",
-        "prompt": "Why preserve the fraudulent invoice and email?",
-        "options": [
-          "They may show how payment instructions were manipulated",
-          "They guarantee the sender's identity",
-          "They reverse the transfer automatically",
-          "They replace the bank reference"
-        ],
-        "correctOption": 0,
-        "explanation": "Original communications can support the investigation into payment redirection."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A09-M31-L03-Q01",
+          "prompt": "What should you do immediately after discovering a fraudulent transfer?",
+          "options": [
+            "Pay the recipient another fee",
+            "Contact the sending institution through its official fraud channel",
+            "Delete the invoice",
+            "Wait several weeks"
+          ],
+          "correctOption": 1,
+          "explanation": "Prompt reporting gives the institution the earliest opportunity to assess available action."
+        },
+        {
+          "id": "CT-A09-M31-L03-Q02",
+          "prompt": "Which details help a bank investigate a transfer?",
+          "options": [
+            "Only the sender's profile photo",
+            "The sender's OTP",
+            "A recovery phrase",
+            "Transaction reference, time, amount and beneficiary details"
+          ],
+          "correctOption": 3,
+          "explanation": "Transaction identifiers and beneficiary information help trace the payment."
+        },
+        {
+          "id": "CT-A09-M31-L03-Q03",
+          "prompt": "What should you understand about a recall request?",
+          "options": [
+            "It may be available but success is not guaranteed",
+            "It guarantees a refund",
+            "It replaces formal reporting",
+            "It is performed by any social media agent"
+          ],
+          "correctOption": 0,
+          "explanation": "A recall depends on payment type, timing and receiving institution action."
+        },
+        {
+          "id": "CT-A09-M31-L03-Q04",
+          "prompt": "Why preserve the fraudulent invoice and email?",
+          "options": [
+            "They guarantee the sender's identity",
+            "They reverse the transfer automatically",
+            "They may show how payment instructions were manipulated",
+            "They replace the bank reference"
+          ],
+          "correctOption": 2,
+          "explanation": "Original communications can support the investigation into payment redirection."
+        }
+      ]
   },
   "CT-A09-M31-L04": {
     "lessonId": "CT-A09-M31-L04",
