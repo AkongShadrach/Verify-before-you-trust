@@ -31,7 +31,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { id: "CT-A06-M18-L01-Q03", prompt: "A message tells you to install an unknown APK to protect your bank account. What is the safest response?", options: ["Install it immediately", "Forward it to friends", "Verify independently with the bank and do not install the untrusted file", "Disable all phone security settings"], correctOption: 2, explanation: "An unexpected message is not an authoritative source. Verify through the bank's official app or a trusted contact channel." },
       { id: "CT-A06-M18-L01-Q04", prompt: "Why should you protect the email account connected to your device?", options: ["It can help recover other accounts and services", "It makes the battery last longer", "It replaces the screen lock", "It prevents every application from collecting data"], correctOption: 0, explanation: "Email is often used for account recovery and security notifications, so its protection affects the security of other services." }
     ]
-  }
+  },
 
   "CT-A06-M18-L02": {
     "lessonId": "CT-A06-M18-L02",
