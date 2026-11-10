@@ -175,39 +175,213 @@ export const SIM_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-"CT-A06-M20-L02":{
-lessonId:"CT-A06-M20-L02",version:"1.0",estimatedMinutes:13,contentStatus:"draft",
-blocks:[
-{type:"lead",text:"A SIM-swap attack occurs when an attacker fraudulently persuades or manipulates a mobile operator into moving a victim's number to a SIM or eSIM controlled by the attacker. The attacker may then receive calls and SMS intended for the victim."},
-{type:"heading",text:"How a SIM swap can happen"},
-{type:"paragraph",text:"An attacker may collect personal information from data leaks, social media or direct manipulation. They may impersonate the subscriber, exploit weak verification or compromise a support account. The operator then activates the number on another SIM or eSIM. The original handset may lose service while the attacker receives communications sent to the number."},
-{type:"bullet-list",title:"Common attacker objectives",items:["Receive SMS one-time codes and password-reset messages.","Take over email, social media or messaging accounts.","Attempt access to financial services that rely on the number.","Impersonate the victim to contacts or business customers.","Use the number to reset other accounts and expand the compromise."]},
-{type:"paragraph",text:"A SIM swap is not the same as stealing a phone, cloning a SIM or legitimately porting a number. The process and terminology vary by operator and country; the central risk is unauthorised control of the number."},
-{type:"scenario",title:"The phone suddenly loses network service",setting:"A trader in Lagos notices calls and SMS stop arriving. A friend then reports receiving a message from the trader's number asking for urgent financial help.",situation:"The trader did not request a SIM replacement and cannot tell whether the cause is an outage or account takeover.",evidence:["The loss of service is unexpected.","A contact received an unusual request.","No SIM replacement was requested.","The cause has not been confirmed by the operator."],decision:"Should the trader assume the SIM has definitely been swapped?",consequence:"Outages and device faults can also cause service loss, but delay could allow an actual takeover to continue.",response:"Treat the combination as urgent but unconfirmed. Contact the operator and bank using trusted channels, ask about recent SIM changes, warn contacts through another channel and secure linked accounts from a trusted device."},
-{type:"callout",tone:"principle",title:"No signal alone is not proof",body:"Coverage problems and device faults can cause service loss. Suspicion increases when it coincides with an unauthorised replacement notification, unexpected account changes or messages sent from your number. Verify with the operator."},
-{type:"steps",title:"Reduce the risk before an attack",items:["Ask your operator which safeguards are available for SIM replacement and number porting.","Keep identity details and account credentials private.","Avoid publishing phone number, date of birth and other identity clues together.","Use app-based authentication or passkeys for important accounts where available.","Enable transaction alerts and independent account notifications where offered.","Create a recovery plan that does not depend entirely on the same number."]},
-{type:"callout",tone:"warning",title:"Customer-care impersonation may follow an account event",body:"A scammer may contact you after a genuine or attempted SIM change and claim they can reverse it. Do not use a number supplied by an unexpected caller; independently reach the operator."},
-{type:"professional-insight",title:"SIM swapping is an identity-provider compromise",body:"The attacker targets the process binding a subscriber identity to a number. Effective defence spans operator account controls, identity verification, phishing resistance and downstream account recovery design."},
-{type:"callout",tone:"takeaway",title:"Treat unexpected number loss as a signal to verify quickly",body:"Do not jump to a conclusion, but do not ignore unexplained service loss when other suspicious activity appears."}
-],
-knowledgeCheck:[
-{id:"CT-A06-M20-L02-Q01",prompt:"What happens in a SIM-swap attack?",options:["The battery is replaced","A number is fraudulently moved to a SIM controlled by an attacker","The phone changes its IMEI","A bank reverses a transfer"],correctOption:1,explanation:"The attacker attempts to take control of the victim's number through an unauthorised SIM or eSIM change."},
-{id:"CT-A06-M20-L02-Q02",prompt:"A phone suddenly shows no service. What is the most accurate conclusion?",options:["A SIM swap is certain","The phone is definitely tracked","It is a warning sign to investigate, not proof by itself","The bank account is already empty"],correctOption:2,explanation:"Coverage or device faults can also cause service loss. Check with the operator and seek corroborating evidence."},
-{id:"CT-A06-M20-L02-Q03",prompt:"Why might an attacker want control of a victim's number?",options:["To receive SMS codes and recovery messages","To increase data allowance","To repair the handset","To change screen resolution"],correctOption:0,explanation:"Number control can expose SMS-based authentication and recovery flows."}
-,
+"CT-A06-M20-L02":   {
+    "lessonId": "CT-A06-M20-L02",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
       {
-        "id": "CT-A06-M20-L02-Q04",
-        "prompt": "What is SIM swapping?",
+        "type": "lead",
+        "text": "A SIM-swap attack happens when a criminal fraudulently persuades or manipulates a mobile operator into moving a victim's phone number to a SIM or eSIM controlled by the criminal. Calls and messages intended for the victim may then reach the attacker. The goal is often to exploit accounts that still rely on the phone number for sign-in, recovery or verification."
+      },
+      {
+        "type": "heading",
+        "text": "How a SIM-swap attack works"
+      },
+      {
+        "type": "steps",
+        "title": "A common attack sequence",
+        "items": [
+          "The attacker selects a target whose phone number is connected to valuable accounts.",
+          "The attacker gathers identity clues from public posts, data leaks, phishing, stolen documents or previous conversations.",
+          "The attacker contacts the mobile operator or abuses a compromised account or support process, pretending to be the subscriber or an authorised representative.",
+          "The attacker requests a SIM replacement, eSIM activation or another change that transfers the number.",
+          "If the operator accepts the request, the number may become active on the attacker's SIM while the victim's original service is interrupted.",
+          "The attacker tests calls or messages and may attempt to reset passwords, intercept SMS codes or impersonate the victim.",
+          "The attacker may use access to one account to reach other services, contacts or financial accounts."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The attack does not require the criminal to physically take the victim's phone. It targets the process that links a mobile subscription and number to a SIM or eSIM. Exact procedures and safeguards differ between operators and countries."
+      },
+      {
+        "type": "heading",
+        "text": "Information criminals may exploit"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Information that can help an impersonation attempt",
+        "items": [
+          "Full name, phone number, date of birth or address shared publicly or exposed in a breach.",
+          "Identity-document details or photographs obtained through phishing, theft or unsafe sharing.",
+          "Account numbers, recent top-up details or other information an operator may use in customer-support checks.",
+          "Answers to security questions that can be guessed from social media or public records.",
+          "Access to an email account or other channel used to receive operator notifications.",
+          "A convincing story about a lost, damaged or inaccessible SIM that pressures support staff to act quickly."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Knowing personal details does not prove that a caller owns a number. Information may be copied, leaked or guessed. Never assume that a person is legitimate simply because they know your name, address or recent activity."
+      },
+      {
+        "type": "heading",
+        "text": "What attackers may do after taking control"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Potential follow-on activity",
+        "items": [
+          "Receive SMS one-time codes or password-reset messages sent to the number.",
+          "Attempt to access email, social media, messaging or financial services that use SMS recovery.",
+          "Impersonate the victim to family members, colleagues, customers or business partners.",
+          "Change recovery details to make it harder for the victim to regain access.",
+          "Use access to one account to attempt further account takeovers or financial fraud."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A successful SIM swap does not automatically give access to every account linked to the number. Each service has its own authentication and recovery controls. However, if SMS is a recovery factor or the attacker already has other information, number takeover can become an important step in a wider attack."
+      },
+      {
+        "type": "scenario",
+        "title": "The phone suddenly loses network service",
+        "setting": "A trader in Lagos notices that calls and SMS stop arriving. A business contact then reports receiving a message from the trader's number asking for urgent financial help.",
+        "situation": "The trader did not request a SIM replacement and cannot tell whether the cause is a network outage, a damaged SIM or an unauthorised number transfer.",
+        "evidence": [
+          "The loss of service is unexpected.",
+          "A contact received an unusual request apparently from the trader's number.",
+          "The trader did not authorise a SIM or eSIM change.",
+          "The cause has not yet been confirmed by the mobile operator."
+        ],
+        "decision": "Should the trader assume the SIM has definitely been swapped, or ignore the signs until service returns?",
+        "consequence": "A network outage or device fault can also interrupt service, but delay during a real takeover may allow the attacker to target linked accounts and contacts.",
+        "response": "Treat the combination as urgent but unconfirmed. Use another phone or trusted channel to contact the operator and ask whether a SIM or account change occurred. Contact the bank through its official channel, warn contacts through another route and secure important accounts from a separate trusted device."
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish a SIM swap from ordinary service loss"
+      },
+      {
+        "type": "paragraph",
+        "text": "A sudden loss of signal is a warning sign to investigate, not proof by itself. Coverage problems, outages, unpaid service, a damaged SIM, handset faults or account suspension can produce similar symptoms. Suspicion increases when service loss coincides with an unexpected SIM-change notification, unexplained operator-account activity, password-reset alerts or messages sent from your number that you did not write."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "No signal alone is not proof",
+        "body": "Verify with the operator and look for corroborating evidence. Do not make public accusations or assume the cause before checking, but respond promptly when important accounts may be at risk."
+      },
+      {
+        "type": "heading",
+        "text": "Reduce the risk before an attack"
+      },
+      {
+        "type": "steps",
+        "title": "Protect your mobile subscription and linked accounts",
+        "items": [
+          "Ask your operator which safeguards are available for SIM replacement, eSIM activation and number porting.",
+          "Protect the operator account with a unique password and any additional authentication or account PIN the provider offers.",
+          "Keep identity information private and avoid publishing several identity clues together.",
+          "Use passkeys, security keys or authenticator apps for important accounts where supported, rather than relying only on SMS.",
+          "Secure the email account that can reset other accounts and review its recovery methods and active sessions.",
+          "Enable transaction and account-change alerts through independent channels where available.",
+          "Keep a safe recovery method that does not depend entirely on the same mobile number.",
+          "Treat unexpected operator calls, messages and requests for OTPs as unverified until you contact the provider independently."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Respond quickly if a SIM swap is suspected"
+      },
+      {
+        "type": "steps",
+        "title": "Initial response actions",
+        "items": [
+          "Use another phone or trusted device to contact the mobile operator through its official channel. Ask whether a replacement, eSIM activation or porting request was processed and request suspension or reversal of an unauthorised change where possible.",
+          "Contact your bank and other critical services through verified channels. Explain that your number may be compromised and ask what account protections or transaction controls are available.",
+          "Secure your primary email and other important accounts from a separate trusted device. Change exposed passwords and revoke unfamiliar sessions.",
+          "Warn family, colleagues and customers through another channel that messages from your number may not be genuine until service is restored and control is confirmed.",
+          "Preserve operator notifications, messages, timestamps, transaction records and case references. Report suspected fraud to relevant providers and authorities as appropriate.",
+          "After the operator restores the number, review account recovery settings, authentication methods and recent activity. Do not assume service restoration alone has secured every account."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Beware of follow-up recovery impostors",
+        "body": "After a SIM incident, another criminal may claim to be able to reverse the transfer or restore your line. Do not use numbers or links supplied by unexpected callers. Contact the operator independently."
+      },
+      {
+        "type": "professional-insight",
+        "title": "SIM swapping is an identity-provider compromise",
+        "body": "The attacker targets the process that binds a subscriber identity to a number. Effective defence spans operator account controls, robust identity verification, phishing-resistant authentication and recovery processes for downstream services. Organisations should not treat SMS delivery as strong proof of identity on its own."
+      },
+      {
+        "type": "practical-action",
+        "title": "Prepare for a number-takeover incident",
+        "body": "Save your mobile operator's official contact route somewhere accessible without your primary SIM. Identify your bank's verified emergency contact channel and list the critical accounts that use your number for recovery. Check which accounts support a passkey, security key or authenticator app. Do not share actual account numbers, passwords or OTPs while doing this exercise."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Treat unexpected number loss as a signal to verify quickly",
+        "body": "A SIM swap can redirect calls and messages without taking your handset. Investigate unusual service loss promptly, confirm changes with the operator and secure the accounts that depend on the number."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M20-L02-Q01",
+        "prompt": "What happens in a SIM-swap attack?",
         "options": [
-          "Changing a phone wallpaper",
-          "An unauthorised or fraudulent transfer of a phone number to another SIM or service",
-          "Replacing a damaged charging cable",
-          "Moving contacts between phones"
+          "The battery is replaced",
+          "A phone number is fraudulently transferred to a SIM or eSIM controlled by an attacker",
+          "The phone's IMEI is automatically changed",
+          "A bank reverses a completed transfer"
         ],
         "correctOption": 1,
-        "explanation": "SIM swapping can transfer control of a number and may expose services that rely on it for authentication or recovery."
+        "explanation": "A SIM swap fraudulently transfers control of a mobile number to a SIM or eSIM controlled by someone else."
+      },
+      {
+        "id": "CT-A06-M20-L02-Q02",
+        "prompt": "A phone suddenly shows no mobile service. What is the most accurate conclusion?",
+        "options": [
+          "A SIM swap is certain",
+          "The phone is definitely being tracked",
+          "It is a warning sign to investigate, but not proof by itself",
+          "The linked bank account has already been emptied"
+        ],
+        "correctOption": 2,
+        "explanation": "Network outages, coverage problems and device faults can also interrupt service. Confirm with the operator and check for other evidence."
+      },
+      {
+        "id": "CT-A06-M20-L02-Q03",
+        "prompt": "Why might an attacker want control of a victim's phone number?",
+        "options": [
+          "To receive SMS codes and account-recovery messages",
+          "To increase the victim's data allowance",
+          "To repair the victim's handset remotely",
+          "To change the victim's screen resolution"
+        ],
+        "correctOption": 0,
+        "explanation": "If services rely on SMS for verification or recovery, control of the number may help an attacker attempt account takeover."
+      },
+      {
+        "id": "CT-A06-M20-L02-Q04",
+        "prompt": "After an operator confirms an unauthorised SIM replacement, what should the subscriber prioritise?",
+        "options": [
+          "Wait several days before contacting anyone",
+          "Contact the operator and critical service providers through verified channels, then secure linked accounts",
+          "Post the SIM PIN publicly to warn others",
+          "Assume restoring the phone signal automatically secures every account"
+        ],
+        "correctOption": 1,
+        "explanation": "The operator must address the unauthorised subscription change, while banks and other services may need separate account protections and session reviews."
       }
-    ]},
+    ]
+  },
 "CT-A06-M20-L03":{
 lessonId:"CT-A06-M20-L03",version:"1.0",estimatedMinutes:12,contentStatus:"draft",
 blocks:[
