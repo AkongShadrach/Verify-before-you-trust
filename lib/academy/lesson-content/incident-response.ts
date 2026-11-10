@@ -662,7 +662,7 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A08-M29-L03": {
     "lessonId": "CT-A08-M29-L03",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -732,6 +732,183 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Pause suspicious payments and contact the relevant bank, service provider or emergency support through a verified channel. Preserve evidence while taking urgent protective action."
       },
       {
+        "type": "heading",
+        "text": "Understand the difference between severity and priority"
+      },
+      {
+        "type": "paragraph",
+        "text": "Severity describes how serious the consequences could be. Priority describes how quickly the response should act, considering severity, likelihood, scope and time. A severe weakness may need planned remediation if it is not currently exposed, while a moderate issue may become urgent when an attacker is actively exploiting it. Priority is therefore a decision about what must happen first, not simply a label attached to a technical finding."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Factors that influence incident priority",
+        "items": [
+          "Impact: possible financial loss, privacy harm, operational disruption, safety consequences or damage to trust.",
+          "Likelihood: how credible the threat is, based on available evidence and exposure.",
+          "Activity: whether unauthorised access, data transfer, encryption or financial movement is happening now.",
+          "Scope: the number of people, accounts, devices, systems or locations affected.",
+          "Exposure: whether sensitive information, privileged access or critical services are involved.",
+          "Time sensitivity: whether a short response window exists before harm becomes harder to prevent.",
+          "Recoverability: whether the affected asset or transaction can be restored or reversed.",
+          "Dependencies: whether one compromised account or service can provide access to other important assets."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Use a simple priority classification"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Illustrative response levels",
+        "items": [
+          "Critical: active theft, ongoing ransomware, exposed cryptocurrency recovery phrase with assets at risk, or a threat to personal safety. Act immediately and engage the relevant specialist or authority.",
+          "High: confirmed unauthorised account access, sensitive data exposure or a compromised business account that could enable further harm. Contain promptly and escalate to the responsible team or provider.",
+          "Moderate: credible suspicious activity with no confirmed ongoing access or loss, where further verification and timely protective action are needed.",
+          "Low: an isolated, unverified alert with no supporting evidence and no apparent ongoing impact. Validate, document and monitor according to policy."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Priority labels are guides, not excuses to delay",
+        "body": "Use your organisation's incident policy where one exists. When the impact could be severe or the situation is uncertain, escalate rather than independently downgrading the incident."
+      },
+      {
+        "type": "heading",
+        "text": "Identify what is affected and what depends on it"
+      },
+      {
+        "type": "paragraph",
+        "text": "A compromised email account can create risk beyond the inbox. It may be used to reset banking, social media, cloud storage or work accounts. A compromised phone number may affect accounts that rely on SMS recovery. A business administrator account may control multiple users, customer records or production services. Risk assessment should therefore map the affected asset and the important accounts or services connected to it."
+      },
+      {
+        "type": "steps",
+        "title": "Map the scope of a suspected incident",
+        "items": [
+          "Name the directly affected asset, such as a phone, email account, wallet, bank account, laptop or business service.",
+          "Identify the owner and the person or team authorised to make decisions about it.",
+          "List connected accounts and recovery methods that may also be exposed.",
+          "Determine whether customer, employee, student or other third-party information may be involved.",
+          "Check whether the event affects one person, a team, a whole organisation or an external service.",
+          "Avoid accessing unrelated accounts or collecting personal information that is not needed for the assessment.",
+          "Record what is known, what is suspected and what remains unknown."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Assess evidence and confidence carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Separate observations from conclusions. 'A new sign-in appears at 09:14' is an observation. 'A named person stole the account' is an attribution claim that may not be supported. Preserve the original notification, record where it came from and verify it in the official service. Consider ordinary explanations such as shared networks, travel, synchronisation, software updates or provider errors. Do not let uncertainty about attribution prevent protective action when the risk itself is credible."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A useful confidence scale",
+        "items": [
+          "Unverified: a report or alert has been received, but it has not yet been checked independently.",
+          "Supported: one or more reliable sources support the concern, but important details remain unclear.",
+          "Confirmed: reliable records or direct observations establish that unauthorised activity or an incident occurred.",
+          "Unknown: the available information is insufficient to classify the event. State this openly and identify the next safe verification step."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not confuse confidence with impact",
+        "body": "A low-confidence report can still describe a potentially critical event. Treat credible immediate danger cautiously, verify quickly and escalate while facts are being established."
+      },
+      {
+        "type": "heading",
+        "text": "Consider people, privacy and operational consequences"
+      },
+      {
+        "type": "paragraph",
+        "text": "Risk is not limited to the device or account. A compromised school account may expose learner records. A small business email incident may divert supplier payments and expose customer information. A personal identity-document leak may create risks of impersonation. Consider who could be harmed, what information is involved, whether essential services are affected and whether a formal reporting obligation may apply. Follow the relevant organisation's privacy, legal and incident-reporting procedures rather than making unsupported public claims."
+      },
+      {
+        "type": "scenario",
+        "title": "A school administrator account may be exposed",
+        "setting": "A secondary school in Cross River State receives a warning that an administrator account downloaded a large number of learner records late at night.",
+        "situation": "The administrator says they were not working at that time. The account has permission to access student details and staff records, but the school has not yet established whether the download was successful.",
+        "evidence": [
+          "The activity occurred outside the administrator's normal working pattern.",
+          "The account has access to sensitive personal information.",
+          "The account owner does not recognise the activity.",
+          "The extent of any data access or copying is not yet confirmed."
+        ],
+        "decision": "What should determine the urgency and who should be involved?",
+        "consequence": "If the account remains accessible to an unauthorised person, more records could be viewed or copied. Premature public claims could also expose private information or spread inaccurate details.",
+        "response": "Escalate to the authorised school technology or incident lead immediately, verify the activity using approved logs, protect the account and preserve relevant records. Limit access to the investigation and follow the school's privacy and reporting procedures."
+      },
+      {
+        "type": "heading",
+        "text": "Choose actions that reduce harm without destroying evidence"
+      },
+      {
+        "type": "steps",
+        "title": "Turn assessment into safe priorities",
+        "items": [
+          "Stop an imminent payment or transfer using the bank's or provider's verified process.",
+          "Protect a compromised account using a trusted device and the provider's official recovery or security procedure.",
+          "Escalate suspected business, school or organisational incidents to the designated incident lead.",
+          "Avoid wiping, factory-resetting or reinstalling a potentially affected device before appropriate evidence and response needs are considered.",
+          "Do not confront a suspected attacker or attempt unauthorised counter-access.",
+          "Preserve relevant messages, timestamps, transaction references and system records securely.",
+          "Assign an owner and a next review time for every important action."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Protective action and evidence preservation can happen together. For example, a bank can be asked to secure an account while the account holder records transaction references and alert times. A security team can restrict a compromised account while retaining relevant authentication logs. If an immediate threat to life or physical safety exists, contact the appropriate emergency service first and follow its instructions."
+      },
+      {
+        "type": "heading",
+        "text": "Communicate the risk clearly"
+      },
+      {
+        "type": "bullet-list",
+        "title": "What an incident update should contain",
+        "items": [
+          "A short description of the observed event without speculation about who caused it.",
+          "The time first observed and the time zone where relevant.",
+          "The assets, accounts, people or services potentially affected.",
+          "The known or possible impact, including whether harm appears ongoing.",
+          "Actions already taken and any action that must happen immediately.",
+          "The person or team responsible for the next step and how to reach them securely.",
+          "A clear statement of what is not yet known."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A crypto wallet recovery phrase may have been exposed",
+        "setting": "A user in Ugep enters a wallet recovery phrase into a website advertised as a wallet synchronisation service.",
+        "situation": "The user realises the website was not the wallet provider's official service. No unauthorised transfer is visible yet, but the phrase may have been copied.",
+        "evidence": [
+          "The recovery phrase was entered into an unverified website.",
+          "A recovery phrase can provide control over the wallet.",
+          "No theft has been confirmed, but an attacker may act later.",
+          "The user's remaining assets may still be at risk."
+        ],
+        "decision": "Should the user classify this as low priority because no transaction has appeared?",
+        "consequence": "Waiting for a visible loss may give an attacker time to move assets. A recovery phrase should be treated as compromised once disclosed to an untrusted party.",
+        "response": "Use a clean, trusted device and a genuine wallet application to seek a safe recovery path. If assets remain, move them to a newly created secure wallet whose recovery phrase has never been exposed, following trusted wallet guidance. Never enter the old phrase into another recovery website or share it with support agents."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a short incident risk assessment",
+        "items": [
+          "Choose a fictional incident such as a suspicious bank transfer, compromised email account or exposed school record.",
+          "Identify the affected asset, its owner and the important accounts or services connected to it.",
+          "Describe the possible impact on money, privacy, operations, identity or safety.",
+          "State whether the threat appears active, completed, suspected or unverified.",
+          "Choose a provisional priority and explain which evidence supports it.",
+          "List the first safe action, the person or provider to notify and the evidence to preserve.",
+          "Write one important unknown and the next safe way to verify it.",
+          "Review the assessment when new evidence changes the scope, impact or urgency."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Prioritisation balances impact, likelihood and time",
         "body": "Incident teams assess asset criticality, exposure, attacker capability, scope and ongoing activity. A high-impact event with active exploitation receives immediate containment even while the full investigation continues."
@@ -743,56 +920,56 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Identify what is at risk, whether the threat is active and which action will reduce harm fastest without compromising evidence."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M29-L03-Q01",
-        "prompt": "Which incident normally requires urgent action?",
-        "options": [
-          "A routine software update",
-          "An active unauthorised financial transfer",
-          "A harmless display preference change",
-          "A planned password rotation"
-        ],
-        "correctOption": 1,
-        "explanation": "An active financial transfer can cause immediate and difficult-to-reverse loss."
-      },
-      {
-        "id": "CT-A08-M29-L03-Q02",
-        "prompt": "A supplier receives an unexpected bank-account change request by email. What is the safest immediate action?",
-        "options": [
-          "Pay the new account",
-          "Verify the change through a separately known contact route and pause payment",
-          "Reply to the email asking for confirmation",
-          "Assume the sender is genuine"
-        ],
-        "correctOption": 1,
-        "explanation": "A separate verified channel helps prevent business email compromise payment fraud."
-      },
-      {
-        "id": "CT-A08-M29-L03-Q03",
-        "prompt": "Why should risk assessment be updated as evidence changes?",
-        "options": [
-          "The first assessment is always final",
-          "New evidence can change the incident's scope, impact and urgency",
-          "It removes the need to preserve records",
-          "It guarantees attribution"
-        ],
-        "correctOption": 1,
-        "explanation": "Incident assessment is provisional and should reflect reliable new information."
-      },
-      {
-        "id": "CT-A08-M29-L03-Q04",
-        "prompt": "What should guide immediate response priority?",
-        "options": [
-          "The loudest person in a group chat",
-          "Potential impact, whether harm is active and the time available to act",
-          "The number of screenshots",
-          "The attacker's claimed identity"
-        ],
-        "correctOption": 1,
-        "explanation": "Prioritisation focuses on harm, scope and ongoing threat."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M29-L03-Q01",
+          "prompt": "Which incident normally requires urgent action?",
+          "options": [
+            "A routine software update",
+            "A harmless display preference change",
+            "An active unauthorised financial transfer",
+            "A planned password rotation"
+          ],
+          "correctOption": 2,
+          "explanation": "An active financial transfer can cause immediate and difficult-to-reverse loss."
+        },
+        {
+          "id": "CT-A08-M29-L03-Q02",
+          "prompt": "A supplier receives an unexpected bank-account change request by email. What is the safest immediate action?",
+          "options": [
+            "Verify the change through a separately known contact route and pause payment",
+            "Pay the new account",
+            "Reply to the email asking for confirmation",
+            "Assume the sender is genuine"
+          ],
+          "correctOption": 0,
+          "explanation": "A separate verified channel helps prevent business email compromise payment fraud."
+        },
+        {
+          "id": "CT-A08-M29-L03-Q03",
+          "prompt": "Why should risk assessment be updated as evidence changes?",
+          "options": [
+            "The first assessment is always final",
+            "It removes the need to preserve records",
+            "It guarantees attribution",
+            "New evidence can change the incident's scope, impact and urgency"
+          ],
+          "correctOption": 3,
+          "explanation": "Incident assessment is provisional and should reflect reliable new information."
+        },
+        {
+          "id": "CT-A08-M29-L03-Q04",
+          "prompt": "What should guide immediate response priority?",
+          "options": [
+            "The loudest person in a group chat",
+            "Potential impact, whether harm is active and the time available to act",
+            "The number of screenshots",
+            "The attacker's claimed identity"
+          ],
+          "correctOption": 1,
+          "explanation": "Prioritisation focuses on harm, scope and ongoing threat."
+        }
+      ]
   },
   "CT-A08-M29-L04": {
     "lessonId": "CT-A08-M29-L04",
