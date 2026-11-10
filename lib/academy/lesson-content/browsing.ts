@@ -719,135 +719,244 @@ export const BROWSING_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A06-M23-L04": {
-    "lessonId": "CT-A06-M23-L04",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Browser security warnings are designed to help you recognise risky connections, downloads and websites. They may be inconvenient, but dismissing them without understanding the cause can expose credentials or devices. Pause, read the warning and use a trusted route to resolve the issue."
-      },
-      {
-        "type": "heading",
-        "text": "Understand common browser warnings"
-      },
-      {
-        "type": "bullet-list",
-        "title": "Warnings you may encounter",
-        "items": [
-          "Certificate or privacy warning: the browser cannot establish a trusted secure connection to the requested domain.",
-          "Deceptive-site or phishing warning: the browser or its protection service has identified a page as potentially harmful.",
-          "Malware or dangerous-download warning: a file or page may pose a security risk.",
-          "Insecure-content warning: some page elements are loaded without the expected protection.",
-          "Permission prompt: a site requests access to location, camera, microphone, notifications or other device features."
-        ]
-      },
-      {
-        "type": "paragraph",
-        "text": "Warnings are signals that need interpretation. A certificate warning can result from an expired certificate, domain mismatch, untrusted issuer, incorrect device clock or network interception. A phishing warning may be based on reputation and page indicators. False positives can occur, but you should not bypass a warning on a sensitive site simply because the page looks familiar."
-      },
-      {
-        "type": "scenario",
-        "title": "A browser blocks a supposed bank login page",
-        "setting": "A customer in Lagos opens a link from a message claiming that the bank's mobile service has moved to a new portal.",
-        "situation": "The browser displays a red warning that the page may be deceptive. The message says the warning is a mistake and instructs the customer to continue.",
-        "evidence": [
-          "The link was unsolicited.",
-          "The browser identifies a potential deceptive site.",
-          "The destination domain is unfamiliar.",
-          "The message pressures the customer to ignore the warning."
-        ],
-        "decision": "Should the customer proceed because the message says the warning is false?",
-        "consequence": "The page may be designed to steal credentials, and bypassing the warning removes an important protective barrier.",
-        "response": "Do not proceed. Close the page, open the bank's official app or known website independently, and report the message to the bank through a verified channel."
-      },
-      {
-        "type": "heading",
-        "text": "Handle warnings safely"
-      },
-      {
-        "type": "steps",
-        "title": "What to do when a warning appears",
-        "items": [
-          "Stop before entering credentials, payment details or personal information.",
-          "Read the warning and identify whether it concerns the connection, the page, a download or a permission request.",
-          "Check the domain and reach the service through an independently verified address.",
-          "For certificate issues, check device date and time and contact the service through trusted support; do not bypass the warning on sensitive services.",
-          "For dangerous-download warnings, cancel the download unless an authorised security process confirms the file and source.",
-          "Grant camera, microphone, location or notification permissions only when necessary and expected; review permissions later.",
-          "Report suspected phishing or malware using the browser, platform or organisation's official reporting process."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Do not follow instructions from the suspicious page to disable browser protection",
-        "body": "A page that tells you to ignore warnings, install a certificate, disable safe browsing or turn off security tools may be trying to remove safeguards. Verify any technical instruction with an authorised support team."
-      },
-      {
-        "type": "professional-insight",
-        "title": "A warning is an event to investigate",
-        "body": "Analysts record the exact warning, URL, timestamp, browser version, certificate details and network context. They distinguish a user-facing warning from confirmed compromise and preserve relevant evidence without repeatedly visiting the suspected site."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Pause and verify before proceeding",
-        "body": "A warning is not an obstacle to click through. Understand its cause and use an independently trusted route."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M23-L04-Q01",
-        "prompt": "A browser displays a deceptive-site warning for a bank login link. What is the safest action?",
-        "options": [
-          "Continue because the message says it is safe",
-          "Close the page and reach the bank through a known official channel",
-          "Disable safe browsing",
-          "Enter a small amount of information first"
-        ],
-        "correctOption": 1,
-        "explanation": "Do not bypass a phishing warning; verify the destination independently."
-      },
-      {
-        "id": "CT-A06-M23-L04-Q02",
-        "prompt": "What can cause a certificate warning?",
-        "options": [
-          "A domain mismatch or expired certificate",
-          "A full phone storage alone",
-          "A low screen brightness",
-          "A strong Wi-Fi signal"
-        ],
-        "correctOption": 0,
-        "explanation": "Certificate warnings can arise from expiry, hostname mismatch, trust-chain problems or incorrect device time."
-      },
-      {
-        "id": "CT-A06-M23-L04-Q03",
-        "prompt": "A page asks you to disable browser protection to view a document. What should you do?",
-        "options": [
-          "Disable protection immediately",
-          "Verify the instruction with an authorised source and avoid the untrusted page",
-          "Install any certificate it provides",
-          "Enter your email password"
-        ],
-        "correctOption": 1,
-        "explanation": "Unexpected requests to disable protections are a serious warning sign."
-      },
-      {
-        "id": "CT-A06-M23-L04-Q04",
-        "prompt": "When should a website receive camera or microphone permission?",
-        "options": [
-          "Whenever a pop-up appears",
-          "Only when needed for an expected feature and the site is trusted",
-          "For every shopping website",
-          "To prove your identity to an unknown sender"
-        ],
-        "correctOption": 1,
-        "explanation": "Grant only necessary permissions to trusted sites and review them periodically."
-      }
-    ]
-  },
+  "lessonId": "CT-A06-M23-L04",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Browser security warnings are protective signals designed to help you recognise risky connections, deceptive websites, dangerous downloads and unexpected access requests. They may interrupt what you are doing, but dismissing them without understanding the cause can expose accounts, personal information or devices. Pause, identify what the browser is warning about and use a trusted route to resolve the issue."
+    },
+    {
+      "type": "heading",
+      "text": "Understand why browsers display warnings"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browsers combine several security mechanisms. They check secure connections and certificates, use lists and reputation services to identify known deceptive or harmful destinations, inspect some downloads, enforce website permission controls and restrict certain unsafe content. The exact features and wording differ across browsers and versions. A warning means the browser has identified a condition that deserves attention; it does not always mean that your device is already infected or that a crime has occurred."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Common browser warnings and prompts",
+      "items": [
+        "Certificate or privacy warning: the browser cannot establish a trusted secure connection to the requested domain.",
+        "Deceptive-site or phishing warning: browser protection has identified a page as potentially deceptive or harmful.",
+        "Malware or dangerous-download warning: a file or page may pose a security risk.",
+        "Insecure-content warning: some page elements are not delivered with the expected connection protection.",
+        "Permission prompt: a website requests access to features such as location, camera, microphone, notifications or clipboard.",
+        "Pop-up or redirect warning: the browser blocks or flags behaviour that may be unwanted or unsafe."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Certificate and privacy warnings"
+    },
+    {
+      "type": "paragraph",
+      "text": "A certificate warning can occur when a certificate has expired, does not match the domain, has an untrusted issuing chain or cannot be validated. An incorrect device date or time can also cause certificate checks to fail. Network interception, captive portals or server configuration problems may be involved. The warning does not tell you which cause is responsible in every case, so do not guess and bypass it."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a certificate warning appears on a banking, email, payment, government or other sensitive service, do not continue to the page or enter information. Check that your device date, time and time zone are correct, close the page and reach the service through an independently verified address or official application. If the issue continues, contact the organisation using a trusted support channel."
+    },
+    {
+      "type": "heading",
+      "text": "Deceptive-site and phishing warnings"
+    },
+    {
+      "type": "paragraph",
+      "text": "A browser may warn that a website is suspected of phishing, impersonation, malware distribution or another deceptive activity. These warnings may use threat intelligence, reported URLs and automated analysis. Attackers sometimes tell victims that the warning is a mistake, claim that the browser is outdated or instruct them to disable protection. Such instructions are not evidence that the site is safe."
+    },
+    {
+      "type": "paragraph",
+      "text": "Threat lists can be incomplete or delayed, and false positives can occur. However, uncertainty is not a reason to bypass a warning when the page asks for credentials, payment or personal information. Use another route to verify the service and report the warning if you believe a legitimate page has been incorrectly flagged."
+    },
+    {
+      "type": "scenario",
+      "title": "A browser blocks a supposed bank login page",
+      "setting": "A customer in Lagos opens a link from a message claiming that the bank's mobile service has moved to a new portal.",
+      "situation": "The browser displays a prominent warning that the page may be deceptive. The message says the warning is a mistake and instructs the customer to continue and enter their login details before the account is suspended.",
+      "evidence": [
+        "The link was unsolicited and the move to a new portal has not been confirmed.",
+        "The destination domain is unfamiliar and differs from the bank's independently known address.",
+        "The browser has identified a potential deceptive website.",
+        "The message pressures the customer to ignore a security control and act quickly."
+      ],
+      "decision": "Should the customer proceed because the message claims that the browser warning is false?",
+      "consequence": "The page may be designed to steal login credentials or one-time codes. Bypassing the warning removes an important protective barrier.",
+      "response": "Do not proceed or enter information. Close the page, open the bank's official application or independently confirmed website, and contact the bank through a verified support channel. Report the suspicious message."
+    },
+    {
+      "type": "heading",
+      "text": "Dangerous downloads and harmful files"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browsers may warn about files that are known to be malicious, uncommon, unexpected or potentially unsafe. A warning may also appear because the file type can run code or make changes to your device. Do not assume a file is safe because it has a familiar name, icon or document extension. Attackers can disguise installers, archives and documents as invoices, job forms, delivery notices or security updates."
+    },
+    {
+      "type": "steps",
+      "title": "Respond to a download warning",
+      "items": [
+        "Cancel or remove the download if you did not expect it or cannot verify its source.",
+        "Do not disable browser or operating-system protections simply to open the file.",
+        "Verify the sender and obtain the file through an independently confirmed official source.",
+        "Check that the file is genuinely required for the task and that its type and publisher make sense.",
+        "If the file is part of an authorised work process, ask your organisation's IT or security team to review it using approved tools.",
+        "If you already opened or installed a suspicious file, stop entering sensitive information and seek trusted technical assistance."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand permission prompts"
+    },
+    {
+      "type": "paragraph",
+      "text": "Websites can request access to device capabilities. A map service may need location access for navigation; a video meeting may need camera and microphone access; a browser notification may be useful for a service you intentionally follow. A permission prompt is not proof that a site is trustworthy. Decide whether the request is necessary for the task, whether you trust the domain and whether you can use the service without granting access."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Apply least-privilege thinking",
+      "items": [
+        "Allow camera or microphone access only for a meeting, recording or feature you deliberately started on a verified site.",
+        "Allow location access only when it is needed for a service such as navigation or nearby search.",
+        "Be cautious about notification requests from unfamiliar websites, especially those that promise prizes or urgent alerts.",
+        "Deny access when the request has no reasonable connection to the page's purpose.",
+        "Review saved site permissions in browser settings and revoke access that is no longer needed."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Recognise pop-ups that imitate security alerts"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some malicious or deceptive pages display fake warnings claiming that your phone or computer is infected, that files will be deleted or that you must call a support number immediately. They may use flashing messages, countdowns, repeated vibration or full-screen prompts to create panic. A web page cannot reliably diagnose your entire device merely by displaying a dramatic warning. Do not call numbers, install remote-access applications or pay fees shown in an unsolicited pop-up."
+    },
+    {
+      "type": "steps",
+      "title": "Leave a suspicious pop-up safely",
+      "items": [
+        "Do not tap the pop-up's phone number, download button or permission prompt.",
+        "Close the tab using the browser's normal controls; if it is difficult to close, exit the browser and reopen it without restoring the suspicious page.",
+        "Do not call an unfamiliar support number or install software recommended by the alert.",
+        "Review browser notification permissions and remove access for suspicious sites.",
+        "Use the device's built-in security tools or trusted technical support if you have a genuine concern about infection."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand warnings on public and managed networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some public Wi-Fi networks use a captive portal that asks users to accept terms or sign in before internet access is available. This can cause an initial redirect or connection message. Confirm that you joined the intended network and that the portal is the expected one for the venue. Do not enter bank, email or other sensitive credentials into an unfamiliar network sign-in page. On workplace or school devices, follow authorised IT guidance rather than installing certificates or changing security settings because an unexpected web page requests it."
+    },
+    {
+      "type": "heading",
+      "text": "A safe response sequence"
+    },
+    {
+      "type": "steps",
+      "title": "What to do whenever a browser warning appears",
+      "items": [
+        "Stop before entering credentials, payment details or personal information.",
+        "Read the warning and identify whether it concerns the connection, website reputation, download, content or permission.",
+        "Check the full address and consider how you reached the page.",
+        "Close the page and reach the service through an independently verified address or official application.",
+        "For certificate issues, check device date and time; do not bypass the warning on sensitive services.",
+        "For dangerous downloads, cancel the file unless an authorised security process confirms its source and purpose.",
+        "Grant permissions only when necessary for an expected feature on a trusted site; review and revoke them later if appropriate.",
+        "Report suspected phishing, malware or a false positive through the browser, platform or organisation's official process."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not disable protection because a page tells you to",
+      "body": "A website that instructs you to ignore warnings, install an unknown certificate, disable safe browsing or turn off security tools may be trying to remove safeguards. Verify any technical instruction with an authorised support team using a separate trusted channel."
+    },
+    {
+      "type": "heading",
+      "text": "If you already bypassed a warning"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you continued to a suspicious page but did not interact with it, close the tab and avoid returning. If you entered a password, reach the genuine service independently, change the password and review active sessions and recovery details. If you disclosed a one-time code or approved a login, contact the provider immediately. If you entered card or banking details, notify your bank or payment provider through its official channel. If you downloaded or installed a file, stop using the affected device for sensitive activity and seek trusted technical assistance."
+    },
+    {
+      "type": "paragraph",
+      "text": "Preserve useful evidence such as the original message, full URL, exact warning text, screenshots and approximate time. Do not repeatedly revisit the suspected page to collect more information. Avoid sharing private account details publicly when reporting the incident."
+    },
+    {
+      "type": "professional-insight",
+      "title": "A warning is an event to investigate, not a diagnosis",
+      "body": "Analysts record the exact warning, URL, timestamp, browser and version, certificate details when relevant, device context and network conditions. They distinguish a user-facing warning from confirmed compromise, correlate independent indicators and preserve evidence without repeatedly visiting suspected infrastructure. They also report false positives through approved channels rather than instructing users to disable safeguards."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Pause, understand and verify",
+      "body": "Read the warning, avoid unnecessary interaction, check the destination and use a trusted route to resolve the issue. A warning is a reason to investigate—not an obstacle to click through."
+    },
+    {
+      "type": "practical-action",
+      "title": "Review your browser's security and site permissions",
+      "text": "On your own device, open the browser's settings and locate its security or privacy protections and site-permission controls. Review which websites have permission to send notifications or access location, camera and microphone. Revoke permissions you no longer need. Do not visit suspicious websites, bypass warnings or install anything for this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M23-L04-Q01",
+      "prompt": "A browser displays a deceptive-site warning for a bank login link from an unexpected message. What is the safest action?",
+      "options": [
+        "Continue because the message says the warning is a mistake",
+        "Close the page and reach the bank through a known official channel",
+        "Disable the browser's phishing protection",
+        "Enter a small amount of information to test the page"
+      ],
+      "correctOption": 1,
+      "explanation": "An unsolicited link and a browser warning require caution. Reach the bank through an independently verified application or address instead."
+    },
+    {
+      "id": "CT-A06-M23-L04-Q02",
+      "prompt": "Which situation can cause a browser certificate warning?",
+      "options": [
+        "The device screen brightness is low",
+        "The phone storage is nearly full",
+        "The website certificate has expired or does not match the hostname",
+        "The Wi-Fi signal is strong"
+      ],
+      "correctOption": 2,
+      "explanation": "Certificate expiry or hostname mismatch can prevent the browser from validating the secure connection. Device date and time errors can also affect validation."
+    },
+    {
+      "id": "CT-A06-M23-L04-Q03",
+      "prompt": "A web page displays a fake virus alert and asks you to call a support number or install remote-access software. What should you do?",
+      "options": [
+        "Call the number before closing the page",
+        "Install the software to let the caller inspect the device",
+        "Pay the requested fee to remove the warning",
+        "Close the page without following its instructions and use trusted device-security support if needed"
+      ],
+      "correctOption": 3,
+      "explanation": "A web pop-up is not reliable proof of infection. Do not call its number, install remote-access tools or pay; use trusted support independently."
+    },
+    {
+      "id": "CT-A06-M23-L04-Q04",
+      "prompt": "When should you grant a website access to your camera or microphone?",
+      "options": [
+        "When the feature is expected, necessary for a task you initiated and the website is trusted",
+        "Whenever a permission pop-up appears",
+        "Whenever a website offers a prize or urgent alert",
+        "When an unfamiliar page says permission is required to verify your identity"
+      ],
+      "correctOption": 0,
+      "explanation": "Grant device permissions only when they are necessary for an expected feature on a site you have independently verified."
+    }
+  ]
+},
   "CT-A06-M23-L05": {
     "lessonId": "CT-A06-M23-L05",
     "version": "1.0",
