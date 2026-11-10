@@ -758,5 +758,221 @@ export const PASSWORD_SECURITY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "explanation": "Individual identities and controlled permissions make access easier to manage, review and revoke. Avoid circulating personal credentials among staff."
       }
     ]
+  },
+
+  "CT-A02-M03-L05": {
+    "lessonId": "CT-A02-M03-L05",
+    "version": "1.0",
+    "estimatedMinutes": 20,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A password can be exposed without your knowledge. A company may suffer a data breach, a fake sign-in page may capture credentials, malware may record what you type, or someone may gain access to an account where you reused the same password. Recognising password exposure early gives you an opportunity to contain the damage before an attacker uses the credential elsewhere. This lesson explains how credential leaks happen, how to recognise warning signs, how to verify breach notifications and what to do when a password may no longer be secret."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what password exposure means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Password exposure occurs when a password becomes accessible to someone who should not have it. It may happen through a service breach, phishing, malware, unsafe storage, accidental disclosure or unauthorised access to a device. Exposure does not always mean that an attacker has successfully signed in. It means the credential can no longer be treated as reliably secret and should be assessed and protected promptly."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common ways passwords become exposed",
+        "items": [
+          "A website or application suffers a security breach and user credentials are accessed.",
+          "A fake bank, email or shopping sign-in page captures a password entered by the user.",
+          "Malware or a malicious browser extension records keystrokes or reads information from a device.",
+          "A password is stored in an unprotected spreadsheet, document, chat or email draft.",
+          "A person shares a password with someone who impersonates a colleague, recruiter or support agent.",
+          "A shared or stolen device remains signed in to an account or password vault.",
+          "A password is reused on another service whose security has been compromised."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the warning signs"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some services send security alerts when they detect a sign-in from an unfamiliar device, a password reset or other unusual activity. You may also receive a genuine notice that a service has experienced a breach. Other warning signs include unexpected multi-factor authentication prompts, messages sent from your account that you did not write, changed recovery details, unfamiliar forwarding rules or a password that suddenly stops working. These signs require investigation, but they do not all prove the same cause. Check account activity through the service's genuine application or website rather than trusting the alert message alone."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Signals that deserve attention",
+        "items": [
+          "A sign-in notification for a device, browser or location you do not recognise.",
+          "A password-reset email or verification code you did not request.",
+          "A warning from a service that your information may have been included in a breach.",
+          "Unexpected changes to your recovery email, phone number or account settings.",
+          "Messages, posts, purchases or other activity you did not authorise.",
+          "A password manager or browser warning that a saved password is weak, reused or known to be compromised.",
+          "A contact reports receiving suspicious messages from your account."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not trust every breach alert you receive",
+        "body": "Criminals can imitate security notifications to make you click a fake recovery link or disclose a password or one-time code. Verify the notice independently through the service's official app, a known website address or a trusted support channel."
+      },
+      {
+        "type": "heading",
+        "text": "Understand data breaches and credential leaks"
+      },
+      {
+        "type": "paragraph",
+        "text": "A data breach is an incident in which information is accessed, disclosed, altered or taken without authorisation. Depending on the service and the incident, exposed information may include email addresses, usernames, password hashes, personal details or other records. A password hash is a stored representation produced by a one-way cryptographic function; it is not the same as a plain-text password, although weak or poorly protected hashes may still be attacked offline. A breach notice should be taken seriously, but it does not automatically prove that every exposed account has been accessed or that every password can be read directly."
+      },
+      {
+        "type": "heading",
+        "text": "Check exposure without creating another risk"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the affected service's official security page or a reputable breach-notification service that you reach independently. Check the provider, its domain and its privacy practices before entering an email address or other information. Never submit your actual password to a website that claims to test whether it has leaked. A legitimate exposure check should not need you to reveal the password you are trying to protect. If you are unsure whether a notification is genuine, sign in through the service's official app or a saved bookmark and review its security notices."
+      },
+      {
+        "type": "steps",
+        "title": "Verify a suspected password-exposure notice",
+        "items": [
+          "Do not click the link or open an attachment in an unexpected security message.",
+          "Identify which service the notice claims was affected and what information may have been exposed.",
+          "Open the service's official application or type a known website address yourself.",
+          "Check the account's security notifications and the provider's official incident information.",
+          "If you use an exposure-checking service, independently verify its reputation and never enter your password.",
+          "Treat a confirmed or credible exposure as a reason to replace the affected credential and every reused version."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A leaked shopping password threatens a business",
+        "setting": "A business owner in Calabar operates an online shop and uses a personal email account to manage supplier orders, customer enquiries and social media notifications.",
+        "situation": "The owner receives an email claiming that a shopping platform has suffered a breach. The message includes a button labelled 'Secure My Account'. The owner remembers using the same password on the shopping account and the business email. Later that day, a customer reports receiving an unusual payment instruction from the business email address.",
+        "evidence": [
+          "The breach notification arrived by email and its link has not been independently verified.",
+          "The same password was used on the shopping account and the business email.",
+          "A customer reports an unusual message that may indicate unauthorised account activity.",
+          "The business email is used for supplier communication and may control password resets for other services.",
+          "The owner has not yet checked the email account's sign-in activity, recovery settings or forwarding rules."
+        ],
+        "decision": "What should the owner do immediately, and how should the owner verify whether the original breach notice is genuine?",
+        "consequence": "If the owner follows a fake security link, the attacker may capture the password again. If the business email is already compromised, the attacker may impersonate the business, redirect payments, reset other accounts or access private customer and supplier communications.",
+        "response": "Do not use the link in the email. From a trusted device, open the email provider independently and secure the business email with a new, unique password. Revoke unfamiliar sessions, enable multi-factor authentication, inspect recovery details and forwarding rules, and review recent activity. Replace the reused password on the shopping account and every other service where it was used. Verify the shopping platform's breach notice through its official app or known website. Contact affected customers or suppliers through a trusted channel if unauthorised business messages may have been sent, and preserve relevant alerts and messages."
+      },
+      {
+        "type": "heading",
+        "text": "Respond according to the level of exposure"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a password may have been exposed but there is no evidence of account access, replace it promptly through the genuine service, change it anywhere it was reused and enable multi-factor authentication. If you see signs of unauthorised access, also revoke unfamiliar sessions, inspect recovery settings and check for changes to account rules, connected applications and recent activity. If you have lost access, use the provider's official recovery process from a trusted device. If financial services or business operations may be affected, contact the relevant provider through a verified channel and follow its incident instructions."
+      },
+      {
+        "type": "steps",
+        "title": "A practical password-exposure response",
+        "items": [
+          "Use a trusted device and access the affected service through its official app or a known address.",
+          "Secure the primary email account first when it shares the exposed password or may be used to reset other accounts.",
+          "Create a genuinely new, unique password and change it on every account where the exposed credential was reused.",
+          "Enable or reset multi-factor authentication using a trusted method supported by the service.",
+          "Review recent sign-ins, active sessions, recovery details, forwarding rules and connected applications.",
+          "Check for unauthorised messages, purchases, transfers, profile changes or password-reset activity.",
+          "Use official account recovery and verified support if you cannot sign in or control the account.",
+          "Preserve relevant security alerts and suspicious messages, and notify affected people or organisations when necessary."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Exposure and compromise are different, but both deserve action",
+        "body": "A leaked credential creates an opportunity for misuse; an unfamiliar sign-in or unauthorised change may indicate that misuse has already occurred. Do not wait for proof of account takeover before replacing a password known to be exposed."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence and avoid further disclosure"
+      },
+      {
+        "type": "paragraph",
+        "text": "When investigating suspected compromise, keep relevant alerts, emails, timestamps, screenshots and provider case references. Do not publish passwords, one-time codes, recovery codes or full account details while seeking help. Avoid deleting messages or resetting devices before considering whether evidence is needed for a provider, employer or lawful investigation. Record what happened and when, using a secure location. Share only the information required with verified support or the responsible security team."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Credential exposure is an identity-security event",
+        "body": "Security teams assess credential exposure by identifying affected identities, determining which systems accepted the credentials, checking authentication logs and reviewing changes to sessions and recovery controls. Defenders may use breached-password screening, multi-factor authentication, anomaly detection, rate limiting and session revocation to reduce risk. Incident handling should distinguish confirmed exposure from confirmed unauthorised access, preserve evidence and prioritise accounts with high privilege or broad recovery influence."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a password-exposure response plan",
+        "items": [
+          "Know how to reach the official security page for your primary email and important services.",
+          "Ensure every important account has a unique password rather than a reused credential.",
+          "Enable multi-factor authentication and keep recovery details current.",
+          "Learn where each service displays recent sign-ins, active sessions and security alerts.",
+          "Decide where you can securely preserve suspicious messages and incident records.",
+          "Know how to contact your bank, employer or service provider through verified channels.",
+          "If a password is exposed, replace it everywhere it was reused and review account activity without delay.",
+          "Never reveal passwords, master passwords, PINs, OTPs or recovery codes to someone who contacts you unexpectedly."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Treat an exposed password as no longer secret",
+        "body": "Verify breach notifications independently, replace exposed credentials everywhere they were reused, secure your primary email and review account activity. Act calmly, preserve useful evidence and never disclose another secret while trying to recover the first. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M03-L05-Q01",
+        "prompt": "What does password exposure mean?",
+        "options": [
+          "A password has become accessible to someone who should not have it",
+          "A user has forgotten a password and requested a reset",
+          "A service has introduced a longer password requirement",
+          "A password manager has generated a random credential"
+        ],
+        "correctOption": 0,
+        "explanation": "Password exposure means a credential may no longer be secret. It does not by itself prove that an attacker has successfully signed in."
+      },
+      {
+        "id": "CT-A02-M03-L05-Q02",
+        "prompt": "You receive an unexpected email claiming that your shopping account password has leaked. What is the safest way to verify the notice?",
+        "options": [
+          "Open the email link and enter your password to check the warning",
+          "Reply to the sender and request a copy of the exposed password",
+          "Open the service's official app or reach its known website independently and review its security information",
+          "Forward the email to friends and ask them to test the link"
+        ],
+        "correctOption": 2,
+        "explanation": "Independent access avoids relying on a link supplied by an unverified message. Never disclose the password to confirm whether it has been exposed."
+      },
+      {
+        "id": "CT-A02-M03-L05-Q03",
+        "prompt": "A service confirms that your password may have been exposed, but you see no unfamiliar sign-ins. What should you do?",
+        "options": [
+          "Assume the account is safe and keep using the password",
+          "Replace the password through the genuine service and change it anywhere else it was reused",
+          "Wait until an attacker sends a message from the account",
+          "Add a symbol to the end and keep the same password pattern everywhere"
+        ],
+        "correctOption": 1,
+        "explanation": "Exposure creates an opportunity for misuse even without evidence of a successful sign-in. Replace the credential and every reused version with unique passwords."
+      },
+      {
+        "id": "CT-A02-M03-L05-Q04",
+        "prompt": "Which finding most strongly suggests that an account may have been accessed without authorisation, rather than merely appearing in a breach notification?",
+        "options": [
+          "A general news report about a data breach affecting another company",
+          "A password manager recommends using a longer password",
+          "A service publishes advice about enabling multi-factor authentication",
+          "The account shows an unfamiliar successful sign-in and a recovery email change you did not make"
+        ],
+        "correctOption": 3,
+        "explanation": "An unfamiliar successful sign-in together with an unauthorised recovery change is direct account-activity evidence that access may have occurred."
+      }
+    ]
   }
 };
