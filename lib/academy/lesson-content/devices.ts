@@ -584,7 +584,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Complete a malware-readiness check",
-        "body": "Review your device's installed applications and permissions, confirm automatic security updates are enabled where practical, remove software you no longer need, and identify the official support route for your device and bank. Keep a separate, reliable backup of important files."
+        "items": ["Review your device's installed applications and permissions, confirm automatic security updates are enabled where practical, remove software you no longer need, and identify the official support route for your device and bank. Keep a separate, reliable backup of important files."]
       },
       {
         "type": "callout",
@@ -768,7 +768,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Map your own device's exposure",
-        "body": "Choose one important device. Review its installed apps and permissions, confirm its operating system is supported and updated, check the security of the email account linked to it, and identify the official support contact for your bank or device maker. Remove unnecessary apps and write down one safe action you would take if you received an unexpected remote-access request."
+        "items": ["Choose one important device. Review its installed apps and permissions, confirm its operating system is supported and updated, check the security of the email account linked to it, and identify the official support contact for your bank or device maker. Remove unnecessary apps and write down one safe action you would take if you received an unexpected remote-access request."]
       },
       {
         "type": "callout",
@@ -962,7 +962,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Set up your personal device-security routine",
-        "body": "Today, check your screen lock and automatic-lock settings, review installed apps and sensitive permissions, confirm updates are enabled, verify your backup, and locate the official remote-lock instructions. Save your network provider's and bank's official contact routes somewhere accessible without relying on the missing device."
+        "items": ["Today, check your screen lock and automatic-lock settings, review installed apps and sensitive permissions, confirm updates are enabled, verify your backup, and locate the official remote-lock instructions. Save your network provider's and bank's official contact routes somewhere accessible without relying on the missing device."]
       },
       {
         "type": "callout",
@@ -1148,7 +1148,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Perform a pre-installation verification",
-        "body": "Choose one app you plan to install or already use. Find its publisher through the provider's official website, compare the store listing, read its permission and privacy information, and decide whether each requested access is necessary. If you cannot establish the publisher or purpose, do not install it."
+        "items": ["Choose one app you plan to install or already use. Find its publisher through the provider's official website, compare the store listing, read its permission and privacy information, and decide whether each requested access is necessary. If you cannot establish the publisher or purpose, do not install it."]
       },
       {
         "type": "callout",
@@ -1329,7 +1329,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Trace the source of an application",
-        "body": "Choose one app on your device. Identify how it was installed, verify its publisher through an official source, check where updates arrive from and identify the correct support channel. If you cannot establish its origin or update path, investigate before using it for sensitive activity."
+        "items": ["Choose one app on your device. Identify how it was installed, verify its publisher through an official source, check where updates arrive from and identify the correct support channel. If you cannot establish its origin or update path, investigate before using it for sensitive activity."]
       },
       {
         "type": "callout",
@@ -1507,7 +1507,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Complete a permission audit",
-        "body": "Choose three apps on your device: one messaging app, one utility app and one app you rarely use. Review their camera, microphone, location, contacts, files and special access. For each permission, ask whether it is needed for a feature you use. Narrow or revoke access that is unnecessary, and remove apps you no longer trust or need."
+        "items": ["Choose three apps on your device: one messaging app, one utility app and one app you rarely use. Review their camera, microphone, location, contacts, files and special access. For each permission, ask whether it is needed for a feature you use. Narrow or revoke access that is unnecessary, and remove apps you no longer trust or need."]
       },
       {
         "type": "callout",
@@ -1689,7 +1689,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Verify one app you already use",
-        "body": "Choose a banking, messaging, shopping or wallet app on your device. Visit the provider's official website independently and check whether it links to the exact installed listing. Compare the publisher and review the permissions. Do not uninstall a work-managed or essential app until you understand its role and have a safe alternative."
+        "items": ["Choose a banking, messaging, shopping or wallet app on your device. Visit the provider's official website independently and check whether it links to the exact installed listing. Compare the publisher and review the permissions. Do not uninstall a work-managed or essential app until you understand its role and have a safe alternative."]
       },
       {
         "type": "callout",
@@ -1881,7 +1881,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Evaluate an APK offer without installing it",
-        "body": "Find an APK offer or installation message you have received, but do not open or install the file. Identify who published it, whether the publisher's official website confirms the distribution route, how the package's integrity could be checked and who will provide updates. If any of these points cannot be independently verified, treat the package as untrusted and do not install it."
+        "items": ["Find an APK offer or installation message you have received, but do not open or install the file. Identify who published it, whether the publisher's official website confirms the distribution route, how the package's integrity could be checked and who will provide updates. If any of these points cannot be independently verified, treat the package as untrusted and do not install it."]
       },
       {
         "type": "callout",
@@ -2069,7 +2069,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "practical-action",
         "title": "Prepare a safe response plan",
-        "body": "Identify where your device's app-permission settings and built-in security checks are located. Save the official support route for your device manufacturer and your bank or key service providers. Decide which separate trusted device you could use to secure accounts if your main phone became unreliable. Do not install or run suspicious software as part of this exercise."
+        "items": ["Identify where your device's app-permission settings and built-in security checks are located. Save the official support route for your device manufacturer and your bank or key service providers. Decide which separate trusted device you could use to secure accounts if your main phone became unreliable. Do not install or run suspicious software as part of this exercise."]
       },
       {
         "type": "callout",
@@ -2162,7 +2162,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { type: "steps", title: "Recovery and closure checklist", items: ["Confirm whether the device has been recovered, remotely locked or reported stolen.", "Confirm with the operator whether the SIM or eSIM has been suspended, replaced or otherwise secured.", "Review important accounts for new sessions, changed recovery details and suspicious activity.", "Check financial accounts and report unauthorised transactions through official dispute channels.", "Restore information only from backups and accounts you trust; update the device before returning it to normal use.", "If the device is not recovered, follow the manufacturer's and provider's process for removing it from trusted-device lists and replacing it.", "Keep the incident timeline, police or provider reports and case references in a secure location."] },
       { type: "professional-insight", title: "Treat device loss as an access-control incident", body: "Incident responders assess the device's data classification, active sessions, authentication role, network connectivity and ownership. They coordinate device containment with identity-provider and application-session revocation. A lost device is not just an asset-tracking problem; it may be an access path into multiple systems." },
       { type: "callout", tone: "takeaway", title: "Protect the device, the accounts and the people connected to them", body: "Prepare remote controls and backups before loss occurs. After a loss, use trusted channels to lock or locate the device, secure linked accounts, contact relevant providers, warn contacts and preserve evidence." },
-      { type: "practical-action", title: "Create your lost-device readiness note", text: "Record your device model, where to access its official finding service, the operator's support route, the accounts that need immediate protection and a trusted alternative contact method. Store the note securely and keep passwords, OTPs and recovery phrases out of it." }
+      { type: "practical-action", title: "Create your lost-device readiness note", items: ["Record your device model, where to access its official finding service, the operator's support route, the accounts that need immediate protection and a trusted alternative contact method. Store the note securely and keep passwords, OTPs and recovery phrases out of it."] }
     ],
     knowledgeCheck: [
       {
@@ -2251,7 +2251,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { type: "paragraph", text: "Act from a trusted device, not from the computer or phone you suspect. Change the affected password through the official service, revoke the shared-device session and review recent sign-ins and recovery details. If the same password was reused elsewhere, change it on those services too. If financial or work information may have been exposed, contact the relevant provider or security team and follow its incident-reporting process." },
       { type: "bullet-list", title: "Warning signs worth investigating", items: ["An account remains signed in after you believe you signed out.", "The browser offers to autofill credentials you did not intend to save.", "A security alert shows a device, location or sign-in time you cannot explain.", "Files or browser downloads remain on a public or shared computer.", "A password, recovery email or phone number has changed without your authorisation.", "Messages appear to have been read, sent or deleted without your action."] },
       { type: "callout", tone: "takeaway", title: "Leave no active access behind", body: "Use separate profiles, keep credentials private, avoid sensitive work on untrusted devices and explicitly sign out. After a shared session, verify that accounts and local files are no longer exposed." },
-      { type: "practical-action", title: "Audit your shared-device habits", text: "Identify any shared computer, family device, school workstation or borrowed phone you use. Write down which accounts you access, whether separate profiles are available, how you sign out and how you can revoke a session later. Change one unsafe habit before your next shared-device session." }
+      { type: "practical-action", title: "Audit your shared-device habits", items: ["Identify any shared computer, family device, school workstation or borrowed phone you use. Write down which accounts you access, whether separate profiles are available, how you sign out and how you can revoke a session later. Change one unsafe habit before your next shared-device session."] }
     ],
     knowledgeCheck: [
       {
@@ -2340,7 +2340,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { type: "steps", title: "A practical missing-device response", items: ["Use a trusted device to open the official device-finding service.", "Check whether the displayed position is current, last known or approximate.", "Use sound only when the device is likely nearby and it is safe to do so.", "Mark the device as lost or remotely lock it where supported.", "Secure email, financial, messaging and work accounts from a trusted device.", "Contact the mobile operator to protect the SIM or eSIM if necessary.", "Consider erasing only after assessing data risk, evidence needs and recovery options.", "Preserve reports and reference numbers, and report suspected theft through appropriate channels."] },
       { type: "professional-insight", title: "Location is one signal in an incident, not a verdict", body: "Incident responders correlate device-finding data with timestamps, account sign-in records, operator information and reports from the device owner. They document uncertainty and avoid treating approximate geolocation as proof of identity, possession or intent." },
       { type: "callout", tone: "takeaway", title: "Prepare, lock, verify and protect accounts", body: "Enable official finding features in advance. Understand the difference between a location estimate, a remote lock and a remote erase. Verify command status, respect privacy and protect connected accounts independently." },
-      { type: "practical-action", title: "Check your device recovery settings", text: "On a device you own, locate the official finding service and confirm whether it is enabled. Read how to mark the device as lost and how to erase it, but do not trigger either action as a test. Record the official service name and the account recovery route securely." }
+      { type: "practical-action", title: "Check your device recovery settings", items: ["On a device you own, locate the official finding service and confirm whether it is enabled. Read how to mark the device as lost and how to erase it, but do not trigger either action as a test. Record the official service name and the account recovery route securely."] }
     ],
     knowledgeCheck: [
       {
@@ -2430,7 +2430,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { type: "callout", tone: "warning", title: "Expect follow-up recovery scams", body: "After a device loss or financial incident, criminals may pose as bank staff, mobile operators, police officers, wallet support agents or recovery specialists. They may know some details about the incident. Independently contact each organisation using a verified channel, and never disclose passwords, one-time codes, private keys or recovery phrases." },
       { type: "professional-insight", title: "Identity containment must be coordinated", body: "Incident responders map the missing device to identities, sessions, recovery channels, financial services and organisational access. They revoke exposed access, preserve evidence, communicate with service owners and verify each control rather than assuming one password change resolves the incident." },
       { type: "callout", tone: "takeaway", title: "Secure identities, not just hardware", body: "Use a trusted device to protect primary email, revoke sessions, contact financial and mobile providers, secure messaging and work accounts, preserve evidence and verify recovery. The missing device may be recovered later; account containment should not wait." },
-      { type: "practical-action", title: "Build your account-containment priority list", text: "List the accounts that would cause the greatest harm if accessed through your phone or computer. Mark the official recovery route for each, identify how to revoke its sessions and record a separate provider contact method. Store the list securely without including passwords, one-time codes or recovery phrases." }
+      { type: "practical-action", title: "Build your account-containment priority list", items: ["List the accounts that would cause the greatest harm if accessed through your phone or computer. Mark the official recovery route for each, identify how to revoke its sessions and record a separate provider contact method. Store the list securely without including passwords, one-time codes or recovery phrases."] }
     ],
     knowledgeCheck: [
       {
@@ -2519,7 +2519,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { type: "bullet-list", title: "Keep these details securely", items: ["Manufacturer, model and colour or other distinguishing description.", "IMEI or IMEIs for cellular equipment, labelled correctly.", "Serial number and purchase receipt or invoice.", "Date of purchase and seller or authorised retailer details.", "Mobile operator and line information, stored separately from passwords.", "Official device-finding service and account recovery route.", "Operator support route and any insurance or workplace asset reference."] },
       { type: "professional-insight", title: "Equipment identity is one part of incident handling", body: "A device incident may involve equipment identifiers, subscriber records, account sessions, location evidence and ownership records. Each data source has different access controls and evidential value. Analysts should document the source and time of each record, preserve original evidence and avoid claiming that an IMEI alone proves location, user identity or criminal conduct." },
       { type: "callout", tone: "takeaway", title: "Record it, protect it and report it correctly", body: "Know your device's IMEI before a loss. Keep it private, provide it only to verified channels and understand that it helps identify equipment rather than independently tracking a phone or securing accounts." },
-      { type: "practical-action", title: "Create a secure device identity record", text: "On a cellular device you own, locate the IMEI in the official settings and record it alongside the model, serial number and purchase evidence. If there are multiple IMEIs, label each one. Store the record securely and do not post it publicly or use an unverified tracking service." }
+      { type: "practical-action", title: "Create a secure device identity record", items: ["On a cellular device you own, locate the IMEI in the official settings and record it alongside the model, serial number and purchase evidence. If there are multiple IMEIs, label each one. Store the record securely and do not post it publicly or use an unverified tracking service."] }
     ],
     knowledgeCheck: [
       {
@@ -2611,7 +2611,7 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       { type: "steps", title: "Final recovery verification", items: ["Confirm the old device's sessions and trusted-device approvals have been revoked where supported.", "Confirm the operator's status for the old SIM or eSIM and the replacement line.", "Verify that the replacement device is updated, locked, encrypted where supported and configured for finding.", "Check that only required applications, accounts and permissions are present.", "Verify that important files and contacts were restored from trusted backups.", "Check financial, email, messaging, cloud and work accounts for suspicious activity.", "Retain incident reports, transaction references and support case numbers securely.", "Update your device inventory and recovery plan for future incidents."] },
       { type: "professional-insight", title: "Recovery is a controlled re-entry into trusted systems", body: "Security teams distinguish containment, eradication, restoration and post-incident review. They validate device integrity, rotate exposed credentials, revoke sessions, confirm identity and access controls, restore known-good data and monitor for recurrence. A replacement asset should not regain privileged access until it meets the organisation's security baseline." },
       { type: "callout", tone: "takeaway", title: "Recover safely, not hurriedly", body: "Contain the incident first. Choose a trustworthy replacement, update and configure it, restore known-good data, reconnect accounts carefully and verify that old access has been removed." },
-      { type: "practical-action", title: "Prepare a replacement-device checklist", text: "Write a short checklist covering your official device-finding service, operator contact, primary email recovery, backup location, account-session revocation and the order in which you would reconnect important services. Store it securely without passwords, OTPs or recovery phrases." }
+      { type: "practical-action", title: "Prepare a replacement-device checklist", items: ["Write a short checklist covering your official device-finding service, operator contact, primary email recovery, backup location, account-session revocation and the order in which you would reconnect important services. Store it securely without passwords, OTPs or recovery phrases."] }
     ],
     knowledgeCheck: [
       {
