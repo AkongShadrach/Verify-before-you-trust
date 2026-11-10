@@ -1307,7 +1307,7 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
   "CT-A08-M30-L05": {
     "lessonId": "CT-A08-M30-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1377,6 +1377,187 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "A service offering to bypass identity checks or recover an account for an upfront fee may be fraudulent. Use the provider's documented process."
       },
       {
+        "type": "heading",
+        "text": "Separate account access recovery from data recovery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Account access recovery restores your ability to sign in and control a service. Data recovery restores information such as files, messages, contacts or settings, if the provider still retains it or a valid backup exists. These are related but separate processes. You may regain access without recovering deleted files, or restore files from a backup without regaining access to the original online account. A successful password reset also does not reverse a bank transfer, cryptocurrency transaction or other payment already completed."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Different recovery goals",
+        "items": [
+          "Account recovery: prove entitlement to an account and regain control of sign-in.",
+          "File recovery: restore documents, photos or other files from provider retention or a backup.",
+          "Message recovery: retrieve messages only where the service retains them or a supported backup exists.",
+          "Device recovery: restore data or settings to a replacement device using a verified backup.",
+          "Financial dispute: report an unauthorised or fraudulent transaction to the relevant bank or payment provider; this is not the same as account recovery."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand how providers establish account ownership"
+      },
+      {
+        "type": "paragraph",
+        "text": "Providers may consider previously verified email addresses or phone numbers, recovery codes, trusted devices, passkeys, identity checks, organisational administrator approval or other account-specific signals. Requirements differ by provider and may change. Submit only information requested through the provider's genuine recovery process. A screenshot or document should be shared only through a verified secure channel, and sensitive information that is not required should be withheld or redacted."
+      },
+      {
+        "type": "steps",
+        "title": "Prepare a legitimate recovery request",
+        "items": [
+          "Navigate independently to the provider's official website or application.",
+          "Select the documented option for a forgotten password, lost access or compromised account.",
+          "Use a recovery email, phone number, passkey or recovery code that you still control.",
+          "Follow the provider's identity-verification instructions without guessing or fabricating details.",
+          "If the account belongs to an organisation, contact the authorised administrator or identity team through a known channel.",
+          "Record the case reference and follow-up instructions without publishing them.",
+          "If recovery fails, use the provider's official appeal or support route rather than an unofficial intermediary."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Recovery codes are credentials",
+        "body": "A backup code, password-reset link or one-time code can grant account access. Enter it only into the genuine provider flow that you initiated. Do not read it to a caller, send it in a chat or upload it to an unverified website."
+      },
+      {
+        "type": "heading",
+        "text": "Know what evidence can help"
+      },
+      {
+        "type": "paragraph",
+        "text": "Depending on the service, useful ownership evidence may include an established recovery address, a trusted device, an account creation period, previous billing records or an organisation's administrator confirmation. Use only the evidence the provider requests. Do not send a full payment card number, identity document or private correspondence to someone who contacts you unexpectedly. A genuine provider should explain its accepted recovery process through its official support documentation."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence-handling principles",
+        "items": [
+          "Keep recovery evidence accurate and consistent; never invent account history.",
+          "Submit documents only through a verified provider channel.",
+          "Redact unrelated personal or financial details where permitted.",
+          "Preserve recovery emails and case references in a secure location.",
+          "Do not share passwords, OTPs, authenticator seeds, private keys or wallet recovery phrases as proof of ownership.",
+          "For organisational accounts, follow internal authorisation and data-handling rules."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Restore files from backups carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before restoring files, identify which backup is available, when it was created and whether it predates the incident. A recent backup may contain corrupted files, malicious software or data altered by an attacker. Use a trusted device and the provider's official restore process. Keep an untouched copy of important evidence where appropriate, and avoid overwriting the only available copy of data before checking what it contains."
+      },
+      {
+        "type": "steps",
+        "title": "A safer file-restoration process",
+        "items": [
+          "Identify whether the data is stored in cloud storage, on a local drive or in an application-specific backup.",
+          "Check the backup date, scope and integrity before relying on it.",
+          "Confirm that the account or storage location used for the backup is secure.",
+          "Choose a restore point that is appropriate to the incident timeline.",
+          "Restore to a trusted device or a separate location when possible.",
+          "Check restored files and applications before reconnecting them to critical systems.",
+          "Keep a record of what was restored and what remains unavailable."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand retention windows and recovery limits"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some services retain deleted items for a limited period, while others permanently remove data or provide no user-accessible recovery. A cloud recycle bin, archived folder or device backup may help, but availability depends on the service, settings, account type and elapsed time. Do not assume that a provider can restore every deleted message or file. If information is business-critical, contact the provider promptly through its official support channel and avoid making changes that could overwrite available recovery points."
+      },
+      {
+        "type": "scenario",
+        "title": "A student loses access to course files and email",
+        "setting": "A student in Abuja changes phone numbers and then loses access to the email account used for a learning platform.",
+        "situation": "The student can no longer receive password-reset messages at the old number. Important assignments may also exist in a cloud drive connected to the email account. A social media contact offers to recover everything for an upfront fee.",
+        "evidence": [
+          "The old recovery number is no longer controlled by the student.",
+          "The learning account and cloud files may depend on the same email identity.",
+          "The third party has no verified relationship with the provider.",
+          "The student may have copies of some assignments on another device."
+        ],
+        "decision": "What should the student do to recover access and protect available coursework?",
+        "consequence": "Paying an unverified agent may cause further loss, while careless restoration may overwrite the only remaining copy of important work.",
+        "response": "Use the provider's official account recovery process, contact the learning platform's authorised support route if necessary and check existing local or cloud backups from a trusted device. After regaining access, update recovery methods and verify that restored files are complete."
+      },
+      {
+        "type": "heading",
+        "text": "Financial and cryptocurrency recovery are separate"
+      },
+      {
+        "type": "paragraph",
+        "text": "If an attacker used a compromised account to make a bank transfer or card payment, contact the financial institution immediately using a verified number or application and follow its fraud-reporting process. Provide transaction references and preserve relevant communications. A bank may investigate or attempt appropriate intervention, but a refund is not guaranteed. Cryptocurrency transfers confirmed on a blockchain are generally not reversed by a password reset or wallet restoration. Secure the wallet and related accounts, preserve transaction identifiers and report the incident through appropriate official channels. Treat anyone promising guaranteed fund recovery for an upfront payment as a serious warning sign."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Restoring access does not undo what happened",
+        "body": "Account recovery, file restoration, transaction disputes and incident investigation are distinct workstreams. Complete each through the appropriate provider or authority."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid recovery scams and secondary compromise"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs of fraudulent recovery offers",
+        "items": [
+          "A stranger claims to have an insider at a provider or the ability to bypass identity checks.",
+          "The person demands an upfront fee, cryptocurrency payment or gift card.",
+          "They request an OTP, password, recovery code, private key or wallet phrase.",
+          "They send an unfamiliar application or ask for remote access to your device.",
+          "They pressure you to act secretly or discourage you from contacting the provider.",
+          "They guarantee recovery of deleted data or stolen funds without examining the case."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you have already shared a password or recovery code with an untrusted person, treat the information as exposed. From a trusted device, change affected credentials, revoke sessions, replace compromised recovery methods and contact the relevant provider. If you installed remote-access software, disconnect the affected device from sensitive activity and seek qualified assistance."
+      },
+      {
+        "type": "scenario",
+        "title": "A business owner is offered guaranteed payment recovery",
+        "setting": "A shop owner in Ugep reports a fraudulent transfer to their bank and later receives a message from someone claiming to be a specialist recovery investigator.",
+        "situation": "The sender promises to retrieve the money within hours but asks for an upfront cryptocurrency payment and the owner's banking OTP.",
+        "evidence": [
+          "The sender contacted the owner without being requested.",
+          "The sender asks for an OTP that could authorise account activity.",
+          "The payment is requested through an unrelated cryptocurrency wallet.",
+          "The promise of guaranteed recovery is unsupported."
+        ],
+        "decision": "Should the owner provide the OTP or pay the recovery fee?",
+        "consequence": "The owner could lose additional money or expose banking access to another attacker.",
+        "response": "Do not reply with credentials or pay. Preserve the message, block or report the sender as appropriate, and continue the case directly with the bank through its verified fraud-reporting channel."
+      },
+      {
+        "type": "heading",
+        "text": "After recovery, rebuild secure access"
+      },
+      {
+        "type": "paragraph",
+        "text": "Once access is restored, review active sessions, devices, recovery email addresses, phone numbers, multi-factor methods, connected applications and recent account activity. Change any reused or exposed passwords, remove unauthorised access and check whether data or payment settings were altered. Confirm that backups are current and that you can access them independently. For a work or school account, obtain confirmation from the responsible administrator before returning the account to normal use."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a personal account and data recovery plan",
+        "items": [
+          "Choose an important account and identify its official recovery route.",
+          "List the recovery email, phone number, passkey or backup-code options currently available.",
+          "Identify which files or messages depend on the account and where independent backups exist.",
+          "Record the provider's known retention or restore options without assuming data can always be recovered.",
+          "Write down how you would report a fraudulent financial transaction separately from an account-access problem.",
+          "Identify warning signs that would make you reject an unofficial recovery offer.",
+          "List the security checks you would complete after regaining access.",
+          "Choose one safe place to store recovery instructions and backup codes without exposing them."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Recovery verifies identity and entitlement",
         "body": "Account providers use recovery signals to decide whether a claimant should regain control. Responders should preserve proof of ownership while avoiding disclosure of secrets to unverified intermediaries."
@@ -1388,56 +1569,56 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Keep recovery methods current, maintain tested backups and understand that restoring account access does not guarantee reversal of financial loss."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M30-L05-Q01",
-        "prompt": "What is a legitimate account recovery route?",
-        "options": [
-          "A provider's documented password reset or identity review",
-          "An unsolicited bypass agent",
-          "A public social media comment",
-          "A website asking for a private key"
-        ],
-        "correctOption": 0,
-        "explanation": "Use the account provider's genuine recovery process."
-      },
-      {
-        "id": "CT-A08-M30-L05-Q02",
-        "prompt": "Does recovering an account guarantee that a fraudulent transfer will be returned?",
-        "options": [
-          "Yes, always",
-          "No; account access and transaction recovery are separate issues",
-          "Only if a recovery agent is paid",
-          "Yes, if the password is changed"
-        ],
-        "correctOption": 1,
-        "explanation": "Restoring access does not reverse a completed financial transfer."
-      },
-      {
-        "id": "CT-A08-M30-L05-Q03",
-        "prompt": "What should be maintained before an incident?",
-        "options": [
-          "Outdated recovery details",
-          "Current recovery methods and tested backups",
-          "A public list of OTPs",
-          "A shared password document"
-        ],
-        "correctOption": 1,
-        "explanation": "Prepared recovery options reduce disruption when access is lost."
-      },
-      {
-        "id": "CT-A08-M30-L05-Q04",
-        "prompt": "Why should an account bypass service be treated with suspicion?",
-        "options": [
-          "It may evade identity controls and steal money or information",
-          "It is always operated by the provider",
-          "It guarantees data restoration",
-          "It replaces official support"
-        ],
-        "correctOption": 0,
-        "explanation": "Unverified bypass claims are common recovery-scam tactics."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M30-L05-Q01",
+          "prompt": "What is a legitimate account recovery route?",
+          "options": [
+            "An unsolicited bypass agent",
+            "A public social media comment",
+            "A provider's documented password reset or identity review",
+            "A website asking for a private key"
+          ],
+          "correctOption": 2,
+          "explanation": "Use the account provider's genuine recovery process."
+        },
+        {
+          "id": "CT-A08-M30-L05-Q02",
+          "prompt": "Does recovering an account guarantee that a fraudulent transfer will be returned?",
+          "options": [
+            "Yes, always",
+            "Only if a recovery agent is paid",
+            "Yes, if the password is changed",
+            "No; account access and transaction recovery are separate issues"
+          ],
+          "correctOption": 3,
+          "explanation": "Restoring access does not reverse a completed financial transfer."
+        },
+        {
+          "id": "CT-A08-M30-L05-Q03",
+          "prompt": "What should be maintained before an incident?",
+          "options": [
+            "Current recovery methods and tested backups",
+            "Outdated recovery details",
+            "A public list of OTPs",
+            "A shared password document"
+          ],
+          "correctOption": 0,
+          "explanation": "Prepared recovery options reduce disruption when access is lost."
+        },
+        {
+          "id": "CT-A08-M30-L05-Q04",
+          "prompt": "Why should an account bypass service be treated with suspicion?",
+          "options": [
+            "It is always operated by the provider",
+            "It may evade identity controls and steal money or information",
+            "It guarantees data restoration",
+            "It replaces official support"
+          ],
+          "correctOption": 1,
+          "explanation": "Unverified bypass claims are common recovery-scam tactics."
+        }
+      ]
   },
   "CT-A08-M30-L06": {
     "lessonId": "CT-A08-M30-L06",
