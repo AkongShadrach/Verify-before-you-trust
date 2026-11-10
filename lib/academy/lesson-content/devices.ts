@@ -1389,15 +1389,15 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       }
     ]
   },
-  "CT-A06-M19-L03": {
+  "CT-A06-M19-L03":   {
     "lessonId": "CT-A06-M19-L03",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Application permissions control what an app can access or do on your device. A permission may be necessary for a feature, but granting access without understanding why can expose personal information and increase the impact of a malicious or compromised app."
+        "text": "Application permissions control what an app can access or do on your device. Camera, microphone, location, contacts, files and other capabilities may be necessary for some features, but granting access without understanding why can expose private information. The safest approach is to give an app only the access it needs, for only as long as it needs it."
       },
       {
         "type": "heading",
@@ -1405,75 +1405,115 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "bullet-list",
-        "title": "Examples include",
+        "title": "What permissions may allow",
         "items": [
-          "Camera and microphone: used for photographs, video calls, scanning and audio features.",
-          "Location: used for navigation, local services or location-based features.",
-          "Contacts: used for contact discovery or sharing, but can expose other people's details too.",
-          "Photos, videos and files: used to select, save or manage content.",
-          "SMS and call-related access: can expose messages or phone activity on supported devices.",
-          "Notifications: can reveal message previews, codes and other private information.",
-          "Accessibility: powerful assistive capabilities that can also be abused to observe or interact with device content."
+          "Camera: taking photos, scanning documents or joining video calls.",
+          "Microphone: recording audio, voice messages or calls.",
+          "Location: navigation, nearby services or location-based features; some apps may request access in the background.",
+          "Contacts: finding people or sharing contact details, which can also expose information about others.",
+          "Photos, videos and files: selecting, saving, uploading or managing content on the device.",
+          "SMS and call-related access: reading messages or interacting with phone functions on supported devices; these can expose verification messages and private communications.",
+          "Notifications: displaying alerts and previews that may contain personal messages or one-time codes.",
+          "Accessibility services: assistive capabilities that can read or interact with on-screen content and controls; this is powerful access that should be granted carefully."
         ]
       },
       {
         "type": "paragraph",
-        "text": "Permission names and controls differ across operating-system versions. Some devices offer one-time access, access only while an app is in use, approximate location or selected-photo access. Prefer the narrowest permission that still supports the feature you need."
+        "text": "Permission names and controls differ across Android and iOS versions and device manufacturers. Some systems offer one-time access, access only while an app is in use, approximate location or access to selected photos rather than an entire library. Choose the narrowest option that still supports the feature you need."
       },
       {
         "type": "heading",
-        "text": "Match the permission to the purpose"
+        "text": "Match access to the app's purpose"
       },
       {
         "type": "paragraph",
-        "text": "A mapping application may reasonably need location while navigation is active. A photo editor may need access to the images you choose. A simple torch application generally has no clear reason to read your contacts or SMS messages. Context matters: ask whether the permission is necessary for the feature you are using, whether the app can work with a narrower setting and whether the publisher explains the request."
+        "text": "A navigation app may reasonably need location while you are using directions. A video-calling app needs camera and microphone access during a call. A photo editor may need access to the pictures you select. A basic calculator has no obvious reason to read your contacts or record audio. Context matters: consider the app's core function, the feature you are using and whether a less intrusive option is available."
       },
       {
         "type": "scenario",
-        "title": "A simple calculator asks for contacts and microphone access",
-        "setting": "A user installs a calculator app and sees permission prompts for contacts, microphone and location.",
-        "situation": "The app's main function is basic arithmetic, and the publisher gives no clear explanation for these permissions.",
+        "title": "A calculator requests access to contacts and microphone",
+        "setting": "A learner installs a basic calculator app on an Android phone.",
+        "situation": "The app requests contacts, microphone and location access before allowing simple arithmetic. Its publisher gives no clear explanation and the app refuses to continue when the learner denies the requests.",
         "evidence": [
-          "The requested permissions do not appear necessary for calculations.",
+          "The app's advertised purpose is basic calculation.",
+          "The requested permissions do not appear necessary for arithmetic.",
           "The publisher's identity and privacy information are unclear.",
-          "The app refuses to continue unless broad access is granted."
+          "The app pressures the user to grant broad access."
         ],
-        "decision": "Should the user grant every permission just to use the calculator?",
-        "consequence": "The app could collect information unrelated to its stated purpose, and unnecessary access increases exposure if the app is malicious or compromised.",
-        "response": "Deny the unrelated permissions and choose a reputable alternative if the app cannot work without them. Review and revoke unnecessary access for applications already installed."
+        "decision": "Should the learner grant every permission just to use the calculator?",
+        "consequence": "Unnecessary permissions may expose contacts, audio or location data. If the app is malicious or compromised, the extra access increases potential harm.",
+        "response": "Deny permissions that are not needed. Verify the publisher and privacy information independently. If the app will not work without unjustified access, uninstall it and choose a reputable alternative."
       },
       {
         "type": "heading",
-        "text": "Review permissions regularly"
+        "text": "Understand sensitive and powerful permissions"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some permissions deserve particular attention because they can expose a large amount of information or allow actions across other apps. Accessibility access, notification access, device-administrator privileges and the ability to install unknown apps are not ordinary feature permissions. They may be legitimate for specific tools or managed devices, but should never be granted simply because a pop-up or caller demands it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Pause before granting these forms of access",
+        "items": [
+          "Accessibility access may allow a service to observe screen content or interact with controls. It is important for legitimate assistive technology, but can be abused.",
+          "Notification access may reveal message previews, account alerts and one-time codes.",
+          "Background location may allow an app to access location when you are not actively using it; check whether the feature genuinely requires this.",
+          "SMS access can expose private messages and verification information on supported devices.",
+          "Device-administrator or management privileges can give an app or organisation broader control over device settings.",
+          "Install-unknown-app permissions can allow a source to install packages outside the normal store route. Grant only when a verified, necessary process requires it."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Use least privilege and temporary access"
+      },
+      {
+        "type": "paragraph",
+        "text": "The principle of least privilege means granting only the access required for a defined task. If an app needs the camera only when scanning a document, it should not need unrestricted access at all times. Where your operating system supports it, choose Ask every time, Only while using, one-time access, approximate location or selected-photo access. These choices reduce unnecessary exposure without automatically preventing the app from working."
       },
       {
         "type": "steps",
-        "title": "Permission review routine",
+        "title": "Review and adjust permissions",
         "items": [
-          "Open your device's privacy or permission manager.",
-          "Review access to camera, microphone, location, contacts, files, SMS and accessibility.",
-          "Change access to Ask every time, Only while using or selected items where supported.",
-          "Remove permissions an app no longer needs.",
-          "Uninstall apps you do not recognise or no longer use after checking whether they are required by your device or organisation.",
-          "Repeat the review after major updates or when an app changes its purpose."
+          "Open the device's Privacy, Security or Permission Manager settings; menu names vary by device and operating-system version.",
+          "Review access to camera, microphone, location, contacts, photos, files, SMS, notifications and other sensitive capabilities.",
+          "Check which apps have background access or special privileges such as accessibility and device administration.",
+          "Ask whether each permission is needed for the app's main function or a feature you actively use.",
+          "Change broad access to a narrower or temporary option where available.",
+          "Revoke permissions that are no longer needed and uninstall apps you do not recognise after checking whether they are required by the device or organisation.",
+          "Repeat the review after major updates, when an app changes its purpose or when you notice unexpected behaviour."
         ]
+      },
+      {
+        "type": "heading",
+        "text": "What happens when you deny a permission?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Denying a permission usually prevents the related feature from working; it does not necessarily mean the app is malicious. For example, a video call cannot use the camera if camera access is denied, but the app may still support audio-only calls. If a feature genuinely needs access, you can decide whether to grant it at the time you use that feature. Be cautious when an app blocks unrelated functions until you grant access it cannot reasonably need."
       },
       {
         "type": "callout",
         "tone": "warning",
         "title": "Accessibility access is especially powerful",
-        "body": "Accessibility services can interact with on-screen content and controls. Only grant this access to a service you understand and trust, such as a legitimate accessibility tool you deliberately installed."
+        "body": "Grant accessibility access only to a service you understand and trust, such as a legitimate assistive tool you deliberately selected. An unsolicited caller or unfamiliar app should not persuade you to enable it to fix an account or receive a reward."
       },
       {
         "type": "professional-insight",
-        "title": "Apply least privilege to mobile applications",
-        "body": "The principle of least privilege means granting only the access required for a defined task. This reduces the data available to an application and limits the damage if it behaves unexpectedly."
+        "title": "Permission review is a form of data minimisation",
+        "body": "Least privilege reduces the information and capabilities available to each application. In organisations, permission reviews should be paired with approved-app policies, device management and clear rules for handling sensitive data. Users should understand why a work app needs particular access and whom to contact if the request seems excessive."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete a permission audit",
+        "body": "Choose three apps on your device: one messaging app, one utility app and one app you rarely use. Review their camera, microphone, location, contacts, files and special access. For each permission, ask whether it is needed for a feature you use. Narrow or revoke access that is unnecessary, and remove apps you no longer trust or need."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Permission requests should make sense",
-        "body": "If an app asks for access unrelated to its purpose, pause, deny the request and verify the app before continuing."
+        "title": "Access should match purpose",
+        "body": "Do not approve every permission automatically. Understand what the app wants, why it needs it and whether a narrower option is available. Verify before you grant access."
       }
     ],
     "knowledgeCheck": [
@@ -1483,48 +1523,47 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "options": [
           "Grant every permission to avoid errors",
           "Grant only the access needed for the app's legitimate function",
-          "Disable all permissions on every device",
-          "Give apps access to contacts by default"
+          "Disable every permission on every device",
+          "Give all apps access to contacts by default"
         ],
         "correctOption": 1,
-        "explanation": "Least privilege limits application access to what is necessary for its intended function."
+        "explanation": "Least privilege limits an application's access to what is necessary for its intended function, reducing unnecessary exposure."
       },
       {
         "id": "CT-A06-M19-L03-Q02",
         "prompt": "A basic calculator requests contacts and microphone access without explanation. What should you do?",
         "options": [
-          "Grant everything",
+          "Grant everything to avoid delays",
           "Deny unrelated permissions and verify or replace the app",
-          "Share your contacts first",
-          "Turn off the screen lock"
+          "Share your contacts with the developer",
+          "Disable the device screen lock"
         ],
         "correctOption": 1,
-        "explanation": "Those permissions do not appear necessary for basic calculations. Avoid granting unexplained access."
+        "explanation": "Contacts and microphone access are not normally needed for basic calculations. Do not grant unexplained access."
       },
       {
         "id": "CT-A06-M19-L03-Q03",
-        "prompt": "Why should you review permissions after installing an app?",
+        "prompt": "Why might an operating system offer one-time or while-in-use permission options?",
         "options": [
-          "Permissions can expose sensitive data and device capabilities",
-          "It increases storage space automatically",
-          "It confirms the app publisher is genuine",
-          "It prevents all software updates"
+          "To limit how long or how broadly an app can access a capability",
+          "To confirm the app publisher is genuine",
+          "To guarantee that an app contains no malware",
+          "To replace the need for software updates"
         ],
         "correctOption": 0,
-        "explanation": "Permissions define what an application can access. Reviewing them helps reduce unnecessary exposure."
-      }
-    ,
+        "explanation": "Temporary or limited permissions reduce exposure by restricting access to a specific use or period."
+      },
       {
         "id": "CT-A06-M19-L03-Q04",
-        "prompt": "An application requests access to contacts and SMS even though its purpose does not appear to need them. What should you do?",
+        "prompt": "An unfamiliar app asks for accessibility access to claim a bank reward. What is the safest response?",
         "options": [
-          "Grant everything to avoid delays",
-          "Assess whether the permissions are necessary and deny or uninstall if unjustified",
-          "Share your OTP with the developer",
-          "Disable all device security"
+          "Enable it because the reward is time-limited",
+          "Enable it and share the banking password",
+          "Refuse and verify the offer through the bank's official channel",
+          "Grant access only after forwarding the app to friends"
         ],
-        "correctOption": 1,
-        "explanation": "Permissions should be limited to what the app genuinely needs. Unnecessary access can expose sensitive information."
+        "correctOption": 2,
+        "explanation": "Accessibility access is powerful and should not be enabled for an unverified reward or unsolicited request. Confirm the offer independently."
       }
     ]
   },
