@@ -4,143 +4,267 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M26-L01": {
     "lessonId": "CT-A07-M26-L01",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "A blockchain network is a distributed system of computers that maintain and validate a shared record according to agreed protocol rules. Wallets, explorers, exchanges and decentralised applications connect to particular networks. Knowing which network you are using helps prevent wrong-network transfers, misleading balances and unsafe configuration changes."
+        "text": "A blockchain network is a distributed system of computers that maintain and validate a shared record according to agreed protocol rules. Wallets, exchanges, explorers and decentralised applications connect to particular networks to read data or submit transactions. Understanding what a network is—and how networks differ—helps prevent wrong-network transfers, misleading balances and unsafe wallet configuration."
+      },
+      {
+        "type": "heading",
+        "text": "What is a blockchain network?"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blockchain network is made up of independent computers running compatible software and following a common set of rules. These computers communicate to share transactions and updates to the ledger or application state. Rather than relying on one central database owner, the network uses a consensus mechanism and protocol rules to determine which transactions and blocks are accepted."
+      },
+      {
+        "type": "paragraph",
+        "text": "The word blockchain is often used to describe the data structure in which records are grouped into blocks and linked cryptographically. Not every distributed ledger uses exactly the same design, but public blockchain networks commonly organise transaction history into an ordered chain of blocks. Participants can independently inspect and verify parts of this history using network software and tools."
       },
       {
         "type": "heading",
         "text": "Understand the main network components"
       },
       {
-        "type": "paragraph",
-        "text": "A blockchain network includes nodes that communicate, validate data and maintain the chain according to its consensus and protocol rules. Depending on the network, nodes may store the full chain, execute transactions, produce blocks or provide data to applications. A wallet usually connects through a node or a service that exposes network data and transaction submission methods."
-      },
-      {
         "type": "bullet-list",
-        "title": "Key network concepts",
+        "title": "Key components and concepts",
         "items": [
-          "Blockchain: a ledger or state system maintained by a network of participants under protocol rules.",
-          "Node: software that participates in the network by validating, storing, relaying or serving blockchain data.",
-          "Consensus: the protocol process used to agree on valid blocks or state transitions.",
-          "Native asset: the network's built-in asset, often used for transaction fees or other protocol functions.",
-          "Token: an asset represented through the network's token or smart-contract system.",
-          "Chain ID or network identifier: a value used by many networks and tools to distinguish a chain or network context.",
-          "Explorer: a service that presents blockchain data for inspection."
+          "Node: a computer running network software that participates by validating, storing, relaying or serving blockchain data.",
+          "Peer-to-peer communication: the way nodes exchange information with other nodes rather than relying on one central server for the whole network.",
+          "Block: a data structure that groups transactions or state updates and links them to earlier network history.",
+          "Consensus: the protocol process used by participants to agree on valid blocks or state transitions.",
+          "Validator or miner: a network participant performing a consensus role; the exact role and terminology depend on the blockchain.",
+          "Ledger or state: the recorded transaction history and/or current account and contract data maintained under network rules.",
+          "Native asset: the network's built-in asset, which may be used for fees, staking or other protocol functions.",
+          "Token: an asset represented through a token or smart-contract system on a network.",
+          "Chain ID or network identifier: a value used by many networks and tools to distinguish one chain context from another.",
+          "Explorer: a service that presents blockchain information for inspection; it is an interface to network data, not the network itself."
         ]
       },
       {
         "type": "heading",
-        "text": "A wallet can connect to more than one network"
+        "text": "How a blockchain network processes activity"
       },
       {
         "type": "paragraph",
-        "text": "Some wallet applications support several blockchains or compatible networks. The same application may display different accounts, balances and assets depending on the selected network. An address that looks similar across compatible networks does not mean the assets or transaction histories are interchangeable. Confirm the chain and asset context before acting."
+        "text": "A wallet prepares a transaction using the selected network's rules. The user reviews and signs the transaction with the wallet or trusted signing device. The signed transaction is then submitted to the network, often through a node or RPC service. Network participants check whether it follows protocol rules, and the transaction may be included in a block or otherwise processed according to that chain's design."
+      },
+      {
+        "type": "steps",
+        "title": "A simplified transaction journey",
+        "items": [
+          "A user selects a blockchain network in a wallet or application.",
+          "The wallet prepares a transaction using that network's format, account information and fee rules.",
+          "The user reviews the destination, asset, amount and requested action, then authorises it by signing.",
+          "The signed transaction is sent to a node or network access service for broadcast.",
+          "Network participants validate the transaction according to the protocol.",
+          "The transaction may be included in a block or processed through the network's consensus mechanism.",
+          "The wallet, explorer or receiving service updates its view as network data becomes available and the transaction progresses toward confirmation or finality."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a simplified model. Networks differ in how they order transactions, produce blocks, execute smart contracts and establish finality. A wallet's screen is an interface to the network; it is not itself the blockchain ledger."
+      },
+      {
+        "type": "heading",
+        "text": "Understand why networks are separate"
+      },
+      {
+        "type": "paragraph",
+        "text": "Each blockchain maintains its own network history, rules, participants and state. Two networks may use similar address formats or support similar tokens without sharing one ledger. A balance on one chain does not automatically appear on another. Moving assets between networks usually requires a supported bridge, exchange or other explicit transfer mechanism, each of which introduces its own requirements and risks."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Networks can differ in important ways",
+        "items": [
+          "Consensus mechanism and how transactions reach finality.",
+          "Address formats, account models and transaction formats.",
+          "Chain identifiers and supported network configuration.",
+          "Native assets and the asset used to pay transaction fees.",
+          "Smart-contract platforms, token standards and contract compatibility.",
+          "Block production, transaction throughput, fees and confirmation behaviour.",
+          "Supported wallets, explorers, exchanges and decentralised applications."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish native assets from tokens"
+      },
+      {
+        "type": "paragraph",
+        "text": "A native asset is built into a blockchain's protocol and may be used to pay transaction fees or participate in network operations. A token is usually created through a token or smart-contract system operating on a network. The token's name and ticker are not enough to establish which asset it is: different projects can use similar names, and a token may exist on more than one network."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, a wallet may show a native network coin used to pay fees alongside several tokens issued on that chain. Sending a token may still require a small amount of the native asset to pay the network fee. Always verify the asset and its network context instead of relying only on a logo, ticker or displayed price."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "The network is part of the asset's identity",
+        "body": "A token name or ticker alone does not prove that two displayed assets are the same. Verify the network and, where relevant, the token contract or official asset identifier."
+      },
+      {
+        "type": "heading",
+        "text": "Understand wallets and network connections"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet is software or a device that manages keys and helps users interact with one or more blockchain networks. The wallet may connect to a node directly or use an RPC provider to request balances, transaction information, fee estimates and other network data. The wallet's selected network determines which chain context it uses for those requests."
+      },
+      {
+        "type": "paragraph",
+        "text": "Some wallet applications support multiple networks. The same wallet interface may show different balances, transaction histories and token lists as the selected network changes. An address that looks similar across compatible networks does not mean that balances, transactions or assets are interchangeable. Confirm the selected network before interpreting a balance or preparing a transfer."
+      },
+      {
+        "type": "heading",
+        "text": "Why network identity matters in everyday use"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Practical situations where network knowledge protects you",
+        "items": [
+          "Receiving a cryptocurrency payment: confirm that the sender uses a network supported by your receiving wallet or exchange.",
+          "Sending a token: check the recipient's required network, not just the token ticker or address format.",
+          "Checking a missing balance: determine whether the asset was sent on another network or is simply not displayed by the wallet.",
+          "Using a decentralised application: confirm that the wallet is connected to the intended chain before approving an action.",
+          "Reviewing a transaction: use an explorer that supports the same network as the transaction.",
+          "Paying network fees: confirm which native asset is required and whether the wallet has enough for the transaction."
+        ]
       },
       {
         "type": "scenario",
         "title": "A token balance appears missing",
-        "setting": "A user in Lagos opens a wallet after receiving a token transfer.",
-        "situation": "The wallet shows no token balance on the selected network. A friend says the transfer failed and suggests entering the recovery phrase into a balance-checking website.",
+        "setting": "A user in Lagos opens a wallet after expecting a token payment from a business contact.",
+        "situation": "The wallet shows no token balance on the currently selected network. A friend says the transfer failed and sends a website that promises to reveal hidden tokens if the user enters a recovery phrase.",
         "evidence": [
-          "The sender may have used a different network.",
-          "The wallet may not currently display the relevant network or token.",
+          "The sender may have used a different network from the one currently selected in the wallet.",
+          "The wallet may not support or display the relevant network or token by default.",
           "The transaction hash and destination address can help establish what happened.",
-          "An unknown website asking for a recovery phrase is unsafe."
+          "The suggested website is asking for a recovery phrase, which is not required to inspect a public transaction.",
+          "A missing display does not by itself prove that funds are lost or that the transfer failed."
         ],
-        "decision": "Should the user enter the phrase into the website to reveal the balance?",
-        "consequence": "The user may expose wallet control material while the actual issue is simply a network or token display mismatch.",
-        "response": "Do not disclose the phrase. Check the transaction hash on the correct network using a trusted explorer, then consult the wallet's official instructions for supported networks and token display."
+        "decision": "Should the user enter the recovery phrase into the website to reveal the balance?",
+        "consequence": "The user may expose wallet control material to a scammer when the actual issue may be a network or token display mismatch.",
+        "response": "Do not disclose the phrase. Obtain the transaction hash and identify the network used. Check the transaction on a trusted explorer for that network, then consult the wallet's official instructions for supported networks and token display. Contact official support if the destination or asset remains unclear."
       },
       {
         "type": "heading",
-        "text": "Understand network-specific behaviour"
-      },
-      {
-        "type": "paragraph",
-        "text": "Networks differ in address formats, transaction fees, block production, confirmation and finality, smart-contract compatibility and available tools. A token on one network is not automatically the same asset on another network, even if the name and ticker look alike. Bridges and wrapped assets introduce additional trust and technical assumptions."
+        "text": "Verify the network before taking action"
       },
       {
         "type": "steps",
-        "title": "Identify the network before acting",
+        "title": "A safe network identification routine",
         "items": [
-          "Read the network name and identifier shown by the wallet or service.",
-          "Confirm that the recipient or platform supports that exact network and asset.",
-          "Use the network's official documentation to verify identifiers and configuration details.",
-          "Check the transaction or address on an explorer designed for that network.",
-          "Understand which asset is required to pay network fees.",
-          "Do not add an unfamiliar network or token using details supplied only by an unsolicited message."
+          "Read the network name and identifier shown by the wallet or receiving service.",
+          "Confirm whether the environment is mainnet or testnet; these are not interchangeable.",
+          "Check the exact network and asset supported by the recipient before sending.",
+          "Use official network or project documentation to verify configuration details.",
+          "Use an explorer designed for the same network to inspect addresses and transactions.",
+          "Confirm which native asset is needed to pay fees on that network.",
+          "Do not add an unfamiliar network or token using details supplied only by an unsolicited message or reward post.",
+          "Never enter a recovery phrase or private key to check a network, display a balance or configure an endpoint."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise common network misconceptions"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Do not assume that",
+        "items": [
+          "All blockchains share one ledger or transaction history.",
+          "The same-looking address means an asset exists on every compatible network.",
+          "Tokens with the same ticker are necessarily the same asset.",
+          "A wallet displaying a balance proves that the selected RPC or data source is trustworthy.",
+          "A successful transaction on one network is automatically visible to an application connected to another network.",
+          "A network logo or name supplied in a chat proves that a configuration is authentic.",
+          "A missing token display means the funds have definitely been lost."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Network selection changes where a transaction is processed",
-        "body": "Sending on the wrong network can result in funds not appearing in the expected wallet or service. Recovery depends on the network, destination and receiving provider; it is not guaranteed."
+        "title": "Wrong-network transfers can be difficult to resolve",
+        "body": "Sending an asset on a network that the recipient does not support may leave the funds inaccessible through the expected service. Recovery depends on the destination, network and provider; it is not guaranteed. Verify compatibility before sending."
       },
       {
         "type": "professional-insight",
         "title": "Network identity is part of transaction context",
-        "body": "Analysts correlate chain identifiers, node endpoints, block data, transaction hashes and asset contracts. An address alone is not enough to identify the network context of every transfer."
+        "body": "Analysts correlate chain identifiers, node or RPC endpoints, block data, transaction hashes and asset contracts. An address alone is not enough to establish the network context of every transfer. Reliable verification checks the chain and the relevant transaction or asset data before drawing conclusions."
       },
       {
         "type": "callout",
         "tone": "takeaway",
         "title": "Know which blockchain you are using",
-        "body": "Verify the network, asset and recipient support before connecting a wallet, adding a token or sending funds."
+        "body": "A blockchain network has its own rules, participants and transaction history. Verify the network, asset, recipient support and fee requirements before connecting a wallet, adding a token or sending funds."
+      },
+      {
+        "type": "practical-action",
+        "title": "Explore a blockchain network without sending funds",
+        "items": [
+          "Choose a public blockchain network and locate its official documentation independently.",
+          "Identify the network's native asset, consensus approach and chain or network identifier where applicable.",
+          "Open a reputable public explorer for that network and inspect a publicly documented block or transaction.",
+          "Identify which details belong to the network itself and which are displayed by the explorer interface.",
+          "Compare the network's supported assets and fee requirements with another network you know.",
+          "Write down three reasons why a token or address on one network should not automatically be treated as interchangeable with one on another network.",
+          "Do not connect a wallet, sign a message, enter a recovery phrase or send cryptocurrency during this exercise."
+        ]
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M26-L01-Q01",
-        "prompt": "What is a blockchain network?",
+        "prompt": "What best describes a blockchain network?",
         "options": [
-          "A distributed system that maintains and validates shared ledger state under protocol rules",
-          "A single wallet screenshot",
-          "A private messaging group",
-          "A phone contact list"
+          "A distributed system of participants maintaining shared ledger or state data under protocol rules",
+          "A single wallet application that stores screenshots",
+          "A central customer-support database",
+          "A token price website"
         ],
         "correctOption": 0,
-        "explanation": "Blockchain networks use participating nodes and protocol rules to maintain shared state."
+        "explanation": "Blockchain networks use participating nodes and protocol rules to maintain and validate shared ledger or state information."
       },
       {
         "id": "CT-A07-M26-L01-Q02",
-        "prompt": "Why can a token balance appear missing from a wallet?",
+        "prompt": "Why can a token balance appear missing from a wallet even when a transfer occurred?",
         "options": [
           "The wallet may be displaying a different network or may not show the token",
           "All tokens disappear when a phone restarts",
-          "The recovery phrase expires daily",
-          "A blockchain has no transaction history"
+          "A recovery phrase expires every day",
+          "Blockchains do not store transaction history"
         ],
         "correctOption": 0,
-        "explanation": "The asset may exist on another network or require the wallet to display the relevant token."
+        "explanation": "The transfer may have occurred on another network, or the wallet interface may not display the relevant network or token. Verify the transaction before assuming funds are lost."
       },
       {
         "id": "CT-A07-M26-L01-Q03",
-        "prompt": "Does the same-looking address mean two networks share the same asset balance?",
+        "prompt": "Does an address that looks the same across compatible networks mean the networks share one balance and transaction history?",
         "options": [
-          "Yes, always",
-          "No; balances and transactions depend on the network context",
-          "Yes, all chains share one ledger",
-          "Only when the ticker is the same"
+          "Yes, all compatible networks share one ledger",
+          "No; each network maintains its own state and transaction history",
+          "Yes, if the token ticker is the same",
+          "Only when the wallet uses the same logo"
         ],
         "correctOption": 1,
-        "explanation": "Compatible address formats do not make separate blockchain ledgers interchangeable."
+        "explanation": "Similar address formats do not make separate blockchain ledgers interchangeable. Network context determines where an asset and transaction exist."
       },
       {
         "id": "CT-A07-M26-L01-Q04",
-        "prompt": "What should you verify before sending an asset?",
+        "prompt": "What should you verify before sending a token to another person or service?",
         "options": [
-          "The network, asset and recipient's support for that network",
-          "Only the token logo",
+          "The network, asset and recipient's support for that exact network",
+          "Only the token logo and ticker",
           "Only the recipient's nickname",
-          "The phone's screen resolution"
+          "The phone model used by the recipient"
         ],
         "correctOption": 0,
-        "explanation": "The intended network and asset must match the receiving destination."
+        "explanation": "The intended network and asset must match the receiving destination's supported deposit or wallet configuration."
       }
     ]
   },
