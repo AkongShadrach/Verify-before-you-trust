@@ -280,7 +280,14 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "bullet-list",
-        "title": "Keep these points in mind"
+        "title": "Keep these points in mind",
+        "items": [
+          "A familiar Wi-Fi name does not prove that the access point is authorised.",
+          "Unexpected captive portals that request work or personal credentials should be treated cautiously.",
+          "Encryption reduces exposure but does not make every destination or network trustworthy.",
+          "Weak router administration and unnecessary exposed services increase the attack surface.",
+          "Report suspicious network behaviour to the network owner instead of attempting unauthorised tests."
+        ]
       },
       {
         "type": "scenario",
@@ -320,7 +327,8 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "professional-insight",
-        "title": "Respond without making unsupported assumptions"
+        "title": "Respond without making unsupported assumptions",
+        "body": "A suspicious SSID, unexpected portal or unusual redirect is an indicator that deserves investigation, not proof of a particular attacker or technique. Record the time, network name, observed page and affected device, then report through the authorised IT or security process. Analysts should corroborate observations with network logs and approved monitoring before drawing conclusions."
       },
       {
         "type": "callout",
@@ -400,7 +408,14 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       },
       {
         "type": "bullet-list",
-        "title": "Keep these points in mind"
+        "title": "Keep these points in mind",
+        "items": [
+          "HTTPS protects communication in transit but does not prove that a website is honest or officially operated.",
+          "A valid certificate helps authenticate the requested domain; it does not certify the organisation's claims.",
+          "Certificate warnings should be treated as a stop signal, especially before entering sensitive information.",
+          "A VPN changes the network path and places trust in the VPN provider; it does not make phishing sites safe.",
+          "Always verify the exact domain and service independently before signing in or making a payment."
+        ]
       },
       {
         "type": "scenario",
