@@ -319,7 +319,7 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
   "CT-A07-M27-L02": {
     "lessonId": "CT-A07-M27-L02",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -391,6 +391,203 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
         "tone": "warning",
         "title": "A logo and ticker can be copied",
         "body": "Verify the token contract and network. Wallet metadata and displayed prices do not prove that an asset is official, safe or liquid."
+      },
+      {
+        "type": "heading",
+        "text": "Understand where wallet information comes from"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet interface is a presentation layer that gathers information from several systems. Depending on the wallet, balance and transaction data may come from an RPC node, a wallet-operated backend, an indexing service or a combination of providers. Token names, logos and descriptions may come from token lists or metadata services, while fiat estimates may come from market-data providers. These sources can have different update schedules and reliability."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common information sources",
+        "items": [
+          "Blockchain node or RPC: provides network responses such as account balances, contract data and transaction information.",
+          "Indexer: organises blockchain activity so wallets can search and display balances or transaction histories more efficiently.",
+          "Token registry: supplies curated or community-submitted asset identifiers and metadata.",
+          "Metadata service: provides names, symbols, decimals, logos and descriptions.",
+          "Market-data provider: supplies price estimates, market capitalisation or trading information.",
+          "Wallet cache: may temporarily retain previously retrieved information to make the interface faster."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet can therefore display a balance correctly while showing an outdated logo or price. It can also show incomplete transaction history if an indexer is delayed. When two parts of the interface disagree, identify which data source is responsible before assuming that the blockchain record itself has changed."
+      },
+      {
+        "type": "heading",
+        "text": "Read token quantities and decimal precision"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many token contracts store balances as integers in the smallest unit. The token's decimal setting tells a wallet how to convert that integer into a human-readable quantity. For example, a token with six decimals uses one million base units for one whole token. A token with eighteen decimals uses one quintillion base units for one whole token. Wallets apply this conversion when presenting the balance."
+      },
+      {
+        "type": "paragraph",
+        "text": "A decimal setting is not the same as a token's value or supply. If a wallet, explorer or third-party service interprets decimals incorrectly, the displayed quantity can be misleading. Compare the contract's verified information and the explorer's units before relying on an unusual balance."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Quantity, value and liquidity are different",
+        "body": "A large token quantity does not prove that the asset has a high market value. A displayed fiat estimate does not prove that a buyer or sufficient liquidity exists at that price."
+      },
+      {
+        "type": "heading",
+        "text": "Understand fiat estimates and market information"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet may multiply a token quantity by a price supplied by a market-data service to display an estimated fiat value. The estimate may use the last reported trade, an aggregated price or another pricing method. It may be delayed, unavailable or based on a market with little trading activity. It is not a guaranteed sale price or a promise that the displayed amount can be withdrawn."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask about a displayed price",
+        "items": [
+          "Which asset and exact contract does the price refer to?",
+          "Does the price source identify the correct network and trading pair?",
+          "When was the price last updated?",
+          "Is there meaningful trading activity and liquidity?",
+          "Could a small trade or manipulated market be distorting the displayed estimate?",
+          "Does the wallet label the figure as indicative, estimated or unavailable?"
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A wallet displays a surprisingly large value",
+        "setting": "A small business owner in Ugep checks a wallet after an unfamiliar token appears.",
+        "situation": "The wallet displays a balance of several million units and a large naira estimate. A social media account claims the token is already worth that amount and offers to help the owner cash out after connecting the wallet to a website.",
+        "evidence": [
+          "The token was not expected and its contract has not been verified.",
+          "The displayed price is supplied by a market-data source, not a guaranteed buyer.",
+          "The token's trading activity and liquidity have not been independently checked.",
+          "The cash-out website was introduced by an unsolicited social media account.",
+          "The website requests a wallet connection and an unexplained approval."
+        ],
+        "decision": "Should the owner treat the wallet's naira estimate as money that can definitely be withdrawn?",
+        "consequence": "The owner may approve a malicious contract or pay a fake release fee based on a price estimate that does not reflect a real, accessible market.",
+        "response": "Do not connect to the unsolicited site or approve a transaction. Verify the token contract and network, inspect market information from independent sources and remember that a displayed estimate is not proof of liquidity or withdrawable value."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise differences between wallet applications"
+      },
+      {
+        "type": "paragraph",
+        "text": "Different wallets may display the same on-chain asset differently. One may automatically list a token, another may require manual import, and another may not support that network or token standard at all. Transaction history can also differ because wallets use different indexers, filters and confirmation rules. A missing logo or history entry is not enough to conclude that a transaction never occurred."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Why two wallets may show different information",
+        "items": [
+          "They may be connected to different networks or accounts.",
+          "One wallet may support the token standard while another does not.",
+          "Their token lists and metadata providers may differ.",
+          "Their indexers may update at different speeds.",
+          "One interface may hide small balances, spam tokens or zero-balance assets.",
+          "Their price providers may use different markets or update intervals.",
+          "One wallet may apply display filters or hide selected assets."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Check the account before comparing displays"
+      },
+      {
+        "type": "steps",
+        "title": "Compare two wallet displays safely",
+        "items": [
+          "Confirm that both wallets are showing the same public address or account.",
+          "Confirm that both are set to the exact same blockchain network.",
+          "Compare the token contract or asset identifier, not only its name or ticker.",
+          "Check the balance on a reputable explorer for that network.",
+          "Compare the timestamp or update status of each wallet's data where available.",
+          "Separate balance information from price, logo and descriptive metadata.",
+          "Do not import an unknown token or approve a transaction merely to make the two displays look the same."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand spam and unsolicited token transfers"
+      },
+      {
+        "type": "paragraph",
+        "text": "Public blockchain addresses can receive unsolicited token transfers. A token appearing in a wallet does not mean that the owner requested it, endorsed its project or must interact with it. Some spam tokens use names and symbols that advertise fake rewards, claim pages or support channels. The safest response is often to leave an unsolicited asset untouched and avoid following links or signing transactions associated with it."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not try to sell or remove a suspicious token through an unknown site",
+        "body": "A token may be designed to lure users into connecting a wallet, approving spending permissions or paying a fake fee. Use only the wallet's official hide or report controls where available, and do not sign unexplained requests."
+      },
+      {
+        "type": "heading",
+        "text": "Review transaction history as evidence"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet's transaction history is a convenient summary, but an explorer can provide additional public details such as the transaction hash, block, sender, recipient, contract interaction and status. The explorer must match the network used by the transaction. A transaction record can show that an on-chain event occurred, but it does not by itself establish the identity of a person behind an address or prove that a displayed token is valuable."
+      },
+      {
+        "type": "steps",
+        "title": "Verify an asset entry using public information",
+        "items": [
+          "Copy or obtain the public wallet address from the wallet's receive or account screen.",
+          "Open a reputable explorer independently and select the correct network.",
+          "Search the public address and locate the relevant token balance or transaction.",
+          "Compare the token contract or asset identifier with official project documentation.",
+          "Check the transaction status, destination and token quantity if a transfer is involved.",
+          "Record the explorer name and the time of the check so another reviewer can reproduce it.",
+          "Keep recovery phrases, private keys, passwords and OTPs out of notes and screenshots."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "Two wallets disagree about a recent transfer",
+        "setting": "A student in Calabar receives a token transfer for a digital service and checks it in two wallet applications.",
+        "situation": "One wallet shows the token balance, while the other shows no token and has no matching transaction in its history. The sender insists the transfer failed and asks the student to send the same amount again.",
+        "evidence": [
+          "Both applications may not be using the same network or account.",
+          "The second wallet may not support or display the token.",
+          "The transaction hash can be checked independently on the correct network.",
+          "Repeating a transfer before checking the first transaction could create a duplicate payment."
+        ],
+        "decision": "Should the student send another payment immediately because one wallet does not display the token?",
+        "consequence": "The student may pay twice when the original transfer was successful but the second wallet's display or indexing is incomplete.",
+        "response": "Pause the second payment. Confirm the public address and network, obtain the transaction hash through a trusted channel and inspect it on a reputable explorer. Then follow the receiving wallet's official support guidance if its display remains inconsistent."
+      },
+      {
+        "type": "heading",
+        "text": "Build a reliable wallet-display review"
+      },
+      {
+        "type": "bullet-list",
+        "title": "A professional review should record",
+        "items": [
+          "Wallet application and version, where relevant.",
+          "Public account address and selected network.",
+          "Token contract or network-specific asset identifier.",
+          "Balance and units shown by the wallet and explorer.",
+          "Transaction hash and status, if a transfer is being investigated.",
+          "Source and timestamp of any price estimate.",
+          "Any discrepancy between the wallet, explorer and metadata provider.",
+          "The next verification step, without including secrets."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Audit a wallet asset display without moving funds",
+        "items": [
+          "Use a public example or an account you control; do not expose private account information.",
+          "Choose one token and identify its network and exact contract or asset identifier.",
+          "Compare its name, ticker, logo and decimal setting with independently verified information.",
+          "Check the public balance and a relevant transaction on a reputable explorer.",
+          "Identify which displayed details may come from metadata, indexing or price providers.",
+          "Write a short note explaining any differences between the wallet and explorer.",
+          "Do not connect to unfamiliar sites, sign transactions, approve contracts or send funds during this exercise."
+        ]
       },
       {
         "type": "professional-insight",
