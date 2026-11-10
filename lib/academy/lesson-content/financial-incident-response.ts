@@ -952,7 +952,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
   "CT-A09-M31-L04": {
     "lessonId": "CT-A09-M31-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1023,6 +1023,172 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Enter a PIN only into the legitimate payment terminal or official banking interface when required. Do not tell it to another person, even if they claim to be resolving a failed transaction."
       },
       {
+        "type": "heading",
+        "text": "Understand how card fraud happens"
+      },
+      {
+        "type": "paragraph",
+        "text": "Card fraud can occur in person, online, over the phone or through a compromised account. Criminals may use a stolen physical card, copied card details, a compromised merchant system, a deceptive payment page or information obtained through social engineering. A genuine-looking bank alert or merchant receipt does not by itself prove that a transaction was authorised by the cardholder. Check the transaction through the issuer's official app, statement or support channel."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common card-fraud patterns",
+        "items": [
+          "Lost or stolen card: another person uses the physical card before it is blocked.",
+          "Card-not-present fraud: card details are used for online, telephone or in-app purchases without permission.",
+          "Card-detail theft: details are captured through a deceptive website, compromised merchant or unsafe handling.",
+          "Social engineering: a caller or message tricks the cardholder into revealing a PIN, OTP or other authentication detail.",
+          "POS manipulation: the amount or transaction is misrepresented, or a customer is pressured to approve an unfamiliar payment.",
+          "Account takeover: an attacker gains access to a banking profile and uses stored or linked payment methods."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Secure the card through the issuer"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the card is lost, stolen or suspected to be exposed, use the bank's official app, number printed on the card or verified website to request a block or freeze. If you cannot reach the issuer, use another verified official channel. Do not rely on a phone number supplied by an unexpected caller, social-media account or suspicious message. Ask whether the card should be permanently cancelled and replaced, and whether linked digital wallets or recurring payment arrangements need separate attention."
+      },
+      {
+        "type": "steps",
+        "title": "Immediate response to suspected card compromise",
+        "items": [
+          "Stop using the card if you suspect its details or physical security have been compromised.",
+          "Contact the issuer using a verified channel and request a block or freeze where appropriate.",
+          "Identify each unfamiliar transaction by amount, date, time and merchant descriptor.",
+          "Ask the issuer to register a formal dispute for transactions you did not authorise.",
+          "Record the complaint or dispute reference and the next required action.",
+          "Review recent transactions for small test charges as well as larger payments.",
+          "Change exposed banking passwords from a trusted device and secure the associated email account.",
+          "Follow the issuer's instructions for replacement cards and review any linked payment services."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Handle POS discrepancies carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before approving a POS transaction, check the amount displayed on the terminal. Keep the receipt and compare it with the bank notification or account activity. If the terminal displays an unexpected amount, decline or cancel before authorising and ask the merchant to correct it. If the payment has already been approved, do not rely only on a verbal promise that the amount will correct itself. Verify the posted or pending transaction with the issuer and ask for a dispute process if it is incorrect."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What to record for a POS incident",
+        "items": [
+          "Merchant or business name and location.",
+          "Date and approximate time of the transaction.",
+          "Amount agreed with the merchant and amount shown by the terminal.",
+          "Amount displayed in the banking app, alert or statement.",
+          "Receipt details, terminal identifier and transaction reference if available.",
+          "Whether the terminal showed approved, declined, failed or timed out.",
+          "A factual description of what the operator said or did."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish failed, pending and duplicate transactions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A terminal response and the issuer's account record may not update at the same moment. A debit may appear as pending, later reverse, or settle after the terminal has displayed an error. A duplicate-looking entry may also be a temporary authorisation rather than two completed charges. Check the status with the issuing bank or payment provider before paying again. Ask the merchant to verify its own transaction record, but do not disclose confidential authentication information to the operator."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Do not make a second payment until the first is checked",
+        "body": "If a POS transaction appears to have failed but your account shows a debit, confirm its status with your issuer. Keep the receipt and reference so that any reversal or dispute can be followed up."
+      },
+      {
+        "type": "scenario",
+        "title": "A failed POS message is followed by a debit",
+        "setting": "A customer buying groceries in Port Harcourt pays by card at a neighbourhood shop.",
+        "situation": "The terminal prints no receipt and displays a failed message. The operator asks the customer to tap again, but a banking notification shows that the account has been debited.",
+        "evidence": [
+          "The terminal displayed a failed response.",
+          "The account notification shows a debit for the purchase amount.",
+          "There is no confirmed reversal at the time of the incident.",
+          "The operator is asking for another payment."
+        ],
+        "decision": "Should the customer immediately repeat the transaction?",
+        "consequence": "Repeating payment without checking could result in a second debit and a more complicated dispute.",
+        "response": "Pause the second payment, verify the first transaction with the issuer through an official channel, retain any terminal slip or available reference, and ask the issuer how to proceed if the debit remains."
+      },
+      {
+        "type": "heading",
+        "text": "Respond to online and card-not-present fraud"
+      },
+      {
+        "type": "paragraph",
+        "text": "For unfamiliar online purchases, report the transactions to the card issuer promptly and ask whether the card should be blocked or replaced. Review where the card details may have been entered, but do not revisit a suspicious payment page or provide further details to its operators. Secure the email account and shopping accounts associated with the card, sign out unfamiliar sessions where available, and remove the compromised card from digital wallets or merchant accounts as directed by the issuer."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Reduce exposure after online card fraud",
+        "items": [
+          "Use the issuer's official channel to block or replace an exposed card.",
+          "Change passwords for affected shopping and email accounts, using unique passwords.",
+          "Enable multi-factor authentication where available.",
+          "Review saved payment methods and remove the affected card where appropriate.",
+          "Check for unfamiliar subscriptions, orders, address changes or new devices.",
+          "Do not share an OTP, PIN, CVV or full card details with anyone claiming to investigate."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the dispute and chargeback process"
+      },
+      {
+        "type": "paragraph",
+        "text": "The issuer can explain whether a transaction qualifies for a dispute, reversal or chargeback under the relevant card scheme and payment rules. The process and time limits vary by transaction type and institution. Report promptly, answer questions truthfully and submit requested documents through the secure channel. A dispute is not an automatic refund, and a merchant's informal promise does not replace a formal case reference. Keep copies of correspondence and note any deadlines the issuer provides."
+      },
+      {
+        "type": "scenario",
+        "title": "Unfamiliar online purchases appear overnight",
+        "setting": "A student in Calabar checks a bank notification after waking up.",
+        "situation": "Several online purchases appear that the student does not recognise. The physical card is still in the student's possession, and a caller claiming to be from the bank asks for an OTP to stop further charges.",
+        "evidence": [
+          "The cardholder did not make or approve the purchases.",
+          "Multiple online transactions appear in the account.",
+          "The physical card has not been lost.",
+          "An unsolicited caller requests an OTP."
+        ],
+        "decision": "What is the safest response to the caller and the transactions?",
+        "consequence": "Sharing the OTP may enable further unauthorised activity, while delaying a report may allow more transactions.",
+        "response": "End the call, do not share the OTP, contact the issuer through a verified channel, request a block or replacement if advised, dispute the unfamiliar purchases and secure associated online accounts."
+      },
+      {
+        "type": "heading",
+        "text": "Protect card and payment information"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Safe card-use habits",
+        "items": [
+          "Keep the card in your possession during a payment and check the amount before authorising.",
+          "Shield the keypad when entering a PIN and never say the PIN aloud.",
+          "Do not let another person photograph or copy the card.",
+          "Use trusted payment pages and avoid entering card details through links in unsolicited messages.",
+          "Turn on transaction notifications where available and review account activity regularly.",
+          "Never disclose an OTP, PIN, CVV or banking password to a caller, merchant or supposed support agent.",
+          "Report a lost card immediately rather than waiting to see whether it is used."
+        ]
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete a card and POS incident response exercise",
+        "items": [
+          "Choose a fictional scenario involving a lost card, suspicious online purchase, incorrect POS amount or failed transaction followed by a debit.",
+          "Write down the exact transaction amount, date, time, merchant and reference details available.",
+          "Identify the official issuer channel you would use to report and block the card.",
+          "Draft a short factual explanation of what you did and did not authorise.",
+          "List the evidence you would preserve, including receipts, alerts and relevant messages.",
+          "Write three questions to ask the issuer about blocking, dispute registration and follow-up timelines.",
+          "Identify the credentials or linked accounts that may also need securing.",
+          "Explain why you would never share a PIN, OTP or card security code during the investigation."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "POS evidence includes more than the merchant name",
         "body": "A dispute may depend on the terminal identifier, retrieval reference, transaction time, amount and acquiring institution records. Keep the receipt and the bank notification so the issuer can reconcile the event."
@@ -1034,56 +1200,56 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "body": "Block a potentially compromised card through the issuer, report disputed charges and keep the transaction references."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A09-M31-L04-Q01",
-        "prompt": "A POS debit is higher than the amount agreed. What should the customer do?",
-        "options": [
-          "Ignore it because the merchant says so",
-          "Verify the debit with the bank and report the discrepancy with the receipt",
-          "Share the PIN with the merchant",
-          "Pay the merchant again immediately"
-        ],
-        "correctOption": 1,
-        "explanation": "Verify and dispute the transaction through the issuing institution."
-      },
-      {
-        "id": "CT-A09-M31-L04-Q02",
-        "prompt": "What is useful evidence for a POS dispute?",
-        "options": [
-          "Only the merchant's first name",
-          "Receipt, transaction reference, amount and time",
-          "Card PIN",
-          "Online banking password"
-        ],
-        "correctOption": 1,
-        "explanation": "Receipts and transaction references help identify the payment."
-      },
-      {
-        "id": "CT-A09-M31-L04-Q03",
-        "prompt": "What should you do if a card may be compromised?",
-        "options": [
-          "Continue using it without checking",
-          "Contact the issuer and ask about blocking or freezing it",
-          "Post the card number online",
-          "Give the PIN to the terminal operator"
-        ],
-        "correctOption": 1,
-        "explanation": "The issuer can advise on protective controls and card replacement."
-      },
-      {
-        "id": "CT-A09-M31-L04-Q04",
-        "prompt": "A POS terminal says failed but the account shows a debit. What is the safest response?",
-        "options": [
-          "Pay again without checking",
-          "Check the transaction status with the issuer before repeating payment",
-          "Assume the bank is wrong",
-          "Share an OTP with the merchant"
-        ],
-        "correctOption": 1,
-        "explanation": "Confirm the original transaction status to avoid duplicate payment or further exposure."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A09-M31-L04-Q01",
+          "prompt": "A POS debit is higher than the amount agreed. What should the customer do?",
+          "options": [
+            "Ignore it because the merchant says so",
+            "Share the PIN with the merchant",
+            "Pay the merchant again immediately",
+            "Verify the debit with the bank and report the discrepancy with the receipt"
+          ],
+          "correctOption": 3,
+          "explanation": "Verify and dispute the transaction through the issuing institution."
+        },
+        {
+          "id": "CT-A09-M31-L04-Q02",
+          "prompt": "What is useful evidence for a POS dispute?",
+          "options": [
+            "Only the merchant's first name",
+            "Receipt, transaction reference, amount and time",
+            "Card PIN",
+            "Online banking password"
+          ],
+          "correctOption": 1,
+          "explanation": "Receipts and transaction references help identify the payment."
+        },
+        {
+          "id": "CT-A09-M31-L04-Q03",
+          "prompt": "What should you do if a card may be compromised?",
+          "options": [
+            "Continue using it without checking",
+            "Post the card number online",
+            "Contact the issuer and ask about blocking or freezing it",
+            "Give the PIN to the terminal operator"
+          ],
+          "correctOption": 2,
+          "explanation": "The issuer can advise on protective controls and card replacement."
+        },
+        {
+          "id": "CT-A09-M31-L04-Q04",
+          "prompt": "A POS terminal says failed but the account shows a debit. What is the safest response?",
+          "options": [
+            "Check the transaction status with the issuer before repeating payment",
+            "Pay again without checking",
+            "Assume the bank is wrong",
+            "Share an OTP with the merchant"
+          ],
+          "correctOption": 0,
+          "explanation": "Confirm the original transaction status to avoid duplicate payment or further exposure."
+        }
+      ]
   },
   "CT-A09-M31-L05": {
     "lessonId": "CT-A09-M31-L05",
