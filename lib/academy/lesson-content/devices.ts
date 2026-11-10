@@ -2303,6 +2303,95 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "Secure the account from a trusted device, terminate the public-computer session and check for unauthorised changes or activity."
       }
     ]
+  },
+  "CT-A06-M21-L03": {
+    lessonId: "CT-A06-M21-L03",
+    version: "1.0",
+    estimatedMinutes: 22,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "Device-location and remote-locking tools can help you respond when a phone, tablet or computer is lost or stolen. They can show a recent or approximate location, make a device ring, display a recovery message, lock its screen or, in some circumstances, erase its data. These features are useful, but they are not magic tracking systems. Their availability and accuracy depend on the device, settings, connectivity, account access and the service provider." },
+      { type: "heading", text: "Understand what device location services do" },
+      { type: "paragraph", text: "A device-finding service uses information made available by the device and its ecosystem to help an authorised account holder locate or manage a device. Depending on the platform, location may be derived from GPS or other satellite positioning, nearby Wi-Fi networks, mobile networks, Bluetooth-based finding networks or a combination of signals. The service may display a current location, a last-known location or an approximate area." },
+      { type: "paragraph", text: "The location shown on a map is not necessarily the device's exact physical position. Indoor environments, tall buildings, poor satellite visibility, network conditions, disabled location settings, battery state and delays in reporting can all affect the result. A map marker should be treated as an investigative clue, not proof that a particular person has the device or that it is inside a specific room or building." },
+      { type: "bullet-list", title: "Common capabilities may include", items: ["Show a current or last-known location when the device and service can provide it.", "Play a sound to help locate a misplaced device nearby.", "Display a lost-device message or contact method on the lock screen.", "Remotely lock the device or mark it as lost, where supported.", "Show device details or its last reported status.", "Offer a remote erase option for situations where protecting local data takes priority."] },
+      { type: "heading", text: "Location, locking and erasing are different actions" },
+      { type: "paragraph", text: "Location helps you understand where a device may be. Remote locking attempts to prevent further ordinary access to the device. Remote erasing attempts to remove local data. These actions solve different problems and should not be confused. A location service does not automatically lock a device, and locking a device does not automatically revoke every account session or cancel its mobile subscription." },
+      { type: "callout", tone: "principle", title: "Use the least disruptive effective action first", body: "When a device is missing, consider whether locating or locking it is enough. Erasing can be appropriate when data exposure is severe, but it may reduce recovery options or remove evidence. Follow official guidance and organisational policy before choosing." },
+      { type: "heading", text: "Prepare the service before you need it" },
+      { type: "steps", title: "Set up and check your device-finding options", items: ["Identify the official device-finding service for your operating system and manufacturer.", "Enable the feature in the device settings while you still have the device.", "Confirm that the device is associated with the correct personal or organisational account.", "Protect that account with a unique password and strong authentication.", "Review location and background permissions required by the service, using official settings and documentation.", "Check whether offline finding, last-known location or a trusted-device network is supported by your model and region.", "Learn where the remote lock, lost mode and erase controls are located without actually triggering them.", "Keep recovery codes and account recovery methods secure and accessible from another trusted device."] },
+      { type: "paragraph", text: "Feature names and menu paths vary. Apple devices use Apple's Find My ecosystem; Android devices may use Google's Find Hub or manufacturer-supported services; Windows devices may offer a device-finding feature subject to edition, configuration and account requirements. Check the current official instructions for the exact model and software version. Do not rely on a third-party website that asks you to enter your device account password to locate a phone." },
+      { type: "heading", text: "Know what must be true for location to work" },
+      { type: "paragraph", text: "Some services need the device to be powered on, signed in, configured for finding and able to communicate. Others may provide limited offline or last-known-location features through supported hardware and networks. A device with a depleted battery, no network connection or disabled finding settings may not report a fresh location. Do not assume that the absence of a location update means the device has been destroyed, switched off or stolen by a particular person." },
+      { type: "bullet-list", title: "Reasons a location may be missing or inaccurate", items: ["The device is powered off, has a depleted battery or has not reported recently.", "Mobile data, Wi-Fi, Bluetooth or location services are unavailable or restricted.", "The device is indoors or in an environment that reduces positioning accuracy.", "The account, operating system or device model does not support the expected feature.", "The service displays a last-known location rather than a live position.", "The device has not completed setup, or the relevant finding feature was not enabled before the loss."] },
+      { type: "heading", text: "Use remote locking safely" },
+      { type: "paragraph", text: "Remote locking or lost mode can help protect information while you attempt recovery. It may require the device to reconnect before the command is received. If a recovery message is displayed, use a safe contact route that does not reveal your personal email address, home address, account credentials or other sensitive details. Never include a password, one-time code or recovery phrase in the message." },
+      { type: "steps", title: "A safe remote-lock process", items: ["Use a separate trusted device and manually navigate to the official manufacturer or platform service.", "Confirm that you are signed in to the account associated with the missing device.", "Select the correct device by checking its model and identifying details.", "Review the available options and select lost mode or remote lock if supported.", "Use a minimal recovery message and a safe contact method, if the service permits one.", "Record the action and any confirmation shown by the service.", "Continue protecting important accounts separately; do not assume the lock has revoked cloud sessions or financial access."] },
+      { type: "callout", tone: "warning", title: "Beware of fake recovery messages", body: "After a theft, criminals may send messages claiming that the device has been found and ask you to sign in through a link, disclose a verification code or remove the device from your account. Do not use links in unsolicited messages. Access the official service independently and never disclose your password or authentication code." },
+      { type: "heading", text: "Decide carefully before remote erasing" },
+      { type: "paragraph", text: "Remote erase may be appropriate if sensitive information is at serious risk and recovery is unlikely, but it is a significant decision. Depending on the platform, the command may only complete when the device reconnects. Erasing local data does not necessarily erase cloud backups, revoke all account sessions, cancel a SIM or remove information already copied by another person." },
+      { type: "paragraph", text: "If the device belongs to an employer, school or client, contact the responsible IT or security team before erasing it unless an established emergency procedure instructs you otherwise. An organisation may need to preserve evidence, meet reporting obligations or use a managed remote-wipe process. For a personal device, weigh the sensitivity of the data against the value of continued recovery and evidence collection." },
+      { type: "heading", text: "Respect privacy and legal boundaries" },
+      { type: "paragraph", text: "Device-finding services should be used to locate or manage devices you own or are authorised to administer. Do not use account access, tracking applications or location-sharing features to monitor another person without their knowledge and a lawful basis. A device's location is sensitive information. Protect screenshots, location history and identifying details, and share them only with appropriate people or authorities when necessary." },
+      { type: "paragraph", text: "If a family member, employee or learner uses a device managed by someone else, explain the relevant location and management arrangements transparently and follow applicable law and organisational policy. Do not secretly install tracking software or bypass another person's account protections. For a missing person's emergency, contact the appropriate emergency services rather than attempting unauthorised access." },
+      { type: "scenario", title: "A location marker appears near a shopping complex", setting: "A small-business owner in Lagos loses a work phone after visiting several shops. The official device-finding service later displays a location marker near a busy shopping complex.", situation: "A colleague suggests travelling to the marker and confronting anyone carrying a similar phone. The service labels the location as approximate and shows that the device last reported some time ago.", evidence: ["The location is approximate rather than a confirmed indoor position.", "The report is not live and may be delayed.", "The phone contains active work and personal accounts.", "The owner can access the official service from a trusted laptop."], decision: "Should the owner confront people at the displayed location or use the information as one part of a safer recovery process?", consequence: "A map marker can be inaccurate. Confrontation could endanger the owner or an innocent person, while delaying account protection could leave sensitive sessions exposed.", response: "The owner should use the official service to mark or lock the device if supported, secure important accounts, contact the mobile operator and employer, preserve the location report and incident details, and share relevant information with appropriate authorities. They should not confront anyone based on an approximate marker." },
+      { type: "heading", text: "Verify that the action actually worked" },
+      { type: "paragraph", text: "After issuing a remote command, check the official service for its reported status. A pending command is not the same as a completed command. Keep a record of the time, selected device, action and confirmation. If the service cannot reach the device, continue with account security and provider contacts rather than repeatedly relying on the map." },
+      { type: "steps", title: "A practical missing-device response", items: ["Use a trusted device to open the official device-finding service.", "Check whether the displayed position is current, last known or approximate.", "Use sound only when the device is likely nearby and it is safe to do so.", "Mark the device as lost or remotely lock it where supported.", "Secure email, financial, messaging and work accounts from a trusted device.", "Contact the mobile operator to protect the SIM or eSIM if necessary.", "Consider erasing only after assessing data risk, evidence needs and recovery options.", "Preserve reports and reference numbers, and report suspected theft through appropriate channels."] },
+      { type: "professional-insight", title: "Location is one signal in an incident, not a verdict", body: "Incident responders correlate device-finding data with timestamps, account sign-in records, operator information and reports from the device owner. They document uncertainty and avoid treating approximate geolocation as proof of identity, possession or intent." },
+      { type: "callout", tone: "takeaway", title: "Prepare, lock, verify and protect accounts", body: "Enable official finding features in advance. Understand the difference between a location estimate, a remote lock and a remote erase. Verify command status, respect privacy and protect connected accounts independently." },
+      { type: "practical-action", title: "Check your device recovery settings", text: "On a device you own, locate the official finding service and confirm whether it is enabled. Read how to mark the device as lost and how to erase it, but do not trigger either action as a test. Record the official service name and the account recovery route securely." }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A06-M21-L03-Q01",
+        prompt: "A device-finding service shows an approximate location from several hours ago. What does this information establish?",
+        options: [
+          "It proves the device is currently inside a specific building",
+          "It identifies the person who has the device",
+          "It provides a location clue that may be delayed or imprecise",
+          "It proves the device has been permanently switched off"
+        ],
+        correctOption: 2,
+        explanation: "A location may be approximate or last known. It is a useful clue, not proof of current position, identity or possession."
+      },
+      {
+        id: "CT-A06-M21-L03-Q02",
+        prompt: "What is the main difference between remote locking and remote erasing?",
+        options: [
+          "Remote locking attempts to restrict device access, while remote erasing attempts to remove local data",
+          "Remote locking cancels a SIM, while remote erasing contacts the police",
+          "Both actions always delete every cloud backup",
+          "Remote erasing guarantees that every account session is revoked"
+        ],
+        correctOption: 0,
+        explanation: "Locking and erasing have different purposes. Neither action should be assumed to cancel a subscription or revoke all sessions in connected services."
+      },
+      {
+        id: "CT-A06-M21-L03-Q03",
+        prompt: "You receive a message saying your stolen phone has been found and asking you to enter your account password through a link. What should you do?",
+        options: [
+          "Enter the password quickly before the finder changes their mind",
+          "Share your one-time code so the finder can prove ownership",
+          "Remove the device from your account using the message link",
+          "Avoid the link and independently open the official device-finding service"
+        ],
+        correctOption: 3,
+        explanation: "Fake recovery messages may be designed to steal credentials or persuade owners to remove a device from account protection. Use the official service independently."
+      },
+      {
+        id: "CT-A06-M21-L03-Q04",
+        prompt: "Why might an organisation ask you to consult its security team before remotely erasing a missing work device?",
+        options: [
+          "Remote erase always damages the network",
+          "The organisation may need to preserve evidence and follow its incident-response procedure",
+          "Work devices cannot be remotely locked",
+          "Erasing a device automatically restores every file"
+        ],
+        correctOption: 1,
+        explanation: "A managed device may contain evidence or information subject to organisational and legal requirements. Follow the authorised response process before erasing."
+      }
+    ]
   }
 ,
 };
