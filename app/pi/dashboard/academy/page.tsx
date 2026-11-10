@@ -67,7 +67,7 @@ export default function CyberTrustAcademyPage() {
 
   const completedLessonCount = individualLessons?.filter((lesson) => lesson.status === "completed").length ?? 0;
   const startedLessonCount = individualLessons?.length ?? 0;
-  const completion = Math.round((completedModules.size / Math.max(ACADEMY_CURRICULUM_SUMMARY.modules, 1)) * 100);
+  const completion = Math.round((completedLessonCount / Math.max(ACADEMY_CURRICULUM_SUMMARY.lessons, 1)) * 100);
 
   const filteredModules = useMemo(() => ACADEMY_MODULES.filter((module) => {
     const matchesPath = selectedPath === "all" || module.pathId === selectedPath;
