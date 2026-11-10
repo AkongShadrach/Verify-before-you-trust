@@ -315,8 +315,8 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Network evidence requires context",
-        "body": "A security analyst correlates access-point identity, DHCP and DNS behaviour, certificate warnings, endpoint telemetry and user reports. One unusual symptom rarely proves a specific attack. Preserve timestamps and configuration evidence before making disruptive changes."
+        "title": "Never test your suspicions by attacking the network",
+        "body": "Do not attempt to break into a hotspot, intercept another person's traffic or scan devices without permission. Report the evidence to the network owner or authorised security team."
       },
       {
         "type": "professional-insight",
@@ -325,20 +325,60 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify before you trust"
+        "title": "Verify before you trust",
+        "body": "Disconnect from suspicious networks, preserve observations and report through authorised channels."
       }
     ],
-    "knowledgeCheck": {
-      "title": "Never test your suspicions by attacking the network",
-      "body": "Do not attempt to break into a hotspot, intercept another person's traffic or scan devices without permission. Report the evidence to the network owner or authorised security team.",
-      "takeaway": "Disconnect from suspicious networks, preserve observations and report through authorised channels.",
-      "points": [
-        "A copied Wi-Fi name can be used to impersonate a trusted hotspot.",
-        "Fake portals may harvest credentials.",
-        "DNS and traffic manipulation can redirect or expose users.",
-        "Only test networks and systems when you have explicit authorisation."
-      ]
-    }
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M22-L03-Q01",
+        "prompt": "What is an evil-twin access point?",
+        "options": [
+          "A hotspot that imitates a legitimate wireless network",
+          "A router with two antennas",
+          "A device backup",
+          "A secure password manager"
+        ],
+        "correctOption": 0,
+        "explanation": "An evil-twin hotspot impersonates a trusted network to attract connections."
+      },
+      {
+        "id": "CT-A06-M22-L03-Q02",
+        "prompt": "A workplace Wi-Fi portal asks for credentials on an unfamiliar domain. What should you do?",
+        "options": [
+          "Enter the password quickly",
+          "Disconnect and verify with the authorised IT team",
+          "Disable MFA",
+          "Share the page with colleagues and ask them to test it"
+        ],
+        "correctOption": 1,
+        "explanation": "An unexpected sign-in domain is a reason to stop and verify independently."
+      },
+      {
+        "id": "CT-A06-M22-L03-Q03",
+        "prompt": "What is DNS manipulation intended to affect?",
+        "options": [
+          "How domain names are resolved to network destinations",
+          "The physical size of a router",
+          "A phone's battery capacity",
+          "The device's IMEI"
+        ],
+        "correctOption": 0,
+        "explanation": "DNS translates domain names into network records; manipulation may direct a user to an unintended destination."
+      },
+      {
+        "id": "CT-A06-M22-L03-Q04",
+        "prompt": "What should a learner do before testing a network for weaknesses?",
+        "options": [
+          "Obtain explicit authorisation and a defined scope",
+          "Scan every nearby device",
+          "Try default passwords on the router",
+          "Capture traffic from other users"
+        ],
+        "correctOption": 0,
+        "explanation": "Network testing must be authorised and limited to the agreed scope."
+      }
+    ]
   },
   "CT-A06-M22-L04": {
     "lessonId": "CT-A06-M22-L04",
@@ -397,8 +437,8 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Interpret TLS evidence accurately",
-        "body": "Practitioners assess certificate validity, hostname matching, trust chains, protocol configuration and application behaviour. A valid certificate means the connection is authenticated for the domain under the browser's trust model; it does not establish that the domain belongs to a reputable organisation."
+        "title": "Do not ignore certificate warnings",
+        "body": "Unexpected certificate warnings may indicate misconfiguration, interception or a wrong destination. Do not enter passwords or payment information until the issue has been resolved through trusted guidance."
       },
       {
         "type": "professional-insight",
@@ -408,20 +448,60 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify before you trust"
+        "title": "Verify before you trust",
+        "body": "Check both the encrypted connection and the identity and legitimacy of the service."
       }
     ],
-    "knowledgeCheck": {
-      "title": "Do not ignore certificate warnings",
-      "body": "Unexpected certificate warnings may indicate misconfiguration, interception or a wrong destination. Do not enter passwords or payment information until the issue has been resolved through trusted guidance.",
-      "takeaway": "Check both the encrypted connection and the identity and legitimacy of the service.",
-      "points": [
-        "HTTPS protects data in transit to the named domain.",
-        "A valid certificate is not proof that a business is honest.",
-        "VPNs shift trust to the VPN operator and do not stop phishing.",
-        "Never casually bypass browser certificate warnings."
-      ]
-    }
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M22-L04-Q01",
+        "prompt": "What does HTTPS primarily provide?",
+        "options": [
+          "Encrypted communication and server authentication for the requested domain",
+          "A guarantee that the company is honest",
+          "Proof that an investment is regulated",
+          "Protection against every form of malware"
+        ],
+        "correctOption": 0,
+        "explanation": "HTTPS with TLS protects traffic and authenticates the domain according to the certificate trust model."
+      },
+      {
+        "id": "CT-A06-M22-L04-Q02",
+        "prompt": "A fraudulent investment site has a valid HTTPS padlock. What does this prove?",
+        "options": [
+          "The investment is safe",
+          "The business is licensed",
+          "The connection to that domain is protected; the offer still needs independent verification",
+          "The site cannot collect information"
+        ],
+        "correctOption": 2,
+        "explanation": "Encryption does not establish the legitimacy of a site's claims or business."
+      },
+      {
+        "id": "CT-A06-M22-L04-Q03",
+        "prompt": "What does a VPN change?",
+        "options": [
+          "It creates a tunnel to a VPN provider or organisation, which becomes part of the trust model",
+          "It makes every website genuine",
+          "It removes the need for device updates",
+          "It guarantees anonymity from all parties"
+        ],
+        "correctOption": 0,
+        "explanation": "A VPN can protect traffic between the device and VPN endpoint, but users must trust that provider."
+      },
+      {
+        "id": "CT-A06-M22-L04-Q04",
+        "prompt": "What should you do with an unexpected certificate warning on a banking site?",
+        "options": [
+          "Click through immediately",
+          "Stop and verify the issue through trusted guidance",
+          "Enter the card PIN to test it",
+          "Disable browser security"
+        ],
+        "correctOption": 1,
+        "explanation": "Do not bypass certificate warnings on sensitive services without resolving the issue."
+      }
+    ]
   },
   "CT-A06-M22-L05": {
     "lessonId": "CT-A06-M22-L05",
