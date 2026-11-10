@@ -1102,145 +1102,345 @@ export const NETWORKS_RPC_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M26-L05": {
     "lessonId": "CT-A07-M26-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "A suspicious network configuration can redirect a wallet's requests to an untrusted endpoint or cause the wallet to interact with an unintended chain. The danger is not limited to losing a balance display: misleading network data can influence transaction decisions, expose request metadata or disrupt access."
+        "text": "A wallet's network configuration determines where it reads blockchain data and where it may submit signed transactions. A deceptive or faulty configuration can show misleading information, disrupt transactions, expose request metadata or steer a user toward an unintended network. Learning to validate every part of a network profile is an essential wallet-safety skill."
       },
       {
         "type": "heading",
-        "text": "Recognise configuration warning signs"
+        "text": "What a network configuration contains"
+      },
+      {
+        "type": "paragraph",
+        "text": "A custom network profile commonly includes a display name, RPC endpoint, chain ID or network identifier, native currency symbol, and block-explorer URL. Wallets may also store details such as network type or supported features. These fields work together: a familiar display name does not prove that the endpoint or identifier is correct."
       },
       {
         "type": "bullet-list",
-        "title": "Potential red flags",
+        "title": "Configuration fields to understand",
         "items": [
-          "An RPC URL sent by an unsolicited contact or promoted as a secret reward unlock.",
-          "A chain ID that does not match the network's official documentation.",
-          "A network name or native currency symbol designed to imitate a familiar chain.",
-          "An explorer URL that belongs to an unrelated domain.",
-          "An endpoint that requests recovery phrases, private keys, wallet passwords or OTPs.",
-          "A tutorial that tells you to ignore wallet warnings or approve unexplained transactions.",
-          "Unexpected changes to the wallet's network list or default network."
+          "Network name: a human-readable label that can be chosen by whoever adds the profile; it is not proof of authenticity.",
+          "Chain ID or network identifier: a technical identifier used by compatible networks and tools to distinguish chain contexts.",
+          "RPC endpoint: the service address through which a wallet requests network data or submits signed transactions.",
+          "Native currency symbol: a display label for the network's native asset; symbols can be reused and are not unique identifiers.",
+          "Block-explorer URL: the web interface used to inspect blocks, addresses and transactions for a particular network.",
+          "Network environment: whether the profile points to a production mainnet, testnet, development network or private chain."
         ]
       },
       {
         "type": "heading",
-        "text": "Understand malicious and faulty endpoints"
+        "text": "Why a configuration can be suspicious"
       },
       {
         "type": "paragraph",
-        "text": "An endpoint may be malicious, compromised, misconfigured or simply unreliable. It could return stale or manipulated data, fail to broadcast transactions, censor requests or collect metadata. A custom RPC is not automatically malicious, but it should be added only when the source and configuration are verified."
+        "text": "A configuration may be deliberately malicious, compromised, outdated, incorrectly copied or simply unreliable. An endpoint can return stale or misleading data, fail to relay transactions, selectively refuse requests or collect metadata such as IP addresses and queried wallet addresses. A custom RPC is not automatically malicious; the important questions are who operates it, why it is needed and whether its details can be independently verified."
       },
       {
-        "type": "scenario",
-        "title": "A fake RPC unlock offer",
-        "setting": "A user in Uyo sees a social media post promising access to a new token reward after adding a custom RPC.",
-        "situation": "The post supplies a network name, chain ID, RPC URL and explorer link. The details are not published in the project's official documentation.",
-        "evidence": [
-          "The reward is used to pressure users to configure a new endpoint.",
-          "The network details are not independently confirmed.",
-          "The explorer domain differs from the project's known website.",
-          "The post asks users to connect a wallet and sign a claim transaction."
-        ],
-        "decision": "Should the user add the network and sign the claim to receive the reward?",
-        "consequence": "The endpoint or linked application may mislead the user or induce an unsafe signature.",
-        "response": "Do not proceed. Verify network details through official project documentation reached independently. Treat the reward link and transaction request as separate risks; do not sign until the destination and action are understood."
-      },
-      {
-        "type": "heading",
-        "text": "Validate configuration before using it"
-      },
-      {
-        "type": "steps",
-        "title": "Network configuration checks",
+        "type": "bullet-list",
+        "title": "Warning signs that deserve investigation",
         "items": [
-          "Find the network's official documentation through an independently verified project website.",
-          "Compare the network name, chain ID, native currency symbol, RPC URL and explorer URL with the published details.",
-          "Check that the endpoint uses an expected secure transport and that its domain is correctly spelled.",
-          "Review whether the endpoint is operated by the network, a known infrastructure provider or an unknown third party.",
-          "Understand any API key, privacy, logging and rate-limit requirements.",
-          "Use a trusted explorer or independent provider to cross-check chain identity and important data.",
-          "Remove unknown or obsolete configurations and review the wallet's selected default network.",
-          "Never enter recovery words or private keys into a network setup page."
+          "The RPC URL arrives through an unsolicited direct message, giveaway post or unofficial support account.",
+          "The chain ID conflicts with the network's independently located official documentation.",
+          "The explorer URL uses a lookalike domain, misspelling or unrelated website.",
+          "The network name and currency symbol imitate a well-known chain but the endpoint has no verified provenance.",
+          "A tutorial pressures users to ignore wallet warnings or switch networks immediately to claim a reward.",
+          "The endpoint repeatedly returns data that differs from trusted sources without a clear technical explanation.",
+          "A setup page asks for a recovery phrase, private key, wallet password or one-time code.",
+          "The wallet's network list or default selection changes unexpectedly."
         ]
-      },
-      {
-        "type": "heading",
-        "text": "Respond if a suspicious endpoint was added"
-      },
-      {
-        "type": "paragraph",
-        "text": "Stop using the configuration until verified. Do not sign new transactions based on its responses. Reconnect using an official or independently trusted endpoint, then check recent wallet activity and transaction history through a trusted explorer. If you signed a suspicious transaction, inspect the action and review token approvals or connected applications through the wallet's trusted interfaces."
       },
       {
         "type": "callout",
-        "tone": "warning",
-        "title": "Network setup must never require your recovery phrase",
-        "body": "An RPC endpoint needs network configuration, not your wallet recovery words. Any setup page or helper requesting them is unsafe."
+        "tone": "principle",
+        "title": "A label is not an identity check",
+        "body": "Anyone can name a custom network profile after a famous blockchain. Verify the technical identifier, endpoint provenance and explorer independently; never rely on a logo, ticker or display name alone."
       },
       {
-        "type": "professional-insight",
-        "title": "Validate the full configuration tuple",
-        "body": "A network profile is more than a name and URL. Review chain ID, endpoint, explorer, native asset assumptions, supported methods and provider trust. A mismatch across these fields can cause misleading results or unsafe interactions."
+        "type": "heading",
+        "text": "Understand chain ID mismatches"
+      },
+      {
+        "type": "paragraph",
+        "text": "On networks that use chain IDs, the identifier helps wallets and applications distinguish transaction contexts and protect against certain replay risks. A mismatch between a claimed network and its documented chain ID is a reason to stop and investigate. However, chain IDs are not globally unique proof of trust: a malicious or private network can use a copied identifier. Validate the endpoint and the network's official provenance as well."
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not assume that a matching chain ID makes every other field safe. An endpoint may still be controlled by an untrusted operator, and a misleading explorer can display information from a different source. Treat network verification as a collection of checks rather than a single-number test."
+      },
+      {
+        "type": "heading",
+        "text": "Evaluate the RPC endpoint and its operator"
+      },
+      {
+        "type": "paragraph",
+        "text": "An RPC endpoint is a service interface, not the blockchain itself. The operator may be a network organisation, a recognised infrastructure provider, an application provider or an unknown third party. The provider can potentially observe request timing, IP address and queried public addresses. It should not need your recovery phrase or private key to answer normal network requests."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask about an endpoint",
+        "items": [
+          "Can you find the endpoint in documentation reached through the project's independently verified website?",
+          "Is the operator identified, and does it explain service terms, privacy practices and availability?",
+          "Does the endpoint use an expected secure transport such as HTTPS or an appropriately secured WebSocket connection?",
+          "Does the domain exactly match the documented provider domain, without lookalike characters or unexpected redirects?",
+          "Are API keys required, and do the provider's terms explain how those keys and request logs are handled?",
+          "Can important network information be cross-checked through another trusted provider or explorer?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Check the explorer separately"
+      },
+      {
+        "type": "paragraph",
+        "text": "A block explorer is an interface for viewing network information. It is not the network's authority simply because it displays a familiar logo or a transaction hash. A deceptive explorer may imitate a real service, show misleading token information or encourage users to connect a wallet and sign an unrelated message."
+      },
+      {
+        "type": "steps",
+        "title": "Inspect an explorer link safely",
+        "items": [
+          "Reach the project's official website independently rather than following an unsolicited shortened link.",
+          "Use its published documentation to locate the recommended explorer domain.",
+          "Read the domain carefully, including spelling, subdomains and the registered domain ending.",
+          "Check that the explorer identifies the intended network and that its chain data is consistent with another trusted source.",
+          "Do not connect a wallet merely to view public blocks, addresses or transaction hashes.",
+          "Treat pop-ups asking for recovery words, private keys or urgent wallet synchronisation as unsafe."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The Uyo token reward configuration",
+        "setting": "A small business owner in Uyo sees a social media post announcing a limited token reward for early participants.",
+        "situation": "The post instructs users to add a custom network. It supplies a network name resembling a familiar chain, a chain ID, an RPC URL and an explorer link. The details do not appear in the project's official documentation. A reply from an account claiming to be support says the reward expires in ten minutes.",
+        "evidence": [
+          "The reward deadline creates pressure to act before checking the details.",
+          "The network configuration is published only in a social media post.",
+          "The explorer domain differs from the domain linked by the project's official website.",
+          "The support account is contacting users in replies and has not been independently verified.",
+          "The claim page requests a wallet connection and a separate transaction signature."
+        ],
+        "decision": "Should the business owner add the network and sign the claim before the deadline?",
+        "consequence": "The user may rely on an untrusted endpoint or approve a transaction whose purpose and destination have not been verified.",
+        "response": "Do not proceed. Preserve the post and URLs, then independently visit the project's known official website and documentation. Compare every network field and verify the support channel. Evaluate any wallet signature separately; do not sign an unexplained claim transaction."
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish a custom network from a malicious network"
+      },
+      {
+        "type": "paragraph",
+        "text": "Custom network support is a legitimate feature. Developers use private networks, testnets and specialist infrastructure; organisations may also operate trusted endpoints for their applications. The presence of a custom RPC alone does not establish wrongdoing. The risk comes from unverified provenance, inconsistent technical details, suspicious requests or behaviour that cannot be explained."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify configuration from authoritative sources",
-        "body": "Do not trust network settings supplied only through chats, advertisements or unsolicited support messages."
+        "title": "Verify the source, not just the settings",
+        "body": "A technically plausible configuration can still point to an untrusted operator. Confirm who published it, why it is needed and whether independent evidence supports it."
+      },
+      {
+        "type": "heading",
+        "text": "A disciplined network configuration validation process"
+      },
+      {
+        "type": "steps",
+        "title": "Validate before adding or using a network",
+        "items": [
+          "Identify the exact blockchain project and intended environment: mainnet, testnet or private network.",
+          "Navigate independently to the project's official website and locate its network documentation.",
+          "Compare the network name and chain ID with the documented values, while remembering that neither is sufficient alone.",
+          "Compare the full RPC hostname and path with the published endpoint; inspect the domain carefully.",
+          "Confirm the provider's identity, privacy terms, availability and any API-key requirements.",
+          "Verify the explorer URL independently and confirm it supports the same network.",
+          "Check the native currency symbol and fee expectations against authoritative documentation.",
+          "Where practical, cross-check chain identity and public data through a separate trusted source.",
+          "Add the configuration only if its provenance and purpose are clear; otherwise leave it out and ask the provider through a verified channel.",
+          "After adding it, confirm the selected network before viewing balances or preparing any transaction."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "What to do when the fields do not match"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stop before connecting to a decentralised application, signing a message or broadcasting a transaction. Record which fields differ and where each value came from. A mismatch may be a documentation error or a legitimate network update, but it should be resolved through an authoritative channel rather than guessed."
+      },
+      {
+        "type": "steps",
+        "title": "Resolve a configuration discrepancy",
+        "items": [
+          "Do not use the questionable profile for financial activity while the discrepancy remains unresolved.",
+          "Capture the displayed network name, chain ID, RPC hostname and explorer URL without exposing secrets.",
+          "Compare the details with current official documentation and check whether a documented migration or endpoint change exists.",
+          "Contact the network or wallet provider using contact details obtained independently.",
+          "If the configuration is confirmed as wrong or untrusted, remove it using the wallet's normal settings and select a verified network.",
+          "Recheck the wallet's selected network and recent activity before continuing."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "If you already added a suspicious RPC"
+      },
+      {
+        "type": "paragraph",
+        "text": "Adding an endpoint does not by itself prove that funds have been stolen. The next steps depend on what happened afterward. Stop relying on the endpoint, avoid signing further requests and determine whether you only added a profile, connected a site, signed a message, approved a token allowance or submitted a transaction. These actions have different consequences."
+      },
+      {
+        "type": "steps",
+        "title": "Contain and investigate",
+        "items": [
+          "Stop using the suspicious network profile and disconnect from unfamiliar applications through the wallet's trusted interface.",
+          "Preserve the configuration values, source message, website address, timestamps and relevant screenshots.",
+          "Reconnect only through a network configuration obtained from independently verified documentation or a trusted provider.",
+          "Review recent wallet activity and inspect transaction hashes on a trusted explorer for the correct network.",
+          "If you signed a token approval, inspect and revoke unnecessary allowances using a trusted wallet or network tool; understand that revocation itself may require a transaction fee.",
+          "If you signed an unfamiliar transaction or message, identify exactly what was authorised and assess any resulting permissions or transfers.",
+          "If you exposed a recovery phrase or private key, treat the wallet as compromised and seek a safe migration plan using a clean, trusted device; do not enter the phrase into a support form.",
+          "Report suspected fraud to the relevant wallet, provider or platform through independently verified channels."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never disclose wallet secrets to configure an RPC",
+        "body": "Normal network configuration requires public network details and, sometimes, a provider API key. It does not require a recovery phrase or private key. Anyone requesting those secrets is asking for control of the wallet."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence without increasing risk"
+      },
+      {
+        "type": "paragraph",
+        "text": "Evidence can help a wallet provider, investigator or platform understand what happened. Keep original links and screenshots where safe, record the time and source of the configuration, and note the exact action taken. Do not revisit a suspicious page merely to collect more evidence, download unknown files or share sensitive wallet information."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Useful evidence to preserve",
+        "items": [
+          "The original post, message or tutorial and the account that shared it.",
+          "The exact network name, chain ID, RPC hostname and explorer URL shown in the wallet.",
+          "The time the profile was added and any later connection or signing events.",
+          "Transaction hashes, public wallet addresses and relevant explorer records.",
+          "Screenshots of warnings, unexpected prompts or configuration changes.",
+          "Support case references and the independently verified channels used to report the incident."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "Assess configuration as a trust boundary",
+        "body": "For a security analyst, an RPC provider is an external dependency in the wallet's data path. Assessment should cover endpoint provenance, transport security, chain identity, response consistency, privacy exposure, availability and change control. A correct chain identifier does not prove that every response is honest; compare critical observations with independent evidence and document uncertainty."
+      },
+      {
+        "type": "heading",
+        "text": "Common mistakes to avoid"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Do not",
+        "items": [
+          "Treat a custom RPC as malicious solely because it is custom.",
+          "Treat a familiar network name, currency ticker or logo as proof of authenticity.",
+          "Assume a matching chain ID establishes provider trust.",
+          "Use an explorer link simply because it appears beside an RPC URL in a message.",
+          "Ignore a mismatch because a reward or deadline creates urgency.",
+          "Connect a wallet or sign a transaction just to test whether a network profile works.",
+          "Delete all messages and configuration evidence before recording what happened.",
+          "Share a recovery phrase, private key, password or one-time code with an endpoint operator or support account."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A wallet shows a different balance after changing RPC",
+        "setting": "A learner in Calabar adds an RPC recommended in an online discussion and notices that the wallet's displayed token balance changes.",
+        "situation": "The learner assumes the new balance is definitive and is about to send funds. A second trusted source shows a different result, while the custom endpoint's operator is unknown.",
+        "evidence": [
+          "The balance changed after the data provider changed, not after a verified transfer.",
+          "The endpoint's operator and provenance are unclear.",
+          "A second source reports different public network data.",
+          "No transaction hash explains a change in the underlying account state."
+        ],
+        "decision": "Should the learner trust the new balance and proceed with a transfer?",
+        "consequence": "The user could make a financial decision based on stale, incomplete or misleading information.",
+        "response": "Pause the transfer. Restore a verified endpoint, check the selected network and compare the relevant address and token data on a trusted explorer. Record the discrepancy and investigate before taking action."
+      },
+      {
+        "type": "heading",
+        "text": "Practical configuration review"
+      },
+      {
+        "type": "paragraph",
+        "text": "You can practise validation without adding a network or connecting a wallet. Use a public network's official documentation as the reference and compare it with a sample configuration supplied by your instructor. Mark each field as matching, mismatching or not independently verified. Do not treat an unknown value as correct merely because it looks realistic."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete a safe network configuration audit",
+        "items": [
+          "Select a public blockchain network and navigate independently to its official documentation.",
+          "Record the documented chain ID or network identifier, RPC endpoint, native currency symbol and explorer domain where these are published.",
+          "Create a comparison table for a sample configuration; label every field as match, mismatch or unverified.",
+          "Explain why a matching chain ID alone does not prove that an RPC operator is trustworthy.",
+          "Identify what public metadata an RPC provider may observe and what secrets it must never request.",
+          "Write a short response plan for a wallet that already contains an unverified custom network.",
+          "Preserve the source and comparison notes, but do not add the sample endpoint, connect a wallet, sign a message or send funds."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Stop, verify, then connect",
+        "body": "Confirm the provenance of the network profile, validate every relevant field and investigate discrepancies before relying on its data. A safe configuration never requires your recovery phrase or private key."
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M26-L05-Q01",
-        "prompt": "Which is a warning sign in a custom network setup?",
+        "prompt": "Which statement about a custom RPC endpoint is most accurate?",
         "options": [
-          "A chain ID that conflicts with official documentation",
-          "A network profile published in official documentation",
-          "A verified endpoint from a trusted provider",
-          "A known explorer linked by the network"
+          "Every custom RPC is malicious",
+          "A custom RPC can be legitimate, but its operator and configuration must be verified",
+          "A familiar network name proves the endpoint is safe",
+          "An RPC endpoint must receive the wallet recovery phrase"
         ],
-        "correctOption": 0,
-        "explanation": "A chain ID mismatch may indicate an incorrect or deceptive network configuration."
+        "correctOption": 1,
+        "explanation": "Custom endpoints are used for legitimate development and infrastructure purposes. Verify provenance, technical details and provider trust rather than assuming every custom endpoint is safe or malicious."
       },
       {
         "id": "CT-A07-M26-L05-Q02",
-        "prompt": "A setup page asks for your recovery phrase to add an RPC. What should you do?",
+        "prompt": "A network profile has the expected chain ID, but its RPC domain is not documented by the project. What should you do?",
         "options": [
-          "Enter it to complete setup",
-          "Stop; RPC configuration does not require recovery words",
-          "Send it to the endpoint operator",
-          "Enter only half"
+          "Trust it because the chain ID matches",
+          "Use it only for large transfers",
+          "Pause and independently verify the endpoint and its operator",
+          "Enter the recovery phrase so the wallet can validate it"
         ],
-        "correctOption": 1,
-        "explanation": "Recovery phrases are not required to configure an RPC endpoint."
+        "correctOption": 2,
+        "explanation": "A chain ID alone does not prove endpoint authenticity. Verify the provider and full configuration through independent authoritative sources."
       },
       {
         "id": "CT-A07-M26-L05-Q03",
-        "prompt": "What is the safest response to an RPC URL promoted through an unsolicited reward post?",
+        "prompt": "Which information should a normal RPC setup never require?",
         "options": [
-          "Add it and sign the reward transaction",
-          "Verify every network detail through official documentation before using it",
-          "Trust the number of likes",
-          "Share it with friends"
+          "A public RPC URL",
+          "A network identifier",
+          "A recovery phrase or private key",
+          "A public explorer URL"
         ],
-        "correctOption": 1,
-        "explanation": "Verify the source and configuration independently; evaluate transaction requests separately."
+        "correctOption": 2,
+        "explanation": "Recovery phrases and private keys control wallet assets. They are not needed to configure a network endpoint."
       },
       {
         "id": "CT-A07-M26-L05-Q04",
-        "prompt": "If a suspicious RPC was added, what should you do?",
+        "prompt": "You added an unfamiliar RPC and then noticed a different token balance. What is the safest response?",
         "options": [
-          "Keep signing transactions through it",
-          "Stop using it, reconnect through a trusted endpoint and review wallet activity",
-          "Share the recovery phrase with the provider",
-          "Delete all evidence immediately"
+          "Immediately send the displayed balance",
+          "Trust the endpoint because the wallet accepted it",
+          "Pause, return to a verified endpoint and cross-check the data independently",
+          "Delete all records of the configuration"
         ],
-        "correctOption": 1,
-        "explanation": "Stop relying on unverified data and investigate any actions already taken."
+        "correctOption": 2,
+        "explanation": "A changed display may reflect different or unreliable data rather than an actual transfer. Stop financial activity, use a trusted endpoint and preserve evidence while investigating."
       }
     ]
   },
