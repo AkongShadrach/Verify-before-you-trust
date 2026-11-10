@@ -1,0 +1,854 @@
+import type { AcademyLessonContentRecord } from "./lesson-content";
+
+export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A07-M25-L01": {
+    "lessonId": "CT-A07-M25-L01",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A cryptocurrency transaction is an instruction submitted to a blockchain network to change the recorded state of assets or interact with a smart contract. Before trusting a payment or transfer claim, understand what the wallet requested, which network processed it and what the network actually recorded."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the transaction lifecycle"
+      },
+      {
+        "type": "paragraph",
+        "text": "A wallet prepares a transaction and asks the user to approve it, usually by signing with the relevant private key. The wallet or connected service then broadcasts the signed transaction to a blockchain network. Nodes validate it according to that network's rules. It may wait in a pending queue, be included in a block or fail. The exact lifecycle and finality model differ between networks."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Core transaction terms",
+        "items": [
+          "Sender: the account or address from which the transaction is initiated.",
+          "Recipient: the destination address or contract specified by the transaction.",
+          "Asset and amount: the token or native asset and quantity involved.",
+          "Network: the blockchain on which the transaction is submitted.",
+          "Network fee: the fee paid or offered for processing the transaction, depending on network design.",
+          "Transaction status: a wallet or explorer's interpretation, such as pending, confirmed, failed or dropped.",
+          "Transaction hash: an identifier used to locate a particular transaction on a blockchain."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A transaction is not the same as a payment claim"
+      },
+      {
+        "type": "paragraph",
+        "text": "A screenshot, SMS, email or sender's statement is not proof that a blockchain transfer succeeded. A transaction may be pending, may fail, may be sent on the wrong network or may reach an address different from the intended recipient. Verify the transaction on the correct network and confirm that the intended recipient received the expected asset."
+      },
+      {
+        "type": "scenario",
+        "title": "A customer shows a transfer screenshot",
+        "setting": "A small electronics seller in Calabar is selling a phone accessory through an online marketplace.",
+        "situation": "The buyer displays a wallet screenshot marked successful and asks to collect the item, but the seller's wallet balance has not changed.",
+        "evidence": [
+          "The screenshot can be edited or may refer to another transaction.",
+          "The seller has not independently checked the transaction hash.",
+          "The buyer may have selected a different network or token.",
+          "The seller's wallet does not show the expected incoming amount."
+        ],
+        "decision": "Should the seller release the item based only on the screenshot?",
+        "consequence": "The seller may hand over goods without receiving the expected asset.",
+        "response": "Do not rely on the screenshot. Ask for the public transaction hash if appropriate, independently check it on the correct network and verify the recipient address, asset, amount and status. Confirm receipt in the seller's own wallet."
+      },
+      {
+        "type": "heading",
+        "text": "Know what signing means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Signing a transaction authorises the exact transaction data presented by the wallet, subject to the protocol and wallet implementation. A signature is not a generic approval that a website is safe. Read the destination, amount, network, fee and any contract interaction. If the wallet presents an unfamiliar or unclear request, stop and investigate before signing."
+      },
+      {
+        "type": "steps",
+        "title": "Before you trust a transfer",
+        "items": [
+          "Identify the blockchain network involved.",
+          "Check the sender and recipient addresses.",
+          "Confirm the asset and amount, including token units where relevant.",
+          "Review the fee and the action being signed.",
+          "After broadcast, obtain the transaction hash from the wallet or trusted service.",
+          "Verify the transaction independently on an appropriate network explorer.",
+          "Confirm the receiving wallet or service records the expected asset."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A screenshot or notification is not blockchain proof",
+        "body": "Verify the actual transaction on the correct network. Do not release goods, mark an invoice paid or deliver a service based only on a sender's screenshot."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Separate intent, broadcast and settlement",
+        "body": "A transaction can be correctly signed but sent to the wrong destination. It can be broadcast but remain pending, or be included and later treated differently under the network's finality rules. Analysts distinguish the user's intent, the signed payload, network inclusion and application-level receipt."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify what the network recorded",
+        "body": "Understand the transaction, inspect its network status and confirm the expected asset reached the intended destination."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M25-L01-Q01",
+        "prompt": "What does a blockchain transaction generally represent?",
+        "options": [
+          "A change or instruction recorded under a blockchain network's rules",
+          "A screenshot sent by the sender",
+          "A bank SMS alert",
+          "A wallet's profile picture"
+        ],
+        "correctOption": 0,
+        "explanation": "A transaction is an instruction processed by the network, not merely a claim or screenshot."
+      },
+      {
+        "id": "CT-A07-M25-L01-Q02",
+        "prompt": "A buyer shows a successful transfer screenshot, but your wallet shows no receipt. What should you do?",
+        "options": [
+          "Release the goods immediately",
+          "Verify the transaction hash, network, recipient, asset and amount independently",
+          "Trust the buyer's explanation",
+          "Ask for the buyer's wallet password"
+        ],
+        "correctOption": 1,
+        "explanation": "Check the transaction on the correct network and confirm receipt in your own wallet."
+      },
+      {
+        "id": "CT-A07-M25-L01-Q03",
+        "prompt": "What does signing a transaction mean?",
+        "options": [
+          "You have verified the website's honesty",
+          "You authorise the transaction data presented by the wallet",
+          "The recipient is guaranteed to be trustworthy",
+          "The transfer can always be reversed"
+        ],
+        "correctOption": 1,
+        "explanation": "Signing authorises a specific transaction; it does not certify the counterparty or website."
+      },
+      {
+        "id": "CT-A07-M25-L01-Q04",
+        "prompt": "Which stages should be distinguished when checking a transfer?",
+        "options": [
+          "Intent, broadcast, network inclusion and finality or receipt",
+          "Only screenshot creation",
+          "Only the sender's message",
+          "Wallet colour and logo"
+        ],
+        "correctOption": 0,
+        "explanation": "A transaction can be intended, broadcast, included and treated as final at different stages."
+      }
+    ]
+  },
+  "CT-A07-M25-L02": {
+    "lessonId": "CT-A07-M25-L02",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A wallet address identifies a destination on a particular blockchain or account system. Sending assets to the wrong address, wrong network or wrong asset contract can result in loss or difficult recovery. Learn to verify the complete destination instead of relying on a contact name, QR code or the first and last few characters alone."
+      },
+      {
+        "type": "heading",
+        "text": "Understand address structure"
+      },
+      {
+        "type": "paragraph",
+        "text": "Address formats vary by blockchain. Some use hexadecimal strings, some use human-readable prefixes and some include a checksum to help detect typing errors. A valid-looking address is not necessarily controlled by the person you intend to pay. An address can be syntactically valid and still belong to a scammer."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Address verification principles",
+        "items": [
+          "Confirm the network and address format expected by the receiving wallet.",
+          "Compare the full address using a trusted method; do not rely only on a displayed contact name.",
+          "Use a QR code only when you trust the source and can inspect the resulting address.",
+          "Beware of address-poisoning attacks that place lookalike addresses in transaction history.",
+          "Check whether the destination is an externally owned account or a smart contract when the wallet exposes that detail.",
+          "Never assume that an address used on one network is safe to use on another."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Watch for address poisoning"
+      },
+      {
+        "type": "paragraph",
+        "text": "In an address-poisoning scam, an attacker may send a tiny transaction from an address designed to resemble one you have used before. The attacker hopes you will copy the lookalike address from recent activity and send funds to it. Verify the complete destination from a trusted record or directly with the intended recipient."
+      },
+      {
+        "type": "scenario",
+        "title": "A copied address from transaction history",
+        "setting": "A small business owner in Abuja regularly pays a supplier using a saved wallet address.",
+        "situation": "A tiny incoming transfer appears in the wallet history. The sender address looks similar to the supplier's address, so the owner copies it for the next payment.",
+        "evidence": [
+          "The recent address is not the saved supplier record.",
+          "Only the first and last characters appear familiar.",
+          "A small unsolicited transfer may be intended to create misleading history.",
+          "The supplier has not confirmed any address change."
+        ],
+        "decision": "Should the owner use the address because it appears in recent transactions?",
+        "consequence": "The payment may go to an attacker-controlled address and may be unrecoverable.",
+        "response": "Do not copy an address from an unfamiliar transaction. Compare the full address with the previously verified supplier record and confirm any change through a separate trusted channel."
+      },
+      {
+        "type": "heading",
+        "text": "Verify changes and QR codes"
+      },
+      {
+        "type": "steps",
+        "title": "Address-checking routine",
+        "items": [
+          "Confirm the asset and blockchain network requested by the recipient.",
+          "Retrieve the destination from a trusted, previously verified record or independently confirmed channel.",
+          "Compare the complete address carefully; use checksum validation where supported.",
+          "If a QR code is used, inspect the address populated by the wallet before approving.",
+          "Treat new or changed payment addresses as high risk and confirm changes using a second channel.",
+          "For significant transfers, consider a small test transfer only after verifying the destination and understanding network fees and risks.",
+          "Confirm that the recipient can receive the selected asset on that network."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A familiar-looking address can still be wrong",
+        "body": "Address-poisoning attacks exploit partial visual similarity. Do not copy a destination from unknown recent activity; verify the complete address against a trusted source."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Address validity is not identity verification",
+        "body": "Checksums and format validation can detect certain errors, but they do not establish who controls an address. Identity and beneficiary verification require independent evidence outside the address string itself."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the full destination and network",
+        "body": "Confirm the complete address, intended recipient, asset and network before signing or sending."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M25-L02-Q01",
+        "prompt": "What does a valid-looking wallet address prove?",
+        "options": [
+          "That it belongs to the intended person",
+          "Only that it may fit an address format; ownership still needs independent verification",
+          "That the transaction will be reversible",
+          "That it supports every blockchain network"
+        ],
+        "correctOption": 1,
+        "explanation": "Address format validation does not prove who controls the address."
+      },
+      {
+        "id": "CT-A07-M25-L02-Q02",
+        "prompt": "What is address poisoning?",
+        "options": [
+          "A wallet software update",
+          "An attacker creates a lookalike address in transaction history to trick users into copying it",
+          "A blockchain consensus upgrade",
+          "A method for increasing transaction speed"
+        ],
+        "correctOption": 1,
+        "explanation": "Address poisoning uses visual similarity and transaction history to misdirect payments."
+      },
+      {
+        "id": "CT-A07-M25-L02-Q03",
+        "prompt": "A supplier sends a new wallet address. What is the safest response?",
+        "options": [
+          "Use it immediately",
+          "Confirm the change through a separate trusted channel and verify the full address",
+          "Copy the first address in recent activity",
+          "Ask an unknown group member to choose"
+        ],
+        "correctOption": 1,
+        "explanation": "Payment destination changes should be independently confirmed."
+      },
+      {
+        "id": "CT-A07-M25-L02-Q04",
+        "prompt": "What must be checked in addition to the address?",
+        "options": [
+          "The blockchain network and asset",
+          "The sender's profile photo only",
+          "The phone wallpaper",
+          "The wallet's theme"
+        ],
+        "correctOption": 0,
+        "explanation": "A correct address on the wrong network or for the wrong asset may not complete the intended payment."
+      }
+    ]
+  },
+  "CT-A07-M25-L03": {
+    "lessonId": "CT-A07-M25-L03",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "The amount displayed in a wallet is only one part of a transaction. Before sending, verify the asset, quantity, denomination, decimal precision, network fee and final amount the recipient is expected to receive. Small display differences can matter, especially when a wallet shows token units or a converted fiat estimate."
+      },
+      {
+        "type": "heading",
+        "text": "Understand asset units and decimals"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many tokens represent amounts using a smallest base unit and a decimal setting. A wallet may display a human-readable amount while the underlying transaction uses an integer quantity in base units. Token decimals differ, and the same ticker symbol may be used by unrelated tokens. Confirm the token contract or recognised asset identity on the intended network."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Amount details to check",
+        "items": [
+          "Asset name and symbol, not ticker alone.",
+          "Correct blockchain network and token contract where applicable.",
+          "Quantity being sent and quantity expected to arrive.",
+          "Decimal precision and any conversion or rounding displayed by the wallet.",
+          "Network fee and whether it is paid in the native asset or another supported fee asset.",
+          "Any service, exchange or withdrawal fee charged separately from the network fee."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish amount from fee"
+      },
+      {
+        "type": "paragraph",
+        "text": "The amount sent to the recipient and the network fee are different values. Depending on the network and transaction type, the fee may be estimated, variable or paid in a native asset. Some services also charge withdrawal or processing fees. Review the complete summary before signing and ensure you have enough of the required fee asset."
+      },
+      {
+        "type": "scenario",
+        "title": "A token transfer with the wrong quantity",
+        "setting": "A trader in Lagos intends to pay a supplier the equivalent of a stated token amount.",
+        "situation": "The wallet displays a token with a familiar ticker, but its contract and network differ from the supplier's requested asset. The displayed fiat estimate also looks similar.",
+        "evidence": [
+          "The ticker symbol alone does not uniquely identify a token.",
+          "The network differs from the supplier's instructions.",
+          "The wallet shows a separate network fee.",
+          "The recipient has not confirmed acceptance of this token contract."
+        ],
+        "decision": "Should the trader send because the ticker and estimated value look correct?",
+        "consequence": "The supplier may not receive the expected asset, and recovery may be difficult or impossible.",
+        "response": "Cancel the transaction. Confirm the exact asset, contract or official token identifier, network, amount and fee with the supplier through a trusted channel before preparing a new transfer."
+      },
+      {
+        "type": "heading",
+        "text": "Review the transaction summary"
+      },
+      {
+        "type": "steps",
+        "title": "Amount verification",
+        "items": [
+          "Confirm the exact asset and network selected in the wallet.",
+          "Check the recipient's requested quantity and the wallet's displayed quantity.",
+          "Review token decimals, unit labels and any conversion shown.",
+          "Check whether the amount is inclusive or exclusive of network and service fees.",
+          "Compare the final transaction summary with the original payment instruction.",
+          "Stop if the wallet displays an unfamiliar token, unexpected fee or unexplained amount change.",
+          "After sending, verify the amount recorded on-chain and the amount credited by the recipient service."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A matching ticker does not guarantee a matching asset",
+        "body": "Different tokens can use the same or similar names and symbols. Verify the network and token contract or trusted asset identifier before sending."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Check raw units when investigating discrepancies",
+        "body": "Analysts compare token contract metadata, decimals, raw transaction values, fee fields and application display conversions. A user interface can round values or show fiat estimates that change with market prices; the on-chain quantity and asset identity remain essential evidence."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the asset, quantity and total cost",
+        "body": "Check the exact token, network, amount, decimals and fees before authorising the transfer."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M25-L03-Q01",
+        "prompt": "Why is a token ticker symbol alone insufficient?",
+        "options": [
+          "Different tokens may use the same or similar symbols",
+          "A ticker always proves the issuer",
+          "A ticker confirms the network fee",
+          "A ticker makes transfers reversible"
+        ],
+        "correctOption": 0,
+        "explanation": "Verify the asset identity and contract on the correct network."
+      },
+      {
+        "id": "CT-A07-M25-L03-Q02",
+        "prompt": "What is the difference between transfer amount and network fee?",
+        "options": [
+          "They are always the same",
+          "The transfer amount goes to the recipient; the network fee compensates processing under network rules",
+          "The fee is the wallet password",
+          "The transfer amount is a transaction hash"
+        ],
+        "correctOption": 1,
+        "explanation": "Review recipient amount and fees separately."
+      },
+      {
+        "id": "CT-A07-M25-L03-Q03",
+        "prompt": "A wallet shows a familiar ticker on a different network from the supplier's instructions. What should you do?",
+        "options": [
+          "Send because the ticker matches",
+          "Cancel and confirm the exact asset and network",
+          "Increase the amount",
+          "Ignore the network field"
+        ],
+        "correctOption": 1,
+        "explanation": "The asset and network must match the recipient's supported destination."
+      },
+      {
+        "id": "CT-A07-M25-L03-Q04",
+        "prompt": "Why do token decimals matter?",
+        "options": [
+          "They determine how a base-unit quantity is represented for display",
+          "They identify the owner of an address",
+          "They reverse a transfer",
+          "They replace the transaction hash"
+        ],
+        "correctOption": 0,
+        "explanation": "Wallets display token quantities using the token's decimal precision."
+      }
+    ]
+  },
+  "CT-A07-M25-L04": {
+    "lessonId": "CT-A07-M25-L04",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Blockchain verification means checking transaction data against the correct network rather than relying on a sender's screenshot or a wallet notification. A blockchain explorer can help you inspect a transaction, but you must select the correct network and use a trustworthy explorer for that network."
+      },
+      {
+        "type": "heading",
+        "text": "Understand blockchain explorers"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blockchain explorer is a search and display service that reads blockchain data and presents blocks, transactions, addresses, token transfers and other network information. Explorers are interfaces to network data; they are not the blockchain itself, and a third-party explorer can have outages, indexing delays or display errors."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What to inspect",
+        "items": [
+          "Network name: confirm that the explorer corresponds to the chain used by the sender.",
+          "Transaction hash: locate the exact transaction rather than a similar-looking record.",
+          "Status: distinguish pending, included, confirmed, failed or other network-specific states.",
+          "From and to: compare the sender and recipient addresses with the intended transfer.",
+          "Asset and amount: confirm the token identity and quantity recorded.",
+          "Block and time: inspect inclusion details and confirmation or finality indicators where available.",
+          "Application receipt: confirm the receiving wallet or service credited the expected amount."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand confirmations and finality"
+      },
+      {
+        "type": "paragraph",
+        "text": "Networks differ in how they produce blocks, confirmations and finality. On some networks, additional blocks reduce the likelihood of a transaction being reorganised; others use different finality mechanisms. There is no universal confirmation count that is safe for every network or every transaction value. Exchanges and services may apply their own deposit thresholds."
+      },
+      {
+        "type": "scenario",
+        "title": "A deposit is visible but not credited",
+        "setting": "A user in Ugep sends a digital asset to an exchange deposit address.",
+        "situation": "A block explorer shows the transaction included, but the exchange account still displays a pending deposit.",
+        "evidence": [
+          "The transaction is visible on the correct network.",
+          "The exchange may require additional confirmations or indexing time.",
+          "The exchange may support a different network or asset contract than the one used.",
+          "The receiving platform's deposit rules determine when it credits the account."
+        ],
+        "decision": "Should the user submit another transfer immediately?",
+        "consequence": "A duplicate payment may be sent unnecessarily, or the second transfer may repeat the same network mismatch.",
+        "response": "Do not send again until the first transfer is understood. Check the exchange's official deposit instructions, network support and confirmation requirements; provide the transaction hash through its genuine support process if the expected processing time has passed."
+      },
+      {
+        "type": "heading",
+        "text": "Verify using a trusted explorer"
+      },
+      {
+        "type": "steps",
+        "title": "Independent transaction verification",
+        "items": [
+          "Identify the network from the wallet or original payment instruction.",
+          "Reach an explorer through the network's official documentation or another independently trusted source.",
+          "Search the exact transaction hash; do not rely on a screenshot of the result.",
+          "Check the status, recipient address, asset identity and amount.",
+          "Review block inclusion and network-specific confirmation or finality information.",
+          "Compare the explorer result with the recipient wallet or service's deposit requirements.",
+          "If the result is unclear, wait or contact the provider through its official support route instead of repeating the payment."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A transaction appearing in an explorer does not always mean a recipient has credited it",
+        "body": "It may be pending, included but awaiting confirmations, sent to the wrong address or network, or not supported by the receiving service. Verify the full context."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Explorer data needs network context",
+        "body": "Analysts verify the chain, transaction hash, receipt status, event logs, token contract and block finality model. They also account for explorer indexing delays and distinguish network-level success from an exchange's internal crediting process."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Use the correct network explorer and check the full record",
+        "body": "Verify the exact transaction, recipient, asset, amount and network-specific status. Then confirm receipt with the destination service."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M25-L04-Q01",
+        "prompt": "What is a blockchain explorer?",
+        "options": [
+          "A service that displays and searches blockchain data",
+          "A wallet recovery phrase",
+          "A bank payment guarantee",
+          "A tool that reverses transactions"
+        ],
+        "correctOption": 0,
+        "explanation": "Explorers provide an interface for inspecting blockchain records."
+      },
+      {
+        "id": "CT-A07-M25-L04-Q02",
+        "prompt": "Why is there no universal safe confirmation count?",
+        "options": [
+          "Networks use different confirmation and finality mechanisms",
+          "All networks have identical block times",
+          "Confirmations are only visual effects",
+          "A wallet chooses the recipient"
+        ],
+        "correctOption": 0,
+        "explanation": "Finality and confirmation requirements vary by network and service."
+      },
+      {
+        "id": "CT-A07-M25-L04-Q03",
+        "prompt": "A transaction is visible on an explorer but an exchange has not credited it. What should you do?",
+        "options": [
+          "Send the same amount again immediately",
+          "Check the exchange's official network and confirmation requirements before acting",
+          "Assume the exchange stole it",
+          "Share your recovery phrase with support"
+        ],
+        "correctOption": 1,
+        "explanation": "The exchange may require confirmations or additional indexing; understand the first transfer before repeating it."
+      },
+      {
+        "id": "CT-A07-M25-L04-Q04",
+        "prompt": "Which details should be checked in an explorer?",
+        "options": [
+          "Exact hash, network, recipient, asset, amount and status",
+          "Only the sender's display name",
+          "Only the transaction's colour",
+          "Only the current token price"
+        ],
+        "correctOption": 0,
+        "explanation": "The transaction record must match the intended payment across all relevant fields."
+      }
+    ]
+  },
+  "CT-A07-M25-L05": {
+    "lessonId": "CT-A07-M25-L05",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A transaction hash, also called a transaction ID or TxID on some networks, is an identifier used to locate a transaction. It can help a recipient or support team inspect a transfer, but it does not by itself prove that the payment succeeded, reached the intended recipient or was credited by a service."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a transaction hash tells you"
+      },
+      {
+        "type": "paragraph",
+        "text": "A transaction hash is commonly calculated from transaction data using a cryptographic hash function, although exact formats and transaction models vary by chain. It is useful for locating a transaction on the relevant network. The hash is not a password or a recovery phrase, but sharing it publicly can reveal transaction activity associated with addresses."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A hash can help you",
+        "items": [
+          "Find the transaction record on a compatible explorer.",
+          "Inspect status and block inclusion information.",
+          "Review sender and recipient addresses.",
+          "Check asset transfers, amounts and fees where the network exposes them.",
+          "Provide a precise reference to a wallet provider or exchange when reporting a transaction issue."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A hash is not a payment receipt by itself"
+      },
+      {
+        "type": "paragraph",
+        "text": "A valid-looking hash may refer to a failed transaction, a pending transaction or a transfer on a different network. A sender can also give you a hash belonging to another payment. Verify that the transaction matches the expected sender, recipient, asset, amount, network and purpose."
+      },
+      {
+        "type": "scenario",
+        "title": "A seller receives an unrelated hash",
+        "setting": "A merchant in Calabar is waiting for a customer's payment.",
+        "situation": "The customer sends a transaction hash and insists that the transfer is complete. The hash opens an explorer record for a smaller amount sent to a different address several days earlier.",
+        "evidence": [
+          "The hash resolves to a real transaction, but not the expected payment.",
+          "The recipient address differs from the merchant's address.",
+          "The amount is lower than the agreed price.",
+          "The transaction timestamp does not match the current purchase."
+        ],
+        "decision": "Should the merchant accept the hash as proof because it opens in an explorer?",
+        "consequence": "The merchant may release goods without receiving the payment.",
+        "response": "Do not accept it. Explain which details do not match and verify the correct payment independently. Keep the order pending until the expected asset reaches the correct destination."
+      },
+      {
+        "type": "heading",
+        "text": "Share transaction references carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "A public transaction hash is generally not sufficient to spend assets, unlike a private key or recovery phrase. However, transaction data may expose balances, counterparties and financial activity. Share a hash only with the recipient, provider or support team that needs it, and avoid posting more wallet information than necessary."
+      },
+      {
+        "type": "steps",
+        "title": "Validate a transaction hash",
+        "items": [
+          "Obtain the hash from the wallet or the transaction source, not only from a copied message.",
+          "Identify the network on which the transaction was submitted.",
+          "Open a trusted explorer for that network and search the exact hash.",
+          "Compare the transaction timestamp and status with the claimed payment.",
+          "Verify sender, recipient, asset, amount and fee details.",
+          "Check whether the receiving service requires further confirmations or a separate deposit reference.",
+          "Share the hash through the provider's genuine support process if investigation is needed."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A real hash can still be irrelevant to your payment",
+        "body": "The transaction must match the intended recipient, amount, asset, network and timing. Do not treat the existence of a hash as proof of the claim."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Hashes provide traceability, not identity assurance",
+        "body": "A transaction identifier enables precise lookup, but the analyst must still verify chain context, transaction outcome, relevant events and destination. Public blockchain data can support investigation, but address attribution requires additional evidence."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Check what the hash actually identifies",
+        "body": "Use the correct network explorer and compare every transaction detail with the payment instruction."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M25-L05-Q01",
+        "prompt": "What is a transaction hash primarily used for?",
+        "options": [
+          "Locating a specific transaction on a blockchain network",
+          "Restoring a wallet",
+          "Proving a person's legal identity",
+          "Replacing a private key"
+        ],
+        "correctOption": 0,
+        "explanation": "A hash is an identifier for locating transaction data."
+      },
+      {
+        "id": "CT-A07-M25-L05-Q02",
+        "prompt": "A hash opens a real transaction, but it shows a different recipient and amount. What does that mean?",
+        "options": [
+          "The payment is valid anyway",
+          "The hash does not prove the expected payment; the details do not match",
+          "The merchant must release the goods",
+          "The transaction can be edited"
+        ],
+        "correctOption": 1,
+        "explanation": "The transaction must match the intended payment details."
+      },
+      {
+        "id": "CT-A07-M25-L05-Q03",
+        "prompt": "Is a public transaction hash the same as a recovery phrase?",
+        "options": [
+          "Yes, both restore wallet access",
+          "No; a hash locates transaction data, while a recovery phrase can restore wallet keys",
+          "Yes, both authorise transfers",
+          "No, a hash is always a private key"
+        ],
+        "correctOption": 1,
+        "explanation": "Hashes and recovery phrases have different purposes and security properties."
+      },
+      {
+        "id": "CT-A07-M25-L05-Q04",
+        "prompt": "Why should transaction hashes be shared thoughtfully?",
+        "options": [
+          "They can reveal financial activity and address relationships",
+          "They automatically transfer funds",
+          "They reveal the recovery phrase",
+          "They change the blockchain"
+        ],
+        "correctOption": 0,
+        "explanation": "Public transaction data can expose activity even when it does not grant spending authority."
+      }
+    ]
+  },
+  "CT-A07-M25-L06": {
+    "lessonId": "CT-A07-M25-L06",
+    "version": "1.0",
+    "estimatedMinutes": 15,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A suspicious or incorrect cryptocurrency transfer needs a calm, evidence-based response. The transaction may be pending, failed, sent to an incorrect address, submitted on an unsupported network or part of a scam. The right next step depends on the actual network status and the wallet or service involved."
+      },
+      {
+        "type": "heading",
+        "text": "Identify the type of problem"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common transaction problems",
+        "items": [
+          "Pending: the transaction has been broadcast but is not yet included or final under the network's rules.",
+          "Failed or reverted: the network did not complete the intended state change, although a fee may still have been charged.",
+          "Wrong recipient: the transaction was sent to an address other than the intended destination.",
+          "Wrong network or asset: the transfer used a chain or token the receiving service does not support for that deposit.",
+          "Unexpected amount or fee: the signed transaction differs from the intended payment or costs more than expected.",
+          "Unauthorised transfer: someone else may have accessed the wallet or induced the user to sign a harmful transaction."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Do not make the problem worse"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not send another payment until the first transaction has been understood. Do not share recovery material with a person promising to reverse or recover the transfer. Avoid random recovery websites, unknown wallet tools and remote-access support. A confirmed blockchain transfer is generally difficult or impossible to reverse, although a receiving service may sometimes assist if it controls the destination."
+      },
+      {
+        "type": "scenario",
+        "title": "A transfer sent on an unsupported network",
+        "setting": "A user in Abuja withdraws tokens from an exchange to a wallet.",
+        "situation": "The user selects a network that the receiving wallet interface does not currently display, then assumes the funds are lost and searches social media for recovery assistance.",
+        "evidence": [
+          "The transaction is visible on a network explorer.",
+          "The destination address may be controlled by the user's wallet on another supported chain or network context, but this must be verified carefully.",
+          "The receiving wallet's supported networks and token display options matter.",
+          "Unverified recovery agents are contacting the user."
+        ],
+        "decision": "Should the user share the recovery phrase with an agent who promises to make the funds appear?",
+        "consequence": "The user may lose control of the wallet in addition to facing the original network issue.",
+        "response": "Do not share the phrase. Preserve the transaction hash and network details, consult the wallet's official documentation and exchange support, and confirm whether the wallet can safely access the relevant network. Do not attempt unfamiliar recovery steps."
+      },
+      {
+        "type": "heading",
+        "text": "Respond according to the evidence"
+      },
+      {
+        "type": "steps",
+        "title": "A safe response sequence",
+        "items": [
+          "Stop further transfers and do not approve unfamiliar transaction requests.",
+          "Record the transaction hash, network, sender, recipient, asset, amount, fee and timestamp.",
+          "Check the exact transaction on a trusted explorer for the correct network.",
+          "If the transaction is pending, consult network- and wallet-specific guidance; do not assume it can be cancelled or replaced.",
+          "If the transaction failed, inspect the failure reason and determine whether a fee was charged.",
+          "If the destination or network is wrong, contact the receiving wallet or service through official support and provide only necessary public transaction details.",
+          "If the transfer was unauthorised, treat the wallet and connected accounts as potentially compromised; secure them from a trusted device and consider moving remaining assets to a new wallet with new recovery material.",
+          "Review token approvals and connected applications through trusted wallet interfaces, revoking suspicious permissions where supported.",
+          "Preserve messages, websites, screenshots, wallet addresses and transaction records for reporting.",
+          "Report suspected fraud to the wallet provider, exchange, platform and appropriate authorities."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand recovery limits"
+      },
+      {
+        "type": "paragraph",
+        "text": "A transaction cannot normally be edited after it has been confirmed on a public blockchain. Some pending transactions may have network-specific replacement or cancellation mechanisms, but these are not universal and require technical understanding. A receiving exchange or custodian may be able to investigate a deposit, but recovery is not guaranteed. Be wary of anyone demanding a fee, recovery phrase or private key to promise a reversal."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not trust guaranteed crypto recovery offers",
+        "body": "Never pay an unsolicited recovery agent or disclose wallet secrets. Preserve evidence and contact the relevant provider through independently verified support channels."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Classify before taking action",
+        "body": "Incident handlers distinguish transaction failure, network mismatch, recipient error, malicious approval and key compromise. They preserve on-chain evidence and use chain-specific procedures. A response that is appropriate for a pending transaction may be unsafe for a confirmed unauthorised transfer."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify, contain and report",
+        "body": "Understand the transaction status first. Stop further loss, protect the wallet, preserve evidence and use verified support channels."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M25-L06-Q01",
+        "prompt": "What should you do before sending a second payment after a delayed transfer?",
+        "options": [
+          "Understand and verify the first transaction",
+          "Send twice to be safe",
+          "Share the recovery phrase with support",
+          "Delete the transaction record"
+        ],
+        "correctOption": 0,
+        "explanation": "Investigate the original transaction before risking a duplicate payment."
+      },
+      {
+        "id": "CT-A07-M25-L06-Q02",
+        "prompt": "A confirmed transfer went to the wrong address. What is generally true?",
+        "options": [
+          "It can always be edited",
+          "It is generally difficult or impossible to reverse, though a receiving service may sometimes assist",
+          "The sender can erase it from the blockchain",
+          "A transaction hash reverses it"
+        ],
+        "correctOption": 1,
+        "explanation": "Confirmed public blockchain transactions are generally difficult or impossible to reverse."
+      },
+      {
+        "id": "CT-A07-M25-L06-Q03",
+        "prompt": "A recovery agent promises to reverse a transfer if you pay and share your phrase. What should you do?",
+        "options": [
+          "Pay and share it",
+          "Reject the offer and contact providers through verified support channels",
+          "Send half the phrase",
+          "Install remote access software"
+        ],
+        "correctOption": 1,
+        "explanation": "Guaranteed recovery offers that demand money or secrets are common follow-on scams."
+      },
+      {
+        "id": "CT-A07-M25-L06-Q04",
+        "prompt": "What should be preserved when reporting a suspicious transfer?",
+        "options": [
+          "Transaction hash, network, addresses, amount, timestamp and relevant messages",
+          "Only the wallet's colour theme",
+          "Your recovery phrase",
+          "Your password and OTP"
+        ],
+        "correctOption": 0,
+        "explanation": "Public transaction details and communication evidence support investigation; never include wallet secrets."
+      }
+    ]
+  }
+};
