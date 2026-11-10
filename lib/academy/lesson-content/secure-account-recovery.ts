@@ -1213,5 +1213,270 @@ export const SECURE_ACCOUNT_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord 
         "explanation": "A password reset alone may leave attacker sessions or persistence methods in place. Confirm that recovery factors and sessions are trusted, review activity and retain incident evidence."
       }
     ]
+  },
+
+  "CT-A02-M05-L06": {
+    "lessonId": "CT-A02-M05-L06",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A secure account recovery plan is prepared before an emergency, not improvised after an account has been taken over. It identifies the accounts that matter most, the recovery methods that protect them, the trusted channels to contact and the actions to take if access is lost. This lesson brings together the practices from this module and turns them into a practical plan you can maintain for personal, family or organisational accounts."
+      },
+      {
+        "type": "heading",
+        "text": "Why you need a recovery plan"
+      },
+      {
+        "type": "paragraph",
+        "text": "People often discover weaknesses in their recovery arrangements only when a phone is lost, an email account is compromised, a SIM is replaced or a password reset fails. If several accounts depend on one email address or phone number, one incident can affect many services. A plan helps you understand those dependencies, retain safe backup access and act in a sensible order without trusting an unexpected caller or message."
+      },
+      {
+        "type": "bullet-list",
+        "title": "A useful plan should answer five questions",
+        "items": [
+          "Which accounts and services would cause the greatest harm if you lost access?",
+          "Which email addresses, phone numbers, devices and authentication methods can recover those accounts?",
+          "How can you reach each provider through a genuine support channel?",
+          "Where are your backup codes and other recovery materials stored, and who can access them?",
+          "What will you do if a recovery method is lost, exposed or controlled by someone else?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Map your important accounts and dependencies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with accounts that can unlock other services or create serious financial, personal or operational harm. These commonly include your primary email, mobile-network customer account, banking and payment services, password manager, cloud storage, social media, work accounts and cryptocurrency services. Record the recovery email and phone number attached to each account, but do not write passwords, OTPs, private keys or full recovery phrases into an ordinary spreadsheet or shared document."
+      },
+      {
+        "type": "steps",
+        "title": "Build a recovery dependency map",
+        "items": [
+          "List your most important accounts and rank them by the impact of losing access.",
+          "Identify which email address or phone number each account uses for recovery.",
+          "Mark accounts that depend on the same email inbox, mobile number or device.",
+          "Identify the accounts that can reset or unlock other accounts, especially your primary email and password manager.",
+          "Check whether a trusted backup method exists for each critical account.",
+          "Record the official recovery page or support route, using a verified address or application.",
+          "Review the map whenever you change a phone number, email address, device or provider."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect the recovery foundation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your recovery plan is only as strong as the accounts and devices supporting it. Protect your primary email with a unique password and strong multi-factor authentication. Keep its recovery email and phone current, and ensure those recovery channels are themselves protected. Secure your mobile-network customer account with any available account PIN or additional verification. Protect your password manager and the device used to access it. Avoid making one easily compromised phone number the only route back into every important account."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Avoid a single point of failure",
+        "body": "If one email inbox or phone number is the only recovery route for all your important accounts, losing control of that one channel can create a chain reaction. Where providers support it, maintain secure independent recovery options and protect each one appropriately."
+      },
+      {
+        "type": "heading",
+        "text": "Choose and protect backup methods"
+      },
+      {
+        "type": "paragraph",
+        "text": "Different services offer different recovery options. These may include backup codes, a second trusted email address, an authenticator app, a hardware security key, passkeys or a provider-managed identity verification process. Select options that you can realistically maintain. A backup method that is stored carelessly, shared with other people or left on the same device as the primary account may not provide meaningful protection."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Backup-method security principles",
+        "items": [
+          "Generate backup codes through the official account settings and store them in a secure location separate from the account they protect.",
+          "Do not send recovery codes to yourself through ordinary chat messages or leave them in an unprotected notes app.",
+          "Use a password manager from a reputable provider and protect its master access and recovery process carefully.",
+          "Consider a second security key stored securely in a separate location if the service supports it.",
+          "Keep backup devices and authenticator methods under your control and protected by device security.",
+          "Remove old phone numbers, email addresses and devices when they are no longer yours or no longer secure.",
+          "Test recovery options only through the provider's official process and avoid repeatedly triggering unnecessary resets."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Keep an emergency contact and support directory"
+      },
+      {
+        "type": "paragraph",
+        "text": "During an incident, it is easy to search the internet and select a fake support number or sponsored impersonation. Prepare a short directory of official support routes before you need them. Include your bank's verified fraud-reporting channel, mobile network's customer-care route, primary email provider's recovery page, workplace IT help desk and relevant payment or wallet provider. Keep the directory somewhere you can access if your main phone or email account is unavailable. Do not store secrets in this directory."
+      },
+      {
+        "type": "heading",
+        "text": "Define your first-response actions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A written response sequence reduces panic and helps you avoid mistakes. The exact order depends on the incident. For example, suspected SIM compromise requires prompt contact with the mobile network and possibly the bank; compromised email requires attention to the inbox and every account that depends on it. Your plan should identify these differences while keeping a few core rules: use a trusted device, navigate independently to official services, protect exposed credentials, revoke unauthorised access and preserve evidence."
+      },
+      {
+        "type": "steps",
+        "title": "Your first-response checklist",
+        "items": [
+          "Pause and identify what may have been lost, exposed or changed. Do not follow instructions from an unsolicited caller or message.",
+          "Use a trusted device and an independently verified official service or support channel.",
+          "Secure the primary email or identity account if it may be involved in recovery for other services.",
+          "Contact the bank, mobile network, employer or platform immediately if their accounts or services may be affected.",
+          "Change exposed passwords, revoke suspicious sessions and remove unauthorised recovery methods.",
+          "Replace exposed backup codes and authentication methods through the genuine service.",
+          "Preserve relevant alerts, messages, timestamps, transaction references and provider case numbers.",
+          "Check linked accounts for follow-on resets, new devices, suspicious messages or unauthorised transactions.",
+          "Record what happened and what remains unresolved, then continue monitoring."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Make the plan work for families and teams"
+      },
+      {
+        "type": "paragraph",
+        "text": "A family or organisation may need to coordinate recovery without giving everyone access to everyone else's secrets. Agree on who should be contacted, how identity will be checked and which person has authority to report an incident. For a workplace, document the approved help-desk verification process, escalation contact, evidence-handling procedure and responsibilities for disabling compromised access. For a family, make sure trusted members know how to reach the relevant bank or provider if a phone is lost or an account is taken over."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Coordination rules",
+        "items": [
+          "Share official support routes and response responsibilities, not passwords or recovery codes.",
+          "Verify a request to change recovery details through a separate trusted channel.",
+          "Use named organisational roles and approved processes for help-desk identity checks.",
+          "Keep emergency contacts current and accessible if a primary device is unavailable.",
+          "Limit access to incident records and sensitive identity evidence to people who need it.",
+          "Review the plan after staff changes, device replacements, phone-number changes or security incidents."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A small business prepares before an incident",
+        "setting": "A small retail business in Ugep relies on a shared business email address, a mobile number for banking alerts and social media accounts for customer orders.",
+        "situation": "The owner realises that the same mobile number is the only recovery method for the business email and several online services. The number is registered to a staff member who may soon leave the business. There is no written list of official support contacts or agreed response process.",
+        "evidence": [
+          "Several important accounts depend on one mobile number.",
+          "The number is controlled through an arrangement that may soon change.",
+          "No independent backup recovery method has been checked.",
+          "The business has not documented who is authorised to contact providers during an incident."
+        ],
+        "decision": "What should the business do before the staff member leaves?",
+        "consequence": "If the number becomes unavailable or is transferred without a planned handover, the business could lose access to email, banking alerts and customer channels at the same time.",
+        "response": "The owner should review each account's recovery settings through official services, move recovery to business-controlled channels where appropriate, add secure independent backup methods, update the mobile-network account ownership and document verified support contacts. The business should define who can request account changes and how staff identity will be checked. No password or recovery code should be shared simply to make the handover easier."
+      },
+      {
+        "type": "scenario",
+        "title": "A family member loses their phone",
+        "setting": "A family in Lagos discovers that a member has lost a phone that contained the primary email account, authenticator app and mobile banking access.",
+        "situation": "The family wants to help quickly, but they do not know which provider to contact first or where the backup codes are stored. A stranger online offers to restore the accounts for a fee.",
+        "evidence": [
+          "The lost phone held several important authentication and recovery methods.",
+          "The family has no prepared list of verified support channels.",
+          "A stranger is offering paid recovery without an established relationship with the providers.",
+          "The family needs to distinguish device loss from confirmed account compromise."
+        ],
+        "decision": "What would have made this incident easier to manage, and what should the family do now?",
+        "consequence": "Without a plan, the family may waste time contacting fake support accounts or disclose sensitive information. A lost device can also expose active sessions if it is not secured.",
+        "response": "The family should use another trusted device to follow the official device-locking and account-recovery procedures, contact the mobile network and bank through verified channels where necessary, and review sessions and account activity. They should not pay or disclose secrets to the stranger. In future, the family should maintain an emergency contact directory, secure backup methods and a clear process for reporting a lost device."
+      },
+      {
+        "type": "heading",
+        "text": "Test and maintain your recovery plan"
+      },
+      {
+        "type": "paragraph",
+        "text": "A plan that has never been reviewed may contain an old phone number, an inactive email address or a support link that has changed. Review recovery settings periodically and whenever an important account, device or contact changes. Confirm that backup methods remain accessible without exposing them. For organisations, conduct a controlled tabletop exercise: describe a lost phone, compromised email or suspected SIM swap and ask the responsible people to explain the first actions and escalation route. Do not test by deliberately locking real users out of critical accounts."
+      },
+      {
+        "type": "steps",
+        "title": "A simple recovery-plan review",
+        "items": [
+          "Confirm that the recovery email addresses and phone numbers are current and controlled by the right person or organisation.",
+          "Check that critical accounts have strong authentication and at least one secure backup method where supported.",
+          "Confirm that backup codes are available, protected and not exposed in shared files or messages.",
+          "Review the official support directory and remove outdated contact details.",
+          "Check who is responsible for account recovery and incident reporting.",
+          "Walk through a lost-device or compromised-email scenario without changing live account settings.",
+          "Update the plan after any account takeover, staff change, device replacement or change in recovery method."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "Recovery readiness is part of identity and incident management",
+        "body": "For security teams, recovery readiness should be governed like other identity controls. Maintain an inventory of critical identities and recovery dependencies, define acceptable proofing methods for help-desk resets, protect privileged accounts with stronger recovery controls and log changes to authentication factors. Tabletop exercises can expose single points of failure before an attacker does. Following an incident, assess whether recovery procedures enabled persistence, whether support staff were vulnerable to impersonation and whether the evidence needed for investigation was retained. A mature programme measures not only whether users can regain access, but whether unauthorised access is reliably removed."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete your personal recovery plan",
+        "items": [
+          "List your five most important accounts and identify what each one depends on for recovery.",
+          "Check your primary email account's password, authentication and recovery methods.",
+          "Review the security of the phone number used for account recovery and financial alerts.",
+          "Confirm that backup codes or other backup methods are securely stored and accessible.",
+          "Save independently verified support routes for your bank, mobile network and critical services.",
+          "Write down the first actions you will take if your phone, email or password manager becomes unavailable.",
+          "Choose a trusted person or organisational contact who can help coordinate an incident without receiving your secrets.",
+          "Set a reminder to review the plan after major changes and at regular intervals."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Prepare before access is lost",
+        "body": "A safe recovery plan maps your dependencies, protects independent backup methods, identifies genuine support channels and gives you a calm response sequence. Review it before an emergency, keep it secure and update it when your accounts or devices change. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M05-L06-Q01",
+        "prompt": "Several important accounts use the same mobile number as their only recovery method. What is the main weakness?",
+        "options": [
+          "The accounts will automatically become more secure",
+          "A problem with that one number could affect access to several accounts",
+          "The mobile number cannot receive legitimate verification messages",
+          "The accounts no longer need strong authentication"
+        ],
+        "correctOption": 1,
+        "explanation": "A shared recovery dependency creates a single point of failure. If the number is lost, transferred or compromised, several accounts may become vulnerable at once."
+      },
+      {
+        "id": "CT-A02-M05-L06-Q02",
+        "prompt": "Where should you keep backup recovery codes for a critical account?",
+        "options": [
+          "In a public social media post so you can find them anywhere",
+          "In an ordinary group chat with family members",
+          "In a secure location separate from the account they protect, with access limited to you or authorised people",
+          "In a message sent to an unknown support agent"
+        ],
+        "correctOption": 2,
+        "explanation": "Backup codes are authentication secrets. Store them securely and separately from the account, and do not disclose them to other people or unverified support contacts."
+      },
+      {
+        "id": "CT-A02-M05-L06-Q03",
+        "prompt": "A small business is preparing for the staff member who controls its recovery phone number to leave. What should it do?",
+        "options": [
+          "Review account dependencies, move recovery to business-controlled channels where appropriate and document verified support routes",
+          "Ask the departing staff member to share every password and OTP in a group chat",
+          "Wait until the number stops working before changing anything",
+          "Remove all recovery methods without checking the provider's process"
+        ],
+        "correctOption": 0,
+        "explanation": "A planned handover should preserve legitimate access while removing dependency on a departing staff member. Use official account settings, secure backup methods and documented responsibilities."
+      },
+      {
+        "id": "CT-A02-M05-L06-Q04",
+        "prompt": "What is the best way for an organisation to test whether its recovery plan is useful?",
+        "options": [
+          "Deliberately lock staff out of their real accounts",
+          "Share recovery secrets with all employees",
+          "Wait for a real account takeover to reveal weaknesses",
+          "Run a controlled tabletop exercise using scenarios such as a lost phone or compromised email"
+        ],
+        "correctOption": 3,
+        "explanation": "A tabletop exercise lets the team practise roles, escalation and decision-making without deliberately disrupting real accounts or exposing recovery secrets."
+      }
+    ]
   }
 };
