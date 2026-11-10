@@ -333,7 +333,7 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M28-L02": {
     "lessonId": "CT-A07-M28-L02",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -402,6 +402,171 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "tone": "warning",
         "title": "A real-looking page can still be a phishing page",
         "body": "Logos, padlocks, professional design and familiar names are easy to copy. Verify the exact domain and requested action independently."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the different types of crypto phishing"
+      },
+      {
+        "type": "paragraph",
+        "text": "Crypto phishing is not limited to a fake login page. An attacker may imitate a project announcement, manipulate a search result, send a malicious QR code, compromise a legitimate social account or create a website that asks a wallet to sign a transaction. Some attacks steal information directly; others trick the victim into granting permission or transferring assets."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common phishing techniques",
+        "items": [
+          "Domain impersonation: a lookalike domain imitates the spelling or appearance of a genuine service.",
+          "Subdomain deception: a trusted-looking name appears before a different registered domain.",
+          "Unicode and homoglyph tricks: characters that look alike are used to disguise a domain or account name.",
+          "Search advertising abuse: a sponsored result directs users to a counterfeit wallet or exchange page.",
+          "QR phishing: a QR code hides a destination that may be difficult to inspect before opening.",
+          "Social account compromise: a real community account is taken over and used to publish malicious links.",
+          "Wallet drainer pages: a site encourages a connection or signature that can authorise harmful asset movement.",
+          "Fake support conversations: an impersonator asks for recovery material, remote access or a transaction approval."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Read a web address correctly"
+      },
+      {
+        "type": "paragraph",
+        "text": "The registered domain is the key part of a web address to identify. In a URL such as https://wallet.example.com.security-check.test/path, the registered domain is security-check.test, not example.com. Attackers exploit the fact that people scan the beginning of a URL and stop reading. A familiar brand name appearing somewhere in the address does not mean the brand owns the site."
+      },
+      {
+        "type": "steps",
+        "title": "Inspect the destination",
+        "items": [
+          "Read the hostname from right to left to identify the registered domain and its ending.",
+          "Check for misspellings, extra words, substituted characters, unexpected hyphens or unusual domain endings.",
+          "Do not assume a padlock or HTTPS certificate means the organisation is genuine.",
+          "Treat shortened links and redirects as unknown destinations until independently verified.",
+          "Do not rely on a logo, page title, browser tab icon or search ranking as proof of ownership.",
+          "When in doubt, close the page and type a known official address or use a saved trusted bookmark."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "The beginning of a URL can be misleading",
+        "body": "A brand name or familiar word may be placed inside a much longer attacker-controlled domain. Identify the actual registered domain before trusting the destination."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a wallet prompt can expose"
+      },
+      {
+        "type": "paragraph",
+        "text": "A phishing page may ask you to connect a wallet, sign a message, approve token spending or submit a transaction. These are not interchangeable actions. A connection often reveals a public address; a signature may prove control or authorise a structured message; a token approval may grant a contract permission to spend assets; and a transaction may transfer assets or interact with a smart contract. The exact effect depends on the network, wallet and contract."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs in wallet interactions",
+        "items": [
+          "The page asks for a recovery phrase or private key to connect or verify a wallet.",
+          "The wallet prompt shows an unfamiliar contract or destination that the page does not explain.",
+          "An approval requests unlimited or unexpectedly broad token spending permission.",
+          "A message signature contains unfamiliar structured data or a request to authorise an asset-related action.",
+          "The displayed network, asset, recipient or amount differs from the intended operation.",
+          "The page says a transaction must be signed to receive a reward but does not explain what is being authorised.",
+          "The site pressures you to approve multiple prompts quickly or discourages reading them."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A sponsored search result imitates an exchange",
+        "setting": "A trader in Port Harcourt searches for an exchange login page using a mobile browser.",
+        "situation": "The first result is a sponsored listing with the exchange's logo and a familiar-looking name. The page loads over HTTPS and asks the trader to sign in, then requests an additional wallet verification signature.",
+        "evidence": [
+          "The result is an advertisement rather than a saved or independently verified official destination.",
+          "The hostname contains extra words and does not match the exchange's independently confirmed domain.",
+          "The page requests a wallet signature unrelated to the expected sign-in process.",
+          "The logo and HTTPS connection do not establish that the page belongs to the exchange."
+        ],
+        "decision": "Should the trader continue because the result appears first and the page has a padlock?",
+        "consequence": "The trader may disclose credentials or authorise an action on an attacker-controlled site.",
+        "response": "Close the page without entering information or signing. Navigate to the exchange through a previously verified address or official application, and report the suspicious advertisement through appropriate channels."
+      },
+      {
+        "type": "heading",
+        "text": "Treat QR codes, attachments and mobile links carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "QR codes are simply a way to encode information, often a URL or payment destination. They do not make the destination trustworthy. A sticker can be placed over a genuine code at an event or merchant location, and a code shared in a group can direct users to a counterfeit claim page. On a phone, preview the destination before opening it and verify the domain independently. The same caution applies to files and browser extensions promoted as wallet updates or security tools."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake QR code at a crypto community event",
+        "setting": "A participant at a community event in Calabar sees a poster advertising a token reward.",
+        "situation": "The poster displays a QR code and a familiar project logo. The page it opens asks the participant to connect a wallet and approve a contract to claim the reward.",
+        "evidence": [
+          "The poster does not identify an independently verifiable organiser.",
+          "The QR destination has not been confirmed through the project's official channels.",
+          "The contract approval is not explained as part of the reward.",
+          "The reward is presented as time-limited to encourage quick action."
+        ],
+        "decision": "Should the participant approve the contract because the poster is displayed at a public event?",
+        "consequence": "A malicious contract may receive permission to move tokens from the connected wallet.",
+        "response": "Do not connect or approve. Verify the event and reward through independently reached official project channels, inspect the exact destination and contract, and alert the event organiser if the poster appears altered."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise phishing beyond the website"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Other places attackers hide malicious requests",
+        "items": [
+          "Messaging groups: fake administrators send private links and claim that members must migrate or verify accounts.",
+          "Email: messages imitate exchange notices, tax alerts, account warnings or withdrawal confirmations.",
+          "Social media: fake support accounts reply to public complaints and invite victims into private conversations.",
+          "Browser extensions: untrusted extensions may observe browsing activity or interfere with wallet pages.",
+          "Mobile applications: counterfeit apps may imitate wallets or request unnecessary device permissions.",
+          "Clipboard manipulation: malware may replace a copied wallet address with an attacker's address.",
+          "Remote support: a supposed technician asks the user to install software or share the screen while accessing a wallet."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A genuine account can be compromised, and a familiar contact can unknowingly forward a malicious link. Verify unusual requests through a separate channel, even when the sender's profile or conversation history looks familiar."
+      },
+      {
+        "type": "heading",
+        "text": "What to do if you opened a suspicious link"
+      },
+      {
+        "type": "steps",
+        "title": "Respond according to what happened",
+        "items": [
+          "If you only opened the page and entered nothing, close it, do not download files or approve prompts, and keep the link as evidence.",
+          "If you entered a password, change it from the official service using a trusted device and review active sessions and recovery settings.",
+          "If you shared an OTP or authentication code, contact the affected service immediately through its official channel and secure the account.",
+          "If you disclosed a recovery phrase or private key, treat the wallet as compromised and follow a safe migration process using a trusted device and secure wallet setup.",
+          "If you signed a message, submitted a transaction or approved token spending, inspect the exact action and relevant on-chain records; seek qualified help to assess and revoke permissions where appropriate.",
+          "If you installed an application or browser extension, stop using it, assess device security and remove it through a safe process.",
+          "Preserve the URL, messages, timestamps, wallet addresses and transaction hashes; do not share secrets while reporting."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not return to the phishing page to investigate",
+        "body": "Do not revisit a suspicious site, reconnect a wallet or repeat a signature to understand what happened. Use trusted security tools, official support channels and public transaction records where appropriate."
+      },
+      {
+        "type": "practical-action",
+        "title": "Conduct a safe crypto phishing review",
+        "items": [
+          "Use a fictional or safely documented example URL rather than visiting an active suspicious website.",
+          "Identify the registered domain and note any spelling, subdomain, redirect or character tricks.",
+          "Record how the link was delivered: email, SMS, search result, QR code, social account or messaging group.",
+          "Identify what the page asks the user to disclose, connect, sign, approve, download or pay.",
+          "Match each requested action to its possible security impact.",
+          "List independent sources that could confirm the organisation, domain or announcement.",
+          "Write a safe response for someone who opened the link, entered credentials or approved a wallet request.",
+          "Do not enter real credentials, disclose wallet secrets, connect a wallet or sign a transaction during this exercise."
+        ]
       },
       {
         "type": "professional-insight",
