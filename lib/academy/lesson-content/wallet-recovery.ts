@@ -226,143 +226,218 @@ export const WALLET_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A07-M24-L02": {
-    "lessonId": "CT-A07-M24-L02",
-    "version": "1.0",
-    "estimatedMinutes": 14,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A wallet recovery phrase—also called a seed phrase or mnemonic phrase in many wallet systems—is a sequence of words used to restore wallet access. It is not an ordinary password and should not be treated as information to share with customer support. Anyone who obtains it may be able to recreate the wallet's key material."
-      },
-      {
-        "type": "heading",
-        "text": "Understand recovery phrases"
-      },
-      {
-        "type": "paragraph",
-        "text": "Many wallets use a standardised process to convert entropy into a sequence of words and derive cryptographic keys. The exact wallet design matters: not every wallet uses the same recovery format, derivation paths or optional passphrase features. Follow the wallet's official documentation when creating or restoring a wallet."
-      },
-      {
-        "type": "bullet-list",
-        "title": "What a recovery phrase is—and is not",
-        "items": [
-          "It is sensitive recovery material that can restore wallet access in compatible wallet software.",
-          "It is not a public address and should never be posted publicly.",
-          "It is not safe to share with a wallet developer, moderator, friend or support agent.",
-          "It is not protected merely because it is stored in a password-protected chat or cloud note.",
-          "It does not prove that a website, token, support agent or transaction is legitimate."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Recovery phrase versus optional wallet passphrase"
-      },
-      {
-        "type": "paragraph",
-        "text": "Some wallet standards and applications support an additional passphrase that changes the derived wallet. This is sometimes informally called a 25th word, but it is not simply another word appended to every wallet's recovery phrase. If the wallet uses this feature, the phrase and the additional passphrase may both be needed to restore the intended wallet. Losing or mistyping the additional passphrase can lead to a different wallet. Do not enable or rely on an advanced feature unless you understand its recovery implications."
-      },
-      {
-        "type": "scenario",
-        "title": "A screenshot requested by a support agent",
-        "setting": "A wallet user in Lagos contacts a social media account claiming to be official wallet support.",
-        "situation": "The account asks for a screenshot of the recovery words to diagnose a synchronisation problem.",
-        "evidence": [
-          "The support contact began through social media.",
-          "The request asks for a complete recovery phrase.",
-          "A screenshot can be copied, backed up or forwarded.",
-          "Wallet synchronisation should not require the support agent to know the recovery phrase."
-        ],
-        "decision": "Should the user send the screenshot if the account has the wallet logo?",
-        "consequence": "The phrase may be captured and used to restore the wallet on another device.",
-        "response": "Do not send it. End the conversation and contact support using the wallet's official website or in-app help route. Never expose the phrase during troubleshooting."
-      },
-      {
-        "type": "heading",
-        "text": "Protect the phrase from digital exposure"
-      },
-      {
-        "type": "steps",
-        "title": "Safe handling principles",
-        "items": [
-          "Create or view the phrase only in the genuine wallet application on a trusted device.",
-          "Keep it away from screenshots, screen recordings, clipboard history, messaging apps and email.",
-          "Do not type it into websites, online forms, search engines or public recovery tools.",
-          "Do not store it in ordinary cloud notes or unencrypted documents accessible from multiple accounts.",
-          "Use a secure offline backup method and protect it from theft, fire, water and accidental disposal.",
-          "Limit who can physically access the backup and plan how legitimate heirs or trusted successors could recover it when appropriate.",
-          "Test your recovery plan carefully with a low-risk process before relying on it for significant assets."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "A recovery phrase is not a customer-support credential",
-        "body": "No legitimate helper needs you to disclose the phrase in chat, email, a form or a screenshot. Enter it only into the genuine wallet recovery process you initiated."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Recovery security includes availability and confidentiality",
-        "body": "A backup must remain secret, but it must also remain recoverable when the original device is lost. Security planning balances confidentiality, physical durability, access control and tested recovery procedures. A backup that is exposed—or a backup that cannot be found—does not provide reliable protection."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Keep recovery words private and recoverable",
-        "body": "Protect the phrase from digital exposure, unauthorised access and physical loss. Follow wallet-specific recovery guidance."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A07-M24-L02-Q01",
-        "prompt": "What is the main purpose of a wallet recovery phrase?",
-        "options": [
-          "To display the wallet's public price",
-          "To restore wallet access and derive key material in compatible wallet software",
-          "To confirm a bank transfer",
-          "To identify the SIM card"
-        ],
-        "correctOption": 1,
-        "explanation": "A recovery phrase is wallet recovery material, not a public identifier."
-      },
-      {
-        "id": "CT-A07-M24-L02-Q02",
-        "prompt": "A support agent asks for a screenshot of your recovery phrase. What should you do?",
-        "options": [
-          "Send it if the account has a logo",
-          "Refuse and contact support through a verified official route",
-          "Send only half first",
-          "Post it in a private group"
-        ],
-        "correctOption": 1,
-        "explanation": "The phrase must not be disclosed to support agents or other people."
-      },
-      {
-        "id": "CT-A07-M24-L02-Q03",
-        "prompt": "What is sometimes called an optional '25th word'?",
-        "options": [
-          "A universal extra word required by every wallet",
-          "An optional passphrase feature supported by some wallet standards or applications",
-          "A public transaction hash",
-          "A wallet's display name"
-        ],
-        "correctOption": 1,
-        "explanation": "Some wallets support an additional passphrase; it is not universal and changes recovery behaviour."
-      },
-      {
-        "id": "CT-A07-M24-L02-Q04",
-        "prompt": "Which is a safer way to back up a recovery phrase?",
-        "options": [
-          "A screenshot in a public cloud album",
-          "A message to yourself",
-          "A carefully protected offline backup with a tested recovery plan",
-          "A post in a wallet support group"
-        ],
-        "correctOption": 2,
-        "explanation": "A secure offline backup reduces exposure to common online account and device risks."
-      }
-    ]
-  },
+  "lessonId": "CT-A07-M24-L02",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A wallet recovery phrase—also called a seed phrase or mnemonic phrase in many wallet systems—is a sequence of words used to restore wallet access. It is not an ordinary password, public address or customer-support reference. In compatible wallet systems, someone who obtains the phrase may be able to recreate key material and take control of the assets. Understanding how recovery phrases work helps you protect both confidentiality and future access."
+    },
+    {
+      "type": "heading",
+      "text": "Understand what a recovery phrase represents"
+    },
+    {
+      "type": "paragraph",
+      "text": "Many wallets use a standardised process to convert random data, known as entropy, into a sequence of words. Wallet software can use that sequence as input to derive cryptographic keys and accounts. The phrase is therefore a human-readable backup of highly sensitive cryptographic material, not a list of coins or a record of transaction history."
+    },
+    {
+      "type": "paragraph",
+      "text": "The exact wallet design matters. Wallets may differ in supported phrase standards, word counts, derivation paths, account structures, networks and optional passphrase features. A phrase may restore accounts in compatible software, but a different wallet may initially display different or no accounts until the correct network, account type or derivation settings are selected. Use the wallet's official documentation rather than guessing or entering the phrase into an unfamiliar recovery site."
+    },
+    {
+      "type": "bullet-list",
+      "title": "What a recovery phrase is—and is not",
+      "items": [
+        "It is sensitive recovery material that can restore wallet access in compatible wallet software.",
+        "It is not a public receiving address and should never be posted publicly.",
+        "It is not safe to share with a wallet developer, moderator, friend, investigator or support agent.",
+        "It is not protected merely because it is stored in a password-protected chat, email account or cloud note.",
+        "It does not prove that a website, token, support agent or transaction is legitimate.",
+        "It is not a transaction password that should be typed whenever you send or receive funds."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand how the phrase relates to keys and accounts"
+    },
+    {
+      "type": "paragraph",
+      "text": "A recovery phrase can act as the root input for deriving one or more private keys, depending on the wallet's design. Those keys are used to authorise transactions for associated blockchain accounts. A single phrase may therefore protect multiple accounts or addresses across supported networks. Disclosing it can expose more than the one balance currently visible on the wallet's home screen."
+    },
+    {
+      "type": "paragraph",
+      "text": "A public address is designed to receive assets and can usually be shared. A private key and recovery phrase are different: they provide signing or recovery authority and must remain secret. Never confuse a receiving address or transaction ID with recovery material, and never assume that a phrase is safe to share because a helper says they only need to check one account."
+    },
+    {
+      "type": "heading",
+      "text": "Recovery phrase versus an optional wallet passphrase"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some wallet standards and applications support an additional passphrase that changes the keys derived from the recovery phrase. This is sometimes informally called a '25th word', but it is not simply another word required by every wallet. If this feature is enabled, the recovery phrase and the exact additional passphrase may both be needed to restore the intended wallet. A mistyped or forgotten passphrase can lead to a different wallet rather than an obvious error."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not experiment with advanced recovery settings",
+      "body": "An optional passphrase is not universal. Do not enable it, change it or rely on it unless you understand the wallet's documented recovery process and can preserve the exact information securely."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise how recovery phrases are exposed"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Common exposure routes",
+      "items": [
+        "Fake support: an impersonator asks you to paste the phrase into chat or a support form.",
+        "Phishing pages: a cloned wallet website displays a fake synchronisation or validation screen that requests the words.",
+        "Malicious applications: a counterfeit or compromised application captures information entered during setup or recovery.",
+        "Screenshots and recordings: images may synchronise to cloud accounts, backups or other devices without your awareness.",
+        "Clipboard and notes: copied text, keyboard tools, browser extensions or ordinary notes may expose sensitive material.",
+        "Physical access: another person may read a written backup, photograph it or take it from its storage location.",
+        "Remote-access pressure: a scammer persuades you to share your screen or install software while opening wallet recovery information."
+      ]
+    },
+    {
+      "type": "scenario",
+      "title": "A screenshot requested by a support agent",
+      "setting": "A wallet user in Lagos contacts a social media account claiming to be official wallet support.",
+      "situation": "The account asks for a screenshot of the recovery words to diagnose a synchronisation problem. It uses the wallet logo and warns that the user's account may be suspended if the request is ignored.",
+      "evidence": [
+        "The support contact began through social media rather than a verified support route.",
+        "The request asks for the complete recovery phrase, not a public address or transaction reference.",
+        "A screenshot can be copied, backed up, forwarded or accessed from another signed-in device.",
+        "A logo and urgent warning do not establish that the account is genuine."
+      ],
+      "decision": "Should the user send the screenshot if the account has the wallet logo?",
+      "consequence": "The phrase may be captured and used to restore the wallet on another device. The scammer may transfer assets or expose other accounts derived from the same phrase.",
+      "response": "Do not send it. Stop the conversation, preserve relevant evidence without capturing or sharing the phrase, and contact support using the wallet's independently verified official website or in-app help route. Never expose the phrase during troubleshooting."
+    },
+    {
+      "type": "heading",
+      "text": "Protect the phrase during creation and recovery"
+    },
+    {
+      "type": "steps",
+      "title": "Safe handling principles",
+      "items": [
+        "Create or view the phrase only during the genuine wallet setup process on a trusted device.",
+        "Follow the wallet's official instructions and confirm that you are using the correct application or hardware device.",
+        "Keep the phrase away from screenshots, screen recordings, clipboard history, messaging apps, email and ordinary notes.",
+        "Never type it into a website, online form, search engine, chat or public recovery tool.",
+        "Do not disclose it to support staff, moderators, friends or people offering to recover funds.",
+        "Use a secure offline backup method and protect it from theft, fire, water and accidental disposal.",
+        "Limit physical access to the backup and consider how legitimate continuity or inheritance arrangements can work without revealing it to unauthorised people.",
+        "Understand the wallet's recovery process before relying on the backup; use official documentation and a safe, low-risk procedure where appropriate."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Balance confidentiality with recoverability"
+    },
+    {
+      "type": "paragraph",
+      "text": "A backup must remain secret, but it must also remain available when the original phone, computer or hardware wallet is lost or damaged. A paper backup may be affected by water, fire, fading or theft. A digital copy may be exposed through cloud synchronisation, malware or a compromised account. More durable physical storage can reduce some environmental risks but may create new risks if it is poorly secured or impossible to access when needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "Choose a method that fits your threat environment, technical confidence and recovery needs. Keep the backup in a controlled location, protect it from unauthorised access and avoid unnecessary copies. If you create more than one backup, each copy becomes another location that must be secured. Do not label a storage container in a way that advertises what sensitive material it contains."
+    },
+    {
+      "type": "callout",
+      "tone": "principle",
+      "title": "A backup must be both secret and usable",
+      "body": "A phrase exposed to an attacker is unsafe. A phrase destroyed, lost or made inaccessible may also leave you unable to restore the wallet. Plan for confidentiality, durability and legitimate recovery together."
+    },
+    {
+      "type": "heading",
+      "text": "What to do if a phrase may have been exposed"
+    },
+    {
+      "type": "steps",
+      "title": "Treat possible disclosure seriously",
+      "items": [
+        "Do not enter the phrase again or send it to anyone claiming to investigate the exposure.",
+        "If you still control the wallet and have reason to believe the phrase was copied, use a trusted device and wallet-specific official guidance to move assets to a newly generated, secure wallet.",
+        "Create the replacement wallet through its genuine application or device setup process and protect its new recovery material separately.",
+        "Check all relevant accounts, networks and assets associated with the exposed phrase; do not assume only the visible account is affected.",
+        "Review connected applications and token approvals, while recognising that revoking an approval does not make an exposed recovery phrase safe again.",
+        "Preserve scam messages, URLs, transaction IDs and timestamps without including the recovery phrase in the evidence.",
+        "If funds have moved, contact the relevant exchange or platform through verified channels promptly; blockchain transfers are often difficult or impossible to reverse."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Recovery security is a lifecycle control",
+      "body": "A mature key-management process covers generation, backup, access control, storage, recovery, rotation or replacement after exposure, and incident evidence. Confidentiality without availability can cause permanent loss; availability without confidentiality can enable theft. The process must address both."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Keep recovery words private and recoverable",
+      "body": "Treat the phrase as secret key material. Protect it from digital exposure, unauthorised physical access and loss. Follow wallet-specific recovery guidance, and never disclose it to a support contact."
+    },
+    {
+      "type": "practical-action",
+      "title": "Review your recovery-phrase safety plan",
+      "text": "Without opening or revealing your recovery phrase, review the official documentation for your wallet. Identify where its recovery process is explained, whether it supports an optional passphrase, and what offline backup method you can maintain safely. Check that you have not stored the phrase in screenshots, chat messages, email or ordinary cloud notes. Do not test recovery by entering the phrase into an unfamiliar website or sharing it with another person."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A07-M24-L02-Q01",
+      "prompt": "What is the main purpose of a wallet recovery phrase?",
+      "options": [
+        "To display the wallet's public market price",
+        "To restore wallet access and derive key material in compatible wallet software",
+        "To confirm a bank transfer from a mobile phone",
+        "To identify the SIM card used during registration"
+      ],
+      "correctOption": 1,
+      "explanation": "A recovery phrase is sensitive wallet recovery material used by compatible software to derive keys; it is not a public identifier or payment confirmation."
+    },
+    {
+      "id": "CT-A07-M24-L02-Q02",
+      "prompt": "A support agent asks for a screenshot of your recovery phrase. What is the safest response?",
+      "options": [
+        "Send it if the account uses the wallet's logo",
+        "Refuse and contact support through an independently verified official route",
+        "Send only some of the words so the agent can identify the wallet",
+        "Post it in a private group with trusted members"
+      ],
+      "correctOption": 1,
+      "explanation": "A recovery phrase should never be disclosed to support staff. Verify the support route independently and keep the phrase secret."
+    },
+    {
+      "id": "CT-A07-M24-L02-Q03",
+      "prompt": "What does an optional wallet passphrase sometimes called a '25th word' do in supported wallet designs?",
+      "options": [
+        "It is a universal extra word required by every wallet",
+        "It changes the key material derived when used with the recovery phrase",
+        "It is a public transaction identifier displayed on the blockchain",
+        "It replaces the need to protect the recovery phrase"
+      ],
+      "correctOption": 1,
+      "explanation": "In supported designs, an additional passphrase changes the derived wallet. It is not universal, and losing or mistyping it can prevent restoration of the intended accounts."
+    },
+    {
+      "id": "CT-A07-M24-L02-Q04",
+      "prompt": "Which backup approach best balances protection and future recovery?",
+      "options": [
+        "A screenshot saved in a cloud photo album",
+        "A message containing the words sent to yourself",
+        "A carefully protected offline backup with a recovery plan you understand",
+        "A post saved in a private wallet-support group"
+      ],
+      "correctOption": 2,
+      "explanation": "A protected offline backup reduces common online exposure risks, while a clear recovery plan helps ensure the backup remains usable when needed."
+    }
+  ]
+},
   "CT-A07-M24-L03": {
     "lessonId": "CT-A07-M24-L03",
     "version": "1.0",
