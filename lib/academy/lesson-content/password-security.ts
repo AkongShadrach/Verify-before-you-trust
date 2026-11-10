@@ -559,5 +559,204 @@ export const PASSWORD_SECURITY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "explanation": "Secure key accounts, replace the exposed credential everywhere it was reused, enable MFA and review account activity and recovery settings."
       }
     ]
+  },
+
+  "CT-A02-M03-L04": {
+    "lessonId": "CT-A02-M03-L04",
+    "version": "1.0",
+    "estimatedMinutes": 20,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Using a different strong password for every account is one of the most effective ways to limit the damage caused by a breach. The challenge is remembering and managing all those credentials safely. A reputable password manager can generate, store and fill unique passwords, but the vault itself becomes an important security asset. This lesson explains how password managers work, how to choose and configure one safely, and how to protect the information stored inside it."
+      },
+      {
+        "type": "heading",
+        "text": "What a password manager does"
+      },
+      {
+        "type": "paragraph",
+        "text": "A password manager is an application or service designed to generate, store and retrieve account credentials. Many password managers protect saved information in an encrypted vault. Instead of remembering dozens of passwords, you remember one strong master password or use the provider's supported authentication method to unlock the vault. The manager can then help you use a different password for each website or application. Some managers also store secure notes, passkeys and other sensitive information, but you should understand exactly what a product stores before relying on it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Useful password-manager capabilities",
+        "items": [
+          "Generate long, random passwords that are different for every account.",
+          "Store credentials in an encrypted vault rather than an unprotected document or message.",
+          "Fill saved credentials on the correct website or application, reducing manual typing.",
+          "Synchronise an encrypted vault across approved devices, where the provider supports it.",
+          "Identify weak, reused or known-compromised passwords and help you replace them.",
+          "Support secure sharing or organisation-level access controls where those features are available."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the vault and its master password"
+      },
+      {
+        "type": "paragraph",
+        "text": "The password manager's vault contains credentials that may unlock many of your other accounts. Protecting the vault is therefore especially important. Choose a long, unique and unpredictable master password or passphrase that you do not use anywhere else. Do not base it on your name, birthday, phone number, favourite team or a phrase visible on your social media. Never share it with another person or send it to someone claiming to be support. If the provider offers multi-factor authentication, enable it and protect the recovery method as carefully as the vault itself."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Your vault is a high-value account",
+        "body": "A password manager can improve the security of many accounts, but an exposed master password or compromised vault can put numerous credentials at risk. Use a unique master password, enable additional protection and secure the devices that can unlock the vault."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a reputable password manager"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not install a password manager simply because an advert, social media post or unsolicited message recommends it. Research the provider independently. Check that the application comes from the provider's genuine website or the official app store, review its security and privacy documentation, understand its recovery model, and look for a clear update and support process. Consider whether it supports the devices and browsers you actually use. No product should be treated as automatically safe because it is popular or has a professional-looking website."
+      },
+      {
+        "type": "steps",
+        "title": "A safe way to select and set up a password manager",
+        "items": [
+          "Identify your needs: the devices, browsers and accounts for which you need password management.",
+          "Research established providers independently and review their security, privacy, recovery and update information.",
+          "Download the application or browser extension only from the provider's verified website or the official app store.",
+          "Create a strong, unique master password or passphrase that is not used for any other account.",
+          "Enable multi-factor authentication and configure recovery options you understand and can protect.",
+          "Import or add credentials carefully, then replace reused or weak passwords with unique generated passwords.",
+          "Secure the devices and user profiles that can unlock the vault, and install updates through trusted channels."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Use autofill carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Autofill can save time and reduce the need to type passwords, but it must not replace checking the website or application you are using. Before allowing credentials to be filled, confirm that the domain is the genuine one you intended to visit. A fake website may imitate a bank, email provider or shopping service. Do not force the password manager to fill credentials on an unfamiliar or unexpected page, and do not copy a password into a form just because the page displays a familiar logo. If the saved entry does not match the website's genuine domain, stop and investigate."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A password manager cannot make a fake website genuine",
+        "body": "Always verify the destination before signing in. Do not ignore a domain mismatch, unexpected redirect or security warning simply because a page looks familiar or asks you to use a saved password."
+      },
+      {
+        "type": "heading",
+        "text": "Protect synchronisation, devices and recovery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some password managers synchronise an encrypted vault across phones, tablets and computers. Synchronisation is convenient, but every device with access to the vault becomes part of its security boundary. Protect devices with screen locks, current software and separate user accounts where appropriate. Do not leave an unlocked vault open on a shared or public computer. Sign out of devices you no longer control, review the devices associated with your vault and understand how to recover access if your main phone is lost. Keep recovery codes or emergency access information in a secure place separate from the device they are intended to recover."
+      },
+      {
+        "type": "scenario",
+        "title": "A business owner protects shared account access",
+        "setting": "A small business owner in Ugep manages a business email account, online shop, social media page and payment-service account. Two trusted staff members need access to some business services.",
+        "situation": "The owner has been keeping passwords in a WhatsApp chat and a spreadsheet shared with staff. After hearing about password managers, the owner downloads an application from a link sent by an unfamiliar social media account. The application asks for the owner's email password and master password before showing any security information.",
+        "evidence": [
+          "The download link came from an account that has not been independently verified.",
+          "The application requests highly sensitive credentials before the owner has confirmed who operates it.",
+          "Business passwords are stored in a chat and a shared spreadsheet.",
+          "Different staff members need different levels of access to business services.",
+          "The business email account may be able to reset access to other business accounts."
+        ],
+        "decision": "What should the owner do before moving business credentials into a password manager?",
+        "consequence": "The unfamiliar application may be fraudulent and could collect the owner's existing credentials. Continuing to share passwords informally also makes it difficult to control access when a staff member changes role or leaves the business.",
+        "response": "Stop and do not enter any credentials into the unverified application. Research a reputable provider independently and install its genuine application from an official source. Secure the business email account first, replace any credentials already exposed through unsafe storage, and enable multi-factor authentication. Use the password manager's supported sharing or organisation features where appropriate; otherwise create separate staff accounts and grant each person only the access they need. Remove access promptly when a staff member no longer requires it."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the limits of password managers"
+      },
+      {
+        "type": "paragraph",
+        "text": "A password manager does not prevent every form of account compromise. It cannot guarantee that a device is free from malware, make a phishing page genuine, stop someone from approving a fraudulent login prompt or protect credentials that you deliberately disclose. A weak master password, unsafe recovery process, malicious browser extension or compromised device can undermine the protection it provides. Continue to verify sign-in destinations, keep devices updated, use multi-factor authentication and respond promptly to suspicious account activity."
+      },
+      {
+        "type": "heading",
+        "text": "What to do if your password manager may be compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you suspect that someone has accessed your vault, use a trusted device and follow the provider's official incident guidance. Secure the master account and its recovery methods, revoke unfamiliar sessions or devices where supported, and contact verified provider support if you cannot regain control. Prioritise changing credentials for your primary email, financial, work and other high-impact accounts, especially if the vault or device may have exposed them. Review sign-in activity and enable or reset multi-factor authentication as appropriate. Do not follow recovery links or disclose a master password or one-time code to someone who contacts you unexpectedly."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Password managers support identity and access management",
+        "body": "In professional environments, password managers can reduce credential reuse and support controlled access to shared services. Organisations should assess provider security, administrative controls, audit capabilities, recovery procedures, employee offboarding and integration with multi-factor authentication. Shared business access should use individual identities and role-based permissions wherever possible. A password manager is one layer of an identity and access management programme, not a replacement for least privilege, monitoring or incident response."
+      },
+      {
+        "type": "practical-action",
+        "title": "Build a secure password-storage routine",
+        "items": [
+          "Choose a password manager only after independently checking its provider and genuine download source.",
+          "Create a long, unique master password or passphrase and never reuse it elsewhere.",
+          "Enable multi-factor authentication and secure the account's recovery options.",
+          "Move important credentials out of chats, shared spreadsheets and unprotected notes.",
+          "Replace reused and weak passwords with unique passwords generated by the manager.",
+          "Check website domains before using autofill or entering credentials.",
+          "Protect every device that can unlock the vault with a screen lock and current security updates.",
+          "Review signed-in devices and revoke access from devices you no longer control.",
+          "For business accounts, use individual staff access and approved sharing features instead of circulating one personal password.",
+          "Know the provider's official recovery and incident-reporting process before an emergency occurs."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Store passwords securely, not conveniently",
+        "body": "Use a reputable password manager to create and protect unique credentials. Secure the vault with a strong master password and multi-factor authentication, protect every device that can open it, and verify websites before using autofill. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M03-L04-Q01",
+        "prompt": "What is the main security benefit of using a reputable password manager?",
+        "options": [
+          "It makes every website safe to visit",
+          "It helps generate and securely store unique passwords for different accounts",
+          "It removes the need to protect your devices",
+          "It allows you to share one password with everyone"
+        ],
+        "correctOption": 1,
+        "explanation": "A password manager helps create and store distinct credentials in a protected vault, reducing password reuse and the need to remember every password."
+      },
+      {
+        "id": "CT-A02-M03-L04-Q02",
+        "prompt": "Which is the safest way to protect a password manager vault?",
+        "options": [
+          "Use the same password as your email account",
+          "Write the master password in a public shared document",
+          "Use a long, unique master password, enable multi-factor authentication and protect recovery options",
+          "Give the master password to a support agent for safekeeping"
+        ],
+        "correctOption": 2,
+        "explanation": "The vault is a high-value account. A unique master password, additional authentication and secure recovery methods help protect the credentials stored inside it."
+      },
+      {
+        "id": "CT-A02-M03-L04-Q03",
+        "prompt": "Your password manager offers to autofill a bank password on a page reached through an unexpected message. What should you do?",
+        "options": [
+          "Stop and independently verify the website's genuine domain before signing in",
+          "Allow autofill because the saved password proves the page is genuine",
+          "Enter your master password into the page to confirm your identity",
+          "Ignore the browser's warnings if the logo looks familiar"
+        ],
+        "correctOption": 0,
+        "explanation": "Autofill is not proof that a website is genuine. Verify the destination through a trusted route and do not enter credentials on an unfamiliar or suspicious page."
+      },
+      {
+        "id": "CT-A02-M03-L04-Q04",
+        "prompt": "A business owner wants staff to access the same online service. What is the safer approach?",
+        "options": [
+          "Send the owner's personal password to everyone in a group chat",
+          "Keep one shared password in an unprotected spreadsheet",
+          "Allow former staff to retain access in case they are needed later",
+          "Use individual staff accounts and approved access-sharing or permission features where available"
+        ],
+        "correctOption": 3,
+        "explanation": "Individual identities and controlled permissions make access easier to manage, review and revoke. Avoid circulating personal credentials among staff."
+      }
+    ]
   }
 };
