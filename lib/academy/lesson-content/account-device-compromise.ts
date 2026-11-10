@@ -1006,7 +1006,7 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
   "CT-A08-M30-L04": {
     "lessonId": "CT-A08-M30-L04",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1076,6 +1076,172 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "IMEI is a device identifier used in certain operator and law-enforcement processes. It does not give the public a way to track a phone's live GPS location."
       },
       {
+        "type": "heading",
+        "text": "Distinguish loss, theft and technical compromise"
+      },
+      {
+        "type": "paragraph",
+        "text": "A device can be missing without being accessed, stolen with a risk of physical access, or technically compromised while it remains in the owner's possession. These situations overlap but do not require identical responses. A forgotten phone may be recoverable through a trusted location service. A stolen unlocked phone requires urgent protection of accounts and the SIM. A device showing suspicious remote-control activity should not be trusted for password changes or sensitive communications until it has been assessed."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Three common device incidents",
+        "items": [
+          "Lost device: its location is unknown, but there may be no evidence that another person has accessed it.",
+          "Stolen device: another person may possess it and may attempt to bypass its lock or misuse active sessions.",
+          "Compromised device: malware, unauthorised remote access or malicious configuration may allow activity even while the owner still has the device."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prioritise people, accounts and critical services"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the likely consequences rather than trying to recover the hardware first. A phone used for banking, email, work administration or cryptocurrency may expose several important identities. A SIM may receive calls, SMS verification codes and account-recovery messages. A laptop may hold saved browser sessions, business files, customer information or administrator credentials. Consider the sensitivity of the data, the device's lock and encryption, the time since it went missing and whether suspicious activity has already occurred."
+      },
+      {
+        "type": "steps",
+        "title": "First actions from a trusted alternative device",
+        "items": [
+          "Use a separate device that you trust and that is not suspected of compromise.",
+          "Use the manufacturer's official device-finding service to locate, lock or mark the device as lost if the feature was enabled.",
+          "Contact the mobile network operator through a verified channel to suspend a missing SIM or protect the number against unauthorised replacement.",
+          "Secure the primary email account and other accounts that can reset passwords or approve transactions.",
+          "Contact banks, payment providers or exchanges promptly if the device could expose financial access.",
+          "Revoke sessions and remove the missing device from account security settings where the provider supports it.",
+          "Tell your employer or organisation's incident contact if the device contains work accounts or information.",
+          "Keep a record of actions, provider case numbers and the times of important events."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never use a stranger's tracking or recovery link",
+        "body": "Scammers may exploit a stressful loss by sending fake tracking pages, remote-support applications or account-recovery links. Navigate independently to the manufacturer's or provider's official service."
+      },
+      {
+        "type": "heading",
+        "text": "Protect the SIM and mobile number"
+      },
+      {
+        "type": "paragraph",
+        "text": "A stolen SIM or hijacked mobile number can weaken account recovery, especially where services rely on SMS codes or phone calls. Contact the operator using its official customer-care channel and ask about suspending the SIM, issuing a replacement after identity checks and securing the number against unauthorised SIM replacement. Do not share an OTP or account PIN with a caller who claims to be an operator representative. If the number suddenly loses service unexpectedly, treat it as a possible SIM-swap warning and contact the operator from another phone."
+      },
+      {
+        "type": "heading",
+        "text": "Secure accounts that were accessible from the device"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Accounts and access paths to review",
+        "items": [
+          "Primary email and recovery accounts.",
+          "Banking, payment, mobile-money and cryptocurrency services.",
+          "Messaging, social media and business pages.",
+          "Password managers, authenticator applications and passkeys.",
+          "Cloud storage, work collaboration and administrator accounts.",
+          "Browser sessions, saved passwords, app passwords and connected devices."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Change passwords from a trusted device, prioritising accounts that control recovery for others. Use unique passwords and revoke sessions associated with the missing or compromised device. Review recovery details and multi-factor authentication methods, then move authentication to a replacement device that you control. If a password manager or authenticator may have been accessible, follow its official lost-device guidance and review the accounts protected by it."
+      },
+      {
+        "type": "heading",
+        "text": "Use location, lock and erase features safely"
+      },
+      {
+        "type": "paragraph",
+        "text": "Manufacturer services may show a last known or current location, play a sound, lock a device, display a lost-mode message or erase data, depending on the model, settings and connectivity. Location information may be delayed or unavailable. Do not confront a suspected thief or travel to a location to retrieve a device yourself. Share relevant information with appropriate authorities. Remote erase can protect sensitive data, but it may remove evidence or affect the ability to locate the device, so consider backups, incident requirements and the risk of exposure before using it."
+      },
+      {
+        "type": "steps",
+        "title": "Decide whether remote erase is appropriate",
+        "items": [
+          "Assess whether the device contains highly sensitive information or can access high-impact accounts.",
+          "Check whether the device is encrypted and protected by a strong screen lock.",
+          "Consider whether the device may be offline and whether a pending erase will occur when it reconnects.",
+          "Review whether important evidence or records need to be preserved first.",
+          "Confirm that critical data is backed up or that the consequences of losing local data are understood.",
+          "Follow the manufacturer's official instructions and record the decision and time.",
+          "After erasure, continue securing accounts because remote erase does not replace password changes or session revocation."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Location is not proof of safe recovery",
+        "body": "A map location can be approximate, stale or affected by network conditions. Do not use it to confront anyone or make accusations. Prioritise personal safety and report suspected theft through appropriate channels."
+      },
+      {
+        "type": "heading",
+        "text": "Respond when the device may be technically compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "Warning signs may include unfamiliar applications, unexpected accessibility permissions, unexplained administrator profiles, unusual data use, persistent pop-ups, unknown remote-management software or account activity that continues after a password change. A single symptom does not prove compromise. Record what you observe and seek qualified support, particularly when the device belongs to an organisation. Avoid entering new credentials on a device that may be monitored."
+      },
+      {
+        "type": "steps",
+        "title": "Contain a suspected compromised device",
+        "items": [
+          "Stop using the device for banking, account recovery and other sensitive activity.",
+          "Use a separate trusted device to secure important accounts and revoke suspicious sessions.",
+          "If safe and appropriate, disconnect the affected device from Wi-Fi and mobile data to limit remote communication; consider organisational incident guidance before changing its state.",
+          "Do not install random antivirus, cleaner or remote-support applications suggested by pop-ups or strangers.",
+          "Preserve relevant alerts, application names, permission details and approximate timestamps.",
+          "Contact the device manufacturer, a trusted service professional or the organisation's security team through a verified route.",
+          "Allow a qualified responder to advise on isolation, examination, reset or reinstallation."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence and report the incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "Record the device make and model, serial number or IMEI where available, the date and place it was last seen, its lock status and the accounts it could access. Keep purchase or ownership records and provider case references. Save relevant security alerts and suspicious communications without exposing passwords, OTPs or recovery codes. Report theft through appropriate official channels and notify organisations whose data or systems may be affected. An IMEI can help identify a device in certain operator or law-enforcement processes, but it is not a public tool for viewing live GPS location."
+      },
+      {
+        "type": "scenario",
+        "title": "A staff laptop goes missing after a field visit",
+        "setting": "A programme officer working with a community organisation in Cross River State cannot find a laptop used for donor reports and participant records.",
+        "situation": "The laptop may have been left in a vehicle. It has a screen lock, but the officer is unsure whether disk encryption was enabled and the work email may still be signed in.",
+        "evidence": [
+          "The laptop's physical location is unknown.",
+          "It may contain personal information and organisational documents.",
+          "A work email session may remain active.",
+          "The officer can contact the organisation's IT lead from another device."
+        ],
+        "decision": "What should the officer do before assuming the laptop is safely recoverable?",
+        "consequence": "Unauthorised access could expose participant information, donor records or organisational accounts.",
+        "response": "Notify the organisation's incident contact promptly, use approved device-management controls to locate or lock the laptop, revoke relevant sessions and assess data exposure. Preserve records and follow organisational guidance before deciding whether to erase the device."
+      },
+      {
+        "type": "heading",
+        "text": "Recover safely when the device is returned"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not immediately resume sensitive activity on a device that may have been handled by an unauthorised person or technically compromised. Check whether its physical condition, lock settings, installed applications, user accounts or security notifications have changed. If theft or tampering is suspected, obtain qualified assessment before using it for sensitive work. Update the operating system and applications through official channels, review account sessions and confirm that backups are usable. For an organisational device, follow the IT team's re-enrolment or reinstallation process."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a personal lost-device response plan",
+        "items": [
+          "List the devices you rely on and the important accounts each can access.",
+          "Identify the official device-finding and remote-lock service for each device.",
+          "Record how to contact your mobile operator and financial providers using verified channels.",
+          "Identify which email account and phone number control password recovery.",
+          "Check whether device encryption, screen lock, backups and multi-factor authentication are enabled.",
+          "Write down the first three actions you would take from a trusted alternative device.",
+          "Decide who you would notify if a work or school device containing other people's information went missing.",
+          "Explain why remote erase and IMEI-based identification each have limitations."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Device loss is also an identity incident",
         "body": "A missing endpoint may contain authentication sessions, tokens, recovery channels and cached data. Incident response should assess both the physical device and the identities that were accessible from it."
@@ -1087,56 +1253,56 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Use trusted device-management and provider controls, protect the SIM and linked accounts, and preserve evidence before destructive actions."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M30-L04-Q01",
-        "prompt": "Why is a lost phone also an account-security risk?",
-        "options": [
-          "It may contain active sessions, messages and authentication methods",
-          "It automatically reveals every blockchain key",
-          "It cannot access email",
-          "It disables all account recovery"
-        ],
-        "correctOption": 0,
-        "explanation": "A device may provide access to several connected accounts and recovery channels."
-      },
-      {
-        "id": "CT-A08-M30-L04-Q02",
-        "prompt": "What is a sensible response when a phone containing banking and email sessions is stolen?",
-        "options": [
-          "Wait for the thief to return it",
-          "Use a trusted alternative device to secure accounts and contact relevant providers",
-          "Post passwords publicly",
-          "Install a tracking APK sent by a stranger"
-        ],
-        "correctOption": 1,
-        "explanation": "Secure linked accounts and the SIM promptly through verified channels."
-      },
-      {
-        "id": "CT-A08-M30-L04-Q03",
-        "prompt": "What does an IMEI provide?",
-        "options": [
-          "A public live GPS location",
-          "A device identifier used in certain operator and law-enforcement processes",
-          "A wallet recovery phrase",
-          "A password reset code"
-        ],
-        "correctOption": 1,
-        "explanation": "IMEI identifies a device; it is not a public live-tracking service."
-      },
-      {
-        "id": "CT-A08-M30-L04-Q04",
-        "prompt": "When should remote erase be considered?",
-        "options": [
-          "Before checking backups or evidence",
-          "After weighing evidence, backup and recovery implications",
-          "Whenever a phone is slow",
-          "Only after sharing the password"
-        ],
-        "correctOption": 1,
-        "explanation": "Remote erase is a consequential action and should be considered carefully."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M30-L04-Q01",
+          "prompt": "Why is a lost phone also an account-security risk?",
+          "options": [
+            "It automatically reveals every blockchain key",
+            "It cannot access email",
+            "It disables all account recovery",
+            "It may contain active sessions, messages and authentication methods"
+          ],
+          "correctOption": 3,
+          "explanation": "A device may provide access to several connected accounts and recovery channels."
+        },
+        {
+          "id": "CT-A08-M30-L04-Q02",
+          "prompt": "What is a sensible response when a phone containing banking and email sessions is stolen?",
+          "options": [
+            "Wait for the thief to return it",
+            "Use a trusted alternative device to secure accounts and contact relevant providers",
+            "Post passwords publicly",
+            "Install a tracking APK sent by a stranger"
+          ],
+          "correctOption": 1,
+          "explanation": "Secure linked accounts and the SIM promptly through verified channels."
+        },
+        {
+          "id": "CT-A08-M30-L04-Q03",
+          "prompt": "What does an IMEI provide?",
+          "options": [
+            "A device identifier used in certain operator and law-enforcement processes",
+            "A public live GPS location",
+            "A wallet recovery phrase",
+            "A password reset code"
+          ],
+          "correctOption": 0,
+          "explanation": "IMEI identifies a device; it is not a public live-tracking service."
+        },
+        {
+          "id": "CT-A08-M30-L04-Q04",
+          "prompt": "When should remote erase be considered?",
+          "options": [
+            "Before checking backups or evidence",
+            "Whenever a phone is slow",
+            "After weighing evidence, backup and recovery implications",
+            "Only after sharing the password"
+          ],
+          "correctOption": 2,
+          "explanation": "Remote erase is a consequential action and should be considered carefully."
+        }
+      ]
   },
   "CT-A08-M30-L05": {
     "lessonId": "CT-A08-M30-L05",
