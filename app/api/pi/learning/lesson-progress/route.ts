@@ -113,7 +113,13 @@ export async function POST(request: NextRequest) {
           started_at: now,
           last_opened_at: now,
         });
-        if (insertError) throw insertError;
+        if (insertError && insertError.code === "23505") {
+          const { error: retryError } = await client.from(TABLE)
+            .update({ last_opened_at: now, updated_at: now })
+            .eq("pi_uid", session.uid)
+            .eq("lesson_id", lessonId);
+          if (retryError) throw retryError;
+        } else if (insertError) throw insertError;
       } else {
         const { error: updateError } = await client.from(TABLE)
           .update({ last_opened_at: now, updated_at: now })
@@ -130,7 +136,11 @@ export async function POST(request: NextRequest) {
     }
     const answers = rawAnswers as Record<string, unknown>;
     const questions = content.knowledgeCheck;
-    if (!questions.length || questions.some((question) => !Number.isInteger(answers[question.id]))) {
+    if (!questions.length || questions.some((question) =>
+      !Number.isInteger(answers[question.id]) ||
+      (answers[question.id] as number) < 0 ||
+      (answers[question.id] as number) >= question.options.length
+    )) {
       return error("Answer every knowledge-check question before completing the lesson.", 400);
     }
     const score = questions.reduce((total, question) => total + (answers[question.id] === question.correctOption ? 1 : 0), 0);
@@ -163,7 +173,13 @@ export async function POST(request: NextRequest) {
     const { error: writeError } = existing
       ? await client.from(TABLE).update(progressRow).eq("pi_uid", session.uid).eq("lesson_id", lessonId)
       : await client.from(TABLE).insert({ ...progressRow, started_at: now });
-    if (writeError) throw writeError;
+    if (writeError && writeError.code === "23505") {
+      const { error: retryError } = await client.from(TABLE)
+        .update(progressRow)
+        .eq("pi_uid", session.uid)
+        .eq("lesson_id", lessonId);
+      if (retryError) throw retryError;
+    } else if (writeError) throw writeError;
 
     return NextResponse.json({
       success: true,
