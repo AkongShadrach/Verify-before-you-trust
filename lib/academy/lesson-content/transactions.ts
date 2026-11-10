@@ -1129,146 +1129,312 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M25-L06": {
     "lessonId": "CT-A07-M25-L06",
     "version": "1.0",
-    "estimatedMinutes": 15,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "A suspicious or incorrect cryptocurrency transfer needs a calm, evidence-based response. The transaction may be pending, failed, sent to an incorrect address, submitted on an unsupported network or part of a scam. The right next step depends on the actual network status and the wallet or service involved."
+        "text": "A cryptocurrency transfer can go wrong in several ways: it may remain pending, fail, reach an unintended address, use an unsupported network or be initiated by someone who has compromised a wallet. The safest response is not to panic or immediately send more funds. First establish what happened, stop further loss, preserve evidence and choose a response that matches the transaction and wallet risk."
       },
       {
         "type": "heading",
-        "text": "Identify the type of problem"
+        "text": "Recognise the type of transaction problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "Different problems require different responses. A delayed deposit is not the same as an unauthorised transfer, and a token that is not displayed in a wallet is not necessarily lost. Start by separating what the blockchain records from what the wallet or receiving service displays."
       },
       {
         "type": "bullet-list",
         "title": "Common transaction problems",
         "items": [
-          "Pending: the transaction has been broadcast but is not yet included or final under the network's rules.",
-          "Failed or reverted: the network did not complete the intended state change, although a fee may still have been charged.",
+          "Pending transaction: it has been broadcast or observed but has not yet reached the relevant inclusion or finality stage.",
+          "Failed or reverted transaction: the requested state change did not succeed; a network fee may still have been charged.",
           "Wrong recipient: the transaction was sent to an address other than the intended destination.",
-          "Wrong network or asset: the transfer used a chain or token the receiving service does not support for that deposit.",
-          "Unexpected amount or fee: the signed transaction differs from the intended payment or costs more than expected.",
-          "Unauthorised transfer: someone else may have accessed the wallet or induced the user to sign a harmful transaction."
+          "Wrong network: the asset was sent using a blockchain network different from the one specified by the receiving service.",
+          "Unsupported asset or token: the receiving service does not support the token or contract used for the transfer.",
+          "Missing token display: the transaction may have reached an address, but the wallet interface does not currently display that token or network.",
+          "Unexpected amount or fee: the transaction details differ from the amount or fee the user intended to approve.",
+          "Unauthorised transaction or malicious approval: an attacker may have gained access to the wallet or persuaded the user to authorise a harmful transaction."
         ]
       },
       {
         "type": "heading",
-        "text": "Do not make the problem worse"
+        "text": "Take immediate steps to prevent further loss"
       },
       {
         "type": "paragraph",
-        "text": "Do not send another payment until the first transaction has been understood. Do not share recovery material with a person promising to reverse or recover the transfer. Avoid random recovery websites, unknown wallet tools and remote-access support. A confirmed blockchain transfer is generally difficult or impossible to reverse, although a receiving service may sometimes assist if it controls the destination."
-      },
-      {
-        "type": "scenario",
-        "title": "A transfer sent on an unsupported network",
-        "setting": "A user in Abuja withdraws tokens from an exchange to a wallet.",
-        "situation": "The user selects a network that the receiving wallet interface does not currently display, then assumes the funds are lost and searches social media for recovery assistance.",
-        "evidence": [
-          "The transaction is visible on a network explorer.",
-          "The destination address may be controlled by the user's wallet on another supported chain or network context, but this must be verified carefully.",
-          "The receiving wallet's supported networks and token display options matter.",
-          "Unverified recovery agents are contacting the user."
-        ],
-        "decision": "Should the user share the recovery phrase with an agent who promises to make the funds appear?",
-        "consequence": "The user may lose control of the wallet in addition to facing the original network issue.",
-        "response": "Do not share the phrase. Preserve the transaction hash and network details, consult the wallet's official documentation and exchange support, and confirm whether the wallet can safely access the relevant network. Do not attempt unfamiliar recovery steps."
-      },
-      {
-        "type": "heading",
-        "text": "Respond according to the evidence"
+        "text": "When a transaction looks suspicious, pause before taking another action. Scammers often exploit urgency by telling victims to pay a second fee, repeat a transfer, install a recovery tool or share a recovery phrase. A rushed response can turn one problem into a larger loss."
       },
       {
         "type": "steps",
-        "title": "A safe response sequence",
+        "title": "First actions to take",
         "items": [
-          "Stop further transfers and do not approve unfamiliar transaction requests.",
-          "Record the transaction hash, network, sender, recipient, asset, amount, fee and timestamp.",
-          "Check the exact transaction on a trusted explorer for the correct network.",
-          "If the transaction is pending, consult network- and wallet-specific guidance; do not assume it can be cancelled or replaced.",
-          "If the transaction failed, inspect the failure reason and determine whether a fee was charged.",
-          "If the destination or network is wrong, contact the receiving wallet or service through official support and provide only necessary public transaction details.",
-          "If the transfer was unauthorised, treat the wallet and connected accounts as potentially compromised; secure them from a trusted device and consider moving remaining assets to a new wallet with new recovery material.",
-          "Review token approvals and connected applications through trusted wallet interfaces, revoking suspicious permissions where supported.",
-          "Preserve messages, websites, screenshots, wallet addresses and transaction records for reporting.",
-          "Report suspected fraud to the wallet provider, exchange, platform and appropriate authorities."
+          "Stop initiating transfers until the original transaction has been understood.",
+          "Do not approve unfamiliar wallet prompts, token allowances or contract interactions.",
+          "Do not send a second payment merely because the first one is delayed or not visible.",
+          "Do not share a recovery phrase, private key, password, one-time code or remote-access session with anyone offering help.",
+          "Record the transaction hash, network, asset, amount, destination and time of the transaction.",
+          "Use a trusted explorer and the wallet's own transaction details to establish the current status.",
+          "Contact the relevant wallet or exchange through its independently verified official support channel when needed."
         ]
-      },
-      {
-        "type": "heading",
-        "text": "Understand recovery limits"
-      },
-      {
-        "type": "paragraph",
-        "text": "A transaction cannot normally be edited after it has been confirmed on a public blockchain. Some pending transactions may have network-specific replacement or cancellation mechanisms, but these are not universal and require technical understanding. A receiving exchange or custodian may be able to investigate a deposit, but recovery is not guaranteed. Be wary of anyone demanding a fee, recovery phrase or private key to promise a reversal."
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not trust guaranteed crypto recovery offers",
-        "body": "Never pay an unsolicited recovery agent or disclose wallet secrets. Preserve evidence and contact the relevant provider through independently verified support channels."
+        "title": "Do not pay to unlock, reverse or recover funds based on an unsolicited promise",
+        "body": "A stranger who demands an upfront fee, recovery phrase, private key or remote access is creating another security risk. No person can guarantee reversal of an ordinary confirmed public blockchain transfer."
+      },
+      {
+        "type": "heading",
+        "text": "If a transaction is pending"
+      },
+      {
+        "type": "paragraph",
+        "text": "A pending transaction has not necessarily completed. Network congestion, low fee settings, node propagation and network-specific processing rules can affect how quickly it is included. First confirm that the hash and network are correct and inspect the transaction using a trusted explorer."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Safer handling of a pending transaction",
+        "items": [
+          "Check whether the transaction is still pending on the correct network.",
+          "Review the wallet's own status and any fee or nonce information it provides.",
+          "Consult the wallet's official guidance for that specific network before attempting any action.",
+          "Understand that cancellation or replacement features are network- and wallet-specific and may not be available.",
+          "Avoid creating a second transfer unless you understand whether the first transaction could still complete."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Some networks and wallets support replacing or cancelling certain pending transactions. For example, some account-based networks allow a replacement transaction using the same account nonce. This is not a universal feature, and using it incorrectly can create another transaction or confusion. Do not follow instructions from an unknown person or website."
+      },
+      {
+        "type": "heading",
+        "text": "If a transaction failed"
+      },
+      {
+        "type": "paragraph",
+        "text": "A failed transaction may still be permanently recorded on the blockchain as a failed execution. On some networks, the sender still pays a network fee because validators or nodes processed the transaction even though the intended state change did not occur."
+      },
+      {
+        "type": "steps",
+        "title": "Investigate a failed transaction",
+        "items": [
+          "Open the transaction on a trusted explorer for the correct network.",
+          "Confirm that the status is genuinely failed or reverted, rather than pending or merely unrecognised by the wallet.",
+          "Read any available failure reason, error details or execution information.",
+          "Check whether the asset transfer occurred; do not assume every failed contract interaction moved the intended token.",
+          "Check the fee charged and compare it with the wallet's transaction details.",
+          "If the failure involves a service deposit or withdrawal, contact that service through its official support process before trying again."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "If funds were sent to the wrong address"
+      },
+      {
+        "type": "paragraph",
+        "text": "A confirmed blockchain transfer to an incorrect address is generally difficult or impossible to reverse because the sender cannot simply edit or erase the transaction. Recovery may be possible only in limited circumstances, such as when the destination is controlled by a known exchange or custodian that can investigate. If the address belongs to an unknown person, there may be no practical recovery route."
+      },
+      {
+        "type": "bullet-list",
+        "title": "What to do after a wrong-address transfer",
+        "items": [
+          "Do not send additional funds to the same address in an attempt to retrieve the original transfer.",
+          "Preserve the transaction hash, network, destination address, amount and timestamp.",
+          "If the address belongs to an exchange or service, contact its official support team and provide the requested public transaction details.",
+          "If the address belongs to a known recipient, contact them through a previously verified channel; do not rely on a new contact supplied by a stranger.",
+          "Be realistic: support teams cannot promise recovery, and an unknown address controller may not return the funds.",
+          "Watch for follow-on recovery scams targeting people who have already lost cryptocurrency."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "If the wrong network or token was used"
+      },
+      {
+        "type": "paragraph",
+        "text": "A transfer may be visible on a blockchain explorer even when the receiving wallet or exchange does not display the asset. This can happen because the receiving service does not support that network, token or deposit route. In some cases, a self-custody wallet may be able to access the same key on another compatible network, but this depends on the chain, wallet implementation and asset. Do not assume that adding a token contract or changing a network setting is always safe."
+      },
+      {
+        "type": "steps",
+        "title": "Respond to a network or token mismatch",
+        "items": [
+          "Identify the exact network used by the sender from the transaction record.",
+          "Confirm the receiving address and whether the recipient controls it or it belongs to a custodial service.",
+          "Check the receiving wallet's official documentation for network and token support.",
+          "If the destination is an exchange or custodian, contact its official support before attempting recovery or another transfer.",
+          "If it is your self-custody wallet, use only the wallet provider's official guidance and verify that the network and token contract are correct.",
+          "Never provide a recovery phrase to a website or support agent to make a missing token appear."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A token withdrawal does not appear in the wallet",
+        "setting": "A user in Abuja withdraws tokens from a cryptocurrency exchange to a personal wallet.",
+        "situation": "The user selects a network from the exchange withdrawal screen. The explorer shows a completed transfer to the displayed destination address, but the token is not visible in the wallet interface. A social media account claiming to be wallet support offers to restore the funds if the user shares the recovery phrase.",
+        "evidence": [
+          "The transaction is visible on the correct network explorer.",
+          "The user has not yet confirmed whether the wallet interface supports or displays that network and token.",
+          "The exchange's withdrawal record identifies the network used.",
+          "The social media support account is not verified through the wallet provider's official website.",
+          "The request for the recovery phrase is unnecessary and dangerous."
+        ],
+        "decision": "Should the user share the recovery phrase or pay the account to make the token appear?",
+        "consequence": "The user could lose control of every asset protected by that recovery phrase, even if the original transfer is still accessible.",
+        "response": "Do not share the phrase or pay the account. Preserve the hash and withdrawal details, verify the network and token against the wallet's official documentation, and contact the exchange or wallet provider through independently verified support channels."
+      },
+      {
+        "type": "heading",
+        "text": "If a transfer was unauthorised"
+      },
+      {
+        "type": "paragraph",
+        "text": "An unauthorised transfer is a possible wallet or key compromise, not merely a transaction error. The attacker may have obtained the recovery phrase, private key, access to an unlocked device, or approval to move tokens through a malicious smart contract. Identify which security boundary was compromised before choosing a containment action."
+      },
+      {
+        "type": "steps",
+        "title": "Contain a suspected wallet compromise",
+        "items": [
+          "Stop using the potentially compromised wallet for new transactions and do not approve further prompts.",
+          "From a trusted device, secure the email account, exchange account and other accounts connected to the incident; change passwords and enable strong multi-factor authentication where appropriate.",
+          "If the recovery phrase or private key may have been exposed, create a completely new wallet with a new recovery phrase using a trusted wallet application on a clean device.",
+          "Transfer remaining assets to the new wallet only after verifying its network, addresses and security; understand that an attacker may still monitor or drain the old wallet, so act carefully and seek trusted technical help if necessary.",
+          "Never import the exposed recovery phrase into another website or share it with a person claiming to be support.",
+          "If the issue is a malicious token approval rather than exposed keys, inspect and revoke suspicious approvals using a trusted wallet interface and the correct network; understand that revoking an approval does not secure a wallet whose private key is compromised.",
+          "Preserve the transaction hashes, approval details, messages and timestamps for investigation and reporting."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Revoking an approval is not the same as securing a compromised key",
+        "body": "If a recovery phrase or private key has been exposed, an attacker may retain full wallet control. Revoking one token approval does not make an exposed key safe. A new wallet with new recovery material may be required to protect remaining assets."
+      },
+      {
+        "type": "heading",
+        "text": "Understand recovery limits and avoid secondary scams"
+      },
+      {
+        "type": "paragraph",
+        "text": "Public blockchain transactions are generally not reversible by a bank-style chargeback process. A receiving exchange or custodian may be able to investigate an address or deposit if it controls the destination, but recovery is not guaranteed. Some pending transactions have network-specific replacement options, but confirmed transfers normally cannot be edited by the sender."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common recovery-scam tactics",
+        "items": [
+          "A stranger claims they can hack, reverse or retrieve any cryptocurrency transfer for a fee.",
+          "A fake support agent asks for the recovery phrase or private key to inspect the wallet.",
+          "A website requires a wallet connection and unexplained signature to release recovered funds.",
+          "An agent demands an upfront tax, gas fee, clearance fee or verification payment before returning funds.",
+          "A caller asks to install remote-access software or share a screen while the wallet is open.",
+          "A supposed investigator pressures the victim to keep the recovery process secret."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence and report the incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "Good evidence helps a wallet provider, exchange, platform or law-enforcement investigator understand what happened. Preserve original records and avoid editing screenshots or messages. Do not publish sensitive personal information or wallet security material while seeking help."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence preservation checklist",
+        "items": [
+          "Complete transaction hash and exact blockchain network.",
+          "Sender and recipient addresses, plus any relevant token contract address.",
+          "Asset, amount, network fee, timestamp and transaction status.",
+          "Wallet or exchange withdrawal records and relevant account notifications.",
+          "Original messages, emails, usernames, phone numbers, website addresses and payment demands connected to the incident.",
+          "Screenshots or screen recordings showing relevant details, with original files retained where possible.",
+          "A brief timeline of what happened, what actions were taken and when support was contacted."
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "Report through trusted channels",
+        "items": [
+          "Contact the wallet provider or exchange using contact details obtained independently from its official website or application.",
+          "Report suspected account compromise to the affected platform and secure related accounts.",
+          "If the incident involved fraud, impersonation or theft, report it to the appropriate law-enforcement or cybercrime reporting authority in your jurisdiction.",
+          "Provide transaction identifiers and relevant evidence, but never include recovery phrases, private keys, passwords or one-time codes.",
+          "Keep copies of case numbers, support responses and submitted evidence, and follow up through the same verified channels."
+        ]
       },
       {
         "type": "professional-insight",
-        "title": "Classify before taking action",
-        "body": "Incident handlers distinguish transaction failure, network mismatch, recipient error, malicious approval and key compromise. They preserve on-chain evidence and use chain-specific procedures. A response that is appropriate for a pending transaction may be unsafe for a confirmed unauthorised transfer."
+        "title": "Classify the incident before selecting a response",
+        "body": "Incident handlers distinguish pending transactions, failed execution, recipient errors, network mismatches, unsupported assets, malicious approvals and private-key compromise. Each has a different containment path. Analysts preserve chain-specific evidence, avoid duplicate transfers and separate what the blockchain proves from what a wallet or custodian can recover."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify, contain and report",
-        "body": "Understand the transaction status first. Stop further loss, protect the wallet, preserve evidence and use verified support channels."
+        "title": "Verify, contain, preserve and report",
+        "body": "Do not panic or send more funds. Establish the transaction status, stop further risky actions, protect any potentially compromised wallet, preserve evidence and contact providers through independently verified channels. Recovery is never guaranteed."
+      },
+      {
+        "type": "practical-action",
+        "title": "Practise building a safe incident response",
+        "items": [
+          "Use a fictional or publicly documented transaction scenario; do not send cryptocurrency.",
+          "Classify the issue as pending, failed, wrong recipient, wrong network, unsupported token, malicious approval or suspected key compromise.",
+          "List the first three actions that would prevent further loss.",
+          "Identify which public transaction details and communication records should be preserved.",
+          "Write down which official provider or authority should be contacted and how you would verify its contact details.",
+          "Explain why a recovery phrase, private key, password and one-time code must never be shared."
+        ]
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M25-L06-Q01",
-        "prompt": "What should you do before sending a second payment after a delayed transfer?",
+        "prompt": "A cryptocurrency deposit is delayed and the sender suggests making the same payment again. What should you do first?",
         "options": [
-          "Understand and verify the first transaction",
-          "Send twice to be safe",
-          "Share the recovery phrase with support",
-          "Delete the transaction record"
+          "Send the payment again immediately",
+          "Verify the original transaction, network and receiving-service requirements",
+          "Delete the original transaction record",
+          "Share your recovery phrase with the sender"
         ],
-        "correctOption": 0,
-        "explanation": "Investigate the original transaction before risking a duplicate payment."
+        "correctOption": 1,
+        "explanation": "Investigate the original transaction before making another payment. A delayed transfer may still complete, and a second payment could create a duplicate loss."
       },
       {
         "id": "CT-A07-M25-L06-Q02",
-        "prompt": "A confirmed transfer went to the wrong address. What is generally true?",
+        "prompt": "A confirmed transfer was sent to an unknown wrong address. Which statement is most accurate?",
         "options": [
-          "It can always be edited",
-          "It is generally difficult or impossible to reverse, though a receiving service may sometimes assist",
-          "The sender can erase it from the blockchain",
-          "A transaction hash reverses it"
+          "The sender can always edit the destination",
+          "A transaction hash can reverse the transfer",
+          "The transfer is generally difficult or impossible to reverse, although a custodial recipient may sometimes investigate",
+          "The blockchain automatically returns funds after 24 hours"
         ],
-        "correctOption": 1,
-        "explanation": "Confirmed public blockchain transactions are generally difficult or impossible to reverse."
+        "correctOption": 2,
+        "explanation": "Confirmed public blockchain transfers are generally not reversible by the sender. A known exchange or custodian may sometimes investigate, but recovery is not guaranteed."
       },
       {
         "id": "CT-A07-M25-L06-Q03",
-        "prompt": "A recovery agent promises to reverse a transfer if you pay and share your phrase. What should you do?",
+        "prompt": "You suspect your wallet recovery phrase has been exposed. What is the safest general response for remaining assets?",
         "options": [
-          "Pay and share it",
-          "Reject the offer and contact providers through verified support channels",
-          "Send half the phrase",
-          "Install remote access software"
+          "Keep using the same wallet but change its display name",
+          "Share the phrase with official support for confirmation",
+          "Create a new wallet with new recovery material on a trusted clean device and carefully secure remaining assets",
+          "Only revoke one token approval and assume the old key is safe"
         ],
-        "correctOption": 1,
-        "explanation": "Guaranteed recovery offers that demand money or secrets are common follow-on scams."
+        "correctOption": 2,
+        "explanation": "An exposed recovery phrase may give an attacker control of the wallet. A new wallet with new recovery material may be needed; revoking an approval alone does not secure an exposed key."
       },
       {
         "id": "CT-A07-M25-L06-Q04",
-        "prompt": "What should be preserved when reporting a suspicious transfer?",
+        "prompt": "A recovery agent promises to reverse a transfer if you pay an upfront fee and share your phrase. What should you do?",
         "options": [
-          "Transaction hash, network, addresses, amount, timestamp and relevant messages",
-          "Only the wallet's colour theme",
-          "Your recovery phrase",
-          "Your password and OTP"
+          "Pay because recovery is guaranteed",
+          "Share only part of the phrase",
+          "Reject the request, preserve evidence and contact providers through verified support channels",
+          "Install remote-access software so the agent can help"
         ],
-        "correctOption": 0,
-        "explanation": "Public transaction details and communication evidence support investigation; never include wallet secrets."
+        "correctOption": 2,
+        "explanation": "Upfront-fee recovery promises and requests for wallet secrets are common secondary scams. Preserve evidence and use independently verified support routes."
       }
     ]
   }
