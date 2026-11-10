@@ -637,6 +637,756 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
     ]
   }
 ,
+
+  "CT-A06-M19-L01": {
+    "lessonId": "CT-A06-M19-L01",
+    "version": "1.0",
+    "estimatedMinutes": 12,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "An application can access sensitive parts of your phone and the accounts you use on it. Download safety is the process of checking where an app comes from, who publishes it, what it is meant to do and whether the requested access makes sense before installing it."
+      },
+      {
+        "type": "heading",
+        "text": "Start with the source"
+      },
+      {
+        "type": "paragraph",
+        "text": "For most Android users, the official Google Play Store is the usual starting point for installing applications. Apple users normally use the App Store. Some device manufacturers and organisations provide additional trusted stores or managed installation systems. The correct source depends on the device and its management policy, but an unfamiliar link in a chat group is not a substitute for a trusted distribution channel."
+      },
+      {
+        "type": "paragraph",
+        "text": "An app appearing in an official store is a useful signal, not a guarantee that the app is safe or suitable. Review the publisher, app name, update history, permissions, privacy information and independent reputation. Be alert to lookalike names and copied logos. A familiar icon can be copied easily."
+      },
+      {
+        "type": "heading",
+        "text": "Check the app before installation"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask",
+        "items": [
+          "Is this the exact application I intended to install?",
+          "Can I verify the publisher through an independent official website?",
+          "Do the requested permissions fit the app's purpose?",
+          "Does the app have a credible update history and support information?",
+          "Are the reviews detailed and varied, or do they look repetitive and artificial?",
+          "Does the app pressure me to leave the official store or disable security protections?"
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A fake wallet app is shared in a community group",
+        "setting": "A community member shares a link claiming to be a new official wallet update with a bonus for early users.",
+        "situation": "The link opens an unfamiliar download page and offers an APK rather than directing users to a verified store listing.",
+        "evidence": [
+          "The link was shared in a group, not through a verified wallet channel.",
+          "The publisher identity is unclear.",
+          "The offer uses urgency and a reward to encourage installation.",
+          "The download source is not the app store already used by the learner."
+        ],
+        "decision": "Should the learner install the file because several group members recommend it?",
+        "consequence": "A malicious or imitation wallet app could collect sensitive information or trick the user into entering a recovery phrase.",
+        "response": "Do not install from the group link. Open the wallet provider's official website independently and follow its verified download instructions. Never enter a recovery phrase into an app or page whose authenticity has not been established."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid shortcuts that bypass verification"
+      },
+      {
+        "type": "steps",
+        "title": "A safer download process",
+        "items": [
+          "Search for the app from the device's trusted store rather than following an unsolicited download link.",
+          "Confirm the publisher name and cross-check it against the provider's official website.",
+          "Read the permission requests and privacy information before installation.",
+          "Keep the device's built-in security protections enabled.",
+          "Decline installation if the app asks you to disable protections without a clear, independently verified reason.",
+          "After installation, review permissions and update settings."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "The supply chain begins before installation",
+        "body": "Application risk includes the publisher, development process, distribution channel, update mechanism and permissions. A legitimate application can also become risky if its account is compromised or a later update is malicious, so continue reviewing it after installation."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the publisher and source before you install",
+        "body": "A familiar logo, group recommendation or urgent message is not proof that an application is genuine."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M19-L01-Q01",
+        "prompt": "What is the best first step when you want to install a mobile application?",
+        "options": [
+          "Install the first APK found in a group chat",
+          "Use a trusted app store or organisation-approved source",
+          "Disable all security protections",
+          "Choose the app with the brightest icon"
+        ],
+        "correctOption": 1,
+        "explanation": "A trusted distribution source reduces the risk of installing an imitation or modified package."
+      },
+      {
+        "id": "CT-A06-M19-L01-Q02",
+        "prompt": "Does an official app-store listing guarantee an application is safe?",
+        "options": [
+          "Yes, in every case",
+          "No; publisher, permissions and reputation still need review",
+          "Only if it has a logo",
+          "Only if it is free"
+        ],
+        "correctOption": 1,
+        "explanation": "Store review is one signal, not a guarantee. Continue evaluating the publisher and app behaviour."
+      },
+      {
+        "id": "CT-A06-M19-L01-Q03",
+        "prompt": "A wallet download link is shared in a messaging group. What should you do?",
+        "options": [
+          "Install it because others shared it",
+          "Enter your recovery phrase to test it",
+          "Verify the download through the wallet provider's official channel",
+          "Forward it to more groups"
+        ],
+        "correctOption": 2,
+        "explanation": "Use a separate, verified source. Never trust an installation link merely because it is popular in a group."
+      }
+    ]
+  },
+  "CT-A06-M19-L02": {
+    "lessonId": "CT-A06-M19-L02",
+    "version": "1.0",
+    "estimatedMinutes": 11,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Mobile applications reach users through several distribution methods. Understanding those methods helps you distinguish ordinary installation from higher-risk routes that may bypass store checks or organisational controls."
+      },
+      {
+        "type": "heading",
+        "text": "Common application distribution methods"
+      },
+      {
+        "type": "bullet-list",
+        "title": "You may encounter",
+        "items": [
+          "Official app stores operated by the device platform or manufacturer.",
+          "Enterprise or school-managed distribution, where an organisation controls approved applications.",
+          "Direct downloads from a publisher's official website.",
+          "Android package files (APK) installed manually, often called sideloading.",
+          "Pre-installed applications supplied with a device or by a mobile network operator."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "These methods are not equally risky in every situation. An organisation may legitimately distribute an internal app through device management. A developer may provide a test build to a tester. The key questions are whether the source is authentic, whether the process is expected and whether the person installing the app understands the trust relationship."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what an APK is"
+      },
+      {
+        "type": "paragraph",
+        "text": "An Android Package Kit (APK) is an installation package format used by Android. An APK is not automatically malicious. The risk increases when a user installs a package from an unknown or unverified source, because the user may have fewer independent signals about the publisher, package integrity and update path."
+      },
+      {
+        "type": "paragraph",
+        "text": "A file name or app icon does not establish authenticity. Attackers can rename a file, copy branding or create a convincing installation screen. Where an organisation supplies a package, confirm the exact download location and integrity information through its established channel."
+      },
+      {
+        "type": "scenario",
+        "title": "A school staff member receives an attendance app file",
+        "setting": "A staff member at a secondary school receives an APK through a personal WhatsApp message from someone claiming to be an IT contractor.",
+        "situation": "The sender asks the staff member to allow installation from unknown sources and says the app is needed before the next school day.",
+        "evidence": [
+          "The contractor's identity has not been verified through school management.",
+          "The file arrived through a personal messaging account.",
+          "There is no written deployment notice or support contact.",
+          "The installation requires changing a device security setting."
+        ],
+        "decision": "Should the staff member install the package to avoid delaying school work?",
+        "consequence": "The file may be an imitation or unauthorised application with access to student and staff information.",
+        "response": "Confirm the deployment with the school's authorised IT contact using a known channel. Request the approved installation instructions and do not change security settings based on the unsolicited message."
+      },
+      {
+        "type": "heading",
+        "text": "Distribution and updates are connected"
+      },
+      {
+        "type": "paragraph",
+        "text": "An application needs a trustworthy update path as well as a trustworthy first download. If a package is installed manually, determine how future updates will be verified. Do not accept a later update from a new link simply because the first installation was legitimate."
+      },
+      {
+        "type": "steps",
+        "title": "Before using a non-store installation method",
+        "items": [
+          "Confirm that the organisation or publisher genuinely requires this method.",
+          "Verify the source through a known official website or administrator.",
+          "Confirm the app's publisher and package details where available.",
+          "Understand which device setting is being changed and restore safer defaults after the installation if appropriate.",
+          "Ask how updates and security notices will be delivered.",
+          "Avoid installing packages from file-sharing groups, unsolicited messages or unknown websites."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "Distribution controls are part of endpoint governance",
+        "body": "In managed environments, approved application catalogues, mobile-device management and publisher verification help reduce software supply-chain risk. Users should not independently bypass an organisation's approved deployment process."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "The file format does not prove the file is safe",
+        "body": "An APK is simply an Android package. Verify who supplied it, why it is needed and how its integrity and updates will be trusted."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M19-L02-Q01",
+        "prompt": "What is an APK?",
+        "options": [
+          "A live location tracker",
+          "An Android application package format",
+          "A type of SIM card",
+          "A bank transfer confirmation"
+        ],
+        "correctOption": 1,
+        "explanation": "APK is an Android installation package format. It is not inherently safe or malicious."
+      },
+      {
+        "id": "CT-A06-M19-L02-Q02",
+        "prompt": "A school staff member receives an attendance app APK from an unknown WhatsApp contact. What should happen first?",
+        "options": [
+          "Install it immediately",
+          "Disable security settings",
+          "Verify the deployment with the school's authorised IT contact",
+          "Send it to students"
+        ],
+        "correctOption": 2,
+        "explanation": "A known organisational channel should confirm the software and approved installation process."
+      },
+      {
+        "id": "CT-A06-M19-L02-Q03",
+        "prompt": "Why is the update method important after installing an app?",
+        "options": [
+          "Future updates can also be impersonated or modified",
+          "Updates never affect security",
+          "The app icon may change colour",
+          "It removes the need for permissions"
+        ],
+        "correctOption": 0,
+        "explanation": "The application supply chain continues after installation. Verify future updates through a trusted channel."
+      }
+    ]
+  },
+  "CT-A06-M19-L03": {
+    "lessonId": "CT-A06-M19-L03",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Application permissions control what an app can access or do on your device. A permission may be necessary for a feature, but granting access without understanding why can expose personal information and increase the impact of a malicious or compromised app."
+      },
+      {
+        "type": "heading",
+        "text": "Understand common permission categories"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Examples include",
+        "items": [
+          "Camera and microphone: used for photographs, video calls, scanning and audio features.",
+          "Location: used for navigation, local services or location-based features.",
+          "Contacts: used for contact discovery or sharing, but can expose other people's details too.",
+          "Photos, videos and files: used to select, save or manage content.",
+          "SMS and call-related access: can expose messages or phone activity on supported devices.",
+          "Notifications: can reveal message previews, codes and other private information.",
+          "Accessibility: powerful assistive capabilities that can also be abused to observe or interact with device content."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Permission names and controls differ across operating-system versions. Some devices offer one-time access, access only while an app is in use, approximate location or selected-photo access. Prefer the narrowest permission that still supports the feature you need."
+      },
+      {
+        "type": "heading",
+        "text": "Match the permission to the purpose"
+      },
+      {
+        "type": "paragraph",
+        "text": "A mapping application may reasonably need location while navigation is active. A photo editor may need access to the images you choose. A simple torch application generally has no clear reason to read your contacts or SMS messages. Context matters: ask whether the permission is necessary for the feature you are using, whether the app can work with a narrower setting and whether the publisher explains the request."
+      },
+      {
+        "type": "scenario",
+        "title": "A simple calculator asks for contacts and microphone access",
+        "setting": "A user installs a calculator app and sees permission prompts for contacts, microphone and location.",
+        "situation": "The app's main function is basic arithmetic, and the publisher gives no clear explanation for these permissions.",
+        "evidence": [
+          "The requested permissions do not appear necessary for calculations.",
+          "The publisher's identity and privacy information are unclear.",
+          "The app refuses to continue unless broad access is granted."
+        ],
+        "decision": "Should the user grant every permission just to use the calculator?",
+        "consequence": "The app could collect information unrelated to its stated purpose, and unnecessary access increases exposure if the app is malicious or compromised.",
+        "response": "Deny the unrelated permissions and choose a reputable alternative if the app cannot work without them. Review and revoke unnecessary access for applications already installed."
+      },
+      {
+        "type": "heading",
+        "text": "Review permissions regularly"
+      },
+      {
+        "type": "steps",
+        "title": "Permission review routine",
+        "items": [
+          "Open your device's privacy or permission manager.",
+          "Review access to camera, microphone, location, contacts, files, SMS and accessibility.",
+          "Change access to Ask every time, Only while using or selected items where supported.",
+          "Remove permissions an app no longer needs.",
+          "Uninstall apps you do not recognise or no longer use after checking whether they are required by your device or organisation.",
+          "Repeat the review after major updates or when an app changes its purpose."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Accessibility access is especially powerful",
+        "body": "Accessibility services can interact with on-screen content and controls. Only grant this access to a service you understand and trust, such as a legitimate accessibility tool you deliberately installed."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Apply least privilege to mobile applications",
+        "body": "The principle of least privilege means granting only the access required for a defined task. This reduces the data available to an application and limits the damage if it behaves unexpectedly."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Permission requests should make sense",
+        "body": "If an app asks for access unrelated to its purpose, pause, deny the request and verify the app before continuing."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M19-L03-Q01",
+        "prompt": "What does the principle of least privilege mean for app permissions?",
+        "options": [
+          "Grant every permission to avoid errors",
+          "Grant only the access needed for the app's legitimate function",
+          "Disable all permissions on every device",
+          "Give apps access to contacts by default"
+        ],
+        "correctOption": 1,
+        "explanation": "Least privilege limits application access to what is necessary for its intended function."
+      },
+      {
+        "id": "CT-A06-M19-L03-Q02",
+        "prompt": "A basic calculator requests contacts and microphone access without explanation. What should you do?",
+        "options": [
+          "Grant everything",
+          "Deny unrelated permissions and verify or replace the app",
+          "Share your contacts first",
+          "Turn off the screen lock"
+        ],
+        "correctOption": 1,
+        "explanation": "Those permissions do not appear necessary for basic calculations. Avoid granting unexplained access."
+      },
+      {
+        "id": "CT-A06-M19-L03-Q03",
+        "prompt": "Why should you review permissions after installing an app?",
+        "options": [
+          "Permissions can expose sensitive data and device capabilities",
+          "It increases storage space automatically",
+          "It confirms the app publisher is genuine",
+          "It prevents all software updates"
+        ],
+        "correctOption": 0,
+        "explanation": "Permissions define what an application can access. Reviewing them helps reduce unnecessary exposure."
+      }
+    ]
+  },
+  "CT-A06-M19-L04": {
+    "lessonId": "CT-A06-M19-L04",
+    "version": "1.0",
+    "estimatedMinutes": 13,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Fake and malicious applications often imitate trusted services. They may copy names, icons, colours, screenshots or support language to persuade users to install them or enter sensitive information."
+      },
+      {
+        "type": "heading",
+        "text": "How imitation applications deceive users"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common techniques include",
+        "items": [
+          "Lookalike names that differ by one character or word.",
+          "Copied logos and screenshots from genuine applications.",
+          "Fake customer-support or bank applications promoted through messages.",
+          "Counterfeit wallet applications that ask for recovery phrases or private information.",
+          "Apps that request excessive permissions or redirect users to unrelated websites.",
+          "Fake update prompts that encourage users to install a separate package."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "An application may also be genuine but unsafe for a particular purpose, poorly maintained or published by an organisation you cannot verify. The objective is not to assume every unfamiliar app is malicious; it is to establish enough evidence before trusting it with sensitive access."
+      },
+      {
+        "type": "heading",
+        "text": "Verify the publisher independently"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not rely only on the app's own About page, logo or contact details. Visit the service provider's official website by typing a known address or using a trusted bookmark. Check whether the provider links to the same store listing. Compare the publisher identity, application name and support information. Be cautious if the app asks you to move a conversation to an unrelated messaging account."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake bank app appears in a search result",
+        "setting": "A customer searches for a mobile banking application and sees two listings with similar names and logos.",
+        "situation": "One listing has a slightly different publisher name and asks the customer to enter card details before showing any account information.",
+        "evidence": [
+          "The publisher name differs from the bank's verified identity.",
+          "The listing does not appear on the bank's official website.",
+          "The app requests sensitive information unusually early.",
+          "The support link leads to a personal messaging account."
+        ],
+        "decision": "Which listing should the customer install?",
+        "consequence": "Installing an imitation app may expose credentials, card information or one-time codes to an attacker.",
+        "response": "Do not install the suspicious listing. Open the bank's official website independently and follow its app-store link. If the customer has already entered information, contact the bank through a trusted channel and secure the affected account."
+      },
+      {
+        "type": "heading",
+        "text": "Warning signs to recognise"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Pause when you notice",
+        "items": [
+          "A publisher name that does not match the service provider.",
+          "Requests for passwords, card PINs or one-time codes outside the expected secure sign-in flow.",
+          "A wallet app requesting a recovery phrase for routine support or verification.",
+          "Promises of guaranteed rewards, urgent account restoration or exclusive access.",
+          "Poorly explained permissions or unusual redirections.",
+          "Support contacts that cannot be verified independently."
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "What to do when an app looks suspicious",
+        "items": [
+          "Do not install it or enter sensitive information.",
+          "Compare the listing with the provider's official website and trusted store page.",
+          "Report the listing through the store's reporting process when appropriate.",
+          "If already installed, stop using it and review the permissions and account exposure.",
+          "Secure affected accounts from a trusted device if credentials or recovery details were entered.",
+          "Preserve relevant messages and screenshots if fraud occurred."
+        ]
+      },
+      {
+        "type": "professional-insight",
+        "title": "Brand imitation is a trust attack",
+        "body": "The attacker is borrowing the reputation of a known organisation. Verification must therefore focus on the publisher and distribution source, not only the visual appearance of the app."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "A familiar logo is not proof of a genuine application",
+        "body": "Verify the exact publisher and store listing through the provider's official channel before trusting the app."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M19-L04-Q01",
+        "prompt": "What is the strongest way to verify a bank app listing?",
+        "options": [
+          "Trust the logo",
+          "Install whichever listing appears first",
+          "Open the bank's official website independently and follow its app-store link",
+          "Ask an unknown commenter"
+        ],
+        "correctOption": 2,
+        "explanation": "The provider's independently reached official website can direct you to its legitimate application listing."
+      },
+      {
+        "id": "CT-A06-M19-L04-Q02",
+        "prompt": "Why are fake apps effective?",
+        "options": [
+          "They always have more features",
+          "They imitate the appearance and identity of trusted services",
+          "They cannot access personal data",
+          "They are always distributed by phone manufacturers"
+        ],
+        "correctOption": 1,
+        "explanation": "Imitation apps borrow familiar branding to make users lower their guard."
+      },
+      {
+        "id": "CT-A06-M19-L04-Q03",
+        "prompt": "A wallet app asks for your recovery phrase for routine support. What should you do?",
+        "options": [
+          "Enter it to verify ownership",
+          "Send it to the support agent",
+          "Stop and verify the app; never disclose the recovery phrase",
+          "Post it in the app review"
+        ],
+        "correctOption": 2,
+        "explanation": "A recovery phrase controls wallet recovery and must remain secret. Do not disclose it to support contacts or unfamiliar apps."
+      }
+    ]
+  },
+  "CT-A06-M19-L05": {
+    "lessonId": "CT-A06-M19-L05",
+    "version": "1.0",
+    "estimatedMinutes": 12,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Sideloading means installing an application from outside the device's usual official app store. It can be legitimate in controlled development or enterprise environments, but it removes some of the familiar checks users rely on and makes source verification especially important."
+      },
+      {
+        "type": "heading",
+        "text": "Why people sideload applications"
+      },
+      {
+        "type": "paragraph",
+        "text": "A developer may test an app before public release. A business may distribute an internal tool to approved devices. A manufacturer or service provider may offer a package through an official channel. These are possible legitimate reasons, but the user should still be able to verify who supplied the file, why the method is required and how updates will be handled."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the risks"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Untrusted sideloaded packages may",
+        "items": [
+          "Imitate a legitimate application and collect login details.",
+          "Request sensitive permissions unrelated to their purpose.",
+          "Contain hidden code or download additional components.",
+          "Receive updates from an attacker-controlled source.",
+          "Bypass organisational approval and device-management controls."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A warning that installation is from an unknown source is an important signal. Do not dismiss it simply because the person sharing the file says it is safe. A friend or colleague may have forwarded a file without verifying it."
+      },
+      {
+        "type": "scenario",
+        "title": "A modified streaming app is offered for free",
+        "setting": "A user sees a social media post advertising a premium streaming application unlocked for free.",
+        "situation": "The post provides an APK download and instructs users to disable built-in security checks if installation is blocked.",
+        "evidence": [
+          "The app is modified and not supplied by the service provider.",
+          "The download source is an unknown social media account.",
+          "The instructions ask users to weaken device protections.",
+          "The offer relies on a free premium benefit."
+        ],
+        "decision": "Should the user disable protections and install the modified package?",
+        "consequence": "The package may contain malware, collect credentials or compromise the device. The offer does not establish the file's integrity.",
+        "response": "Do not disable protections or install the file. Use the service's official application or website and report the suspicious promotion if appropriate."
+      },
+      {
+        "type": "heading",
+        "text": "When sideloading is genuinely required"
+      },
+      {
+        "type": "steps",
+        "title": "Verify before proceeding",
+        "items": [
+          "Confirm the need with the organisation or publisher using a known contact method.",
+          "Obtain the file from the publisher's official domain or approved device-management system.",
+          "Check any published digital signature or checksum using trusted instructions when available.",
+          "Confirm the package name, publisher and version with the responsible administrator.",
+          "Understand the permissions and how the application will receive future updates.",
+          "Re-enable any temporarily changed protection settings after the approved process."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not disable security controls to satisfy an unknown download page",
+        "body": "A request to turn off Play Protect or other built-in safeguards is a serious warning sign unless an authorised technical process has been independently confirmed."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Sideloading changes the trust model",
+        "body": "When an app bypasses the usual store route, the user or administrator takes on more responsibility for verifying origin, integrity, publisher identity and update distribution. This should be a deliberate controlled decision, not a casual shortcut."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Use sideloading only when the source and purpose are verified",
+        "body": "If you cannot confirm who supplied the package and why it is required, do not install it."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M19-L05-Q01",
+        "prompt": "What does sideloading generally mean on Android?",
+        "options": [
+          "Installing an app from outside the usual official app store",
+          "Updating a SIM card",
+          "Backing up photographs",
+          "Changing a screen lock"
+        ],
+        "correctOption": 0,
+        "explanation": "Sideloading is manual installation outside the usual app-store distribution route."
+      },
+      {
+        "id": "CT-A06-M19-L05-Q02",
+        "prompt": "A free modified app asks you to disable security checks before installation. What is the safest response?",
+        "options": [
+          "Disable checks and install",
+          "Do not install; use the official app source",
+          "Share the file with colleagues",
+          "Enter your email password"
+        ],
+        "correctOption": 1,
+        "explanation": "An unknown modified package and a request to weaken protections are strong warning signs."
+      },
+      {
+        "id": "CT-A06-M19-L05-Q03",
+        "prompt": "If an organisation legitimately requires sideloading, what should you verify?",
+        "options": [
+          "Only the app icon",
+          "The source, publisher, package integrity and update process",
+          "The number of social media likes",
+          "Whether the file name is short"
+        ],
+        "correctOption": 1,
+        "explanation": "A controlled installation requires verification of origin, integrity, publisher and future updates."
+      }
+    ]
+  },
+  "CT-A06-M19-L06": {
+    "lessonId": "CT-A06-M19-L06",
+    "version": "1.0",
+    "estimatedMinutes": 12,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Removing a suspicious application is one part of responding to a possible device-security problem. The process should be deliberate: stop the app's access, understand what information may have been exposed and secure connected accounts where necessary."
+      },
+      {
+        "type": "heading",
+        "text": "Do not rush into random cleanup tools"
+      },
+      {
+        "type": "paragraph",
+        "text": "If an application appears suspicious, avoid installing another cleaner or recovery app advertised by a pop-up. A second untrusted app can increase exposure. Use the device's built-in application settings and reputable security tools. If the device is managed by an employer or school, contact the authorised administrator before removing required software."
+      },
+      {
+        "type": "heading",
+        "text": "A careful removal process"
+      },
+      {
+        "type": "steps",
+        "title": "Review and remove an app safely",
+        "items": [
+          "If you suspect active misuse, stop interacting with the app and avoid entering sensitive information into it.",
+          "Review the app's permissions and note any unusual access that may be relevant.",
+          "Use the device settings to revoke permissions and uninstall the application where appropriate.",
+          "If the app has device-administrator or accessibility privileges, follow the operating system's process to revoke those privileges before uninstalling.",
+          "Run a security check using built-in or trusted security software.",
+          "Restart the device if the manufacturer's guidance recommends it, then review installed apps and settings again."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Menu names differ across Android versions and manufacturers. If the app cannot be removed, the device is managed, or you see signs of deeper compromise, use the manufacturer's support process or qualified technical assistance rather than following instructions from the suspicious app itself."
+      },
+      {
+        "type": "scenario",
+        "title": "An unfamiliar app cannot be uninstalled normally",
+        "setting": "A user notices an unfamiliar application and discovers it has been granted accessibility access and device-administrator privileges.",
+        "situation": "The app displays a message claiming that removal will damage the phone and directs the user to contact a number inside the app.",
+        "evidence": [
+          "The app has powerful privileges.",
+          "The warning comes from the app being investigated.",
+          "The support number is not independently verified.",
+          "The app resists normal removal."
+        ],
+        "decision": "Should the user call the number displayed by the app?",
+        "consequence": "The contact may be controlled by the same operator and could lead to further manipulation or remote access.",
+        "response": "Do not trust the in-app contact. Use a separate trusted device to find official manufacturer support or qualified assistance. Follow the operating system's documented process to revoke privileges and remove the app."
+      },
+      {
+        "type": "heading",
+        "text": "Protect accounts that may have been exposed"
+      },
+      {
+        "type": "paragraph",
+        "text": "Uninstalling an application does not reverse information already collected or automatically revoke sessions stolen from an account. If you entered a password, payment detail or recovery credential into a suspicious app, use a separate trusted device to secure the affected account. Change exposed passwords, revoke unfamiliar sessions, review recovery methods and contact the relevant financial or service provider if necessary."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not wipe a device before considering evidence",
+        "body": "If money was stolen, a person was threatened or a workplace system was affected, preserve relevant messages, dates and screenshots. A reset can remove evidence. Get appropriate assistance before taking irreversible action."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Containment and recovery are separate tasks",
+        "body": "Removing a suspicious app addresses one possible entry point. Account recovery, session revocation, password changes, fraud reporting and evidence preservation may still be necessary."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Remove the app and secure what it could access",
+        "body": "A clean uninstall is not the same as a complete recovery. Review permissions, accounts, sessions and evidence after removal."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A06-M19-L06-Q01",
+        "prompt": "An unfamiliar app has accessibility and device-administrator privileges. What should you do?",
+        "options": [
+          "Follow the app's own support number",
+          "Use the operating system's documented process or trusted technical support",
+          "Grant more permissions",
+          "Ignore the issue"
+        ],
+        "correctOption": 1,
+        "explanation": "Powerful privileges may need to be revoked through system settings. Use trusted guidance, not the suspicious app's contact details."
+      },
+      {
+        "id": "CT-A06-M19-L06-Q02",
+        "prompt": "If you entered your email password into a suspicious app, what else is needed after uninstalling it?",
+        "options": [
+          "Nothing; uninstalling reverses all exposure",
+          "Secure the account from a trusted device and review sessions",
+          "Delete all contacts",
+          "Change the wallpaper"
+        ],
+        "correctOption": 1,
+        "explanation": "Credentials or sessions may already be exposed. Secure the online account independently."
+      },
+      {
+        "id": "CT-A06-M19-L06-Q03",
+        "prompt": "Why might you delay a factory reset after a serious incident?",
+        "options": [
+          "A reset can remove evidence needed for investigation",
+          "A reset always damages the battery",
+          "It prevents the phone from charging",
+          "It makes the IMEI change"
+        ],
+        "correctOption": 0,
+        "explanation": "A reset can erase useful evidence. Consider preservation and seek appropriate assistance before irreversible actions."
+      }
+    ]
+  }
+,
 };
 
 export function getAcademyLessonContent(lessonId: string) {
