@@ -176,4 +176,66 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
       }
     ]
   }
+  ,
+  "CT-A01-M02-L02": {
+    lessonId: "CT-A01-M02-L02",
+    version: "1.0",
+    estimatedMinutes: 16,
+    contentStatus: "draft",
+    blocks: [
+      { type: "lead", text: "Scammers use urgency because rushed people have less time to question a request, compare details or contact the real organisation. They may invent a countdown, claim that an account is about to close, or insist that a payment must be made before an opportunity disappears. Recognising these tactics helps you separate a genuine deadline from pressure designed to defeat verification." },
+      { type: "heading", text: "The purpose of an artificial deadline" },
+      { type: "paragraph", text: "An artificial deadline is created or exaggerated to force a decision. It is often paired with a threatened loss: account access, a parcel, a grant, a job or a family member's safety. The deadline shifts attention away from evidence and towards avoiding the threatened consequence. Instead of asking who is making the claim and how it can be verified, the target starts asking how to stop the loss immediately." },
+      { type: "bullet-list", title: "Common urgency patterns", items: [
+        "Countdown pressure: a link or offer supposedly expires in minutes.",
+        "Account pressure: a caller claims an account will be frozen unless a code or credential is supplied.",
+        "Payment pressure: a supplier or supposed official demands an immediate transfer to a new account.",
+        "Opportunity pressure: a job, grant, investment or giveaway supposedly has only one place left.",
+        "Delivery pressure: a message threatens to return a parcel unless a fee is paid immediately.",
+        "Emergency pressure: a sender demands money before the recipient can confirm a family member's situation."
+      ]},
+      { type: "heading", text: "How urgency narrows judgement" },
+      { type: "paragraph", text: "A rushed person may click the first link, trust a caller because the caller knows a name, approve an unexpected login prompt or skip a normal payment approval. Repeated calls and messages can make a false claim feel more credible. A countdown is not proof, and repetition does not turn an unverified claim into evidence." },
+      { type: "steps", title: "Break the urgency cycle", items: [
+        "Notice the pressure language: identify the deadline, threatened loss or promised reward.",
+        "Separate the claim from the instruction: an account issue may exist, but that does not prove the sender is authorised.",
+        "Stop the high-risk action: do not send money, share codes, reveal credentials or install remote-access software while the claim is unverified.",
+        "Check through a route you already trust: open the official app, use a saved number or visit the organisation's known website yourself.",
+        "Ask for the normal process: a genuine organisation should explain how to resolve the issue without bypassing security controls.",
+        "Record and report suspicious contact, including the message, sender details and time."
+      ]},
+      { type: "scenario", title: "The grant application countdown", setting: "A recent graduate in Cross River State sees a WhatsApp message shared in a community group claiming to represent a youth empowerment grant.", situation: "The message says applications close in twenty minutes and only the first thirty applicants will receive ₦250,000. A link requests the applicant's NIN, bank details and a ₦3,500 activation fee. A group administrator urges everyone to apply immediately.", evidence: [
+        "The short countdown discourages independent checking.",
+        "The message does not establish that the named organisation operates the grant.",
+        "The form requests sensitive identity and banking information.",
+        "The activation fee is demanded through a link in the same unverified message.",
+        "The applicant has not confirmed the programme through an independently located official channel."
+      ], decision: "Should the applicant submit personal information and pay before the countdown ends?", consequence: "The applicant may expose identity and financial information and lose the fee. The countdown is designed to make speed seem more important than verification.", response: "Do not submit the form or pay. Locate the organisation's official website or verified public channel independently. Confirm the programme, eligibility, dates and fees from an authoritative source. If it cannot be confirmed, do not proceed and report the message." },
+      { type: "callout", tone: "warning", title: "A countdown does not authenticate a portal", body: "A website can display a timer, logo and official-sounding language without being authorised. Never use a forwarded deadline as the only reason to submit NIN details, bank information, passwords or payment." },
+      { type: "heading", text: "When deadlines are legitimate" },
+      { type: "paragraph", text: "Real services do have deadlines: a bank may publish a dispute window, a school may close registration, or a delivery company may set a collection period. The safe response is not to ignore every deadline. Confirm it independently and use the normal official process. If time is short, contact the organisation promptly through a known channel rather than relying on the link or number in an alarming message." },
+      { type: "scenario", title: "A supplier changes payment details at the last minute", setting: "A small business in Ugep is preparing to pay an established supplier's invoice.", situation: "A WhatsApp account displaying the supplier's business name says the supplier's bank account is under review and the invoice must be paid to a different account within thirty minutes. The message warns that the supplier will not accept calls because staff are busy.", evidence: [
+        "The payment destination differs from details previously verified by the business.",
+        "The request introduces a new deadline and threatens cancellation.",
+        "The sender discourages an independent call to the supplier.",
+        "No authorised supplier contact has confirmed the new account through an established route."
+      ], decision: "Should the business transfer the invoice amount to avoid losing the order?", consequence: "A transfer to an impostor-controlled account may be difficult to recover. Changed bank details combined with urgency and discouraged verification are serious payment-fraud indicators.", response: "Hold the payment. Contact the supplier using a number already held in business records, not the number in the message. Confirm the change with an authorised contact and follow payment approvals. Record and report the request if it is fraudulent." },
+      { type: "professional-insight", title: "Urgency is a control-bypass technique", body: "Attackers use time pressure to bypass segregation of duties, beneficiary verification, change-control procedures and escalation paths. Treat last-minute payment changes as high risk regardless of the sender's display name. A secure process allows urgent requests to be escalated, but it does not remove independent verification or required approvals." },
+      { type: "practical-action", title: "Create a deadline verification habit", items: [
+        "For grants, jobs and public programmes, locate the official organisation and confirm dates independently.",
+        "For banking alerts, open the bank's app yourself or use a trusted number already saved.",
+        "For supplier payments, verify changed account details using a previously established contact.",
+        "For family emergencies, contact the person or another trusted relative through a known route.",
+        "If you cannot verify before the claimed deadline, allow the unverified request to expire rather than taking an unsafe action."
+      ]},
+      { type: "callout", tone: "takeaway", title: "Do not let the clock make the decision", body: "A real deadline can be checked. An invented deadline is designed to stop you checking. Verify the claim, sender and destination before acting. Stop. Verify. Stay Safe." }
+    ],
+    knowledgeCheck: [
+      { id: "CT-A01-M02-L02-Q01", prompt: "What is the main purpose of an artificial deadline in a scam?", options: ["To make the organisation's process more transparent", "To reduce the target's time for independent verification", "To guarantee that a payment can be reversed", "To provide official proof of identity"], correctOption: 1, explanation: "Artificial deadlines create pressure so the target acts before checking the sender, claim, link or payment destination." },
+      { id: "CT-A01-M02-L02-Q02", prompt: "A grant message says you must pay an activation fee within twenty minutes and submit your NIN. What is the safest response?", options: ["Pay quickly because the countdown is nearly finished", "Submit the NIN but delay the payment", "Verify the programme through an independently located official channel before sharing information or money", "Ask the WhatsApp group administrator to guarantee the grant"], correctOption: 2, explanation: "A forwarded message and countdown do not prove that a programme is genuine. Verify it independently before disclosing sensitive information or paying." },
+      { id: "CT-A01-M02-L02-Q03", prompt: "An established supplier sends new bank details and says payment must be made in thirty minutes. What should the business do?", options: ["Pay the new account because the supplier name is familiar", "Verify the change using a previously established supplier contact and follow payment approvals", "Reply asking the sender to promise the account is correct", "Split the payment between the old and new accounts"], correctOption: 1, explanation: "A change of payment destination must be independently verified. Urgency and familiar branding do not authenticate the request." },
+      { id: "CT-A01-M02-L02-Q04", prompt: "What should you do when a deadline may be genuine but the message carrying it is unverified?", options: ["Ignore the deadline and every related service", "Follow the message link so you do not miss out", "Send the requested details first and verify later", "Check the deadline and process through an official channel you locate independently"], correctOption: 3, explanation: "Real deadlines should be handled promptly through trusted official routes, not by obeying an unverified message." }
+    ]
+  }
+
 };
