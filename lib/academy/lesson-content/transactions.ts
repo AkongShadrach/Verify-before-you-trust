@@ -818,142 +818,311 @@ export const TRANSACTION_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M25-L05": {
     "lessonId": "CT-A07-M25-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "A transaction hash, also called a transaction ID or TxID on some networks, is an identifier used to locate a transaction. It can help a recipient or support team inspect a transfer, but it does not by itself prove that the payment succeeded, reached the intended recipient or was credited by a service."
+        "text": "A transaction hash, also called a transaction ID or TxID on some networks, is an identifier used to locate a specific blockchain transaction. It helps a recipient, wallet provider or investigator inspect what the network recorded. However, the existence of a hash does not by itself prove that a payment succeeded, reached the intended recipient or was credited by an exchange or other service."
       },
       {
         "type": "heading",
-        "text": "Understand what a transaction hash tells you"
+        "text": "Understand what a transaction hash is"
       },
       {
         "type": "paragraph",
-        "text": "A transaction hash is commonly calculated from transaction data using a cryptographic hash function, although exact formats and transaction models vary by chain. It is useful for locating a transaction on the relevant network. The hash is not a password or a recovery phrase, but sharing it publicly can reveal transaction activity associated with addresses."
+        "text": "A transaction hash is commonly calculated from transaction data using a cryptographic hash function. Its exact format and the transaction data it identifies depend on the blockchain. On Bitcoin, a transaction ID is commonly displayed as a 64-character hexadecimal value. On Ethereum, a transaction hash is commonly shown as 0x followed by 64 hexadecimal characters. Other networks may use different formats, so do not assume that every hash looks the same."
+      },
+      {
+        "type": "paragraph",
+        "text": "A transaction hash works like a reference number for locating a transaction record. It is not a wallet address, password, private key or recovery phrase. A hash can help you find public transaction information, but it does not independently identify the real-world person controlling an address or establish that the intended recipient has received usable funds."
       },
       {
         "type": "bullet-list",
-        "title": "A hash can help you",
+        "title": "What a transaction hash can help you inspect",
         "items": [
-          "Find the transaction record on a compatible explorer.",
-          "Inspect status and block inclusion information.",
-          "Review sender and recipient addresses.",
-          "Check asset transfers, amounts and fees where the network exposes them.",
-          "Provide a precise reference to a wallet provider or exchange when reporting a transaction issue."
+          "The transaction record on the relevant blockchain network.",
+          "The transaction's status and block inclusion information.",
+          "The sender and recipient addresses recorded by the network.",
+          "The asset, token transfers and amount recorded, where the explorer exposes them.",
+          "Network fees, timestamps and confirmation or finality information.",
+          "A precise reference to provide to a wallet provider or exchange when reporting a transaction issue."
         ]
       },
       {
         "type": "heading",
-        "text": "A hash is not a payment receipt by itself"
+        "text": "Know where to find a transaction hash"
       },
       {
         "type": "paragraph",
-        "text": "A valid-looking hash may refer to a failed transaction, a pending transaction or a transfer on a different network. A sender can also give you a hash belonging to another payment. Verify that the transaction matches the expected sender, recipient, asset, amount, network and purpose."
-      },
-      {
-        "type": "scenario",
-        "title": "A seller receives an unrelated hash",
-        "setting": "A merchant in Calabar is waiting for a customer's payment.",
-        "situation": "The customer sends a transaction hash and insists that the transfer is complete. The hash opens an explorer record for a smaller amount sent to a different address several days earlier.",
-        "evidence": [
-          "The hash resolves to a real transaction, but not the expected payment.",
-          "The recipient address differs from the merchant's address.",
-          "The amount is lower than the agreed price.",
-          "The transaction timestamp does not match the current purchase."
-        ],
-        "decision": "Should the merchant accept the hash as proof because it opens in an explorer?",
-        "consequence": "The merchant may release goods without receiving the payment.",
-        "response": "Do not accept it. Explain which details do not match and verify the correct payment independently. Keep the order pending until the expected asset reaches the correct destination."
-      },
-      {
-        "type": "heading",
-        "text": "Share transaction references carefully"
-      },
-      {
-        "type": "paragraph",
-        "text": "A public transaction hash is generally not sufficient to spend assets, unlike a private key or recovery phrase. However, transaction data may expose balances, counterparties and financial activity. Share a hash only with the recipient, provider or support team that needs it, and avoid posting more wallet information than necessary."
+        "text": "Most wallets display transaction hashes in the details view for a sent or received transaction. Depending on the wallet, the field may be labelled Transaction ID, Transaction Hash, TxID or TX Hash. The location and labels vary by application. Open the transaction itself rather than copying an address from the wallet's receive screen."
       },
       {
         "type": "steps",
-        "title": "Validate a transaction hash",
+        "title": "Find the hash in a wallet",
         "items": [
-          "Obtain the hash from the wallet or the transaction source, not only from a copied message.",
-          "Identify the network on which the transaction was submitted.",
-          "Open a trusted explorer for that network and search the exact hash.",
-          "Compare the transaction timestamp and status with the claimed payment.",
-          "Verify sender, recipient, asset, amount and fee details.",
-          "Check whether the receiving service requires further confirmations or a separate deposit reference.",
-          "Share the hash through the provider's genuine support process if investigation is needed."
+          "Open the wallet or platform used for the transaction.",
+          "Go to the transaction history and select the specific transfer.",
+          "Open its details page and locate the transaction ID or hash.",
+          "Copy the complete value using the wallet's copy function; avoid manually retyping it.",
+          "Note the network and asset shown for that transaction.",
+          "If the transaction came from an exchange, use its official transaction details or withdrawal history."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Do not confuse an address with a transaction hash",
+        "body": "A wallet address identifies a destination or account on a network. A transaction hash identifies a particular transaction record. You need the correct transaction hash and the correct network to investigate a transfer."
+      },
+      {
+        "type": "heading",
+        "text": "Search for a transaction on the correct explorer"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blockchain explorer is a service that lets users inspect publicly available blockchain information. Examples include Mempool.space for Bitcoin, Etherscan for Ethereum, BscScan for BNB Smart Chain and PolygonScan for Polygon. Use an explorer that supports the exact network involved. A hash searched on the wrong network may return no result even when the transaction exists elsewhere."
+      },
+      {
+        "type": "steps",
+        "title": "Investigate a hash safely",
+        "items": [
+          "Identify the exact blockchain network from the sending wallet or platform's transaction details.",
+          "Open a recognised explorer independently by entering its known website address or using a trusted bookmark.",
+          "Paste the complete transaction hash into the explorer's search field.",
+          "Confirm that the returned record belongs to the expected network and that the displayed hash matches the one you searched.",
+          "Inspect the status, sender, recipient, asset, amount, fee, timestamp and block information available for that transaction.",
+          "Compare every relevant detail with the original payment instruction and the receiving wallet or service's requirements.",
+          "If the record is missing or unclear, check the network and copied hash before drawing a conclusion; preserve the details and contact the provider through its official support channel if needed."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand transaction status and confirmations"
+      },
+      {
+        "type": "paragraph",
+        "text": "A transaction may be pending, included in a block, confirmed, finalised, failed, dropped or replaced. Explorers and networks do not always use these labels in exactly the same way. Read the status together with the underlying transaction and network information instead of treating one label as a universal guarantee."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common transaction states",
+        "items": [
+          "Pending: the transaction has been submitted or observed but has not yet reached the relevant inclusion or completion stage.",
+          "Included or confirmed: the network has recorded the transaction in a block or equivalent structure. The number and meaning of confirmations depend on the network.",
+          "Finalised: the network's consensus rules indicate that the transaction has reached its finality condition.",
+          "Failed or reverted: the transaction was processed but the requested state change did not succeed; a network fee may still have been charged.",
+          "Dropped: a transaction may no longer be present in a node's pending transaction pool or may have stopped propagating.",
+          "Replaced: on some networks, a pending transaction can be superseded by another transaction, so the earlier hash may not represent the final transfer."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "On many proof-of-work chains, a transaction receives its first confirmation when included in a block and gains further confirmations as additional blocks are added after it. More confirmations generally increase confidence that the transaction will remain in the accepted chain. Other networks use different consensus and finality mechanisms, so confirmation counts cannot be compared directly across all blockchains."
+      },
+      {
+        "type": "paragraph",
+        "text": "Confirmations and finality are related but not identical. Confirmations describe inclusion and subsequent network progress. Finality describes the point at which a transaction is considered irreversible or extremely unlikely to be reversed under the network's consensus rules. Exchanges and payment services may also set their own confirmation thresholds before crediting a deposit."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "There is no universal safe confirmation count",
+        "body": "The required confirmation or finality level depends on the blockchain, asset, transaction risk and receiving service. Do not assume that one confirmation is enough for every payment."
+      },
+      {
+        "type": "heading",
+        "text": "Understand what a hash proves—and what it does not"
+      },
+      {
+        "type": "bullet-list",
+        "title": "A transaction hash can help establish",
+        "items": [
+          "Which transaction record is being discussed.",
+          "The transaction details recorded on the selected network.",
+          "The recorded sender and recipient addresses, where exposed.",
+          "The asset and amount recorded by the transaction or its token events.",
+          "The block inclusion and confirmation information available at the time of checking."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "A transaction hash does not prove by itself",
+        "items": [
+          "The real-world identity of the person who initiated the transaction.",
+          "That the destination address belongs to the person named by the sender.",
+          "That the transaction matches the payment you were expecting.",
+          "That an exchange or merchant has credited the deposit.",
+          "That the transaction has reached the receiving service's required finality level.",
+          "That a screenshot or message supplied with the hash is genuine."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A genuine hash can still be used to support a false payment claim. It may refer to a different recipient, a smaller amount, another asset, an earlier transaction or a different network. Verify the full transaction context against the original payment instructions."
+      },
+      {
+        "type": "scenario",
+        "title": "A seller receives an unrelated transaction hash",
+        "setting": "A small electronics merchant in Calabar is waiting for a customer's cryptocurrency payment for a smartphone.",
+        "situation": "The customer sends a transaction hash and insists that the transfer is complete. The merchant searches it on an explorer and finds a genuine transaction, but it was sent several days earlier, involved a smaller amount and went to a different recipient address.",
+        "evidence": [
+          "The hash opens a real transaction record, but it does not match the current sale.",
+          "The recipient address is not the merchant's receiving address.",
+          "The recorded amount is lower than the agreed price.",
+          "The transaction timestamp predates the purchase.",
+          "The customer is pressuring the merchant to release the phone immediately."
+        ],
+        "decision": "Should the merchant accept the hash as proof simply because it opens on a blockchain explorer?",
+        "consequence": "If the merchant accepts unrelated evidence, the phone may be released without the expected payment ever reaching the merchant.",
+        "response": "Do not accept the hash as proof of this sale. Explain that the transaction details do not match, independently verify the correct payment and keep the order pending until the expected asset reaches the correct destination and satisfies the agreed confirmation requirements."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise suspicious hash and explorer evidence"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Warning signs to investigate",
+        "items": [
+          "The hash does not return a record on the stated network; first recheck the network and copied value.",
+          "The hash resolves to a different recipient, amount, asset or transaction date.",
+          "A sender supplies only a screenshot and refuses to provide a verifiable transaction reference.",
+          "A transaction is pending or failed but is being presented as completed.",
+          "A stranger sends an unfamiliar explorer link that imitates a trusted service.",
+          "A website asks for a recovery phrase, private key or unexplained wallet signature to display or release a transaction.",
+          "A supposed support agent promises to reverse a completed transfer in exchange for an upfront fee."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A missing result is not automatically proof of fraud: the hash may have been copied incorrectly, the explorer may not support the network, or indexing may be delayed. Verify the network and source independently. Never enter wallet secrets or connect a wallet merely to search for a transaction."
+      },
+      {
+        "type": "heading",
+        "text": "Understand replacement and blockchain reorganisations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some networks allow a pending transaction to be replaced. For example, certain Ethereum transactions can be replaced using the same account nonce and a higher fee. If this happens, an earlier hash may no longer represent the transaction that ultimately succeeds. Do not assume that an old pending hash is the final payment."
+      },
+      {
+        "type": "paragraph",
+        "text": "A dropped transaction may disappear from a node's pending pool without being included in a block. A blockchain reorganisation can also change which blocks are part of the accepted chain. Depending on the network and circumstances, a transaction that appeared included may lose its earlier confirmation position or return to a pending state. For important or high-value payments, record when you checked and recheck a transaction whose status is still changing."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Hashes provide traceability, not identity assurance",
+        "body": "An analyst uses a transaction hash to locate a precise network record, then verifies chain context, execution outcome, relevant token events, destination and finality. Public blockchain data supports traceability, but address attribution and real-world identity require separate evidence. The analyst also distinguishes network-level success from an exchange's internal deposit-crediting process."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve transaction evidence safely"
+      },
+      {
+        "type": "paragraph",
+        "text": "Transaction hashes are generally public identifiers, not spending credentials. However, public transaction data can expose balances, counterparties and financial activity associated with addresses. Share only the information necessary for an investigation and use the receiving provider's genuine support channel."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence to preserve",
+        "items": [
+          "The complete transaction hash and blockchain network.",
+          "The trusted explorer address and the time the record was checked.",
+          "The sender and recipient addresses relevant to the transaction.",
+          "The asset, amount, fee, status and block or confirmation information.",
+          "Relevant wallet notifications, order details and messages from the other party.",
+          "Original screenshots or records without editing them; retain context and timestamps where possible."
         ]
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "A real hash can still be irrelevant to your payment",
-        "body": "The transaction must match the intended recipient, amount, asset, network and timing. Do not treat the existence of a hash as proof of the claim."
+        "title": "Never disclose wallet secrets to prove a transaction",
+        "body": "A legitimate investigator or support agent does not need your private key, seed phrase, recovery phrase, password or one-time authentication code to look up a public transaction hash."
       },
       {
-        "type": "professional-insight",
-        "title": "Hashes provide traceability, not identity assurance",
-        "body": "A transaction identifier enables precise lookup, but the analyst must still verify chain context, transaction outcome, relevant events and destination. Public blockchain data can support investigation, but address attribution requires additional evidence."
+        "type": "steps",
+        "title": "Professional transaction-hash verification workflow",
+        "items": [
+          "Obtain the complete hash from the wallet or trusted transaction record.",
+          "Identify the exact blockchain network and asset.",
+          "Open a trusted explorer independently and search the exact hash.",
+          "Confirm that the returned hash and network match the transaction being investigated.",
+          "Inspect status, sender, recipient, asset, amount, fee, timestamp and block information.",
+          "Compare those details with the intended payment instructions and destination address.",
+          "Check the receiving service's network support and confirmation or finality requirements.",
+          "Record the time and evidence of the check; recheck if the transaction is still pending or its status may change.",
+          "If there is a mismatch or unresolved deposit, preserve the evidence and contact official support without repeating the payment or sharing wallet secrets."
+        ]
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Check what the hash actually identifies",
-        "body": "Use the correct network explorer and compare every transaction detail with the payment instruction."
+        "title": "Verify what the hash actually identifies",
+        "body": "A transaction hash is a reference, not a payment guarantee. Use the correct network explorer, inspect the full transaction details, compare them with the intended payment and confirm that the receiving service has recognised the expected funds."
+      },
+      {
+        "type": "practical-action",
+        "title": "Practise investigating a transaction without sending funds",
+        "items": [
+          "Open a trusted public blockchain explorer without connecting a wallet.",
+          "Use a publicly documented example transaction or a transaction from your own past activity.",
+          "Identify the network, complete hash, sender, recipient, asset, amount, fee, status and block information.",
+          "Explain what the transaction hash establishes and what it cannot prove about the sender or recipient.",
+          "Note how the explorer presents confirmations or finality and why a receiving service may apply additional requirements.",
+          "Do not send cryptocurrency, sign a message, connect a wallet or enter a recovery phrase during this exercise."
+        ]
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A07-M25-L05-Q01",
-        "prompt": "What is a transaction hash primarily used for?",
+        "prompt": "What is the primary purpose of a cryptocurrency transaction hash?",
         "options": [
-          "Locating a specific transaction on a blockchain network",
-          "Restoring a wallet",
-          "Proving a person's legal identity",
-          "Replacing a private key"
+          "To reveal the sender's private key",
+          "To identify and locate a specific transaction record on a blockchain",
+          "To guarantee that the intended recipient has received the funds",
+          "To prove the real-world identity of the sender"
         ],
-        "correctOption": 0,
-        "explanation": "A hash is an identifier for locating transaction data."
+        "correctOption": 1,
+        "explanation": "A transaction hash is an identifier used to locate a particular transaction record. It does not independently prove payment success or identify a real-world person."
       },
       {
         "id": "CT-A07-M25-L05-Q02",
-        "prompt": "A hash opens a real transaction, but it shows a different recipient and amount. What does that mean?",
+        "prompt": "A customer provides a genuine hash, but the explorer shows a different recipient address and a lower amount. What should the merchant do?",
         "options": [
-          "The payment is valid anyway",
-          "The hash does not prove the expected payment; the details do not match",
-          "The merchant must release the goods",
-          "The transaction can be edited"
+          "Accept the payment because the hash exists",
+          "Release the goods because the transaction is confirmed",
+          "Refuse to treat it as payment and investigate the mismatch",
+          "Ask the customer for their wallet recovery phrase"
         ],
-        "correctOption": 1,
-        "explanation": "The transaction must match the intended payment details."
+        "correctOption": 2,
+        "explanation": "A genuine hash can belong to an unrelated transaction. The recipient, asset and amount must match the intended payment before goods or services are released."
       },
       {
         "id": "CT-A07-M25-L05-Q03",
-        "prompt": "Is a public transaction hash the same as a recovery phrase?",
+        "prompt": "Which statement best describes confirmations and finality?",
         "options": [
-          "Yes, both restore wallet access",
-          "No; a hash locates transaction data, while a recovery phrase can restore wallet keys",
-          "Yes, both authorise transfers",
-          "No, a hash is always a private key"
+          "Every network requires exactly one confirmation",
+          "Confirmations describe inclusion and subsequent network progress; finality depends on the network's consensus rules",
+          "A transaction hash determines how many confirmations are required",
+          "Once any explorer shows a transaction, every exchange must credit it immediately"
         ],
         "correctOption": 1,
-        "explanation": "Hashes and recovery phrases have different purposes and security properties."
+        "explanation": "Confirmation models and finality mechanisms differ across networks. Receiving services may also apply their own deposit thresholds and processing rules."
       },
       {
         "id": "CT-A07-M25-L05-Q04",
-        "prompt": "Why should transaction hashes be shared thoughtfully?",
+        "prompt": "What should you do if a website asks for your recovery phrase to display or verify a transaction hash?",
         "options": [
-          "They can reveal financial activity and address relationships",
-          "They automatically transfer funds",
-          "They reveal the recovery phrase",
-          "They change the blockchain"
+          "Enter the phrase if the website has a blockchain logo",
+          "Share only half of the phrase",
+          "Reject the request and use a trusted explorer without disclosing wallet secrets",
+          "Connect the wallet and sign any message requested"
         ],
-        "correctOption": 0,
-        "explanation": "Public transaction data can expose activity even when it does not grant spending authority."
+        "correctOption": 2,
+        "explanation": "A public transaction can be inspected using its hash on a suitable explorer. A recovery phrase or private key is never required to look up a transaction and must remain secret."
       }
     ]
   },
