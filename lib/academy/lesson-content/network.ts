@@ -1272,133 +1272,251 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
   ]
 },
   "CT-A06-M22-L06": {
-    "lessonId": "CT-A06-M22-L06",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "Network safety is strongest when it becomes a routine. You do not need to become a network engineer to make safer choices: keep your devices updated, verify the networks you join, limit unnecessary sharing and know who to contact when something looks wrong."
-      },
-      {
-        "type": "heading",
-        "text": "Understand the security issue"
-      },
-      {
-        "type": "paragraph",
-        "text": "A practical routine covers the router, device, connection and accounts. At home, review router administration and connected devices. On public Wi-Fi, verify the hotspot and limit sensitive activity. At work or school, follow the organisation's rules and report unusual network behaviour rather than experimenting without permission."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Keep these points in mind",
-        "items": [
-          "Know who manages your home, school or business network.",
-          "Keep firmware and endpoint software updated.",
-          "Use guest separation and least-access principles where available.",
-          "Record and report unusual network changes instead of guessing."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A new router is installed at home",
-        "setting": "A household in Calabar replaces its internet router after repeated connection problems.",
-        "situation": "The installer leaves a default admin password on a sticker, and the family connects phones, laptops and smart devices without reviewing the settings.",
-        "evidence": [
-          "The router administrator credential is unchanged.",
-          "Firmware status is unknown.",
-          "All devices use one shared wireless network.",
-          "No one knows how to check connected devices or contact the ISP."
-        ],
-        "decision": "What should the household do after installation?",
-        "consequence": "Default administration settings and unmanaged devices can leave the network unnecessarily exposed.",
-        "response": "Follow the ISP or manufacturer's setup guidance, change default administration credentials, use modern Wi-Fi security, install approved firmware updates and learn how to review connected devices."
-      },
-      {
-        "type": "heading",
-        "text": "Practical protection"
-      },
-      {
-        "type": "steps",
-        "title": "A repeatable network-safety checklist",
-        "items": [
-          "At home, use a strong unique router administrator password and modern Wi-Fi security.",
-          "Install router firmware updates from the ISP or manufacturer's official process.",
-          "Review connected devices and remove unknown or obsolete access where appropriate.",
-          "Use a guest network for visitors and separate sensitive devices when supported.",
-          "On public Wi-Fi, verify the network name and avoid entering unrelated secrets into captive portals.",
-          "Keep device firewalls, operating systems and applications updated.",
-          "Disable unused sharing and automatic connections to open hotspots.",
-          "Report suspected compromise to the network owner, ISP or authorised IT team through a verified channel."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Avoid making risky changes just to restore connectivity",
-        "body": "Do not disable encryption, firewalls or router protections because an unknown caller or pop-up tells you to. Contact your ISP or authorised administrator through a number or support page you independently verify."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Routine controls improve detection",
-        "body": "A baseline makes changes easier to recognise. Network teams document expected devices, firmware versions, wireless settings, DNS configuration and administrative access. When a new device or configuration appears, it can be compared against the known baseline."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify before you trust",
-        "body": "Build a simple routine and report unexpected changes through trusted support channels."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M22-L06-Q01",
-        "prompt": "Why is a network baseline useful?",
-        "options": [
-          "It helps identify unexpected devices or configuration changes",
-          "It guarantees that no attack can occur",
-          "It replaces router updates",
-          "It makes all Wi-Fi networks public"
-        ],
-        "correctOption": 0,
-        "explanation": "A known-good baseline helps administrators recognise changes that need investigation."
-      },
-      {
-        "id": "CT-A06-M22-L06-Q02",
-        "prompt": "A caller asks you to disable your router firewall to fix a problem. What should you do?",
-        "options": [
-          "Disable it immediately",
-          "Verify the request with your ISP or administrator through a known channel",
-          "Give the caller your router password",
-          "Install the caller's remote-access app"
-        ],
-        "correctOption": 1,
-        "explanation": "Unexpected requests to weaken security should be verified independently."
-      },
-      {
-        "id": "CT-A06-M22-L06-Q03",
-        "prompt": "Which action belongs in a regular home network routine?",
-        "options": [
-          "Review connected devices and update router firmware through official guidance",
-          "Share the administrator password",
-          "Leave every service enabled",
-          "Ignore unknown devices"
-        ],
-        "correctOption": 0,
-        "explanation": "Regular review and official updates help maintain a safer network."
-      },
-      {
-        "id": "CT-A06-M22-L06-Q04",
-        "prompt": "What should you do when you suspect a workplace network issue?",
-        "options": [
-          "Attempt to access other devices",
-          "Report observations to the authorised IT team",
-          "Capture coworkers' passwords",
-          "Install an unknown network scanner"
-        ],
-        "correctOption": 1,
-        "explanation": "Report through authorised channels and do not conduct unapproved testing."
-      }
-    ]
-  }
+  "lessonId": "CT-A06-M22-L06",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Network safety is most effective when it becomes a repeatable habit. You do not need to be a network engineer to reduce everyday risks: know who manages the network, secure the router and connected devices, verify unfamiliar Wi-Fi, limit unnecessary sharing and report suspicious changes. A simple routine helps prevent avoidable exposure and makes unusual activity easier to recognise."
+    },
+    {
+      "type": "heading",
+      "text": "Build your network-safety baseline"
+    },
+    {
+      "type": "paragraph",
+      "text": "A baseline is a record of the normal, approved state of a network. For a household, it may include the router administrator contact, Wi-Fi security settings, firmware update method and the usual connected devices. For a school or business, it may also include network zones, authorised access points, device inventories, approved services and incident-reporting contacts. You do not need to collect technical details beyond your role; know where the authorised information is maintained."
+    },
+    {
+      "type": "paragraph",
+      "text": "A baseline makes changes easier to recognise. A new device, unexpected administrator account, changed DNS setting or unfamiliar access point may deserve review. It is not automatically evidence of an attack: a family member may have bought a new phone, an ISP may have updated equipment, or an administrator may have made an approved change. Check with the responsible person before drawing conclusions."
+    },
+    {
+      "type": "heading",
+      "text": "Secure the router and wireless access"
+    },
+    {
+      "type": "steps",
+      "title": "At initial setup and after approved changes",
+      "items": [
+        "Change default router administrator credentials to a unique, strong password and store it securely.",
+        "Use WPA3 or WPA2-AES where supported; avoid obsolete or open security settings for private networks.",
+        "Use a Wi-Fi password that is different from the administrator password.",
+        "Install firmware only through the ISP's or manufacturer's official process.",
+        "Disable remote administration and unused services unless there is a justified, securely managed requirement.",
+        "Use guest Wi-Fi for visitors and separate sensitive systems where the equipment supports it.",
+        "Keep the router's support contact and instructions available to the person responsible for the network."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Router menus differ, and some providers manage equipment remotely. Do not reset a business, school or shared router or change advanced settings without permission. If an update or configuration change disrupts service, contact the authorised provider or administrator rather than downloading unofficial firmware or following instructions from an unknown caller."
+    },
+    {
+      "type": "heading",
+      "text": "Maintain connected devices"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every connected phone, laptop, printer, camera and smart device contributes to the network's overall exposure. Keep operating systems, applications and device firmware supported and updated. Use screen locks, unique account credentials and multi-factor authentication where available. Remove old devices and accounts when they are no longer needed, and change shared Wi-Fi credentials if they have been exposed beyond the intended group."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Device habits that support network safety",
+      "items": [
+        "Install applications from trusted sources and remove software that is no longer needed.",
+        "Keep built-in firewalls and security protections enabled.",
+        "Turn off file sharing, discovery and remote access when they are unnecessary.",
+        "Do not connect unknown USB devices or approve unexpected pairing requests.",
+        "Use separate user accounts and avoid routine work from administrator accounts.",
+        "Replace unsupported equipment when practical and follow qualified advice for critical devices."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Use public and shared networks deliberately"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before joining a public hotspot, confirm the network name and sign-in process with the venue through a trusted method. Turn off automatic connection to unknown networks and use a public or untrusted device profile where available. Avoid entering unrelated passwords into captive portals, respect browser certificate warnings and check the full domain before signing in. A VPN may protect the tunnel to its provider, but it does not make a fraudulent website legitimate."
+    },
+    {
+      "type": "paragraph",
+      "text": "When using school, office or community Wi-Fi, follow the network owner's rules. Keep private files and devices separate from guest access, avoid broad sharing and use approved services for sensitive documents. On a shared computer, do not save passwords or leave accounts signed in. Sign out and remove local copies of sensitive material when permitted."
+    },
+    {
+      "type": "heading",
+      "text": "Review access and connected devices safely"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are authorised to review a router's connected-device list, compare it with the devices expected by the household or organisation. Device names may be incomplete, duplicated or unfamiliar because of privacy features and manufacturer defaults. Do not assume that an unfamiliar label identifies an intruder. Ask the device owner or administrator to confirm it. Only remove access or change credentials when you are authorised and understand the operational impact."
+    },
+    {
+      "type": "steps",
+      "title": "A safe periodic review",
+      "items": [
+        "Confirm who is responsible for the network and how to contact them.",
+        "Review the router's update status using its official interface or provider guidance.",
+        "Check whether guest access and network separation still meet the household or organisation's needs.",
+        "Ask the owner to confirm unfamiliar devices rather than making accusations.",
+        "Review whether remote administration, file sharing and other services are still required.",
+        "Check that critical devices receive security updates and that unsupported equipment has a replacement plan.",
+        "Record approved changes and the date they were made so future reviews have a reliable reference."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Recognise and report suspicious changes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Possible warning signs include a new hotspot imitating an approved network, unexpected router administration prompts, repeated certificate warnings, unexplained changes to DNS or proxy settings, unknown accounts, or security alerts from devices. Connectivity problems, slow internet and unfamiliar device labels can also have ordinary explanations. Preserve the observation and seek confirmation from the network owner or provider."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Do not weaken security to solve an unknown problem",
+      "body": "Do not disable a firewall or encryption, share router passwords, install remote-access software or follow a caller's instructions simply to restore connectivity. Contact your ISP or authorised administrator using a phone number or support channel you independently verify."
+    },
+    {
+      "type": "scenario",
+      "title": "A new router is installed at home",
+      "setting": "A household in Calabar replaces its router after repeated internet outages.",
+      "situation": "The installer leaves the default administrator password on a label. Family phones, laptops and smart devices are connected immediately, but nobody checks firmware status, guest access or the router's support process. A few days later, an unfamiliar device name appears in the connected-device list.",
+      "evidence": [
+        "The router's default administrator credential has not been changed.",
+        "The firmware update status is unknown.",
+        "Family and visitor devices use the same wireless network.",
+        "The household has not confirmed whether the unfamiliar device belongs to a family member or a visitor."
+      ],
+      "decision": "What should the household do first?",
+      "consequence": "Leaving default administration settings and unmanaged access in place can create unnecessary exposure, while deleting an unfamiliar device without checking could disrupt a legitimate user.",
+      "response": "Use the provider's official guidance to change the administrator password, confirm and apply supported firmware updates, establish guest access where available, and ask household members to identify the unfamiliar device. Record the approved baseline and keep the ISP support contact available."
+    },
+    {
+      "type": "heading",
+      "text": "Create a simple daily, weekly and periodic routine"
+    },
+    {
+      "type": "bullet-list",
+      "title": "Daily or whenever you connect",
+      "items": [
+        "Verify unfamiliar network names and sign-in pages before using them.",
+        "Keep sharing disabled on networks you do not control.",
+        "Respect browser security warnings and check the destination before entering credentials.",
+        "Disconnect from public networks when you no longer need them."
+      ]
+    },
+    {
+      "type": "bullet-list",
+      "title": "Weekly or during normal device maintenance",
+      "items": [
+        "Install available operating-system and application updates through official channels.",
+        "Check for unexpected account alerts or device security notifications.",
+        "Confirm that important devices remain protected by screen locks and account authentication.",
+        "Report suspicious prompts or network changes to the responsible person."
+      ]
+    },
+    {
+      "type": "bullet-list",
+      "title": "Monthly or at an agreed review interval",
+      "items": [
+        "Ask the network owner to review router firmware, administration access and connected devices.",
+        "Review guest access, sharing permissions and the need for exposed services.",
+        "Confirm that critical equipment remains supported and that contact details are current.",
+        "Update the network inventory or baseline after authorised changes."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The schedule should match the network's importance and the responsibilities of the person carrying it out. A small household may use a short checklist, while a school or business may need formal reviews by an administrator. Do not delay reporting a credible security concern until the next scheduled review."
+    },
+    {
+      "type": "heading",
+      "text": "Respond to a suspected network compromise"
+    },
+    {
+      "type": "steps",
+      "title": "A safe first-response sequence",
+      "items": [
+        "Stop entering sensitive information on the suspicious network or page.",
+        "Record the time, network name, affected device, warning or unusual behaviour and any relevant URL.",
+        "Notify the network owner, ISP or authorised IT/security team through a verified channel.",
+        "If credentials may have been exposed, use a trusted device and connection to change them and review active sessions.",
+        "Contact the bank or relevant service promptly if payment information or financial accounts may be affected.",
+        "Preserve relevant alerts and screenshots securely; do not delete evidence or investigate other people's devices.",
+        "Follow the organisation's incident-response process and let authorised personnel determine the scope and next steps."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Routine security is measurable security",
+      "body": "Network professionals maintain an approved baseline of devices, access points, firmware, network zones, administrative access and configuration changes. They compare observations with that baseline, investigate deviations using authorised logs and monitoring, and document corrective actions. Consistent routines reduce configuration drift and improve the quality of incident response."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Make safe network use a habit",
+      "body": "Secure the router, update devices, verify networks, limit sharing, review access with permission and report unusual changes. A repeatable routine is more reliable than reacting only after something goes wrong."
+    },
+    {
+      "type": "practical-action",
+      "title": "Create your personal or workplace network checklist",
+      "text": "Write a short checklist for one network you own or are authorised to use. Include who manages it, how router and device updates are handled, how guest access is separated, which sharing features are necessary, how unfamiliar devices are confirmed and where suspicious activity should be reported. Ask the responsible administrator to review any technical changes. Do not access or reconfigure systems without permission."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M22-L06-Q01",
+      "prompt": "What is the main purpose of maintaining a network baseline?",
+      "options": [
+        "To compare the approved normal state with later changes that may need investigation",
+        "To guarantee that no attack can ever occur",
+        "To replace firmware updates and access controls",
+        "To make every connected device visible to all users"
+      ],
+      "correctOption": 0,
+      "explanation": "A baseline records the expected devices and configuration so authorised personnel can identify and investigate unexpected changes."
+    },
+    {
+      "id": "CT-A06-M22-L06-Q02",
+      "prompt": "An unfamiliar device appears in a router's connected-device list. What is the safest first response?",
+      "options": [
+        "Accuse the nearest neighbour of hacking",
+        "Immediately reset every device in the house",
+        "Ask the network owner or administrator to confirm whether the device is authorised",
+        "Try to access the device to identify its owner"
+      ],
+      "correctOption": 2,
+      "explanation": "Device names can be unclear or change because of privacy features. Confirm with the responsible owner and investigate only within your authority."
+    },
+    {
+      "id": "CT-A06-M22-L06-Q03",
+      "prompt": "A caller claims to be from your ISP and asks you to disable the router firewall. What should you do?",
+      "options": [
+        "Disable it because the caller knows your provider",
+        "Give the caller the administrator password",
+        "Install any remote-access application they recommend",
+        "End the interaction and verify the request using the ISP's independently confirmed support channel"
+      ],
+      "correctOption": 3,
+      "explanation": "An unexpected request to weaken security is high risk. Contact the provider using a known official number or support route, not details supplied by the caller."
+    },
+    {
+      "id": "CT-A06-M22-L06-Q04",
+      "prompt": "Which activity belongs in a regular network-safety routine?",
+      "options": [
+        "Sharing the router administrator password with visitors",
+        "Reviewing supported updates and access settings through authorised procedures",
+        "Disabling encryption whenever connectivity slows",
+        "Scanning nearby devices without permission"
+      ],
+      "correctOption": 1,
+      "explanation": "Regular authorised reviews of updates and access settings help maintain security without exposing other devices or weakening protections."
+    }
+  ]
+}
 };
