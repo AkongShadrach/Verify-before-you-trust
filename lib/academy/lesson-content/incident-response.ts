@@ -1,0 +1,863 @@
+import type { AcademyLessonContentRecord } from "./lesson-content";
+
+export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A08-M29-L01": {
+    "lessonId": "CT-A08-M29-L01",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A cybersecurity incident is an event that threatens the confidentiality, integrity or availability of information, accounts, devices or services. Some incidents are obvious, such as an unauthorised bank transfer. Others begin as small warning signs, such as an unexpected login alert, a missing file or an unusual account setting. A calm, structured response can reduce harm."
+      },
+      {
+        "type": "heading",
+        "text": "Understand an incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "An event becomes a security incident when there is a credible indication that security has been compromised or may be compromised. A failed login attempt may be routine background activity; a successful login from an unfamiliar location followed by changed recovery details is more concerning. Assess the evidence and context rather than treating every alert as proof of a breach."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Examples of security incidents",
+        "items": [
+          "An email, social or messaging account accessed without permission.",
+          "A phishing link followed by credential entry or an unexpected authentication prompt.",
+          "A device infected with suspected malware or controlled remotely by an unknown person.",
+          "A lost phone or laptop containing active sessions or sensitive data.",
+          "Unauthorised bank, mobile-money or cryptocurrency transactions.",
+          "Sensitive documents shared with the wrong recipient or exposed publicly.",
+          "A business system unavailable because of ransomware or another attack."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the security impact"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Three core security objectives",
+        "items": [
+          "Confidentiality: information is seen only by authorised people.",
+          "Integrity: information and transactions remain accurate and are not changed without permission.",
+          "Availability: systems and information remain accessible when needed."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "An unexpected account change",
+        "setting": "A small business owner in Calabar receives an email alert about a change to the recovery phone number on the business email account.",
+        "situation": "The owner did not request the change. A second alert reports a new sign-in, and staff say they cannot access shared invoices.",
+        "evidence": [
+          "The recovery detail changed without authorisation.",
+          "A new sign-in was reported.",
+          "Access to business information is affected.",
+          "The owner has not yet verified whether the alert itself is genuine."
+        ],
+        "decision": "Should the owner dismiss the alert as a routine notification?",
+        "consequence": "An attacker may retain access, change further settings or use the account to target customers and suppliers.",
+        "response": "Use a trusted device and navigate independently to the email provider's official account-security page. Verify account activity, secure access and begin the organisation's incident-response process."
+      },
+      {
+        "type": "heading",
+        "text": "Incident, vulnerability or ordinary fault?"
+      },
+      {
+        "type": "paragraph",
+        "text": "A vulnerability is a weakness that could be exploited. A security event is an observable occurrence. An incident is an event assessed as having compromised or credibly threatened security. A technical fault may affect availability without being malicious. These categories can overlap, so record what is known and avoid unsupported conclusions."
+      },
+      {
+        "type": "steps",
+        "title": "A first incident record",
+        "items": [
+          "Write down what happened and when it was first noticed.",
+          "Identify the affected account, device, service or information.",
+          "Record the alert or symptom using non-secret details.",
+          "Note what changed immediately before the event.",
+          "Separate confirmed facts from assumptions.",
+          "Identify who needs to be informed and whether urgent safety or financial risks exist."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not investigate by making the situation worse",
+        "body": "Avoid clicking suspicious links, confronting a suspected attacker, deleting evidence or sharing passwords and recovery codes. Start with safe verification and containment."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Incident classification is evidence-led",
+        "body": "Responders assess impact, scope, confidence and business consequences. Early classification is provisional and should be updated as reliable evidence becomes available."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Recognise, record and respond",
+        "body": "A security incident can affect accounts, devices, money, information or service availability. Record evidence and take proportionate action rather than guessing."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A08-M29-L01-Q01",
+        "prompt": "Which statement best describes a cybersecurity incident?",
+        "options": [
+          "Any slow computer",
+          "An event that compromises or credibly threatens information, accounts, devices or services",
+          "Every failed password attempt",
+          "A scheduled software update"
+        ],
+        "correctOption": 1,
+        "explanation": "An incident involves a credible security impact or threat, not simply an ordinary technical issue."
+      },
+      {
+        "id": "CT-A08-M29-L01-Q02",
+        "prompt": "Which security objective concerns preventing unauthorised viewing of information?",
+        "options": [
+          "Availability",
+          "Integrity",
+          "Confidentiality",
+          "Convenience"
+        ],
+        "correctOption": 2,
+        "explanation": "Confidentiality limits information access to authorised people."
+      },
+      {
+        "id": "CT-A08-M29-L01-Q03",
+        "prompt": "A recovery phone number changes without the account owner's permission. What should they do?",
+        "options": [
+          "Ignore it",
+          "Verify the alert independently and secure the account",
+          "Forward the alert to everyone",
+          "Delete all account records"
+        ],
+        "correctOption": 1,
+        "explanation": "An unauthorised recovery change may allow an attacker to maintain access."
+      },
+      {
+        "id": "CT-A08-M29-L01-Q04",
+        "prompt": "Why should an incident record separate facts from assumptions?",
+        "options": [
+          "It makes reports longer",
+          "It helps responders assess evidence without treating guesses as confirmed events",
+          "It hides important details",
+          "It guarantees recovery"
+        ],
+        "correctOption": 1,
+        "explanation": "Evidence-led reporting improves classification and response decisions."
+      }
+    ]
+  },
+  "CT-A08-M29-L02": {
+    "lessonId": "CT-A08-M29-L02",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Recognising an incident means noticing unusual activity, checking whether it is genuine and understanding what may be affected. No single symptom proves a compromise in every situation. Look for combinations of evidence, changes you did not make and activity that cannot be explained by normal use."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise account warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Possible account compromise indicators",
+        "items": [
+          "Successful sign-in alerts from an unfamiliar device or location that cannot be explained.",
+          "Password, recovery email, phone number or multi-factor settings changed without permission.",
+          "Messages sent, posts published or files shared that the user did not create.",
+          "Unexpected password-reset messages or authentication prompts.",
+          "New devices, sessions, forwarding rules or connected applications.",
+          "Contacts reporting unusual requests or messages from the account."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise device and financial warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Other possible indicators",
+        "items": [
+          "Unknown applications, browser extensions or device-management profiles.",
+          "Security tools disabled unexpectedly or persistent suspicious pop-ups.",
+          "Unexplained changes to files, permissions or system settings.",
+          "Bank or wallet transactions the user did not authorise.",
+          "Unexpected SIM service loss combined with account recovery or banking alerts.",
+          "Business systems encrypting files, becoming unavailable or showing ransom demands."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Some symptoms have benign explanations: travel, mobile-network routing, shared devices, software updates or provider outages can produce unfamiliar alerts. Verify the event through the service's official interface and compare it with your own activity. Do not assume that an alert is genuine merely because it contains a familiar logo."
+      },
+      {
+        "type": "scenario",
+        "title": "A suspicious sign-in and outgoing message",
+        "setting": "A student in Yakurr receives an email sign-in alert while attending class.",
+        "situation": "The alert reports a device the student does not recognise. Friends then ask why the student's account is sending a message requesting emergency money.",
+        "evidence": [
+          "The student did not initiate the sign-in.",
+          "Contacts report messages the student did not send.",
+          "The account may be actively used to impersonate the student.",
+          "The alert needs independent verification to rule out spoofing."
+        ],
+        "decision": "Should the student wait until the end of the day to investigate?",
+        "consequence": "The attacker may continue sending fraudulent requests, access personal files or change account recovery settings.",
+        "response": "Use a trusted device to navigate directly to the provider's official security page, review active sessions, secure the account and warn contacts through another trusted channel."
+      },
+      {
+        "type": "heading",
+        "text": "Verify an alert before acting"
+      },
+      {
+        "type": "steps",
+        "title": "Check suspicious activity safely",
+        "items": [
+          "Do not click the alert's embedded link; open the official application or type the known address yourself.",
+          "Review sign-in history, active sessions and account changes.",
+          "Compare timestamps, devices and locations with your own activity.",
+          "Ask a trusted contact through a separate channel if they received unusual messages from you.",
+          "Check financial and mobile-network notifications if they may be connected.",
+          "Record the exact alert and relevant public details, redacting secrets.",
+          "Escalate promptly if there is evidence of unauthorised access, financial loss or ongoing harm."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A single warning sign may have several explanations",
+        "body": "Verify suspicious activity through the genuine service. But do not delay when independent evidence shows unauthorised access or active financial harm."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Correlate indicators across sources",
+        "body": "A responder compares identity-provider logs, device events, transaction records and user reports. Several consistent indicators can raise confidence that an incident is occurring, while isolated alerts require validation."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Look for patterns and verify independently",
+        "body": "Unfamiliar activity deserves attention. Confirm it through official channels, record what you find and escalate credible compromise."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A08-M29-L02-Q01",
+        "prompt": "Which combination most strongly suggests an account may be compromised?",
+        "options": [
+          "A routine software update",
+          "An unfamiliar successful sign-in and messages sent without the owner's knowledge",
+          "A low battery warning",
+          "A single failed login from an unknown IP"
+        ],
+        "correctOption": 1,
+        "explanation": "An unexplained successful login combined with unauthorised account activity is strong evidence."
+      },
+      {
+        "id": "CT-A08-M29-L02-Q02",
+        "prompt": "How should you check a suspicious sign-in alert?",
+        "options": [
+          "Click the embedded link immediately",
+          "Open the official service independently and review account activity",
+          "Reply with your password",
+          "Forward your OTP"
+        ],
+        "correctOption": 1,
+        "explanation": "Independent navigation reduces the risk of following a phishing link."
+      },
+      {
+        "id": "CT-A08-M29-L02-Q03",
+        "prompt": "Does an unfamiliar location in a sign-in alert always prove an attacker is present?",
+        "options": [
+          "Yes, always",
+          "No; network routing, travel and provider data can affect location estimates",
+          "Only if the alert has a logo",
+          "It proves the account is safe"
+        ],
+        "correctOption": 1,
+        "explanation": "Location information can be imprecise; compare multiple indicators."
+      },
+      {
+        "id": "CT-A08-M29-L02-Q04",
+        "prompt": "What should you do if contacts receive fraudulent messages from your account?",
+        "options": [
+          "Ignore them",
+          "Secure the account and warn contacts through another trusted channel",
+          "Ask them to send money to test it",
+          "Delete all evidence"
+        ],
+        "correctOption": 1,
+        "explanation": "Contain the account and reduce harm to people who may be targeted."
+      }
+    ]
+  },
+  "CT-A08-M29-L03": {
+    "lessonId": "CT-A08-M29-L03",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Before taking action, assess how urgent the incident is, what is affected and whether harm is continuing. Risk assessment is not about delaying response until every detail is known. It helps choose safe, proportionate actions and identify when a bank, service provider, employer, emergency service or specialist responder must be contacted immediately."
+      },
+      {
+        "type": "heading",
+        "text": "Assess impact and urgency"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask",
+        "items": [
+          "Is there an active unauthorised session, transfer or device-control event?",
+          "Are funds, identity documents, sensitive records or safety-critical systems at risk?",
+          "Which accounts, devices, people or business processes may be affected?",
+          "Does the attacker appear to retain access or have the ability to cause more harm?",
+          "Are other accounts linked through the same email, phone number or password?",
+          "Is the incident personal, organisational or both?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Use a practical priority model"
+      },
+      {
+        "type": "paragraph",
+        "text": "Treat ongoing financial transfers, exposed recovery phrases, active ransomware, compromised administrator accounts and threats to personal safety as urgent. A suspicious message that was not opened may require reporting and monitoring, but may not carry the same immediate impact as an account with confirmed unauthorised access. When uncertain, seek help from the relevant provider or responsible security team."
+      },
+      {
+        "type": "scenario",
+        "title": "A compromised business email account",
+        "setting": "A small supplier in Lagos notices that a customer received a changed bank account number in an email thread.",
+        "situation": "The supplier's email account may have been accessed. An invoice payment is due that afternoon, and the customer is asking whether to use the new account details.",
+        "evidence": [
+          "A payment instruction changed unexpectedly.",
+          "The supplier did not authorise the change.",
+          "The email account may be compromised.",
+          "A financial transfer is imminent."
+        ],
+        "decision": "What is the most urgent risk to address?",
+        "consequence": "If the customer pays the fraudulent account, funds may be difficult to recover and further customers may be targeted.",
+        "response": "Immediately warn the customer through a separately verified phone number or channel not taken from the suspicious email. Ask them to pause payment, then secure the email account and notify the bank and relevant service providers."
+      },
+      {
+        "type": "heading",
+        "text": "Assess scope without overexposing data"
+      },
+      {
+        "type": "steps",
+        "title": "A proportionate risk assessment",
+        "items": [
+          "Identify the asset or person at risk: account, device, money, identity, data or service.",
+          "Determine whether the threat is active, completed or only suspected.",
+          "Estimate the potential impact if no action is taken immediately.",
+          "Identify dependencies such as email-based password resets, shared devices or linked financial accounts.",
+          "Prioritise actions that stop ongoing harm without destroying evidence.",
+          "Decide who must be notified and use a verified contact route.",
+          "Record uncertainty and reassess when new evidence appears."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not wait when money or safety is at immediate risk",
+        "body": "Pause suspicious payments and contact the relevant bank, service provider or emergency support through a verified channel. Preserve evidence while taking urgent protective action."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Prioritisation balances impact, likelihood and time",
+        "body": "Incident teams assess asset criticality, exposure, attacker capability, scope and ongoing activity. A high-impact event with active exploitation receives immediate containment even while the full investigation continues."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Prioritise ongoing harm first",
+        "body": "Identify what is at risk, whether the threat is active and which action will reduce harm fastest without compromising evidence."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A08-M29-L03-Q01",
+        "prompt": "Which incident normally requires urgent action?",
+        "options": [
+          "A routine software update",
+          "An active unauthorised financial transfer",
+          "A harmless display preference change",
+          "A planned password rotation"
+        ],
+        "correctOption": 1,
+        "explanation": "An active financial transfer can cause immediate and difficult-to-reverse loss."
+      },
+      {
+        "id": "CT-A08-M29-L03-Q02",
+        "prompt": "A supplier receives an unexpected bank-account change request by email. What is the safest immediate action?",
+        "options": [
+          "Pay the new account",
+          "Verify the change through a separately known contact route and pause payment",
+          "Reply to the email asking for confirmation",
+          "Assume the sender is genuine"
+        ],
+        "correctOption": 1,
+        "explanation": "A separate verified channel helps prevent business email compromise payment fraud."
+      },
+      {
+        "id": "CT-A08-M29-L03-Q03",
+        "prompt": "Why should risk assessment be updated as evidence changes?",
+        "options": [
+          "The first assessment is always final",
+          "New evidence can change the incident's scope, impact and urgency",
+          "It removes the need to preserve records",
+          "It guarantees attribution"
+        ],
+        "correctOption": 1,
+        "explanation": "Incident assessment is provisional and should reflect reliable new information."
+      },
+      {
+        "id": "CT-A08-M29-L03-Q04",
+        "prompt": "What should guide immediate response priority?",
+        "options": [
+          "The loudest person in a group chat",
+          "Potential impact, whether harm is active and the time available to act",
+          "The number of screenshots",
+          "The attacker's claimed identity"
+        ],
+        "correctOption": 1,
+        "explanation": "Prioritisation focuses on harm, scope and ongoing threat."
+      }
+    ]
+  },
+  "CT-A08-M29-L04": {
+    "lessonId": "CT-A08-M29-L04",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Containment aims to limit an incident and prevent it from spreading or causing additional harm. The correct action depends on the system, the type of compromise and the risk of destroying evidence. For a personal account, containment may mean ending unauthorised sessions. For a business network, it may require isolating affected devices under an approved response plan."
+      },
+      {
+        "type": "heading",
+        "text": "Understand containment"
+      },
+      {
+        "type": "paragraph",
+        "text": "Containment is different from eradication and recovery. Containment limits current exposure; eradication removes the cause or attacker access; recovery restores trusted operation. These activities should be planned so that a quick response does not destroy evidence or cause unnecessary disruption."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Examples of proportionate containment",
+        "items": [
+          "Pause a suspicious payment and contact the bank through a verified number.",
+          "Use a trusted device to secure an account and revoke unfamiliar sessions.",
+          "Disable a compromised account through the provider's official process.",
+          "Disconnect a suspected infected device from Wi-Fi or wired networks when safe and appropriate.",
+          "Ask an organisation's IT or incident-response team to isolate an affected system.",
+          "Warn contacts or customers through a verified alternate channel if they are being targeted."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A ransomware warning on an office computer",
+        "setting": "A staff member at a small organisation in Cross River sees a ransom message and files changing names.",
+        "situation": "The staff member is tempted to keep using the computer to search for a decryption tool. Shared folders are accessible from the device.",
+        "evidence": [
+          "Files appear to be changing unexpectedly.",
+          "A ransom message is visible.",
+          "The device is connected to shared resources.",
+          "The staff member is not authorised to administer the network."
+        ],
+        "decision": "What should the staff member do first?",
+        "consequence": "Continuing to use the device or experimenting with tools may spread the impact or destroy useful evidence.",
+        "response": "Stop using the device, disconnect it from network connections if this can be done safely under organisational guidance, do not delete files or run unknown tools, and immediately notify the authorised IT or incident-response contact."
+      },
+      {
+        "type": "heading",
+        "text": "Contain safely"
+      },
+      {
+        "type": "steps",
+        "title": "Containment checklist",
+        "items": [
+          "Stop the activity that may be causing immediate harm, such as a suspicious payment or unauthorised approval.",
+          "Use a trusted device and verified service channel for account containment.",
+          "Revoke unauthorised sessions or credentials using the provider's official controls.",
+          "Isolate affected devices or network segments when safe and authorised.",
+          "Notify the responsible organisation, bank, provider or response team promptly.",
+          "Preserve relevant logs, alerts, transaction hashes and timestamps.",
+          "Record each containment action, who performed it and when.",
+          "Avoid wiping, reinstalling, deleting logs or confronting the suspected attacker unless directed by qualified responders."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Consider safety and authority"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not disconnect critical medical, industrial or safety systems without following the responsible organisation's emergency procedure. A personal user should not attempt disruptive actions on a network they do not own or administer. If there is a risk to physical safety, prioritise people and contact appropriate emergency support."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Containment is not permission to destroy evidence",
+        "body": "Do not wipe or reset affected devices as a first reaction. Preserve evidence and involve the responsible technical team, especially in business or safety-critical environments."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Containment decisions are environment-specific",
+        "body": "Responders balance lateral movement, data exfiltration, service availability and evidence preservation. Isolation can reduce spread, but poorly planned shutdowns may destroy volatile evidence or interrupt essential services."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Limit harm without making new harm",
+        "body": "Stop ongoing exposure, use authorised controls, preserve evidence and involve the right response team."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A08-M29-L04-Q01",
+        "prompt": "What is the main purpose of containment?",
+        "options": [
+          "To punish the attacker",
+          "To limit ongoing exposure and prevent additional harm",
+          "To erase every log",
+          "To restore all systems immediately"
+        ],
+        "correctOption": 1,
+        "explanation": "Containment limits the incident; eradication and recovery are separate stages."
+      },
+      {
+        "id": "CT-A08-M29-L04-Q02",
+        "prompt": "A staff member sees ransomware on a work computer. What is the safest response?",
+        "options": [
+          "Run an unknown decryption tool",
+          "Notify the authorised response team and follow safe isolation guidance",
+          "Delete the ransom note and logs",
+          "Continue using shared folders"
+        ],
+        "correctOption": 1,
+        "explanation": "Unauthorised experimentation can worsen spread or destroy evidence."
+      },
+      {
+        "id": "CT-A08-M29-L04-Q03",
+        "prompt": "Why should a user avoid wiping an affected device immediately?",
+        "options": [
+          "It may destroy evidence needed to understand and investigate the incident",
+          "It always makes the device faster",
+          "It automatically restores backups",
+          "It is required by every provider"
+        ],
+        "correctOption": 0,
+        "explanation": "Evidence and logs may be important for investigation and recovery decisions."
+      },
+      {
+        "id": "CT-A08-M29-L04-Q04",
+        "prompt": "Should an ordinary employee disconnect a critical safety system without guidance?",
+        "options": [
+          "Yes, always",
+          "No; follow the responsible emergency procedure and prioritise physical safety",
+          "Only if a chat group recommends it",
+          "Yes, then delete the logs"
+        ],
+        "correctOption": 1,
+        "explanation": "Containment must account for safety, authority and operational impact."
+      }
+    ]
+  },
+  "CT-A08-M29-L05": {
+    "lessonId": "CT-A08-M29-L05",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Recovery should begin only after the immediate threat is understood and controlled. Rushing to reset devices, restore backups or reconnect accounts can reintroduce the attacker or permanently remove evidence. Prepare a safe recovery plan, confirm that recovery sources are trustworthy and change exposed credentials from a trusted environment."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the stages before recovery"
+      },
+      {
+        "type": "bullet-list",
+        "title": "A careful sequence",
+        "items": [
+          "Contain: limit ongoing access, transfers or spread.",
+          "Preserve: secure relevant records and evidence.",
+          "Assess: understand likely entry point, affected assets and exposed credentials.",
+          "Eradicate: remove malicious access or software using qualified guidance.",
+          "Recover: restore clean systems and accounts using trusted backups and verified configurations.",
+          "Monitor: watch for repeat access, suspicious activity or failed recovery controls."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect backups and restoration sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "A backup is useful only if it is available, intact and not itself compromised. Confirm its date, integrity and separation from the affected environment. Do not reconnect a restored device to a network until the cause of compromise has been addressed and security controls are in place."
+      },
+      {
+        "type": "scenario",
+        "title": "A compromised laptop and an old backup",
+        "setting": "A small organisation in Ugep suspects that a staff laptop was infected after an attachment was opened.",
+        "situation": "A manager wants to wipe the laptop and restore every file from a USB drive that has remained connected to the laptop throughout the incident.",
+        "evidence": [
+          "The device may contain useful evidence.",
+          "The USB drive was connected during the suspected compromise.",
+          "The backup has not been checked for integrity or malware.",
+          "The entry point and scope are not yet understood."
+        ],
+        "decision": "Should the manager immediately restore the USB backup?",
+        "consequence": "The backup may be infected or altered, and restoration may erase evidence needed to determine what happened.",
+        "response": "Preserve the affected device and evidence, isolate it under authorised guidance, assess the backup separately and involve the responsible technical team before restoring data."
+      },
+      {
+        "type": "heading",
+        "text": "Recover accounts and services safely"
+      },
+      {
+        "type": "steps",
+        "title": "Before restoring access",
+        "items": [
+          "Confirm the incident is contained and the recovery environment is trusted.",
+          "Preserve logs, alerts, transaction records and other relevant evidence.",
+          "Identify which passwords, recovery channels, API keys, sessions or wallet secrets may be exposed.",
+          "Change compromised credentials from a trusted device and revoke unauthorised sessions.",
+          "Restore from a verified clean backup or reinstall using official software and approved procedures.",
+          "Apply updates and re-establish multi-factor authentication and least-privilege access.",
+          "Validate important files, account settings, payment details and security controls before resuming normal use.",
+          "Monitor for recurring alerts, unauthorised access and unexpected changes."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Special care with self-custody wallets"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a wallet recovery phrase or private key may have been exposed, changing an application password is not enough. Treat the wallet as compromised and follow the genuine wallet's documented process to establish a new secure wallet and move remaining assets only after verifying the destination, network and transaction. Never enter the exposed phrase into a recovery website."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not restore from an unverified backup",
+        "body": "A connected backup may have been affected by the same incident. Verify its integrity and obtain qualified guidance before restoring or wiping systems."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Recovery is a controlled return to trust",
+        "body": "A recovery plan validates the restoration source, removes persistence, rotates exposed credentials, rebuilds controls and monitors for recurrence. Restoring service without addressing the root cause can allow the incident to return."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Recover only from trusted sources",
+        "body": "Preserve evidence, verify backups, remove the cause and monitor restored accounts and systems."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A08-M29-L05-Q01",
+        "prompt": "Why should a backup connected during a suspected malware incident be checked before restoration?",
+        "options": [
+          "It may have been affected by the same compromise",
+          "All USB drives are automatically clean",
+          "It always contains the newest files",
+          "It removes the need to investigate"
+        ],
+        "correctOption": 0,
+        "explanation": "Connected backups may be exposed to the same malware or unauthorised changes."
+      },
+      {
+        "id": "CT-A08-M29-L05-Q02",
+        "prompt": "What should happen before restoring normal operations?",
+        "options": [
+          "Restore immediately without checking",
+          "Confirm containment, assess the cause and verify clean recovery sources",
+          "Delete all evidence",
+          "Reconnect every device at once"
+        ],
+        "correctOption": 1,
+        "explanation": "Recovery should follow containment and assessment."
+      },
+      {
+        "id": "CT-A08-M29-L05-Q03",
+        "prompt": "If a wallet recovery phrase is exposed, is changing the wallet app password sufficient?",
+        "options": [
+          "Yes, always",
+          "No; treat the wallet as compromised and follow trusted wallet recovery guidance",
+          "Yes, if the phone is restarted",
+          "No action is possible"
+        ],
+        "correctOption": 1,
+        "explanation": "The phrase may allow wallet restoration independently of the app password."
+      },
+      {
+        "id": "CT-A08-M29-L05-Q04",
+        "prompt": "Why monitor after recovery?",
+        "options": [
+          "To detect repeat access or unresolved weaknesses",
+          "To guarantee that no attack can ever happen",
+          "To delete old transaction records",
+          "To avoid applying updates"
+        ],
+        "correctOption": 0,
+        "explanation": "Monitoring can reveal persistence, recurrence or incomplete remediation."
+      }
+    ]
+  },
+  "CT-A08-M29-L06": {
+    "lessonId": "CT-A08-M29-L06",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "A personal incident response plan helps you act under pressure without guessing. It records who to contact, which accounts and devices matter, how to preserve evidence and how to protect money and identity. A useful plan is short, accessible offline and reviewed when your devices, providers or circumstances change."
+      },
+      {
+        "type": "heading",
+        "text": "Build your personal response plan"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Include these essentials",
+        "items": [
+          "A trusted secondary email or contact method.",
+          "Official support links and phone numbers for banks, exchanges, mobile operators and important account providers.",
+          "A list of critical accounts and the recovery channels they depend on, without storing passwords or recovery phrases in the plan.",
+          "Steps for securing email, banking, social, cloud and wallet accounts.",
+          "A safe place to preserve incident notes, transaction hashes and screenshots.",
+          "Trusted family, workplace or organisational contacts who may need to be warned.",
+          "Local reporting and emergency contacts appropriate to the incident."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Prepare before an incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep recovery information in a secure, separate location. Use a password manager and multi-factor authentication where appropriate. Ensure backups are current and tested. Know how to contact your bank and mobile operator without relying on the potentially compromised phone or email account. For an organisation, define who can authorise device isolation, customer notification and service restoration."
+      },
+      {
+        "type": "scenario",
+        "title": "A phone is lost during a trip",
+        "setting": "A user travelling between Calabar and Uyo discovers that their phone is missing.",
+        "situation": "The phone contains active email, banking and social sessions. The user cannot access their usual authentication app and does not remember the official support numbers.",
+        "evidence": [
+          "The device is physically missing.",
+          "Several important accounts may remain signed in.",
+          "The primary authentication device is unavailable.",
+          "The user has no readily accessible response contact list."
+        ],
+        "decision": "What would make the response faster and safer?",
+        "consequence": "Without a prepared plan, the user may waste time searching for unofficial support contacts or fail to secure exposed sessions promptly.",
+        "response": "Use a trusted alternative device and pre-identified official support channels. Contact the mobile operator and relevant financial providers, secure critical accounts, revoke sessions where supported and record the incident."
+      },
+      {
+        "type": "heading",
+        "text": "Keep the plan practical"
+      },
+      {
+        "type": "steps",
+        "title": "Create and maintain your plan",
+        "items": [
+          "List your most important accounts, devices and financial services.",
+          "Identify a secure secondary contact method that does not depend on your primary phone.",
+          "Save verified support routes offline in a protected location.",
+          "Document how to report a lost SIM, phone, bank card or compromised account.",
+          "Decide where non-secret incident evidence will be stored.",
+          "Test your backup and account recovery arrangements without exposing secrets.",
+          "Review the plan after changing providers, devices, phone numbers or recovery methods.",
+          "For work accounts, know the organisation's incident escalation route and your authority limits."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Protect the plan itself"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not place passwords, OTPs, private keys, wallet recovery phrases or full payment credentials in an ordinary incident checklist. The plan should tell you where to find secure recovery material, not expose the material itself. Limit access to sensitive incident records and avoid posting details publicly."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "An incident plan must not become a secrets list",
+        "body": "Keep passwords, OTPs, recovery phrases and private keys out of the plan. Store recovery material separately using a secure method."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Preparedness reduces decision time",
+        "body": "A tested contact list, defined responsibilities and known escalation route reduce confusion during an incident. Organisations should rehearse plans and update them after lessons learned."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Prepare before pressure arrives",
+        "body": "Keep trusted contacts, safe recovery steps and evidence procedures ready—but never store wallet or account secrets in the plan."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A08-M29-L06-Q01",
+        "prompt": "What makes a personal incident response plan useful?",
+        "options": [
+          "It stores every password in plain text",
+          "It lists trusted contacts, account priorities and safe response steps",
+          "It guarantees that incidents cannot occur",
+          "It depends entirely on the lost phone"
+        ],
+        "correctOption": 1,
+        "explanation": "A plan should make safe action possible when normal access is disrupted."
+      },
+      {
+        "id": "CT-A08-M29-L06-Q02",
+        "prompt": "Where should wallet recovery phrases be stored?",
+        "options": [
+          "Inside an ordinary incident checklist",
+          "In a secure, separate storage method, not in the response plan",
+          "In a public cloud document",
+          "In a support chat"
+        ],
+        "correctOption": 1,
+        "explanation": "The plan should point to secure storage without exposing the secret."
+      },
+      {
+        "id": "CT-A08-M29-L06-Q03",
+        "prompt": "Why should official support contacts be available offline?",
+        "options": [
+          "The primary phone or email may be lost or compromised",
+          "Offline contacts are always more accurate",
+          "They replace multi-factor authentication",
+          "They make transactions reversible"
+        ],
+        "correctOption": 0,
+        "explanation": "A separate contact route remains useful if the primary device or account is unavailable."
+      },
+      {
+        "id": "CT-A08-M29-L06-Q04",
+        "prompt": "When should an incident response plan be reviewed?",
+        "options": [
+          "Never after creation",
+          "When devices, providers, contact details or recovery methods change",
+          "Only after a major breach",
+          "Whenever a stranger requests it"
+        ],
+        "correctOption": 1,
+        "explanation": "Plans must reflect current accounts, providers and recovery arrangements."
+      }
+    ]
+  }
+};
