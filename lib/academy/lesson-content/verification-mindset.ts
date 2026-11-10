@@ -476,5 +476,163 @@ export const VERIFICATION_MINDSET_LESSON_CONTENT: AcademyLessonContentRecord = {
         explanation: "A neutral, specific question can be checked with the organisation responsible for the account and avoids accepting the sender's interpretation."
       }
     ]
+  },
+  {
+    lessonId: "CT-A01-M01-L04",
+    version: "1.0",
+    estimatedMinutes: 14,
+    contentStatus: "draft",
+    blocks: [
+      {
+        type: "lead",
+        text: "A suspicious message should not be used as the only source for confirming itself. Independent verification means checking a claim through a separate, trustworthy route that does not depend on the contact details, links or instructions supplied by the unverified message. This reduces the chance that one compromised channel controls both the claim and the supposed proof."
+      },
+      {
+        type: "heading",
+        text: "What makes a check independent?"
+      },
+      {
+        type: "paragraph",
+        text: "A check is independent when the confirmation comes from a source or route that is not controlled by the person making the original claim. If a message from an unknown number tells you to call another number in that same message, you have not independently confirmed the sender. If a social media account sends a link to a form hosted on an unfamiliar domain, opening that form does not verify the account's authority. Use a channel you already know to be genuine or obtain contact details from a trusted source separately."
+      },
+      {
+        type: "bullet-list",
+        title: "Examples of stronger independent channels",
+        items: [
+          "Open your bank's official app or type its known website address yourself instead of following a message link.",
+          "Call a colleague using a number already saved and previously verified, not a new number supplied in the request.",
+          "Check a job, grant or scholarship announcement through the organisation's established website or office contact details obtained separately.",
+          "Confirm a supplier's changed bank details using a previously verified contact and an established approval process.",
+          "Check a wallet or blockchain transaction using the correct network's trusted wallet records or a reliable block explorer reached independently."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Avoid circular verification"
+      },
+      {
+        type: "paragraph",
+        text: "Circular verification happens when the source making a claim also supplies the only route used to confirm it. A fake support agent may give you a second phone number that belongs to the same fraud operation. A fraudulent advert may link to a cloned application portal that repeats the advert's claims. Multiple pages, phone numbers or profiles do not create independence if they are all controlled by the same source. Look for a genuine relationship with the organisation and a route that existed independently of the suspicious request."
+      },
+      {
+        type: "steps",
+        title: "Verify through a separate route",
+        items: [
+          "Stop using the link, number, QR code or account supplied in the suspicious request.",
+          "Identify the organisation or person whose authority or action needs confirmation.",
+          "Find a contact route independently: use a known app, a saved trusted number, an official website address already known to you, or a verified physical office.",
+          "Ask a precise question about the claim without disclosing passwords, OTPs, PINs or recovery phrases.",
+          "Compare the response with the original request and record the confirmation source and time when the decision is important."
+        ]
+      },
+      {
+        type: "heading",
+        text: "Independence is not the same as using any second source"
+      },
+      {
+        type: "paragraph",
+        text: "A random search result, forwarded message, online comment or second unfamiliar profile may repeat the same false information. Consider who operates the source, how it is connected to the organisation, whether it has authority over the fact and whether the information is current. For example, a bank's official transaction record is more useful for confirming a payment than a social media post discussing the same transfer."
+      },
+      {
+        type: "heading",
+        text: "Use extra care when contact details change"
+      },
+      {
+        type: "paragraph",
+        text: "A request to use a new phone number, email address, payment account or support channel is itself a reason to pause. Attackers often redirect a conversation to a channel they control. Do not treat a new contact detail as verified merely because it was sent from an account that looks familiar; that account may be compromised. Confirm the change using the previously established contact route and follow any required approval or callback procedure."
+      },
+      {
+        type: "scenario",
+        title: "A supplier changes bank details",
+        setting: "A small business in Lagos regularly buys packaging materials from a supplier it has worked with for months.",
+        situation: "A WhatsApp message arrives from the supplier's familiar account saying the supplier's bank account has changed. It includes a new account number and says the old account is no longer active. The message asks the business to transfer ₦240,000 immediately to avoid delaying delivery.",
+        evidence: [
+          "The request comes through the usual WhatsApp conversation, but the payment details are new.",
+          "The message gives no independently verifiable reason for the change.",
+          "The sender discourages delay and asks for immediate payment.",
+          "The business has a previously verified supplier phone number and a process for confirming account changes."
+        ],
+        decision: "Is replying to the same WhatsApp account enough to verify the new bank details?",
+        consequence: "If the supplier's account has been compromised, the person controlling it may confirm the fraudulent account details and receive the payment.",
+        response: "Do not transfer to the new account based only on the message or a reply in the same chat. Call the supplier using the previously verified number, speak to an authorised contact and follow the business's account-change approval process. Record the confirmation before making payment."
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "A second channel can still belong to the same attacker",
+        body: "A second phone number, website or social profile is not independent simply because it is different. Establish that the route genuinely belongs to the organisation before relying on it."
+      },
+      {
+        type: "professional-insight",
+        title: "Independent confirmation protects business processes",
+        body: "Organisations reduce payment-redirection and account-takeover risks through known-contact callbacks, dual approval for changes to beneficiary details, separation of duties and retained audit records. The goal is to prevent a single compromised email or messaging account from changing where money or sensitive information is sent."
+      },
+      {
+        type: "practical-action",
+        title: "Build your own trusted contact routes",
+        items: [
+          "For your bank, mobile network, employer, school and frequently used services, identify their genuine apps, websites and contact channels in advance.",
+          "Save important contact details only after confirming them from a trusted source.",
+          "When someone requests a new payment destination, phone number or support channel, verify the change using the old trusted route.",
+          "For business payments, use a documented callback and approval process before changing beneficiary details."
+        ]
+      },
+      {
+        type: "callout",
+        tone: "takeaway",
+        title: "Verify outside the channel making the claim",
+        body: "Do not let an unverified message choose how you verify it. Reach the real person or organisation through a trusted route you obtained independently, then confirm the exact claim before acting."
+      }
+    ],
+    knowledgeCheck: [
+      {
+        id: "CT-A01-M01-L04-Q01",
+        prompt: "A message from an unknown number tells you to call a second number included in the same message to confirm a bank warning. Why is this not independent verification?",
+        options: [
+          "Because phone calls can never be used for verification",
+          "Because both numbers may be controlled by the same source that made the claim",
+          "Because banks do not communicate with customers",
+          "Because the second number is longer"
+        ],
+        correctOption: 1,
+        explanation: "A second contact detail supplied by the unverified source may be part of the same deception. Use a contact route obtained independently."
+      },
+      {
+        id: "CT-A01-M01-L04-Q02",
+        prompt: "Your supplier sends new bank details through a familiar messaging account. What is the safest way to confirm the change?",
+        options: [
+          "Reply in the same chat and accept the confirmation",
+          "Transfer a small amount immediately without checking",
+          "Call the supplier using a previously verified number and follow the approved change process",
+          "Ask the sender to forward the account number again"
+        ],
+        correctOption: 2,
+        explanation: "A familiar account may be compromised. Confirm the change through a previously verified route and the established approval process."
+      },
+      {
+        id: "CT-A01-M01-L04-Q03",
+        prompt: "Which source is generally most appropriate for confirming whether a bank transfer has arrived in your account?",
+        options: [
+          "A forwarded screenshot from the sender",
+          "A social media comment about the transaction",
+          "The receiving bank's official app or transaction record",
+          "A message from an unfamiliar support profile"
+        ],
+        correctOption: 2,
+        explanation: "The receiving bank's own records are the authoritative source for activity on the receiving account."
+      },
+      {
+        id: "CT-A01-M01-L04-Q04",
+        prompt: "What is the key difference between a second source and an independent source?",
+        options: [
+          "An independent source has a trustworthy, separate relationship to the fact being checked",
+          "A second source always uses a different logo",
+          "An independent source must agree with the first message",
+          "A second source is reliable if it appears near the top of search results"
+        ],
+        correctOption: 0,
+        explanation: "Independence depends on the source's authority and whether it is genuinely separate from the original unverified claim, not simply on being another page or contact."
+      }
+    ]
   }
 };
