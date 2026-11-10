@@ -791,136 +791,258 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
     }
   ]
 },
-  "CT-A06-M22-L04": {
-    "lessonId": "CT-A06-M22-L04",
-    "version": "1.0",
-    "estimatedMinutes": 13,
-    "contentStatus": "draft",
-    "blocks": [
-      {
-        "type": "lead",
-        "text": "A secure connection helps protect information as it moves between your device and an online service. Understanding encryption, HTTPS, certificates and VPNs helps you make better decisions, but no connection indicator should replace checking the service you are actually using."
-      },
-      {
-        "type": "heading",
-        "text": "Understand the security issue"
-      },
-      {
-        "type": "paragraph",
-        "text": "Encryption transforms readable information into a protected form using cryptographic keys. HTTPS uses TLS to protect communication between a browser or application and a server, and certificates help the client verify the server identity for the requested domain. A certificate does not certify that a business is honest. A VPN creates an encrypted tunnel to a VPN provider or organisation, but shifts trust to that provider and does not make phishing sites safe."
-      },
-      {
-        "type": "bullet-list",
-        "title": "Keep these points in mind",
-        "items": [
-          "HTTPS protects communication in transit but does not prove that a website is honest or officially operated.",
-          "A valid certificate helps authenticate the requested domain; it does not certify the organisation's claims.",
-          "Certificate warnings should be treated as a stop signal, especially before entering sensitive information.",
-          "A VPN changes the network path and places trust in the VPN provider; it does not make phishing sites safe.",
-          "Always verify the exact domain and service independently before signing in or making a payment."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "A fake investment page has a padlock",
-        "setting": "A person in Cross River receives a link to an investment platform promising guaranteed daily returns.",
-        "situation": "The page displays a padlock and HTTPS, so the person assumes the offer is genuine and prepares to enter identity and bank details.",
-        "evidence": [
-          "The domain is newly encountered and not independently verified.",
-          "The investment return is described as guaranteed.",
-          "The sender is unknown.",
-          "The page uses HTTPS but offers no reliable evidence of regulatory or business legitimacy."
-        ],
-        "decision": "Does the padlock prove that the investment platform is genuine?",
-        "consequence": "The user may disclose personal information or money to a fraudulent service over an encrypted connection.",
-        "response": "Check the exact domain, verify the company and any relevant authorisation through official sources, and do not rely on HTTPS or a padlock as proof of legitimacy."
-      },
-      {
-        "type": "heading",
-        "text": "Practical protection"
-      },
-      {
-        "type": "steps",
-        "title": "Check the connection and the destination",
-        "items": [
-          "Check the exact domain name, including spelling and unexpected subdomains.",
-          "Use the browser's security information to confirm that the connection is secure and that certificate warnings are not being ignored.",
-          "Never bypass a certificate warning on a sensitive service without verified technical guidance.",
-          "Use official bookmarks or type a known address for banking, email and financial services.",
-          "Understand that a VPN protects a tunnel to its provider but does not guarantee the honesty of websites or prevent malware on your device.",
-          "Keep browsers and applications updated so they can validate modern certificates and security protocols.",
-          "If a service unexpectedly redirects you or requests unusual information, stop and verify through a separate trusted channel."
-        ]
-      },
-      {
-        "type": "callout",
-        "tone": "warning",
-        "title": "Do not ignore certificate warnings",
-        "body": "Unexpected certificate warnings may indicate misconfiguration, interception or a wrong destination. Do not enter passwords or payment information until the issue has been resolved through trusted guidance."
-      },
-      {
-        "type": "professional-insight",
-        "title": "Encryption is not endorsement",
-        "body": "A secure connection protects data in transit to a particular endpoint. It does not certify the endpoint's business practices, the truth of its claims or the safety of files it offers."
-      },
-      {
-        "type": "callout",
-        "tone": "takeaway",
-        "title": "Verify before you trust",
-        "body": "Check both the encrypted connection and the identity and legitimacy of the service."
-      }
-    ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A06-M22-L04-Q01",
-        "prompt": "What does HTTPS primarily provide?",
-        "options": [
-          "Encrypted communication and server authentication for the requested domain",
-          "A guarantee that the company is honest",
-          "Proof that an investment is regulated",
-          "Protection against every form of malware"
-        ],
-        "correctOption": 0,
-        "explanation": "HTTPS with TLS protects traffic and authenticates the domain according to the certificate trust model."
-      },
-      {
-        "id": "CT-A06-M22-L04-Q02",
-        "prompt": "A fraudulent investment site has a valid HTTPS padlock. What does this prove?",
-        "options": [
-          "The investment is safe",
-          "The business is licensed",
-          "The connection to that domain is protected; the offer still needs independent verification",
-          "The site cannot collect information"
-        ],
-        "correctOption": 2,
-        "explanation": "Encryption does not establish the legitimacy of a site's claims or business."
-      },
-      {
-        "id": "CT-A06-M22-L04-Q03",
-        "prompt": "What does a VPN change?",
-        "options": [
-          "It creates a tunnel to a VPN provider or organisation, which becomes part of the trust model",
-          "It makes every website genuine",
-          "It removes the need for device updates",
-          "It guarantees anonymity from all parties"
-        ],
-        "correctOption": 0,
-        "explanation": "A VPN can protect traffic between the device and VPN endpoint, but users must trust that provider."
-      },
-      {
-        "id": "CT-A06-M22-L04-Q04",
-        "prompt": "What should you do with an unexpected certificate warning on a banking site?",
-        "options": [
-          "Click through immediately",
-          "Stop and verify the issue through trusted guidance",
-          "Enter the card PIN to test it",
-          "Disable browser security"
-        ],
-        "correctOption": 1,
-        "explanation": "Do not bypass certificate warnings on sensitive services without resolving the issue."
-      }
-    ]
-  },
+  {
+  "lessonId": "CT-A06-M22-L04",
+  "version": "1.0",
+  "estimatedMinutes": 22,
+  "contentStatus": "draft",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "A secure connection helps protect information as it travels between your device and an online service. It can reduce the risk of eavesdropping, tampering and impersonation, but it cannot make every website, message or business trustworthy. To use the internet safely, understand what HTTPS, TLS, certificates, encryption and VPNs actually do—and what they do not do."
+    },
+    {
+      "type": "heading",
+      "text": "What does a secure connection protect?"
+    },
+    {
+      "type": "paragraph",
+      "text": "When you sign in, send a message or make a payment, information travels between your device and a service. Without suitable protection, information may be exposed or altered while moving across networks. A secure connection uses cryptographic protections to help keep data confidential, detect unauthorised changes and authenticate the service endpoint. These protections are strongest when the device, application, network and service are correctly configured."
+    },
+    {
+      "type": "bullet-list",
+      "title": "Three important security goals",
+      "items": [
+        "Confidentiality: prevents unauthorised parties from reading protected information in transit.",
+        "Integrity: helps detect unauthorised changes to information exchanged between endpoints.",
+        "Authentication: helps a device establish that it is communicating with the intended service or domain."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand HTTPS and TLS"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTTPS is the secure form of HTTP used by websites. It uses Transport Layer Security (TLS) to protect communication between a browser or application and a server. During connection setup, the parties negotiate security settings and establish cryptographic keys. Once the secure session is established, information exchanged in that session is encrypted and protected against many forms of tampering."
+    },
+    {
+      "type": "paragraph",
+      "text": "A browser's padlock or connection indicator generally means that the browser has established an encrypted connection and accepted the certificate for the domain it reached. It does not mean the website has been audited, that its owner is honest, that its products are safe or that the information on the page is accurate. A scammer can register a deceptive domain and obtain a valid certificate for it."
+    },
+    {
+      "type": "callout",
+      "tone": "principle",
+      "title": "HTTPS protects the route to a domain—not the truth of its claims",
+      "body": "A fraudulent investment, giveaway or login page can use HTTPS. Check the domain and independently verify the organisation and request before sharing information or money."
+    },
+    {
+      "type": "heading",
+      "text": "What certificates do"
+    },
+    {
+      "type": "paragraph",
+      "text": "A TLS certificate binds a public key to a domain name and is issued or validated through a certificate authority trusted by the browser or operating system. During the connection, the browser checks whether the certificate is appropriate for the requested domain and whether it is within its validity period and trusted under its rules. This process helps the browser detect certain forms of impersonation."
+    },
+    {
+      "type": "paragraph",
+      "text": "Certificates have limits. A valid certificate does not prove that the organisation is licensed, that a person contacting you works there, or that an offer is genuine. Some certificates are issued after limited checks of control over a domain. The domain itself may still be a lookalike, a newly created scam site or a compromised legitimate website."
+    },
+    {
+      "type": "heading",
+      "text": "Recognise certificate and browser warnings"
+    },
+    {
+      "type": "paragraph",
+      "text": "A browser may warn when a certificate is expired, does not match the domain, is not trusted or cannot be validated. Such warnings can result from a misconfigured website, an incorrect device clock, network interception, captive portals or other technical problems. The warning alone does not tell you which cause applies. It does mean the browser cannot confidently establish the expected secure connection."
+    },
+    {
+      "type": "steps",
+      "title": "What to do when a warning appears",
+      "items": [
+        "Do not enter passwords, payment details, identity information or recovery codes on the affected page.",
+        "Check that the device date and time are correct, but do not dismiss the warning simply to continue.",
+        "Close the page and reach the service through a known official bookmark or independently verified address.",
+        "If the warning persists on a legitimate service, contact its support team using contact details obtained separately.",
+        "On a workplace device, report the warning to IT or security support and follow their approved process.",
+        "Never install an unknown certificate or configuration profile because a pop-up or stranger tells you to."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Understand encryption and its limits"
+    },
+    {
+      "type": "paragraph",
+      "text": "Encryption transforms readable information into ciphertext using cryptographic keys. In a properly protected HTTPS session, network observers generally cannot read the contents of the protected session or silently modify them without detection. However, they may still observe some metadata, such as that a device connected to a particular service, the timing of traffic and approximate data volume. The exact information visible depends on the protocols and network configuration."
+    },
+    {
+      "type": "paragraph",
+      "text": "Encryption also does not protect information after it reaches an endpoint that is compromised. Malware, malicious browser extensions, unsafe applications, weak account security or an attacker who has taken control of the account may expose information on the device or server. Use updated devices, trusted applications, strong authentication and careful account practices alongside secure connections."
+    },
+    {
+      "type": "heading",
+      "text": "Understand VPNs without overestimating them"
+    },
+    {
+      "type": "paragraph",
+      "text": "A virtual private network (VPN) creates an encrypted tunnel between your device and a VPN endpoint operated by an organisation or provider. This can help protect traffic on an untrusted local network and allow authorised users to reach private organisational resources. A VPN changes who can observe parts of your network path: the local network may see less about the traffic inside the tunnel, while the VPN provider can see certain connection information and may be able to observe destinations or unencrypted traffic beyond the tunnel."
+    },
+    {
+      "type": "bullet-list",
+      "title": "A VPN does not automatically",
+      "items": [
+        "Make a fraudulent website legitimate.",
+        "Prevent phishing, social engineering or unsafe payment decisions.",
+        "Remove malware or secure a compromised device.",
+        "Guarantee complete anonymity or prevent all tracking.",
+        "Protect data after it reaches an unsafe endpoint.",
+        "Make an unknown free VPN provider trustworthy."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Choose a VPN only when there is a clear need. For work, use the organisation's approved service and configuration. For personal use, research the provider's reputation, privacy policy, security practices and business model. Avoid unknown applications that demand excessive permissions or promise impossible levels of anonymity."
+    },
+    {
+      "type": "heading",
+      "text": "Secure connections in mobile applications and other services"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mobile applications, email services, messaging tools and payment applications may use encrypted connections without displaying a browser padlock. Download applications from trusted sources, keep them updated and use the official application or website. Be cautious when an application asks you to install a certificate, change a proxy or configure a new VPN to continue. Verify such instructions with the service provider or your organisation through a separate trusted channel."
+    },
+    {
+      "type": "paragraph",
+      "text": "Some services use end-to-end encryption, where message content is designed to be readable only by the communicating endpoints. This is different from ordinary transport encryption, which protects data between a client and a service. Understand the service's security model and backups: a protected connection does not necessarily mean that every stored copy, backup or recipient device is protected in the same way."
+    },
+    {
+      "type": "heading",
+      "text": "Check the destination as well as the connection"
+    },
+    {
+      "type": "steps",
+      "title": "A practical verification routine",
+      "items": [
+        "Read the complete domain name, not just the logo, page design or first words of a link.",
+        "Watch for misspellings, extra words, misleading subdomains and unusual domain endings.",
+        "Reach banking, email, government and payment services through saved official bookmarks or independently confirmed addresses.",
+        "Check that the requested action makes sense; a Wi-Fi portal should not need your bank password or wallet recovery phrase.",
+        "Treat unexpected redirects, certificate warnings and requests to install software as reasons to stop.",
+        "Verify important payment, investment and identity requests through official channels separate from the message or page that introduced them."
+      ]
+    },
+    {
+      "type": "scenario",
+      "title": "The padlock on a fake investment platform",
+      "setting": "A resident in Cross River receives a social-media message advertising an investment platform.",
+      "situation": "The website uses HTTPS and displays a padlock. It promises guaranteed daily returns, requests a NIN image and bank details, and urges visitors to deposit money before an advertised deadline.",
+      "evidence": [
+        "The sender is not known or independently verified.",
+        "The domain has not been confirmed through an official regulator or company source.",
+        "The promised returns are described as guaranteed.",
+        "The padlock only indicates a protected connection to the domain; it does not verify the investment."
+      ],
+      "decision": "Should the person treat HTTPS as proof that the investment is safe?",
+      "consequence": "The person could disclose sensitive identity and financial information or transfer money to a fraudulent operator over an encrypted connection.",
+      "response": "Do not submit information or funds. Verify the organisation, its legal identity and any required authorisation through official independent sources. Check the exact domain and report suspicious promotion through appropriate channels."
+    },
+    {
+      "type": "heading",
+      "text": "Secure connections on public and shared networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "When using public Wi-Fi, ensure the browser or application uses its normal secure connection and do not bypass warnings to reach a page. A VPN may provide an additional encrypted tunnel, but it is not a substitute for HTTPS, application security or destination verification. If you cannot verify a network or service, postpone sensitive activity or use a trusted mobile connection."
+    },
+    {
+      "type": "paragraph",
+      "text": "On a shared computer, do not save passwords, leave accounts signed in or assume that HTTPS protects information from someone who can access the device itself. Sign out, close private sessions and avoid entering sensitive information on devices you do not control. Connection security and endpoint security must work together."
+    },
+    {
+      "type": "heading",
+      "text": "What to do if you used an unsafe connection"
+    },
+    {
+      "type": "steps",
+      "title": "Respond proportionately",
+      "items": [
+        "Stop using the suspicious page or network and switch to a trusted connection.",
+        "If you entered credentials, treat them as potentially exposed and change them through the service's official site or application from a trusted device.",
+        "Revoke unfamiliar active sessions and review account recovery methods and MFA settings.",
+        "Contact your bank or payment provider promptly if financial details or transactions may be affected.",
+        "Preserve the suspicious URL, screenshots, warning text and relevant times without sharing sensitive information publicly.",
+        "Report the incident to the network owner, service provider or authorised security team."
+      ]
+    },
+    {
+      "type": "professional-insight",
+      "title": "Assess the whole connection chain",
+      "body": "Security practitioners assess endpoint identity, certificate validation, TLS configuration, DNS resolution, proxy settings, device health and application behaviour together. A secure transport session is one control in a larger system. Analysts distinguish what the browser verified from what remains unknown about the organisation, content and endpoint."
+    },
+    {
+      "type": "callout",
+      "tone": "takeaway",
+      "title": "Verify both the connection and the service",
+      "body": "Use updated software, respect certificate warnings, understand VPN trust, inspect the full domain and independently validate important requests. Encryption is essential, but it is not a substitute for verification."
+    },
+    {
+      "type": "practical-action",
+      "title": "Inspect the security of a familiar service",
+      "text": "On a device you own or are authorised to use, open a familiar official website or service. Review the browser's connection information, confirm the domain independently and identify what HTTPS can establish—and what it cannot establish—about the organisation. Do not bypass warnings, install certificates or change security settings for this exercise."
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "CT-A06-M22-L04-Q01",
+      "prompt": "What does HTTPS with TLS primarily help provide?",
+      "options": [
+        "Encrypted communication, integrity protection and authentication of the requested domain",
+        "Proof that the organisation is honest and licensed",
+        "A guarantee that the device has no malware",
+        "Protection against every fraudulent payment"
+      ],
+      "correctOption": 0,
+      "explanation": "HTTPS uses TLS to protect communication and help authenticate the domain reached. It does not certify the honesty or regulatory status of the organisation."
+    },
+    {
+      "id": "CT-A06-M22-L04-Q02",
+      "prompt": "A website has a valid certificate and a padlock, but promises guaranteed investment returns. What should you conclude?",
+      "options": [
+        "The investment is safe because the connection is encrypted",
+        "The website is officially approved",
+        "The connection is protected, but the offer and organisation still require independent verification",
+        "The site cannot collect personal information"
+      ],
+      "correctOption": 2,
+      "explanation": "A certificate helps authenticate a domain for a secure connection; it does not validate business claims, investment returns or regulatory approval."
+    },
+    {
+      "id": "CT-A06-M22-L04-Q03",
+      "prompt": "Which statement best describes a VPN?",
+      "options": [
+        "It makes every website trustworthy",
+        "It creates an encrypted tunnel to a VPN endpoint, making the provider part of the trust model",
+        "It removes malware from the device",
+        "It guarantees complete anonymity from every party"
+      ],
+      "correctOption": 1,
+      "explanation": "A VPN protects traffic between the device and its VPN endpoint, but users must consider the provider and remain alert to phishing and endpoint risks."
+    },
+    {
+      "id": "CT-A06-M22-L04-Q04",
+      "prompt": "Your browser displays an unexpected certificate warning on a banking website. What is the safest action?",
+      "options": [
+        "Ignore it because the bank is familiar",
+        "Enter your password to test whether the page works",
+        "Install a certificate from a pop-up message",
+        "Stop, avoid entering sensitive information and verify through a trusted route"
+      ],
+      "correctOption": 3,
+      "explanation": "A certificate warning means the browser cannot confidently validate the expected connection. Do not bypass it on a sensitive service; verify independently or contact support."
+    }
+  ]
+},
   "CT-A06-M22-L05": {
     "lessonId": "CT-A06-M22-L05",
     "version": "1.0",
