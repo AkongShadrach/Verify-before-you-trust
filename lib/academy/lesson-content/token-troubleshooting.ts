@@ -1667,7 +1667,7 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
   "CT-A07-M27-L06": {
     "lessonId": "CT-A07-M27-L06",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1739,6 +1739,196 @@ export const TOKEN_TROUBLESHOOTING_LESSON_CONTENT: AcademyLessonContentRecord = 
         "tone": "warning",
         "title": "Stop if troubleshooting asks you to surrender control",
         "body": "Never provide wallet secrets, install unknown recovery tools or approve an unexplained transaction just to fix a display or connection problem."
+      },
+      {
+        "type": "heading",
+        "text": "Establish a safe starting point"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before troubleshooting, pause and determine whether the wallet is still under your control. If there are unexpected outgoing transfers, unknown approvals, suspicious software or a possible disclosure of recovery material, treat the situation as a potential security incident rather than an ordinary display fault. Do not continue experimenting with a wallet that may be compromised."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to answer before changing anything",
+        "items": [
+          "What exactly is failing: display, connection, transaction submission, confirmation or account access?",
+          "When did the issue begin, and what changed immediately beforehand?",
+          "Is the problem limited to one device, wallet application, network or account?",
+          "Does a trusted public explorer show the same information as the wallet?",
+          "Is there evidence of an unknown transaction, permission or connected application?",
+          "Can the issue be investigated without deleting local data, exposing secrets or signing a transaction?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Use a risk-based troubleshooting order"
+      },
+      {
+        "type": "paragraph",
+        "text": "Troubleshooting should move from observation to low-risk checks and only then to carefully controlled changes. Checking a public transaction hash is generally less risky than changing wallet permissions. Restarting an application is usually less destructive than clearing its data. Reinstalling, restoring a wallet or migrating assets can have serious consequences and should not be treated as routine first steps."
+      },
+      {
+        "type": "steps",
+        "title": "Order actions from lower to higher risk",
+        "items": [
+          "Observe and record the error without interacting with suspicious prompts.",
+          "Check connectivity, application status, network selection and public explorer data.",
+          "Consult the wallet's independently reached official documentation and service notices.",
+          "Try reversible actions such as refreshing the interface or restarting the application when official guidance supports them.",
+          "Review any proposed configuration change, its source and how to restore the previous setting.",
+          "Pause before clearing data, reinstalling, restoring, changing signing permissions or moving assets.",
+          "Escalate to verified support when the next action is unclear or could affect access to funds."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "One change at a time",
+        "body": "Changing several settings together makes it harder to identify the cause and may introduce new problems. Record the original setting, make one understood change and verify the result before proceeding."
+      },
+      {
+        "type": "heading",
+        "text": "Protect recovery readiness before maintenance"
+      },
+      {
+        "type": "paragraph",
+        "text": "A self-custody wallet may depend on recovery material or another documented recovery mechanism. Clearing application data or uninstalling the wallet can remove local access information. Before maintenance, confirm that the genuine wallet supports the recovery method you intend to use and that you understand the process. Never test a recovery phrase by entering it into a website, online form, chat or tool claiming to validate it."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Pre-maintenance safety checks",
+        "items": [
+          "Identify the exact wallet application and verify its official source.",
+          "Read the wallet's current recovery and backup documentation.",
+          "Confirm that the recovery method belongs to the correct wallet and account.",
+          "Understand whether the proposed action clears cache, local data or the entire wallet profile.",
+          "Make sure you can access required authentication methods for related accounts.",
+          "Do not store recovery material in screenshots, email drafts, cloud notes or support tickets.",
+          "If recovery readiness is uncertain, stop and seek verified guidance before destructive maintenance."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Handle token approvals and connected applications carefully"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some wallet problems arise after connecting to a decentralised application or granting a token allowance. A token approval may allow a contract to spend tokens within the approved limits. Disconnecting a website from a wallet interface does not necessarily revoke an on-chain allowance. If an approval is unfamiliar, verify the contract and permission through trusted tools and the wallet's official guidance. Revoke only when you understand the transaction, network and fee requirements."
+      },
+      {
+        "type": "steps",
+        "title": "Review an unfamiliar wallet permission",
+        "items": [
+          "Stop interacting with the suspicious application and do not sign further prompts.",
+          "Identify the network and token involved in the permission.",
+          "Inspect the contract address and allowance using a reputable, independently reached source.",
+          "Compare the permission with the action you intended to perform.",
+          "Use official wallet guidance or a trusted permission-management tool to understand revocation.",
+          "Verify the revocation transaction and its outcome on the correct network.",
+          "Remember that revocation may require a network fee and does not reverse transfers that already occurred."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Disconnecting is not always revoking",
+        "body": "Removing a website connection from the wallet interface may not cancel an on-chain token allowance. Verify the actual permission and its status rather than relying only on a disconnected-app label."
+      },
+      {
+        "type": "heading",
+        "text": "Know when to escalate instead of continuing"
+      },
+      {
+        "type": "paragraph",
+        "text": "Escalation is appropriate when evidence suggests compromise, when a transaction's status is unclear, when a wallet recovery process is not understood, or when the next proposed step could irreversibly affect assets. Use the wallet provider's official support channel, the receiving exchange's verified support route or an appropriate incident-response professional. Support should be able to explain why it needs each piece of information."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Escalation triggers",
+        "items": [
+          "An outgoing transaction or approval you did not authorise.",
+          "A recovery phrase or private key may have been exposed.",
+          "The wallet application or extension may be counterfeit or compromised.",
+          "A transaction is stuck and the correct next step is not clear.",
+          "A proposed fix requires signing an unfamiliar message or transaction.",
+          "The wallet may be unrecoverable after local data loss.",
+          "A provider or support agent asks for secrets, remote access or an unexplained payment."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A rushed fix could destroy access",
+        "setting": "A student in Ugep uses a self-custody wallet on a phone with limited storage.",
+        "situation": "The wallet crashes after an update. A video comment recommends clearing all app data. The student is unsure whether the wallet's recovery method is backed up and can be used.",
+        "evidence": [
+          "The wallet crashes after a software update.",
+          "No evidence yet shows that the blockchain account or assets are missing.",
+          "Clearing app data may remove local wallet information.",
+          "The student has not confirmed recovery readiness."
+        ],
+        "decision": "Should the student clear all application data immediately?",
+        "consequence": "The student may lose local access and be unable to restore the wallet if the recovery method is unavailable or incorrect.",
+        "response": "Do not clear data yet. Record the error, check official maintenance guidance and confirm the genuine wallet's recovery process. Use lower-risk troubleshooting first and seek verified support if recovery readiness remains uncertain."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence without exposing sensitive information"
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful troubleshooting record allows another person to reproduce the reasoning without receiving control of the wallet. Record timestamps, application versions, network details, public transaction hashes, exact error messages and each action taken. Redact account identifiers or personal information when they are not needed. Never include recovery phrases, private keys, passwords, PINs, OTPs, authentication backup codes or secret API credentials."
+      },
+      {
+        "type": "steps",
+        "title": "Prepare a support-ready incident summary",
+        "items": [
+          "Describe the expected behaviour and the actual behaviour.",
+          "Record the time the issue started and any recent application or network changes.",
+          "Identify the wallet application, version, device and selected network.",
+          "Include a public transaction hash only when relevant to the problem.",
+          "List the checks already completed and their results.",
+          "Attach redacted screenshots that show the error without exposing secrets.",
+          "State whether any unfamiliar transaction, approval or support contact appeared.",
+          "Ask the provider for the next documented safe step; do not grant remote access or disclose wallet secrets."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A suspicious approval during routine troubleshooting",
+        "setting": "A small business owner in Calabar tries to fix a token display problem after adding a custom network.",
+        "situation": "A wallet notification shows a new token allowance for a contract the owner does not recognise. A chat contact says the owner should approve a second transaction to reverse the first.",
+        "evidence": [
+          "The token display issue began after following an unverified tutorial.",
+          "The allowance contract is unfamiliar.",
+          "The proposed second transaction has not been independently explained.",
+          "The helper contacted the owner through an unsolicited message."
+        ],
+        "decision": "Should the owner sign the proposed reversal transaction?",
+        "consequence": "The second signature may authorise another harmful action or increase the attacker's access.",
+        "response": "Do not sign. Stop interacting with the helper, preserve the public transaction and approval details, and inspect the permission through trusted wallet documentation and a reputable tool. Escalate through verified support and treat any exposed recovery material as compromised."
+      },
+      {
+        "type": "heading",
+        "text": "Apply a final verification before closing the issue"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not mark a wallet issue resolved merely because an error message disappears. Confirm the expected result using an appropriate independent source: a correct network and address, a public transaction record, a verified service-status update or a documented wallet operation. Check that no unexpected permissions or transactions remain and that the user can continue safely without exposing wallet control material."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete a safe troubleshooting case review",
+        "items": [
+          "Select a hypothetical wallet problem such as a missing token, pending transfer, connection error or unfamiliar approval.",
+          "Write the symptom and the expected behaviour in one or two sentences.",
+          "Identify the network, wallet application and public evidence that would help verify the issue.",
+          "Order the proposed checks from lowest risk to highest risk.",
+          "Mark any destructive action, secret disclosure, unexplained signature or remote-access request as a stop condition.",
+          "Record the exact evidence that would demonstrate the issue is resolved.",
+          "Prepare a support summary containing only necessary non-secret information.",
+          "Conclude whether the case is a display issue, provider issue, transaction issue or potential security incident."
+        ]
       },
       {
         "type": "professional-insight",
