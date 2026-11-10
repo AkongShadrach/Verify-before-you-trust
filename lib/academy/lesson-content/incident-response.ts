@@ -4,7 +4,7 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A08-M29-L01": {
     "lessonId": "CT-A08-M29-L01",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -87,6 +87,172 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "Avoid clicking suspicious links, confronting a suspected attacker, deleting evidence or sharing passwords and recovery codes. Start with safe verification and containment."
       },
       {
+        "type": "heading",
+        "text": "Understand the incident response lifecycle"
+      },
+      {
+        "type": "paragraph",
+        "text": "Incident response is a structured process for preparing for, recognising, assessing, containing and recovering from security events. It is not limited to large organisations or sophisticated cyberattacks. An individual who notices an unauthorised account change, a family member whose phone is stolen or a small business facing a suspicious payment can use the same basic discipline: protect people and essential services, limit further harm, preserve reliable evidence and seek appropriate help."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common incident categories",
+        "items": [
+          "Account compromise: someone gains or may have gained unauthorised access to an email, social, cloud or financial account.",
+          "Malware or device compromise: malicious software or unauthorised remote access may affect a phone, laptop or business computer.",
+          "Data exposure: personal, customer, identity or business information is disclosed to an unauthorised person.",
+          "Financial fraud: an unauthorised transfer, payment request, card transaction or wallet interaction occurs.",
+          "Service disruption: an account, device, website or business system becomes unavailable or unreliable.",
+          "Physical and digital loss: a stolen device, SIM compromise or misplaced storage device creates a risk to accounts or information.",
+          "Insider or access misuse: a person with legitimate access uses it outside the authority or purpose granted."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish an incident from an ordinary problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "A slow application, failed login or missing notification may result from a service outage, configuration error, network problem or user mistake. The same symptom may also be part of an attack. Consider whether there is evidence of unauthorised access, unexplained changes, unexpected disclosure, financial impact or deliberate disruption. Verify alerts by opening the genuine service independently rather than following links in the alert itself."
+      },
+      {
+        "type": "steps",
+        "title": "A simple incident assessment",
+        "items": [
+          "Describe the observable event without guessing who caused it.",
+          "Identify which account, device, person, payment, service or information may be affected.",
+          "Check whether the event is confirmed or only suspected, and identify the evidence supporting that assessment.",
+          "Consider whether harm is continuing, such as an active session, ongoing transfer, exposed secret or spreading malware.",
+          "Identify immediate safety, financial, privacy or business consequences.",
+          "Decide whether the incident requires urgent help from a service provider, financial institution, technical responder or relevant authority.",
+          "Record what is known, what remains uncertain and what action has already been taken."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Classify with care; do not delay urgent protection",
+        "body": "You do not need to prove an attack before taking proportionate protective action. If an account or payment may be actively at risk, use verified channels to protect it while continuing to establish the facts."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the impact and priority"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every incident has the same urgency. A suspicious login to an account containing financial and identity information may require faster action than an isolated failed login with no other evidence. Consider the sensitivity of the information, the number of people affected, the value or importance of assets, whether the attacker may still have access and whether essential services are disrupted. A small event can still be serious when it affects a critical account or a vulnerable person."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Factors that influence incident priority",
+        "items": [
+          "Continuing access: an unknown person may still be signed in or controlling a device.",
+          "Sensitive information: identity documents, customer records, health details or account credentials may be exposed.",
+          "Financial impact: unauthorised transactions or payment instructions may still be in progress.",
+          "Scope: multiple accounts, devices, employees, customers or family members may be affected.",
+          "Availability: important services or business operations may be unavailable.",
+          "Safety: the event may involve threats, stalking, coercion or physical danger.",
+          "Time sensitivity: a bank, exchange or service provider may have a limited opportunity to investigate or intervene."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A suspicious alert or a genuine account incident?",
+        "setting": "A student in Ugep receives an email claiming that their school email password was changed.",
+        "situation": "The student does not recognise the change and sees a link in the email inviting them to restore access. They are unsure whether the message is genuine or a phishing attempt.",
+        "evidence": [
+          "The student did not request a password change.",
+          "The email contains a link and creates concern about losing access.",
+          "The student has not yet checked the account through the official school portal.",
+          "There is not yet confirmed evidence that an attacker accessed the account."
+        ],
+        "decision": "Should the student click the email link or dismiss the alert?",
+        "consequence": "Clicking an unverified link may expose credentials, while ignoring a genuine account change may allow unauthorised access to continue.",
+        "response": "Do not use the email link. Open the school's known official portal independently, check account security and contact the authorised school IT contact if the change is confirmed or cannot be explained. Preserve the email as evidence."
+      },
+      {
+        "type": "heading",
+        "text": "Know your role and when to escalate"
+      },
+      {
+        "type": "paragraph",
+        "text": "An individual user can take sensible first steps, but should not attempt complex forensic work or confront a suspected attacker. A workplace incident may need to be escalated to a supervisor, IT team, security lead, data-protection contact or management according to organisational procedures. Financial incidents should be reported promptly to the relevant bank, payment provider or exchange through independently verified channels. Suspected crimes may require reporting to the appropriate authority. If there is immediate physical danger, prioritise personal safety and contact local emergency assistance."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Escalate when",
+        "items": [
+          "You cannot regain control of an important account or device.",
+          "Money has moved or a payment instruction may still be in progress.",
+          "Sensitive personal, customer or organisational information may have been exposed.",
+          "Malware, ransomware or unauthorised remote access may be active.",
+          "Several people, systems or locations are affected.",
+          "The incident involves threats, coercion, physical safety or suspected criminal activity.",
+          "You are unsure how to contain the issue without destroying evidence or causing more harm."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not take risky investigative action",
+        "body": "Do not retaliate, hack back, threaten a suspected attacker, publish private information or run unknown recovery tools. Do not delete devices, messages or logs simply to make the problem disappear. Seek qualified help when the response is beyond your role."
+      },
+      {
+        "type": "heading",
+        "text": "Prepare before an incident occurs"
+      },
+      {
+        "type": "steps",
+        "title": "Basic personal and small-business readiness",
+        "items": [
+          "Know how to reach official support for important email, banking, wallet and cloud accounts without using a link from a suspicious message.",
+          "Keep devices, applications and security tools updated through trusted sources.",
+          "Use unique passwords and strong multi-factor authentication for important accounts.",
+          "Maintain backups of important files and periodically check that they can be restored.",
+          "Know who to contact at work or school when an account, device or service is compromised.",
+          "Keep essential account recovery information securely stored and never place recovery phrases or passwords in an incident report.",
+          "Agree how to communicate if email or a primary messaging account becomes unavailable.",
+          "Record key service-provider contacts and reporting routes in a secure, accessible place."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A small business prepares for an incident",
+        "setting": "A retail business in Calabar relies on email, a POS terminal, mobile banking and a shared laptop.",
+        "situation": "The owner realises that staff do not know whom to contact if the business email is compromised or a suspicious transfer occurs. There is no written response process and important records are stored only on the shared laptop.",
+        "evidence": [
+          "Several essential business services depend on a small number of accounts and devices.",
+          "Staff are unsure who has authority to report an incident.",
+          "There is no tested backup of important business records.",
+          "The business has not documented official support contacts."
+        ],
+        "decision": "Should the owner wait for an incident before creating a response plan?",
+        "consequence": "Confusion during an incident may delay containment, increase financial loss and make evidence harder to preserve.",
+        "response": "Assign response responsibilities, record verified support and reporting routes, protect account access and create tested backups. Make sure staff know how to report suspicious activity promptly."
+      },
+      {
+        "type": "heading",
+        "text": "Communicate clearly during an incident"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use a communication channel that is not known to be compromised. Tell affected people what is confirmed, what action they should take and where they can obtain verified updates. Avoid speculation about who is responsible, exaggerated claims or promises that everything will be restored. In a business or school, follow the authorised reporting and communication process and protect personal information when sharing incident details."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create a first-response incident snapshot",
+        "items": [
+          "Choose a realistic incident involving an account, device, payment, information exposure or service disruption.",
+          "Describe what happened using observable facts and identify what remains uncertain.",
+          "List the people, accounts, devices, services and information that may be affected.",
+          "Assess whether harm may still be continuing and identify the most urgent risk.",
+          "Write two proportionate protective actions that do not depend on trusting an unverified message or person.",
+          "Identify the appropriate service provider, workplace contact or authority for escalation.",
+          "List non-secret evidence to preserve and explain how you will keep it secure.",
+          "Record one preparation step that would make the next incident easier to manage."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Incident classification is evidence-led",
         "body": "Responders assess impact, scope, confidence and business consequences. Early classification is provisional and should be updated as reliable evidence becomes available."
@@ -98,56 +264,56 @@ export const INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "A security incident can affect accounts, devices, money, information or service availability. Record evidence and take proportionate action rather than guessing."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M29-L01-Q01",
-        "prompt": "Which statement best describes a cybersecurity incident?",
-        "options": [
-          "Any slow computer",
-          "An event that compromises or credibly threatens information, accounts, devices or services",
-          "Every failed password attempt",
-          "A scheduled software update"
-        ],
-        "correctOption": 1,
-        "explanation": "An incident involves a credible security impact or threat, not simply an ordinary technical issue."
-      },
-      {
-        "id": "CT-A08-M29-L01-Q02",
-        "prompt": "Which security objective concerns preventing unauthorised viewing of information?",
-        "options": [
-          "Availability",
-          "Integrity",
-          "Confidentiality",
-          "Convenience"
-        ],
-        "correctOption": 2,
-        "explanation": "Confidentiality limits information access to authorised people."
-      },
-      {
-        "id": "CT-A08-M29-L01-Q03",
-        "prompt": "A recovery phone number changes without the account owner's permission. What should they do?",
-        "options": [
-          "Ignore it",
-          "Verify the alert independently and secure the account",
-          "Forward the alert to everyone",
-          "Delete all account records"
-        ],
-        "correctOption": 1,
-        "explanation": "An unauthorised recovery change may allow an attacker to maintain access."
-      },
-      {
-        "id": "CT-A08-M29-L01-Q04",
-        "prompt": "Why should an incident record separate facts from assumptions?",
-        "options": [
-          "It makes reports longer",
-          "It helps responders assess evidence without treating guesses as confirmed events",
-          "It hides important details",
-          "It guarantees recovery"
-        ],
-        "correctOption": 1,
-        "explanation": "Evidence-led reporting improves classification and response decisions."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M29-L01-Q01",
+          "prompt": "Which statement best describes a cybersecurity incident?",
+          "options": [
+            "Any slow computer",
+            "An event that compromises or credibly threatens information, accounts, devices or services",
+            "Every failed password attempt",
+            "A scheduled software update"
+          ],
+          "correctOption": 1,
+          "explanation": "An incident involves a credible security impact or threat, not simply an ordinary technical issue."
+        },
+        {
+          "id": "CT-A08-M29-L01-Q02",
+          "prompt": "Which security objective concerns preventing unauthorised viewing of information?",
+          "options": [
+            "Availability",
+            "Integrity",
+            "Convenience",
+            "Confidentiality"
+          ],
+          "correctOption": 3,
+          "explanation": "Confidentiality limits information access to authorised people."
+        },
+        {
+          "id": "CT-A08-M29-L01-Q03",
+          "prompt": "A recovery phone number changes without the account owner's permission. What should they do?",
+          "options": [
+            "Verify the alert independently and secure the account",
+            "Ignore it",
+            "Forward the alert to everyone",
+            "Delete all account records"
+          ],
+          "correctOption": 0,
+          "explanation": "An unauthorised recovery change may allow an attacker to maintain access."
+        },
+        {
+          "id": "CT-A08-M29-L01-Q04",
+          "prompt": "Why should an incident record separate facts from assumptions?",
+          "options": [
+            "It makes reports longer",
+            "It hides important details",
+            "It helps responders assess evidence without treating guesses as confirmed events",
+            "It guarantees recovery"
+          ],
+          "correctOption": 2,
+          "explanation": "Evidence-led reporting improves classification and response decisions."
+        }
+      ]
   },
   "CT-A08-M29-L02": {
     "lessonId": "CT-A08-M29-L02",
