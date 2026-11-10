@@ -287,130 +287,262 @@ export const NETWORK_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A06-M22-L02": {
     "lessonId": "CT-A06-M22-L02",
     "version": "1.0",
-    "estimatedMinutes": 13,
+    "estimatedMinutes": 22,
     "contentStatus": "draft",
     "blocks": [
       {
         "type": "lead",
-        "text": "Public Wi-Fi is convenient in airports, hotels, cafés, schools and other shared spaces. It can also expose users to impersonated hotspots, poorly configured networks and other people on the same local network. You can reduce these risks by verifying the network, limiting sensitive activity and keeping your device protected."
+        "text": "Public Wi-Fi makes it easy to connect in cafés, hotels, airports, schools, libraries and other shared places. The convenience comes with a different trust relationship: you may not control the router, know who else is connected or understand how the network is configured. Public Wi-Fi is not automatically dangerous, but it deserves careful use. Learn how to verify the hotspot, protect your device and avoid exposing important accounts or information."
       },
       {
         "type": "heading",
-        "text": "Understand the security issue"
+        "text": "What makes public Wi-Fi different?"
       },
       {
         "type": "paragraph",
-        "text": "An attacker may create a hotspot with a name similar to a venue's genuine network, exploit weak router settings or attempt to observe unprotected traffic. Modern HTTPS protects much web traffic in transit, but it does not prove that a site is genuine, prevent phishing or make a compromised device safe. Public Wi-Fi risk depends on the network, device, applications and actions taken."
+        "text": "A public or guest Wi-Fi network is provided for use by visitors or people who do not administer the underlying network. It may be operated by a café, hotel, airport, school, event organiser, telecom provider or another organisation. Users share wireless infrastructure, and the operator may apply access rules, registration pages, usage limits or monitoring consistent with its policies and applicable law."
       },
       {
-        "type": "bullet-list",
-        "title": "Keep these points in mind",
-        "items": [
-          "Public Wi-Fi may be genuine, misconfigured or malicious.",
-          "A familiar network name can be imitated.",
-          "HTTPS does not prove a website is honest.",
-          "Mobile data is a useful alternative for sensitive tasks."
-        ]
-      },
-      {
-        "type": "scenario",
-        "title": "Two Wi-Fi names at a café",
-        "setting": "A learner in Lagos visits a café and sees two networks: one named after the café and another with a similar name ending in 'Free'.",
-        "situation": "A person nearby says the free network is faster and asks the learner to sign in through a page requesting an email password and mobile banking details.",
-        "evidence": [
-          "The venue has not confirmed the second network.",
-          "The sign-in page requests unrelated sensitive information.",
-          "The network name is similar but not identical.",
-          "The learner only needs to check a public timetable."
-        ],
-        "decision": "Should the learner connect to the faster network and enter the requested details?",
-        "consequence": "The learner may connect to an attacker-controlled hotspot and disclose credentials.",
-        "response": "Ask venue staff for the exact network name and whether a password or captive portal is expected. Do not enter banking credentials into a Wi-Fi sign-in page. Use mobile data for sensitive tasks when practical."
+        "type": "paragraph",
+        "text": "The word public does not mean that every person on the network can automatically read every other person's traffic. Modern Wi-Fi security and encrypted application connections provide important protections. However, a shared network can still expose users to lookalike hotspots, misconfiguration, insecure services, malicious captive portals, device discovery and social engineering. Your own device settings and browsing choices also matter."
       },
       {
         "type": "heading",
-        "text": "Practical protection"
+        "text": "Recognise the risks without exaggerating them"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Risks to consider on public Wi-Fi",
+        "items": [
+          "Lookalike hotspots: an attacker may create a network name similar to the venue's legitimate Wi-Fi.",
+          "Rogue access points: an unauthorised access point may be placed where visitors expect to find a genuine service.",
+          "Weak or open network configuration: some hotspots may not protect the wireless link adequately.",
+          "Captive-portal deception: a fake sign-in page may ask for email, social-media or payment credentials unrelated to legitimate access.",
+          "Unnecessary device sharing: file sharing, discovery or remote-access services may expose information or services on your device.",
+          "Insecure applications or websites: data may be at risk if an application uses weak protection or a user ignores security warnings.",
+          "Shoulder surfing and physical observation: people nearby may see passwords, messages, payment details or verification codes on your screen."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A hotspot operator may be able to observe some connection metadata, such as the devices connecting, timing, data volume or domain-related information, depending on the network and protocols. Proper HTTPS encryption protects the contents of many web sessions in transit, but does not hide every detail or protect information entered into a fraudulent website. Do not assume that encryption makes every activity private from every party."
+      },
+      {
+        "type": "heading",
+        "text": "Verify the hotspot before connecting"
       },
       {
         "type": "steps",
-        "title": "Safer public Wi-Fi habits",
+        "title": "Confirm that the network is genuine",
         "items": [
-          "Confirm the exact network name and connection instructions with venue staff using an independent interaction.",
-          "Avoid networks that unexpectedly request banking PINs, wallet recovery phrases or unrelated account passwords.",
-          "Prefer mobile data for banking or other high-impact activity when practical.",
-          "Keep device software and applications updated; use a strong screen lock.",
-          "Disable automatic connection to open networks and remove networks you no longer use.",
-          "Use HTTPS and check the domain carefully, while remembering that HTTPS does not prove the site itself is legitimate.",
-          "Turn off file sharing and unnecessary discovery features on public networks.",
-          "Disconnect when finished and review saved networks periodically."
+          "Ask venue staff for the exact Wi-Fi network name and any official access instructions.",
+          "Check the spelling carefully; names with extra words, altered characters or unusual punctuation may be imitations.",
+          "Do not rely on a network name alone. A name can be copied by another access point.",
+          "Use information displayed through an official venue channel or confirmed directly with staff.",
+          "Be cautious if the connection page requests unrelated passwords, one-time codes or sensitive identity information.",
+          "If the venue cannot confirm the network, use a trusted mobile-data connection instead."
         ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A captive portal is a web page that may appear before a hotspot grants internet access. A legitimate portal might request acceptance of terms, a room number, a ticket code or a limited registration detail. The exact process depends on the venue. A request for your email password, bank PIN, wallet recovery phrase or one-time authentication code is not a normal requirement for basic Wi-Fi access. Stop if a portal asks for credentials that do not make sense."
       },
       {
         "type": "callout",
         "tone": "warning",
-        "title": "Do not rely on the network name alone",
-        "body": "A copied SSID can look identical to a legitimate hotspot. Confirm the network through the venue's official instructions, and never provide secrets unrelated to network access."
+        "title": "Beware of lookalike Wi-Fi names",
+        "body": "A hotspot named after a familiar café, airport or hotel is not automatically operated by that venue. Confirm the exact network independently. Do not choose a network simply because it has the strongest signal or appears first in the list."
+      },
+      {
+        "type": "heading",
+        "text": "Protect your device before joining"
+      },
+      {
+        "type": "steps",
+        "title": "Prepare your phone or computer",
+        "items": [
+          "Install operating-system and application updates through official settings.",
+          "Keep a strong screen lock enabled and lock the device when you leave it unattended.",
+          "Turn off automatic connection to unknown or previously used public networks.",
+          "Disable file sharing, network discovery and unnecessary remote-access services while on a shared network.",
+          "Use the device firewall and built-in security protections where supported.",
+          "Keep Bluetooth and other discovery features off when you do not need them.",
+          "Remove old public networks from the saved list when they are no longer needed.",
+          "Avoid installing a certificate, profile, application or configuration tool supplied by an unknown hotspot operator."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The names and locations of these settings vary by operating system and device version. Use the manufacturer's official guidance. Do not disable security protections simply because a public network's sign-in page tells you to. If a venue requires unusual configuration changes, verify the request through an independent official channel before proceeding."
+      },
+      {
+        "type": "heading",
+        "text": "Choose the right activities for a public connection"
+      },
+      {
+        "type": "paragraph",
+        "text": "For routine browsing, reading public information or checking non-sensitive content, a verified public hotspot may be reasonable. For banking, business administration, cryptocurrency management, confidential work or account recovery, prefer a trusted mobile-data connection or a network you control. If you must use public Wi-Fi for an important task, use a trusted device, verify the service address, use the official application or website and ensure the account has strong authentication."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Activities that deserve extra caution",
+        "items": [
+          "Signing in to primary email or password-manager accounts.",
+          "Accessing banking, payment or mobile-money services.",
+          "Managing cryptocurrency wallets, exchange accounts or recovery settings.",
+          "Uploading identity documents, private photographs or confidential work files.",
+          "Approving account recovery or high-impact security changes.",
+          "Accessing administrator consoles, business systems or sensitive customer records."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand HTTPS and VPN protection"
+      },
+      {
+        "type": "paragraph",
+        "text": "HTTPS helps encrypt information exchanged between your browser or application and the service you actually reached. Check that the domain is correct and that the browser does not show a certificate or security warning. A padlock or secure-connection indicator does not certify that a business is honest; phishing websites can also use HTTPS. Always verify the spelling and identity of the destination before entering information."
+      },
+      {
+        "type": "paragraph",
+        "text": "A reputable VPN can create an encrypted tunnel between your device and a VPN provider, which may reduce exposure to some local-network observation. It changes whom you trust: the VPN provider can see certain connection information and may have access to traffic metadata. A VPN does not prevent phishing, malicious downloads, unsafe applications, weak passwords or fraudulent payment requests. Avoid unknown free VPN applications that request excessive permissions or make unrealistic privacy promises."
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Encryption helps protect the connection, not the decision",
+        "body": "HTTPS and a reputable VPN can protect data in transit in different ways. Neither proves that a website, hotspot operator, application or payment request is legitimate."
+      },
+      {
+        "type": "heading",
+        "text": "Avoid unsafe captive-portal and login behaviour"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some public hotspots ask visitors to accept terms, enter a room number or use a temporary access code. Treat the portal as a separate website that needs verification. Do not enter your main email password simply because a portal offers social sign-in, and do not reuse a banking or work password to obtain internet access. If a service offers an official guest registration method, use only the information reasonably required and review what you are agreeing to."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the portal redirects to an unfamiliar domain, asks you to install an unknown application or requests a one-time code sent for another service, stop. Disconnect and ask venue staff to confirm the approved access process. Do not approve an authentication prompt that you did not initiate."
+      },
+      {
+        "type": "heading",
+        "text": "After using public Wi-Fi"
+      },
+      {
+        "type": "steps",
+        "title": "Close the connection safely",
+        "items": [
+          "Disconnect from the hotspot when you no longer need it.",
+          "Turn off automatic connection to the network if you do not need to use it again.",
+          "Forget the network if you do not trust it or do not expect to return.",
+          "Close sensitive application sessions and sign out where appropriate, especially on a shared device.",
+          "Check that no unexpected configuration profile, certificate or application was installed.",
+          "Review important account activity if you entered credentials or approved a sign-in while connected.",
+          "Report suspicious captive portals or network names to the venue through an independently verified channel."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Disconnecting from Wi-Fi does not automatically sign you out of websites or revoke sessions. If you used a sensitive account and suspect the network or portal was fraudulent, use a trusted connection to change exposed credentials, revoke unfamiliar sessions and review account activity."
+      },
+      {
+        "type": "scenario",
+        "title": "The two airport hotspots",
+        "setting": "A traveller at an airport in Lagos sees two wireless networks with nearly identical names. One is confirmed by airport staff; the other has a stronger signal and opens a page asking for an email password and a one-time code.",
+        "situation": "The traveller is in a hurry to send a work document and considers using the stronger network because it appears easier to connect.",
+        "evidence": [
+          "The venue has independently confirmed only one network name.",
+          "The second hotspot uses a similar but different name.",
+          "Its portal asks for an email password and a one-time code.",
+          "The traveller can use mobile data if the hotspot cannot be verified."
+        ],
+        "decision": "Should the traveller use the stronger hotspot or choose a verified connection?",
+        "consequence": "The lookalike hotspot may be designed to collect credentials. Entering the email password and code could expose the traveller's primary account and other services that depend on it.",
+        "response": "Do not join the unverified hotspot or enter the requested credentials. Use the network confirmed by airport staff or mobile data. If credentials were already entered, use a trusted connection to change the password, revoke sessions and review account activity."
+      },
+      {
+        "type": "heading",
+        "text": "Respond to suspected public Wi-Fi exposure"
+      },
+      {
+        "type": "steps",
+        "title": "Take measured action",
+        "items": [
+          "Disconnect from the suspicious hotspot and do not revisit its portal.",
+          "From a trusted connection, identify whether you entered a password, one-time code, payment detail or personal information.",
+          "Change exposed credentials through the official service and revoke sessions you do not recognise.",
+          "Review recent account activity, recovery details and financial transactions.",
+          "Contact the bank, service provider or workplace security team if sensitive information or business access may be exposed.",
+          "Preserve suspicious portal addresses, screenshots and alerts without publishing private account details.",
+          "Report the hotspot to the venue or appropriate provider through a verified channel."
+        ]
       },
       {
         "type": "professional-insight",
-        "title": "Encryption protects a channel, not the user's judgement",
-        "body": "HTTPS and properly configured VPN tunnels can protect traffic against some local interception, but they do not prevent phishing, malicious downloads, compromised endpoints or fraudulent services. Analysts distinguish transport confidentiality from endpoint trust and application authenticity."
+        "title": "Public Wi-Fi risk is a combination of network and endpoint controls",
+        "body": "Security practitioners assess the hotspot's authentication, encryption, segmentation, captive portal, DNS behaviour and client isolation alongside endpoint configuration and application protections. Users should not attempt unauthorised network testing; report concerns to the network owner or authorised security team."
       },
       {
         "type": "callout",
         "tone": "takeaway",
-        "title": "Verify before you trust",
-        "body": "Verify the hotspot independently and keep sensitive account activity off untrusted networks when possible."
+        "title": "Verify the hotspot before trusting the connection",
+        "body": "Confirm the network independently, protect your device, avoid unnecessary sensitive activity, verify websites and sign out of important sessions. If a hotspot asks for credentials that do not belong to its access process, stop."
+      },
+      {
+        "type": "practical-action",
+        "title": "Review your public Wi-Fi settings",
+        "text": "On a device you own, review saved Wi-Fi networks and automatic-connection settings. Remove networks you no longer trust, turn off unnecessary sharing and identify a safer alternative for banking or sensitive work when you are away from home."
       }
     ],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M22-L02-Q01",
-        "prompt": "What is the safest way to confirm a café's Wi-Fi network?",
+        "prompt": "What is the safest way to confirm a public Wi-Fi network is genuine?",
         "options": [
-          "Choose the strongest signal",
-          "Ask venue staff or check official venue instructions",
-          "Use any network with the café's logo",
-          "Enter banking details into its portal"
+          "Choose the network with the strongest signal",
+          "Select the first network in the list",
+          "Confirm the exact network name through an independently verified venue channel",
+          "Trust any network that uses the venue's logo"
         ],
-        "correctOption": 1,
-        "explanation": "Verify the network name and access process through a trusted venue source."
+        "correctOption": 2,
+        "explanation": "Network names and logos can be copied. Confirm the exact network with venue staff or an official channel before connecting."
       },
       {
         "id": "CT-A06-M22-L02-Q02",
-        "prompt": "What does HTTPS NOT guarantee?",
+        "prompt": "A public Wi-Fi sign-in page asks for your email password and a one-time code sent for your email account. What should you do?",
         "options": [
-          "That the connection to the site is encrypted in transit",
-          "That the website itself is legitimate and non-fraudulent",
-          "That a browser can validate a certificate",
-          "That data is protected against some local interception"
+          "Provide both details so the connection works",
+          "Stop and verify the access process with the venue through an independent channel",
+          "Use your banking PIN instead",
+          "Approve the request because the page has a padlock"
         ],
         "correctOption": 1,
-        "explanation": "HTTPS protects the connection to the named site; it does not establish that the site is trustworthy."
+        "explanation": "A hotspot should not need your primary email password or its authentication code for ordinary guest access. Stop and verify the portal."
       },
       {
         "id": "CT-A06-M22-L02-Q03",
-        "prompt": "A hotspot sign-in page asks for your bank PIN. What should you do?",
+        "prompt": "What does a VPN NOT guarantee when using public Wi-Fi?",
         "options": [
-          "Enter it to gain access",
-          "Stop and do not provide the PIN",
-          "Send it to the café",
-          "Use your wallet recovery phrase instead"
+          "It may encrypt a tunnel between your device and the VPN provider",
+          "It changes which provider you trust with some connection information",
+          "It prevents every phishing website, malicious application and fraudulent payment request",
+          "It may reduce some exposure to local-network observation"
         ],
-        "correctOption": 1,
-        "explanation": "Wi-Fi access should not require banking secrets or wallet recovery phrases."
+        "correctOption": 2,
+        "explanation": "A VPN is not protection against phishing, malware, unsafe applications or dishonest services. Continue verifying websites and requests."
       },
       {
         "id": "CT-A06-M22-L02-Q04",
-        "prompt": "Why can mobile data be preferable for sensitive activity?",
+        "prompt": "You entered your email password into a suspicious public Wi-Fi portal. What is the best response?",
         "options": [
-          "It avoids using an unknown public hotspot",
-          "It guarantees every website is safe",
-          "It removes the need for MFA",
-          "It prevents all phishing"
+          "Disconnect and use a trusted connection to change the exposed password, revoke unfamiliar sessions and review account activity",
+          "Assume the portal cannot have stored the password",
+          "Send the password to venue staff to investigate",
+          "Keep using the hotspot until the connection expires"
         ],
         "correctOption": 0,
-        "explanation": "Using your own mobile connection can avoid some risks associated with untrusted local Wi-Fi."
+        "explanation": "Treat the credential as exposed. Secure the account through its official service from a trusted connection and check for unauthorised access."
       }
     ]
   },
