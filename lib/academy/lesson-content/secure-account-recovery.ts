@@ -710,5 +710,253 @@ export const SECURE_ACCOUNT_RECOVERY_LESSON_CONTENT: AcademyLessonContentRecord 
         "explanation": "Use the provider's official sign-in process and keep the codes private. After regaining access, review active sessions and authenticators and revoke access from the missing device where possible."
       }
     ]
+  },
+
+  "CT-A02-M05-L04": {
+    "lessonId": "CT-A02-M05-L04",
+    "version": "1.0",
+    "estimatedMinutes": 22,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Account recovery is a moment when people are especially vulnerable. They may be worried about losing access to money, work, private messages or important records. Criminals exploit that urgency by pretending to be platform support, bank staff, mobile network representatives, colleagues or recovery specialists. They may claim that your account is blocked, that unusual activity has been detected or that they can restore access if you provide a code. This lesson teaches you to recognise fake recovery requests, verify the real recovery route and protect the evidence when an attack is attempted."
+      },
+      {
+        "type": "heading",
+        "text": "Why fake recovery requests work"
+      },
+      {
+        "type": "paragraph",
+        "text": "An attacker does not always need to break a password or defeat multi-factor authentication. They may persuade the account owner to hand over the information needed to complete a legitimate sign-in or reset. Recovery messages are effective because they combine fear, urgency and apparent authority. A person who believes an account will be permanently disabled may act before checking who contacted them. A convincing logo, caller ID, profile photograph or knowledge of your name does not prove that a request is genuine."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common pressure tactics",
+        "items": [
+          "Claiming that your account will be deleted, suspended or permanently locked unless you act immediately.",
+          "Pretending to be technical support, a bank fraud officer, a mobile network agent or an organisation's IT administrator.",
+          "Saying that a recovery code, OTP, password or security-key approval is needed to verify your identity.",
+          "Offering to recover an account for a fee or asking you to install remote-access software.",
+          "Sending a link to a look-alike login or recovery page.",
+          "Moving the conversation to a private messaging channel to avoid official support procedures.",
+          "Threatening to expose private information or promising to restore access if you cooperate."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the information criminals want"
+      },
+      {
+        "type": "paragraph",
+        "text": "A fake recovery request may ask for more than a password. Treat the following as sensitive authentication information: one-time passwords, authenticator codes, recovery codes, password-reset links, security-key approvals, backup email access, SIM or number-transfer authorisation, identity documents and remote access to your device. Some providers may legitimately ask you to complete identity checks through their official website or application. That does not mean you should send identity documents or authentication secrets to a person who contacts you unexpectedly."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Never read out or forward a sign-in code",
+        "body": "A code arriving on your phone may have been triggered by an attacker who is already trying to sign in. If you share it, you may complete the attacker's login or recovery attempt. Stop the conversation and verify the activity independently."
+      },
+      {
+        "type": "heading",
+        "text": "Common fake recovery scenarios"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Watch for these approaches",
+        "items": [
+          "Fake platform support: an account sends you a direct message claiming to be an official support agent and asks you to confirm a recovery code.",
+          "Fake bank recovery: a caller says your mobile banking profile is blocked and asks for an OTP or card details to restore access.",
+          "SIM-swap pretext: someone claiming to be a network representative asks you to approve a SIM replacement or disclose personal information to prevent a supposed line suspension.",
+          "Fake email recovery: a message says your mailbox is full or compromised and provides a link to a recovery form that captures your password.",
+          "Fake workplace IT: a person impersonates an administrator and asks you to approve a login or share a code to restore access to a work account.",
+          "Paid recovery scam: a social media account promises to recover a hacked profile or wallet in exchange for an upfront payment, password or recovery phrase."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Verify the request independently"
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not use the telephone number, link, email address or support account supplied in the suspicious message as your only verification source. End the unexpected interaction. Open the service's official application or type a known website address yourself. Find its help or account-recovery section from within that trusted route. For a bank or mobile network, use the contact details on the official website, your bank card or an established statement. For workplace accounts, contact the IT or security team using a known internal channel."
+      },
+      {
+        "type": "steps",
+        "title": "A safe verification process",
+        "items": [
+          "Pause. Do not click the link, disclose a code, approve a prompt or install software.",
+          "Identify exactly what the person is asking you to reveal, approve, pay for or change.",
+          "End the incoming call or message conversation without arguing or negotiating.",
+          "Open the official service independently using a trusted application, saved bookmark or known address.",
+          "Check account notifications and sign-in activity from inside the genuine service.",
+          "Contact support through the official help centre or a verified organisational channel.",
+          "If the request concerns a bank account or SIM, contact the institution or network using independently verified contact details.",
+          "Record the suspicious message and report it through the relevant official channel."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Inspect links and sender details without trusting appearances"
+      },
+      {
+        "type": "paragraph",
+        "text": "Look carefully at the actual domain, not just the display name, logo or words in the message. A link can show a familiar brand name while leading somewhere else. Misspellings, extra words, unusual subdomains, shortened links and unexpected file attachments deserve caution. However, a correctly spelled domain or familiar sender address alone is not proof of legitimacy: accounts and legitimate services can be compromised, and attackers can register convincing look-alike domains. The safest approach is to navigate independently rather than follow an unexpected recovery link."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Questions to ask before trusting a recovery message",
+        "items": [
+          "Was I expecting this recovery action?",
+          "Did I initiate a password reset or sign-in attempt myself?",
+          "Is the sender asking for an OTP, recovery code, password, security-key approval or remote access?",
+          "Does the message create fear or demand immediate action?",
+          "Can I find the same alert by opening the official service independently?",
+          "Can I contact the organisation through a channel I already know is genuine?"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Fake support and remote-access traps"
+      },
+      {
+        "type": "paragraph",
+        "text": "A supposed support agent may ask you to install an application, share your screen or grant remote control so they can fix the account. This can expose messages, saved passwords, banking applications, authenticator notifications and recovery information. Do not install remote-access software or grant control because an unsolicited caller tells you to. If your organisation genuinely uses remote support, initiate the session through its approved process and confirm the technician's identity through a separate trusted channel. End an unexpected remote session immediately if you feel pressured or see activity you did not authorise."
+      },
+      {
+        "type": "heading",
+        "text": "Respond when you have already shared information"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you have disclosed a password, code or recovery link, act quickly from a trusted device. Do not continue communicating with the suspected attacker. Secure the affected account through the official service, change an exposed password, revoke active sessions and remove unfamiliar devices or authentication methods. Replace exposed recovery codes where supported. If your email account is affected, secure it because it may be used to reset other accounts. Contact your bank or mobile network immediately if financial details, mobile banking access or SIM control may be involved."
+      },
+      {
+        "type": "steps",
+        "title": "If you responded to a fake recovery request",
+        "items": [
+          "Stop sharing information and disconnect any unauthorised remote-access session.",
+          "Use a trusted device and independently open the official account or service.",
+          "Change exposed passwords and secure the primary email account where relevant.",
+          "Revoke unfamiliar sessions, devices, app passwords and authentication methods.",
+          "Replace recovery codes or reset links that may have been exposed.",
+          "Contact the bank, mobile network or organisation through verified channels if their services are affected.",
+          "Preserve messages, phone numbers, transaction references, timestamps and screenshots as evidence.",
+          "Report the incident and monitor for further sign-in attempts, password resets or financial activity."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The urgent account recovery call",
+        "setting": "A small business owner in Ugep receives a WhatsApp call from someone using the profile photograph and display name of a familiar financial service.",
+        "situation": "The caller says the owner's account has been flagged and will be blocked. A six-digit OTP arrives while they are speaking. The caller asks the owner to read it out so the account can be restored.",
+        "evidence": [
+          "The owner did not initiate a password reset or sign-in.",
+          "The OTP arrived unexpectedly during the call.",
+          "The caller is asking for a secret authentication code.",
+          "The caller is creating urgency and has not been verified through an official channel."
+        ],
+        "decision": "Should the owner provide the OTP to prevent the account from being blocked?",
+        "consequence": "If the OTP is part of an attacker's sign-in or recovery attempt, sharing it may allow the attacker to access the account. The familiar profile image and display name do not establish the caller's identity.",
+        "response": "The owner should refuse to disclose the OTP, end the call and open the financial service independently through its official application or known website. The owner should check account activity and contact the provider through verified support details. If an unfamiliar login or transaction appears, the owner should report it immediately, secure the account and preserve the call and message evidence."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake workplace administrator",
+        "setting": "An employee at a Nigerian organisation receives an email and follow-up chat from someone claiming to be the IT administrator.",
+        "situation": "The sender says the organisation is upgrading its security system and asks the employee to approve an MFA prompt and send a recovery code to avoid losing access to the work mailbox.",
+        "evidence": [
+          "The employee did not request an account recovery.",
+          "The request asks for both an MFA approval and a recovery code.",
+          "The sender is using an unfamiliar chat account.",
+          "No change notice has been confirmed through the organisation's established IT channel."
+        ],
+        "decision": "What should the employee do before approving or sharing anything?",
+        "consequence": "Approving an attacker-initiated sign-in or disclosing a recovery code may compromise the work mailbox and expose organisational information.",
+        "response": "The employee should deny an unexpected MFA request, never send the recovery code, and contact IT through the known internal help desk or directory. The employee should preserve the email and chat, report the impersonation attempt and follow the security team's instructions."
+      },
+      {
+        "type": "heading",
+        "text": "Preserve evidence and report responsibly"
+      },
+      {
+        "type": "paragraph",
+        "text": "Evidence can help a service provider, bank, mobile network or incident-response team investigate the attempt. Preserve the original message where possible, including sender details, full email headers when available, links as text, timestamps, phone numbers, transaction references and screenshots. Do not click a suspicious link merely to capture it, forward a live malicious link to colleagues without warning or publish private account information. Use the organisation's reporting process or the service's official abuse channel."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Recovery workflows are a high-value social-engineering target",
+        "body": "Security analysts should investigate recovery attempts alongside ordinary authentication events. Correlate password-reset requests, MFA challenges, changes to recovery email or phone, new device enrolments, help-desk contacts and unusual session creation. A sequence of individually plausible events may reveal an account-takeover attempt. Organisations should authenticate help-desk requests using approved procedures, prohibit staff from requesting authentication secrets and require stronger verification for changes to recovery factors. Reported incidents should preserve timestamps, source identifiers and relevant logs while limiting access to sensitive evidence."
+      },
+      {
+        "type": "practical-action",
+        "title": "Create your fake-recovery response routine",
+        "items": [
+          "Save the official support route for your primary email, bank and mobile network.",
+          "Know how to inspect recent sign-ins and revoke sessions for important accounts.",
+          "Decide which trusted person or organisational team you will contact if a recovery request seems suspicious.",
+          "Practise refusing unexpected requests for OTPs, recovery codes and MFA approvals.",
+          "Review whether your recovery email and phone number are still under your control.",
+          "Learn how to report phishing and preserve the original message safely.",
+          "If you manage a team, remind staff that support personnel must never ask them to disclose passwords or authentication codes."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "A recovery request must be verified, not obeyed",
+        "body": "A genuine-looking caller, urgent message or familiar logo does not prove that a recovery request is legitimate. Never surrender passwords, OTPs, recovery codes or MFA approvals to an unsolicited contact. End the interaction and verify through the official service independently. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A02-M05-L04-Q01",
+        "prompt": "A caller claims to be platform support and asks you to read out an OTP that arrived unexpectedly. What is the safest response?",
+        "options": [
+          "Share the code because the caller knows your account name",
+          "Share only the first three digits",
+          "Refuse to disclose it, end the call and verify the alert through the official service",
+          "Forward the code to a colleague to confirm it"
+        ],
+        "correctOption": 2,
+        "explanation": "An unexpected OTP may have been triggered by an attacker's sign-in attempt. Sharing it may complete that attempt. Verify independently through the genuine service."
+      },
+      {
+        "id": "CT-A02-M05-L04-Q02",
+        "prompt": "Which is the strongest way to verify an unexpected account-recovery message?",
+        "options": [
+          "Reply to the message and ask the sender to prove their identity",
+          "Open the service independently through its official app or known website and use its published support route",
+          "Trust the profile photograph and display name",
+          "Use the phone number included in the suspicious message as the only contact"
+        ],
+        "correctOption": 1,
+        "explanation": "Independent navigation avoids relying on contact details supplied by the suspected attacker. Use the genuine service and its established support channels."
+      },
+      {
+        "id": "CT-A02-M05-L04-Q03",
+        "prompt": "A supposed IT administrator asks an employee to approve an unexpected MFA prompt and send a recovery code. What should the employee do?",
+        "options": [
+          "Approve the prompt because it is a workplace request",
+          "Send the recovery code but change the password later",
+          "Approve the prompt only if the sender uses the organisation's logo",
+          "Deny the unexpected prompt, keep the code private and contact IT through a known internal channel"
+        ],
+        "correctOption": 3,
+        "explanation": "An unexpected MFA prompt may be an attacker's login attempt. A logo or display name does not verify the sender. Use the organisation's established IT contact route."
+      },
+      {
+        "id": "CT-A02-M05-L04-Q04",
+        "prompt": "You have already shared a recovery code with a suspicious caller. What is an appropriate response?",
+        "options": [
+          "Secure the account through the official service, replace exposed recovery methods where possible, revoke suspicious sessions and report the incident",
+          "Wait until the caller contacts you again",
+          "Delete the message and assume the code cannot be used",
+          "Send the caller another code to confirm whether the first one worked"
+        ],
+        "correctOption": 0,
+        "explanation": "Treat a disclosed recovery code as compromised. Secure the account using a trusted route, review sessions and authentication methods, replace exposed credentials where supported and report the incident."
+      }
+    ]
   }
 };
