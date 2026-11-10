@@ -510,7 +510,14 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "title": "The first unsafe action is often preventable",
         "body": "Pause before installing, approving, sharing a code or granting access. Verify the person and the request through a separate trusted channel."
       }
-    ],
+    
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not trust urgent installation prompts",
+        "body": "An unexpected alert may be designed to make you install an untrusted application. Verify the warning through the device's official security settings or a trusted support channel."
+      },
+],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M18-L05-Q01",
@@ -783,7 +790,14 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "title": "Verify the publisher and source before you install",
         "body": "A familiar logo, group recommendation or urgent message is not proof that an application is genuine."
       }
-    ],
+    
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A familiar app name does not prove authenticity",
+        "body": "Lookalike applications can copy names, icons and screenshots. Check the developer and distribution source before installing."
+      },
+],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L01-Q01",
@@ -923,7 +937,14 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "title": "The file format does not prove the file is safe",
         "body": "An APK is simply an Android package. Verify who supplied it, why it is needed and how its integrity and updates will be trusted."
       }
-    ],
+    
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Sideloading changes the trust decision",
+        "body": "Installing outside the normal store can bypass some review and update protections. Do not treat a forwarded APK as safe merely because someone you know sent it."
+      },
+],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L02-Q01",
@@ -1207,7 +1228,14 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "title": "A familiar logo is not proof of a genuine application",
         "body": "Verify the exact publisher and store listing through the provider's official channel before trusting the app."
       }
-    ],
+    
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not grant access based on appearance",
+        "body": "A polished interface or familiar logo does not prove an application is legitimate. Verify its source, developer and requested permissions."
+      },
+],
     "knowledgeCheck": [
       {
         "id": "CT-A06-M19-L04-Q01",
