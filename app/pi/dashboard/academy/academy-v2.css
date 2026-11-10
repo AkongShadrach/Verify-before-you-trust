@@ -22,3 +22,37 @@
 .ct-academy-production-structure span{display:flex;align-items:center;gap:10px;color:#c8d8e2;font-size:.79rem}
 .ct-academy-production-structure svg{color:#53c6bd;flex:0 0 auto}
 @media(max-width:680px){.ct-academy-module-overview-card{padding:17px}.ct-academy-module-overview-heading{flex-direction:column}.ct-academy-module-state{white-space:normal}.ct-academy-lesson-row{align-items:flex-start;flex-wrap:wrap;gap:10px}.ct-academy-lesson-row-copy{flex-basis:calc(100% - 52px)}.ct-academy-lesson-open,.ct-academy-lesson-pending{margin-left:48px}.ct-academy-content-production{padding:20px}}
+
+.ct-lesson-content{display:grid;gap:19px;max-width:900px;margin-top:26px}
+.ct-lesson-lead{margin:0;padding:22px 24px;border:1px solid rgba(83,198,189,.22);border-radius:13px;background:rgba(17,55,62,.24);color:#d9e9ee;font-size:1.02rem;line-height:1.85}
+.ct-lesson-paragraph{margin:0;color:#b8cbd6;font-size:.9rem;line-height:1.9}
+.ct-lesson-heading{margin:17px 0 0;color:#fff;font-size:1.35rem;letter-spacing:-.025em}
+.ct-lesson-block,.ct-lesson-scenario,.ct-lesson-insight,.ct-lesson-practical,.ct-lesson-knowledge-check{padding:22px;border:1px solid rgba(120,166,190,.17);border-radius:14px;background:linear-gradient(145deg,#102a3a,#0b202e)}
+.ct-lesson-block h3,.ct-lesson-scenario h3,.ct-lesson-insight h3,.ct-lesson-practical h3{margin:0 0 13px;color:#f2f7fa;font-size:1rem}
+.ct-lesson-block ul,.ct-lesson-block ol,.ct-lesson-scenario ul,.ct-lesson-practical ul{display:grid;gap:10px;margin:0;padding-left:22px;color:#b8cbd6;font-size:.86rem;line-height:1.8}
+.ct-lesson-callout{padding:20px 22px;border:1px solid rgba(120,166,190,.2);border-left:3px solid #53c6bd;border-radius:12px;background:rgba(14,39,53,.9)}
+.ct-lesson-callout>span,.ct-lesson-scenario>span,.ct-lesson-insight>span,.ct-lesson-practical>span,.ct-lesson-knowledge-check>span{display:block;margin-bottom:9px;color:#69d2c7;font-size:.62rem;font-weight:900;letter-spacing:.13em}
+.ct-lesson-callout strong{display:block;color:#f3f7fa;font-size:.94rem}
+.ct-lesson-callout p,.ct-lesson-scenario p,.ct-lesson-insight p{margin:9px 0 0;color:#b8cbd6;font-size:.85rem;line-height:1.8}
+.ct-lesson-callout-warning{border-left-color:#e5ae50}
+.ct-lesson-callout-warning>span{color:#e5ae50}
+.ct-lesson-callout-principle{border-left-color:#45c4e6}
+.ct-lesson-callout-takeaway{border-left-color:#36c9a7}
+.ct-lesson-scenario>div{margin-top:12px;color:#b8cbd6;font-size:.85rem;line-height:1.8}
+.ct-lesson-insight{border-color:rgba(145,131,255,.23);background:linear-gradient(145deg,rgba(38,34,75,.5),rgba(13,26,43,.95))}
+.ct-lesson-insight>span{color:#aaa1ff}
+.ct-lesson-practical{border-color:rgba(54,201,167,.2)}
+.ct-lesson-knowledge-check>h2{margin:0;color:#fff;font-size:1.35rem}
+.ct-lesson-knowledge-check>p{color:#9fb3c1;font-size:.83rem;line-height:1.7}
+.ct-lesson-question{padding:18px 0;border-top:1px solid rgba(207,225,239,.1)}
+.ct-lesson-question h3{margin:0 0 13px;color:#eaf2f8;font-size:.9rem;line-height:1.6}
+.ct-lesson-options{display:grid;gap:8px}
+.ct-lesson-options button{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid rgba(120,166,190,.2);border-radius:9px;background:rgba(7,21,33,.48);color:#b8cbd6;text-align:left;font:inherit;font-size:.81rem;cursor:pointer}
+.ct-lesson-options button.is-selected{border-color:rgba(83,198,189,.55);background:rgba(83,198,189,.09);color:#fff}
+.ct-lesson-options button>span{width:25px;height:25px;flex:0 0 auto;display:grid;place-items:center;border-radius:7px;background:rgba(120,166,190,.12);color:#8fd7ce;font-size:.68rem;font-weight:850}
+.ct-lesson-check-answer{margin-top:11px;padding:9px 13px;border:1px solid rgba(83,198,189,.35);border-radius:8px;background:rgba(83,198,189,.1);color:#8fd7ce;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
+.ct-lesson-check-answer:disabled{opacity:.4;cursor:not-allowed}
+.ct-lesson-feedback{padding:12px 14px;border-radius:9px;font-size:.8rem;line-height:1.7}
+.ct-lesson-feedback.is-correct{border:1px solid rgba(54,201,167,.25);background:rgba(54,201,167,.08);color:#9ce8d1}
+.ct-lesson-feedback.is-incorrect{border:1px solid rgba(229,174,80,.25);background:rgba(229,174,80,.08);color:#f0d5a3}
+@media(max-width:680px){.ct-lesson-lead,.ct-lesson-block,.ct-lesson-scenario,.ct-lesson-insight,.ct-lesson-practical,.ct-lesson-knowledge-check{padding:17px}.ct-lesson-paragraph{font-size:.86rem}.ct-lesson-heading{font-size:1.18rem}}
