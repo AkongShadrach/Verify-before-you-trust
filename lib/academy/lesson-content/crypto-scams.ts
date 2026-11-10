@@ -1282,7 +1282,7 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
   "CT-A07-M28-L05": {
     "lessonId": "CT-A07-M28-L05",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 23,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -1352,6 +1352,204 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "A signature or token approval can grant authority even when no immediate transfer is shown. Never approve a request just to dismiss a warning or claim a reward."
       },
       {
+        "type": "heading",
+        "text": "Spot deceptive wallet websites"
+      },
+      {
+        "type": "paragraph",
+        "text": "A malicious wallet website may copy a legitimate exchange, wallet, token project, bridge or decentralised application. The page can look polished and may use familiar branding, copied announcements, fabricated testimonials or a countdown timer. Its objective is to make the user connect a wallet and approve an action that benefits the attacker. A padlock or HTTPS connection protects the connection to a domain; it does not prove that the domain or the organisation behind it is trustworthy."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Website warning signs",
+        "items": [
+          "A domain with extra words, misspellings, substituted characters or an unfamiliar top-level domain.",
+          "A link shared through an unsolicited message, comment, advertisement or group post.",
+          "A page that asks for a recovery phrase or private key to check eligibility or synchronise a wallet.",
+          "A claim that a reward, refund or account fix is available only if the user acts immediately.",
+          "A website that requests permissions unrelated to the service it claims to provide.",
+          "A contract address or token identifier that cannot be confirmed through independent official sources.",
+          "A page that hides the destination or purpose of a wallet request behind vague buttons such as Continue or Verify."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Check the domain and the project independently"
+      },
+      {
+        "type": "steps",
+        "title": "Website verification routine",
+        "items": [
+          "Do not open a suspicious link directly from a message or advertisement; navigate independently to the project's known official website.",
+          "Compare the complete domain, including spelling and the registered domain, rather than relying on the logo or page design.",
+          "Check whether the project announces the campaign, application or contract through its established official channels.",
+          "Confirm contract addresses and network details from more than one trustworthy official reference where possible.",
+          "Treat search ranking, sponsored placement, HTTPS and social-media popularity as insufficient proof of legitimacy.",
+          "If the domain, contract or requested permission cannot be verified, stop without connecting or signing.",
+          "Report lookalike domains through appropriate platform or service reporting channels."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "A secure connection does not certify an honest website",
+        "body": "HTTPS indicates that the connection to the site is encrypted. It does not establish that the site is operated by the wallet provider or project it imitates."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the different wallet prompts"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Four actions that should not be confused",
+        "items": [
+          "Wallet connection: may let a decentralised application see a public address and request further interaction; connection alone does not necessarily move assets.",
+          "Message signature: signs data using the wallet. Depending on the format and application, it may prove control or authorise an off-chain action; inspect what is being signed.",
+          "Token approval: grants a spender or contract permission to transfer a token within the approved allowance and token rules.",
+          "Transaction: submits an on-chain operation that may transfer assets, interact with a contract or change permissions; confirmed transactions are generally irreversible."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The exact meaning of a signature depends on the chain, wallet, message format and application. A plain-looking sign request should not be assumed harmless. Typed-data signatures and other authorisations can have consequences beyond a simple login. If the wallet display is unclear or the request cannot be independently explained, reject it."
+      },
+      {
+        "type": "heading",
+        "text": "Read token allowances and contract permissions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A token allowance commonly records how much of a token a particular spender is authorised to transfer from an owner's address. Some applications request a limited amount needed for a specific operation; others request an unlimited or very large allowance for convenience. A broad allowance can create exposure if the spender contract is malicious, compromised or otherwise unsafe. The actual risk depends on the token implementation, spender contract and network behaviour."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Details to inspect before approving",
+        "items": [
+          "Token: identify the asset and verify its contract address rather than relying only on its displayed name or logo.",
+          "Spender: determine which address or contract receives the permission.",
+          "Allowance: check whether the requested amount is limited or effectively unlimited.",
+          "Network: confirm that the wallet is on the intended blockchain network.",
+          "Purpose: understand why the application needs the permission and whether it matches the action you initiated.",
+          "Source: verify the application and contract using trusted project documentation and independent references."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Unlimited approval is not a routine click",
+        "body": "An unlimited allowance can leave a broad permission in place after the immediate activity ends. Do not approve it unless the application, spender and consequences are understood and the permission is justified."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake token migration page",
+        "setting": "A crypto holder in Ugep receives a message claiming that a familiar token is moving to a new contract.",
+        "situation": "The linked page copies the project's colours and asks the holder to connect a wallet, sign a message and approve a token allowance. The announcement cannot be found on the project's independently opened official channels.",
+        "evidence": [
+          "The migration notice arrived through an unsolicited message.",
+          "The official project channels do not confirm the migration.",
+          "The contract address is supplied only by the suspicious page.",
+          "The wallet prompt requests an allowance that is not explained by the claimed migration."
+        ],
+        "decision": "Should the holder sign and approve because the page looks like the familiar project?",
+        "consequence": "The holder may authorise a malicious spender or sign an action that exposes assets.",
+        "response": "Stop before signing. Verify the migration and contract through independently located official project sources. Do not enter wallet secrets or approve permissions that cannot be explained."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise dangerous signatures and transaction details"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Pause when a wallet prompt shows",
+        "items": [
+          "An unfamiliar recipient or spender address.",
+          "A token amount or allowance larger than the action requires.",
+          "A network different from the one expected.",
+          "A contract interaction that the website has not explained.",
+          "A request to transfer assets to a temporary, verification or synchronisation address.",
+          "A message that contains unfamiliar domains, permissions or structured data.",
+          "A transaction that changes ownership, grants operator permissions or modifies security settings."
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "A safe pre-signing checklist",
+        "items": [
+          "Confirm that you initiated the action and that the website is the intended application.",
+          "Read the wallet prompt rather than relying on the website's description.",
+          "Check the network, recipient, token, amount, spender and permission scope.",
+          "Compare contract addresses with independently verified project documentation.",
+          "Reject unexplained signatures, transfers and broad approvals.",
+          "If uncertain, cancel the prompt and seek guidance through independently verified support.",
+          "Keep the wallet application and device software updated through trusted sources."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Be careful with airdrops, claims and revoke tools"
+      },
+      {
+        "type": "paragraph",
+        "text": "Airdrop and token-claim pages often use urgency and the promise of free assets to encourage quick approval. A legitimate reward should not require a user to disclose a recovery phrase. Revoke tools can help users inspect and remove certain token permissions, but a fake revoke site can request its own malicious signature or transaction. Verify the tool's source and inspect every wallet prompt just as carefully as you would on any other decentralised application."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake approval-revocation service",
+        "setting": "A user in Calabar searches online for a way to remove an unfamiliar token allowance.",
+        "situation": "A top search result advertises instant approval cleanup. The site asks the user to connect a wallet and sign a transaction described only as Security Repair. The tool's domain is not referenced by the wallet or project documentation.",
+        "evidence": [
+          "The service was discovered through a search result rather than a trusted source.",
+          "The domain cannot be confirmed through independent documentation.",
+          "The wallet prompt does not clearly identify the intended permission change.",
+          "The description on the page does not match the details shown by the wallet."
+        ],
+        "decision": "Should the user sign because the site claims to revoke dangerous permissions?",
+        "consequence": "The user could authorise a different contract interaction or transfer instead of safely removing the intended allowance.",
+        "response": "Cancel the request. Find a trusted wallet or network tool through official documentation and inspect the exact transaction before signing anything."
+      },
+      {
+        "type": "heading",
+        "text": "What to do after an unsafe approval or signature"
+      },
+      {
+        "type": "paragraph",
+        "text": "First determine what actually happened. Connecting a wallet, signing a message, approving a token allowance and submitting a transaction are different events. Review the wallet activity and relevant network records using trusted tools. If an allowance was granted, a supported and trusted interface may allow it to be reduced or revoked. Revocation itself generally requires a transaction and may involve network fees. If assets were transferred, preserve the transaction hash and report promptly; do not assume a revoke action can reverse a completed transfer."
+      },
+      {
+        "type": "steps",
+        "title": "Incident response after a suspicious wallet interaction",
+        "items": [
+          "Stop interacting with the suspicious website and disconnect the application where appropriate.",
+          "Record the domain, time, wallet prompt, network, contract address and transaction hash if one exists.",
+          "Check whether the event was only a connection, a message signature, an approval or a confirmed transaction.",
+          "Use a trusted wallet or network tool to inspect relevant permissions and activity.",
+          "If a risky allowance exists, use a verified method to revoke or reduce it, after checking the exact transaction and fee.",
+          "If a recovery phrase or private key was exposed, treat the wallet as compromised and move remaining assets safely to a newly generated wallet.",
+          "If a transaction transferred assets, preserve evidence and contact relevant exchanges or authorities through verified channels.",
+          "Ignore unsolicited recovery agents who contact you after the incident."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Cancel first when you cannot explain the request",
+        "body": "You do not have to complete a wallet prompt. Stop, verify the domain and contract, understand the permission and proceed only when the action is justified."
+      },
+      {
+        "type": "practical-action",
+        "title": "Review a suspicious wallet interaction",
+        "items": [
+          "Use a fictional, historical or read-only example; do not connect a live wallet to an unknown site.",
+          "Identify the domain and determine how it can be independently verified.",
+          "Classify the wallet prompt as a connection, message signature, token approval or transaction.",
+          "Record the network, token, recipient, spender, amount and permission scope shown.",
+          "Compare the requested action with the purpose claimed by the website.",
+          "Identify any urgency, unsupported reward, secret request or unexplained permission.",
+          "Write a safe decision and describe what evidence should be preserved if the user already interacted.",
+          "Do not sign, approve, transfer assets or disclose wallet secrets during this exercise."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Approval risk is different from transaction risk",
         "body": "Investigators distinguish an allowance from a completed transfer. Reviewing spender identity, allowance amount, token contract and subsequent transfer events helps establish what authority was granted and whether it was used."
@@ -1367,49 +1565,49 @@ export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
       {
         "id": "CT-A07-M28-L05-Q01",
         "prompt": "What can a token approval allow?",
-        "options": [
-          "A contract or spender to transfer tokens within the authorised allowance",
-          "A website to change the blockchain consensus",
-          "A wallet to reveal every private key automatically",
-          "A transaction to become reversible"
+        "options":         [
+                  "A website to change the blockchain consensus",
+                  "A wallet to reveal every private key automatically",
+                  "A contract or spender to transfer tokens within the authorised allowance",
+                  "A transaction to become reversible"
         ],
-        "correctOption": 0,
+        "correctOption": 2,
         "explanation": "Token approvals can grant spending authority within the allowance and token rules."
       },
       {
         "id": "CT-A07-M28-L05-Q02",
         "prompt": "What is the safest response to an unexplained unlimited allowance?",
-        "options": [
-          "Approve it quickly",
-          "Reject it and verify the site, spender and requested permission",
-          "Share the recovery phrase",
-          "Disable wallet notifications"
+        "options":         [
+                  "Reject it and verify the site, spender and requested permission",
+                  "Approve it quickly",
+                  "Share the recovery phrase",
+                  "Disable wallet notifications"
         ],
-        "correctOption": 1,
+        "correctOption": 0,
         "explanation": "Unexplained broad permissions create avoidable exposure."
       },
       {
         "id": "CT-A07-M28-L05-Q03",
         "prompt": "Is connecting a wallet identical to transferring funds?",
-        "options": [
-          "Yes, every connection transfers all assets",
-          "No; connection, message signature, approval and transaction are distinct actions",
-          "Yes, if the site has HTTPS",
-          "No wallet can request signatures"
+        "options":         [
+                  "Yes, every connection transfers all assets",
+                  "Yes, if the site has HTTPS",
+                  "No wallet can request signatures",
+                  "No; connection, message signature, approval and transaction are distinct actions"
         ],
-        "correctOption": 1,
+        "correctOption": 3,
         "explanation": "Different wallet prompts have different effects and should be evaluated separately."
       },
       {
         "id": "CT-A07-M28-L05-Q04",
         "prompt": "Why should a revoke website also be verified?",
-        "options": [
-          "It may request its own contract interaction or permissions",
-          "Revocation always requires a recovery phrase",
-          "All revoke websites are official",
-          "It cannot interact with a wallet"
+        "options":         [
+                  "Revocation always requires a recovery phrase",
+                  "It may request its own contract interaction or permissions",
+                  "All revoke websites are official",
+                  "It cannot interact with a wallet"
         ],
-        "correctOption": 0,
+        "correctOption": 1,
         "explanation": "A fake revoke tool can itself be used to trick users into harmful approvals or transactions."
       }
     ]
