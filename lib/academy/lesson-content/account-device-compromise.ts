@@ -329,7 +329,7 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
   "CT-A08-M30-L02": {
     "lessonId": "CT-A08-M30-L02",
     "version": "1.0",
-    "estimatedMinutes": 14,
+    "estimatedMinutes": 24,
     "contentStatus": "draft",
     "blocks": [
       {
@@ -400,6 +400,199 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Unknown sessions, forwarding rules, recovery methods and connected applications may need separate review and removal."
       },
       {
+        "type": "heading",
+        "text": "Review sign-in history and active sessions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A successful sign-in is an event to investigate, not automatic proof of malicious activity. Compare the time, approximate location, device or browser description and activity that followed with what you remember doing. Shared networks, mobile routing, travel, browser updates and provider errors can produce unfamiliar details. Stronger evidence includes actions you did not take, recovery settings you did not change or messages sent while you could not have used the account."
+      },
+      {
+        "type": "steps",
+        "title": "Review account activity methodically",
+        "items": [
+          "Open the provider's genuine application or type its known website address yourself.",
+          "Find the security, privacy or recent-activity area using the provider's official help guidance.",
+          "Review successful sign-ins, active sessions, trusted devices and recent security events.",
+          "Compare event times with your own activity, travel, devices and network use.",
+          "Look for actions after the sign-in, such as new messages, downloads, purchases or setting changes.",
+          "Record the date, time, device description and relevant event details without copying passwords or authentication codes.",
+          "If credible compromise is present, secure the account promptly rather than delaying containment to complete every review."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Inspect account settings attackers may change"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Settings worth reviewing",
+        "items": [
+          "Recovery email addresses and phone numbers.",
+          "Multi-factor authentication methods, trusted devices and backup authentication options.",
+          "Email forwarding addresses, inbox rules, filters, delegates and automatic replies.",
+          "Connected applications, third-party permissions and authorised integrations.",
+          "New users, administrators, shared access and delegated account roles.",
+          "Payment methods, saved beneficiaries, transaction limits and notification preferences.",
+          "Privacy, sharing and visibility settings that may expose information."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Review settings using the service's official controls. Do not remove unfamiliar access blindly if the account belongs to an organisation and you are not authorised to administer it. Report the finding to the responsible IT or security contact and preserve relevant details. For a personal account, use trusted account-recovery guidance and remove access that you can confidently identify as unauthorised."
+      },
+      {
+        "type": "heading",
+        "text": "Understand persistence after an initial compromise"
+      },
+      {
+        "type": "paragraph",
+        "text": "Attackers may try to remain connected after the password is changed. Depending on the service, access may persist through existing sessions, refresh tokens, connected applications, forwarding rules, recovery methods or another account with delegated permission. This is why a password change alone may not fully resolve a compromise. Use the provider's session and permission controls to revoke access, review recovery settings and check whether security alerts continue."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not assume every session ends when a password changes",
+        "body": "Session revocation, connected-app removal and recovery-setting review may be separate actions. Check the provider's official security guidance for the controls available."
+      },
+      {
+        "type": "heading",
+        "text": "Correlate multiple indicators"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Evidence combinations that deserve attention",
+        "items": [
+          "An unfamiliar successful sign-in together with a recovery phone number changed without permission.",
+          "A new email forwarding rule together with missing replies or reports that private messages were disclosed.",
+          "Messages sent without the owner's knowledge together with unfamiliar active sessions.",
+          "A new connected application together with unexpected account permissions or activity.",
+          "An unrecognised financial transaction together with a new device registration or changed notification settings.",
+          "Repeated password-reset alerts together with contacts reporting impersonation messages."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "One observation can have an ordinary explanation, but several independent indicators that support the same account of events increase confidence. Keep the distinction between fact and interpretation: record what the provider shows, what the owner confirms and what remains uncertain. Do not attempt to identify or confront a suspected attacker based only on a location estimate or device label."
+      },
+      {
+        "type": "scenario",
+        "title": "A familiar account sends messages the owner did not write",
+        "setting": "A small business owner in Ugep receives calls from customers asking about a new payment request sent from the business email address.",
+        "situation": "The owner can still sign in. The sent folder contains the message, and the security page lists a new browser session the owner does not recognise.",
+        "evidence": [
+          "Customers received a payment request that the owner did not create.",
+          "The message appears in the account's sent activity.",
+          "A new browser session is not recognised.",
+          "The business email account is used for supplier and customer communication."
+        ],
+        "decision": "Which checks help establish whether unauthorised access is continuing?",
+        "consequence": "If the account remains under attacker control, more customers may receive fraudulent instructions and private correspondence may be exposed.",
+        "response": "Use a trusted device to access the provider independently, preserve the message and activity details, review and revoke unfamiliar sessions, inspect recovery settings and connected applications, secure the account and warn customers through a separately verified channel."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise account-specific warning signs"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Email accounts",
+        "items": [
+          "Unexpected forwarding destinations, inbox rules or delegates.",
+          "Messages in the sent folder or deleted folder that the owner did not handle.",
+          "Password-reset notifications for other services that the owner did not request.",
+          "Security alerts that are missing because notification or filtering settings changed."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Social and messaging accounts",
+        "items": [
+          "Unfamiliar linked devices, active sessions or administrator roles.",
+          "Posts, stories, messages or group invitations the owner did not create.",
+          "Changed profile details, recovery methods or privacy settings.",
+          "Contacts reporting unusual requests, investment offers or emergency money messages."
+        ]
+      },
+      {
+        "type": "bullet-list",
+        "title": "Banking, payment and exchange accounts",
+        "items": [
+          "Unrecognised beneficiaries, devices, withdrawals or transactions.",
+          "Changed contact details, payment limits or notification settings.",
+          "Unexpected authentication prompts or device-registration alerts.",
+          "A mismatch between the owner's records and the provider's transaction history."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Investigate safely without exposing more information"
+      },
+      {
+        "type": "steps",
+        "title": "Safe verification and documentation",
+        "items": [
+          "Do not click links in unexpected security messages or reply with credentials.",
+          "Access the provider through a trusted application or known address.",
+          "Use a device you believe is safe, especially if malware or remote access is suspected.",
+          "Record relevant events and settings with dates and times; redact secrets from screenshots.",
+          "Do not forward sensitive records to personal accounts or public groups for convenience.",
+          "Notify the provider or organisation's response contact when findings indicate credible compromise.",
+          "Warn affected contacts through a separate trusted channel if they may be targeted."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "A new device appears on a messaging account",
+        "setting": "A student in Calabar sees an unfamiliar linked device in a messaging application's account settings.",
+        "situation": "The student does not recognise the device and a friend reports receiving a message asking for a verification code. The student is still signed in on their own phone.",
+        "evidence": [
+          "A linked device is unfamiliar to the account owner.",
+          "A contact received a request for a verification code.",
+          "The account remains accessible from the owner's phone.",
+          "The sender of the code request has not been verified."
+        ],
+        "decision": "What should the student do before responding to anyone asking for a code?",
+        "consequence": "Sharing a verification code may allow another person to register or access the account and continue impersonating the student.",
+        "response": "Do not share the code. Use the application's official linked-device controls to review and remove access the student does not recognise, secure available account protections and warn contacts through another trusted route."
+      },
+      {
+        "type": "heading",
+        "text": "Know when to escalate"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Escalate promptly when",
+        "items": [
+          "The account controls money, customer information, school records or business administration.",
+          "Unauthorised transfers, purchases or payment instructions are present.",
+          "The owner has lost access or recovery details have been changed.",
+          "Sensitive personal or organisational information may have been viewed or copied.",
+          "Unauthorised activity continues after initial protective steps.",
+          "The account is managed by an employer, school or other organisation with a formal incident process."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "principle",
+        "title": "Contain credible compromise while preserving evidence",
+        "body": "Do not wait for a complete forensic explanation before taking proportionate protective action. Preserve useful records and involve the responsible provider or incident team."
+      },
+      {
+        "type": "practical-action",
+        "title": "Complete an unauthorised-access review",
+        "items": [
+          "Choose a personal or fictional account such as email, social media, messaging or online banking.",
+          "List the sign-in events and active sessions that should be checked.",
+          "Identify recovery details, multi-factor methods and trusted devices that should be reviewed.",
+          "Identify forwarding rules, delegates, connected applications or linked devices relevant to that account type.",
+          "Write down two combinations of indicators that would increase concern about unauthorised access.",
+          "Describe how you would verify an alert independently without using its embedded link.",
+          "List the evidence to preserve and the provider or responsible person to notify.",
+          "State one action that could expose more secrets or delay necessary containment and explain how to avoid it."
+        ]
+      },
+      {
         "type": "professional-insight",
         "title": "Look for persistence, not just initial entry",
         "body": "Attackers may retain access through refresh tokens, forwarding rules, delegated access, recovery channels or malicious applications. A response should inspect these mechanisms as well as the password."
@@ -411,56 +604,56 @@ export const ACCOUNT_DEVICE_COMPROMISE_LESSON_CONTENT: AcademyLessonContentRecor
         "body": "Check sessions, recovery settings, forwarding rules, connected apps and activity you did not initiate."
       }
     ],
-    "knowledgeCheck": [
-      {
-        "id": "CT-A08-M30-L02-Q01",
-        "prompt": "Which account change may allow an attacker to keep receiving email?",
-        "options": [
-          "A new wallpaper",
-          "An unauthorised forwarding rule",
-          "A larger font size",
-          "A scheduled calendar reminder"
-        ],
-        "correctOption": 1,
-        "explanation": "A forwarding rule can copy incoming messages to an attacker-controlled address."
-      },
-      {
-        "id": "CT-A08-M30-L02-Q02",
-        "prompt": "Why should login location data be interpreted carefully?",
-        "options": [
-          "It is always exact",
-          "It can be approximate due to network routing and provider data",
-          "It proves an account is safe",
-          "It shows the user's password"
-        ],
-        "correctOption": 1,
-        "explanation": "Location estimates are one indicator and should be correlated with other evidence."
-      },
-      {
-        "id": "CT-A08-M30-L02-Q03",
-        "prompt": "What should be checked in addition to the password?",
-        "options": [
-          "Only profile colour",
-          "Sessions, recovery methods, forwarding rules and connected applications",
-          "Only the account creation date",
-          "Only the contact list"
-        ],
-        "correctOption": 1,
-        "explanation": "Attackers may maintain access through several mechanisms."
-      },
-      {
-        "id": "CT-A08-M30-L02-Q04",
-        "prompt": "When should containment begin?",
-        "options": [
-          "Only after every possible log is collected",
-          "Promptly when compromise is credible, while preserving relevant evidence",
-          "After the attacker sends a warning",
-          "Never before contacting a group chat"
-        ],
-        "correctOption": 1,
-        "explanation": "Do not delay protective action when there is credible ongoing compromise."
-      }
-    ]
+    "knowledgeCheck":       [
+        {
+          "id": "CT-A08-M30-L02-Q01",
+          "prompt": "Which account change may allow an attacker to keep receiving email?",
+          "options": [
+            "A new wallpaper",
+            "A larger font size",
+            "A scheduled calendar reminder",
+            "An unauthorised forwarding rule"
+          ],
+          "correctOption": 3,
+          "explanation": "A forwarding rule can copy incoming messages to an attacker-controlled address."
+        },
+        {
+          "id": "CT-A08-M30-L02-Q02",
+          "prompt": "Why should login location data be interpreted carefully?",
+          "options": [
+            "It can be approximate due to network routing and provider data",
+            "It is always exact",
+            "It proves an account is safe",
+            "It shows the user's password"
+          ],
+          "correctOption": 0,
+          "explanation": "Location estimates are one indicator and should be correlated with other evidence."
+        },
+        {
+          "id": "CT-A08-M30-L02-Q03",
+          "prompt": "What should be checked in addition to the password?",
+          "options": [
+            "Only profile colour",
+            "Only the account creation date",
+            "Sessions, recovery methods, forwarding rules and connected applications",
+            "Only the contact list"
+          ],
+          "correctOption": 2,
+          "explanation": "Attackers may maintain access through several mechanisms."
+        },
+        {
+          "id": "CT-A08-M30-L02-Q04",
+          "prompt": "When should containment begin?",
+          "options": [
+            "Only after every possible log is collected",
+            "Promptly when compromise is credible, while preserving relevant evidence",
+            "After the attacker sends a warning",
+            "Never before contacting a group chat"
+          ],
+          "correctOption": 1,
+          "explanation": "Do not delay protective action when there is credible ongoing compromise."
+        }
+      ]
   },
   "CT-A08-M30-L03": {
     "lessonId": "CT-A08-M30-L03",
