@@ -8,10 +8,12 @@ import { ACADEMY_MODULES, ACADEMY_PATHS, ACADEMY_CURRICULUM_SUMMARY } from "@/li
 
 type Progress = { lessons_started: number; lessons_completed: number; total_xp: number; current_level: number };
 type ModuleProgressRecord = { module_slug: string; completed_at: string | null; last_opened_at?: string };
+type IndividualLessonRecord = { lesson_id: string; module_slug: string; status: "started" | "completed" };
 
 export default function CyberTrustAcademyPage() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [moduleRecords, setModuleRecords] = useState<ModuleProgressRecord[] | null>(null);
+  const [individualLessons, setIndividualLessons] = useState<IndividualLessonRecord[] | null>(null);
   const [query, setQuery] = useState("");
   const [selectedPath, setSelectedPath] = useState("all");
 
@@ -19,13 +21,15 @@ export default function CyberTrustAcademyPage() {
     let active = true;
     async function loadLearningData() {
       try {
-        const [authResponse, progressResponse] = await Promise.all([
+        const [authResponse, progressResponse, lessonResponse] = await Promise.all([
           fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" }),
           fetch("/api/pi/learning/progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
+          fetch("/api/pi/learning/lesson-progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
         ]);
-        const [authData, progressData] = await Promise.all([
+        const [authData, progressData, lessonData] = await Promise.all([
           authResponse.json().catch(() => ({})),
           progressResponse.json().catch(() => ({})),
+          lessonResponse.json().catch(() => ({})),
         ]);
         if (!active) return;
         if (authResponse.ok && authData.authenticated) {
@@ -33,6 +37,9 @@ export default function CyberTrustAcademyPage() {
         }
         if (progressResponse.ok && Array.isArray(progressData.lessons)) {
           setModuleRecords(progressData.lessons as ModuleProgressRecord[]);
+        }
+        if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
+          setIndividualLessons(lessonData.lessons as IndividualLessonRecord[]);
         }
       } catch {
         // Keep the learning snapshot in its loading state if the service is unavailable.
@@ -58,6 +65,8 @@ export default function CyberTrustAcademyPage() {
       .map((module) => module.id));
   }, [moduleRecords]);
 
+  const completedLessonCount = individualLessons?.filter((lesson) => lesson.status === "completed").length ?? 0;
+  const startedLessonCount = individualLessons?.length ?? 0;
   const completion = Math.round((completedModules.size / Math.max(ACADEMY_CURRICULUM_SUMMARY.modules, 1)) * 100);
 
   const filteredModules = useMemo(() => ACADEMY_MODULES.filter((module) => {
@@ -86,10 +95,11 @@ export default function CyberTrustAcademyPage() {
             </div>
             <div className="ct-academy-progress-card">
               <span>YOUR LEARNING SNAPSHOT</span>
-              <div className="ct-academy-progress-number">{moduleRecords ? completedModules.size : "—"}<small> of {ACADEMY_CURRICULUM_SUMMARY.modules} modules completed</small></div>
+              <div className="ct-academy-progress-number">{individualLessons ? completedLessonCount : "—"}<small> of {ACADEMY_CURRICULUM_SUMMARY.lessons} lessons completed</small></div>
               <div className="ct-academy-progress-track"><i style={{ width: completion + "%" }}/></div>
-              <div className="ct-academy-progress-foot"><span>{moduleRecords ? startedModules.size : "—"} started</span><span>Level {progress?.current_level ?? "—"}</span></div>
-              <div className="ct-academy-xp">{progress ? progress.total_xp.toLocaleString() : "—"} XP earned</div>
+              <div className="ct-academy-progress-foot"><span>{individualLessons ? startedLessonCount : "—"} lessons started</span><span>{moduleRecords ? completedModules.size : "—"} modules complete</span></div>
+              <div className="ct-academy-progress-foot"><span>Level {progress?.current_level ?? "—"}</span><span>{progress ? progress.total_xp.toLocaleString() : "—"} XP</span></div>
+              <div className="ct-academy-xp">Module rewards remain separate from lesson completion.</div>
             </div>
           </section>
 
