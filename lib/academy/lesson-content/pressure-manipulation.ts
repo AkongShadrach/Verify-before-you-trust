@@ -411,5 +411,183 @@ export const PRESSURE_MANIPULATION_LESSON_CONTENT: AcademyLessonContentRecord = 
         "explanation": "Emotional pressure is a manipulation technique, not evidence. Separate the claim, available evidence and requested action before responding."
       }
     ]
+  },
+  {
+    "lessonId": "CT-A01-M02-L04",
+    "version": "1.0",
+    "estimatedMinutes": 18,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "People naturally place confidence in familiar faces, recognised institutions and people who appear to hold authority. Social engineers exploit that confidence. They may impersonate a bank officer, government official, employer, school administrator, community leader, colleague or relative. They may also copy a real person's photograph, writing style, title or logo. The important distinction is this: a familiar identity or authoritative appearance is a claim to be verified, not proof of who is communicating."
+      },
+      {
+        "type": "heading",
+        "text": "Why authority and familiarity influence trust"
+      },
+      {
+        "type": "paragraph",
+        "text": "Authority can make a request feel compulsory. Familiarity can make it feel safe. When a message appears to come from a boss, lecturer, pastor, bank, police officer or family member, a recipient may be less likely to question an unusual instruction. Attackers use these expectations to obtain money, credentials, confidential information or access. A convincing message may still come from a fake account, a compromised account or an impersonator using publicly available details."
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common impersonation approaches",
+        "items": [
+          "Institutional impersonation: copying the name, logo or language of a bank, government agency, school or service provider.",
+          "Workplace authority: pretending to be a manager, director, finance officer or IT support staff member.",
+          "Community trust: using the identity of a religious leader, association executive, traditional leader or respected community member.",
+          "Family familiarity: copying a relative's photograph or taking over a messaging account.",
+          "Supplier or customer familiarity: using a known business name or an existing conversation to introduce a new payment destination.",
+          "Technical authority: claiming to be a platform administrator, wallet support agent or cybersecurity specialist."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "A convincing identity can still be false"
+      },
+      {
+        "type": "paragraph",
+        "text": "A display name, caller ID, email signature, profile photograph, uniform, copied letterhead or correct personal detail can be imitated. An attacker may obtain information from public social media posts, breached data, a compromised mailbox or an earlier conversation. Even a genuine account can be taken over. Therefore, do not rely on one visual or contextual signal. Verify the person and the request using a separate, trusted communication route."
+      },
+      {
+        "type": "steps",
+        "title": "Use the VERIFY identity check",
+        "items": [
+          "V — View the request carefully. Identify the account, person or institution being claimed and the exact action requested.",
+          "E — Examine what is unusual. Look for a new number, unfamiliar email address, changed bank details, unusual secrecy, unexpected attachment or departure from normal procedure.",
+          "R — Reach the person independently. Call a previously saved number, use an established internal directory or start a fresh conversation through a known official channel.",
+          "I — Inspect the authority and approval. For work, finance or institutional requests, confirm that the person is authorised to make that specific request.",
+          "F — Follow the normal process. Use established approvals, payment controls and account-security procedures rather than a shortcut supplied in the message.",
+          "Y — Yield no sensitive information until verified. Do not share passwords, PINs, OTPs, recovery phrases or confidential records to prove your identity."
+        ]
+      },
+      {
+        "type": "scenario",
+        "title": "The director's urgent WhatsApp instruction",
+        "setting": "An accounts assistant at a small organisation in Calabar receives a WhatsApp message displaying the director's name and photograph.",
+        "situation": "The sender says a confidential supplier payment must be made before close of business. They provide a new bank account and instruct the assistant not to call because the director is in an important meeting. The message says the request must remain secret until the transaction is complete.",
+        "evidence": [
+          "The payment account is different from the supplier details already on file.",
+          "The instruction arrives through a messaging account rather than the organisation's normal approval workflow.",
+          "The sender discourages a direct confirmation call.",
+          "The request uses secrecy and seniority to pressure the assistant.",
+          "No independent approval or confirmation has been recorded."
+        ],
+        "decision": "Should the assistant obey because the message appears to come from the director?",
+        "consequence": "If the account belongs to an attacker, the organisation may lose the payment. The use of a familiar photograph and senior title may also undermine normal financial controls.",
+        "response": "Do not transfer the money. Contact the director through a previously known number or an established internal channel. Confirm the supplier and bank-detail change with an authorised contact using records already held, then follow the organisation's normal approval process. Report the suspicious account to the appropriate internal contact."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A senior title is not payment authorisation",
+        "body": "Never treat a WhatsApp display name, profile photograph or email signature as sufficient approval for a financial transaction. New or changed beneficiary details must be independently verified and approved through established procedures."
+      },
+      {
+        "type": "heading",
+        "text": "Verify institutions without using the suspicious contact"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a caller claims to represent a bank, government agency, school, delivery company or online platform, do not use the phone number, link or email address supplied in the suspicious contact as your only verification route. Open the official app yourself, use a website address you already know or locate contact details independently from a reliable source. For an in-person request, check the person's role through the institution's established reception or administrative process. Do not hand over a device, identity document or account access simply because someone displays a badge or letter."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake bank support representative",
+        "setting": "A student in Ugep receives a call from someone claiming to be a fraud-prevention officer at the student's bank.",
+        "situation": "The caller correctly states the student's name and mentions a recent transaction. They say the account is under attack and ask the student to read an OTP so they can block the criminal. The caller sounds professional and says the matter must remain confidential.",
+        "evidence": [
+          "The caller's identity has not been confirmed through the bank.",
+          "Knowing the student's name or transaction details does not prove the caller is authorised.",
+          "The caller asks for an OTP, which may authorise account access or a transaction.",
+          "The caller uses confidentiality and urgency to discourage independent checks."
+        ],
+        "decision": "Should the student read the OTP because the caller knows details about the account?",
+        "consequence": "The code may allow the caller to complete a login, reset or transaction. The caller's knowledge may have come from a previous exposure and does not establish legitimate authority.",
+        "response": "Do not share the OTP or any PIN. End the call and contact the bank using its official app or a trusted number obtained independently. Ask the bank to check the reported activity and follow its account-protection instructions. Report the call and preserve its details."
+      },
+      {
+        "type": "heading",
+        "text": "When the account itself may be genuine but compromised"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every impersonation uses a newly created fake profile. A scammer may gain control of a real email or messaging account and then contact the victim's existing network. This can make the request appear more credible because the conversation history, account name and previous messages look familiar. Treat unusual requests from known accounts with care, especially requests for money, codes, confidential files, remote access or changed payment details. Confirm high-impact requests through a second channel even when the account appears genuine."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Identity assurance must be separate from message appearance",
+        "body": "In a professional security environment, authentication answers who or what is accessing a system; authorisation determines what that identity is permitted to do. A recognised name does not establish either. Verify identity through approved channels, confirm authority for the requested action and preserve separation of duties. For sensitive requests, use dual approval and out-of-band confirmation rather than trusting the communication channel that delivered the request."
+      },
+      {
+        "type": "practical-action",
+        "title": "Build a reliable identity-verification routine",
+        "items": [
+          "Save official contact details for banks, employers, schools and key service providers before an incident occurs.",
+          "Agree on a second-channel confirmation method for urgent family and workplace requests.",
+          "Require independent confirmation for new or changed supplier bank details.",
+          "Use an internal directory or known number to confirm unusual instructions from managers and colleagues.",
+          "Never disclose passwords, PINs, OTPs, wallet recovery phrases or authentication approval codes to a caller.",
+          "Report suspected impersonation promptly and preserve message headers, account names, phone numbers and timestamps where available."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Recognise the identity. Verify the request.",
+        "body": "A familiar face, trusted title or official-looking logo can be copied. Confirm who is communicating, whether they have authority and whether the requested action follows a safe process. Stop. Verify. Stay Safe."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A01-M02-L04-Q01",
+        "prompt": "A WhatsApp message displays your director's name and photograph and requests payment to a new bank account. What should you do?",
+        "options": [
+          "Pay because the profile looks familiar",
+          "Forward the message to customers for confirmation",
+          "Verify the request with the director through a previously trusted channel and follow payment approvals",
+          "Ask the sender to repeat the account number"
+        ],
+        "correctOption": 2,
+        "explanation": "Names and photographs can be copied or accounts compromised. Confirm the instruction independently and use established payment controls."
+      },
+      {
+        "id": "CT-A01-M02-L04-Q02",
+        "prompt": "A caller knows your name and a recent bank transaction and asks for your OTP. What does this information prove?",
+        "options": [
+          "That the caller is a genuine bank officer",
+          "That the caller is authorised to access your account",
+          "That the OTP is safe to disclose",
+          "Nothing conclusive about the caller's identity or authority"
+        ],
+        "correctOption": 3,
+        "explanation": "Personal or transaction details can be obtained from many sources. They do not authenticate the caller, and an OTP must not be shared."
+      },
+      {
+        "id": "CT-A01-M02-L04-Q03",
+        "prompt": "Why should a suspicious message not be verified using only the phone number or link contained in that same message?",
+        "options": [
+          "Because the contact details may be controlled by the impersonator",
+          "Because official organisations never use phones",
+          "Because every website link is automatically unsafe",
+          "Because verification is unnecessary when a message has a logo"
+        ],
+        "correctOption": 0,
+        "explanation": "The suspicious sender may provide their own number or a fake website. Use a separate contact route that you independently know to be genuine."
+      },
+      {
+        "id": "CT-A01-M02-L04-Q04",
+        "prompt": "Which statement correctly distinguishes authentication from authorisation?",
+        "options": [
+          "They both mean that a profile photograph looks genuine",
+          "Authentication checks identity; authorisation checks what that identity is permitted to do",
+          "Authorisation proves that a message has no spelling errors",
+          "Authentication is only needed for online banking"
+        ],
+        "correctOption": 1,
+        "explanation": "A person may be correctly identified but still lack permission to approve a payment or access particular information. Both identity and authority must be checked."
+      }
+    ]
   }
 };
