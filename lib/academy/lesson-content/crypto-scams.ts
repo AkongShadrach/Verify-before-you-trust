@@ -1,0 +1,821 @@
+import type { AcademyLessonContentRecord } from "./lesson-content";
+
+export const CRYPTO_SCAMS_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A07-M28-L01": {
+    "lessonId": "CT-A07-M28-L01",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Cryptocurrency scams exploit the speed, complexity and often irreversible nature of digital-asset transactions. They may imitate exchanges, wallet providers, investment managers, friends, public figures or legitimate projects. The safest defence is to verify the person, platform, asset and requested action independently before connecting a wallet, sharing information or transferring funds."
+      },
+      {
+        "type": "heading",
+        "text": "Understand common crypto scam categories"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Frequent patterns",
+        "items": [
+          "Investment and trading schemes that promise guaranteed or unusually high returns.",
+          "Giveaway and airdrop scams that require an upfront payment or wallet approval.",
+          "Impersonation of exchanges, wallet support teams, project administrators or public figures.",
+          "Phishing websites and messages designed to steal credentials or recovery phrases.",
+          "Fake recovery services targeting people who have already lost funds.",
+          "Romance, employment and business relationship scams that gradually introduce crypto transfers.",
+          "Address poisoning and payment redirection that exploit copied transaction history or lookalike addresses."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Recognise the pressure tactics"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scammers create urgency, secrecy, authority and fear of missing out. They may show fabricated dashboards, testimonials, screenshots or small initial payouts. A successful early withdrawal does not prove that an investment platform is legitimate; it may be bait to encourage a larger deposit."
+      },
+      {
+        "type": "scenario",
+        "title": "A guaranteed crypto investment",
+        "setting": "A small business owner in Lagos is invited to a private investment group.",
+        "situation": "An administrator promises a fixed daily return, displays screenshots of large profits and says the offer closes in one hour. Members are told not to discuss the opportunity outside the group.",
+        "evidence": [
+          "The return is described as guaranteed.",
+          "The operator's identity and legal status are not independently established.",
+          "Screenshots and group testimonials can be fabricated.",
+          "Urgency and secrecy discourage verification."
+        ],
+        "decision": "Should the owner transfer funds before the deadline?",
+        "consequence": "The operator may disappear, block withdrawals or demand additional fees to release supposed profits.",
+        "response": "Do not transfer funds under pressure. Verify the business, operator, custody model, risks and withdrawal terms independently. Treat guaranteed returns and secrecy as serious warning signs."
+      },
+      {
+        "type": "heading",
+        "text": "Evaluate a crypto request"
+      },
+      {
+        "type": "steps",
+        "title": "Stop and verify",
+        "items": [
+          "Identify who is making the request and verify their identity through a separate trusted channel.",
+          "Understand exactly what action is requested: payment, wallet connection, signature, token approval or disclosure.",
+          "Verify the platform's official domain and app distribution source independently.",
+          "Check token and network details using official documentation and trusted public data.",
+          "Look for unrealistic returns, urgency, secrecy, upfront fees or threats.",
+          "Do not rely on screenshots, testimonials, follower counts or group membership as proof.",
+          "Pause if you cannot explain what a transaction or signature will authorise."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Crypto transfers may be difficult to reverse",
+        "body": "Do not send funds to test a stranger's promise or pay an unexpected release fee. Verify the recipient and purpose before signing or transferring."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Scams often combine multiple techniques",
+        "body": "An investment fraud may begin with social engineering, move to a counterfeit platform, use a fake token balance as evidence and finish with a recovery-fee demand. Analyse the complete sequence rather than treating each message as an isolated event."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Verify the person, platform and transaction",
+        "body": "A convincing story or dashboard is not evidence. Slow down, verify independently and refuse unexplained payments or approvals."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M28-L01-Q01",
+        "prompt": "Which is a strong warning sign of a crypto investment scam?",
+        "options": [
+          "A clear explanation of risk",
+          "Guaranteed high returns combined with urgency",
+          "Independent verification of the operator",
+          "Transparent withdrawal terms"
+        ],
+        "correctOption": 1,
+        "explanation": "Guaranteed returns and pressure to act quickly are common fraud indicators."
+      },
+      {
+        "id": "CT-A07-M28-L01-Q02",
+        "prompt": "Why are screenshots of profits insufficient proof?",
+        "options": [
+          "Screenshots can be fabricated or show a controlled demonstration",
+          "Screenshots are always encrypted",
+          "They prove legal registration",
+          "They prove funds are withdrawable"
+        ],
+        "correctOption": 0,
+        "explanation": "Visual evidence can be manipulated and does not establish real custody or withdrawals."
+      },
+      {
+        "id": "CT-A07-M28-L01-Q03",
+        "prompt": "What should you do when a crypto request arrives from a known person's account but seems unusual?",
+        "options": [
+          "Send immediately",
+          "Verify the request through a separate trusted channel",
+          "Ask the account to send its password",
+          "Share your recovery phrase"
+        ],
+        "correctOption": 1,
+        "explanation": "A familiar account may be compromised or impersonated."
+      },
+      {
+        "id": "CT-A07-M28-L01-Q04",
+        "prompt": "Which actions should be verified before approval?",
+        "options": [
+          "Only the wallet's colour theme",
+          "Payments, wallet connections, signatures and token approvals",
+          "Only social media likes",
+          "Only the token logo"
+        ],
+        "correctOption": 1,
+        "explanation": "Each action can expose funds or grant permissions."
+      }
+    ]
+  },
+  "CT-A07-M28-L02": {
+    "lessonId": "CT-A07-M28-L02",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Crypto phishing uses deceptive messages, websites, QR codes, social accounts or browser prompts to steal access or trick a person into authorising a harmful transaction. The target may be a wallet recovery phrase, exchange password, one-time code, private key or permission to move tokens."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise crypto phishing channels"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Where phishing appears",
+        "items": [
+          "Direct messages claiming that a wallet needs verification or migration.",
+          "Emails and SMS messages imitating exchanges or wallet providers.",
+          "Sponsored search results and cloned project websites.",
+          "Fake airdrop, token claim and giveaway pages.",
+          "QR codes posted at events or sent in private messages.",
+          "Social media accounts impersonating project moderators or support staff.",
+          "Browser extensions or mobile applications distributed outside official channels."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Inspect the requested action"
+      },
+      {
+        "type": "paragraph",
+        "text": "A phishing page may look authentic but use a lookalike domain, misleading subdomain, altered character or unexpected redirect. More importantly, examine what it asks you to do. A page that requests a recovery phrase, private key or unexplained wallet signature is dangerous even if its visual design looks professional."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake wallet verification alert",
+        "setting": "A Pi community member receives a message in a social group.",
+        "situation": "The message says the wallet will be suspended unless the user completes verification through a link. The page uses familiar colours and asks for the wallet passphrase and a transaction signature.",
+        "evidence": [
+          "The message is unsolicited and creates urgency.",
+          "The domain is not confirmed through official Pi or wallet channels.",
+          "The page requests secret recovery material.",
+          "The signature purpose is not explained."
+        ],
+        "decision": "Should the user complete verification to avoid suspension?",
+        "consequence": "The user may surrender wallet access or authorise an asset transfer.",
+        "response": "Do not open or complete the link. Navigate independently to official services, verify any announcement through trusted channels and report the impersonation."
+      },
+      {
+        "type": "heading",
+        "text": "Verify a link safely"
+      },
+      {
+        "type": "steps",
+        "title": "Phishing-resistant link checks",
+        "items": [
+          "Do not use the message link as your starting point; navigate independently to the official service.",
+          "Inspect the full domain, including spelling, subdomains and unusual characters.",
+          "Treat HTTPS as transport protection, not proof that a website is genuine.",
+          "Check announcements using more than one independently verified official channel.",
+          "Do not enter recovery phrases, private keys, passwords or OTPs into unsolicited pages.",
+          "Read every wallet signature and transaction request; reject anything you cannot explain.",
+          "Report suspicious links and preserve the message, sender and timestamp without forwarding the link as a recommendation."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A real-looking page can still be a phishing page",
+        "body": "Logos, padlocks, professional design and familiar names are easy to copy. Verify the exact domain and requested action independently."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Phishing is about the action, not just the URL",
+        "body": "Modern wallet phishing may use legitimate hosting, compromised websites or authentic-looking connection flows. Analysts inspect domain provenance, redirect chains, requested permissions and transaction calldata where available."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Do not authenticate through unsolicited links",
+        "body": "Navigate independently, verify the domain and never disclose recovery material or approve an unexplained wallet request."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M28-L02-Q01",
+        "prompt": "What should you do with an unsolicited wallet suspension link?",
+        "options": [
+          "Open it and enter the recovery phrase",
+          "Navigate independently to the official service and verify the alert",
+          "Forward it to friends",
+          "Connect every wallet to test it"
+        ],
+        "correctOption": 1,
+        "explanation": "Independent navigation avoids relying on a potentially malicious link."
+      },
+      {
+        "id": "CT-A07-M28-L02-Q02",
+        "prompt": "What does HTTPS prove about a website?",
+        "options": [
+          "That the business is legitimate",
+          "That the connection is encrypted and the certificate matches the domain",
+          "That a wallet signature is safe",
+          "That a token is genuine"
+        ],
+        "correctOption": 1,
+        "explanation": "HTTPS protects the connection but does not establish the site's legitimacy."
+      },
+      {
+        "id": "CT-A07-M28-L02-Q03",
+        "prompt": "Which request is especially dangerous on an unsolicited page?",
+        "options": [
+          "A public transaction hash",
+          "A recovery phrase or unexplained transaction signature",
+          "A public project announcement",
+          "A non-secret error message"
+        ],
+        "correctOption": 1,
+        "explanation": "Recovery phrases and transaction signatures can expose wallet control."
+      },
+      {
+        "id": "CT-A07-M28-L02-Q04",
+        "prompt": "How should you verify a wallet announcement?",
+        "options": [
+          "Trust the first private message",
+          "Check independently verified official channels",
+          "Rely on the logo",
+          "Use only a shortened URL"
+        ],
+        "correctOption": 1,
+        "explanation": "Independent official channels reduce impersonation risk."
+      }
+    ]
+  },
+  "CT-A07-M28-L03": {
+    "lessonId": "CT-A07-M28-L03",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Cryptocurrency recovery scams target people after a failed transfer, wallet compromise, lost phrase or fake investment. The scammer claims to be an investigator, blockchain specialist, exchange agent or recovery expert and promises to retrieve assets for an upfront fee or access to the wallet."
+      },
+      {
+        "type": "heading",
+        "text": "Recognise recovery fraud"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common recovery-scam signals",
+        "items": [
+          "Guaranteed recovery of any cryptocurrency or confirmed transfer.",
+          "Unsolicited contact shortly after a victim posts about a loss.",
+          "Claims of special access to blockchain administrators or secret reversal tools.",
+          "Upfront fees, taxes or deposits demanded before any verifiable service.",
+          "Requests for recovery phrases, private keys, OTPs or remote access.",
+          "Fake legal documents, badges, testimonials or fabricated case references.",
+          "Pressure to keep the recovery process secret or move to a private chat."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand what can and cannot be recovered"
+      },
+      {
+        "type": "paragraph",
+        "text": "A blockchain transaction that has been confirmed is generally not reversible by a wallet provider or a generic recovery agent. Some incidents may have practical reporting, exchange-freeze or law-enforcement avenues, depending on where assets went and how quickly the incident is reported. None guarantees recovery. A legitimate investigator can help document and trace public transactions without taking control of the victim's wallet."
+      },
+      {
+        "type": "scenario",
+        "title": "A second loss after an investment scam",
+        "setting": "A victim in Abuja reports a crypto investment loss on social media.",
+        "situation": "A person claiming to work with an international recovery unit sends a direct message. They promise to retrieve the funds after a processing payment and ask for a wallet phrase to confirm ownership.",
+        "evidence": [
+          "The contact was unsolicited.",
+          "The recovery is guaranteed before a case assessment.",
+          "An upfront payment is demanded.",
+          "The phrase request would expose wallet control."
+        ],
+        "decision": "Should the victim pay and provide the phrase to begin recovery?",
+        "consequence": "The victim may lose more money and expose remaining wallet assets.",
+        "response": "Do not pay or disclose secrets. Preserve the contact and transaction evidence, report through appropriate official channels and seek independently verified professional or legal advice where warranted."
+      },
+      {
+        "type": "heading",
+        "text": "Respond without creating another loss"
+      },
+      {
+        "type": "steps",
+        "title": "Safer recovery response",
+        "items": [
+          "Stop communication with the suspected recovery scammer and do not send more funds.",
+          "Preserve transaction hashes, public addresses, messages, dates and payment records.",
+          "Contact the relevant exchange or service through its verified support channel if funds passed through it.",
+          "Report suspected fraud to appropriate law-enforcement or financial-crime reporting channels in your jurisdiction.",
+          "Secure remaining accounts and wallets from a trusted device if compromise is suspected.",
+          "Verify any investigator or legal representative independently before sharing case details.",
+          "Do not pay an unsolicited recovery fee or provide wallet secrets."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Recovery scammers often target victims twice",
+        "body": "Never pay an unsolicited agent or share wallet secrets because they promise guaranteed recovery. A genuine investigation does not require surrendering private keys."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Preserve chain evidence without promising outcomes",
+        "body": "Transaction tracing can identify addresses, flows and service touchpoints, but attribution and asset recovery are separate challenges. A trace is evidence for investigation, not a guarantee that funds can be frozen or returned."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Document, report and protect what remains",
+        "body": "Do not turn one incident into two. Preserve evidence, use verified reporting routes and reject guaranteed recovery offers."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M28-L03-Q01",
+        "prompt": "Which is a hallmark of a recovery scam?",
+        "options": [
+          "A request for public transaction details through a verified channel",
+          "Guaranteed recovery in exchange for an upfront fee and recovery phrase",
+          "A clear explanation of investigative limits",
+          "Advice to preserve evidence"
+        ],
+        "correctOption": 1,
+        "explanation": "Guaranteed outcomes, upfront fees and secret requests are major warning signs."
+      },
+      {
+        "id": "CT-A07-M28-L03-Q02",
+        "prompt": "Can a recovery agent generally reverse any confirmed blockchain transaction?",
+        "options": [
+          "Yes, with a special dashboard",
+          "No; confirmed transfers are generally not reversible by a generic agent",
+          "Yes, if paid in advance",
+          "Only by using a recovery phrase"
+        ],
+        "correctOption": 1,
+        "explanation": "Blockchain transaction finality means generic reversal promises are misleading."
+      },
+      {
+        "id": "CT-A07-M28-L03-Q03",
+        "prompt": "What should a victim preserve?",
+        "options": [
+          "Only a screenshot of the promised profit",
+          "Transaction hashes, addresses, messages, dates and payment records",
+          "Their recovery phrase",
+          "The wallet password in a public report"
+        ],
+        "correctOption": 1,
+        "explanation": "Non-secret records help support reporting and investigation."
+      },
+      {
+        "id": "CT-A07-M28-L03-Q04",
+        "prompt": "Why is transaction tracing not the same as recovery?",
+        "options": [
+          "Tracing may identify flows but does not guarantee attribution, freezing or return",
+          "Tracing automatically reverses transactions",
+          "Every address reveals a person's identity",
+          "A trace replaces law enforcement"
+        ],
+        "correctOption": 0,
+        "explanation": "Analysis of on-chain flows does not itself provide control over assets."
+      }
+    ]
+  },
+  "CT-A07-M28-L04": {
+    "lessonId": "CT-A07-M28-L04",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Fake wallet support impersonates the people and organisations users trust when something goes wrong. Scammers may pose as wallet moderators, exchange staff, Pi community administrators, project developers or customer-care agents to obtain secrets, remote access or transaction approval."
+      },
+      {
+        "type": "heading",
+        "text": "Identify impersonation tactics"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Common tactics",
+        "items": [
+          "A support agent privately messages first and asks the user to verify ownership.",
+          "A social profile copies an official logo, display name or staff photograph.",
+          "A fake help desk asks the user to move funds to a safe or temporary wallet.",
+          "A moderator claims an account will be suspended unless the user acts immediately.",
+          "A support agent requests screen sharing, remote access or an installation file.",
+          "A fake administrator asks for OTPs, passwords, private keys or recovery phrases."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand legitimate support boundaries"
+      },
+      {
+        "type": "paragraph",
+        "text": "A legitimate support representative may ask for a public transaction hash, wallet address, error description or device/app version when needed. They should not need your recovery phrase, private key, password or OTP. Never assume a verified-looking badge, group role or familiar account name proves that a person is authorised."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake administrator in a community group",
+        "setting": "A Pi community user posts a question about a delayed wallet transaction.",
+        "situation": "An account with the project logo replies publicly, then sends a private message offering priority support. It asks the user to install a remote-access app and share an OTP.",
+        "evidence": [
+          "The agent initiated private contact unexpectedly.",
+          "The identity has not been verified through an official channel.",
+          "Remote access and OTP disclosure are requested.",
+          "The support request is unrelated to a documented process."
+        ],
+        "decision": "Should the user accept the private assistance?",
+        "consequence": "The impersonator may access accounts, intercept authentication or manipulate wallet actions.",
+        "response": "Decline remote access and do not share the OTP. Open the official support route independently and verify the agent's identity there."
+      },
+      {
+        "type": "heading",
+        "text": "Verify a support representative"
+      },
+      {
+        "type": "steps",
+        "title": "Support verification routine",
+        "items": [
+          "Find the support route from the official website or application, not from a private message.",
+          "Check the exact domain and account identity using independent official references.",
+          "Initiate the support conversation yourself where possible.",
+          "Share only the minimum non-secret diagnostic information needed.",
+          "Reject requests for recovery phrases, private keys, passwords, PINs and OTPs.",
+          "Do not install remote-control tools or unknown applications at a support agent's request.",
+          "End the interaction and report it if the agent pressures, threatens or asks for unexplained wallet actions."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Support staff do not need your wallet recovery phrase",
+        "body": "Anyone asking for a recovery phrase, private key or OTP to provide support should be treated as untrusted."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Impersonation exploits trust in the channel",
+        "body": "Attackers may compromise real accounts or operate inside genuine communities. Verify the support workflow through a separate official route instead of relying on account appearance or group membership."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "You choose the support channel",
+        "body": "Initiate support independently, verify the representative and keep authentication secrets private."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M28-L04-Q01",
+        "prompt": "What should you do when a supposed wallet agent privately asks for your OTP?",
+        "options": [
+          "Share it to prove ownership",
+          "Refuse and contact support through an independently verified channel",
+          "Send a recovery phrase instead",
+          "Install remote access software"
+        ],
+        "correctOption": 1,
+        "explanation": "OTP disclosure can allow account takeover."
+      },
+      {
+        "id": "CT-A07-M28-L04-Q02",
+        "prompt": "Which information may be appropriate for verified support?",
+        "options": [
+          "Private key",
+          "Recovery phrase",
+          "Public transaction hash and redacted error details",
+          "Wallet password"
+        ],
+        "correctOption": 2,
+        "explanation": "Public diagnostic details may help support without surrendering account control."
+      },
+      {
+        "id": "CT-A07-M28-L04-Q03",
+        "prompt": "Does a familiar logo or moderator role prove that an account is genuine?",
+        "options": [
+          "Yes, always",
+          "No; impersonators can copy branding or compromise accounts",
+          "Only if the account sends a QR code",
+          "Only in large groups"
+        ],
+        "correctOption": 1,
+        "explanation": "Visual identity and group membership are not sufficient verification."
+      },
+      {
+        "id": "CT-A07-M28-L04-Q04",
+        "prompt": "What is the safest way to reach wallet support?",
+        "options": [
+          "Use a link sent by an unknown direct message",
+          "Find the official support route independently and initiate contact",
+          "Search for the first sponsored result and share secrets",
+          "Ask a stranger to take remote control"
+        ],
+        "correctOption": 1,
+        "explanation": "Independent navigation helps avoid impersonated support channels."
+      }
+    ]
+  },
+  "CT-A07-M28-L05": {
+    "lessonId": "CT-A07-M28-L05",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "Malicious wallet websites and transaction requests are designed to turn a visit or wallet connection into an unauthorised approval, signature or transfer. The danger is not limited to a website stealing a password: a user may approve token spending or sign a message whose consequences they do not understand."
+      },
+      {
+        "type": "heading",
+        "text": "Understand risky wallet interactions"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Potentially harmful actions",
+        "items": [
+          "Connecting a wallet to an unverified site that imitates a project or exchange.",
+          "Signing a message that grants access or proves control in an unexpected context.",
+          "Approving a smart contract to spend tokens without understanding the allowance.",
+          "Signing a transaction that transfers assets or changes permissions.",
+          "Using a fake revoke, migration, airdrop or token-claim page.",
+          "Installing a malicious browser extension or mobile wallet application."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Distinguish connection, signature and approval"
+      },
+      {
+        "type": "paragraph",
+        "text": "Connecting a wallet may expose a public address and allow a site to request further actions; connection alone is not the same as transferring funds. A message signature proves or authorises something according to the message format and wallet context. A token approval or allowance can permit a contract or spender to transfer specified tokens up to an authorised amount. A transaction may directly move assets or change contract state. Read each request and understand its scope before proceeding."
+      },
+      {
+        "type": "scenario",
+        "title": "A fake airdrop claim",
+        "setting": "A crypto user in Port Harcourt sees a social post announcing a limited token reward.",
+        "situation": "The claim page connects to the wallet and requests an unlimited token allowance. A countdown timer warns that the reward will expire in minutes.",
+        "evidence": [
+          "The page is not confirmed by the project's official domain.",
+          "The allowance is broader than a simple balance check requires.",
+          "The countdown creates urgency.",
+          "The spender contract has not been independently verified."
+        ],
+        "decision": "Should the user approve the unlimited allowance to claim the reward?",
+        "consequence": "The spender may be able to transfer approved tokens from the wallet, depending on the token and contract behaviour.",
+        "response": "Reject the request. Verify the claim through official project channels and inspect any required contract interaction using trusted tools before considering it."
+      },
+      {
+        "type": "heading",
+        "text": "Inspect before signing"
+      },
+      {
+        "type": "steps",
+        "title": "Wallet request review",
+        "items": [
+          "Verify the website domain independently before connecting.",
+          "Identify whether the prompt is a connection, message signature, token approval or transaction.",
+          "Read the spender, recipient, asset, amount, network and permission scope shown by the wallet.",
+          "Reject unlimited or unexplained allowances unless there is a clearly understood and justified need.",
+          "Do not sign a message whose purpose or contents you cannot explain.",
+          "Use trusted wallet or network tools to review and, where appropriate, revoke suspicious approvals.",
+          "Be cautious with revoke tools too: verify their official source and the contract interaction they request."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "A wallet connection is not the only risk",
+        "body": "A signature or token approval can grant authority even when no immediate transfer is shown. Never approve a request just to dismiss a warning or claim a reward."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Approval risk is different from transaction risk",
+        "body": "Investigators distinguish an allowance from a completed transfer. Reviewing spender identity, allowance amount, token contract and subsequent transfer events helps establish what authority was granted and whether it was used."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Understand the permission before you approve",
+        "body": "Verify the site, inspect the exact wallet request and reject unexplained signatures, transactions or token allowances."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M28-L05-Q01",
+        "prompt": "What can a token approval allow?",
+        "options": [
+          "A contract or spender to transfer tokens within the authorised allowance",
+          "A website to change the blockchain consensus",
+          "A wallet to reveal every private key automatically",
+          "A transaction to become reversible"
+        ],
+        "correctOption": 0,
+        "explanation": "Token approvals can grant spending authority within the allowance and token rules."
+      },
+      {
+        "id": "CT-A07-M28-L05-Q02",
+        "prompt": "What is the safest response to an unexplained unlimited allowance?",
+        "options": [
+          "Approve it quickly",
+          "Reject it and verify the site, spender and requested permission",
+          "Share the recovery phrase",
+          "Disable wallet notifications"
+        ],
+        "correctOption": 1,
+        "explanation": "Unexplained broad permissions create avoidable exposure."
+      },
+      {
+        "id": "CT-A07-M28-L05-Q03",
+        "prompt": "Is connecting a wallet identical to transferring funds?",
+        "options": [
+          "Yes, every connection transfers all assets",
+          "No; connection, message signature, approval and transaction are distinct actions",
+          "Yes, if the site has HTTPS",
+          "No wallet can request signatures"
+        ],
+        "correctOption": 1,
+        "explanation": "Different wallet prompts have different effects and should be evaluated separately."
+      },
+      {
+        "id": "CT-A07-M28-L05-Q04",
+        "prompt": "Why should a revoke website also be verified?",
+        "options": [
+          "It may request its own contract interaction or permissions",
+          "Revocation always requires a recovery phrase",
+          "All revoke websites are official",
+          "It cannot interact with a wallet"
+        ],
+        "correctOption": 0,
+        "explanation": "A fake revoke tool can itself be used to trick users into harmful approvals or transactions."
+      }
+    ]
+  },
+  "CT-A07-M28-L06": {
+    "lessonId": "CT-A07-M28-L06",
+    "version": "1.0",
+    "estimatedMinutes": 14,
+    "contentStatus": "draft",
+    "blocks": [
+      {
+        "type": "lead",
+        "text": "When cryptocurrency fraud is suspected, act quickly but carefully. The priorities are to stop further exposure, secure accounts and remaining assets, preserve evidence and report through verified channels. Do not let panic or promises of instant recovery create another risky transaction."
+      },
+      {
+        "type": "heading",
+        "text": "Prioritise containment"
+      },
+      {
+        "type": "steps",
+        "title": "Immediate response sequence",
+        "items": [
+          "STOP: Do not sign further transactions, approve permissions or send additional funds to the suspected party.",
+          "PROTECT: From a trusted device, secure the email and exchange accounts linked to the wallet; change exposed passwords and strengthen authentication.",
+          "ASSESS: Determine whether a recovery phrase, private key, password, session or token allowance may have been exposed.",
+          "CONTAIN: If wallet secrets were exposed, treat the wallet as compromised. Use a trusted device and the wallet's official guidance to move remaining assets to a newly secured wallet, after carefully verifying the destination and network.",
+          "REVIEW: Inspect token approvals and active sessions using trusted wallet or network tools; revoke suspicious permissions where appropriate.",
+          "PRESERVE: Record transaction hashes, addresses, domains, messages, timestamps, screenshots and payment records.",
+          "REPORT: Contact relevant exchanges, wallet providers and appropriate official reporting channels through independently verified routes."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Understand the type of exposure"
+      },
+      {
+        "type": "paragraph",
+        "text": "A phishing password, exposed OTP, leaked recovery phrase, malicious approval and completed transfer require different responses. If a recovery phrase or private key is exposed, changing the wallet password alone does not restore security. If an allowance was granted, inspect and revoke it where supported. If funds have already moved, preserve the transaction trail and report promptly; do not assume that reporting guarantees recovery."
+      },
+      {
+        "type": "scenario",
+        "title": "A user approved a suspicious token request",
+        "setting": "A user in Enugu realises that a token-claim page requested an approval from their wallet.",
+        "situation": "The user has not yet confirmed whether the spender used the allowance. A message from a supposed recovery agent offers to reverse the approval if the user sends a fee.",
+        "evidence": [
+          "The approval transaction hash is available.",
+          "The spender contract is unfamiliar.",
+          "The recovery agent contacted the user unsolicited.",
+          "No evidence establishes that assets have already been transferred."
+        ],
+        "decision": "Should the user pay the agent or ignore the approval?",
+        "consequence": "Paying may cause another loss, while ignoring an active allowance may leave continuing exposure.",
+        "response": "Do not pay the agent. Use a trusted wallet or network tool to inspect the allowance and spender, revoke it if appropriate, check for subsequent transfers, preserve evidence and report the suspicious site."
+      },
+      {
+        "type": "heading",
+        "text": "Build a useful incident record"
+      },
+      {
+        "type": "bullet-list",
+        "title": "Preserve non-secret evidence",
+        "items": [
+          "Public wallet addresses and transaction hashes.",
+          "Blockchain network and approximate transaction time.",
+          "Suspicious website domains, account handles and message headers where available.",
+          "Screenshots of prompts, approvals, errors and conversations.",
+          "Payment receipts, exchange references and support case numbers.",
+          "A clear timeline of actions taken and any changes made."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Never include recovery phrases, private keys, passwords, PINs or OTPs in screenshots, public posts or reports. Public addresses and transaction hashes can reveal financial activity; share them only with appropriate verified providers or investigators."
+      },
+      {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Do not pay a stranger to reverse a transaction",
+        "body": "There is no generic recovery agent who can guarantee reversal of a confirmed transfer. Preserve evidence and report through verified channels."
+      },
+      {
+        "type": "professional-insight",
+        "title": "Incident response must match the compromise",
+        "body": "Responders distinguish credential compromise, seed exposure, malicious allowance, signed transaction and completed transfer. The evidence and containment actions differ; preserve a timeline and avoid making unverified changes."
+      },
+      {
+        "type": "callout",
+        "tone": "takeaway",
+        "title": "Stop further loss, secure, preserve and report",
+        "body": "Act through trusted devices and verified channels. Protect remaining assets and never surrender secrets to a recovery service."
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "id": "CT-A07-M28-L06-Q01",
+        "prompt": "What should you do first when you suspect a malicious wallet approval?",
+        "options": [
+          "Approve another transaction from the agent",
+          "Stop signing, inspect the approval using trusted tools and preserve the transaction details",
+          "Delete all evidence",
+          "Pay a recovery fee"
+        ],
+        "correctOption": 1,
+        "explanation": "Stop further exposure and establish what permission was granted."
+      },
+      {
+        "id": "CT-A07-M28-L06-Q02",
+        "prompt": "If a wallet recovery phrase is exposed, what is true?",
+        "options": [
+          "Changing the wallet password alone restores security",
+          "The wallet should be treated as compromised and remaining assets secured using trusted guidance",
+          "The phrase expires automatically",
+          "No further action is needed"
+        ],
+        "correctOption": 1,
+        "explanation": "Anyone with the phrase may be able to restore wallet control."
+      },
+      {
+        "id": "CT-A07-M28-L06-Q03",
+        "prompt": "Which evidence should be preserved?",
+        "options": [
+          "Only the scammer's profile picture",
+          "Transaction hashes, addresses, domains, messages and timestamps",
+          "The recovery phrase",
+          "An OTP sent to the bank"
+        ],
+        "correctOption": 1,
+        "explanation": "Non-secret records support investigation and reporting."
+      },
+      {
+        "id": "CT-A07-M28-L06-Q04",
+        "prompt": "Does reporting a crypto fraud guarantee the funds will be recovered?",
+        "options": [
+          "Yes, always",
+          "No; reporting is important but recovery is not guaranteed",
+          "Only if the scammer promises to cooperate",
+          "Yes, after paying a processing fee"
+        ],
+        "correctOption": 1,
+        "explanation": "Reporting may support investigation or intervention, but cannot guarantee recovery."
+      }
+    ]
+  }
+};
