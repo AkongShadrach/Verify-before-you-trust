@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, CheckCircle2, ChevronRight, Circle, GraduationCap } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_PATHS, getAcademyModule } from "@/lib/academy";
 import "../../academy-v2.css";
