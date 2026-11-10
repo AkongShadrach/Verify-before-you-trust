@@ -62,3 +62,6 @@
 .ct-lesson-complete-button:disabled{opacity:.55;cursor:not-allowed}
 .ct-lesson-completion>small{color:#849eae;font-size:.7rem}
 .ct-lesson-completion>p{margin:0;color:#a9dcd1;font-size:.78rem;line-height:1.7}
+
+.ct-academy-module-progress-caption{margin:8px 0!important;color:#8fd7ce!important;font-size:.76rem!important;font-weight:750}
+.ct-academy-individual-status{display:inline-flex;width:max-content;margin-top:3px;padding:4px 7px;border-radius:6px;background:rgba(83,198,189,.08);color:#8fd7ce;font-size:.62rem;font-weight:800}
