@@ -1579,7 +1579,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         }
       ]
   },
-  "CT-A09-M31-L06": {
+  "CT-A09-M31-L06":   {
     "lessonId": "CT-A09-M31-L06",
     "version": "1.0",
     "estimatedMinutes": 24,
@@ -1816,8 +1816,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "prompt": "What should a financial incident timeline include?",
         "options": [
           "Only the amount lost",
-          "Event times, transaction references, payment channel and case communications",
           "PIN and OTP",
+          "Event times, transaction references, payment channel and case communications",
           "A guess about the suspect's identity"
         ],
         "correctOption": 2,
@@ -1827,10 +1827,10 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "id": "CT-A09-M31-L06-Q02",
         "prompt": "Why should original receipts and messages be preserved?",
         "options": [
-          "They may support investigation and dispute handling",
           "They guarantee an automatic refund",
           "They replace the bank's case reference",
-          "They should be edited before storage"
+          "They should be edited before storage",
+          "They may support investigation and dispute handling"
         ],
         "correctOption": 3,
         "explanation": "Original records help establish what was communicated and when."
@@ -1839,8 +1839,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "id": "CT-A09-M31-L06-Q03",
         "prompt": "What should be redacted before sharing evidence?",
         "options": [
-          "The transaction date",
           "Authentication secrets such as PINs, OTPs and passwords",
+          "The transaction date",
           "The transaction reference requested by the bank",
           "The merchant descriptor"
         ],
