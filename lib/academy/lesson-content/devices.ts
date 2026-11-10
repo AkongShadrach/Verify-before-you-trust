@@ -86,7 +86,6 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "body": "A person who knows your device passcode may be able to open messages, change account settings, approve actions or access information already available on the device. Treat the code as a private credential."
       },
       {
-        {
         "type": "heading",
         "text": "Choose a lock method that resists guessing and observation"
       },
@@ -267,7 +266,6 @@ export const ACADEMY_LESSON_CONTENT: AcademyLessonContentRecord = {
         "text": "A message that claims your phone is outdated and provides a download link is not a trusted update channel. Attackers can imitate device manufacturers, banks or app providers and offer modified installation files. Verify an update by opening device settings or the official application store independently."
       },
       {
-        {
         "type": "heading",
         "text": "Understand the different kinds of updates"
       },
