@@ -5,6 +5,8 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, BookOpen, ShieldCheck } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { getAcademyLesson } from "@/lib/academy";
+import { getAcademyLessonContent } from "@/lib/academy/lesson-content";
+import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
 import "../../../../academy-v2.css";
 
 export default function AcademyLessonPage() {
@@ -16,6 +18,7 @@ export default function AcademyLessonPage() {
   }
 
   const { module, lesson } = record;
+  const lessonContent = getAcademyLessonContent(lesson.id);
 
   return (
     <main className="ct-dashboard-app ct-academy-app">
@@ -30,7 +33,7 @@ export default function AcademyLessonPage() {
             <p>{module.description}</p>
             <div className="ct-academy-lesson-tags"><span>{lesson.id}</span><span>{lesson.contentStatus.toUpperCase()}</span></div>
           </section>
-          <article className="ct-academy-module-overview-card ct-academy-content-production">
+          {lessonContent ? <LessonContentRenderer content={lessonContent} /> : <article className="ct-academy-module-overview-card ct-academy-content-production">
             <div className="ct-academy-production-icon"><ShieldCheck size={25}/></div>
             <span className="ct-eyebrow">LESSON CONTENT PRODUCTION</span>
             <h2>This lesson is now registered in the Academy curriculum.</h2>
@@ -42,7 +45,7 @@ export default function AcademyLessonPage() {
               <span><BookOpen size={16}/> Practical protection and response</span>
               <span><BookOpen size={16}/> Key takeaways and knowledge check</span>
             </div>
-          </article>
+          </article>}
         </div>
       </section>
     </main>
