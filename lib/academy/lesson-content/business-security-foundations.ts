@@ -32,7 +32,8 @@ function buildLesson(
   };
 }
 
-export const BUSINESS_SECURITY_FOUNDATIONS_LESSON_CONTENT: AcademyLes  "CT-A09-M33-L01": buildLesson(
+export const BUSINESS_SECURITY_FOUNDATIONS_LESSON_CONTENT: AcademyLessonContentRecord = {
+  "CT-A09-M33-L01": buildLesson(
     "CT-A09-M33-L01",
     "Business security is the organised protection of an organisation's people, information, devices, services and operations. It is not only an IT concern. A small shop, school, clinic, charity, media organisation or growing company can all depend on digital records, online accounts, payment channels and trusted relationships. Security means identifying what must be protected, understanding realistic threats and putting proportionate safeguards in place. The aim is to protect the organisation's ability to serve customers, meet obligations and continue operating when something goes wrong.",
     [
