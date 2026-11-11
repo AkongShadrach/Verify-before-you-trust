@@ -68,10 +68,12 @@ if (!Array.isArray(modules) || typeof getLessonContent !== "function") {
 }
 
 const DOMAIN_BY_MODULE = [
-  { from: 1, to: 2, domain: "scam-phishing-social-engineering" },
+  { from: 1, to: 1, domain: "cross-cutting-verification-review" },
+  { from: 2, to: 2, domain: "scam-phishing-social-engineering" },
   { from: 3, to: 6, domain: "account-security" },
   { from: 7, to: 10, domain: "financial-payment-security" },
-  { from: 11, to: 13, domain: "privacy-personal-data" },
+  { from: 11, to: 12, domain: "identity-protection" },
+  { from: 13, to: 13, domain: "privacy-personal-data" },
   { from: 14, to: 17, domain: "scam-phishing-social-engineering" },
   { from: 18, to: 21, domain: "device-mobile-security" },
   { from: 22, to: 23, domain: "network-internet-security" },
