@@ -10,7 +10,8 @@ function lesson(id:string,lead:string,sections:{heading:string;body:string;bulle
  {type:"callout" as const,tone:"takeaway" as const,...takeaway}
  ],knowledgeCheck:questions.map((q,n)=>({id:`${id}-Q${String(n+1).padStart(2,"0")}`,...q}))};
 }
-export const BUSINESS_PAYMENT_SECURITY_LESSON_CONTENT:AcademyLesson"CT-A09-M37-L01":lesson(
+export const BUSINESS_PAYMENT_SECURITY_LESSON_CONTENT:AcademyLessonContentRecord={
+"CT-A09-M37-L01":lesson(
 "CT-A09-M37-L01",
 "Business payment verification is the disciplined process of confirming that a payment request is genuine, commercially justified, accurately calculated, properly authorised and directed to the intended beneficiary. A familiar supplier name, convincing invoice or message from a known email account is not sufficient proof. Criminals exploit compromised mailboxes, lookalike domains, forged documents, urgency and changes to bank instructions to redirect legitimate business funds. Verification therefore checks the underlying order, delivery, amount, beneficiary and approval using trusted records and independent communication channels. Every employee who requests, prepares, reviews or releases a payment has a role in protecting the organisation. A consistent process is especially important for Nigerian businesses that receive invoices and payment instructions through email, WhatsApp, phone calls and supplier portals.",
 [
