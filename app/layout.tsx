@@ -66,12 +66,8 @@ export default async function Layout({
           </>
         )}
         {children}
-        {!isCyberTrustPiHost && (
-          <>
-            <BackToTop />
-            <RouteAwareFooter />
-          </>
-        )}
+        <BackToTop />
+        {!isCyberTrustPiHost && <RouteAwareFooter />}
         {!isCyberTrustPiHost && <Analytics />}
       </body>
     </html>
