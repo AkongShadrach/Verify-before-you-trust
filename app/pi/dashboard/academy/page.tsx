@@ -54,10 +54,34 @@ export default function CyberTrustAcademyPage() {
     const completedSlugs = new Set((moduleRecords ?? [])
       .filter((record) => Boolean(record.completed_at))
       .map((record) => record.module_slug));
-    return new Set(ACADEMY_MODULES
-      .filter((module) => [module.slug, ...module.legacySlugs].some((slug) => completedSlugs.has(slug)))
-      .map((module) => module.id));
-  }, [moduleRecords]);
+    const completedIds = new Set<string>();
+    for (const module of ACADEMY_MODULES) {
+      const aliases = [module.slug, ...module.legacySlugs];
+      const moduleRewardRecorded = aliases.some((slug) => completedSlugs.has(slug));
+      const lessonRows = (individualLessons ?? []).filter((lesson) => aliases.includes(lesson.module_slug));
+      const everyLessonCompleted = module.lessons.length === 6 &&
+        module.lessons.every((lesson) => lessonRows.some((row) => row.lesson_id === lesson.id && row.status === "completed"));
+      if (moduleRewardRecorded || everyLessonCompleted) completedIds.add(module.id);
+    }
+    return completedIds;
+  }, [moduleRecords, individualLessons]);
+
+  const nextLearning = useMemo(() => {
+    const module = ACADEMY_MODULES.find((item) => !completedModules.has(item.id));
+    if (!module) return null;
+    const aliases = [module.slug, ...module.legacySlugs];
+    const moduleLessons = (individualLessons ?? []).filter((lesson) => aliases.includes(lesson.module_slug));
+    const nextLesson = module.lessons.find((lesson) =>
+      Boolean(lesson.title) && !moduleLessons.some((record) => record.lesson_id === lesson.id && record.status === "completed")
+    );
+    return {
+      module,
+      lesson: nextLesson,
+      href: nextLesson
+        ? `/pi/dashboard/academy/module/${module.slug}/lessons/${nextLesson.id}`
+        : `/pi/dashboard/academy/module/${module.slug}`,
+    };
+  }, [completedModules, individualLessons]);
 
   const startedModules = useMemo(() => {
     const startedSlugs = new Set([
@@ -110,6 +134,18 @@ export default function CyberTrustAcademyPage() {
               <div className="ct-academy-progress-foot"><span>{individualLessons ? startedLessonCount : "—"} lessons started</span><span>{moduleRecords ? completedModules.size : "—"} modules completed</span></div>
               <div className="ct-academy-progress-foot"><span>Level {progress?.current_level ?? "—"}</span><span>{progress ? progress.total_xp.toLocaleString() : "—"} XP</span></div>
               <div className="ct-academy-xp">Module rewards remain separate from lesson completion.</div>
+              <div className="ct-academy-continue-card">
+                <span className="ct-academy-continue-kicker">YOUR NEXT STEP</span>
+                {individualLessons && moduleRecords ? nextLearning ? <>
+                  <strong>{nextLearning.module.title}</strong>
+                  <span className="ct-academy-continue-lesson">{nextLearning.lesson ? `Next: ${nextLearning.lesson.title}` : "Your module progress is ready to review."}</span>
+                  <Link href={nextLearning.href}>Continue Module {nextLearning.module.number} <ChevronRight size={17}/></Link>
+                </> : <>
+                  <strong>You've completed the available curriculum.</strong>
+                  <span className="ct-academy-continue-lesson">Your learning journey is up to date.</span>
+                  <Link href="#ct-academy-modules">Review your learning paths <ChevronRight size={17}/></Link>
+                </> : <span className="ct-academy-continue-lesson">Checking your saved lesson progress…</span>}
+              </div>
             </div>
           </section>
 
