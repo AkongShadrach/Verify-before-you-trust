@@ -25,6 +25,7 @@ declare global {
 const CALLBACK_URI = "https://verify-before-you-trust-pi.vercel.app/signin/callback";
 const STATE_KEY = "cybertrust_pi_oauth_state";
 const RETURN_PATH_KEY = "cybertrust_pi_return_path";
+const SIGNED_OUT_KEY = "cybertrust_pi_explicitly_signed_out";
 
 export default function PiSdkProvider() {
   const router = useRouter();
@@ -34,6 +35,18 @@ export default function PiSdkProvider() {
   const [message, setMessage] = useState("");
 
   const refreshSession = useCallback(async () => {
+    // Pi Browser may retain an older HTTP-only cookie after a navigation.
+    // Respect the user's explicit logout on this device before attempting
+    // session restoration; Pi SDK initialization must never sign in a user.
+    try {
+      if (window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
+        setSession(null);
+        return;
+      }
+    } catch {
+      // The server-side signed-out cookie remains the fallback.
+    }
+
     try {
       const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       if (!response.ok) return;
@@ -81,6 +94,8 @@ export default function PiSdkProvider() {
     setBusy(true);
     setMessage("");
     try {
+      // This is the only user action that clears the local sign-out guard.
+      window.localStorage.removeItem(SIGNED_OUT_KEY);
       // Pi Apps authenticate users inside Pi Browser. OAuth Pi Sign-In is
       // a separate flow intended for ordinary browsers, not Pi Apps.
       const auth = await window.Pi.authenticate(
@@ -117,6 +132,7 @@ export default function PiSdkProvider() {
         throw new Error("Pi identity was verified, but this browser did not retain the CyberTrust session. Please allow site cookies in Pi Browser and try again.");
       }
 
+      window.localStorage.removeItem(SIGNED_OUT_KEY);
       setSession(persisted.user);
       setMessage("");
       try {
@@ -139,6 +155,13 @@ export default function PiSdkProvider() {
   async function signOut() {
     setBusy(true);
     setMessage("");
+    // Set the local guard before navigating. This prevents a retained Pi
+    // session cookie from immediately restoring the account on the landing page.
+    try {
+      window.localStorage.setItem(SIGNED_OUT_KEY, "1");
+    } catch {
+      // The API also sets an HTTP-only signed-out cookie.
+    }
     try {
       const response = await fetch("/api/pi/auth", {
         method: "DELETE",
