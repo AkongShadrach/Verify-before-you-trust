@@ -98,9 +98,9 @@ export default function CyberTrustDashboardPage() {
           </section>
 
           <section className="ct-home-stats" aria-label="Your CyberTrust progress">
-            <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>Total experience</strong><span>Level {progress?.current_level ?? "—"}</span></div><b>{progress ? progress.total_xp.toLocaleString() : "—"}</b></article>
+            <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>Total experience</strong><span>Level {progress?.current_level ?? "—"}</span></div><b>{progress ? `${progress.total_xp.toLocaleString()} XP` : "—"}</b></article>
             <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Lessons completed</strong><span>{progress?.lessons_started ?? "—"} lessons started</span></div><b>{progress?.lessons_completed ?? "—"}</b></article>
-            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><ShieldCheck size={21}/></span><div><strong>Challenge accuracy</strong><span>{progress?.challenges_attempted ?? "—"} attempts recorded</span></div><b>{progress ? progress.challenges_completed : "—"}</b></article>
+            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><ShieldCheck size={21}/></span><div><strong>Challenge accuracy</strong><span>{progress?.challenges_attempted ?? "—"} attempts recorded</span></div><b>{progress ? `${progress.challenges_completed} XP` : "—"}</b></article>
           </section>
 
           <section className="ct-home-section">
