@@ -71,7 +71,6 @@ export default function AcademyModuleOverviewPage() {
               ))}
             </div>
           </section>
-          <div className="ct-academy-module-footer-note"><BookOpen size={18}/><p>Individual lesson progress is stored separately. Historical module completions and XP remain preserved and do not automatically complete newly separated lessons.</p></div>
         </div>
       </section>
     </main>
