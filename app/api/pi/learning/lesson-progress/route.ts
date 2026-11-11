@@ -238,6 +238,24 @@ export async function POST(request: NextRequest) {
       };
     }
 
+    // The legacy module reward RPC also maintains legacy module counters.
+    // Re-sync the dashboard counters to the canonical individual lesson ledger.
+    const { data: allLessonRows, error: counterReadError } = await client
+      .from(TABLE)
+      .select("status")
+      .eq("pi_uid", session.uid);
+    if (counterReadError) throw counterReadError;
+
+    const { error: counterWriteError } = await client
+      .from("cybertrust_pi_progress")
+      .update({
+        lessons_started: allLessonRows?.length ?? 0,
+        lessons_completed: allLessonRows?.filter((row) => row.status === "completed").length ?? 0,
+        updated_at: now,
+      })
+      .eq("pi_uid", session.uid);
+    if (counterWriteError) throw counterWriteError;
+
     return NextResponse.json({
       success: true,
       completed: true,
