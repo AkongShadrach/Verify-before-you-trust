@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
@@ -87,8 +88,8 @@ export default function CyberTrustDashboardPage() {
   if (loading || !user) {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
-        <div className="ct-loading-mark">C</div>
-        <p>{loading ? "Securing your CyberTrust session…" : loadError || "Returning to CyberTrust…"}</p>
+        <div className="ct-loading-mark"><Image src="/cybertrust-shield.webp" alt="CyberTrust" width={88} height={88} priority /></div>
+        <p>{loading ? "Checking your CyberTrust session…" : loadError || "Returning to CyberTrust…"}</p>
         {!loading && loadError && (
           <button type="button" className="pi-signin-button" onClick={() => setRetryCount((value) => value + 1)}>
             Try again
