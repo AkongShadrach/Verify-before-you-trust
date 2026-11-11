@@ -1,6 +1,7 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
 import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Target, Trophy, LockKeyhole, CheckCircle2, ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 export const metadata = {
   title: "CyberTrust | Stop. Verify. Stay Safe.",
@@ -47,7 +48,7 @@ export default function PiHomePage() {
     <main className="cybertrust-shell ct-landing">
       <header className="cybertrust-topbar ct-landing-topbar">
         <a className="cybertrust-brand" href="/pi" aria-label="CyberTrust home">
-          <span className="cybertrust-brand-mark"><ShieldCheck size={22} strokeWidth={2.1} /></span>
+          <span className="cybertrust-brand-mark"><Image src="/cybertrust-shield.webp" alt="" width={44} height={44} priority /></span>
           <span>Cyber<span>Trust</span></span>
         </a>
         <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>
