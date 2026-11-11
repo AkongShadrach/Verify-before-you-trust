@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -28,10 +29,8 @@ export function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top"
       title="Back to top"
-      style={{ zIndex: 10 }}
     >
-      <span className="back-to-top-icon" aria-hidden="true">↑</span>
-      <span className="back-to-top-label">TOP</span>
+      <ArrowUp className="back-to-top-icon" aria-hidden="true" size={25} strokeWidth={2} />
     </button>
   );
 }
