@@ -81,6 +81,7 @@ export default function CyberTrustAcademyPage() {
       module,
       lesson: nextLesson,
       completedLessons,
+      completionPercent: Math.round((completedLessons / Math.max(module.lessons.length, 1)) * 100),
       href: nextLesson
         ? `/pi/dashboard/academy/module/${module.slug}/lessons/${nextLesson.id}`
         : `/pi/dashboard/academy/module/${module.slug}`,
@@ -142,6 +143,7 @@ export default function CyberTrustAcademyPage() {
                 {individualLessons && moduleRecords ? nextLearning ? <>
                   <strong>Module {nextLearning.module.number}: {nextLearning.module.title}</strong>
                   <span className="ct-academy-continue-lesson">{nextLearning.completedLessons} of 6 lessons completed in this module</span>
+                  <div className="ct-academy-continue-track" role="progressbar" aria-label="Current module lesson progress" aria-valuemin={0} aria-valuemax={6} aria-valuenow={nextLearning.completedLessons}><i style={{ width: nextLearning.completionPercent + "%" }} /></div>
                   <span className="ct-academy-continue-lesson">{nextLearning.lesson ? `Next lesson: ${nextLearning.lesson.title}` : "Your module progress is ready to review."}</span>
                   <Link href={nextLearning.href}>Continue Module {nextLearning.module.number} <ChevronRight size={17}/></Link>
                 </> : <>
