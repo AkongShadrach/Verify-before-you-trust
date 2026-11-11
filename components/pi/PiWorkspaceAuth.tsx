@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Image from "next/image";
 
 type GateState = "checking" | "allowed" | "redirecting" | "error";
 
@@ -85,10 +86,10 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   if (state !== "allowed") {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
-        <div className="ct-loading-mark">C</div>
+        <div className="ct-loading-mark"><Image src="/cybertrust-shield.webp" alt="CyberTrust" width={88} height={88} priority /></div>
         <p>
           {state === "checking"
-            ? "Securing your CyberTrust session…"
+            ? "Checking your CyberTrust session…"
             : state === "error"
               ? "We could not verify your session because of a temporary connection problem. Your page has been preserved."
               : "Returning to CyberTrust…"}
