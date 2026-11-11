@@ -7,7 +7,7 @@ import type {
 } from "./types";
 
 export const ACADEMY_PATHS: AcademyPath[] = [
-  { id: "start-here", code: "A01", sequence: 1, title: "Start Here — Cybersecurity Foundations", description: "Build the verification mindset and understand the foundations of safer digital decisions.", moduleNumbers: ["01", "02"] },
+  { id: "start-here", code: "A01", sequence: 1, title: "Start Here: Cybersecurity Foundations", description: "Build the verification mindset and understand the foundations of safer digital decisions.", moduleNumbers: ["01", "02"] },
   { id: "accounts", code: "A02", sequence: 2, title: "Protect My Accounts", description: "Protect passwords, authentication, recovery methods, sessions and connected applications.", moduleNumbers: ["03", "04", "05", "06"] },
   { id: "money", code: "A03", sequence: 3, title: "Protect My Money", description: "Verify payments, transfers, POS transactions and financial requests before acting.", moduleNumbers: ["07", "08", "09", "10"] },
   { id: "identity", code: "A04", sequence: 4, title: "Protect My Identity & Privacy", description: "Protect identity documents, personal information, privacy and digital exposure.", moduleNumbers: ["11", "12", "13"] },
