@@ -76,7 +76,7 @@ const sections = [
     title: "10. Privacy and personal information",
     paragraphs: [
       "Our CyberTrust Privacy Policy explains how we collect, use, store and disclose personal information in connection with the Services. It forms part of the information governing your use of CyberTrust and should be read alongside these Terms.",
-      "The Privacy Policy is available at /privacy. Questions about privacy or these Terms may be sent to info@verifybeforeyoutrust.com. Do not include passwords, OTPs, wallet recovery phrases or private keys in support messages."
+      "The Privacy Policy is available at /pi/privacy. Questions about privacy or these Terms may be sent to info@verifybeforeyoutrust.com. Do not include passwords, OTPs, wallet recovery phrases or private keys in support messages."
     ]
   },
   {
@@ -119,9 +119,9 @@ export const metadata = {
 export default function CyberTrustTermsPage() {
   return (
     <main className="ct-legal-shell">
-      <header className="ct-legal-header">
-        <Link href="/" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
-        <Link href="/privacy" className="ct-legal-switch">Privacy Policy <span aria-hidden="true">→</span></Link>
+      <header className="ct-legal-header">\n        <Link href="/pi/dashboard/about" className="ct-legal-back">← Back to CyberTrust</Link>
+        <Link href="/pi/dashboard/about" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
+        <Link href="/pi/privacy" className="ct-legal-switch">Privacy Policy <span aria-hidden="true">→</span></Link>
       </header>
       <section className="ct-legal-hero">
         <span className="ct-legal-eyebrow">CYBERTRUST · LEGAL</span>
@@ -134,10 +134,10 @@ export default function CyberTrustTermsPage() {
         <p>This is a working draft prepared for product review. It should be reviewed by qualified Nigerian counsel and checked against the final production features before publication.</p>
       </section>
       <section className="ct-legal-content">
-        <div className="ct-legal-intro"><strong>Who operates CyberTrust?</strong><p>CyberTrust is operated by Verify Before You Trust Limited. It is an independent application and is not an official Pi Network product.</p></div>
+        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CyberTrust is developed and operated by Verify Before You Trust Limited. It is an independent application and is not an official Pi Network product.</p></div>
         {sections.map((section) => <article className="ct-legal-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</article>)}
       </section>
-      <footer className="ct-legal-footer"><span>CyberTrust · Stop. Verify. Stay Safe.</span><span>Questions? <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
+      <footer className="ct-legal-footer"><span>CyberTrust is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Questions? <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
     </main>
   );
 }
