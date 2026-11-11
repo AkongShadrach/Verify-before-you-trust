@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 type GateState = "checking" | "allowed" | "redirecting" | "error";
 
 const RETURN_PATH_KEY = "cybertrust_pi_return_path";
+const SIGNED_OUT_KEY = "cybertrust_pi_explicitly_signed_out";
 
 export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -17,6 +18,17 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
     let active = true;
 
     async function verifySession() {
+      try {
+        if (window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
+          if (!active) return;
+          setState("redirecting");
+          router.replace("/pi");
+          return;
+        }
+      } catch {
+        // Fall back to the server-side signed-out cookie.
+      }
+
       try {
         const response = await fetch("/api/pi/auth", {
           method: "GET",
