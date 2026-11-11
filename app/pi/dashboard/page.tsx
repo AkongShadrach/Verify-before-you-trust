@@ -26,14 +26,22 @@ export default function CyberTrustDashboardPage() {
   const [progress, setProgress] = useState<PiProgress | null>(null);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
+    setLoadError(null);
     fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" })
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.authenticated || !data.user?.username) {
-          router.replace("/");
+        if (!response.ok) {
+          if (active) setLoadError(data.error || "A temporary connection problem prevented your dashboard from loading. Your session is still being protected.");
+          return;
+        }
+        if (!data.authenticated || !data.user?.username) {
+          router.replace("/pi");
           return;
         }
         if (!data.profile?.onboardingComplete) {
@@ -45,24 +53,45 @@ export default function CyberTrustDashboardPage() {
           setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0 });
         }
       })
-      .catch(() => router.replace("/"))
+      .catch(() => {
+        if (active) setLoadError("We could not reach CyberTrust. Your current page has been preserved; please try again.");
+      })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [router]);
+  }, [router, retryCount]);
 
   async function signOut() {
     setSigningOut(true);
     try {
-      await fetch("/api/pi/auth", { method: "DELETE", credentials: "same-origin" });
-      router.replace("/");
-      router.refresh();
+      const response = await fetch("/api/pi/auth", {
+        method: "DELETE",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error("CyberTrust could not complete sign-out. Please try again.");
+      try {
+        window.sessionStorage.removeItem("cybertrust_pi_return_path");
+      } catch {
+        // The server-side signed-out marker remains authoritative.
+      }
+      router.replace("/pi");
     } finally {
       setSigningOut(false);
     }
   }
 
   if (loading || !user) {
-    return <main className="ct-dashboard-loading"><div className="ct-loading-mark">C</div><p>{loading ? "Securing your CyberTrust session…" : "Returning to CyberTrust…"}</p></main>;
+    return (
+      <main className="ct-dashboard-loading" role="status" aria-live="polite">
+        <div className="ct-loading-mark">C</div>
+        <p>{loading ? "Securing your CyberTrust session…" : loadError || "Returning to CyberTrust…"}</p>
+        {!loading && loadError && (
+          <button type="button" className="pi-signin-button" onClick={() => setRetryCount((value) => value + 1)}>
+            Try again
+          </button>
+        )}
+      </main>
+    );
   }
 
   const initial = user.username.slice(0, 1).toUpperCase();
