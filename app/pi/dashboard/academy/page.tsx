@@ -74,9 +74,13 @@ export default function CyberTrustAcademyPage() {
     const nextLesson = module.lessons.find((lesson) =>
       Boolean(lesson.title) && !moduleLessons.some((record) => record.lesson_id === lesson.id && record.status === "completed")
     );
+    const completedLessons = module.lessons.filter((lesson) =>
+      moduleLessons.some((record) => record.lesson_id === lesson.id && record.status === "completed")
+    ).length;
     return {
       module,
       lesson: nextLesson,
+      completedLessons,
       href: nextLesson
         ? `/pi/dashboard/academy/module/${module.slug}/lessons/${nextLesson.id}`
         : `/pi/dashboard/academy/module/${module.slug}`,
@@ -133,12 +137,12 @@ export default function CyberTrustAcademyPage() {
               <div className="ct-academy-progress-track"><i style={{ width: completion + "%" }}/></div>
               <div className="ct-academy-progress-foot"><span>{individualLessons ? startedLessonCount : "—"} lessons started</span><span>{moduleRecords ? completedModules.size : "—"} modules completed</span></div>
               <div className="ct-academy-progress-foot"><span>Level {progress?.current_level ?? "—"}</span><span>{progress ? progress.total_xp.toLocaleString() : "—"} XP</span></div>
-              <div className="ct-academy-xp">Module rewards remain separate from lesson completion.</div>
               <div className="ct-academy-continue-card">
                 <span className="ct-academy-continue-kicker">YOUR NEXT STEP</span>
                 {individualLessons && moduleRecords ? nextLearning ? <>
-                  <strong>{nextLearning.module.title}</strong>
-                  <span className="ct-academy-continue-lesson">{nextLearning.lesson ? `Next: ${nextLearning.lesson.title}` : "Your module progress is ready to review."}</span>
+                  <strong>Module {nextLearning.module.number}: {nextLearning.module.title}</strong>
+                  <span className="ct-academy-continue-lesson">{nextLearning.completedLessons} of 6 lessons completed in this module</span>
+                  <span className="ct-academy-continue-lesson">{nextLearning.lesson ? `Next lesson: ${nextLearning.lesson.title}` : "Your module progress is ready to review."}</span>
                   <Link href={nextLearning.href}>Continue Module {nextLearning.module.number} <ChevronRight size={17}/></Link>
                 </> : <>
                   <strong>You've completed the available curriculum.</strong>
