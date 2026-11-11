@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
-  PanelLeftOpen, Menu, X,
+  PanelLeftOpen, Menu, X, LifeBuoy, Info,
 } from "lucide-react";
 
 const sections = [
@@ -24,6 +24,8 @@ const sections = [
 const account = [
   { label: "My Profile", href: "/pi/dashboard/profile", Icon: UserRound },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
+  { label: "Support", href: "mailto:info@verifybeforeyoutrust.com?subject=CyberTrust%20Support%20Request", Icon: LifeBuoy },
+  { label: "About CyberTrust", href: "/pi/dashboard/about", Icon: Info },
 ];
 
 export default function CyberTrustNavigation() {
