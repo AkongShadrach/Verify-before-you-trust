@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, CheckCircle2, ChevronRight, GraduationCap, Search, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_MODULES, ACADEMY_PATHS, ACADEMY_CURRICULUM_SUMMARY } from "@/lib/academy";
@@ -16,6 +16,7 @@ export default function CyberTrustAcademyPage() {
   const [individualLessons, setIndividualLessons] = useState<IndividualLessonRecord[] | null>(null);
   const [query, setQuery] = useState("");
   const [selectedPath, setSelectedPath] = useState("all");
+  const previousSelectedPath = useRef("all");
 
   useEffect(() => {
     let active = true;
@@ -59,11 +60,20 @@ export default function CyberTrustAcademyPage() {
   }, [moduleRecords]);
 
   const startedModules = useMemo(() => {
-    const startedSlugs = new Set((moduleRecords ?? []).map((record) => record.module_slug));
+    const startedSlugs = new Set([
+      ...(moduleRecords ?? []).map((record) => record.module_slug),
+      ...(individualLessons ?? []).map((lesson) => lesson.module_slug),
+    ]);
     return new Set(ACADEMY_MODULES
       .filter((module) => [module.slug, ...module.legacySlugs].some((slug) => startedSlugs.has(slug)))
       .map((module) => module.id));
-  }, [moduleRecords]);
+  }, [moduleRecords, individualLessons]);
+
+  useEffect(() => {
+    if (previousSelectedPath.current === selectedPath) return;
+    previousSelectedPath.current = selectedPath;
+    document.getElementById("ct-academy-modules")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [selectedPath]);
 
   const completedLessonCount = individualLessons?.filter((lesson) => lesson.status === "completed").length ?? 0;
   const startedLessonCount = individualLessons?.length ?? 0;
@@ -121,21 +131,29 @@ export default function CyberTrustAcademyPage() {
             </div>
           </section>
 
-          <section className="ct-academy-section">
+          <section id="ct-academy-modules" className="ct-academy-section" style={{ scrollMarginTop: "24px" }}>
             <div className="ct-academy-section-heading"><div><span className="ct-eyebrow">GUIDED CURRICULUM</span><h2>{selectedPath === "all" ? "Explore all modules" : ACADEMY_PATHS.find((path) => path.id === selectedPath)?.title}</h2><p>Open a module to explore its six required lesson slots and learning sequence.</p></div></div>
             <label className="ct-academy-search"><Search size={18}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search modules or security topics..." /></label>
             <div className="ct-academy-module-grid">
               {filteredModules.map((module) => {
-                const isCompleted = completedModules.has(module.id);
-                const isStarted = startedModules.has(module.id);
+                const pathSlugs = [module.slug, ...module.legacySlugs];
+                const completedIndividualLessons = (individualLessons ?? []).filter((lesson) =>
+                  pathSlugs.includes(lesson.module_slug) && lesson.status === "completed"
+                ).length;
+                const startedIndividualLessons = (individualLessons ?? []).some((lesson) =>
+                  pathSlugs.includes(lesson.module_slug)
+                );
                 const path = ACADEMY_PATHS.find((item) => item.id === module.pathId);
                 const titledLessons = module.lessons.filter((lesson) => Boolean(lesson.title)).length;
+                const isCompleted = completedModules.has(module.id) ||
+                  (titledLessons > 0 && completedIndividualLessons >= titledLessons);
+                const isStarted = !isCompleted && (startedModules.has(module.id) || startedIndividualLessons);
                 return <article className={"ct-academy-module-card" + (isCompleted ? " is-completed" : "")} key={module.id}>
                   <div className="ct-academy-module-meta"><span>MODULE {module.number}</span><span>{path?.title ?? "Cybersecurity"}</span></div>
                   <h3>{module.title}</h3><p>{module.description}</p>
                   <div className="ct-academy-module-outcome"><CheckCircle2 size={16}/><span>{titledLessons} of 6 lesson titles available</span></div>
                   <div className="ct-academy-lesson-status" aria-live="polite">
-                    {isCompleted ? <><CheckCircle2 size={15}/> Legacy module completion recorded</> : isStarted ? "Learning activity recorded" : "Not started"}
+                    {isCompleted ? <><CheckCircle2 size={15}/> Completed</> : isStarted ? "In progress" : "Not started"}
                   </div>
                   <Link href={`/pi/dashboard/academy/module/${module.slug}`} className="ct-academy-module-link">Explore module <ChevronRight size={17}/></Link>
                 </article>;
