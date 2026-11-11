@@ -68,12 +68,6 @@ export async function GET(request: NextRequest) {
     }
     const moduleRows = moduleProgressResult.data ?? [];
     const individualRows = individualProgressResult.data ?? [];
-    const completedByModule = new Map<string, number>();
-    for (const row of individualRows) {
-      if (row.status === "completed") {
-        completedByModule.set(row.module_slug, (completedByModule.get(row.module_slug) ?? 0) + 1);
-      }
-    }
     const completedModules = moduleRows.filter((row) => Boolean(row.completed_at)).length;
     return NextResponse.json({
       lessons: data ?? [],
@@ -245,9 +239,6 @@ export async function POST(request: NextRequest) {
         newlyCompleted: Boolean(reward.newlyCompleted),
       };
     }
-
-    await client.from(TABLE).select("lesson_id", { count: "exact", head: true })
-      .eq("pi_uid", session.uid);
 
     return NextResponse.json({
       success: true,
