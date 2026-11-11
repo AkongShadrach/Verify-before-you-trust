@@ -161,7 +161,6 @@ export default function CyberTrustAcademyPage() {
               {!filteredModules.length && <div className="ct-academy-empty">No modules match that search. Try another keyword or learning path.</div>}
             </div>
           </section>
-          <p className="ct-academy-footnote">Your Pi-authenticated CyberTrust learning experience is connected to the established Verify Before You Trust knowledge library. Historical module records remain preserved while the expanded lesson architecture is introduced.</p>
         </div>
       </section>
     </main>
