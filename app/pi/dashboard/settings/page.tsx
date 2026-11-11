@@ -73,7 +73,11 @@ export default function CyberTrustSettingsPage() {
     fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" })
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.authenticated) { router.replace("/"); return; }
+        if (!response.ok) {
+          if (active) setLocationMessage("A temporary connection problem prevented your preferences from loading. Your session has been preserved.");
+          return;
+        }
+        if (!data.authenticated) { router.replace("/pi"); return; }
         if (!active) return;
         setCountryCode(data.profile?.countryCode ?? "");
         setCountryName(data.profile?.countryName ?? "");
@@ -125,9 +129,14 @@ export default function CyberTrustSettingsPage() {
         cache: "no-store",
       });
       if (!response.ok) throw new Error("CyberTrust could not end this session. Please try again.");
-      // A full navigation ensures the public landing page rechecks the cleared
-      // HTTP-only session cookie instead of reusing the authenticated app state.
-      window.location.replace("/");
+      // Clear the remembered workspace route. The server also sets an explicit
+      // signed-out cookie so the landing page cannot restore a stale session.
+      try {
+        window.sessionStorage.removeItem("cybertrust_pi_return_path");
+      } catch {
+        // The server-side signed-out marker remains authoritative.
+      }
+      window.location.replace("/pi");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Sign-out failed. Please try again.");
       setSigningOut(false);
