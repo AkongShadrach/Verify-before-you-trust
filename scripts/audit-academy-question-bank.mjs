@@ -193,6 +193,7 @@ for (const moduleRecord of modules) {
         prompt: question.prompt ?? null,
         options,
         explanation: question.explanation ?? null,
+        correctOptionIndex: Number.isInteger(question.correctOption) ? question.correctOption : null,
         correctOptionIndexValid:
           Number.isInteger(question.correctOption) &&
           question.correctOption >= 0 &&
@@ -295,6 +296,17 @@ fs.writeFileSync(path.join(outputDir, "academy-question-inventory.json"), JSON.s
 fs.writeFileSync(path.join(outputDir, "academy-domain-coverage-report.json"), JSON.stringify({
   summary,
   domains: domainCoverage,
+}, null, 2) + "\n");
+fs.writeFileSync(path.join(outputDir, "academy-duplicate-incomplete-question-report.json"), JSON.stringify({
+  summary,
+  duplicateQuestionIds: globalIssues.filter((item) => item.type === "duplicate-question-id"),
+  incompleteQuestions: questionInventory.filter((item) => item.structuralValidation !== "pass").map((item) => ({
+    sourceQuestionId: item.sourceQuestionId,
+    sourceLessonId: item.sourceLessonId,
+    structuralIssues: item.structuralIssues,
+  })),
+  lessonsMissingContent: lessonRows.filter((item) => !item.contentFound),
+  lessonsWithQuestionSetIssues: lessonRows.filter((item) => item.issues.some((issue) => issue.startsWith("expected-4-questions-found-"))),
 }, null, 2) + "\n");
 
 console.log(JSON.stringify({
