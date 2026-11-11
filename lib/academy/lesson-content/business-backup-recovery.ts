@@ -1,7 +1,7 @@
 import type { AcademyLessonContentRecord } from "./lesson-content";
 
-function lesson(id:string,lead:string,sections:{heading:string;body:string;bullets?:string[]}[],scenario:{title:string;setting:string;situation:string;evidence:string[];decision:string;consequence:string;response:string},warning:{title:string;body:string},insight:{title:string;body:string},takeaway:{title:string;body:string},questions:{prompt:string;options:[string,string,string,string];correctOption:number;explanation:string}[]){
- return {lessonId:id,version:"1.0",estimatedMinutes:15,contentStatus:"draft" as const,blocks:[
+function lesson(id:string,lead:string,sections:{heading:string;body:string;bullets?:string[]}[],scenario:{title:string;setting:string;situation:string;evidence:string[];decision:string;consequence:string;response:string},warning:{title:string;body:string},insight:{title:string;body:string},takeaway:{title:string;body:string},questions:{prompt:string;options:[string,string,string,string];correctOption:number;explanation:string}[],estimatedMinutes=24){
+ return {lessonId:id,version:"1.0",estimatedMinutes,contentStatus:"draft" as const,blocks:[
  {type:"lead" as const,text:lead},
  ...sections.flatMap(s=>[{type:"heading" as const,text:s.heading},{type:"paragraph" as const,text:s.body},...(s.bullets?[{type:"bullet-list" as const,title:"Key practices",items:s.bullets}]:[])]),
  {type:"scenario" as const,...scenario},
