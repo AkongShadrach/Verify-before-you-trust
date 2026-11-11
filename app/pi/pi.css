@@ -1038,11 +1038,11 @@
 /* Landing hero: use the approved shield artwork while preserving the animated orbit rings. */
 .ct-landing-shield img{
   display:block;
-  width:132px;
-  height:132px;
+  width:92px;
+  height:92px;
   object-fit:contain;
   object-position:center;
   border:0;
-  border-radius:22px;
+  border-radius:16px;
   transform:rotate(7deg);
 }
