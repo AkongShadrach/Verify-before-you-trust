@@ -88,7 +88,7 @@ export default function CyberTrustDashboardPage() {
   if (loading || !user) {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
-        <div className="ct-loading-mark"><Image src="/cybertrust-shield.webp" alt="CyberTrust" width={88} height={88} priority /></div>
+        <div className="ct-loading-mark"><Image src="/cybertrust-shield-v2.webp" alt="CyberTrust" width={88} height={88} priority /></div>
         <p>{loading ? "Checking your CyberTrust session…" : loadError || "Returning to CyberTrust…"}</p>
         {!loading && loadError && (
           <button type="button" className="pi-signin-button" onClick={() => setRetryCount((value) => value + 1)}>
