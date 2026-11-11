@@ -33,14 +33,19 @@ islands as (
          activity_day - (row_number() over (partition by pi_uid order by activity_day))::integer as island_id
     from activity_days
 ),
+runs as (
+  select pi_uid, island_id, count(*) as run_length, max(activity_day) as run_last_day
+    from islands
+   group by pi_uid, island_id
+),
+latest_run as (
+  select distinct on (pi_uid) pi_uid, run_length as current_run, run_last_day
+    from runs
+   order by pi_uid, run_last_day desc
+),
 streaks as (
-  select pi_uid, max(count_days) as longest_streak,
-         max(activity_day) as last_activity_day
-    from (
-      select pi_uid, island_id, count(*) as count_days, max(activity_day) as activity_day
-        from islands
-       group by pi_uid, island_id
-    ) grouped_days
+  select pi_uid, max(run_length) as longest_streak
+    from runs
    group by pi_uid
 ),
 latest as (
@@ -48,21 +53,17 @@ latest as (
     from public.cybertrust_pi_individual_lesson_progress
    group by pi_uid
 )
+
 update public.cybertrust_pi_progress p
    set longest_streak = greatest(coalesce(p.longest_streak, 0), s.longest_streak),
        current_streak = case
-         when s.last_activity_day >= (now() at time zone 'UTC')::date - 1
-           then (
-             select count(*)
-               from activity_days d
-              where d.pi_uid = p.pi_uid
-                and d.activity_day <= s.last_activity_day
-                and d.activity_day > s.last_activity_day - s.longest_streak
-           )
+         when lr.run_last_day >= (now() at time zone 'UTC')::date - 1
+           then lr.current_run
          else 0
        end,
        last_activity_at = l.last_activity_at,
        updated_at = now()
   from streaks s
+  join latest_run lr on lr.pi_uid = s.pi_uid
   join latest l on l.pi_uid = s.pi_uid
  where p.pi_uid = s.pi_uid;
