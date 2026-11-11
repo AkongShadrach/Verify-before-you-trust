@@ -73,7 +73,7 @@ export default function PiHomePage() {
         <div className="ct-landing-visual" aria-hidden="true">
           <div className="ct-landing-visual-orbit ct-orbit-one" />
           <div className="ct-landing-visual-orbit ct-orbit-two" />
-          <div className="ct-landing-shield"><ShieldCheck size={88} strokeWidth={1.25} /></div>
+          <div className="ct-landing-shield"><Image src="/cybertrust-shield-v2.webp" alt="" width={132} height={132} priority /></div>
           <div className="ct-landing-float ct-float-top"><Wallet size={19} /><span>Wallet safety</span></div>
           <div className="ct-landing-float ct-float-bottom"><ScanEye size={19} /><span>Threat awareness</span></div>
           <div className="ct-landing-visual-caption">STOP <b>·</b> VERIFY <b>·</b> STAY SAFE</div>
