@@ -119,7 +119,8 @@ export const metadata = {
 export default function CyberTrustTermsPage() {
   return (
     <main className="ct-legal-shell">
-      <header className="ct-legal-header">\n        <Link href="/pi/dashboard/about" className="ct-legal-back">← Back to CyberTrust</Link>
+      <header className="ct-legal-header">
+        <Link href="/pi/dashboard/about" className="ct-legal-back">← Back to CyberTrust</Link>
         <Link href="/pi/dashboard/about" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
         <Link href="/pi/privacy" className="ct-legal-switch">Privacy Policy <span aria-hidden="true">→</span></Link>
       </header>
