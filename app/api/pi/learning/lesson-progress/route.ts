@@ -175,16 +175,9 @@ export async function POST(request: NextRequest) {
     }
     const score = questions.reduce((total: number, question: LessonKnowledgeCheckQuestion) => total + (answers[question.id] === question.correctOption ? 1 : 0), 0);
 
-    if (existing?.status === "completed") {
-      return NextResponse.json({
-        success: true,
-        completed: true,
-        newlyCompleted: false,
-        score: existing.knowledge_check_score ?? score,
-        total: existing.knowledge_check_total ?? questions.length,
-        xpAwarded: 0,
-      }, { headers: { "Cache-Control": "no-store" } });
-    }
+    // A previous request may have saved lesson completion before the module
+    // reward RPC failed. Never return early: always reconcile the module reward.
+    const alreadyCompleted = existing?.status === "completed";
 
     const progressRow = {
       pi_uid: session.uid,
@@ -200,16 +193,18 @@ export async function POST(request: NextRequest) {
       updated_at: now,
     };
 
-    const { error: writeError } = existing
-      ? await client.from(TABLE).update(progressRow).eq("pi_uid", session.uid).eq("lesson_id", lessonId)
-      : await client.from(TABLE).insert({ ...progressRow, started_at: now });
-    if (writeError && writeError.code === "23505") {
-      const { error: retryError } = await client.from(TABLE)
-        .update(progressRow)
-        .eq("pi_uid", session.uid)
-        .eq("lesson_id", lessonId);
-      if (retryError) throw retryError;
-    } else if (writeError) throw writeError;
+    if (!alreadyCompleted) {
+      const { error: writeError } = existing
+        ? await client.from(TABLE).update(progressRow).eq("pi_uid", session.uid).eq("lesson_id", lessonId)
+        : await client.from(TABLE).insert({ ...progressRow, started_at: now });
+      if (writeError && writeError.code === "23505") {
+        const { error: retryError } = await client.from(TABLE)
+          .update(progressRow)
+          .eq("pi_uid", session.uid)
+          .eq("lesson_id", lessonId);
+        if (retryError) throw retryError;
+      } else if (writeError) throw writeError;
+    }
 
     // Update the learner's daily streak and reconcile the module reward.
     const { error: streakError } = await client.rpc("record_cybertrust_pi_learning_day", {
@@ -246,15 +241,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       completed: true,
-      newlyCompleted: true,
-      score,
-      total: questions.length,
+      newlyCompleted: !alreadyCompleted,
+      score: alreadyCompleted ? (existing?.knowledge_check_score ?? score) : score,
+      total: existing?.knowledge_check_total ?? questions.length,
       xpAwarded: moduleReward.xpAwarded,
       moduleCompleted: moduleReward.completed,
       moduleXpAwarded: moduleReward.xpAwarded,
       message: moduleReward.newlyCompleted
-        ? "Lesson completed and module finished. 25 XP awarded for completing all six lessons."
-        : "Lesson progress saved. Complete all six lessons in this module to earn its 25 XP reward.",
+        ? "Module completed. 25 XP awarded for completing all six lessons."
+        : alreadyCompleted
+          ? "This lesson was already completed. Your module reward has been checked."
+          : "Lesson progress saved. Complete all six lessons in this module to earn its 25 XP reward.",
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Academy] Individual lesson progress write failed:", cause);
