@@ -123,6 +123,7 @@ export default function CyberTrustSettingsPage() {
     setSigningOut(true);
     setError("");
     try {
+      window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
       const response = await fetch("/api/pi/auth", {
         method: "DELETE",
         credentials: "same-origin",
