@@ -29,21 +29,16 @@
 .ct-legal-footer{max-width:980px;min-height:85px;margin:0 auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(207,225,239,.12);color:#8299a9;font-size:.74rem}
 @media(max-width:650px){.ct-legal-header{min-height:68px}.ct-legal-brand{font-size:1rem}.ct-legal-switch{font-size:.72rem}.ct-legal-footer{align-items:center;flex-direction:column;justify-content:center;text-align:center;padding:20px 0}.ct-legal-section{padding:20px 0}}
 
-/* Legal-page navigation, company attribution and centred footer links */
-.ct-legal-header{position:relative;justify-content:space-between;gap:12px}
-.ct-legal-back{color:#9ce8df;text-decoration:none;font-size:.8rem;font-weight:750;white-space:nowrap}
-.ct-legal-back:hover{ text-decoration:underline }
-.ct-legal-brand{margin-left:auto}
-.ct-legal-switch{white-space:nowrap}
+/* Legal-page header: brand only, with no cross-page navigation controls. */
+.ct-legal-header{justify-content:center;gap:12px}
+.ct-legal-brand{margin:0 auto}
 .ct-legal-footer{flex-direction:column;gap:8px;padding:22px 0;text-align:center}
 .ct-legal-footer>span{display:block;width:100%;text-align:center}
 .ct-about-legal-links{justify-content:center;align-items:center;text-align:center;width:100%;gap:24px}
 .ct-about-operator-line{margin:18px 0 0!important;color:#a9bdcb!important;font-size:1rem!important;line-height:1.7}
 .ct-about-operator-line strong{color:#8fe0d7}
 @media(max-width:650px){
- .ct-legal-header{min-height:76px;flex-wrap:wrap;justify-content:center;padding:10px 0}
- .ct-legal-back{width:100%;text-align:left}
- .ct-legal-brand{margin-left:0}
- .ct-legal-switch{margin-left:auto}
+ .ct-legal-header{min-height:76px;justify-content:center;padding:10px 0}
+ .ct-legal-brand{margin:0 auto}
  .ct-legal-footer{align-items:center}
 }
