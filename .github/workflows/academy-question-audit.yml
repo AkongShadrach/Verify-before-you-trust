@@ -1,0 +1,48 @@
+name: Academy Question Bank Audit
+
+on:
+  push:
+    branches:
+      - feature/pi-network-integration
+    paths:
+      - "lib/academy/**"
+      - "scripts/audit-academy-question-bank.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/academy-question-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: Build Academy question inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out active development branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pi-network-integration
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install repository dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Academy audit reports
+        run: node scripts/audit-academy-question-bank.mjs
+
+      - name: Upload audit reports
+        if: always() && hashFiles('artifacts/academy-question-audit/*.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-question-audit-reports
+          path: artifacts/academy-question-audit/*.json
+          if-no-files-found: error
+          retention-days: 14
