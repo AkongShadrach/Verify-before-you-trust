@@ -55,7 +55,35 @@ export async function GET(request: NextRequest) {
       .order("last_opened_at", { ascending: false });
 
     if (dbError) throw dbError;
-    return NextResponse.json({ lessons: data ?? [] }, { headers: { "Cache-Control": "no-store" } });
+    const [moduleProgressResult, individualProgressResult] = await Promise.all([
+      supabase.from("cybertrust_pi_lesson_progress")
+        .select("module_slug,completed_at,xp_awarded")
+        .eq("pi_uid", session.uid),
+      supabase.from(TABLE)
+        .select("module_slug,status")
+        .eq("pi_uid", session.uid),
+    ]);
+    if (moduleProgressResult.error || individualProgressResult.error) {
+      throw moduleProgressResult.error ?? individualProgressResult.error;
+    }
+    const moduleRows = moduleProgressResult.data ?? [];
+    const individualRows = individualProgressResult.data ?? [];
+    const completedByModule = new Map<string, number>();
+    for (const row of individualRows) {
+      if (row.status === "completed") {
+        completedByModule.set(row.module_slug, (completedByModule.get(row.module_slug) ?? 0) + 1);
+      }
+    }
+    const completedModules = moduleRows.filter((row) => Boolean(row.completed_at)).length;
+    return NextResponse.json({
+      lessons: data ?? [],
+      summary: {
+        lessonsStarted: individualRows.length,
+        lessonsCompleted: individualRows.filter((row) => row.status === "completed").length,
+        modulesCompleted: completedModules,
+        moduleXpAwarded: moduleRows.reduce((total, row) => total + (row.xp_awarded ?? 0), 0),
+      },
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Academy] Individual lesson progress read failed:", cause);
     return error("Your lesson progress is temporarily unavailable.", 503);
@@ -128,6 +156,10 @@ export async function POST(request: NextRequest) {
           .eq("lesson_id", lessonId);
         if (updateError) throw updateError;
       }
+      const { error: streakError } = await client.rpc("record_cybertrust_pi_learning_day", {
+        p_pi_uid: session.uid,
+      });
+      if (streakError) throw streakError;
       return NextResponse.json({ success: true, started: true, completed: existing?.status === "completed" }, { headers: { "Cache-Control": "no-store" } });
     }
 
@@ -182,14 +214,53 @@ export async function POST(request: NextRequest) {
       if (retryError) throw retryError;
     } else if (writeError) throw writeError;
 
+    // Update the learner's daily streak and reconcile the module reward.
+    const { error: streakError } = await client.rpc("record_cybertrust_pi_learning_day", {
+      p_pi_uid: session.uid,
+    });
+    if (streakError) throw streakError;
+
+    const { data: moduleLessons, error: moduleReadError } = await client
+      .from(TABLE)
+      .select("status")
+      .eq("pi_uid", session.uid)
+      .eq("module_slug", module.slug);
+    if (moduleReadError) throw moduleReadError;
+
+    let moduleReward = { xpAwarded: 0, completed: false, newlyCompleted: false };
+    if (moduleLessons?.length === module.lessons.length &&
+        moduleLessons.every((row) => row.status === "completed")) {
+      const { data: rewardData, error: rewardError } = await client.rpc("record_cybertrust_pi_lesson", {
+        p_pi_uid: session.uid,
+        p_module_slug: module.slug,
+        p_module_number: module.number,
+        p_complete: true,
+        p_xp_reward: 25,
+      });
+      if (rewardError) throw rewardError;
+      const reward = (rewardData ?? {}) as Record<string, unknown>;
+      moduleReward = {
+        xpAwarded: Number(reward.xpAwarded ?? 0),
+        completed: Boolean(reward.completed),
+        newlyCompleted: Boolean(reward.newlyCompleted),
+      };
+    }
+
+    await client.from(TABLE).select("lesson_id", { count: "exact", head: true })
+      .eq("pi_uid", session.uid);
+
     return NextResponse.json({
       success: true,
       completed: true,
       newlyCompleted: true,
       score,
       total: questions.length,
-      xpAwarded: 0,
-      message: "Lesson progress saved. Module XP is awarded only after the module completion requirements are met.",
+      xpAwarded: moduleReward.xpAwarded,
+      moduleCompleted: moduleReward.completed,
+      moduleXpAwarded: moduleReward.xpAwarded,
+      message: moduleReward.newlyCompleted
+        ? "Lesson completed and module finished. 25 XP awarded for completing all six lessons."
+        : "Lesson progress saved. Complete all six lessons in this module to earn its 25 XP reward.",
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Academy] Individual lesson progress write failed:", cause);
