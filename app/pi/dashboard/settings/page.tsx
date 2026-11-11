@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
 import { useRouter } from "next/navigation";
 import { CYBERTRUST_COUNTRIES } from "@/lib/cybertrust/countries";
 import {
@@ -45,6 +46,8 @@ export default function CyberTrustSettingsPage() {
   const router = useRouter();
   const [preferences, setPreferences] = useState<Preferences>({ general: true, security: true });
   const [loaded, setLoaded] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authAllowed, setAuthAllowed] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [error, setError] = useState("");
@@ -74,17 +77,18 @@ export default function CyberTrustSettingsPage() {
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          if (active) setLocationMessage("A temporary connection problem prevented your preferences from loading. Your session has been preserved.");
+          if (active) { setLocationMessage("A temporary connection problem prevented your preferences from loading. Your session has been preserved."); setAuthAllowed(true); }
           return;
         }
         if (!data.authenticated) { router.replace("/pi"); return; }
         if (!active) return;
+        setAuthAllowed(true);
         setCountryCode(data.profile?.countryCode ?? "");
         setCountryName(data.profile?.countryName ?? "");
         setRegion(data.profile?.region ?? "");
       })
-      .catch(() => setLocationMessage("We could not load your regional preferences."))
-      .finally(() => { if (active) setLocationLoading(false); });
+      .catch(() => { if (active) { setLocationMessage("We could not load your regional preferences."); setAuthAllowed(true); } })
+      .finally(() => { if (active) { setLocationLoading(false); setAuthLoading(false); } });
     return () => { active = false; };
   }, [router]);
 
@@ -143,6 +147,8 @@ export default function CyberTrustSettingsPage() {
       setSigningOut(false);
     }
   }
+
+  if (authLoading || !authAllowed) return <CyberTrustLoading message="Loading your CyberTrust settings…" />;
 
   return (
     <main className="ct-dashboard-app ct-settings-app">
