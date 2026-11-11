@@ -1046,3 +1046,23 @@
   border-radius:16px;
   transform:rotate(7deg);
 }
+
+
+/* Sequential Academy continue-learning tracker */
+.ct-academy-continue-card{
+  display:grid;gap:9px;margin-top:16px;padding:16px 17px;
+  border:1px solid rgba(232,196,126,.42);border-radius:12px;
+  background:linear-gradient(135deg,rgba(232,196,126,.13),rgba(232,196,126,.055));
+}
+.ct-academy-continue-kicker{color:#e8c47e;font-size:.65rem;font-weight:900;letter-spacing:.13em}
+.ct-academy-continue-card>strong{color:#fff;font-size:.98rem;line-height:1.45}
+.ct-academy-continue-lesson{color:#c7b88f;font-size:.78rem;line-height:1.55}
+.ct-academy-continue-card>a{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
+  width:fit-content;max-width:100%;margin-top:3px;padding:10px 13px;
+  border:1px solid rgba(232,196,126,.45);border-radius:9px;
+  background:rgba(232,196,126,.13);color:#f2d69b;text-decoration:none;
+  font-size:.78rem;font-weight:850;
+}
+.ct-academy-continue-card>a:hover{background:rgba(232,196,126,.2)}
+@media(max-width:620px){.ct-academy-continue-card>a{width:100%}}
