@@ -756,3 +756,47 @@
   outline: 2px solid #e8c47e;
   outline-offset: 3px;
 }
+
+
+/* CyberTrust dashboard: make live progress figures read as active data. */
+.ct-home-stat>b{
+  color:#f0c978;
+  font-size:1.28rem;
+  font-weight:900;
+  letter-spacing:-.025em;
+  text-shadow:0 0 16px rgba(240,201,120,.12);
+}
+.ct-stat-learning>.ct-home-stat>b{
+  color:#a99aff;
+  text-shadow:0 0 16px rgba(169,154,255,.14);
+}
+.ct-stat-challenges>.ct-home-stat>b{
+  color:#e8bd70;
+  text-shadow:0 0 16px rgba(232,189,112,.12);
+}
+
+/* Mobile navigation: larger, brighter labels with comfortable full-row use. */
+@media(max-width:680px){
+  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav a{
+    min-height:58px!important;
+    padding:0 14px!important;
+    gap:15px!important;
+    font-size:1rem!important;
+    font-weight:750!important;
+    color:#e4eef4!important;
+    letter-spacing:-.015em!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-label{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    color:#e4eef4!important;
+    font-size:1rem!important;
+    line-height:1.3!important;
+    font-weight:750!important;
+  }
+  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-icon{
+    width:25px!important;
+    flex:0 0 25px!important;
+  }
+}
