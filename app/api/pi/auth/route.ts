@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const COOKIE_NAME = "cybertrust_pi_session";
+const SIGNED_OUT_COOKIE = "cybertrust_pi_signed_out";
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
 type PiUser = { uid: string; username: string };
@@ -127,6 +128,14 @@ function setSessionCookie(response: NextResponse, value: string) {
 
 export async function GET(request: NextRequest) {
   try {
+    // A deliberate logout must win over any stale session cookie retained by
+    // an embedded browser. Only a fresh, explicit Pi sign-in clears this marker.
+    if (request.cookies.get(SIGNED_OUT_COOKIE)?.value === "1") {
+      const response = NextResponse.json({ authenticated: false, diagnostic: "explicitly_signed_out" });
+      response.headers.set("Cache-Control", "no-store");
+      return response;
+    }
+
     const cookieValue = request.cookies.get(COOKIE_NAME)?.value;
     const session = readSession(cookieValue);
     if (!session) {
@@ -292,6 +301,14 @@ export async function POST(request: NextRequest) {
     });
     response.headers.set("Cache-Control", "no-store");
     setSessionCookie(response, cookieValue);
+    response.cookies.set(SIGNED_OUT_COOKIE, "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 0,
+      expires: new Date(0),
+    });
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
@@ -322,13 +339,24 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE() {
-  const response = NextResponse.json({ authenticated: false });
-  response.cookies.set(COOKIE_NAME, "", {
+  const response = NextResponse.json({ authenticated: false, signedOut: true });
+  const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "lax" as const,
     path: "/",
+  };
+
+  // Expire the app session and set an explicit signed-out marker. This prevents
+  // the landing page from restoring a stale cookie and silently signing back in.
+  response.cookies.set(COOKIE_NAME, "", {
+    ...cookieOptions,
     maxAge: 0,
+    expires: new Date(0),
+  });
+  response.cookies.set(SIGNED_OUT_COOKIE, "1", {
+    ...cookieOptions,
+    maxAge: 60 * 60 * 24 * 365,
   });
   response.headers.set("Cache-Control", "no-store");
   return response;
