@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
-type GateState = "checking" | "allowed" | "redirecting";
+type GateState = "checking" | "allowed" | "redirecting" | "error";
+
+const RETURN_PATH_KEY = "cybertrust_pi_return_path";
 
 export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [state, setState] = useState<GateState>("checking");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -22,10 +26,18 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
         });
         const data = await response.json().catch(() => ({}));
 
-        if (!response.ok || !data.authenticated || !data.user?.uid) {
+        // A transient API/database failure is not proof that the user has
+        // signed out. Keep the requested route and offer a retry instead.
+        if (!response.ok) {
+          if (!active) return;
+          setState("error");
+          return;
+        }
+
+        if (!data.authenticated || !data.user?.uid) {
           if (!active) return;
           setState("redirecting");
-          router.replace("/");
+          router.replace("/pi");
           return;
         }
 
@@ -39,20 +51,41 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
         if (active) setState("allowed");
       } catch {
         if (!active) return;
-        setState("redirecting");
-        router.replace("/");
+        setState("error");
       }
     }
 
     void verifySession();
     return () => { active = false; };
-  }, [router]);
+  }, [router, retry]);
+
+  // Remember the exact protected page so the Pi Browser can restore it if its
+  // refresh control reopens the app at the registered entry URL.
+  useEffect(() => {
+    if (state !== "allowed" || !pathname.startsWith("/pi/dashboard")) return;
+    try {
+      window.sessionStorage.setItem(RETURN_PATH_KEY, pathname + window.location.search);
+    } catch {
+      // The current URL still works even if browser storage is unavailable.
+    }
+  }, [pathname, state]);
 
   if (state !== "allowed") {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
         <div className="ct-loading-mark">C</div>
-        <p>{state === "checking" ? "Securing your CyberTrust session…" : "Returning to CyberTrust…"}</p>
+        <p>
+          {state === "checking"
+            ? "Securing your CyberTrust session…"
+            : state === "error"
+              ? "We could not verify your session because of a temporary connection problem. Your page has been preserved."
+              : "Returning to CyberTrust…"}
+        </p>
+        {state === "error" && (
+          <button type="button" className="pi-signin-button" onClick={() => { setState("checking"); setRetry((value) => value + 1); }}>
+            Try again
+          </button>
+        )}
       </main>
     );
   }
