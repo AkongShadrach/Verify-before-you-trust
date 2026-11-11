@@ -60,9 +60,6 @@ export const BUSINESS_SECURITY_FOUNDATIONS_LESSON_CONTENT: AcademyLessonContentR
     ],
     24,
   ),
-e." },
-    ],
-  ),
   "CT-A09-M33-L02": buildLesson(
     "CT-A09-M33-L02",
     "Critical business information is information whose loss, exposure, alteration or unavailability could seriously affect an organisation. It may include customer records, staff data, financial information, contracts, intellectual property, operational procedures, authentication records and business plans. Identifying this information helps an organisation decide what needs stronger protection, who should access it and how it should be recovered. A useful inventory connects information to the people, processes and services that depend on it.",
