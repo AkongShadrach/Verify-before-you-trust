@@ -63,6 +63,7 @@ export default function CyberTrustDashboardPage() {
   async function signOut() {
     setSigningOut(true);
     try {
+      window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
       const response = await fetch("/api/pi/auth", {
         method: "DELETE",
         credentials: "same-origin",
@@ -75,6 +76,9 @@ export default function CyberTrustDashboardPage() {
         // The server-side signed-out marker remains authoritative.
       }
       router.replace("/pi");
+    } catch (error) {
+      window.localStorage.removeItem("cybertrust_pi_explicitly_signed_out");
+      setLoadError(error instanceof Error ? error.message : "Sign-out could not be completed. Please try again.");
     } finally {
       setSigningOut(false);
     }
