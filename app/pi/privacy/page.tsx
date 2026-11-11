@@ -140,9 +140,9 @@ export const metadata = {
 export default function CyberTrustPrivacyPage() {
   return (
     <main className="ct-legal-shell">
-      <header className="ct-legal-header">
-        <Link href="/" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
-        <Link href="/terms" className="ct-legal-switch">Terms of Service <span aria-hidden="true">→</span></Link>
+      <header className="ct-legal-header">\n        <Link href="/pi/dashboard/about" className="ct-legal-back">← Back to CyberTrust</Link>
+        <Link href="/pi/dashboard/about" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
+        <Link href="/pi/terms" className="ct-legal-switch">Terms of Service <span aria-hidden="true">→</span></Link>
       </header>
       <section className="ct-legal-hero">
         <span className="ct-legal-eyebrow">CYBERTRUST · PRIVACY</span>
@@ -155,10 +155,10 @@ export default function CyberTrustPrivacyPage() {
         <p>This working draft reflects the current account architecture known to us. It must be checked against production logs, provider contracts, retention settings, consent flows and the final feature set before publication.</p>
       </section>
       <section className="ct-legal-content">
-        <div className="ct-legal-intro"><strong>Data controller / operator</strong><p>Verify Before You Trust Limited<br />Privacy contact: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a><br />Data Protection Officer: Not appointed as at the date of this draft.</p></div>
+        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CyberTrust is a product developed and operated by Verify Before You Trust Limited<br />Privacy contact: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a><br />Data Protection Officer: Not appointed as at the date of this draft.</p></div>
         {sections.map((section) => <article className="ct-legal-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</article>)}
       </section>
-      <footer className="ct-legal-footer"><span>CyberTrust · Stop. Verify. Stay Safe.</span><span>Privacy enquiries: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
+      <footer className="ct-legal-footer"><span>CyberTrust is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Privacy enquiries: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
     </main>
   );
 }
