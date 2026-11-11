@@ -27,7 +27,7 @@ export default function CyberTrustAboutPage() {
         <div className="ct-about-content">
           <section className="ct-about-hero">
             <span className="ct-eyebrow">ABOUT CYBERTRUST</span>
-            <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
+            <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>\n            <p className="ct-about-operator-line">CyberTrust is developed and operated by <strong>Verify Before You Trust Limited</strong>.</p>
             <p>CyberTrust is a cybersecurity learning and awareness platform designed to help people understand digital threats, recognise scams, protect their accounts and make safer decisions online.</p>
           </section>
 
