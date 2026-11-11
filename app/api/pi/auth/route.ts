@@ -152,7 +152,13 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const [{ data: progress, error: progressError }, { data: earned, error: earnedError }, { data: activity, error: activityError }] = await Promise.all([
+    const [
+      { data: progress, error: progressError },
+      { data: earned, error: earnedError },
+      { data: activity, error: activityError },
+      { data: individualLessons, error: individualLessonsError },
+      { data: moduleProgress, error: moduleProgressError },
+    ] = await Promise.all([
       supabase
         .from("cybertrust_pi_progress")
         .select("total_xp,current_level,lessons_started,lessons_completed,challenges_attempted,challenges_completed,correct_challenges,flags_found,current_streak,longest_streak,last_activity_at,updated_at")
@@ -169,13 +175,23 @@ export async function GET(request: NextRequest) {
         .eq("pi_uid", session.uid)
         .order("created_at", { ascending: false })
         .limit(8),
+      supabase
+        .from("cybertrust_pi_individual_lesson_progress")
+        .select("lesson_id,module_slug,status")
+        .eq("pi_uid", session.uid),
+      supabase
+        .from("cybertrust_pi_lesson_progress")
+        .select("module_slug,completed_at,xp_awarded")
+        .eq("pi_uid", session.uid),
     ]);
 
-    if (progressError || earnedError || activityError) {
+    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError) {
       console.error("[CyberTrust Pi Auth] Profile performance data read failed:", {
         progress: progressError?.message,
         achievements: earnedError?.message,
         activity: activityError?.message,
+        individualLessons: individualLessonsError?.message,
+        moduleProgress: moduleProgressError?.message,
       });
       return NextResponse.json(
         { authenticated: false, error: "CyberTrust could not load your progress. Please try again." },
@@ -198,10 +214,15 @@ export async function GET(request: NextRequest) {
         onboardingCompletedAt: profile.onboarding_completed_at,
         onboardingComplete: Boolean(profile.onboarding_completed_at),
       } : null,
-      progress: progress ?? {
-        total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
-        challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
-        flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null,
+      progress: {
+        ...(progress ?? {
+          total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
+          challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
+          flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null,
+        }),
+        lessons_started: (individualLessons ?? []).length,
+        lessons_completed: (individualLessons ?? []).filter((lesson) => lesson.status === "completed").length,
+        modules_completed: (moduleProgress ?? []).filter((module) => Boolean(module.completed_at)).length,
       },
       achievements: earned ?? [],
       activity: activity ?? [],
