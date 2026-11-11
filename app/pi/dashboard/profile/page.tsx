@@ -18,6 +18,7 @@ type Progress = {
   total_xp: number; current_level: number; lessons_started: number; lessons_completed: number;
   challenges_attempted: number; challenges_completed: number; correct_challenges: number;
   flags_found: number; current_streak: number; longest_streak: number; last_activity_at: string | null;
+  modules_completed: number;
 };
 type ProfileData = {
   user: { uid: string; username: string };
@@ -77,7 +78,7 @@ export default function CyberTrustProfilePage() {
         progress: result.progress ?? {
           total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
           challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
-          flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null,
+          flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null, modules_completed: 0,
         },
         achievements: result.achievements ?? [],
         activity: result.activity ?? [],
@@ -176,6 +177,7 @@ export default function CyberTrustProfilePage() {
           <section className="ct-profile-section-v2">
             <div className="ct-profile-section-title"><div><span className="ct-eyebrow">YOUR LEARNING JOURNEY</span><h2>Learning progress</h2></div><Link href="/pi/dashboard/academy">Open academy →</Link></div>
             <div className="ct-learning-progress-row"><div><span>Lessons completed</span><strong>{progress.lessons_completed} / {progress.lessons_started || 0}</strong></div><div className="ct-learning-track"><span style={{ width: stats.lessonRate + "%" }} /></div><small>{stats.lessonRate}%</small></div>
+            <div className="ct-learning-progress-row"><div><span>Modules completed</span><strong>{progress.modules_completed}</strong></div><div className="ct-learning-track"><span style={{ width: Math.min(100, (progress.modules_completed / 40) * 100) + "%" }} /></div><small>{Math.round((progress.modules_completed / 40) * 100)}%</small></div>
             <div className="ct-learning-progress-row"><div><span>Challenge accuracy</span><strong>{progress.correct_challenges} / {progress.challenges_attempted}</strong></div><div className="ct-learning-track violet"><span style={{ width: stats.challengeRate + "%" }} /></div><small>{stats.challengeRate}%</small></div>
             <p className="ct-profile-data-note">Your progress updates as completed lessons and challenge results are recorded.</p>
           </section>
