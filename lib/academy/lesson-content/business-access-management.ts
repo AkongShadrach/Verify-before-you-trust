@@ -37,7 +37,8 @@ export const BUSINESS_ACCESS_MANAGEMENT_LESSON_CONTENT:AcademyLessonContentRecor
 {prompt:"What should an administrator check when a user appears to have a limited role but can still access sensitive records?",options:["Effective permissions, including inherited group and direct access grants","Only the displayed role name","Only the user's password length","Whether the user has a company email address"],correctOption:0,explanation:"Group membership, inherited permissions and direct grants can provide access beyond the visible role, so the administrator must inspect effective access."}
 ],
 24
-)"CT-A09-M35-L02":lesson(
+),
+"CT-A09-M35-L02":lesson(
 "CT-A09-M35-L02",
 "The principle of least privilege means giving each person, process or service only the access necessary to perform its authorised task, for only as long as that access is required. It limits the number of systems, records and actions exposed if an account is compromised, a user makes a mistake or an insider misuses legitimate access. Least privilege is not simply a rule for ordinary employees: it applies to administrators, contractors, applications, API tokens, service accounts and automated processes. Effective implementation starts with understanding the task, granting appropriately scoped access, controlling temporary elevation, reviewing permissions and removing access when the need ends.",
 [
