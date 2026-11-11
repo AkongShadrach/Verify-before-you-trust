@@ -38,8 +38,6 @@ export const BUSINESS_PAYMENT_SECURITY_LESSON_CONTENT:AcademyLessonContentRecord
 ],
 24
 ),
- release."}
-]),
 "CT-A09-M37-L02":lesson(
 "CT-A09-M37-L02",
 "Business payment approval controls define who may request, prepare, review, authorise and release organisational funds. Their purpose is to ensure that each payment has a legitimate business reason, a verified beneficiary, supporting evidence and approval from people with the right authority. A process that relies on one employee to create a supplier, change bank details, prepare a transfer and approve it creates a dangerous single point of failure. Effective controls combine separation of duties, approval limits, independent checks, secure payment platforms, clear delegation and reliable records. They apply to bank transfers, cheques, cards, cash disbursements, mobile money and other digital payment channels. Controls should be practical for the size of the organisation, but convenience must never become an excuse for bypassing verification.",
