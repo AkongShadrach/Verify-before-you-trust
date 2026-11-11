@@ -52,14 +52,14 @@ export default function PiSecurityCentrePage() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: "1rem" }}>
               {areas.map(({ number, title, description, Icon }) => (
-                <article key={number} style={{ minHeight: "190px", padding: "1.25rem", borderRadius: "1rem", border: "1px solid rgba(83,198,189,.18)", background: "linear-gradient(145deg,rgba(18,55,70,.92),rgba(9,31,45,.96))" }}>
+                <Link href={`/pi/dashboard/security/${["account-security","device-mobile-security","scams-phishing-social-engineering","financial-payment-security","privacy-personal-data","network-internet-security","crypto-digital-asset-security","identity-protection","incident-response-recovery","business-organisation-security"][Number(number)-1]}`} key={number} style={{ minHeight: "190px", padding: "1.25rem", borderRadius: "1rem", border: "1px solid rgba(83,198,189,.18)", background: "linear-gradient(145deg,rgba(18,55,70,.92),rgba(9,31,45,.96))", textDecoration:"none", display:"block" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ color: "#63cfc4", fontWeight: 850, letterSpacing: ".12em", fontSize: ".75rem" }}>DOMAIN {number}</span>
                     <span style={{ width: "2.6rem", height: "2.6rem", display: "grid", placeItems: "center", borderRadius: ".75rem", color: "#75d9d0", background: "rgba(83,198,189,.12)" }}><Icon size={21}/></span>
                   </div>
                   <h3 style={{ color: "#f1f7fa", margin: "1rem 0 .5rem", fontSize: "1.08rem" }}>{title}</h3>
                   <p style={{ color: "#a9bdcb", lineHeight: 1.65, fontSize: ".9rem", margin: 0 }}>{description}</p>
-                </article>
+                </Link>
               ))}
             </div>
           </section>
