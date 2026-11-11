@@ -1005,3 +1005,31 @@
 @media(prefers-reduced-motion:reduce){
   .ct-loading-mark,.ct-loading-mark::before{animation:none}
 }
+
+
+/* Approved CyberTrust shield: render the supplied artwork consistently in every Pi surface. */
+.ct-sidebar-heading .ct-logo-mark,
+.ct-landing .cybertrust-brand-mark {
+  width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;padding:0!important;
+  border:0!important;border-radius:11px!important;background:transparent!important;color:transparent!important;
+  box-shadow:0 0 18px rgba(83,198,189,.10);
+}
+.ct-sidebar-heading .ct-logo-mark img,
+.ct-landing .cybertrust-brand-mark img {
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;border:0!important;border-radius:11px!important;
+  opacity:1!important;visibility:visible!important;
+}
+.ct-dashboard-loading .ct-loading-mark {
+  width:124px!important;height:124px!important;display:grid!important;place-items:center!important;overflow:visible!important;
+  border:0!important;border-radius:50%!important;
+  background:radial-gradient(circle,rgba(35,157,157,.22) 0%,rgba(13,53,68,.14) 54%,transparent 75%)!important;
+  box-shadow:0 0 48px rgba(65,205,194,.18)!important;
+}
+.ct-dashboard-loading .ct-loading-mark img {
+  display:block!important;width:100px!important;height:100px!important;object-fit:contain!important;object-position:center!important;
+  border:0!important;border-radius:18px!important;opacity:1!important;visibility:visible!important;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.3))!important;
+}
+@media(max-width:680px){.ct-sidebar-heading .ct-logo-mark{width:44px!important;height:44px!important;flex-basis:44px!important}}
