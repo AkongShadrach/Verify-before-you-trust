@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
 
@@ -118,7 +119,7 @@ export default function CyberTrustProfilePage() {
   }
 
   if (loading || !data || !stats) {
-    return <main className="ct-dashboard-loading"><div className="ct-loading-mark">C</div><p>Loading your CyberTrust profile…</p></main>;
+    return <CyberTrustLoading message="Loading your CyberTrust profile…" />;
   }
 
   const { user, profile, progress, achievements, activity } = data;
