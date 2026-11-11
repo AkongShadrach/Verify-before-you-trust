@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, ShieldCheck, ScanEye, FlaskConical, Users, Mail, Target, Eye, HeartHandshake } from "lucide-react";
+import { ArrowRight, BookOpen, ShieldCheck, ScanEye, FlaskConical, Users, Mail, Target, Eye } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 
 const capabilities = [
