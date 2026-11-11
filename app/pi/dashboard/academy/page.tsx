@@ -107,7 +107,7 @@ export default function CyberTrustAcademyPage() {
               <span>YOUR LEARNING SNAPSHOT</span>
               <div className="ct-academy-progress-number">{individualLessons ? completedLessonCount : "—"}<small> of {ACADEMY_CURRICULUM_SUMMARY.lessons} lessons completed</small></div>
               <div className="ct-academy-progress-track"><i style={{ width: completion + "%" }}/></div>
-              <div className="ct-academy-progress-foot"><span>{individualLessons ? startedLessonCount : "—"} lessons started</span><span>{moduleRecords ? completedModules.size : "—"} modules complete</span></div>
+              <div className="ct-academy-progress-foot"><span>{individualLessons ? startedLessonCount : "—"} lessons started</span><span>{moduleRecords ? completedModules.size : "—"} modules completed</span></div>
               <div className="ct-academy-progress-foot"><span>Level {progress?.current_level ?? "—"}</span><span>{progress ? progress.total_xp.toLocaleString() : "—"} XP</span></div>
               <div className="ct-academy-xp">Module rewards remain separate from lesson completion.</div>
             </div>
