@@ -1033,3 +1033,16 @@
   filter:none!important;
 }
 @media(max-width:680px){.ct-sidebar-heading .ct-logo-mark{width:44px!important;height:44px!important;flex-basis:44px!important}}
+
+
+/* Landing hero: use the approved shield artwork while preserving the animated orbit rings. */
+.ct-landing-shield img{
+  display:block;
+  width:132px;
+  height:132px;
+  object-fit:contain;
+  object-position:center;
+  border:0;
+  border-radius:22px;
+  transform:rotate(7deg);
+}
