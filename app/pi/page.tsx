@@ -48,7 +48,7 @@ export default function PiHomePage() {
     <main className="cybertrust-shell ct-landing">
       <header className="cybertrust-topbar ct-landing-topbar">
         <a className="cybertrust-brand" href="/pi" aria-label="CyberTrust home">
-          <span className="cybertrust-brand-mark"><Image src="/cybertrust-shield.webp" alt="" width={44} height={44} priority /></span>
+          <span className="cybertrust-brand-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={44} height={44} priority /></span>
           <span>Cyber<span>Trust</span></span>
         </a>
         <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>

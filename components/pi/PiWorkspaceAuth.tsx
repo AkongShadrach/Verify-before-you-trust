@@ -86,7 +86,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   if (state !== "allowed") {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
-        <div className="ct-loading-mark"><Image src="/cybertrust-shield.webp" alt="CyberTrust" width={88} height={88} priority /></div>
+        <div className="ct-loading-mark"><Image src="/cybertrust-shield-v2.webp" alt="CyberTrust" width={88} height={88} priority /></div>
         <p>
           {state === "checking"
             ? "Checking your CyberTrust session…"
