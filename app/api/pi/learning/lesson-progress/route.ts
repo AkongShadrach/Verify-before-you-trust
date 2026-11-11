@@ -48,7 +48,8 @@ export async function GET(request: NextRequest) {
   if (!session) return error("Your CyberTrust session has expired. Sign in with Pi again.", 401);
 
   try {
-    const { data, error: dbError } = await admin()
+    const client = admin();
+    const { data, error: dbError } = await client
       .from(TABLE)
       .select("lesson_id,module_slug,module_number,lesson_sequence,status,started_at,last_opened_at,completed_at,knowledge_check_score,knowledge_check_total")
       .eq("pi_uid", session.uid)
@@ -56,26 +57,28 @@ export async function GET(request: NextRequest) {
 
     if (dbError) throw dbError;
     const [moduleProgressResult, individualProgressResult] = await Promise.all([
-      supabase.from("cybertrust_pi_lesson_progress")
+      client.from("cybertrust_pi_lesson_progress")
         .select("module_slug,completed_at,xp_awarded")
         .eq("pi_uid", session.uid),
-      supabase.from(TABLE)
+      client.from(TABLE)
         .select("module_slug,status")
         .eq("pi_uid", session.uid),
     ]);
     if (moduleProgressResult.error || individualProgressResult.error) {
       throw moduleProgressResult.error ?? individualProgressResult.error;
     }
-    const moduleRows = moduleProgressResult.data ?? [];
-    const individualRows = individualProgressResult.data ?? [];
-    const completedModules = moduleRows.filter((row) => Boolean(row.completed_at)).length;
+    type ModuleProgressRow = { module_slug: string; completed_at: string | null; xp_awarded: number | null };
+    type IndividualProgressRow = { module_slug: string; status: string };
+    const moduleRows = (moduleProgressResult.data ?? []) as ModuleProgressRow[];
+    const individualRows = (individualProgressResult.data ?? []) as IndividualProgressRow[];
+    const completedModules = moduleRows.filter((row: ModuleProgressRow) => Boolean(row.completed_at)).length;
     return NextResponse.json({
       lessons: data ?? [],
       summary: {
         lessonsStarted: individualRows.length,
-        lessonsCompleted: individualRows.filter((row) => row.status === "completed").length,
+        lessonsCompleted: individualRows.filter((row: IndividualProgressRow) => row.status === "completed").length,
         modulesCompleted: completedModules,
-        moduleXpAwarded: moduleRows.reduce((total, row) => total + (row.xp_awarded ?? 0), 0),
+        moduleXpAwarded: moduleRows.reduce((total: number, row: ModuleProgressRow) => total + (row.xp_awarded ?? 0), 0),
       },
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
