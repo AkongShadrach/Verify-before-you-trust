@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
-  Trophy, ChartNoAxesCombined, Users, UserRoundCog, PanelLeftClose,
+  Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
   PanelLeftOpen, Menu, X,
 } from "lucide-react";
 
@@ -21,8 +21,8 @@ const sections = [
 ];
 
 const account = [
-  { label: "My Profile", href: "/pi/dashboard/profile", Icon: UserRoundCog },
-  { label: "Settings", href: "/pi/dashboard/settings", Icon: UserRoundCog },
+  { label: "My Profile", href: "/pi/dashboard/profile", Icon: UserRound },
+  { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
 
 export default function CyberTrustNavigation() {
