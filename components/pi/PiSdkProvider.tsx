@@ -24,6 +24,7 @@ declare global {
 
 const CALLBACK_URI = "https://verify-before-you-trust-pi.vercel.app/signin/callback";
 const STATE_KEY = "cybertrust_pi_oauth_state";
+const RETURN_PATH_KEY = "cybertrust_pi_return_path";
 
 export default function PiSdkProvider() {
   const router = useRouter();
@@ -39,7 +40,16 @@ export default function PiSdkProvider() {
       const data = await response.json();
       if (data.authenticated && data.user) {
         setSession(data.user);
-        router.replace("/pi/dashboard");
+        let destination = "/pi/dashboard";
+        try {
+          const savedPath = window.sessionStorage.getItem(RETURN_PATH_KEY);
+          if (savedPath && savedPath.startsWith("/pi/dashboard") && !savedPath.startsWith("//")) {
+            destination = savedPath;
+          }
+        } catch {
+          // Fall back to the dashboard overview when storage is unavailable.
+        }
+        router.replace(destination);
       } else {
         setSession(null);
       }
@@ -109,6 +119,11 @@ export default function PiSdkProvider() {
 
       setSession(persisted.user);
       setMessage("");
+      try {
+        window.sessionStorage.setItem(RETURN_PATH_KEY, "/pi/dashboard");
+      } catch {
+        // Authentication still succeeds when browser storage is unavailable.
+      }
       router.push("/pi/dashboard");
     } catch (error) {
       setMessage(
@@ -123,10 +138,23 @@ export default function PiSdkProvider() {
 
   async function signOut() {
     setBusy(true);
+    setMessage("");
     try {
-      await fetch("/api/pi/auth", { method: "DELETE", credentials: "same-origin" });
+      const response = await fetch("/api/pi/auth", {
+        method: "DELETE",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error("CyberTrust could not complete sign-out. Please try again.");
+      try {
+        window.sessionStorage.removeItem(RETURN_PATH_KEY);
+      } catch {
+        // The server-side signed-out marker remains authoritative.
+      }
       setSession(null);
-      setMessage("You have signed out of CyberTrust.");
+      setMessage("You have signed out of CyberTrust. Sign in with Pi whenever you are ready.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Sign-out could not be completed. Please try again.");
     } finally {
       setBusy(false);
     }
