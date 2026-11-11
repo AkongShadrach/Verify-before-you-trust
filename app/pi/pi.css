@@ -1092,7 +1092,7 @@
 .ct-about-contact h2{margin:0 0 8px;color:#fff;font-size:1.3rem}
 .ct-about-contact p{margin:0;color:#a9bdcb;line-height:1.7}
 .ct-about-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border-radius:10px;background:#53c6bd;color:#06202a;text-decoration:none;font-weight:850;white-space:nowrap}
-.ct-about-legal-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+.ct-about-legal-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:24px;margin-top:22px;width:100%}
 .ct-about-legal-links a{color:#8fd7ce;text-decoration:none;font-size:.86rem;font-weight:700}
 .ct-about-legal-links a:hover{text-decoration:underline}
 @media(max-width:700px){.ct-about-grid,.ct-about-values{grid-template-columns:1fr}.ct-about-contact{align-items:flex-start;flex-direction:column}.ct-about-contact a{width:100%}}
