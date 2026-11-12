@@ -188,7 +188,7 @@ D. Contact the person who received the funds and offer another payment
 | Module 30 account-recovery canonical | CT-A08-M31-L05-Q02 | Email and phone recovery/authentication-channel security is assessed in the account compromise module. |
 | Module 08 payment evidence-preservation canonical | CT-A08-M31-L06-Q02 | General preservation of original receipts and messages is covered in the payment evidence module. |
 
-The Module 29 provisional merge candidate `CT-A08-M29-L03-Q01` (urgent unauthorised financial activity) is now assigned to this module's financial incident-response scope. Confirm the exact canonical formal-bank item during implementation; this review does not itself modify or publish the formal question bank.
+The Module 29 source `CT-A08-M29-L03-Q01` is mapped to this module's exact reviewed canonical source `CT-A08-M31-L01-Q02` (prompt reporting of an unauthorised debit). This is an editorial provenance mapping, not a formal-bank publication action.
 
 All merged source IDs must remain in provenance. Do not delete or modify Academy source questions.
 
