@@ -4,13 +4,13 @@ import { validateScenarioGraph } from "../../lib/cybertrust-simulations/validate
 
 const validGraph = () => ({
   stages: [
-    { id: "start", type: "decision", isEntry: true },
-    { id: "safe", type: "outcome" },
-    { id: "unsafe", type: "outcome" },
+    { id: "start", type: "decision", isEntry: true, stageKey: "start", prompt: "Choose an action" },
+    { id: "safe", type: "outcome", stageKey: "safe", prompt: "Safe outcome" },
+    { id: "unsafe", type: "outcome", stageKey: "unsafe", prompt: "Unsafe outcome" },
   ],
   options: [
-    { id: "choose-safe", stageId: "start", nextStageId: "safe" },
-    { id: "choose-unsafe", stageId: "start", nextStageId: "unsafe" },
+    { id: "choose-safe", stageId: "start", nextStageId: "safe", text: "Verify first", feedback: "Good choice" },
+    { id: "choose-unsafe", stageId: "start", nextStageId: "unsafe", text: "Share the code", feedback: "This is unsafe" },
   ],
 });
 
@@ -89,4 +89,36 @@ test("enforces a decision-depth limit only when explicitly configured", () => {
   };
   assert.equal(validateScenarioGraph(graph).valid, true);
   assert.ok(validateScenarioGraph(graph, { maxDecisionDepth: 1 }).issues.some(issue => issue.code === "MAX_DECISION_DEPTH_EXCEEDED"));
+});
+
+test("accepts rows using the actual draft database column names", () => {
+  const graph = {
+    stages: [
+      { id: "s1", stage_type: "decision", is_entry: true, stage_key: "start", prompt: "Choose" },
+      { id: "s2", stage_type: "outcome", is_entry: false, stage_key: "finish", prompt: "Finished" },
+      { id: "s3", stage_type: "outcome", is_entry: false, stage_key: "other", prompt: "Other finish" },
+    ],
+    options: [
+      { id: "o1", stage_id: "s1", next_stage_id: "s2", option_text: "Verify", feedback: "Correct" },
+      { id: "o2", stage_id: "s1", next_stage_id: "s3", option_text: "Ignore", feedback: "Risky" },
+    ],
+  };
+  assert.equal(validateScenarioGraph(graph).valid, true);
+});
+
+test("rejects duplicate option wording after trimming and case folding", () => {
+  const graph = validGraph();
+  graph.options[1].text = "  VERIFY FIRST ";
+  assert.ok(validateScenarioGraph(graph).issues.some(issue => issue.code === "DUPLICATE_OPTION_TEXT"));
+});
+
+test("requires stage keys, prompts, option text and feedback", () => {
+  const graph = validGraph();
+  delete graph.stages[1].stageKey;
+  graph.stages[2].prompt = " ";
+  graph.options[0].feedback = "";
+  const codes = validateScenarioGraph(graph).issues.map(issue => issue.code);
+  assert.ok(codes.includes("MISSING_STAGE_KEY"));
+  assert.ok(codes.includes("MISSING_STAGE_PROMPT"));
+  assert.ok(codes.includes("MISSING_OPTION_FEEDBACK"));
 });
