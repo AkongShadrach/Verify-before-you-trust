@@ -11,14 +11,26 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
+  const [riskScore, setRiskScore] = useState(30);
   const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
   const [evidenceSteps, setEvidenceSteps] = useState<Record<string, boolean>>({});
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
-  function choose(nextStageId: string | null) {
-    if (nextStageId) setCurrentStageId(nextStageId);
+  function choose(option: { nextStageId: string | null; riskDelta: number }) {
+    if (option.nextStageId) {
+      setRiskScore((score) => Math.max(0, Math.min(100, score + option.riskDelta)));
+      setCurrentStageId(option.nextStageId);
+    }
   }
+
+  const riskLevel = riskScore < 35 ? "low" : riskScore < 70 ? "elevated" : "critical";
+  const riskLabel = riskLevel === "low" ? "LOW RISK" : riskLevel === "elevated" ? "ELEVATED RISK" : "CRITICAL RISK";
+  const riskMessage = riskLevel === "low"
+    ? "Your choices are helping keep the situation under control."
+    : riskLevel === "elevated"
+      ? "Your choices have increased the danger. Take protective action now."
+      : "The situation is now highly dangerous. Immediate protective action is needed.";
 
   return (
     <section className="ct-sim-preview" aria-label="Scenario learner preview">
@@ -131,6 +143,11 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       )}
       {current ? (
         <div className="ct-sim-preview-stage">
+          <div className={"ct-sim-risk-meter " + riskLevel} role="status" aria-live="polite">
+            <div className="ct-sim-risk-meter-top"><span>SIMULATED THREAT LEVEL</span><strong>{riskLabel}</strong></div>
+            <div className="ct-sim-risk-track" aria-label={"Risk level " + riskScore + " percent"}><span style={{ width: riskScore + "%" }} /></div>
+            <div className="ct-sim-risk-meter-bottom"><strong>{riskScore}%</strong><span>{riskMessage}</span></div>
+          </div>
           <div className="ct-sim-preview-stage-meta">
             <span>{isTerminal ? "SCENARIO OUTCOME" : "DECISION POINT"}</span>
             <span>{previewStages.findIndex((stage) => stage.id === current.id) + 1} / {previewStages.length}</span>
@@ -145,14 +162,14 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           ) : (
             <div className="ct-sim-preview-options">
               {current.options.map((option, index) => (
-                <button key={option.id} type="button" onClick={() => choose(option.nextStageId)} disabled={!option.nextStageId}>
+                <button key={option.id} type="button" onClick={() => choose(option)} disabled={!option.nextStageId}>
                   <span>{String.fromCharCode(65 + index)}</span>{option.text}
                 </button>
               ))}
               {current.options.length === 0 && <p>This decision has no options yet.</p>}
             </div>
           )}
-          <button className="ct-sim-preview-reset" type="button" onClick={() => { setCurrentStageId(entry?.id ?? null); setEvidenceAnswers({}); setEvidenceSteps({}); }}>
+          <button className="ct-sim-preview-reset" type="button" onClick={() => { setCurrentStageId(entry?.id ?? null); setRiskScore(30); setEvidenceAnswers({}); setEvidenceSteps({}); }}>
             <RotateCcw size={15}/> Restart preview
           </button>
         </div>
