@@ -9,7 +9,7 @@
 
 This register consolidates source-to-canonical mappings recorded in the 40 module review documents. It prevents duplicate assessment items, circular merge references, dangling source IDs and loss of Academy provenance.
 
-**Exact-ID checkpoint:** 147 source-to-canonical mappings are currently explicit. A graph check found 147 unique source IDs, no source mapped to multiple destinations, no cycles and no unflattened chains. This result covers the explicit-ID subset only; module-named destinations listed in Section 4 remain open.
+**Exact-ID checkpoint:** 150 source-to-canonical mappings are currently explicit. A graph check found 150 unique source IDs, no source mapped to multiple destinations, no cycles and no unflattened chains. This result covers the explicit-ID subset only; module-named destinations listed in Section 4 remain open.
 
 - Every merged source ID must resolve to one final retained or revised canonical assessment copy.
 - Preserve every merged Academy source ID as provenance; do not delete or modify Academy lesson questions.
