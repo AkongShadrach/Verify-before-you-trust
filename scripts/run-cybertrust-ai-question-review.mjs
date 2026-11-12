@@ -152,53 +152,97 @@ function parseMarkdownCells(line) {
 function loadExistingEditorialContext() {
   const decisions = new Map();
   const canonical = new Map();
+  const conflicts = [];
+  const missingDocuments = [];
+  const moduleFiles = new Map();
+
   if (fs.existsSync(reviewIndexPath) && fs.existsSync(reviewDocsDir)) {
     const index = fs.readFileSync(reviewIndexPath, "utf8");
-    const moduleFiles = new Map();
-    for (const line of index.split(/\r?\n/)) {
+    for (const line of index.split(/\\r?\\n/)) {
       const cells = parseMarkdownCells(line);
-      if (cells.length < 4 || !/^\d{2}$/.test(cells[0])) continue;
-      const link = cells[3].match(/\[Review\]\(([^)]+)\)/);
+      if (cells.length < 4 || !/^\\d{2}$/.test(cells[0])) continue;
+      const link = cells[3].match(/\\[Review\\]\\(([^)]+)\\)/);
       if (link) moduleFiles.set(Number(cells[0]), link[1]);
     }
+
     for (const [moduleNumber, filename] of moduleFiles) {
       const fullPath = path.join(reviewDocsDir, filename);
-      if (!fs.existsSync(fullPath)) continue;
-      const content = fs.readFileSync(fullPath, "utf8");
-      const lines = content.split(/\r?\n/);
+      if (!fs.existsSync(fullPath)) {
+        missingDocuments.push({ module_number: moduleNumber, source_document: filename });
+        continue;
+      }
+
+      const lines = fs.readFileSync(fullPath, "utf8").split(/\\r?\\n/);
+      let inDecisionTable = false;
       for (const line of lines) {
-        if (!line.trim().startsWith("|")) continue;
+        if (!line.trim().startsWith("|")) {
+          if (inDecisionTable) inDecisionTable = false;
+          continue;
+        }
         const cells = parseMarkdownCells(line);
-        if (cells.length < 3 || !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0])) continue;
-        if (/^source id$/i.test(cells[0]) || /^-+$/.test(cells[0])) continue;
-        decisions.set(cells[0], {
+        const isDecisionHeader = cells.length >= 3 &&
+          /^source id$/i.test(cells[0]) &&
+          /^decision$/i.test(cells[1]);
+        if (isDecisionHeader) {
+          inDecisionTable = true;
+          continue;
+        }
+        if (!inDecisionTable || cells.length < 3 ||
+            !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0])) continue;
+
+        // Only accept source rows owned by this module. Cross-module IDs can
+        // appear in findings, provenance tables and canonical references.
+        const moduleToken = `-M${String(moduleNumber).padStart(2, "0")}-`;
+        if (!cells[0].includes(moduleToken)) continue;
+
+        const record = {
           module_number: moduleNumber,
           source_document: filename,
           existing_decision: cells[1],
           existing_finding: cells.slice(2).join(" | ")
-        });
+        };
+        if (decisions.has(cells[0])) {
+          conflicts.push({
+            source_question_id: cells[0],
+            first: decisions.get(cells[0]),
+            duplicate: record
+          });
+          continue;
+        }
+        decisions.set(cells[0], record);
       }
-      const rewriteRegex = /\*\*Proposed rewrite [—-] (CT-A\d+-M\d+-L\d+-Q\d+)\*\*[\s\S]*?(?=\n\*\*Proposed rewrite|\n### |\n## |$)/g;
-      for (const match of content.matchAll(rewriteRegex)) {
+
+      const rewriteRegex = /\\*\\*Proposed rewrite [—-] (CT-A\\d+-M\\d+-L\\d+-Q\\d+)\\*\\*[\\s\\S]*?(?=\\n\\*\\*Proposed rewrite|\\n### |\\n## |$)/g;
+      for (const match of fs.readFileSync(fullPath, "utf8").matchAll(rewriteRegex)) {
         const id = match[1];
-        const block = match[0].slice(0, 5000);
-        const current = decisions.get(id) ?? { module_number: moduleNumber, source_document: filename };
-        current.proposed_rewrite_excerpt = block;
-        decisions.set(id, current);
+        const current = decisions.get(id);
+        if (!current || current.module_number !== moduleNumber) continue;
+        current.proposed_rewrite_excerpt = match[0].slice(0, 5000);
       }
     }
+  } else {
+    missingDocuments.push({ source_document: reviewIndexPath, reason: "Review index or review directory missing" });
   }
+
   if (fs.existsSync(crosswalkPath)) {
     const crosswalk = fs.readFileSync(crosswalkPath, "utf8");
-    for (const line of crosswalk.split(/\r?\n/)) {
+    for (const line of crosswalk.split(/\\r?\\n/)) {
       if (!line.trim().startsWith("|")) continue;
       const cells = parseMarkdownCells(line);
-      if (cells.length < 3 || !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0]) ||
-          !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[1])) continue;
-      canonical.set(cells[0], { canonical_source_question_id: cells[1], mapping_basis: cells.slice(2).join(" | ") });
+      if (cells.length < 3 || !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0]) ||
+          !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[1])) continue;
+      if (canonical.has(cells[0])) {
+        conflicts.push({ source_question_id: cells[0], type: "duplicate_canonical_mapping" });
+        continue;
+      }
+      canonical.set(cells[0], {
+        canonical_source_question_id: cells[1],
+        mapping_basis: cells.slice(2).join(" | ")
+      });
     }
   }
-  return { decisions, canonical };
+
+  return { decisions, canonical, conflicts, missingDocuments, moduleFileCount: moduleFiles.size };
 }
 function validateReview(review, candidate) {
   const errors = [];
@@ -275,7 +319,24 @@ const inventory = JSON.parse(inventoryBytes.toString("utf8"));
 if (!Array.isArray(inventory.questions) || inventory.questions.length !== 960) fail("Expected exactly 960 candidate questions.");
 const candidates = inventory.questions.map(toCandidate);
 const existingContext = loadExistingEditorialContext();
+if (existingContext.moduleFileCount !== 40) {
+  fail(`Expected 40 linked module review documents, found ${existingContext.moduleFileCount}.`);
+}
+if (existingContext.missingDocuments.length) {
+  fail(`Missing review documents: ${JSON.stringify(existingContext.missingDocuments)}`);
+}
+if (existingContext.conflicts.length) {
+  fail(`Conflicting review rows or canonical mappings: ${JSON.stringify(existingContext.conflicts.slice(0, 10))}`);
+}
+if (existingContext.decisions.size !== candidates.length) {
+  fail(`Expected exactly ${candidates.length} source decisions, found ${existingContext.decisions.size}. Review context is incomplete; no packets prepared.`);
+}
 for (const candidate of candidates) {
+  const decision = existingContext.decisions.get(candidate.source_question_id);
+  if (!decision || decision.module_number !== candidate.module_number) {
+    fail(`Missing or wrong-module editorial decision for ${candidate.source_question_id}.`);
+  }
+}
   candidate.existing_editorial_review = existingContext.decisions.get(candidate.source_question_id) ?? null;
   candidate.existing_canonical_mapping = existingContext.canonical.get(candidate.source_question_id) ?? null;
 }
@@ -285,7 +346,10 @@ fs.mkdirSync(outputDir, { recursive: true });
 const editorialContextSummary = {
   module_review_decisions_loaded: existingContext.decisions.size,
   proposed_rewrites_loaded: [...existingContext.decisions.values()].filter(v => v.proposed_rewrite_excerpt).length,
-  exact_canonical_mappings_loaded: existingContext.canonical.size
+  exact_canonical_mappings_loaded: existingContext.canonical.size,
+  linked_module_documents: existingContext.moduleFileCount,
+  parser_conflicts: existingContext.conflicts.length,
+  missing_review_documents: existingContext.missingDocuments.length
 };
 
 if (prepareOnly) {
