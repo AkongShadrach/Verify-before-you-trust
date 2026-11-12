@@ -95,8 +95,8 @@ All four source IDs remain in provenance. Module 36 can still teach MFA enrolmen
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M36-L04-Q01 | Merge into Module 35 least-privilege canonical | Assigning access according to approved duties and business need is already assessed in Module 35's least-privilege and role-design questions. |
-| CT-A09-M36-L04-Q02 | Merge into Module 34 shared-account canonical | Avoiding generic shared employee logins and preserving accountability are already addressed in Module 34. |
+| CT-A09-M36-L04-Q01 | Merge into CT-A09-M35-L02-Q01 | Assigning access according to approved duties and business need is the Module 35 least-privilege canonical. |
+| CT-A09-M36-L04-Q02 | Merge into CT-A09-M34-L05-Q02 | Avoiding generic shared employee logins maps to Module 34's preferred named-account alternative. |
 | CT-A09-M36-L04-Q03 | Keep | Strong practical device handover record item. It is the canonical source for the device identifier, assigned user, issue date and condition; Module 35's duplicate inventory item should map here. |
 | CT-A09-M36-L04-Q04 | Revise | Device baseline controls are important, but the current answer is broad. Test a device that was previously used by another employee and require a controlled preparation check before business access. |
 
