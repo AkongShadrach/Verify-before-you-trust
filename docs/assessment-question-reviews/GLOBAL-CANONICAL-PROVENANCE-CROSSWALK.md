@@ -118,6 +118,38 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M40-L03-Q04 | CT-A09-M40-L05-Q04 | Test corrective action against acceptance criteria |
 | CT-A09-M40-L04-Q04 | CT-A09-M40-L05-Q04 | Control-effectiveness testing |
 
+| CT-A01-M01-L01-Q02 | CT-A05-M15-L05-Q01 | Do not use the verification phone number supplied by the suspicious message |
+| CT-A01-M01-L01-Q03 | CT-A03-M07-L03-Q01 | Familiar supplier account sends changed bank details |
+| CT-A01-M01-L01-Q04 | CT-A06-M22-L04-Q01 | HTTPS does not prove website legitimacy |
+| CT-A01-M01-L02-Q02 | CT-A03-M08-L01-Q01 | Sender screenshot is not proof of recipient-side credit |
+| CT-A01-M01-L02-Q04 | CT-A05-M14-L02-Q04 | Unusual payment request from a familiar colleague account |
+| CT-A01-M01-L03-Q03 | CT-A05-M16-L01-Q02 | Scholarship/grant application fee and independent verification |
+| CT-A01-M01-L04-Q01 | CT-A05-M15-L05-Q01 | Second phone number supplied by the same suspicious message |
+| CT-A01-M01-L04-Q02 | CT-A03-M07-L03-Q01 | Supplier beneficiary-change callback |
+| CT-A01-M01-L04-Q03 | CT-A03-M08-L01-Q01 | Receiving account is authoritative for incoming payment |
+| CT-A01-M01-L05-Q01 | CT-A05-M16-L06-Q01 | Genuine foundation logo does not validate a grant offer |
+| CT-A01-M01-L05-Q03 | CT-A06-M22-L04-Q01 | HTTPS and bank branding do not prove legitimacy |
+| CT-A01-M01-L05-Q04 | CT-A03-M07-L03-Q01 | Supplier invoice with new bank details |
+| CT-A01-M01-L06-Q02 | CT-A05-M14-L02-Q04 | Pressure to bypass normal verification |
+| CT-A01-M01-L06-Q03 | CT-A03-M08-L05-Q03 | Payment evidence handling and provenance |
+| CT-A01-M02-L01-Q02 | CT-A05-M15-L01-Q01 | Caller claiming to be bank security and requesting an OTP |
+| CT-A01-M02-L02-Q02 | CT-A05-M16-L03-Q01 | Grant activation fee and identity-data request |
+| CT-A01-M02-L02-Q03 | CT-A03-M07-L03-Q01 | Urgent supplier bank-detail change |
+| CT-A01-M02-L02-Q04 | CT-A05-M14-L02-Q04 | Genuine deadline delivered with pressure to bypass verification |
+| CT-A01-M02-L03-Q01 | CT-A05-M15-L04-Q01 | Threat of arrest and demand for immediate payment |
+| CT-A01-M02-L03-Q02 | CT-A01-M02-L01-Q03 | Duplicate family-emergency/secrecy scenario |
+| CT-A01-M02-L03-Q03 | CT-A05-M17-L01-Q03 | Sextortion/extortion threat and safe response |
+| CT-A01-M02-L03-Q04 | CT-A05-M14-L02-Q04 | Fear used to pressure a target into rushed action |
+| CT-A01-M02-L04-Q01 | CT-A05-M15-L04-Q03 | Executive impersonation and urgent payment-change control |
+| CT-A01-M02-L04-Q02 | CT-A05-M15-L01-Q01 | Caller knowledge of transaction details does not authenticate caller |
+| CT-A01-M02-L04-Q03 | CT-A05-M15-L05-Q01 | Suspicious message supplies its own verification number |
+| CT-A01-M02-L04-Q04 | CT-A02-M04-L01-Q01 | Authentication versus authorisation |
+| CT-A01-M02-L05-Q01 | CT-A05-M16-L03-Q01 | Grant fee and countdown |
+| CT-A01-M02-L05-Q02 | CT-A05-M16-L01-Q01 | Fake job offer with urgent personal-account onboarding fee |
+| CT-A01-M02-L05-Q03 | CT-A07-M28-L02-Q03 | Crypto claim page asks for recovery phrase |
+| CT-A01-M02-L06-Q03 | CT-A05-M15-L03-Q04 | OTP already disclosed to fake bank support |
+| CT-A01-M02-L06-Q04 | CT-A05-M14-L02-Q04 | General pressure to bypass normal verification |
+
 ## 3. Canonical chains flattened or corrected
 
 | Chain / conflict | Final resolution |
@@ -136,7 +168,7 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 Some review tables name a destination module or competency but do not identify its exact canonical question ID. These must not be silently treated as resolved. The next crosswalk pass must normalise:
 
 - **Module 01:** destinations to Modules 07, 08, 14, 15, 16 and the cross-cutting urgency/pressure competency.
-- **Module 02:** exact mappings are now recorded for family emergency, sextortion, caller impersonation, contact-number verification, authentication/authorisation, crypto claim and OTP response. Grant/opportunity destinations (Module 16), supplier-beneficiary changes (Module 07), and the composite grant/OTP rewrite still need final normalization.
+- **Module 02:** exact IDs are now recorded for family emergency, sextortion, authority threats, caller impersonation, contact-number verification, authentication/authorisation, crypto claim, grant/job fees, supplier-beneficiary changes and OTP response. The composite grant/OTP rewrite remains a distinct revision candidate rather than a merge.
 - **Modules 03–06:** within-module near-duplicate recommendations and cross-module recovery/session destinations described by competency rather than one final source ID.
 - **Modules 07–17:** lesson-relative references (for example `L03-Q01`) must be normalised to full `CT-Axx-Mxx-Lxx-Qxx` IDs.
 - **Module 18:** exact destinations for Module 11 lock-screen privacy, Module 19 app permissions, Module 30 account compromise, Module 32 backup testing and Module 21 IMEI.
