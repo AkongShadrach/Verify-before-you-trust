@@ -71,8 +71,8 @@ D. “Can the sender promise that the warning is genuine?”
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A01-M01-L04-Q01 | Merge into CT-A05-M15-L05-Q01 | A suspicious message supplying its own second phone number is a direct phishing/verification-channel scenario already covered in the phishing module. |
-| CT-A01-M01-L04-Q02 | Merge into Module 07 supplier-beneficiary-change canonical | Repeats the familiar supplier account-change callback workflow. |
-| CT-A01-M01-L04-Q03 | Merge into Module 08 receiving-account confirmation canonical | Official receiving-bank records are the canonical payment confirmation source. |
+| CT-A01-M01-L04-Q02 | Merge into CT-A03-M07-L03-Q01 | Repeats the familiar supplier account-change callback workflow. |
+| CT-A01-M01-L04-Q03 | Merge into CT-A03-M08-L01-Q01 | Official receiving-bank records are the canonical payment confirmation source. |
 | CT-A01-M01-L04-Q04 | Keep | Important general concept: independence depends on authority and separation from the original claim, not simply finding another page or contact. |
 
 ### Lesson 5 — Checking Evidence and Context
@@ -81,8 +81,8 @@ D. “Can the sender promise that the warning is genuine?”
 |---|---|---|
 | CT-A01-M01-L05-Q01 | Merge into CT-A05-M16-L06-Q01 | Copied grant branding and unauthorised application/payment destinations are already covered by opportunity-scam questions. |
 | CT-A01-M01-L05-Q02 | Revise | Screenshot context is valid but generic. Make it test the danger of an old genuine announcement being recirculated as a current offer. |
-| CT-A01-M01-L05-Q03 | Merge into Module 23 HTTPS/domain-verification canonical | Repeats the HTTPS and bank-logo limitation already owned by website verification. |
-| CT-A01-M01-L05-Q04 | Merge into Module 07 supplier-beneficiary-change canonical | Repeats the supplier invoice and changed payment destination workflow. |
+| CT-A01-M01-L05-Q03 | Merge into CT-A06-M22-L04-Q01 | Repeats the HTTPS and bank-logo limitation already owned by website verification. |
+| CT-A01-M01-L05-Q04 | Merge into CT-A03-M07-L03-Q01 | Repeats the supplier invoice and changed payment destination workflow. |
 
 **Proposed rewrite — CT-A01-M01-L05-Q02**
 
