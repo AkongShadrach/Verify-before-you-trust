@@ -4047,4 +4047,309 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+
+,
+  {
+    id: "ct-email-account-unauthorised-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "email-account-unfamiliar-sign-in",
+    title: "You Notice an Unfamiliar Sign-In to Your Email",
+    summary: "A security alert says your email account was opened from a device or location you do not recognise.",
+    scenarioBrief: "You are checking your email on your Android phone when a security notification appears. It says your email account was signed in from a device you do not recognise. Your email is important because it is used to reset passwords for your social media and other accounts. You are not sure whether the alert is genuine or whether someone has accessed your account.",
+    learnerContext: "Email and account safety • Everyday life",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise signs that an email account may have been accessed by someone else.",
+      "Check account activity through the genuine email service rather than an alert link.",
+      "Secure the account, recovery details and other accounts that depend on the email address."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-email-signin-001",
+        promptTitle: "Inspect the unfamiliar sign-in alert",
+        instructions: "Compare the alert with what you know about your own activity. Do not open links in the fictional message.",
+        simulatedEvidence: [
+          {
+            label: "Fictional email security alert",
+            filename: "SIMULATED_unfamiliar_sign_in_alert.txt",
+            content: "[SIMULATED EMAIL ALERT — FICTIONAL]\nA sign-in to your email account was noticed.\nDevice: Android device — model not recognised\nApproximate area: A location you do not recognise\nTime: 11:42 PM\nIf this was not you, open your email provider's official app or type its known website address yourself and review recent security activity.\n\nTraining clues: unfamiliar device; unexpected time; check activity through the official service.",
+            simulated: true
+          },
+          {
+            label: "Fictional account activity record",
+            filename: "SIMULATED_account_activity.txt",
+            content: "[SIMULATED ACCOUNT ACTIVITY — NO REAL ACCOUNT]\nRecent activity: Sign-in completed\nDevice: Browser on an unfamiliar phone\nYour own activity: You were using your usual phone at home\nRecovery email: Still listed, but not yet checked\n\nTraining clue: the activity does not match the device you normally use. Verify inside the genuine account settings.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "email-signin-q1",
+            question: "What is the safest way to check whether the sign-in alert is genuine?",
+            options: [
+              { id: "a", text: "Tap the link in the message and sign in quickly" },
+              { id: "b", text: "Open the email provider's genuine app or enter its known website address yourself, then review account activity" },
+              { id: "c", text: "Reply to the alert and ask who signed in" }
+            ],
+            correctOptionId: "b",
+            explanation: "Use a route you already trust to check security activity. Links and reply addresses in unexpected messages may lead to fake sign-in pages or scammers."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "email-signin-1",
+        stageKey: "unexpected-alert",
+        type: "decision",
+        title: "A sign-in alert appears",
+        prompt: "The alert says someone signed in to your email from a device you do not recognise. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "email-signin-1a",
+            optionKey: "open-official-app",
+            optionText: "Open your email provider's genuine app or enter its known website address yourself. Do not use the alert's link.",
+            feedback: "Good choice. You are checking the account through a route you already trust.",
+            consequence: "You can inspect the real account activity without handing your password to a link in the alert.",
+            nextStageId: "email-signin-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-1b",
+            optionKey: "tap-alert-link",
+            optionText: "Tap the link in the alert and enter your email password to see what happened.",
+            feedback: "An unexpected message can contain a fake sign-in page. Do not enter your password through an unverified link.",
+            consequence: "Your password could be exposed to someone pretending to be your email provider.",
+            nextStageId: "email-signin-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-2a",
+        stageKey: "official-activity-check",
+        type: "decision",
+        title: "The activity does not look familiar",
+        prompt: "Inside your account settings, you find a sign-in from a device you do not own. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "email-signin-2a1",
+            optionKey: "secure-and-sign-out",
+            optionText: "Use the provider's security settings to sign out the unfamiliar session, then change your password to a new, unique one.",
+            feedback: "Correct. Remove access you do not recognise and replace the password with one that is not used elsewhere.",
+            consequence: "The unfamiliar session is removed and the old password can no longer be used to sign in.",
+            nextStageId: "email-signin-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-2a2",
+            optionKey: "ignore-activity",
+            optionText: "Ignore it because the alert might be a mistake.",
+            feedback: "A sign-in you cannot explain should be checked. Leaving it alone may allow someone to keep reading your email.",
+            consequence: "The unknown person may retain access to your messages and password-reset emails.",
+            nextStageId: "email-signin-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-2b",
+        stageKey: "possible-fake-login",
+        type: "decision",
+        title: "The page asks for your password",
+        prompt: "The link opens a page that looks like your email provider. You have not entered anything yet. What is the safest move?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "email-signin-2b1",
+            optionKey: "close-and-check",
+            optionText: "Close the page. Open the genuine email app or known website yourself and check account activity there.",
+            feedback: "Correct. A familiar-looking page is not proof that it is genuine.",
+            consequence: "You avoid giving your password to a potentially fake page and can still check the alert safely.",
+            nextStageId: "email-signin-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-2b2",
+            optionKey: "enter-password",
+            optionText: "Enter your password because the page has your provider's logo.",
+            feedback: "Logos and page designs can be copied. Never rely on appearance alone when a link asks for your password.",
+            consequence: "Your password may be captured by the person who created the page.",
+            nextStageId: "email-signin-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-3a",
+        stageKey: "password-changed",
+        type: "decision",
+        title: "Check what else may be affected",
+        prompt: "You have changed your email password and removed the unfamiliar session. What else should you review?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "email-signin-3a1",
+            optionKey: "review-recovery-and-forwarding",
+            optionText: "Check recovery phone and email, forwarding rules and other account settings for changes you did not make. Turn on two-step verification.",
+            feedback: "Good. Someone with email access may change recovery details or quietly forward messages.",
+            consequence: "You close common ways an intruder could regain access or keep receiving your email.",
+            nextStageId: "email-signin-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-3a2",
+            optionKey: "stop-after-password",
+            optionText: "Stop after changing the password; there is no need to check anything else.",
+            feedback: "A password change is important, but it may not remove changed recovery details or hidden forwarding rules.",
+            consequence: "An intruder may still have a way to regain access or receive copies of messages.",
+            nextStageId: "email-signin-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-3b",
+        stageKey: "ignored-unknown-session",
+        type: "decision",
+        title: "A friend notices strange emails",
+        prompt: "A friend says they received an email from you that you did not send. You still have access to your account. What should you do now?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "email-signin-3b1",
+            optionKey: "act-on-compromise",
+            optionText: "Treat the account as compromised. Use the genuine provider settings to remove unknown sessions, change your password and check recovery details.",
+            feedback: "Correct. Strange messages sent from your account are a strong reason to act immediately.",
+            consequence: "You begin removing the intruder's access and protecting the account.",
+            nextStageId: "email-signin-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-3b2",
+            optionKey: "ask-friend-to-ignore",
+            optionText: "Tell your friend to ignore it and leave your account as it is.",
+            feedback: "Ignoring messages sent from your account leaves your contacts at risk and does not remove the unknown access.",
+            consequence: "The intruder may continue sending harmful messages or fake requests to people you know.",
+            nextStageId: "email-signin-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-3c",
+        stageKey: "safe-link-avoided",
+        type: "decision",
+        title: "You checked through the genuine app",
+        prompt: "The genuine app confirms a sign-in you do not recognise. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "email-signin-3c1",
+            optionKey: "secure-account-and-notify",
+            optionText: "Remove the unfamiliar session, change your password, review recovery details and warn contacts if strange messages were sent.",
+            feedback: "Correct. Secure the account and check whether the intruder used it to contact other people.",
+            consequence: "You reduce the chance of continued access and help protect your contacts.",
+            nextStageId: "email-signin-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-3c2",
+            optionKey: "only-delete-alert",
+            optionText: "Delete the alert and take no further action.",
+            feedback: "Deleting the alert does not remove an unfamiliar sign-in or secure your email account.",
+            consequence: "The intruder may continue accessing your messages and other accounts linked to this email.",
+            nextStageId: "email-signin-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-3d",
+        stageKey: "password-entered-on-suspicious-page",
+        type: "decision",
+        title: "You entered your password on the page",
+        prompt: "You now realise the page may have been fake. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "email-signin-3d1",
+            optionKey: "change-from-genuine-service",
+            optionText: "From the genuine email app or website, change the password immediately, sign out other sessions and check recovery settings. If locked out, use the provider's official recovery process.",
+            feedback: "Correct. Do not return to the suspicious page. Use the real service to protect or recover the account.",
+            consequence: "You act quickly to limit the use of the exposed password.",
+            nextStageId: "email-signin-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "email-signin-3d2",
+            optionKey: "wait-for-warning",
+            optionText: "Wait to see whether another alert arrives before changing anything.",
+            feedback: "Waiting gives anyone who captured the password more time to use it.",
+            consequence: "The person may access your email or attempt to reset passwords on other accounts.",
+            nextStageId: "email-signin-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "email-signin-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You secure your email account",
+        prompt: "You checked through the genuine service, removed unfamiliar access, changed your password, reviewed recovery details and forwarding rules, and enabled two-step verification. Check other accounts that use this email for password recovery, especially if you reused the old password.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "email-signin-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have started protecting the account",
+        prompt: "You have taken useful protective steps, but review all active sessions, recovery details and forwarding settings until you are confident the account is secure. If you entered your password on a suspicious page, change it through the genuine service and change it anywhere else you reused it. Warn contacts if messages were sent without your permission.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "email-signin-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "The account may still be exposed",
+        prompt: "Stop using the suspicious link. Open the genuine email service or its official recovery process from a trusted device. Change exposed passwords, remove unknown sessions, check recovery details and forwarding rules, and warn contacts about unexpected messages. If you cannot regain access, follow the provider's official account-recovery guidance.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
