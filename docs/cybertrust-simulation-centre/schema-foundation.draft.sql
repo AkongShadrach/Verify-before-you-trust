@@ -11,6 +11,8 @@
 -- * Every public table has RLS enabled.
 -- * Academy links are stable text identifiers (module_slug, lesson_id).
 -- * No references to general simulation or assessment tables.
+-- * Composite foreign keys prevent cross-scenario stage/option/attempt links.
+-- * Attempt progression is server-owned through current_stage_id.
 
 create table public.cybertrust_simulation_categories (
   id uuid primary key default gen_random_uuid(),
@@ -69,7 +71,8 @@ create table public.cybertrust_simulation_stages (
 
 create table public.cybertrust_simulation_stage_options (
   id uuid primary key default gen_random_uuid(),
-  stage_id uuid not null references public.cybertrust_simulation_stages(id) on delete cascade,
+  scenario_id uuid not null,
+  stage_id uuid not null,
   option_key text not null,
   option_text text not null,
   is_correct boolean not null default false,
@@ -79,14 +82,20 @@ create table public.cybertrust_simulation_stage_options (
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   unique (stage_id, option_key),
+  unique (scenario_id, stage_id, id),
+  constraint cybertrust_simulation_stage_options_stage_fk
+    foreign key (scenario_id, stage_id)
+    references public.cybertrust_simulation_stages(scenario_id, id) on delete cascade,
   constraint cybertrust_simulation_stage_options_next_stage_fk
-    foreign key (next_stage_id) references public.cybertrust_simulation_stages(id) on delete set null
+    foreign key (scenario_id, next_stage_id)
+    references public.cybertrust_simulation_stages(scenario_id, id) on delete restrict
 );
 
 create table public.cybertrust_simulation_attempts (
   id uuid primary key default gen_random_uuid(),
   pi_uid text not null references public.cybertrust_pi_profiles(pi_uid) on delete cascade,
   scenario_id uuid not null references public.cybertrust_simulation_scenarios(id) on delete restrict,
+  current_stage_id uuid,
   attempt_number integer not null check (attempt_number > 0),
   status text not null default 'in_progress'
     check (status in ('in_progress','completed','abandoned')),
@@ -98,26 +107,44 @@ create table public.cybertrust_simulation_attempts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (pi_uid, scenario_id, attempt_number),
+  unique (scenario_id, id),
+  constraint cybertrust_simulation_attempts_current_stage_fk
+    foreign key (scenario_id, current_stage_id)
+    references public.cybertrust_simulation_stages(scenario_id, id) on delete restrict,
   constraint cybertrust_simulation_attempts_completion_consistency
-    check ((status = 'completed') = (completed_at is not null))
+    check ((status = 'completed') = (completed_at is not null)),
+  constraint cybertrust_simulation_attempts_current_stage_consistency
+    check ((status = 'in_progress') = (current_stage_id is not null)),
+  constraint cybertrust_simulation_attempts_decision_counts
+    check (decisions_total >= decisions_correct)
 );
 
 create table public.cybertrust_simulation_responses (
   id uuid primary key default gen_random_uuid(),
-  attempt_id uuid not null references public.cybertrust_simulation_attempts(id) on delete cascade,
-  stage_id uuid not null references public.cybertrust_simulation_stages(id) on delete restrict,
-  selected_option_id uuid references public.cybertrust_simulation_stage_options(id) on delete set null,
+  scenario_id uuid not null,
+  attempt_id uuid not null,
+  stage_id uuid not null,
+  selected_option_id uuid,
   response_text text,
   is_correct boolean,
   feedback_seen_at timestamptz,
   answered_at timestamptz not null default now(),
-  unique (attempt_id, stage_id)
+  unique (attempt_id, stage_id),
+  constraint cybertrust_simulation_responses_attempt_fk
+    foreign key (scenario_id, attempt_id)
+    references public.cybertrust_simulation_attempts(scenario_id, id) on delete cascade,
+  constraint cybertrust_simulation_responses_stage_fk
+    foreign key (scenario_id, stage_id)
+    references public.cybertrust_simulation_stages(scenario_id, id) on delete restrict,
+  constraint cybertrust_simulation_responses_option_fk
+    foreign key (scenario_id, stage_id, selected_option_id)
+    references public.cybertrust_simulation_stage_options(scenario_id, stage_id, id) on delete restrict
 );
 
 create table public.cybertrust_simulation_evidence_prompts (
   id uuid primary key default gen_random_uuid(),
   scenario_id uuid not null references public.cybertrust_simulation_scenarios(id) on delete cascade,
-  stage_id uuid references public.cybertrust_simulation_stages(id) on delete cascade,
+  stage_id uuid,
   prompt_title text not null,
   instructions text not null,
   simulated_evidence jsonb not null default '[]'::jsonb
@@ -125,7 +152,10 @@ create table public.cybertrust_simulation_evidence_prompts (
   expected_evidence_types jsonb not null default '[]'::jsonb
     check (jsonb_typeof(expected_evidence_types) = 'array'),
   sort_order integer not null default 0,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  constraint cybertrust_simulation_evidence_stage_fk
+    foreign key (scenario_id, stage_id)
+    references public.cybertrust_simulation_stages(scenario_id, id) on delete cascade
 );
 
 create table public.cybertrust_simulation_progress (
@@ -146,7 +176,11 @@ create index cybertrust_simulation_scenarios_catalog_idx
 create index cybertrust_simulation_stages_order_idx
   on public.cybertrust_simulation_stages(scenario_id, stage_order);
 create index cybertrust_simulation_options_stage_idx
-  on public.cybertrust_simulation_stage_options(stage_id, sort_order);
+  on public.cybertrust_simulation_stage_options(scenario_id, stage_id, sort_order);
+create unique index cybertrust_simulation_stages_one_entry_per_scenario_idx
+  on public.cybertrust_simulation_stages(scenario_id) where is_entry;
+create index cybertrust_simulation_attempts_current_stage_idx
+  on public.cybertrust_simulation_attempts(scenario_id, current_stage_id) where status = 'in_progress';
 create index cybertrust_simulation_attempts_user_idx
   on public.cybertrust_simulation_attempts(pi_uid, started_at desc);
 create index cybertrust_simulation_responses_attempt_idx
@@ -163,6 +197,11 @@ alter table public.cybertrust_simulation_responses enable row level security;
 alter table public.cybertrust_simulation_evidence_prompts enable row level security;
 alter table public.cybertrust_simulation_progress enable row level security;
 
+-- Publication validation must additionally ensure at least one entry stage exists;
+-- the partial unique index above enforces at most one. Application publishing logic
+-- must also validate graph reachability and reject cycles / invalid terminal paths.
+-- A terminal option has next_stage_id NULL; only the server may complete the attempt.
+--
 -- Explicitly remove browser-role access. Server routes authenticate the Pi
 -- cookie, verify the profile, and then use the server-only secret key.
 revoke all on table
