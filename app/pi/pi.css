@@ -1275,3 +1275,14 @@
 .ct-sim-investigation-step strong{font-size:12px}
 .ct-sim-investigation-step small{color:#aab7c8;font-size:11px;line-height:1.5}
 .ct-sim-investigation-progress{margin:10px 0 0;text-align:right;color:#5eead4;font-size:11px;font-weight:700}
+
+/* CyberTrust simulation evidence headings: high-contrast gold on navy */
+.ct-sim-evidence-card h3,
+.ct-sim-investigation-heading strong{color:#e8b85b}
+.ct-sim-evidence-item small{
+  color:#e8b85b;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  line-height:1.5;
+}
+.ct-sim-evidence-item{min-width:0}
