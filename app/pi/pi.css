@@ -1313,3 +1313,13 @@
 .ct-sim-risk-meter.critical{border-color:rgba(239,68,68,.48);background:rgba(239,68,68,.07)}
 .ct-sim-risk-meter.critical .ct-sim-risk-meter-top>strong,.ct-sim-risk-meter.critical .ct-sim-risk-meter-bottom>strong{color:#f87171}
 .ct-sim-risk-meter.critical .ct-sim-risk-track>span{background:#ef4444}
+
+
+/* Keep the decision heading visually synchronized with the live threat meter. */
+.ct-sim-preview-stage-meta{scroll-margin-top:104px;transition:color .25s ease}
+.ct-sim-preview-stage-meta.low{color:#4ade80}
+.ct-sim-preview-stage-meta.elevated{color:#fbbf24}
+.ct-sim-preview-stage-meta.critical{color:#f87171}
+
+/* Gold explanation labels remain readable on the dark evidence feedback card. */
+.ct-sim-evidence-feedback strong{color:#e8b85b}
