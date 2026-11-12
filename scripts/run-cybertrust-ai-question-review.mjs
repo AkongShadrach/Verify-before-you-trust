@@ -15,6 +15,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const root = process.cwd();
 const inputPath = path.join(root, "artifacts/academy-question-audit/academy-question-inventory.json");
@@ -209,7 +210,9 @@ async function requestBatch(batchId, candidates, crosswalkExcerpt) {
 
 if (!fs.existsSync(inputPath)) fail("Question inventory missing. Run scripts/audit-academy-question-bank.mjs first.");
 if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 40) fail("CYBERTRUST_AI_BATCH_SIZE must be an integer from 1 to 40.");
-const inventory = readJson(inputPath);
+const inventoryBytes = fs.readFileSync(inputPath);
+const inventoryFingerprint = crypto.createHash("sha256").update(inventoryBytes).digest("hex");
+const inventory = JSON.parse(inventoryBytes.toString("utf8"));
 if (!Array.isArray(inventory.questions) || inventory.questions.length !== 960) fail("Expected exactly 960 candidate questions.");
 const candidates = inventory.questions.map(toCandidate);
 const batches = chunk(candidates, batchSize);
@@ -236,6 +239,7 @@ if (prepareOnly) {
   }
   fs.writeFileSync(path.join(outputDir, "review-manifest.json"), JSON.stringify({
     generated_at: new Date().toISOString(),
+    inventory_sha256: inventoryFingerprint,
     candidate_count: candidates.length,
     batch_size: batchSize,
     batch_count: batches.length,
@@ -259,7 +263,7 @@ if (!apiKey || !model) fail("Set CYBERTRUST_AI_API_KEY and CYBERTRUST_AI_MODEL b
 const manifestPath = path.join(outputDir, "review-manifest.json");
 if (!fs.existsSync(manifestPath)) fail("Review packets are not prepared. Run once without --review first.");
 const manifest = readJson(manifestPath);
-if (manifest.candidate_count !== candidates.length || manifest.batch_size !== batchSize) {
+if (manifest.candidate_count !== candidates.length || manifest.batch_size !== batchSize || manifest.inventory_sha256 !== inventoryFingerprint) {
   fail("Prepared manifest does not match current inventory or batch size. Re-prepare before review.");
 }
 const existing = fs.existsSync(path.join(outputDir, "review-results.json"))
