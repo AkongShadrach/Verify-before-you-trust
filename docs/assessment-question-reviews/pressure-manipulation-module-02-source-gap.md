@@ -18,9 +18,9 @@ This corrects the earlier report; it does not alter Academy source content. The 
 
 | Disposition | Count |
 |---|---:|
-| Keep | 4 |
-| Revise | 4 |
-| Merge | 16 |
+| Keep | 3 |
+| Revise | 3 |
+| Merge | 18 |
 | Exclude | 0 |
 | Specialist review | 0 |
 | **Total reviewed** | **24** |
