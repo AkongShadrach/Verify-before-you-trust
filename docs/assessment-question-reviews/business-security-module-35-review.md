@@ -11,9 +11,9 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 10 |
+| Keep | 11 |
 | Revise | 7 |
-| Merge | 7 |
+| Merge | 6 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
