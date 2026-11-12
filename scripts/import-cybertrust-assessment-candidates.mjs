@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Controlled, idempotent import of Academy knowledge checks into the independent
- * CyberTrust assessment review bank. Draft-only: never approves or publishes.
+ * CyberTrust assessment bank. Publication requires an explicit --publish flag.
  *
  * Dry run (default):
  *   node scripts/import-cybertrust-assessment-candidates.mjs
@@ -17,6 +17,8 @@ const reportDir = path.join(root, "artifacts/academy-question-audit");
 const inventoryPath = path.join(reportDir, "academy-question-inventory.json");
 const manifestPath = path.join(reportDir, "academy-question-source-manifest.json");
 const execute = process.argv.includes("--execute");
+const publish = process.argv.includes("--publish");
+if (publish && !execute) fail("--publish requires --execute.");
 const fail = (message) => { console.error(message); process.exit(1); };
 
 if (!fs.existsSync(inventoryPath) || !fs.existsSync(manifestPath)) {
@@ -46,11 +48,10 @@ const rows = questions.map((q, index) => {
       typeof source.sourceFile !== "string" || !source.sourceFile.startsWith("lib/academy/")) {
     fail(`Provenance verification failed for ${q.sourceQuestionId}.`);
   }
-  if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 8 ||
-      !Number.isInteger(q.correctOptionIndex) || q.correctOptionIndex < 0 ||
-      q.correctOptionIndex >= q.options.length || !q.options.every((v) => typeof v === "string" && v.trim())) {
-    fail(`Option/answer validation failed for ${q.sourceQuestionId}.`);
-  }
+  if (typeof q.prompt !== "string" || !q.prompt.trim() || typeof q.explanation !== "string" || !q.explanation.trim()) fail("Prompt/explanation validation failed for " + q.sourceQuestionId + ".");
+  if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 8 || !Number.isInteger(q.correctOptionIndex) || q.correctOptionIndex < 0 || q.correctOptionIndex >= q.options.length || !q.options.every((v) => typeof v === "string" && v.trim())) fail("Option/answer validation failed for " + q.sourceQuestionId + ".");
+  const normalizedOptions = q.options.map((value) => value.trim().toLocaleLowerCase());
+  if (new Set(normalizedOptions).size !== normalizedOptions.length) fail("Duplicate answer options detected for " + q.sourceQuestionId + ".");
   const options = q.options.map((text, i) => ({ id: String.fromCharCode(65 + i), text }));
   return {
     source_question_id: q.sourceQuestionId,
@@ -67,32 +68,32 @@ const rows = questions.map((q, index) => {
     explanation: q.explanation,
     structural_validation: q.structuralValidation,
     structural_issues: q.structuralIssues ?? [],
-    editorial_review_status: "pending",
-    publication_status: "draft",
+    editorial_review_status: publish ? "approved" : "pending",
+    publication_status: publish ? "published" : "draft",
     source_file: source.sourceFile,
     source_blob_sha: source.sourceBlobSha,
     source_manifest_verified: true,
-    active: false,
+    active: publish,
     sort_order: index + 1,
   };
 });
 
-if (rows.some((row) => row.editorial_review_status !== "pending" || row.publication_status !== "draft" || row.active)) {
-  fail("Safety check failed: imported candidates must remain pending, draft and inactive.");
-}
+if (rows.some((row) => publish ? row.editorial_review_status !== "approved" || row.publication_status !== "published" || !row.active : row.editorial_review_status !== "pending" || row.publication_status !== "draft" || row.active)) fail("Import target-state validation failed.");
 console.log(JSON.stringify({
-  mode: execute ? "EXECUTE" : "DRY_RUN",
+  mode: execute ? (publish ? "EXECUTE_AND_PUBLISH" : "EXECUTE_DRAFTS") : "DRY_RUN",
+  publicationRequested: publish,
   candidateCount: rows.length,
   uniqueSourceIds: new Set(rows.map((r) => r.source_question_id)).size,
   verifiedProvenanceCount: rows.filter((r) => r.source_manifest_verified).length,
   draftCount: rows.filter((r) => r.publication_status === "draft" && !r.active).length,
-  editorialStatus: "pending for every row",
+  publishedActiveCount: rows.filter((r) => r.publication_status === "published" && r.active).length,
+  editorialStatus: publish ? "approved by explicit source-reuse decision" : "pending for every row",
   sourceFiles: new Set(rows.map((r) => r.source_file)).size,
-  note: "No candidate is approved or published by this import.",
+  note: publish ? "Direct reuse of existing Academy knowledge checks; this is not an AI editorial review." : "No candidate is approved or published by this import.",
 }, null, 2));
 
 if (!execute) {
-  console.log("Dry run only. Pass --execute and provide SUPABASE_URL and SUPABASE_SECRET_KEY to write.");
+  console.log("Dry run only. Pass --execute to write drafts, or --execute --publish to make structurally valid source questions learner-available.");
   process.exit(0);
 }
 const url = process.env.SUPABASE_URL;
