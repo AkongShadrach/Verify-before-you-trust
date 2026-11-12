@@ -108,3 +108,19 @@ The endpoint must:
 6. Migration generation through Supabase CLI, controlled application, security advisors and end-to-end tests.
 
 This specification does not create an endpoint or activate content.
+
+## Learner-first scenario design standard
+
+This Simulation Centre is designed for everyday people, not cybersecurity professionals. Scenarios must use plain language and familiar situations from messaging apps, social media, phone calls, banking, payments, online shopping, jobs, grants, family life and cryptocurrency use.
+
+Every published scenario must include:
+- At least **three meaningful decision points**. These should be genuine moments where the learner chooses what to do next, not three versions of the same question.
+- Branches that visibly change the situation's risk level. Choices should lead to safer, cautionary or higher-risk consequences, with an opportunity to recover where realistic.
+- Everyday wording and realistic choices that a non-technical learner might actually consider.
+- Clear feedback explaining why a choice is safer or riskier, what could happen next, and what practical action to take.
+- A useful ending that reinforces what the learner should do in a real situation.
+- Fictional evidence and prompts only. Never ask learners to enter real passwords, OTPs, recovery phrases, private keys, full payment-card or bank details, identity numbers, or intimate material.
+
+Use a consistent learner flow where relevant: familiar situation → simulated message/evidence → investigation or safety checklist → at least three branching decision points → risk-aware outcome → simple practical lesson. Evidence exercises should support the story, not turn the experience into a professional forensic examination.
+
+This is the minimum standard for all new scenarios. Existing scenarios should be reviewed against it as part of ongoing quality improvement; do not discard or rewrite the library wholesale.
