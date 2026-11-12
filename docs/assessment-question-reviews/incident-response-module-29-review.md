@@ -170,9 +170,9 @@ D. Include public links to unknown recovery agents so they can act immediately
 
 | Canonical item | Merged source ID | Reason |
 |---|---|---|
-| Module 30 account-compromise item to be confirmed after its review | CT-A08-M29-L01-Q03 | Unauthorised recovery-number change is a specific account takeover indicator and response. |
-| Module 30 compromised-account item to be confirmed after its review | CT-A08-M29-L02-Q04 | Secure the compromised account and warn contacts through another trusted channel. |
-| Module 31 active financial-incident item to be confirmed after its review | CT-A08-M29-L03-Q01 | Active unauthorised financial transfer belongs in the dedicated financial response module. |
+| CT-A08-M30-L01-Q04 | CT-A08-M29-L01-Q03 | Unauthorised recovery-number change belongs with the consolidated sessions, recovery-details and connected-applications persistence review. |
+| CT-A08-M30-L01-Q04 | CT-A08-M29-L02-Q04 | Account containment and persistent-access review are already represented by the Module 30 compromise canonical. |
+| CT-A08-M31-L01-Q02 | CT-A08-M29-L03-Q01 | Active unauthorised debit/transfer requires prompt official financial-institution reporting. |
 | Module 07 supplier-payment-change canonical | CT-A08-M29-L03-Q02 | Changed supplier bank details and independent verification already have a dedicated assessment item. |
 | Module 21 device evidence-preservation canonical | CT-A08-M29-L04-Q03 | Wiping an affected device may destroy evidence; covered in the lost/compromised-device response. |
 | Module 24 compromised-phrase canonical — CT-A07-M24-L03-Q04 | CT-A08-M29-L05-Q03 | Exposed wallet recovery phrase and wallet compromise response. |
