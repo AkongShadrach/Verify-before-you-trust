@@ -11,6 +11,7 @@
  */
 
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -91,6 +92,27 @@ function nonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+// Build provenance from the actual loaded Academy TypeScript modules.
+function gitBlobSha(filePath) {
+  const bytes = fs.readFileSync(filePath);
+  return crypto.createHash("sha1").update(`blob ${bytes.length}\\0`).update(bytes).digest("hex");
+}
+const sourceByContent = new Map();
+for (const cachedModule of Object.values(require.cache)) {
+  if (!cachedModule?.filename?.startsWith(path.join(root, "lib/academy"))) continue;
+  const exported = cachedModule.exports;
+  if (!exported || typeof exported !== "object") continue;
+  for (const value of Object.values(exported)) {
+    if (value && typeof value === "object" && typeof value.lessonId === "string") {
+      sourceByContent.set(value, {
+        sourceFile: path.relative(root, cachedModule.filename).split(path.sep).join("/"),
+        sourceBlobSha: gitBlobSha(cachedModule.filename),
+        sourceRegistryMembership: true,
+      });
+    }
+  }
+}
+const sourceManifest = [];
 const seenQuestionIds = new Map();
 const questionInventory = [];
 const lessonRows = [];
@@ -109,6 +131,7 @@ for (const moduleRecord of modules) {
     moduleLessonCount += 1;
     const content = getLessonContent(lesson.id);
     const issues = [];
+    const provenance = content ? sourceByContent.get(content) ?? null : null;
 
     if (!content) {
       issues.push("missing-content");
@@ -129,6 +152,8 @@ for (const moduleRecord of modules) {
     }
 
     moduleResolvedCount += 1;
+    if (content.lessonId !== lesson.id) issues.push(`resolved-lesson-id-mismatch-${content.lessonId ?? "missing"}`);
+    if (!provenance) issues.push("source-provenance-not-found-in-loaded-academy-modules");
     const questions = Array.isArray(content.knowledgeCheck) ? content.knowledgeCheck : [];
     if (!Array.isArray(content.knowledgeCheck)) issues.push("knowledge-check-not-array");
     if (questions.length !== 4) issues.push(`expected-4-questions-found-${questions.length}`);
@@ -181,6 +206,19 @@ for (const moduleRecord of modules) {
 
       if (questionIssues.length) {
         issues.push(...questionIssues.map((item) => `question-${index + 1}:${item}`));
+      }
+
+      sourceManifest.push({
+        sourceQuestionId: question.id ?? null,
+        expectedLessonId: lesson.id,
+        resolvedContentLessonId: content.lessonId ?? null,
+        sourceFile: provenance?.sourceFile ?? null,
+        sourceBlobSha: provenance?.sourceBlobSha ?? null,
+        sourceRegistryMembership: Boolean(provenance),
+        questionIdMatchesExpectedLesson: nonEmptyString(question.id) && question.id.startsWith(`${lesson.id}-Q`),
+      });
+      if (!nonEmptyString(question.id) || !question.id.startsWith(`${lesson.id}-Q`)) {
+        issues.push(`question-${index + 1}:question-id-does-not-match-expected-lesson`);
       }
 
       questionInventory.push({
@@ -295,6 +333,10 @@ fs.writeFileSync(path.join(outputDir, "academy-question-inventory.json"), JSON.s
   summary,
   questions: questionInventory,
 }, null, 2) + "\n");
+fs.writeFileSync(path.join(outputDir, "academy-question-source-manifest.json"), JSON.stringify({
+  summary,
+  sourceManifest,
+}, null, 2) + "\\n");
 fs.writeFileSync(path.join(outputDir, "academy-domain-coverage-report.json"), JSON.stringify({
   summary,
   domains: domainCoverage,
@@ -311,7 +353,15 @@ fs.writeFileSync(path.join(outputDir, "academy-duplicate-incomplete-question-rep
   lessonsWithQuestionSetIssues: lessonRows.filter((item) => item.issues.some((issue) => issue.startsWith("expected-4-questions-found-"))),
 }, null, 2) + "\n");
 
+const provenanceMismatchCount = lessonRows.filter((row) => row.contentFound && row.issues.some((issue) => issue.startsWith("resolved-lesson-id-mismatch-") || issue === "source-provenance-not-found-in-loaded-academy-modules")).length;
+const questionIdLessonMismatchCount = sourceManifest.filter((row) => !row.questionIdMatchesExpectedLesson).length;
+const sourceCompletenessPassed = missingLessonCount === 0 && lessonsWithQuestionSetIssues === 0 && provenanceMismatchCount === 0 && questionIdLessonMismatchCount === 0;
 console.log(JSON.stringify({
   ...summary,
+  sourceManifestRowCount: sourceManifest.length,
+  provenanceMismatchCount,
+  questionIdLessonMismatchCount,
+  sourceCompletenessPassed,
   outputDirectory: "artifacts/academy-question-audit/",
 }, null, 2));
+if (!sourceCompletenessPassed) process.exitCode = 1;
