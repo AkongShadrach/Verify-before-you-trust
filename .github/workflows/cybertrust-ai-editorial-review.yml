@@ -1,0 +1,82 @@
+name: CyberTrust AI Editorial Review
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_ai_review:
+        description: "Confirm that you want to send all 960 candidate questions to the configured AI provider. This may incur API charges."
+        required: true
+        type: boolean
+        default: false
+      batch_size:
+        description: "Questions per AI request (smaller batches are easier to retry)."
+        required: true
+        type: choice
+        options:
+          - "10"
+          - "20"
+        default: "20"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybertrust-ai-editorial-review
+  cancel-in-progress: false
+
+jobs:
+  ai-editorial-review:
+    if: ${{ inputs.confirm_ai_review == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out assessment development branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pi-network-integration
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify AI credentials are configured
+        env:
+          CYBERTRUST_AI_API_KEY: ${{ secrets.CYBERTRUST_AI_API_KEY }}
+          CYBERTRUST_AI_MODEL: ${{ secrets.CYBERTRUST_AI_MODEL }}
+        run: |
+          if [ -z "$CYBERTRUST_AI_API_KEY" ]; then
+            echo "::error::Repository secret CYBERTRUST_AI_API_KEY is not configured."
+            exit 1
+          fi
+          if [ -z "$CYBERTRUST_AI_MODEL" ]; then
+            echo "::error::Repository secret CYBERTRUST_AI_MODEL is not configured."
+            exit 1
+          fi
+
+      - name: Rebuild authoritative Academy question inventory
+        run: node scripts/audit-academy-question-bank.mjs
+
+      - name: Prepare and validate review context
+        run: node scripts/run-cybertrust-ai-question-review.mjs
+
+      - name: Run AI editorial review
+        env:
+          CYBERTRUST_AI_API_KEY: ${{ secrets.CYBERTRUST_AI_API_KEY }}
+          CYBERTRUST_AI_MODEL: ${{ secrets.CYBERTRUST_AI_MODEL }}
+          CYBERTRUST_AI_BASE_URL: ${{ secrets.CYBERTRUST_AI_BASE_URL }}
+          CYBERTRUST_AI_BATCH_SIZE: ${{ inputs.batch_size }}
+        run: node scripts/run-cybertrust-ai-question-review.mjs --review
+
+      - name: Upload AI review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybertrust-ai-editorial-review
+          path: artifacts/cybertrust-ai-question-review/
+          if-no-files-found: warn
+          retention-days: 30
