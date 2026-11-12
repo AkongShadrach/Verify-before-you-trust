@@ -4961,4 +4961,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-unrequested-password-reset-codes-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "password-reset-codes-not-requested",
+    title: "You Receive Password Reset Codes You Did Not Request",
+    summary: "Your phone receives several password-reset messages for an account, even though you did not try to change its password.",
+    scenarioBrief: "You use the same email address for your shopping account, social media and other everyday services. One evening in Port Harcourt, your phone starts receiving password-reset codes for an account you have not opened. A few minutes later, someone calls and claims they are trying to stop a hacker. They say you must read the code to them so they can cancel the request. You are unsure what is happening.",
+    learnerContext: "Everyday account safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise unexpected password-reset messages as a warning that someone may be testing access to an account.",
+      "Keep reset codes private and verify account activity through the genuine service.",
+      "Secure the account, check recovery details and respond safely if a code was shared."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-reset-code-001",
+        promptTitle: "Examine the unexpected reset messages",
+        instructions: "Review these fictional messages. The codes are invented examples and cannot be used to access any account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional password-reset notifications",
+            filename: "SIMULATED_reset_notifications.txt",
+            content: "[SIMULATED MESSAGES — FICTIONAL CODES]\n7:14 PM — Your account password reset was requested. If this was not you, do not share this code.\n7:16 PM — Another password reset request was received.\n7:18 PM — A further reset code was sent.\n\nTraining clue: repeated requests you did not make may mean someone is trying to access or reset the account. The codes are not proof that the person has succeeded.",
+            simulated: true
+          },
+          {
+            label: "Fictional caller message",
+            filename: "SIMULATED_caller_message.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nCaller: I am from account security. We noticed someone trying to enter your account. Read the code you just received so I can cancel the request.\n\nTraining clue: the caller is asking you to disclose a private reset code. Do not rely on the caller's claim of identity.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "reset-code-q1",
+            question: "What should you do when someone calls and asks you to read out a password-reset code?",
+            options: [
+              { id: "a", text: "Read it out so the caller can cancel the request" },
+              { id: "b", text: "Keep it private, end the call and check the account through the genuine service" },
+              { id: "c", text: "Send the code in a private message instead" }
+            ],
+            correctOptionId: "b",
+            explanation: "A reset code can allow someone to continue changing a password. Keep it private and use the service's genuine app or website to check what happened."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "reset-code-1",
+        stageKey: "unexpected-codes-arrive",
+        type: "decision",
+        title: "Reset codes arrive without warning",
+        prompt: "You receive password-reset codes you did not request. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "reset-code-1a",
+            optionKey: "keep-codes-private",
+            optionText: "Do not share or enter the codes anywhere unexpected. Open the genuine service yourself and check the account's security activity.",
+            feedback: "Correct. An unexpected code does not mean someone has gained access, but it is a reason to check safely. Keep every code private.",
+            consequence: "You avoid handing over a reset code and begin checking through a trusted route.",
+            nextStageId: "reset-code-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-1b",
+            optionKey: "read-code-to-caller",
+            optionText: "Read the latest code to the caller who says they are from account security.",
+            feedback: "Never disclose a password-reset or sign-in code to a caller. The person may use it to continue a password change.",
+            consequence: "The caller may be able to proceed with an account reset.",
+            nextStageId: "reset-code-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-2a",
+        stageKey: "genuine-account-check",
+        type: "decision",
+        title: "You check the genuine account",
+        prompt: "You open the service using its app already installed on your phone. You see reset requests you do not recognise, but no sign that the password has changed. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "reset-code-2a1",
+            optionKey: "secure-account-now",
+            optionText: "Change the password from the genuine service to a new, unique one, then review recent sign-ins and recovery details.",
+            feedback: "Good. A new unique password and a review of account activity help protect the account if someone knows or has guessed the old password.",
+            consequence: "You strengthen the account and check whether any settings were changed.",
+            nextStageId: "reset-code-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-2a2",
+            optionKey: "ignore-repeated-alerts",
+            optionText: "Ignore the alerts because the password still works.",
+            feedback: "The password still working does not explain repeated reset attempts. Check the account and protect it rather than dismissing the warning.",
+            consequence: "Someone may continue trying to reset or access the account.",
+            nextStageId: "reset-code-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-2b",
+        stageKey: "code-shared-with-caller",
+        type: "decision",
+        title: "You have already shared a code",
+        prompt: "After you read out the code, the caller says the reset is complete and asks you to confirm your current password too. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "reset-code-2b1",
+            optionKey: "stop-and-secure",
+            optionText: "End the call. Do not share your password or another code. Open the genuine service directly and secure or recover the account immediately.",
+            feedback: "Correct. Stop giving the caller information and use the real service to check whether the password or recovery settings have changed.",
+            consequence: "You prevent further disclosure and begin responding to a possible account compromise.",
+            nextStageId: "reset-code-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-2b2",
+            optionKey: "give-password",
+            optionText: "Give the caller your current password because they already have the reset code.",
+            feedback: "Do not give your password to anyone. A caller who has a code may still be trying to take over the account.",
+            consequence: "The caller may gain enough information to access the account.",
+            nextStageId: "reset-code-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-3a",
+        stageKey: "account-strengthening",
+        type: "decision",
+        title: "The password has been changed safely",
+        prompt: "You have set a new password. What extra protection should you add?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "reset-code-3a1",
+            optionKey: "enable-extra-verification",
+            optionText: "Turn on two-step verification or the service's strongest available sign-in protection, and make sure the recovery email and phone number are yours.",
+            feedback: "Correct. Extra sign-in protection and accurate recovery details make it harder for someone else to take control.",
+            consequence: "The account has stronger protection and recovery options you control.",
+            nextStageId: "reset-code-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-3a2",
+            optionKey: "reuse-password",
+            optionText: "Use the same password you use on other websites so it is easier to remember.",
+            feedback: "Reusing passwords means a password exposed on one service may put other accounts at risk. Use a unique password.",
+            consequence: "A password exposed elsewhere could still be used against this account.",
+            nextStageId: "reset-code-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-3b",
+        stageKey: "alerts-ignored",
+        type: "decision",
+        title: "Another reset alert arrives",
+        prompt: "You ignored the first alerts, but another reset message arrives. What is the better response?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "reset-code-3b1",
+            optionKey: "check-and-protect",
+            optionText: "Stop ignoring the alerts. Open the genuine service, change to a unique password and check recent account activity.",
+            feedback: "Correct. Repeated unexpected requests deserve attention even if you can still sign in.",
+            consequence: "You take steps to prevent further attempts from becoming a successful takeover.",
+            nextStageId: "reset-code-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-3b2",
+            optionKey: "click-message-link",
+            optionText: "Tap the link in the latest text message and enter your password to make the alerts stop.",
+            feedback: "A link in an unexpected message may lead to a fake sign-in page. Go to the service independently instead.",
+            consequence: "You may expose your password to a fake page.",
+            nextStageId: "reset-code-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-3c",
+        stageKey: "code-disclosed-response",
+        type: "decision",
+        title: "You shared a code but stopped the call",
+        prompt: "You open the genuine service and discover that your password still works. What should you do next?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "reset-code-3c1",
+            optionKey: "change-and-review",
+            optionText: "Change the password to a unique one, sign out sessions you do not recognise and review recovery details. If locked out, use official recovery.",
+            feedback: "Good. Treat a disclosed reset code seriously, even if you can still sign in.",
+            consequence: "You reduce the chance that the disclosed code or any resulting session can be used again.",
+            nextStageId: "reset-code-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-3c2",
+            optionKey: "assume-no-harm",
+            optionText: "Do nothing because the caller has not changed your password yet.",
+            feedback: "A code may have been used to begin a reset or access process. Check activity and strengthen the account now.",
+            consequence: "Unwanted access or recovery changes may go unnoticed.",
+            nextStageId: "reset-code-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-3d",
+        stageKey: "password-disclosure-response",
+        type: "decision",
+        title: "The caller has your password",
+        prompt: "You have given the caller your password. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "reset-code-3d1",
+            optionKey: "change-from-trusted-device",
+            optionText: "From a trusted device, open the genuine service, change the exposed password, sign out other sessions and secure any other account where you reused it.",
+            feedback: "Correct. Act quickly and change the password anywhere else you used it. Do not return to links supplied by the caller.",
+            consequence: "You limit the use of the exposed password across your accounts.",
+            nextStageId: "reset-code-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "reset-code-3d2",
+            optionKey: "wait-for-caller",
+            optionText: "Wait for the caller to confirm that everything is safe.",
+            feedback: "Do not rely on the person who requested your password. Secure the account yourself through the genuine service.",
+            consequence: "The caller has more time to use the password or change account settings.",
+            nextStageId: "reset-code-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "reset-code-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You protect the account before access is lost",
+        prompt: "You kept reset codes private, checked the account through the genuine service, changed to a unique password, reviewed recovery details and enabled stronger sign-in protection. Unexpected reset messages do not automatically mean a takeover succeeded, but they should never be ignored.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "reset-code-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have started reducing the risk",
+        prompt: "You have taken useful steps, but complete the security review. Use a unique password, check recent sign-ins and recovery details, sign out sessions you do not recognise and turn on stronger sign-in protection. Keep every future reset code private.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "reset-code-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your account may be exposed",
+        prompt: "Do not share more codes or passwords and do not use links supplied by the caller. From a trusted device, use the genuine service to change the exposed password, end unfamiliar sessions and check recovery details. Change the password anywhere else you reused it. If you cannot sign in, follow the provider's official recovery process.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
