@@ -147,7 +147,7 @@ function toCandidate(q) {
   };
 }
 function parseMarkdownCells(line) {
-  return line.trim().replace(/^\\|/, "").replace(/\\|$/, "").split("|").map(cell => cell.trim());
+  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
 }
 function loadExistingEditorialContext() {
   const decisions = new Map();
@@ -155,21 +155,21 @@ function loadExistingEditorialContext() {
   if (fs.existsSync(reviewIndexPath) && fs.existsSync(reviewDocsDir)) {
     const index = fs.readFileSync(reviewIndexPath, "utf8");
     const moduleFiles = new Map();
-    for (const line of index.split(/\\r?\\n/)) {
+    for (const line of index.split(/\r?\n/)) {
       const cells = parseMarkdownCells(line);
-      if (cells.length < 4 || !/^\\d{2}$/.test(cells[0])) continue;
-      const link = cells[3].match(/\\[Review\\]\\(([^)]+)\\)/);
+      if (cells.length < 4 || !/^\d{2}$/.test(cells[0])) continue;
+      const link = cells[3].match(/\[Review\]\(([^)]+)\)/);
       if (link) moduleFiles.set(Number(cells[0]), link[1]);
     }
     for (const [moduleNumber, filename] of moduleFiles) {
       const fullPath = path.join(reviewDocsDir, filename);
       if (!fs.existsSync(fullPath)) continue;
       const content = fs.readFileSync(fullPath, "utf8");
-      const lines = content.split(/\\r?\\n/);
+      const lines = content.split(/\r?\n/);
       for (const line of lines) {
         if (!line.trim().startsWith("|")) continue;
         const cells = parseMarkdownCells(line);
-        if (cells.length < 3 || !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0])) continue;
+        if (cells.length < 3 || !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0])) continue;
         if (/^source id$/i.test(cells[0]) || /^-+$/.test(cells[0])) continue;
         decisions.set(cells[0], {
           module_number: moduleNumber,
@@ -178,7 +178,7 @@ function loadExistingEditorialContext() {
           existing_finding: cells.slice(2).join(" | ")
         });
       }
-      const rewriteRegex = /\\*\\*Proposed rewrite [—-] (CT-A\\d+-M\\d+-L\\d+-Q\\d+)\\*\\*[\\s\\S]*?(?=\\n\\*\\*Proposed rewrite|\\n### |\\n## |$)/g;
+      const rewriteRegex = /\*\*Proposed rewrite [—-] (CT-A\d+-M\d+-L\d+-Q\d+)\*\*[\s\S]*?(?=\n\*\*Proposed rewrite|\n### |\n## |$)/g;
       for (const match of content.matchAll(rewriteRegex)) {
         const id = match[1];
         const block = match[0].slice(0, 5000);
@@ -190,11 +190,11 @@ function loadExistingEditorialContext() {
   }
   if (fs.existsSync(crosswalkPath)) {
     const crosswalk = fs.readFileSync(crosswalkPath, "utf8");
-    for (const line of crosswalk.split(/\\r?\\n/)) {
+    for (const line of crosswalk.split(/\r?\n/)) {
       if (!line.trim().startsWith("|")) continue;
       const cells = parseMarkdownCells(line);
-      if (cells.length < 3 || !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0]) ||
-          !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[1])) continue;
+      if (cells.length < 3 || !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0]) ||
+          !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[1])) continue;
       canonical.set(cells[0], { canonical_source_question_id: cells[1], mapping_basis: cells.slice(2).join(" | ") });
     }
   }
