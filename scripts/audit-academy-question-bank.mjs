@@ -105,7 +105,7 @@ for (const cachedModule of Object.values(require.cache)) {
   for (const registry of Object.values(exported)) {
     if (!registry || typeof registry !== "object" || Array.isArray(registry)) continue;
     for (const [lessonId, lessonContent] of Object.entries(registry)) {
-      if (!/^CT-A\\d+-M\\d+-L\\d+$/.test(lessonId) || !lessonContent || typeof lessonContent !== "object") continue;
+      if (!/^CT-A\d+-M\d+-L\d+$/.test(lessonId) || !lessonContent || typeof lessonContent !== "object") continue;
       sourceByContent.set(lessonContent, {
         sourceFile: path.relative(root, cachedModule.filename).split(path.sep).join("/"),
         sourceBlobSha: gitBlobSha(cachedModule.filename),
