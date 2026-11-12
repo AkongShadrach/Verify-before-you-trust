@@ -11,8 +11,8 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 11 |
-| Revise | 8 |
+| Keep | 13 |
+| Revise | 6 |
 | Merge | 5 |
 | Exclude | 0 |
 | Specialist review required | 0 |
@@ -198,7 +198,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 - Preserve all 24 Academy source questions unchanged.
 - Create independent formal-bank copies with permanent assessment IDs and stable option IDs.
-- Apply eight rewrites: L01-Q03, L02-Q02, L02-Q03, L03-Q03, L04-Q04, L05-Q03 and the additional scenario-focused revisions recorded above. **Editorial implementation count: seven rewritten items** (the list comprises seven IDs).
+- Apply six rewrites: L01-Q03, L02-Q02, L02-Q03, L03-Q03, L04-Q04 and L05-Q03.
 - Consolidate the five source questions listed in the provenance map; retain every source ID as provenance.
 - Primary domain: **Business and Organisational Security**. Optional secondary tags: Governance, Risk Management, Information Classification, CIA Triad, Business Continuity, Access Governance and Payment Controls.
 - Keep one primary domain per question for scoring; secondary tags must not double-count the item.
@@ -208,7 +208,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 ## 7. Final recommendation
 
-**Disposition: 11 keep, 8 revise, 5 merge, 0 exclude and 0 specialist escalation (24 total).**
+**Disposition: 13 keep, 6 revise, 5 merge, 0 exclude and 0 specialist escalation (24 total).**
 
 Module 33 should establish the business-security foundations: the scope of protection, critical information and dependencies, proportionate risk assessment, CIA impacts, role-based accountability and policy governance. Detailed supplier-payment controls, access revocation and incident-reporting procedures should remain in their specialist modules. Later business modules should build on these foundations with operational controls rather than repeating the same introductory definitions.
 
