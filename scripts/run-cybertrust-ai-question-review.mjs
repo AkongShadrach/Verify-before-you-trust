@@ -239,7 +239,7 @@ function validateReview(review, candidate) {
   }
   return errors;
 }
-async function requestBatch(batchId, candidates, crosswalkExcerpt) {
+async function requestBatch(batchId, candidates, editorialContextSummary) {
   const response = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -252,7 +252,7 @@ async function requestBatch(batchId, candidates, crosswalkExcerpt) {
         { role: "user", content: JSON.stringify({
           batch_id: batchId,
           allowed_primary_domains: DOMAINS,
-          existing_canonical_crosswalk_context: crosswalkExcerpt,
+          existing_editorial_context_summary: editorialContextSummary,
           candidates
         }) }
       ]
