@@ -29,7 +29,6 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A01-M02-L04-Q04 | CT-A02-M04-L01-Q01 | Authentication versus authorisation |
 | CT-A01-M02-L05-Q03 | CT-A07-M28-L02-Q03 | Crypto claim page asks for recovery phrase |
 | CT-A01-M02-L06-Q03 | CT-A05-M15-L03-Q04 | OTP already disclosed to fake bank support |
-| CT-A01-M02-L06-Q04 | CT-A01-M01-L06-Q02 | General pressure to skip a normal security check |
 | CT-A06-M18-L03-Q01 | CT-A06-M18-L03-Q04 | Duplicate official update-channel instruction |
 | CT-A06-M18-L03-Q03 | CT-A06-M19-L01-Q04 | Unsolicited APK security patch and protection bypass |
 | CT-A06-M18-L04-Q02 | CT-A06-M19-L03-Q04 | Excessive permissions and high-risk accessibility access |
