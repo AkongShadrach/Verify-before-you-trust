@@ -245,7 +245,7 @@ No current question requires specialist escalation. Any question making a specif
 
 ## 6. Final recommendation
 
-**Recommended disposition: 13 keep, 11 revise, 0 merge, 0 exclude, 0 specialist escalation.**
+**Recommended disposition: 14 keep, 10 revise, 0 merge, 0 exclude, 0 specialist escalation.**
 
 Module 21 has complete source coverage and provides useful, practical lost-device and shared-device guidance. The proposed revisions strengthen real-world response, clarify the limitations of remote services and IMEI lookup, and reduce overlap with account-session and SIM-security modules.
 
