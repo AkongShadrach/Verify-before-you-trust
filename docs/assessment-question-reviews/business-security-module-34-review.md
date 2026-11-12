@@ -12,8 +12,8 @@
 | Disposition | Count |
 |---|---:|
 | Keep | 10 |
-| Revise | 3 |
-| Merge | 11 |
+| Revise | 4 |
+| Merge | 10 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -74,8 +74,8 @@ D. A shared guest account restricted to a public information page
 |---|---|---|
 | CT-A09-M34-L03-Q01 | Merge into CT-A02-M04-L01-Q02 | Password plus security key as two different factor categories is already the canonical factor-type question in Module 04. |
 | CT-A09-M34-L03-Q02 | Merge into CT-A02-M04-L01-Q03 | Denying an unexpected authentication prompt and investigating through an official channel is already covered by Module 04's canonical item. |
-| CT-A09-M34-L03-Q03 | Merge into Module 04 phishing-resistant authentication canonical | FIDO2 security keys and passkeys are already tested in Module 04. Retain one canonical question there rather than repeat the same method-selection fact in this business module. |
-| CT-A09-M34-L03-Q04 | Merge into Module 05 recovery-method canonical | The principle that recovery routes can bypass ordinary authentication is covered in the secure-account-recovery module. Keep the business-specific recovery governance in Module 34's other items, not a repeated generic explanation. |
+| CT-A09-M34-L03-Q03 | Merge into CT-A02-M04-L01-Q04 | FIDO2 security keys and passkeys are already tested by Module 04's phishing-resistant authentication canonical. |
+| CT-A09-M34-L03-Q04 | Revise | Retain the business-specific competency that weak recovery routes can bypass strong sign-in controls. Rewrite to test governance of who owns, approves and reviews the recovery route, rather than repeat a generic recovery definition. |
 
 **Canonical reference for CT-A09-M34-L03-Q03:** Module 04's phishing-resistant authentication item(s), including `CT-A02-M04-L01-Q04`; retain only the strongest reviewed version in the formal bank.
 
@@ -83,10 +83,10 @@ D. A shared guest account restricted to a public information page
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M34-L04-Q01 | Merge into Module 05 recovery-contact canonical | An obsolete recovery phone number may route recovery codes to someone no longer authorised. This is already covered by Module 05's recovery-contact/change material. |
+| CT-A09-M34-L04-Q01 | Merge into CT-A02-M05-L01-Q02 | An obsolete recovery phone number may route codes to someone no longer authorised; Module 05's old-number change item is the exact canonical. |
 | CT-A09-M34-L04-Q02 | Merge into CT-A02-M05-L01-Q04 | Secure storage of backup codes is the canonical recovery-code storage competency in Module 05. |
 | CT-A09-M34-L04-Q03 | Merge into CT-A05-M15-L03-Q04 | Refusing to disclose a password, OTP or recovery secret to a purported support agent is covered by Module 15's canonical fake-bank-support item. |
-| CT-A09-M34-L04-Q04 | Merge into Module 05 recovery-contact canonical | Reviewing recovery contacts after staff or provider changes repeats the dedicated recovery-method governance content. |
+| CT-A09-M34-L04-Q04 | Merge into CT-A02-M05-L06-Q03 | Reviewing recovery contacts after staff changes maps to the business recovery-owner departure scenario. |
 
 ### Lesson 5 — Risks of Shared Business Accounts
 
@@ -94,7 +94,7 @@ D. A shared guest account restricted to a public information page
 |---|---|---|
 | CT-A09-M34-L05-Q01 | Keep | Strong business-specific explanation of weak accountability when several people use one identity. |
 | CT-A09-M34-L05-Q02 | Revise | Delegated social-media roles are a useful alternative to a shared login, but the current item is too obvious. Test how to preserve accountability and limit permissions when several people manage an organisational page. |
-| CT-A09-M34-L05-Q03 | Merge into Module 06 session/access canonical | Removing delegated access and reviewing retained sessions after a volunteer leaves overlaps the established session and connected-application lifecycle controls. Preserve the source ID as provenance. |
+| CT-A09-M34-L05-Q03 | Merge into CT-A09-M36-L05-Q04 | Volunteer departure and removal of delegated access belong with the employee/volunteer offboarding completion canonical. |
 | CT-A09-M34-L05-Q04 | Keep | Important exception-handling question. It recognises that legacy shared accounts may exist while requiring ownership, controlled storage, MFA where supported and regular review. |
 
 **Proposed rewrite — CT-A09-M34-L05-Q02**
