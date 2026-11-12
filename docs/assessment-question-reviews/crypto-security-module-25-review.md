@@ -11,8 +11,8 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 13 |
-| Revise | 6 |
+| Keep | 14 |
+| Revise | 5 |
 | Merge | 5 |
 | Exclude | 0 |
 | Specialist review required | 0 |
@@ -27,7 +27,7 @@ Five source questions are consolidated into existing canonical items because the
 - A compromised recovery phrase response is consolidated into Module 24's canonical response.
 - A recovery-agent upfront-fee and phrase request is consolidated into the existing recovery-scam item in Module 17.
 
-Six questions are recommended for revision to improve address validation, beneficiary confirmation, token identity, base-unit arithmetic, explorer confirmation and avoiding duplicate transfers.
+Five questions are recommended for revision to improve address validation, beneficiary confirmation, token identity, base-unit arithmetic, explorer confirmation and avoiding duplicate transfers.
 
 These decisions apply only to independent formal-assessment copies. The Academy source remains unchanged.
 
@@ -200,7 +200,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 - Preserve all 24 Academy source records unchanged.
 - Create independent formal-bank copies with permanent question IDs and stable option IDs.
-- Apply the six proposed rewrites to L02-Q01, L02-Q03, L03-Q01, L04-Q03, L06-Q01 and any question-level implementation copy approved for those IDs.
+- Apply the five proposed rewrites to L02-Q01, L02-Q03, L03-Q01, L04-Q03 and L06-Q01.
 - Consolidate L01-Q03 into the Module 24 signing canonical; L04-Q02 into L05-Q03; L04-Q04 into L05-Q02; L06-Q03 into Module 24's compromised-phrase canonical; and L06-Q04 into Module 17's recovery-scam canonical.
 - Keep all merged source IDs in provenance and do not publish duplicate questions.
 - Use **Crypto and Digital Asset Security** as the primary domain; optional secondary tags may include Transaction Security, Scam Detection and Incident Response.
@@ -211,7 +211,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 ## 7. Final recommendation
 
-**Recommended disposition: 13 keep, 6 revise, 5 merge, 0 exclude and 0 specialist escalation.**
+**Recommended disposition: 14 keep, 5 revise, 5 merge, 0 exclude and 0 specialist escalation.**
 
 Module 25 provides a useful foundation for verifying crypto payments. Its strongest distinctions are full-address validation, token identity, amount/base-unit checks, network and memo/tag requirements, transaction hashes, confirmation/finality and avoiding duplicate transfers. Consolidation removes repeated signing, confirmation, recovery-phrase and recovery-scam questions while preserving source traceability.
 
