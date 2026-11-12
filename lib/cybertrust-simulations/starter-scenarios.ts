@@ -6481,4 +6481,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-google-unknown-device-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "unknown-device-in-google-account",
+    title: "You Discover an Unknown Device in Your Google Account",
+    summary: "Your Google Account shows a phone, tablet or computer you do not recognise as having signed in.",
+    scenarioBrief: "You use your Google Account for Gmail, photos, contacts and to recover other accounts. While checking your account settings on your Android phone, you open the security section and see a device you do not recognise. It appears to have accessed your account recently. You are not sure whether it is an old device name, a device you once borrowed, or someone else using your account.",
+    learnerContext: "Google Account safety • Everyday life in Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise why an unfamiliar device in account security activity needs checking.",
+      "Review device details and sign out access you cannot identify using Google's genuine account settings.",
+      "Secure the account and check recovery methods and other services that depend on it."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-google-device-001",
+        promptTitle: "Review the fictional device activity",
+        instructions: "This is simulated training evidence, not a real Google Account record. Compare the device details with the devices you actually use or previously owned.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Google Account device list",
+            filename: "SIMULATED_google_device_list.txt",
+            content: "[SIMULATED ACCOUNT VIEW — FICTIONAL]\nDevice: Android phone — model not recognised\nLast activity: Today, 9:27 AM\nLocation shown: A place the account owner does not recognise\nOwner's known devices: Personal Android phone and home laptop\n\nTraining clue: device names and locations can sometimes be imprecise. Check the activity details and whether you recognise the device before deciding what to do.",
+            simulated: true
+          },
+          {
+            label: "Fictional account-owner activity notes",
+            filename: "SIMULATED_google_owner_notes.txt",
+            content: "[SIMULATED NOTES — NO REAL ACCOUNT]\nOwner was using their own phone at the reported time.\nThe unfamiliar device is not an old phone or a shared family computer.\nNo one else has permission to use this account.\n\nTraining clue: the owner has checked the context and still cannot identify this device.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "google-device-q1",
+            question: "You check the details and still cannot identify a device in your Google Account. What is the safest response?",
+            options: [
+              { id: "a", text: "Ignore it because device names and locations are always wrong" },
+              { id: "b", text: "Use Google's genuine account security settings to sign out the unfamiliar device, then secure the account" },
+              { id: "c", text: "Give your password to someone online so they can inspect the device" }
+            ],
+            correctOptionId: "b",
+            explanation: "Device and location details can be approximate, so check the context first. If you still do not recognise the device, sign it out through the genuine account settings and strengthen your account security."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "google-device-1",
+        stageKey: "unfamiliar-device-found",
+        type: "decision",
+        title: "A device you do not recognise appears",
+        prompt: "Your Google Account lists a device you do not recognise. What should you do before deciding it is an intruder?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "google-device-1a",
+            optionKey: "inspect-device-details",
+            optionText: "Open the genuine Google Account security settings and check the device type, recent activity and details to see whether it could be an old or shared device you used.",
+            feedback: "Correct. Device names and location estimates are not always exact. Check the details and your own recent device use first.",
+            consequence: "You make a more informed decision instead of assuming every unfamiliar label is an attack.",
+            nextStageId: "google-device-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-1b",
+            optionKey: "ignore-device-name",
+            optionText: "Ignore it immediately because Google sometimes gives devices strange names.",
+            feedback: "Device labels can be confusing, but an unfamiliar device should still be checked. Ignoring it without reviewing activity may leave unwanted access in place.",
+            consequence: "A person using your account may continue accessing your information.",
+            nextStageId: "google-device-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-2a",
+        stageKey: "device-not-recognised",
+        type: "decision",
+        title: "You still cannot identify the device",
+        prompt: "You have checked your old devices and recent activity. This device does not belong to you and nobody has permission to use your account. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "google-device-2a1",
+            optionKey: "sign-out-unknown-device",
+            optionText: "Select the unfamiliar device in Google's genuine account settings and sign it out. Then change your password to a new, unique one.",
+            feedback: "Correct. Remove access you do not recognise and change the password in case someone else knows it.",
+            consequence: "The unfamiliar device is signed out and the account password is replaced.",
+            nextStageId: "google-device-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-2a2",
+            optionKey: "message-device-owner",
+            optionText: "Try to contact the person using the device and ask them to sign out voluntarily.",
+            feedback: "You do not need to contact an unknown user. Use the account's own security controls to remove access.",
+            consequence: "The device may remain connected while you try to identify its user.",
+            nextStageId: "google-device-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-2b",
+        stageKey: "device-not-investigated",
+        type: "decision",
+        title: "You have not checked the device",
+        prompt: "Later, you see an alert that your account was used to open a service you do not remember using. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "google-device-2b1",
+            optionKey: "review-and-remove",
+            optionText: "Review the device and recent security activity through your Google Account. If you still do not recognise it, sign it out and change your password.",
+            feedback: "Correct. Check the details and remove access you cannot identify.",
+            consequence: "You take action against possible unauthorised access instead of dismissing the warning.",
+            nextStageId: "google-device-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-2b2",
+            optionKey: "share-login-for-check",
+            optionText: "Give a friend your Google password so they can check the device list for you.",
+            feedback: "Do not share your password. You can inspect devices yourself in the genuine account settings, or ask a trusted person to guide you without seeing your credentials.",
+            consequence: "Your account details are exposed to another person.",
+            nextStageId: "google-device-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-3a",
+        stageKey: "unknown-device-removed",
+        type: "decision",
+        title: "The unfamiliar device is signed out",
+        prompt: "You have removed the device and changed your password. What else should you review?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "google-device-3a1",
+            optionKey: "review-recovery-and-two-step",
+            optionText: "Check recovery phone numbers and email addresses, review other security activity and turn on two-step verification.",
+            feedback: "Correct. Make sure recovery details belong to you and add another layer of protection to sign-in.",
+            consequence: "You reduce the chance that someone can regain access through changed recovery details.",
+            nextStageId: "google-device-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-3a2",
+            optionKey: "skip-recovery-review",
+            optionText: "Skip the recovery check because the unknown device has already been signed out.",
+            feedback: "An intruder may have changed recovery details before being signed out. Check that only your own recovery methods are listed.",
+            consequence: "An unfamiliar recovery method may remain and could be used to regain access.",
+            nextStageId: "google-device-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-3b",
+        stageKey: "device-left-connected",
+        type: "decision",
+        title: "The device is still connected",
+        prompt: "You cannot identify the person using the device, and you receive another security alert. What is the safest action?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "google-device-3b1",
+            optionKey: "remove-and-secure",
+            optionText: "Stop trying to contact the user. Sign out the unfamiliar device through Google Account settings, change your password and review recovery details.",
+            feedback: "Correct. Use the provider's security controls rather than negotiating with an unknown user.",
+            consequence: "You remove unwanted access and begin securing the account.",
+            nextStageId: "google-device-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-3b2",
+            optionKey: "leave-device-for-observation",
+            optionText: "Leave the device connected so you can watch whether it accesses more information.",
+            feedback: "Leaving an unknown device connected can expose more of your personal information. You can record the details you saw and sign it out.",
+            consequence: "The device may continue accessing Gmail, photos or other account information.",
+            nextStageId: "google-device-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-3c",
+        stageKey: "security-activity-reviewed",
+        type: "decision",
+        title: "You find activity you did not make",
+        prompt: "The security activity includes an action you did not perform. What should you do about other accounts connected to this Google Account?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "google-device-3c1",
+            optionKey: "check-linked-services",
+            optionText: "Check important services that use this Google Account or its email address for sign-in or password recovery, and review their activity too.",
+            feedback: "Correct. Access to one account can put other accounts at risk, especially when it is used for recovery.",
+            consequence: "You can identify and secure other accounts that may have been affected.",
+            nextStageId: "google-device-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-3c2",
+            optionKey: "assume-only-google-affected",
+            optionText: "Assume only Google services could be affected and do not check anything else.",
+            feedback: "Other services may use this email address for sign-in or password resets. Check important linked accounts rather than assuming they are safe.",
+            consequence: "An account outside Google may remain exposed.",
+            nextStageId: "google-device-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-3d",
+        stageKey: "password-disclosed",
+        type: "decision",
+        title: "You have shared your password",
+        prompt: "You gave your password to your friend, but now realise this was unsafe. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "google-device-3d1",
+            optionKey: "change-shared-password",
+            optionText: "Change the password through the genuine Google Account settings, sign out unfamiliar devices and check recovery details.",
+            feedback: "Correct. Treat a password shared with another person as exposed and replace it promptly.",
+            consequence: "You limit further use of the disclosed password and remove sessions you do not recognise.",
+            nextStageId: "google-device-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "google-device-3d2",
+            optionKey: "leave-password-unchanged",
+            optionText: "Leave the password unchanged because your friend promised not to share it.",
+            feedback: "A promise does not remove the risk of a disclosed password. Change it and review account activity.",
+            consequence: "Anyone who knows the password may be able to access the account.",
+            nextStageId: "google-device-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "google-device-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You remove access and secure your Google Account",
+        prompt: "You checked the device details, signed out the one you could not identify, changed to a unique password, reviewed recovery details and enabled two-step verification. You also checked important accounts that rely on this email. Continue reviewing security activity and keep your recovery information current.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "google-device-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have started securing your account",
+        prompt: "You have begun reviewing and removing unfamiliar access. Finish by changing any exposed password, checking recovery phone numbers and email addresses, enabling two-step verification and reviewing important services that use this Google Account for sign-in or recovery.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "google-device-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your Google Account may still be exposed",
+        prompt: "Do not share your password with anyone. From a trusted device, open Google Account settings yourself, change any exposed password, sign out devices you do not recognise, review recovery details and turn on two-step verification. Check other important accounts that use this email address for recovery.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
