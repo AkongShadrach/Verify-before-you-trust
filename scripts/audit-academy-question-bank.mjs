@@ -363,7 +363,7 @@ fs.writeFileSync(path.join(outputDir, "academy-question-inventory.json"), JSON.s
 fs.writeFileSync(path.join(outputDir, "academy-question-source-manifest.json"), JSON.stringify({
   summary,
   sourceManifest,
-}, null, 2) + "\\n");
+}, null, 2) + "\n");
 fs.writeFileSync(path.join(outputDir, "academy-domain-coverage-report.json"), JSON.stringify({
   summary,
   domains: domainCoverage,
