@@ -107,11 +107,11 @@ export default function CyberTrustNavigation() {
     </aside>
     <style jsx>{`
       .ct-academy-nav-group{width:100%}
-      .ct-academy-nav-trigger{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:10px}
-      .ct-academy-nav-trigger .ct-academy-chevron{flex:0 0 auto;margin-left:0;opacity:.82;transition:transform .2s ease,color .2s ease;color:#83e2d8}
+      .ct-academy-nav-trigger{width:100%;min-height:45px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px;box-sizing:border-box}
+      .ct-academy-nav-trigger .ct-academy-chevron{flex:0 0 auto;margin-left:auto;opacity:1!important;transition:transform .2s ease,color .2s ease;color:#83e2d8!important;stroke:#83e2d8!important}
       .ct-academy-nav-trigger .ct-academy-chevron.is-open{transform:rotate(180deg)}
-      .ct-academy-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px}
-      .ct-academy-subnav-link{display:flex;align-items:center;gap:9px;min-height:34px;padding:7px 10px;border:1px solid #214653;border-radius:9px;background:#0e2937;color:#b5cbd2;text-decoration:none;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
+      .ct-academy-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px;box-sizing:border-box}
+      .ct-academy-subnav-link{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 10px;border:1px solid #214653;border-radius:9px;background:#0e2937;color:#b5cbd2;text-decoration:none;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
       .ct-academy-subnav-link:hover{background:#153b47;color:#e8ffff}
       .ct-academy-subnav-link.active{background:#174c54;border-color:#28636a;color:#83e2d8;box-shadow:inset 2px 0 #63d6ca}
       .ct-academy-subnav-link svg{flex:0 0 auto}
