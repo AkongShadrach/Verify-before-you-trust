@@ -1,8 +1,8 @@
 import type { AcademyLessonContentRecord } from "./lesson-content";
 
 export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRecord = {
-  "CT-A09-M31-L01": {
-    "lessonId": "CT-A09-M31-L01",
+  "CT-A08-M31-L01": {
+    "lessonId": "CT-A08-M31-L01",
     "version": "1.0",
     "estimatedMinutes": 24,
     "contentStatus": "draft",
@@ -276,7 +276,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
     ],
     "knowledgeCheck":       [
         {
-          "id": "CT-A09-M31-L01-Q01",
+          "id": "CT-A08-M31-L01-Q01",
           "prompt": "What is a financial security incident?",
           "options": [
             "Any change in account theme",
@@ -288,7 +288,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Financial incidents affect money, payment credentials or financial account access."
         },
         {
-          "id": "CT-A09-M31-L01-Q02",
+          "id": "CT-A08-M31-L01-Q02",
           "prompt": "What should you do when you see a debit you did not authorise?",
           "options": [
             "Contact the financial institution promptly through a verified channel",
@@ -300,7 +300,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Prompt reporting allows the institution to advise on protective measures."
         },
         {
-          "id": "CT-A09-M31-L01-Q03",
+          "id": "CT-A08-M31-L01-Q03",
           "prompt": "Which information is useful to preserve?",
           "options": [
             "PIN and password",
@@ -312,7 +312,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Non-secret transaction details support investigation and dispute handling."
         },
         {
-          "id": "CT-A09-M31-L01-Q04",
+          "id": "CT-A08-M31-L01-Q04",
           "prompt": "Does reporting an unauthorised transaction guarantee a refund?",
           "options": [
             "Yes, always",
@@ -325,8 +325,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         }
       ]
   },
-  "CT-A09-M31-L02": {
-    "lessonId": "CT-A09-M31-L02",
+  "CT-A08-M31-L02": {
+    "lessonId": "CT-A08-M31-L02",
     "version": "1.0",
     "estimatedMinutes": 24,
     "contentStatus": "draft",
@@ -585,7 +585,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
     ],
     "knowledgeCheck":       [
         {
-          "id": "CT-A09-M31-L02-Q01",
+          "id": "CT-A08-M31-L02-Q01",
           "prompt": "Where should you report an unauthorised bank transfer?",
           "options": [
             "A number sent by an unknown caller",
@@ -597,7 +597,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Use the bank's verified channels, not contact details supplied by an unsolicited caller."
         },
         {
-          "id": "CT-A09-M31-L02-Q02",
+          "id": "CT-A08-M31-L02-Q02",
           "prompt": "What should you do if a caller asks for an OTP to reverse a transfer?",
           "options": [
             "Refuse and contact the bank independently",
@@ -609,7 +609,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "An OTP may authorise an account action or transaction."
         },
         {
-          "id": "CT-A09-M31-L02-Q03",
+          "id": "CT-A08-M31-L02-Q03",
           "prompt": "Can a bank always reverse a completed transfer?",
           "options": [
             "Yes, in every case",
@@ -621,7 +621,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "A recall or trace may be possible in some circumstances but is not guaranteed."
         },
         {
-          "id": "CT-A09-M31-L02-Q04",
+          "id": "CT-A08-M31-L02-Q04",
           "prompt": "Why keep the bank's complaint reference?",
           "options": [
             "It replaces the transaction",
@@ -634,8 +634,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         }
       ]
   },
-  "CT-A09-M31-L03": {
-    "lessonId": "CT-A09-M31-L03",
+  "CT-A08-M31-L03": {
+    "lessonId": "CT-A08-M31-L03",
     "version": "1.0",
     "estimatedMinutes": 24,
     "contentStatus": "draft",
@@ -900,7 +900,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
     ],
     "knowledgeCheck":       [
         {
-          "id": "CT-A09-M31-L03-Q01",
+          "id": "CT-A08-M31-L03-Q01",
           "prompt": "What should you do immediately after discovering a fraudulent transfer?",
           "options": [
             "Pay the recipient another fee",
@@ -912,7 +912,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Prompt reporting gives the institution the earliest opportunity to assess available action."
         },
         {
-          "id": "CT-A09-M31-L03-Q02",
+          "id": "CT-A08-M31-L03-Q02",
           "prompt": "Which details help a bank investigate a transfer?",
           "options": [
             "Only the sender's profile photo",
@@ -924,7 +924,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Transaction identifiers and beneficiary information help trace the payment."
         },
         {
-          "id": "CT-A09-M31-L03-Q03",
+          "id": "CT-A08-M31-L03-Q03",
           "prompt": "What should you understand about a recall request?",
           "options": [
             "It may be available but success is not guaranteed",
@@ -936,7 +936,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "A recall depends on payment type, timing and receiving institution action."
         },
         {
-          "id": "CT-A09-M31-L03-Q04",
+          "id": "CT-A08-M31-L03-Q04",
           "prompt": "Why preserve the fraudulent invoice and email?",
           "options": [
             "They guarantee the sender's identity",
@@ -949,8 +949,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         }
       ]
   },
-  "CT-A09-M31-L04": {
-    "lessonId": "CT-A09-M31-L04",
+  "CT-A08-M31-L04": {
+    "lessonId": "CT-A08-M31-L04",
     "version": "1.0",
     "estimatedMinutes": 24,
     "contentStatus": "draft",
@@ -1202,7 +1202,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
     ],
     "knowledgeCheck":       [
         {
-          "id": "CT-A09-M31-L04-Q01",
+          "id": "CT-A08-M31-L04-Q01",
           "prompt": "A POS debit is higher than the amount agreed. What should the customer do?",
           "options": [
             "Ignore it because the merchant says so",
@@ -1214,7 +1214,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Verify and dispute the transaction through the issuing institution."
         },
         {
-          "id": "CT-A09-M31-L04-Q02",
+          "id": "CT-A08-M31-L04-Q02",
           "prompt": "What is useful evidence for a POS dispute?",
           "options": [
             "Only the merchant's first name",
@@ -1226,7 +1226,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Receipts and transaction references help identify the payment."
         },
         {
-          "id": "CT-A09-M31-L04-Q03",
+          "id": "CT-A08-M31-L04-Q03",
           "prompt": "What should you do if a card may be compromised?",
           "options": [
             "Continue using it without checking",
@@ -1238,7 +1238,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "The issuer can advise on protective controls and card replacement."
         },
         {
-          "id": "CT-A09-M31-L04-Q04",
+          "id": "CT-A08-M31-L04-Q04",
           "prompt": "A POS terminal says failed but the account shows a debit. What is the safest response?",
           "options": [
             "Check the transaction status with the issuer before repeating payment",
@@ -1251,8 +1251,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         }
       ]
   },
-  "CT-A09-M31-L05": {
-    "lessonId": "CT-A09-M31-L05",
+  "CT-A08-M31-L05": {
+    "lessonId": "CT-A08-M31-L05",
     "version": "1.0",
     "estimatedMinutes": 24,
     "contentStatus": "draft",
@@ -1530,7 +1530,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
     ],
     "knowledgeCheck":       [
         {
-          "id": "CT-A09-M31-L05-Q01",
+          "id": "CT-A08-M31-L05-Q01",
           "prompt": "A caller tells you to transfer your remaining balance to a safe account. What should you do?",
           "options": [
             "Transfer immediately",
@@ -1542,7 +1542,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "A safe-account transfer request from an unsolicited caller is a common fraud tactic."
         },
         {
-          "id": "CT-A09-M31-L05-Q02",
+          "id": "CT-A08-M31-L05-Q02",
           "prompt": "Which linked service should be secured after suspected banking fraud?",
           "options": [
             "Email and phone accounts used for financial recovery and authentication",
@@ -1554,7 +1554,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Email and phone channels may be used to reset or authenticate financial accounts."
         },
         {
-          "id": "CT-A09-M31-L05-Q03",
+          "id": "CT-A08-M31-L05-Q03",
           "prompt": "What should be reviewed after financial compromise?",
           "options": [
             "Only the account profile image",
@@ -1566,7 +1566,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
           "explanation": "Attackers may create payment routes that enable further loss."
         },
         {
-          "id": "CT-A09-M31-L05-Q04",
+          "id": "CT-A08-M31-L05-Q04",
           "prompt": "How should account restrictions or card blocks be requested?",
           "options": [
             "Through an unsolicited caller",
@@ -1579,8 +1579,8 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         }
       ]
   },
-  "CT-A09-M31-L06":   {
-    "lessonId": "CT-A09-M31-L06",
+  "CT-A08-M31-L06":   {
+    "lessonId": "CT-A08-M31-L06",
     "version": "1.0",
     "estimatedMinutes": 24,
     "contentStatus": "draft",
@@ -1812,7 +1812,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
     ],
     "knowledgeCheck": [
       {
-        "id": "CT-A09-M31-L06-Q01",
+        "id": "CT-A08-M31-L06-Q01",
         "prompt": "What should a financial incident timeline include?",
         "options": [
           "Only the amount lost",
@@ -1824,7 +1824,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "explanation": "A factual timeline helps institutions reconstruct the event."
       },
       {
-        "id": "CT-A09-M31-L06-Q02",
+        "id": "CT-A08-M31-L06-Q02",
         "prompt": "Why should original receipts and messages be preserved?",
         "options": [
           "They guarantee an automatic refund",
@@ -1836,7 +1836,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "explanation": "Original records help establish what was communicated and when."
       },
       {
-        "id": "CT-A09-M31-L06-Q03",
+        "id": "CT-A08-M31-L06-Q03",
         "prompt": "What should be redacted before sharing evidence?",
         "options": [
           "Authentication secrets such as PINs, OTPs and passwords",
@@ -1848,7 +1848,7 @@ export const FINANCIAL_INCIDENT_RESPONSE_LESSON_CONTENT: AcademyLessonContentRec
         "explanation": "Do not expose credentials or authentication secrets in incident evidence."
       },
       {
-        "id": "CT-A09-M31-L06-Q04",
+        "id": "CT-A08-M31-L06-Q04",
         "prompt": "What should you do if new unauthorised activity occurs while a case is open?",
         "options": [
           "Wait for the first case to close",
