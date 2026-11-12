@@ -12,9 +12,9 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 13 |
+| Keep | 14 |
 | Revise | 2 |
-| Merge | 9 |
+| Merge | 8 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -168,7 +168,7 @@ No question requires specialist escalation for this editorial review. For regula
 
 ## 7. Final recommendation
 
-**Disposition: 13 keep, 2 revise, 9 merge, 0 exclude and 0 specialist escalation (24 total).**
+**Disposition: 14 keep, 2 revise, 8 merge, 0 exclude and 0 specialist escalation (24 total).**
 
 Module 39 should own business backup resilience and recovery governance: protected backup administration, immutability limits, encryption-key availability, destructive-action monitoring, isolated restoration, measured RTO performance, business service dependency validation, offline continuity, manual POS record reconciliation, deputy capability and return-to-service authority. Generic synchronisation, RTO/RPO definitions, backup testing and ransomware recovery sequencing remain in their stronger existing modules.
 
