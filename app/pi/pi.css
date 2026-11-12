@@ -1286,3 +1286,7 @@
   line-height:1.5;
 }
 .ct-sim-evidence-item{min-width:0}
+
+
+/* Improve investigation step label contrast on dark cards */
+.ct-sim-investigation-step strong{color:#e8b85b}
