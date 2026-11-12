@@ -64,7 +64,7 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A07-M25-L04-Q02 | CT-A07-M25-L05-Q03 | Confirmation/finality distinction |
 | CT-A07-M25-L04-Q04 | CT-A07-M25-L05-Q02 | Match transaction record to intended payment |
 | CT-A07-M26-L03-Q03 | CT-A07-M26-L05-Q03 | RPC setup must not require recovery phrase/private key |
-| CT-A07-M27-L01-Q04 | CT-A07-M27-L05-Q03 | Recovery-secret disclosure; follow the chain below |
+| CT-A07-M27-L01-Q04 | CT-A07-M27-L05-Q01 | Recovery-secret disclosure; flattened to the terminal canonical item |
 | CT-A07-M27-L02-Q03 | CT-A07-M27-L02-Q01 | Verify token identity by network and contract |
 | CT-A07-M27-L04-Q01 | CT-A07-M27-L01-Q02 | Missing token/balance first-check scenario |
 | CT-A07-M27-L05-Q03 | CT-A07-M27-L05-Q01 | Fake recovery/support secret-disclosure scenario |
@@ -144,7 +144,7 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 
 | Chain / conflict | Final resolution |
 |---|---|
-| Module 27 recovery-secret chain | `CT-A07-M27-L01-Q04` → `CT-A07-M27-L05-Q03` → `CT-A07-M27-L05-Q01`. The final candidate is L05-Q01; do not publish the intermediate merged copy as a separate item. |
+| Module 27 recovery-secret chain | Both `CT-A07-M27-L01-Q04` and `CT-A07-M27-L05-Q03` map directly to terminal canonical `CT-A07-M27-L05-Q01`; no intermediate canonical is published separately. |
 | Module 23 HTTPS chain | Module 23 TLS/HTTPS items already merge into Module 22. Module 28's HTTPS source `CT-A07-M28-L02-Q02` now maps directly to `CT-A06-M22-L04-Q01`. |
 | Module 35 sensitive-access cycle | Earlier docs incorrectly mapped L05-Q03 to L06-Q02 and L06-Q02 back to L05-Q03. Corrected: L06-Q02 is the canonical manager-plus-resource-owner decision; L05-Q03 merges into it. |
 | Module 20 primary-email cycle | Corrected: L04-Q02 is the canonical linked-account recovery-hub question; L06-Q02 merges into L04-Q02. |
