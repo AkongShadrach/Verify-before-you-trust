@@ -66,13 +66,13 @@ The review-document directory now contains one review or source-gap record for e
 
 ## 3. Source manifest reconciliation — resolved
 
-The source-gap conclusions previously recorded for Modules 02, 18 and 19 were false negatives caused by the earlier audit/source-inspection logic. The corrected audit at commit `3d080789f62d48c306d4d05ca07a87896f87cdf2` successfully resolves the complete Academy registry.
+The source-gap conclusions previously recorded for Modules 02, 18 and 19 were false negatives caused by the earlier audit/source-inspection logic. The corrected audit at commit `35c8df02d1d5500931560e08391046cb918f919e` successfully resolves the complete Academy registry and writes standards-compliant JSON artifacts.
 
-**Verified workflow:** [Run 43183264812](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43183264812)  
+**Verified workflow:** [Run 43184063616](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43184063616)  
 **Workflow result:** success  
 **Branch:** `feature/pi-network-integration`  
-**Checked-out commit:** `3d080789f62d48c306d4d05ca07a87896f87cdf2`  
-**Artifact:** `academy-question-audit-reports` (artifact ID `13928030091`)
+**Checked-out commit:** `35c8df02d1d5500931560e08391046cb918f919e`  
+**Artifact:** `academy-question-audit-reports` (artifact ID `13927882108`)
 
 | Audit assertion | Verified result |
 |---|---:|
@@ -92,7 +92,7 @@ The source-gap conclusions previously recorded for Modules 02, 18 and 19 were fa
 | Question-ID/lesson mismatches | 0 |
 | Source completeness | Passed |
 
-The downloaded artifact was independently inspected. Its source manifest contains exactly 960 rows grouped into 240 lesson groups of four. Every row has a source question ID, expected and resolved lesson IDs, source file, source blob SHA, registered-source membership and a passing lesson-ID match.
+The downloaded final artifact was independently inspected: all five report files parse as valid JSON. Its source manifest contains exactly 960 rows grouped into 240 lesson groups of four. Every row has a source question ID, expected and resolved lesson IDs, source file, source blob SHA, registered-source membership and a passing lesson-ID match.
 
 ### Corrected findings for the three affected modules
 
