@@ -79,7 +79,7 @@ D. Give your PUK to anyone who claims to be handling the request
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A06-M20-L04-Q01 | Keep | Useful account-dependency inventory question. Complements revised L01-Q01 by testing what the inventory identifies. |
-| CT-A06-M20-L04-Q02 | Merge into CT-A06-M20-L06-Q02? | The two items both identify primary email as a recovery hub. Use L04-Q02 as canonical because it is in the lesson specifically about linked accounts; merge L06-Q02 into this item. |
+| CT-A06-M20-L04-Q02 | Keep — canonical | Retain this linked-accounts lesson item as the primary-email recovery-hub canonical; merge the repeated L06-Q02 into it. |
 | CT-A06-M20-L04-Q03 | Revise | Good principle, but it currently tests generic authenticator setup. Make the question explicitly test safe transition away from SMS without creating a recovery lockout. |
 | CT-A06-M20-L04-Q04 | Merge into CT-A06-M20-L01-Q04 | Repeats the SIM PIN versus operator-level safeguard distinction. Retain provenance. |
 
