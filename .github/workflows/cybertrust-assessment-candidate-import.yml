@@ -1,0 +1,55 @@
+name: CyberTrust Assessment Candidate Import
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_import:
+        description: "Actually import the 960 candidates as inactive drafts (otherwise dry-run only)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  import-candidates:
+    name: Audit and stage assessment candidates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pi-network-integration
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate fresh inventory and provenance manifest
+        run: node scripts/audit-academy-question-bank.mjs
+
+      - name: Validate import payload (dry run)
+        run: node scripts/import-cybertrust-assessment-candidates.mjs
+
+      - name: Import inactive draft candidates
+        if: inputs.execute_import
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/import-cybertrust-assessment-candidates.mjs --execute
+
+      - name: Upload audit reports
+        if: always() && hashFiles('artifacts/academy-question-audit/*.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybertrust-assessment-import-audit
+          path: artifacts/academy-question-audit/*.json
+          if-no-files-found: error
+          retention-days: 14
