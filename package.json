@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test tests/achievements/*.test.mjs"
+    "test": "node --test tests/achievements/*.test.mjs tests/cybertrust-simulations/*.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
