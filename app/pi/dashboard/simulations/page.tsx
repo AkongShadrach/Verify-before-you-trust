@@ -14,6 +14,8 @@ const categories = [
   { id: "social-media-privacy-and-fake-profiles", label: "Social media and privacy" },
   { id: "banking-payments-and-pos-safety", label: "Banking and POS" },
   { id: "crypto-wallet-and-pi-network-safety", label: "Crypto and Pi Network" },
+  { id: "social-engineering", label: "Social engineering" },
+  { id: "business-and-workplace-security", label: "Business protection" },
 ];
 
 export default function CyberTrustSimulationCentrePage() {
