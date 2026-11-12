@@ -30,7 +30,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "content": "[SIMULATED CHAT]\\nUnknown contact: Hello, I am helping WhatsApp security. Your account will be disabled in 10 minutes. Send me the 6-digit code you just received so I can protect your account.\\n\\nTraining clues: unsolicited support claim; urgent threat; request for verification code.",
         "simulated": true
       }
-    ]
+    ],
     "analysisQuestions": [
   {
     "id": "wa-q1",
@@ -101,7 +101,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "content": "[SIMULATED NOTICE — NOT A REAL GOVERNMENT PROGRAM]\\nCOMMUNITY EMPOWERMENT GRANT: ₦250,000 FOR EVERY APPLICANT. Pay ₦3,500 registration fee to the coordinator's personal account today. Limited slots. Send your NIN and bank details on WhatsApp.\\n\\nTraining clues: guaranteed award; personal-account fee; urgency; sensitive-data request.",
         "simulated": true
       }
-    ]
+    ],
     "analysisQuestions": [
   {
     "id": "grant-q1",
@@ -1021,7 +1021,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "content": "From: accounts@brightstar-suppller.example\\nSubject: URGENT — New bank account for invoice 1048\\nPlease ignore our previous account and pay today into: Example Bank / 0000000000 / Sample Recipient. Do not call the office because our lines are busy.\\n\\nTraining clues: lookalike sender spelling; changed account; urgency; discourages independent contact.",
         "simulated": true
       }
-    ]
+    ],
     "analysisQuestions": [
   {
     "id": "supplier-q1",
@@ -2041,7 +2041,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "content": "[SIMULATED LISTING]\\nBrand-new smartphone — ₦45,000 (usual price much higher). Pay 100% now to this personal account. No pickup, no inspection, no refund. Offer expires in 8 minutes.\\n\\nTraining clues: implausible price; advance transfer; refusal of safer options; countdown pressure.",
         "simulated": true
       }
-    ]
+    ],
     "analysisQuestions": [
   {
     "id": "shop-q1",
@@ -2388,7 +2388,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "content": "[SIMULATED CHAT]\\nSeller: Payment confirmed. Your order will arrive tomorrow.\\nBuyer: Please share the dispatch reference.\\nSeller: Send another ₦2,000 to release the package.\\n\\nTraining clues: preserve timestamps, original conversation and payment reference; do not pay an unexpected extra fee.",
         "simulated": true
       }
-    ]
+    ],
     "analysisQuestions": [
   {
     "id": "evidence-q1",
