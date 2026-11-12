@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
     let query = client.from("cybertrust_assessment_questions")
-      .select("question_id,module_id,module_number,lesson_id,primary_domain,prompt,options,sort_order")
+      .select("question_id,source_question_id,module_id,module_number,lesson_id,primary_domain,prompt,options,sort_order")
       .eq("active", true).eq("publication_status", "published").eq("editorial_review_status", "approved");
     if (mode === "module") query = query.eq("module_number", moduleNumber as number);
     if (mode === "domain") query = query.eq("primary_domain", (primaryDomain as string).trim());
@@ -110,7 +110,12 @@ export async function POST(request: NextRequest) {
       return fail(`Only ${candidates.length} approved questions are available for this selection.`, 409);
     }
 
-    const selected = [...candidates].sort(() => Math.random() - 0.5).slice(0, questionCount as number);
+    const shuffled = [...candidates];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+    const selected = shuffled.slice(0, questionCount as number);
     const { data: attempt, error: attemptError } = await client.from("cybertrust_assessment_attempts").insert({
       pi_uid: session.uid,
       assessment_mode: mode,
