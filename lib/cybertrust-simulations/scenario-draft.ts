@@ -57,6 +57,13 @@ export type CyberTrustEvidencePromptDraft = {
     content?: string;
     filename?: string;
   }>;
+  analysisQuestions?: Array<{
+    id: string;
+    question: string;
+    options: Array<{ id: string; text: string }>;
+    correctOptionId: string;
+    explanation: string;
+  }>;
 };
 
 export type CyberTrustScenarioPreviewStage = {
