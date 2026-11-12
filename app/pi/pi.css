@@ -1166,3 +1166,29 @@
     margin-left:auto!important;color:#72d8ce!important;stroke:#72d8ce!important;
   }
 }
+
+
+/* CyberTrust Simulation Centre — reusable learner-style draft preview */
+.ct-sim-preview{width:100%;max-width:900px;margin:0 auto;padding:24px;border:1px solid rgba(120,166,190,.22);border-radius:18px;background:linear-gradient(145deg,#102a3a,#0a1d2a);color:#eaf2f8}
+.ct-sim-preview-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.ct-sim-preview-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#70d6cc;font-size:.68rem;font-weight:850;letter-spacing:.13em}
+.ct-sim-preview-header h2{margin:13px 0 7px;color:#fff;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.035em}
+.ct-sim-preview-header p{margin:0;color:#a9bdcb;line-height:1.65}
+.ct-sim-preview-difficulty{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(83,198,189,.3);border-radius:999px;color:#8fe0d7;font-size:.72rem;text-transform:capitalize}
+.ct-sim-preview-notice{display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 14px;border:1px solid rgba(83,198,189,.18);border-radius:11px;background:rgba(83,198,189,.07);color:#b8d5d9;font-size:.8rem;line-height:1.5}
+.ct-sim-preview-notice svg{flex:0 0 auto;color:#73d7ce}
+.ct-sim-preview-stage{margin-top:24px;padding:22px;border:1px solid rgba(120,166,190,.2);border-radius:14px;background:rgba(4,18,29,.45)}
+.ct-sim-preview-stage-meta{display:flex;justify-content:space-between;gap:12px;color:#7fd8cf;font-size:.67rem;font-weight:850;letter-spacing:.12em}
+.ct-sim-preview-stage h3{margin:20px 0 8px;color:#fff;font-size:1.15rem}
+.ct-sim-preview-prompt{margin:18px 0;color:#edf5f8;font-size:1rem;line-height:1.8;white-space:pre-wrap}
+.ct-sim-preview-options{display:grid;gap:10px;margin-top:20px}
+.ct-sim-preview-options button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 14px;border:1px solid rgba(120,166,190,.25);border-radius:11px;background:#102b3b;color:#eaf2f8;text-align:left;font:inherit;line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s}
+.ct-sim-preview-options button:hover:not(:disabled){border-color:#53c6bd;background:#153849}
+.ct-sim-preview-options button:disabled{opacity:.5;cursor:not-allowed}
+.ct-sim-preview-options button span{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:8px;background:rgba(83,198,189,.13);color:#8fe0d7;font-size:.75rem;font-weight:850}
+.ct-sim-preview-terminal{margin-top:20px;padding:16px;border-radius:11px;background:rgba(83,198,189,.08);color:#eaf2f8}
+.ct-sim-preview-terminal strong{color:#8fe0d7}
+.ct-sim-preview-terminal p{margin:6px 0 0;color:#a9bdcb;font-size:.88rem;line-height:1.6}
+.ct-sim-preview-reset{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 12px;border:1px solid rgba(120,166,190,.25);border-radius:9px;background:transparent;color:#b9ccd7;font:inherit;font-size:.82rem;cursor:pointer}
+.ct-sim-preview-empty{margin-top:20px;padding:25px;border:1px dashed rgba(120,166,190,.3);border-radius:12px;color:#a9bdcb;text-align:center}
+@media(max-width:600px){.ct-sim-preview{padding:16px}.ct-sim-preview-header{flex-direction:column}.ct-sim-preview-stage{padding:16px}}
