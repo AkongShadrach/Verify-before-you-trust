@@ -109,4 +109,680 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "apk-risk", stageKey: "risk-outcome", type: "outcome", title: "Treat the device as potentially exposed", prompt: "Do not enter sensitive information on a device you suspect is compromised. Use a separate trusted device to secure important accounts, contact your bank if financial details may be exposed, and get trusted technical assistance to inspect and clean the phone. Preserve the suspicious message as evidence.", isEntry: false, stageOrder: 5, options: [] }
     ]
   }
+,
+{
+  "id": "ct-facebook-impersonation-001",
+  "categoryId": "social-media-privacy-and-fake-profiles",
+  "slug": "facebook-fake-profile-blackmail",
+  "title": "A Fake Facebook Profile Is Using Your Photos",
+  "summary": "A stranger copies your photos, contacts your friends and threatens to publish private conversations unless you pay.",
+  "scenarioBrief": "Friends send screenshots of a Facebook profile using your name and photos. The profile is messaging people for money. Its operator then sends you a message demanding payment and threatening to publish edited screenshots.",
+  "learnerContext": "Social media safety • Everyday life",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise impersonation, image misuse and online blackmail tactics.",
+    "Preserve useful evidence without escalating contact.",
+    "Report impersonation and warn friends through trusted channels."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "facebook-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your first response",
+      "prompt": "Friends send screenshots of a Facebook profile using your name and photos. The profile is messaging people for money. Its operator then sends you a message demanding payment and threatening to publish edited screenshots. A stranger copies your photos, contacts your friends and threatens to publish private conversations unless you pay.",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "facebook-1a",
+          "optionKey": "report-platform",
+          "optionText": "Save profile links, usernames and screenshots, report impersonation through Facebook's official tools, and warn friends through another channel.",
+          "feedback": "Correct. Preserve evidence and use platform reporting and trusted contacts rather than negotiating with the impersonator.",
+          "consequence": "The profile is reported and friends are alerted.",
+          "nextStageId": "facebook-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "facebook-1b",
+          "optionKey": "pay-demand",
+          "optionText": "Pay immediately so the person promises to delete the profile.",
+          "feedback": "Paying does not guarantee deletion and can lead to repeated demands. Avoid sending money or more private material.",
+          "consequence": "The impersonator may demand additional payments.",
+          "nextStageId": "facebook-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "facebook-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "The account threatens to publish edited screenshots and asks you to move the conversation to a private messaging app. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "facebook-2a1",
+          "optionKey": "preserve-block",
+          "optionText": "Do not threaten or bargain. Preserve the messages and profile details, report the account, block it after evidence is saved, and seek trusted support if threats continue.",
+          "feedback": "Correct. Avoid giving the person more information or engaging in a negotiation.",
+          "consequence": "You retain evidence and reduce direct contact.",
+          "nextStageId": "facebook-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "facebook-2a2",
+          "optionKey": "send-more-info",
+          "optionText": "Send more personal details to prove the profile is fake.",
+          "feedback": "More personal information can be misused. Do not send identity documents or intimate material to an unverified account.",
+          "consequence": "The impersonator receives additional material to misuse.",
+          "nextStageId": "facebook-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "facebook-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "You need to decide what happens next",
+      "prompt": "You have not yet verified the situation. What is the safest next action?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "facebook-2b1",
+          "optionKey": "stop-and-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before sending money, information or approving access.",
+          "consequence": "You reduce the opportunity for further harm.",
+          "nextStageId": "facebook-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "facebook-2b2",
+          "optionKey": "continue-under-pressure",
+          "optionText": "Continue following the sender's instructions because they insist the matter is urgent.",
+          "feedback": "Pressure is not proof. Stop and verify independently before acting.",
+          "consequence": "The risk of loss or account compromise increases.",
+          "nextStageId": "facebook-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "facebook-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You pause, verify through independently located official channels, protect sensitive information and preserve relevant evidence. Apply the same verification habit before taking action in a real situation.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "facebook-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "The situation may lead to financial loss, identity misuse or account compromise. Stop further interaction, preserve messages and transaction details, contact the relevant provider through official channels and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-fake-recruitment-001",
+  "categoryId": "scam-detection-and-fraud-prevention",
+  "slug": "fake-recruitment-processing-fee",
+  "title": "The Job Offer That Requires a Processing Fee",
+  "summary": "A recruiter promises immediate employment but asks you to pay for a form, medical test and guaranteed placement.",
+  "scenarioBrief": "You receive a WhatsApp message claiming you have been shortlisted for a well-paid job. The sender uses a company logo and says you must pay ₦8,500 today to secure your interview slot. The email address is a free personal account.",
+  "learnerContext": "Jobs and recruitment • Nigeria",
+  "difficulty": "beginner",
+  "estimatedMinutes": 5,
+  "learningObjectives": [
+    "Identify warning signs in recruitment scams.",
+    "Verify vacancies and recruiters independently.",
+    "Avoid paying unverified fees or sharing sensitive identity information."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "fake-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your first response",
+      "prompt": "You receive a WhatsApp message claiming you have been shortlisted for a well-paid job. The sender uses a company logo and says you must pay ₦8,500 today to secure your interview slot. The email address is a free personal account. A recruiter promises immediate employment but asks you to pay for a form, medical test and guaranteed placement.",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "fake-1a",
+          "optionKey": "verify-vacancy",
+          "optionText": "Find the vacancy on the employer's official careers page and contact the company using independently sourced details before sharing information.",
+          "feedback": "Correct. Logos and forwarded offer letters are easy to copy. Verify the vacancy independently.",
+          "consequence": "You avoid paying until the employer confirms the process.",
+          "nextStageId": "fake-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "fake-1b",
+          "optionKey": "pay-form",
+          "optionText": "Pay the form fee because the offer letter looks official.",
+          "feedback": "A fee and deadline do not prove a job is genuine. Scammers often imitate real employers.",
+          "consequence": "You risk losing money and exposing personal data.",
+          "nextStageId": "fake-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "fake-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "The sender says the company has no time for questions and requests your NIN and bank details for payroll before the interview. What is safest?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "fake-2a1",
+          "optionKey": "decline-data",
+          "optionText": "Do not send sensitive information. Contact the employer through its official website or published phone number and report the suspicious approach if unconfirmed.",
+          "feedback": "Correct. Payroll details should not be collected through an unverified chat before a genuine hiring process.",
+          "consequence": "Your identity and financial information remain protected.",
+          "nextStageId": "fake-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "fake-2a2",
+          "optionKey": "send-details",
+          "optionText": "Send the information so the company can prepare your employment file.",
+          "feedback": "Unverified requests for identity and banking information can enable fraud and identity misuse.",
+          "consequence": "Your personal information may be misused.",
+          "nextStageId": "fake-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "fake-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "You need to decide what happens next",
+      "prompt": "You have not yet verified the situation. What is the safest next action?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "fake-2b1",
+          "optionKey": "stop-and-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before sending money, information or approving access.",
+          "consequence": "You reduce the opportunity for further harm.",
+          "nextStageId": "fake-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "fake-2b2",
+          "optionKey": "continue-under-pressure",
+          "optionText": "Continue following the sender's instructions because they insist the matter is urgent.",
+          "feedback": "Pressure is not proof. Stop and verify independently before acting.",
+          "consequence": "The risk of loss or account compromise increases.",
+          "nextStageId": "fake-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "fake-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You pause, verify through independently located official channels, protect sensitive information and preserve relevant evidence. Apply the same verification habit before taking action in a real situation.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "fake-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "The situation may lead to financial loss, identity misuse or account compromise. Stop further interaction, preserve messages and transaction details, contact the relevant provider through official channels and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-pos-fake-transfer-001",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "pos-fake-transfer-alert",
+  "title": "The Customer Shows a Fake Transfer Alert",
+  "summary": "A customer shows a transfer screenshot and pressures a shop attendant to release goods before the payment appears.",
+  "scenarioBrief": "You are helping at a small shop. A customer says they have transferred ₦48,000 and shows a bank alert screenshot. Your merchant account has not received a credit, but the customer says network delays are normal and asks you to release the goods.",
+  "learnerContext": "POS and small business safety • Nigeria",
+  "difficulty": "beginner",
+  "estimatedMinutes": 5,
+  "learningObjectives": [
+    "Distinguish screenshots and SMS claims from confirmed account credits.",
+    "Verify payments using the merchant's own banking channel.",
+    "Handle payment disputes calmly and preserve transaction details."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "pos-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your first response",
+      "prompt": "You are helping at a small shop. A customer says they have transferred ₦48,000 and shows a bank alert screenshot. Your merchant account has not received a credit, but the customer says network delays are normal and asks you to release the goods. A customer shows a transfer screenshot and pressures a shop attendant to release goods before the payment appears.",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pos-1a",
+          "optionKey": "check-own-account",
+          "optionText": "Check the merchant account or official bank/POS transaction history yourself before releasing the goods.",
+          "feedback": "Correct. A screenshot or customer-presented alert is not proof of settlement. Confirm the credit in your own account.",
+          "consequence": "You avoid releasing goods against an unconfirmed payment.",
+          "nextStageId": "pos-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "pos-1b",
+          "optionKey": "trust-screenshot",
+          "optionText": "Release the goods because the screenshot shows a successful transfer.",
+          "feedback": "Screenshots can be edited or refer to failed, pending or reversed transfers.",
+          "consequence": "The shop may lose the goods and the payment.",
+          "nextStageId": "pos-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "pos-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "The customer becomes angry and says you are accusing them of fraud. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pos-2a1",
+          "optionKey": "calm-policy",
+          "optionText": "Explain calmly that every transfer must reflect in the merchant account, follow the shop's payment policy and keep the transaction reference if supplied.",
+          "feedback": "Correct. A consistent payment-verification policy protects both honest customers and the business.",
+          "consequence": "You avoid confrontation while maintaining payment controls.",
+          "nextStageId": "pos-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "pos-2a2",
+          "optionKey": "accept-pressure",
+          "optionText": "Release the goods to avoid an argument and check the account later.",
+          "feedback": "Pressure is not confirmation. Once goods are released, recovery may be difficult.",
+          "consequence": "The business carries the loss if payment never arrives.",
+          "nextStageId": "pos-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "pos-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "You need to decide what happens next",
+      "prompt": "You have not yet verified the situation. What is the safest next action?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pos-2b1",
+          "optionKey": "stop-and-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before sending money, information or approving access.",
+          "consequence": "You reduce the opportunity for further harm.",
+          "nextStageId": "pos-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "pos-2b2",
+          "optionKey": "continue-under-pressure",
+          "optionText": "Continue following the sender's instructions because they insist the matter is urgent.",
+          "feedback": "Pressure is not proof. Stop and verify independently before acting.",
+          "consequence": "The risk of loss or account compromise increases.",
+          "nextStageId": "pos-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "pos-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You pause, verify through independently located official channels, protect sensitive information and preserve relevant evidence. Apply the same verification habit before taking action in a real situation.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pos-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "The situation may lead to financial loss, identity misuse or account compromise. Stop further interaction, preserve messages and transaction details, contact the relevant provider through official channels and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-sim-swap-001",
+  "categoryId": "account-security-and-hijacking",
+  "slug": "sim-swap-sudden-network-loss",
+  "title": "Your Phone Suddenly Loses Network Signal",
+  "summary": "Your SIM stops connecting and password-reset messages begin arriving for accounts linked to your number.",
+  "scenarioBrief": "Your phone suddenly displays no service even though other people nearby have network coverage. A friend says they received a password-reset notification for one of your accounts. You suspect someone may have taken over your number through a SIM swap.",
+  "learnerContext": "SIM security • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 6,
+  "learningObjectives": [
+    "Recognise possible SIM-swap warning signs.",
+    "Contact the mobile operator through official channels quickly.",
+    "Secure financial and email accounts using a trusted device and stronger authentication."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "sim-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your first response",
+      "prompt": "Your phone suddenly displays no service even though other people nearby have network coverage. A friend says they received a password-reset notification for one of your accounts. You suspect someone may have taken over your number through a SIM swap. Your SIM stops connecting and password-reset messages begin arriving for accounts linked to your number.",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "sim-1a",
+          "optionKey": "operator-now",
+          "optionText": "Use another phone to contact your mobile operator through its official customer-care channel and request an urgent check and protection of the line.",
+          "feedback": "Correct. Sudden unexplained loss of service can indicate a SIM issue. Contact the operator promptly through a verified channel.",
+          "consequence": "You start the process to secure your number.",
+          "nextStageId": "sim-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "sim-1b",
+          "optionKey": "wait-reboot",
+          "optionText": "Assume it is a temporary network issue and wait until tomorrow.",
+          "feedback": "A short outage can be ordinary, but paired account-reset alerts make delay risky. Investigate promptly.",
+          "consequence": "An attacker may continue receiving calls or SMS codes.",
+          "nextStageId": "sim-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sim-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "You reach your bank from a trusted phone. What additional step should you take?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "sim-2a1",
+          "optionKey": "secure-bank-email",
+          "optionText": "Ask the bank to check for suspicious activity and secure affected accounts. Change email passwords from a trusted device and review recovery methods and active sessions.",
+          "feedback": "Correct. Protect accounts tied to the number, starting with email and financial services.",
+          "consequence": "You reduce the chance of further account takeover.",
+          "nextStageId": "sim-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "sim-2a2",
+          "optionKey": "share-otp",
+          "optionText": "Give a caller claiming to be the operator the OTP they request to restore your line.",
+          "feedback": "Never disclose OTPs. Verify callers independently; a code can authorize account access or changes.",
+          "consequence": "The caller may gain access to another account.",
+          "nextStageId": "sim-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sim-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "You need to decide what happens next",
+      "prompt": "You have not yet verified the situation. What is the safest next action?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "sim-2b1",
+          "optionKey": "stop-and-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before sending money, information or approving access.",
+          "consequence": "You reduce the opportunity for further harm.",
+          "nextStageId": "sim-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "sim-2b2",
+          "optionKey": "continue-under-pressure",
+          "optionText": "Continue following the sender's instructions because they insist the matter is urgent.",
+          "feedback": "Pressure is not proof. Stop and verify independently before acting.",
+          "consequence": "The risk of loss or account compromise increases.",
+          "nextStageId": "sim-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sim-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You pause, verify through independently located official channels, protect sensitive information and preserve relevant evidence. Apply the same verification habit before taking action in a real situation.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "sim-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "The situation may lead to financial loss, identity misuse or account compromise. Stop further interaction, preserve messages and transaction details, contact the relevant provider through official channels and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-pi-fake-migration-001",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-fake-migration-support-message",
+  "title": "A Message Promises to Speed Up Your Pi Migration",
+  "summary": "An account claiming to be Pi support asks for your wallet passphrase to fix a migration delay.",
+  "scenarioBrief": "You receive a direct message from an account using Pi Network branding. It says your migration is delayed and offers to fix it within minutes. The sender provides a link to a wallet page and asks you to enter your 24-word passphrase for verification.",
+  "learnerContext": "Pi Network and crypto safety",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 6,
+  "learningObjectives": [
+    "Recognise wallet recovery-phrase theft and fake support impersonation.",
+    "Keep wallet passphrases private and enter them only in the genuine wallet app when initiating a trusted recovery action.",
+    "Verify Pi Network information through official channels."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "pi-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your first response",
+      "prompt": "You receive a direct message from an account using Pi Network branding. It says your migration is delayed and offers to fix it within minutes. The sender provides a link to a wallet page and asks you to enter your 24-word passphrase for verification. An account claiming to be Pi support asks for your wallet passphrase to fix a migration delay.",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-1a",
+          "optionKey": "never-share",
+          "optionText": "Do not open the link or enter your passphrase. Check announcements through official Pi Network channels and use the genuine Pi Wallet interface only when necessary.",
+          "feedback": "Correct. Anyone with the passphrase may control the wallet. Support staff should never need you to disclose it.",
+          "consequence": "Your wallet secret remains private.",
+          "nextStageId": "pi-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "pi-1b",
+          "optionKey": "enter-phrase",
+          "optionText": "Enter the passphrase because the message says it is needed to verify your migration.",
+          "feedback": "A migration-support message cannot make sharing a wallet secret safe. A fake page can steal the phrase immediately.",
+          "consequence": "The attacker may gain control of the wallet.",
+          "nextStageId": "pi-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "pi-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "The sender replies that your account will be permanently excluded unless you act in ten minutes. What now?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-2a1",
+          "optionKey": "block-report",
+          "optionText": "Ignore the pressure, preserve the sender details and URL without opening it, report the account, and verify status using official Pi channels.",
+          "feedback": "Correct. Urgency and threats are common tactics. Do not connect your wallet or disclose secrets.",
+          "consequence": "You avoid the phishing page and can report the impersonation.",
+          "nextStageId": "pi-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "pi-2a2",
+          "optionKey": "connect-wallet",
+          "optionText": "Connect your wallet to the page but do not enter the phrase yet.",
+          "feedback": "Connecting to an unknown site can still expose you to malicious signing or approval requests. Do not interact with it.",
+          "consequence": "You may be exposed to a malicious wallet request.",
+          "nextStageId": "pi-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "pi-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "You need to decide what happens next",
+      "prompt": "You have not yet verified the situation. What is the safest next action?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-2b1",
+          "optionKey": "stop-and-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before sending money, information or approving access.",
+          "consequence": "You reduce the opportunity for further harm.",
+          "nextStageId": "pi-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "pi-2b2",
+          "optionKey": "continue-under-pressure",
+          "optionText": "Continue following the sender's instructions because they insist the matter is urgent.",
+          "feedback": "Pressure is not proof. Stop and verify independently before acting.",
+          "consequence": "The risk of loss or account compromise increases.",
+          "nextStageId": "pi-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "pi-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You pause, verify through independently located official channels, protect sensitive information and preserve relevant evidence. Apply the same verification habit before taking action in a real situation.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "The situation may lead to financial loss, identity misuse or account compromise. Stop further interaction, preserve messages and transaction details, contact the relevant provider through official channels and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
