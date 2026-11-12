@@ -84,8 +84,8 @@ export async function POST(request: NextRequest) {
   const moduleNumber = input.moduleNumber;
   const primaryDomain = input.primaryDomain;
   if (mode !== "full" && mode !== "module" && mode !== "domain") return fail("Choose a valid assessment mode.", 400);
-  if (!Number.isInteger(questionCount) || (questionCount as number) < 1 || (questionCount as number) > 100) return fail("Choose between 1 and 100 questions.", 400);
-  if (mode === "module" && (!Number.isInteger(moduleNumber) || (moduleNumber as number) < 1 || (moduleNumber as number) > 40)) return fail("Choose a valid module.", 400);
+  if (typeof questionCount !== "number" || !Number.isInteger(questionCount) || questionCount < 1 || questionCount > 100) return fail("Choose between 1 and 100 questions.", 400);
+  if (mode === "module" && (typeof moduleNumber !== "number" || !Number.isInteger(moduleNumber) || moduleNumber < 1 || moduleNumber > 40)) return fail("Choose a valid module.", 400);
   if (mode === "domain" && (typeof primaryDomain !== "string" || !primaryDomain.trim() || primaryDomain.length > 120)) return fail("Choose a valid security domain.", 400);
   if (mode !== "module" && moduleNumber !== undefined && moduleNumber !== null) return fail("Module selection does not match the assessment mode.", 400);
   if (mode !== "domain" && primaryDomain !== undefined && primaryDomain !== null) return fail("Domain selection does not match the assessment mode.", 400);
