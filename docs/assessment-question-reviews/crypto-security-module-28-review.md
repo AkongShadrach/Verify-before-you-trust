@@ -35,7 +35,7 @@ All changes apply only to independent formal-assessment copies. Academy lesson c
 | CT-A07-M28-L01-Q01 | Revise | Guaranteed high returns and urgency are valid red flags, but this currently resembles Module 16's generic fake-opportunity question. Make the crypto-specific investment mechanism and withdrawal restriction the central evidence. |
 | CT-A07-M28-L01-Q02 | Revise | Screenshots are weak evidence, but the question should test the difference between a displayed dashboard balance and an independently verifiable on-chain holding or completed withdrawal. |
 | CT-A07-M28-L01-Q03 | Keep | A crypto request from a known person's account can still be a compromised-account or impersonation attempt. This is a relevant crypto payment context, not merely a generic message check. |
-| CT-A07-M28-L01-Q04 | Merge into Module 26 canonical — CT-A07-M26-L04-Q03 | The list of connections, signatures and approvals repeats the distinction between wallet connection and later authorisations. Module 26's canonical approval item is more precise about permissions and review. |
+| CT-A07-M28-L01-Q04 | Merge into CT-A07-M26-L04-Q03 | The list of connections, signatures and approvals repeats the distinction between wallet connection and later authorisations. Module 26's revised approval item is more precise about permissions and review. |
 
 **Proposed rewrite — CT-A07-M28-L01-Q01**
 
@@ -86,17 +86,17 @@ D. Sign first and ask support what it meant afterwards
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A07-M28-L03-Q01 | Merge into Module 17 recovery-scam canonical — CT-A05-M17-L03-Q01 | Guaranteed recovery, upfront fee and recovery-phrase request repeat the established crypto recovery-scam canonical. |
-| CT-A07-M28-L03-Q02 | Merge into Module 17 recovery/finality canonical — CT-A05-M17-L03-Q02 | A generic agent cannot reverse every confirmed blockchain transfer; this is already assessed in Module 17 and transaction-verification content. |
-| CT-A07-M28-L03-Q03 | Merge into Module 27 evidence canonical — CT-A07-M27-L06-Q03 | The list of non-secret records to preserve repeats the existing evidence-minimisation and support-record item. |
+| CT-A07-M28-L03-Q01 | Merge into CT-A05-M17-L03-Q01 | Guaranteed recovery, upfront fee and recovery-phrase request repeat the established crypto recovery-scam canonical. |
+| CT-A07-M28-L03-Q02 | Merge into CT-A05-M17-L03-Q02 | A generic agent cannot reverse every confirmed blockchain transfer; this is already assessed in Module 17's recovery/finality item. |
+| CT-A07-M28-L03-Q03 | Merge into CT-A07-M27-L06-Q03 | The list of non-secret records to preserve repeats the crypto-wallet support-record canonical. |
 | CT-A07-M28-L03-Q04 | Keep | Important distinction: tracing funds may show transaction flows, but does not automatically identify a real-world person, freeze assets or return them. This is a distinct analytical limitation. |
 
 ### Lesson 4 — Fake Wallet Support and Impersonation
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A07-M28-L04-Q01 | Merge into Module 15 support/OTP canonical | Refusing an OTP request from fake wallet support repeats the existing fake-support and credential-disclosure competency. |
-| CT-A07-M28-L04-Q02 | Merge into Module 27 support-evidence canonical — CT-A07-M27-L06-Q03 | Public transaction hashes and redacted error details are already covered as safe support evidence. |
+| CT-A07-M28-L04-Q01 | Merge into CT-A05-M15-L01-Q04 | Refusing an OTP request from fake wallet support repeats the fake-support request for an OTP and remote-access software. |
+| CT-A07-M28-L04-Q02 | Merge into CT-A07-M27-L06-Q03 | Public transaction hashes and redacted error details are already covered as safe crypto support evidence. |
 | CT-A07-M28-L04-Q03 | Revise | Logo/moderator impersonation is relevant, but the present generic wording overlaps Module 15. Use a crypto-community moderator scenario involving a fake migration or wallet-verification process. |
 | CT-A07-M28-L04-Q04 | Keep | Independently finding wallet support remains useful in the crypto context. Preserve the distinction between a provider's official support route and a lookalike account that initiates a private conversation. |
 
@@ -163,7 +163,7 @@ D. That it promises to recover tokens already transferred by the spender
 |---|---|---|
 | CT-A07-M28-L06-Q01 | Keep | Good immediate response to suspected malicious approval: stop signing, inspect the permission through trusted tools and preserve non-secret transaction details. |
 | CT-A07-M28-L06-Q02 | Merge into Module 24 compromised-phrase canonical — CT-A07-M24-L03-Q04 | A disclosed recovery phrase means the wallet should be treated as compromised; the response is already covered by Module 24's canonical compromised-phrase item. |
-| CT-A07-M28-L06-Q03 | Merge into Module 27 support-evidence canonical — CT-A07-M27-L06-Q03 | Repeats the same non-secret evidence list and should not consume a separate assessment slot. |
+| CT-A07-M28-L06-Q03 | Merge into CT-A07-M27-L06-Q03 | Repeats the same non-secret crypto support-evidence list and should not consume a separate assessment slot. |
 | CT-A07-M28-L06-Q04 | Keep | Correctly distinguishes reporting from guaranteed recovery. Reporting can support investigation and possible intervention but cannot promise return of funds. |
 
 ## 3. Consolidation and provenance map
