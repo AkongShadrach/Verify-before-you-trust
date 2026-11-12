@@ -1463,7 +1463,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
 },
 {
   "id": "ct-family-child-safety-001",
-  "categoryId": "social-media-and-privacy",
+  "categoryId": "social-media-privacy-and-fake-profiles",
   "slug": "child-online-contact-and-grooming",
   "title": "A Stranger Keeps Messaging Your Child",
   "summary": "A new online contact asks your child to move to a private chat and keep the friendship secret.",
@@ -1598,7 +1598,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
 },
 {
   "id": "ct-sextortion-001",
-  "categoryId": "social-media-and-privacy",
+  "categoryId": "social-media-privacy-and-fake-profiles",
   "slug": "intimate-image-blackmail-threat",
   "title": "Someone Threatens to Share a Private Image",
   "summary": "A person online threatens to publish an intimate image unless you pay or send more material.",
