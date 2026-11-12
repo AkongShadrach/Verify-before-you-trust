@@ -223,7 +223,7 @@ export default function CyberTrustAssessmentPage() {
                       <div className="ct-assessment-question-meta"><span>Question {question.order}</span><span>{question.isCorrect ? "Correct" : "Review this answer"}</span></div>
                       <h3>{question.prompt}</h3>
                       <div className="ct-assessment-options">{question.options.map((option, index) => <div key={index} className={optionId(option, index) === question.correctOptionId ? "ct-assessment-option is-answer" : optionId(option, index) === question.selectedOptionId ? "ct-assessment-option is-wrong" : "ct-assessment-option"}>{optionText(option)}{optionId(option, index) === question.correctOptionId ? <CheckCircle2 size={16}/> : null}</div>)}</div>
-                      {question.explanation && <p className="ct-assessment-explanation">{question.explanation}</p>}
+                      {question.explanation && <div className="ct-assessment-explanation"><span>EXPLANATION</span><p>{question.explanation}</p></div>}
                     </article>
                   ))}
                   <button type="button" className="ct-assessment-primary-button" onClick={reset}>Return to assessment centre</button>
