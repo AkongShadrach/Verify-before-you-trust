@@ -74,7 +74,7 @@ D. You should approve any transaction that promises to realise the displayed val
 |---|---|---|
 | CT-A07-M27-L03-Q01 | Keep | Important distinction between same-ticker assets and network-specific tokens or wrapped representations. |
 | CT-A07-M27-L03-Q02 | Revise | Good bridge safety question, but too compressed. It should make clear that bridge routes, contracts, supported assets, fees, custody/security assumptions and destination network must be checked. |
-| CT-A07-M27-L03-Q03 | Merge into Module 25 exchange-deposit canonical | On-chain deposit to an unsupported exchange network and the need to consult official support is already covered in Module 25. |
+| CT-A07-M27-L03-Q03 | Merge into CT-A07-M25-L04-Q03 | An on-chain deposit to an unsupported exchange network maps to Module 25's canonical exchange-crediting question. |
 | CT-A07-M27-L03-Q04 | Keep | Useful pre-transfer compatibility check. Avoid duplicating Module 25's detailed recipient/address verification. |
 
 **Proposed rewrite — CT-A07-M27-L03-Q02**
@@ -124,8 +124,8 @@ D. Approve any wallet prompt that appears during the support session
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A07-M27-L06-Q01 | Keep | Useful first-stage incident discipline: describe the symptom and record non-secret context. Distinct from the technical check in Lesson 1. |
-| CT-A07-M27-L06-Q02 | Merge into Module 26 token-approval canonical | Unfamiliar approval inspection and refusal to sign are already assessed in Module 26 L04-Q03. |
-| CT-A07-M27-L06-Q03 | Merge into Module 24/25 evidence-preservation canonical | Public transaction hash and redacted error details are appropriate support evidence; secret exclusion and evidence minimisation are already covered in the preceding crypto modules. |
+| CT-A07-M27-L06-Q02 | Merge into CT-A07-M26-L04-Q03 | Unfamiliar approval inspection and refusal to sign map to Module 26's revised token-approval scope question. |
+| CT-A07-M27-L06-Q03 | Keep — canonical | Retain the crypto-wallet support-record item as the canonical for non-secret transaction hashes, redacted error details and troubleshooting context. Module 28's related evidence questions map here. |
 | CT-A07-M27-L06-Q04 | Revise | The broad principle is sound but repeats L04-Q04. Recast it as a decision about a risky reset after an unexplained error, before recovery readiness is confirmed. |
 
 **Proposed rewrite — CT-A07-M27-L06-Q04**
@@ -203,7 +203,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 Module 27 has useful practical content and should be retained as a dedicated token visibility and wallet troubleshooting module. Its strongest assessment value lies in distinguishing wallet display from on-chain state, verifying token identity beyond metadata, understanding price/liquidity limitations, checking cross-network compatibility, avoiding unsafe wallet resets and rejecting fake recovery assistance.
 
-**Editorial disposition:** 12 keep, 5 revise, 7 merge, 0 exclude and 0 specialist escalation (24 total).
+**Editorial disposition:** 13 keep, 5 revise, 6 merge, 0 exclude and 0 specialist escalation (24 total).
 
 This review is an editorial recommendation only. It does not approve or publish formal assessment items and does not modify Academy source content.
 
