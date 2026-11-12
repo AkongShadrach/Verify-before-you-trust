@@ -14,6 +14,8 @@ The Academy and the formal Assessment Centre have different purposes and lifecyc
 
 The current extraction contains 960 candidate questions from 240 lessons (four per lesson). This is an inventory, not an approved exam bank. The source status of an Academy lesson is provenance only and must not be used as the formal assessment approval status.
 
+**Review operating model:** This is an AI-led editorial review, not a requirement for the user to manually inspect all 960 items. The review process should examine the full question set in batches, identify repeated concepts and weak wording, then improve the independent assessment copies. The user should only be asked to decide genuine policy choices or exceptional cases that cannot be responsibly resolved from the source material.
+
 ## 2. Required review outcomes
 
 Every candidate receives one explicit editorial outcome:
@@ -26,7 +28,13 @@ Every candidate receives one explicit editorial outcome:
 | Exclude | Unsuitable, incorrect, redundant or outside the assessment scope | Record reason; retain the Academy source |
 | Specialist review | Requires domain expertise or authoritative validation | Hold from approval until resolved |
 
-Do not infer an outcome from automated similarity or structural checks. Similarity flags are review leads, not automatic merge or exclusion decisions.
+Use automated similarity screening to find related items, then evaluate their actual learning objectives and answer logic. Similarity alone is not proof of duplication.
+
+**Default improvement rule:** When two questions test substantially the same concept, retain the stronger and clearer version as the canonical item. Rewrite the other assessment-bank copy so it tests a distinct, useful context or decision while preserving the intended learning objective. For example, distinguish personal-account security from business-account controls, or immediate fraud reporting from evidence preservation and escalation. If a meaningful distinction cannot be created without repetition, merge the items and retain both source references. Do not keep near-identical questions merely to reach a target question count.
+
+Apply the same improvement-first approach to weak distractors, vague prompts, thin explanations and overly obvious scenarios. Strengthen them using the source lesson's intended meaning; do not invent unsupported facts or change the correct security principle. Keep original Academy lesson content unchanged.
+
+The AI-led pass should flag uncertainty rather than silently guess. Questions involving potentially outdated technical claims, legal/regulatory advice, high-impact incident response, ambiguous answer keys or specialist crypto/security details should be marked for focused expert attention. The user does not need to manually review every ordinary item.
 
 ## 3. Review rubric
 
@@ -142,6 +150,10 @@ For an assessment release, also verify:
 
 The structural audit verified 240 of 240 planned lessons and extracted 960 questions, with unique question IDs and no structural defects. This does not establish technical correctness or formal suitability.
 
-The audit found 936 source questions associated with draft lesson content and 24 associated with published lesson content. These are Academy source-content statuses, not formal assessment approval statuses. All 960 candidates require the independent review process described here.
+The audit found 936 source questions associated with draft lesson content and 24 associated with published lesson content. These are Academy source-content statuses, not formal assessment approval statuses.
+
+The next editorial pass should process all 960 candidates in manageable batches, applying the improvement-first rule consistently. The output should be a refined independent assessment bank with traceable source IDs, rewritten variants where needed, duplicate/merge decisions, domain and competency metadata, and a concise exception list for items needing user or specialist judgement. This avoids asking the user to read and approve hundreds of routine questions individually.
+
+The AI review is an editorial and analytical quality-control pass, not a substitute for authoritative validation where a claim is uncertain or specialist-dependent. Do not label an item fully verified or publish it merely because it has been rewritten.
 
 No production database changes are authorised by this document. Schema deployment, data import, assessment APIs and publication remain separate implementation decisions requiring explicit approval.
