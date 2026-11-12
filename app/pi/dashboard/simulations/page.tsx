@@ -1,0 +1,85 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, Clock3, ShieldCheck, Sparkles } from "lucide-react";
+import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
+import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
+
+const categories = [
+  { id: "all", label: "All simulations" },
+  { id: "account-security-and-hijacking", label: "Account security" },
+  { id: "scam-detection-and-fraud-prevention", label: "Scams and fraud" },
+  { id: "phone-device-and-application-security", label: "Phone and app safety" },
+];
+
+export default function CyberTrustSimulationCentrePage() {
+  const [category, setCategory] = useState("all");
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const visible = useMemo(
+    () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => category === "all" || scenario.categoryId === category),
+    [category],
+  );
+  const active = visible.find((scenario) => scenario.id === activeId) ?? null;
+
+  function chooseCategory(value: string) {
+    setCategory(value);
+    setActiveId(null);
+  }
+
+  return (
+    <main className="ct-dashboard-app">
+      <CyberTrustNavigation />
+      <section className="ct-main-area">
+        <header className="ct-dashboard-topbar">
+          <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Simulation Centre</strong></div>
+          <span className="ct-sim-topbar-tag"><ShieldCheck size={15}/> CYBERTRUST PRACTICE</span>
+        </header>
+        <div className="ct-dashboard-content ct-sim-centre">
+          {active ? (
+            <>
+              <button className="ct-sim-back" type="button" onClick={() => setActiveId(null)}><ArrowLeft size={16}/> Back to simulations</button>
+              <div className="ct-sim-play-heading">
+                <span className="ct-eyebrow">INTERACTIVE SCENARIO</span>
+                <h1>{active.title}</h1>
+                <p>{active.scenarioBrief}</p>
+              </div>
+              <ScenarioDraftPreview draft={active}/>
+              <p className="ct-sim-disclaimer">Training simulation only. Do not enter real passwords, verification codes, bank details, identity numbers or crypto recovery phrases.</p>
+            </>
+          ) : (
+            <>
+              <section className="ct-sim-centre-hero">
+                <div>
+                  <span className="ct-eyebrow"><Sparkles size={13}/> PRACTISE BEFORE IT HAPPENS</span>
+                  <h1>CyberTrust <span>Simulation Centre</span></h1>
+                  <p>Make decisions in realistic situations inspired by the scams, account attacks and digital risks people face every day. Learn from each path before you meet the real thing.</p>
+                </div>
+                <div className="ct-sim-hero-stat"><strong>{CYBERTRUST_STARTER_SCENARIOS.length.toString().padStart(2, "0")}</strong><span>STARTER SIMULATIONS</span><small>More scenarios will be added in stages.</small></div>
+              </section>
+              <div className="ct-sim-category-row" role="group" aria-label="Filter simulations">
+                {categories.map((item) => <button key={item.id} type="button" className={category === item.id ? "active" : ""} onClick={() => chooseCategory(item.id)}>{item.label}</button>)}
+              </div>
+              <div className="ct-sim-library-heading">
+                <div><span className="ct-eyebrow">SCENARIO LIBRARY</span><h2>Choose a situation to practise</h2></div>
+                <span>{visible.length} available</span>
+              </div>
+              <div className="ct-sim-card-grid">
+                {visible.map((scenario, index) => (
+                  <article className="ct-sim-library-card" key={scenario.id}>
+                    <div className="ct-sim-card-top"><span>SCENARIO {String(index + 1).padStart(2, "0")}</span><span className={"ct-sim-difficulty " + scenario.difficulty}>{scenario.difficulty}</span></div>
+                    <h3>{scenario.title}</h3>
+                    <p>{scenario.summary}</p>
+                    <div className="ct-sim-card-meta"><span><Clock3 size={14}/>{scenario.estimatedMinutes} min</span><span>{scenario.stages.filter((stage) => stage.type === "decision").length} decision points</span></div>
+                    <button type="button" onClick={() => setActiveId(scenario.id)}>Start simulation <ArrowRight size={16}/></button>
+                  </article>
+                ))}
+              </div>
+              <div className="ct-sim-safety-note"><ShieldCheck size={19}/><p><strong>Safe practice environment</strong><br/>All scenarios use fictional people and situations. Never submit real credentials, OTPs, private keys or personal documents.</p></div>
+            </>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}
