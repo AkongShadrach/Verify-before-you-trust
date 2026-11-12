@@ -6785,4 +6785,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-account-used-to-impersonate-owner-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "someone-using-your-account-to-impersonate-you",
+    title: "Someone Is Pretending to Be You Using Your Account",
+    summary: "Friends and customers receive strange requests from your real social account, even though you did not send them.",
+    scenarioBrief: "You run a small home-based business and use your social media account to speak with customers. One afternoon, a friend calls to ask why you are requesting urgent money. A customer also says your account sent a message asking them to pay into a different bank account. You did not send either message. You can still open your account, but you suspect someone else may also have access to it.",
+    learnerContext: "Account safety • Everyday social media and small-business life",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise signs that someone may be using your real account to impersonate you.",
+      "Warn contacts through a trusted channel and stop people acting on suspicious messages.",
+      "Secure account access, review connected sessions and report the misuse."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-impersonation-001",
+        promptTitle: "Messages sent in your name",
+        instructions: "Review these fictional training messages. They are not real messages or evidence from an actual account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional message reported by a customer",
+            filename: "SIMULATED_customer_message.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nCustomer: Please confirm. Your account just sent me a message saying I should pay today's order into a new bank account.\nCustomer: It also says I must not call you because you are busy.\n\nTraining clue: you did not send this message, and the request changes the normal payment process.",
+            simulated: true
+          },
+          {
+            label: "Fictional message reported by a friend",
+            filename: "SIMULATED_friend_message.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nFriend: Your account asked me to send money urgently and said you would explain later.\nFriend: I have not sent anything. I called you to check.\n\nTraining clue: more than one contact reports unusual messages from your real account.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "impersonation-q1",
+            question: "People report suspicious requests sent from your real account. What should you do first?",
+            options: [
+              { id: "a", text: "Warn contacts through another trusted channel not to act on the messages, then secure your account" },
+              { id: "b", text: "Delete the messages and say nothing so customers do not worry" },
+              { id: "c", text: "Ask everyone to send money to prove whether the requests are genuine" }
+            ],
+            correctOptionId: "a",
+            explanation: "A warning can prevent people losing money while you investigate. Use a phone call or another trusted channel, not the possibly affected account."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "owner-impersonation-1",
+        stageKey: "reports-arrive",
+        type: "decision",
+        title: "People say your account is asking them for money",
+        prompt: "You did not send the messages. What should you do first to protect your friends and customers?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "owner-impersonation-1a",
+            optionKey: "warn-contacts-elsewhere",
+            optionText: "Call or text affected people using a trusted number or another account. Tell them not to send money, share codes or follow payment instructions from the suspicious messages.",
+            feedback: "Correct. Warn people through a channel you trust, because the account in question may not be safe to use.",
+            consequence: "Contacts are alerted before they act on fraudulent requests.",
+            nextStageId: "owner-impersonation-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-1b",
+            optionKey: "reply-from-affected-account",
+            optionText: "Reply to everyone from the same account and tell them to ignore the messages.",
+            feedback: "That account may be under someone else's control. A person with access could see or interfere with your replies.",
+            consequence: "Some contacts may not know which messages really came from you.",
+            nextStageId: "owner-impersonation-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-2a",
+        stageKey: "contacts-warned",
+        type: "decision",
+        title: "You have warned people",
+        prompt: "A customer says they have not paid yet but wants to know which account to use. What should you tell them?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "owner-impersonation-2a1",
+            optionKey: "pause-payment-and-confirm",
+            optionText: "Ask them to pause payment. Confirm any payment details through your established, trusted process, such as a direct call to a known number.",
+            feedback: "Correct. Never rely on changed payment details sent in a suspicious message. Confirm independently using a contact method you already trust.",
+            consequence: "The customer avoids sending money to an account chosen by an impersonator.",
+            nextStageId: "owner-impersonation-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-2a2",
+            optionKey: "send-new-account-details-in-chat",
+            optionText: "Quickly send a different bank account number in the same social media chat.",
+            feedback: "A chat on a possibly compromised account is not a safe way to confirm payment details. Use an independent trusted channel.",
+            consequence: "The customer may still receive misleading instructions from the person accessing your account.",
+            nextStageId: "owner-impersonation-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-2b",
+        stageKey: "warning-not-confirmed",
+        type: "decision",
+        title: "Your warning may not reach everyone",
+        prompt: "You realise someone else may be reading or sending messages from your account. How can you warn people more safely?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "owner-impersonation-2b1",
+            optionKey: "use-known-contact-channel",
+            optionText: "Use known phone numbers, a trusted family member or business contact, or another account you control to warn people.",
+            feedback: "Correct. Choose a communication route that does not depend on the account you suspect is compromised.",
+            consequence: "Your warning can reach people without relying on the affected account.",
+            nextStageId: "owner-impersonation-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-2b2",
+            optionKey: "post-private-details-publicly",
+            optionText: "Post your private phone number, identity documents and account details publicly to prove it is you.",
+            feedback: "Do not publish private information. You can warn people without exposing identity documents or sensitive account details.",
+            consequence: "You create additional opportunities for identity theft and harassment.",
+            nextStageId: "owner-impersonation-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-3a",
+        stageKey: "payment-paused",
+        type: "decision",
+        title: "The customer has paused payment",
+        prompt: "Now that people are warned, what should you do to stop the person using your account?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "owner-impersonation-3a1",
+            optionKey: "secure-account-sessions",
+            optionText: "Open the platform's genuine security settings, review logged-in devices or sessions, sign out anything you do not recognise, change your password and enable two-step verification.",
+            feedback: "Correct. Remove unfamiliar access and strengthen sign-in security using the platform's official settings.",
+            consequence: "You reduce the chance that the unauthorised user can continue sending messages.",
+            nextStageId: "owner-impersonation-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-3a2",
+            optionKey: "argue-with-intruder",
+            optionText: "Send a message to the person you think is responsible and threaten them until they stop.",
+            feedback: "Do not confront an unknown person. Secure the account and report the misuse through the platform.",
+            consequence: "The person may continue using the account while you argue, or escalate the situation.",
+            nextStageId: "owner-impersonation-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-3b",
+        stageKey: "payment-details-not-verified",
+        type: "decision",
+        title: "The payment details are still uncertain",
+        prompt: "The customer asks again whether the new account details are correct. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "owner-impersonation-3b1",
+            optionKey: "verify-by-known-number",
+            optionText: "Call the customer or have them call a number they already know for your business. Confirm the usual payment process and ask them to wait until the account is secure.",
+            feedback: "Correct. Confirm payment instructions independently and keep the customer from rushing.",
+            consequence: "The customer has a reliable way to check the payment request.",
+            nextStageId: "owner-impersonation-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-3b2",
+            optionKey: "accept-payment-proof",
+            optionText: "Accept a screenshot of a transfer receipt as proof that the new account is yours.",
+            feedback: "A screenshot does not prove that payment details are genuine or that money has reached your account. Verify through your own bank and trusted business process.",
+            consequence: "You may be drawn into a fake payment or account-change scam.",
+            nextStageId: "owner-impersonation-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-3c",
+        stageKey: "trusted-warning-sent",
+        type: "decision",
+        title: "You have reached people through a trusted channel",
+        prompt: "You have warned contacts. What else should you do after securing access to the account?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "owner-impersonation-3c1",
+            optionKey: "report-and-preserve",
+            optionText: "Keep screenshots and times of the suspicious requests, report the account misuse through the platform's official reporting process and tell affected contacts when it is safe to communicate with you again.",
+            feedback: "Correct. Preserve useful evidence, report the abuse and give contacts a clear way to recognise genuine updates.",
+            consequence: "You have a record for follow-up and a safer way to restore trust with contacts.",
+            nextStageId: "owner-impersonation-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-3c2",
+            optionKey: "delete-all-evidence",
+            optionText: "Delete all suspicious messages and screenshots immediately so nobody can see them.",
+            feedback: "Do not rush to erase useful records. Preserve relevant messages and details safely before reporting them.",
+            consequence: "You may lose information that could help the platform or affected people understand what happened.",
+            nextStageId: "owner-impersonation-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-3d",
+        stageKey: "private-information-exposed",
+        type: "decision",
+        title: "You nearly exposed private information",
+        prompt: "You decide not to publish your documents. What should you do instead?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "owner-impersonation-3d1",
+            optionKey: "secure-and-report",
+            optionText: "Warn contacts privately through known channels, secure your account by removing unfamiliar sessions and changing the password, then report the misuse.",
+            feedback: "Correct. You can protect contacts and secure your account without exposing personal documents.",
+            consequence: "You reduce account risk while keeping private information private.",
+            nextStageId: "owner-impersonation-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "owner-impersonation-3d2",
+            optionKey: "send-documents-to-strangers",
+            optionText: "Send your identity documents to people who message you claiming they can verify your account.",
+            feedback: "Do not send identity documents to strangers or unofficial helpers. Use the platform's genuine recovery and reporting process.",
+            consequence: "Your identity information could be misused in another scam.",
+            nextStageId: "owner-impersonation-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "owner-impersonation-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You protect your contacts and regain control",
+        prompt: "You warned people outside the affected account, paused unverified payments, removed unfamiliar sessions, changed your password and enabled two-step verification. You preserved relevant evidence and reported the misuse. Continue monitoring the account and use a known contact channel for important payment changes.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "owner-impersonation-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have reduced the immediate risk",
+        prompt: "You have warned contacts or begun securing the account. Complete the remaining steps: remove unfamiliar sessions, change any exposed password, enable two-step verification, preserve useful evidence and report the misuse through the platform's official process. Confirm payment changes only through a trusted, independent channel.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "owner-impersonation-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your account and contacts may still be at risk",
+        prompt: "Stop sharing private details and do not rely on the affected account for warnings. Use a trusted phone number or another account to alert contacts, pause uncertain payments, then secure the account through the platform's genuine settings. Preserve evidence and report the misuse. If money has been sent, contact the bank or payment provider promptly through an official channel.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
