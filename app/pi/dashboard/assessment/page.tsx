@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, Award, CheckCircle2, ChevronRight, ClipboardCheck, Loader2, ShieldCheck } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
@@ -60,6 +60,7 @@ export default function CyberTrustAssessmentPage() {
   const [review, setReview] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const resultCardRef = useRef<HTMLDivElement>(null);
 
   const loadAvailability = useCallback(async () => {
     setLoading(true);
@@ -143,6 +144,14 @@ export default function CyberTrustAssessmentPage() {
     }
   }
 
+  useEffect(() => {
+    if (!review) return;
+    const frame = window.requestAnimationFrame(() => {
+      resultCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [review]);
+
   const answeredCount = Object.keys(answers).length;
   const questionCountOptions = [...new Set([10, 20, 24, 30, 40, 50, 60, 80, 100].filter((count) => count <= eligibleCount).concat(eligibleCount > 0 ? [eligibleCount] : []))].sort((a, b) => a - b);
   const score = attempt?.score_percent ?? null;
@@ -210,12 +219,13 @@ export default function CyberTrustAssessmentPage() {
             <section className="ct-assessment-session">
               {review ? (
                 <>
-                  <div className="ct-assessment-result">
+                  <div className="ct-assessment-result" ref={resultCardRef}>
                     <div className="ct-assessment-result-icon"><Award size={30}/></div>
                     <span className="ct-eyebrow">ASSESSMENT COMPLETE</span>
                     <h2>{score}%</h2>
                     <p>You answered {attempt.correct_count ?? 0} of {attempt.question_count} questions correctly.</p>
                     <div className="ct-assessment-result-stats"><span>{attempt.question_count} questions</span><span>{attempt.answered_count} answered</span></div>
+                    <p className="ct-assessment-review-prompt">Review your answers below.</p>
                   </div>
                   <h2 className="ct-assessment-review-title">Answer review</h2>
                   {questions.map((question) => (
