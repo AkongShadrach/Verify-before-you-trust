@@ -274,15 +274,19 @@ const inventoryFingerprint = crypto.createHash("sha256").update(inventoryBytes).
 const inventory = JSON.parse(inventoryBytes.toString("utf8"));
 if (!Array.isArray(inventory.questions) || inventory.questions.length !== 960) fail("Expected exactly 960 candidate questions.");
 const candidates = inventory.questions.map(toCandidate);
+const existingContext = loadExistingEditorialContext();
+for (const candidate of candidates) {
+  candidate.existing_editorial_review = existingContext.decisions.get(candidate.source_question_id) ?? null;
+  candidate.existing_canonical_mapping = existingContext.canonical.get(candidate.source_question_id) ?? null;
+}
 const batches = chunk(candidates, batchSize);
 fs.mkdirSync(outputDir, { recursive: true });
 
-let crosswalkExcerpt = "";
-if (fs.existsSync(crosswalkPath)) {
-  const crosswalk = fs.readFileSync(crosswalkPath, "utf8");
-  // Keep the model context focused; the full file is retained in the repository.
-  crosswalkExcerpt = crosswalk.slice(0, 24000);
-}
+const editorialContextSummary = {
+  module_review_decisions_loaded: existingContext.decisions.size,
+  proposed_rewrites_loaded: [...existingContext.decisions.values()].filter(v => v.proposed_rewrite_excerpt).length,
+  exact_canonical_mappings_loaded: existingContext.canonical.size
+};
 
 if (prepareOnly) {
   for (let i = 0; i < batches.length; i++) {
@@ -291,6 +295,7 @@ if (prepareOnly) {
       batch_id: batchId,
       candidate_count: batches[i].length,
       source_inventory: "academy-question-inventory.json",
+      existing_editorial_context: editorialContextSummary,
       review_policy: "AI recommendation only; no approval or publication",
       candidates: batches[i]
     };
