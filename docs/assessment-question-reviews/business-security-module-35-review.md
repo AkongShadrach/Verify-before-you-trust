@@ -176,7 +176,7 @@ D. Allow the application vendor to decide which employee records should receive 
 | CT-A09-M36-L05-Q04 | CT-A09-M35-L06-Q04 | Final verification that access has been removed is covered by the dedicated offboarding completion question. |
 | CT-A09-M36-L05-Q04 | CT-A09-M35-L03-Q03 | Former employee account revocation and verification are part of the same offboarding completion competency. |
 
-Keep all source IDs as provenance. Do not delete or alter Academy questions. Where a canonical is from Module 36, it remains a proposed cross-module canonical and should be reconciled with the independent formal-bank copy when Module 36 receives its final review.
+Keep all source IDs as provenance. Do not delete or alter Academy questions. Module 36 has now received its complete question-level review. The cross-module canonical references are editorial mappings and must still be reconciled with independent formal-bank copies before publication.
 
 ## 4. Cross-module boundaries
 
