@@ -172,12 +172,13 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M39-L04-Q01 | CT-A08-M29-L05-Q02 | Do not restore before attacker access is contained |
 | CT-A09-M39-L04-Q04 | CT-A08-M29-L05-Q02 | Safe ransomware restoration sequence |
 | CT-A09-M40-L01-Q04 | CT-A08-M29-L04-Q01 | Containment purpose and evidence-aware response |
-| CT-A09-M40-L06-Q01 | CT-A09-M39-L01-Q04 | Backup usability evidenced by restore testing |
+| CT-A09-M40-L06-Q01 | CT-A08-M32-L04-Q03 | Backup usability evidenced by restore testing; flattened to the terminal Module 32 canonical |
 
 ## 3. Canonical chains flattened or corrected
 
 | Chain / conflict | Final resolution |
 |---|---|
+| Module 40 backup-test chain | `CT-A09-M40-L06-Q01` maps directly to terminal `CT-A08-M32-L04-Q03`; Module 39's corresponding source already maps to the same terminal backup-test item. |
 | Module 27 recovery-secret chain | Both `CT-A07-M27-L01-Q04` and `CT-A07-M27-L05-Q03` map directly to terminal canonical `CT-A07-M27-L05-Q01`; no intermediate canonical is published separately. |
 | Module 23 HTTPS chain | Module 23 TLS/HTTPS items already merge into Module 22. Module 28's HTTPS source `CT-A07-M28-L02-Q02` now maps directly to `CT-A06-M22-L04-Q01`. |
 | Module 35 sensitive-access cycle | Earlier docs incorrectly mapped L05-Q03 to L06-Q02 and L06-Q02 back to L05-Q03. Corrected: L06-Q02 is the canonical manager-plus-resource-owner decision; L05-Q03 merges into it. |
