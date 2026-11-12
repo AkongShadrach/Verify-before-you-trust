@@ -12,19 +12,19 @@ The review-document directory now contains one review or source-gap record for e
 
 | Review status | Modules | Expected questions | Available questions reviewed |
 |---|---:|---:|---:|
-| Complete question-level review | 37 | 888 | 888 |
-| Partial source review | 2 | 48 | 12 |
-| Source unavailable | 1 | 24 | 0 |
-| **Total** | **40** | **960** | **900** |
+| Complete question-level review | 40 | 960 | 960 |
+| Partial source review | 0 | 0 | 0 |
+| Source unavailable | 0 | 0 | 0 |
+| **Total** | **40** | **960** | **960** |
 
-**Important:** These figures are derived from the module-by-module review documents and their recorded source-coverage findings. They are not a replacement for the earlier automated question-bank inventory. The earlier automated audit reported 960 extracted, structurally valid questions, while the subsequent module-level source inspection found only 900 question records available across these module sources. This is an unresolved source-inventory discrepancy. Do not import or publish based on either count until the exact 60-question difference is reconciled against the current branch and Academy registry.
+**Current verified position:** the corrected audit manifest resolves all 240 curriculum lessons and all 960 expected question slots. All 960 source question records are mapped to their registered source file and Git blob SHA, with zero duplicate IDs, zero provenance mismatches, zero question-ID/lesson mismatches, and four question records per lesson. The earlier 900 figure represented review-document coverage, not source availability. The remaining 60 questions were present in Academy exports but had not yet received question-level editorial review. Modules 02, 18 and 19 have now been reviewed in full and their earlier source-gap documents corrected.
 
 ## 2. Module-by-module review index
 
 | Module | Subject | Review status | Review document |
 |---:|---|---|---|
 | 01 | Verification Mindset | Complete — 24/24 | [Review](verification-mindset-module-01-review.md) |
-| 02 | Pressure and Manipulation | Partial — 8/24; 16 missing | [Source-gap report](pressure-manipulation-module-02-source-gap.md) |
+| 02 | Pressure and Manipulation | Complete — 24/24 | [Review](pressure-manipulation-module-02-source-gap.md) |
 | 03 | Password Security | Complete — 24/24 | [Review](account-security-module-03-review.md) |
 | 04 | Strong Authentication | Complete — 24/24 | [Review](account-security-module-04-review.md) |
 | 05 | Secure Account Recovery | Complete — 24/24 | [Review](account-security-module-05-review.md) |
@@ -40,8 +40,8 @@ The review-document directory now contains one review or source-gap record for e
 | 15 | Impersonation and Fake Support | Complete — 24/24 | [Review](scam-phishing-module-15-review.md) |
 | 16 | Recognise Fake Opportunities | Complete — 24/24 | [Review](scam-phishing-module-16-review.md) |
 | 17 | Specialised Social Engineering Scams | Complete — 24/24 | [Review](scam-phishing-module-17-review.md) |
-| 18 | Protect Your Devices | Partial — 4/24; 20 missing | [Source-gap review](device-security-module-18-review.md) |
-| 19 | Safe Applications and Permissions | Source unavailable — 0/24 | [Source-gap review](device-security-module-19-source-gap.md) |
+| 18 | Protect Your Devices | Complete — 24/24 | [Review](device-security-module-18-review.md) |
+| 19 | Safe Applications and Permissions | Complete — 24/24 | [Review](device-security-module-19-source-gap.md) |
 | 20 | SIM and Mobile Security | Complete — 24/24 | [Review](device-security-module-20-review.md) |
 | 21 | Lost, Stolen and Shared Devices | Complete — 24/24 | [Review](device-security-module-21-review.md) |
 | 22 | Network and Internet Safety | Complete — 24/24 | [Review](device-security-module-22-review.md) |
@@ -64,57 +64,50 @@ The review-document directory now contains one review or source-gap record for e
 | 39 | Business Backup and Recovery | Complete — 24/24 | [Review](business-security-module-39-review.md) |
 | 40 | Business Evidence and Improvement | Complete — 24/24 | [Review](business-security-module-40-review.md) |
 
-## 3. Confirmed source-coverage exceptions
+## 3. Source manifest reconciliation — resolved
 
-### Module 02 — Pressure and Manipulation
+The source-gap conclusions previously recorded for Modules 02, 18 and 19 were false negatives caused by the earlier audit/source-inspection logic. The corrected audit at commit `3d080789f62d48c306d4d05ca07a87896f87cdf2` successfully resolves the complete Academy registry.
 
-- Expected: 24 questions.
-- Present in registered source: 8 questions in Lessons 1–2.
-- Missing: 16 questions in Lessons 3–6.
-- Review outcome for available questions: 2 keep, 6 merge.
-- Source-gap report: `pressure-manipulation-module-02-source-gap.md`.
+**Verified workflow:** [Run 43183264812](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43183264812)  
+**Workflow result:** success  
+**Branch:** `feature/pi-network-integration`  
+**Checked-out commit:** `3d080789f62d48c306d4d05ca07a87896f87cdf2`  
+**Artifact:** `academy-question-audit-reports` (artifact ID `13928030091`)
 
-### Module 18 — Protect Your Devices
+| Audit assertion | Verified result |
+|---|---:|
+| Curriculum modules | 40 |
+| Planned lessons | 240 |
+| Resolved lessons | 240 |
+| Missing lessons | 0 |
+| Expected question slots | 960 |
+| Extracted question records | 960 |
+| Unique question IDs | 960 |
+| Duplicate question IDs | 0 |
+| Structurally valid questions | 960 |
+| Questions requiring structural review | 0 |
+| Lessons with other than four questions | 0 |
+| Source-manifest rows | 960 |
+| Provenance mismatches | 0 |
+| Question-ID/lesson mismatches | 0 |
+| Source completeness | Passed |
 
-- Expected: 24 questions.
-- Present: 4 questions in Lesson 1.
-- Missing: 20 questions in Lessons 2–6.
-- Review outcome for available questions: 2 keep, 2 revise.
-- Source-gap review: `device-security-module-18-review.md`.
+The downloaded artifact was independently inspected. Its source manifest contains exactly 960 rows grouped into 240 lesson groups of four. Every row has a source question ID, expected and resolved lesson IDs, source file, source blob SHA, registered-source membership and a passing lesson-ID match.
 
-### Module 19 — Safe Applications and Permissions
+### Corrected findings for the three affected modules
 
-- Expected: 24 questions.
-- Present: 0.
-- The current `devices.ts` source and adjacent privacy source contain no Module 19 question IDs; the current lesson-content directory has no separate Module 19 file.
-- Source-gap review: `device-security-module-19-source-gap.md`.
+- **Module 02:** all 24 questions (Lessons 1–6) map to `lib/academy/lesson-content/pressure-manipulation.ts`, blob `ba35181f6944c69929bed5d8271769b2c59e8936`.
+- **Module 18:** all 24 questions (Lessons 1–6) map to `lib/academy/lesson-content/devices.ts`, blob `972b6e853df7c6971b2749b8815ac78d2822a8dd`.
+- **Module 19:** all 24 questions (Lessons 1–6) map to the same registered `devices.ts` export and blob.
 
-These exceptions must remain visible in any future dashboard or readiness report. Missing source questions must not be counted as reviewed, rejected, merged or formally approved.
+The original 900 count was the number of questions covered by the review documents before the 60 unreviewed source records were completed. It was not evidence that the other 60 questions were absent. The remaining 60 records have now been reviewed in the updated module documents. The 960 source records are therefore both present and covered by the 40 module review records.
 
-## 4. Critical reconciliation: 960 automated vs 900 module-reviewed source records
+### Required distinction
 
-An earlier automated audit report recorded:
-- 40 curriculum modules and 240 planned/resolved lessons.
-- 960 extracted question records.
-- 960 unique question IDs.
-- 960 structurally valid records.
-
-The later module-by-module content review identified:
-- Module 02: 8 present, 16 missing.
-- Module 18: 4 present, 20 missing.
-- Module 19: 0 present, 24 missing.
-
-This produces 900 available question records in the module-level review documents, a difference of 60 from the automated audit's 960. The discrepancy has now been narrowed with exact-commit source inspection. The workflow log confirms that run `43163255832` checked out commit `f3636f51de32c1cff8bbc0153e5a44d3824d5a2c` and printed 960 extracted, unique, structurally valid questions. However, fetching the source files at that same commit returns the same blobs as the current feature branch and direct inspection of their actual `knowledgeCheck` question objects yields: Module 02 `pressure-manipulation.ts` = 8 questions (Lessons 1–2 only); Module 18 `devices.ts` = 4 questions (Lesson 1 only); Module 19 = 0 questions; Module 21 in that same `devices.ts` file = 24 questions. The relevant source blob SHAs are `ba35181f6944c69929bed5d8271769b2c59e8936` (`pressure-manipulation.ts`) and `972b6e853df7c6971b2749b8815ac78d2822a8dd` (`devices.ts`). The workflow's 960 result therefore cannot currently be reproduced from the exact source snapshot it claims to audit. This is now a confirmed audit reproducibility/logic defect, not merely an unexplained difference between two review counts. Do not use the 960 result as evidence of completeness until the script's runtime resolution and generated JSON are independently reconciled.
-
-**Additional verified evidence:** The workflow log for run `43163255832` records the exact checkout SHA and all 960 summary fields. Direct source inspection at that SHA confirms the two file blob SHAs and question counts above. The workflow artifact is still available, but its reported summary conflicts with the checked-out source. The next audit revision must emit a source-key manifest and assert, for every curriculum lesson, that the resolved content's own `lessonId` matches the requested lesson ID and that exactly four real question objects with unique non-empty IDs are present. A successful process exit must not be treated as proof of complete source coverage when those assertions fail.
-
-**Required reconciliation before assessment-bank import:**
-1. Rerun the audit against the exact current `feature/pi-network-integration` branch commit.
-2. Record the resolved source file path and blob SHA for every question ID.
-3. Produce a 960-row manifest with module, lesson, question ID, source path, source blob SHA and source registry/export membership.
-4. Identify the 60 records that account for the difference and classify each as currently registered, legacy/unregistered, missing from the current branch or duplicate/stale.
-5. Reconcile the manifest with the 40 review documents. No question is considered reviewed merely because it appears in an old generated report.
-6. Only after reconciliation, create the independent formal-bank candidate manifest.
+- **Source completeness:** verified — 960/960 records.
+- **Editorial review coverage:** complete — 960/960 records have a module-level disposition.
+- **Formal-bank approval/publication:** not complete and not implied by this audit. Editorial dispositions remain candidates until independent formal-bank review and approval.
+- **Academy source content:** unchanged. This reconciliation updates only audit logic and review documentation.
 
 ## 5. Cross-module consolidation rules
 
