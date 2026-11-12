@@ -11,9 +11,9 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 11 |
+| Keep | 13 |
 | Revise | 7 |
-| Merge | 6 |
+| Merge | 4 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -149,8 +149,8 @@ D. The employee promises not to open payroll records
 |---|---|---|
 | CT-A09-M35-L06-Q01 | Revise | The lifecycle sequence is correct but abstract. Use a real access request to test that approval precedes provisioning and that reviews and removal follow. |
 | CT-A09-M35-L06-Q02 | Keep — canonical | Retain the complete manager-plus-resource-owner approval decision as the canonical sensitive-access approval item. |
-| CT-A09-M35-L06-Q03 | Merge into Module 36 offboarding records canonical, CT-A09-M36-L05-Q03 | Business-record handling during departure is already covered in the employee offboarding module. Preserve the source ID as provenance. |
-| CT-A09-M35-L06-Q04 | Merge into CT-A09-M36-L05-Q04 | The final check that a departing person's access has been removed is directly covered by Module 36's stronger offboarding completion question. |
+| CT-A09-M35-L06-Q03 | Keep | The elapsed time between an authorised departure and effective access removal is a distinct offboarding-control metric. Retain it as a measurable access-governance competency; do not confuse it with the individual offboarding record. |
+| CT-A09-M35-L06-Q04 | Keep | Temporary or emergency elevated privileges need a named owner and review/expiry point. This is a distinct privileged-access governance control, not an employee offboarding checklist. |
 
 **Proposed rewrite — CT-A09-M35-L06-Q01**
 
@@ -172,8 +172,8 @@ D. Allow the application vendor to decide which employee records should receive 
 | CT-A09-M36-L05-Q04 | CT-A09-M35-L03-Q03 | Former employee access removal and verification belong in the dedicated offboarding completion flow. |
 | CT-A09-M36-L04-Q03 | CT-A09-M35-L04-Q01 | Device identifier, assigned user and handover record are already covered by the onboarding/device handover question. |
 | CT-A09-M35-L06-Q02 | CT-A09-M35-L05-Q03 | Both ask who should validate and approve sensitive access. Retain the more complete manager plus resource-owner decision. |
-| CT-A09-M36-L05-Q03 | CT-A09-M35-L06-Q03 | Business record transfer and preservation during employee departure are covered in Module 36. |
-| CT-A09-M36-L05-Q04 | CT-A09-M35-L06-Q04 | Final verification that access has been removed is covered by the dedicated offboarding completion question. |
+
+
 | CT-A09-M36-L05-Q04 | CT-A09-M35-L03-Q03 | Former employee account revocation and verification are part of the same offboarding completion competency. |
 
 Keep all source IDs as provenance. Do not delete or alter Academy questions. Module 36 has now received its complete question-level review. The cross-module canonical references are editorial mappings and must still be reconciled with independent formal-bank copies before publication.
