@@ -12,6 +12,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
   const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
+  const [evidenceSteps, setEvidenceSteps] = useState<Record<string, boolean>>({});
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
@@ -53,6 +54,40 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                     {item.content && <pre>{item.content}</pre>}
                   </div>
                 ))}
+              </div>
+              <div className="ct-sim-investigation">
+                <div className="ct-sim-investigation-heading">
+                  <span>INVESTIGATION WORKFLOW</span>
+                  <strong>Practise preserving and reporting evidence</strong>
+                  <p>Work through these steps using only the fictional material above. In a real incident, follow your organisation's procedures and relevant official reporting guidance.</p>
+                </div>
+                {[
+                  { id: "secure", title: "1. Stop further exposure", detail: "Do not click suspicious links, send money or share passwords, OTPs or recovery phrases." },
+                  { id: "preserve", title: "2. Preserve the original", detail: "Keep the original message or record where possible. Avoid editing, deleting or forwarding it in a way that loses context." },
+                  { id: "record", title: "3. Record key details", detail: "Note the date, time, platform, sender or account identifier and any transaction reference. Use placeholders in practice." },
+                  { id: "protect", title: "4. Protect affected accounts", detail: "Use official services to secure accounts, contact your bank or provider when relevant, and review active sessions." },
+                  { id: "report", title: "5. Report safely", detail: "Report through the platform and relevant official provider or authority. Share evidence privately through trusted channels, not public posts." },
+                ].map((step) => {
+                  const key = prompt.id + ":" + step.id;
+                  const checked = Boolean(evidenceSteps[key]);
+                  return (
+                    <button
+                      type="button"
+                      className={"ct-sim-investigation-step" + (checked ? " completed" : "")}
+                      key={key}
+                      aria-pressed={checked}
+                      onClick={() => setEvidenceSteps((previous) => ({ ...previous, [key]: !previous[key] }))}
+                    >
+                      <span className="ct-sim-investigation-check">{checked ? "✓" : ""}</span>
+                      <span><strong>{step.title}</strong><small>{step.detail}</small></span>
+                    </button>
+                  );
+                })}
+                <p className="ct-sim-investigation-progress">
+                  {[
+                    "secure", "preserve", "record", "protect", "report"
+                  ].filter((step) => evidenceSteps[prompt.id + ":" + step]).length} of 5 investigation steps completed
+                </p>
               </div>
               {prompt.analysisQuestions?.map((question) => {
                 const selected = evidenceAnswers[question.id];
@@ -117,7 +152,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
               {current.options.length === 0 && <p>This decision has no options yet.</p>}
             </div>
           )}
-          <button className="ct-sim-preview-reset" type="button" onClick={() => { setCurrentStageId(entry?.id ?? null); setEvidenceAnswers({}); }}>
+          <button className="ct-sim-preview-reset" type="button" onClick={() => { setCurrentStageId(entry?.id ?? null); setEvidenceAnswers({}); setEvidenceSteps({}); }}>
             <RotateCcw size={15}/> Restart preview
           </button>
         </div>
