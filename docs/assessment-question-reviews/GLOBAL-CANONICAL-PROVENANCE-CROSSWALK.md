@@ -9,7 +9,7 @@
 
 This register consolidates source-to-canonical mappings recorded in the 40 module review documents. It prevents duplicate assessment items, circular merge references, dangling source IDs and loss of Academy provenance.
 
-**Exact-ID checkpoint:** 150 source-to-canonical mappings are currently explicit. A graph check found 150 unique source IDs, no source mapped to multiple destinations, no cycles and no unflattened chains. This result covers the explicit-ID subset only; module-named destinations listed in Section 4 remain open.
+**Exact-ID checkpoint:** 164 source-to-canonical mappings are currently explicit. A graph check found 164 unique source IDs, no source mapped to multiple destinations, no cycles and no unflattened chains. This result covers the explicit-ID subset only; module-named destinations listed in Section 4 remain open.
 
 - Every merged source ID must resolve to one final retained or revised canonical assessment copy.
 - Preserve every merged Academy source ID as provenance; do not delete or modify Academy lesson questions.
@@ -217,7 +217,7 @@ Some review tables name a destination module or competency but do not identify i
 - **Modules 03–06:** within-module near-duplicate recommendations and cross-module recovery/session destinations described by competency rather than one final source ID.
 - **Modules 07–17:** lesson-relative references (for example `L03-Q01`) must be normalised to full `CT-Axx-Mxx-Lxx-Qxx` IDs.
 - **Module 18:** exact IDs are recorded for Module 19 app permissions, Module 30 account compromise, Module 32 backup testing, Module 17 remote support, Module 03 password reuse and Module 21 IMEI. Lock-screen preview/privacy remains a module-named destination needing exact-ID confirmation.
-- **Modules 26–28:** module-named destinations to Modules 25, 24, 17, 15 and 27 must be flattened to terminal IDs.
+- **Modules 26–28:** exact-ID destinations are now recorded for all merge recommendations in these module reviews, including the Module 27 crypto support-record canonical. Validate each terminal target's Keep/Revise status during formal-bank preparation.
 - **Modules 29–40:** remaining module-named targets include Modules 07, 08, 09, 15, 21, 24, 29, 31, 32 and 38.
 
 ## 5. Validation gates before formal-bank import
