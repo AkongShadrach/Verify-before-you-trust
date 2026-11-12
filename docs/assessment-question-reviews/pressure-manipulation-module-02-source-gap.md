@@ -18,9 +18,9 @@ This corrects the earlier report; it does not alter Academy source content. The 
 
 | Disposition | Count |
 |---|---:|
-| Keep | 3 |
+| Keep | 4 |
 | Revise | 3 |
-| Merge | 18 |
+| Merge | 17 |
 | Exclude | 0 |
 | Specialist review | 0 |
 | **Total reviewed** | **24** |
@@ -31,7 +31,7 @@ This corrects the earlier report; it does not alter Academy source content. The 
 |---|---|---|
 | CT-A01-M02-L01-Q01 | Keep | Clear canonical explanation of artificial urgency reducing independent-checking time. |
 | CT-A01-M02-L01-Q02 | Merge | OTP disclosure to a purported bank caller belongs with Module 15 fake-support/OTP canonical. |
-| CT-A01-M02-L01-Q03 | Merge | Urgent family-money request and secrecy overlaps the stronger family/identity impersonation item in this module, L01-Q03 retained only if the formal-bank copy is selected as canonical; see provenance note below. |
+| CT-A01-M02-L01-Q03 | Keep — canonical | Retain the family-emergency/secrecy scenario as the Module 02 canonical; the repeated L03-Q02 maps here. |
 | CT-A01-M02-L01-Q04 | Keep | Useful distinction: urgency is a risk signal, not proof of fraud; genuine deadlines still require independent verification. |
 | CT-A01-M02-L02-Q01 | Merge | Near-duplicate of L01-Q01; retain L01-Q01 as the artificial-deadline canonical. |
 | CT-A01-M02-L02-Q02 | Merge | Grant activation fee, NIN request and countdown belong with Module 16 opportunity/grant verification. |
@@ -54,7 +54,7 @@ This corrects the earlier report; it does not alter Academy source content. The 
 | CT-A01-M02-L06-Q03 | Merge | After an OTP is disclosed, immediate account-protection response belongs with Module 30 compromised-account response and Module 15 fake-support incident handling. |
 | CT-A01-M02-L06-Q04 | Merge | General identify-claim/action, verify independently and decide framework is Module 01's cross-cutting competency. |
 
-**Canonical/provenance caution:** L01-Q03 was previously retained in the Module 02 review as the family-emergency canonical. The repeated L03-Q02 must map to that one item, not create a second canonical. The disposition table above records L01-Q03 as a merge destination rather than a second retained copy; the corrected final count is therefore **3 Keep, 4 Revise, 17 Merge**. This count supersedes the provisional table above and must be used for the consolidated inventory.
+**Canonical/provenance caution:** L01-Q03 is the family-emergency canonical; the repeated L03-Q02 maps to it. Final disposition count: **4 Keep, 3 Revise, 17 Merge**.
 
 ## 4. Consolidation rules
 
