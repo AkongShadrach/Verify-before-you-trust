@@ -13,8 +13,8 @@
 | Disposition | Count |
 |---|---:|
 | Keep | 14 |
-| Revise | 2 |
-| Merge | 8 |
+| Revise | 3 |
+| Merge | 7 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -82,10 +82,10 @@ D. A statement that the service is successful because the login page loads
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M39-L04-Q01 | Merge into Module 29 recovery-gating canonical | Restoring while attacker access remains active may lead to renewed compromise. Module 29 already teaches containment and verification before recovery. |
-| CT-A09-M39-L04-Q02 | Merge into Module 38 data-exposure canonical | Assessing possible data theft during ransomware and escalating privacy implications is covered by Module 38's business data-exposure response. |
+| CT-A09-M39-L04-Q01 | Merge into CT-A08-M29-L05-Q02 | Do not restore normal operations while attacker access remains active; Module 29 owns the pre-recovery containment gate. |
+| CT-A09-M39-L04-Q02 | Revise | Retain as a distinct ransomware exfiltration-scope competency. Rewrite to ask what evidence can indicate data theft and why encryption alone does not establish whether information was copied; avoid duplicating Module 38's public-folder exposure and notification-duty questions. |
 | CT-A09-M39-L04-Q03 | Merge into CT-A08-M32-L04-Q02 | Checking that a candidate backup predates the incident and is safe to restore is already covered by Module 32's ransomware backup-selection canonical. |
-| CT-A09-M39-L04-Q04 | Merge into Module 29 ransomware-recovery sequence canonical | Containment, evidence preservation, investigation and safe restoration sequence is already covered by Module 29. |
+| CT-A09-M39-L04-Q04 | Merge into CT-A08-M29-L05-Q02 | Safe ransomware restoration sequence maps to Module 29's pre-recovery gate and recovery sequencing item. |
 
 ### Lesson 5 — Developing a Business Recovery Plan
 
