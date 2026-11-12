@@ -32,18 +32,18 @@ All recommendations apply to independent formal-assessment copies only. Academy 
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A01-M01-L01-Q01 | Keep | Foundational definition: pause and test a claim using reliable independent evidence. This is the module's central competency. |
-| CT-A01-M01-L01-Q02 | Merge into Module 14 independent-channel phishing canonical | Using a contact number supplied by an unverified bank warning is a phishing verification example already owned by the phishing/impersonation specialist material. |
-| CT-A01-M01-L01-Q03 | Merge into Module 07 supplier-beneficiary-change canonical | Familiar supplier messaging profile plus changed bank details is the established supplier-payment verification competency. |
-| CT-A01-M01-L01-Q04 | Merge into Module 23 HTTPS/domain-verification canonical | HTTPS protects transport but does not prove the site is legitimate; Module 23 owns website verification. |
+| CT-A01-M01-L01-Q02 | Merge into CT-A05-M15-L05-Q01 | Using a contact number supplied by an unverified bank warning is a phishing verification example already owned by the phishing/impersonation specialist material. |
+| CT-A01-M01-L01-Q03 | Merge into CT-A03-M07-L03-Q01 | Familiar supplier messaging profile plus changed bank details is the established supplier-payment verification competency. |
+| CT-A01-M01-L01-Q04 | Merge into CT-A06-M22-L04-Q01 | HTTPS protects transport but does not prove the site is legitimate; Module 23 owns website verification. |
 
 ### Lesson 2 — Recognising Claims That Need Verification
 
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A01-M01-L02-Q01 | Keep | Branding is not identity proof. Retain as a broad verification principle rather than another detailed phishing-message scenario. |
-| CT-A01-M01-L02-Q02 | Merge into Module 08 receiving-account confirmation canonical | Sender screenshots versus the recipient's own bank/merchant record is payment confirmation, already covered in Module 08. |
+| CT-A01-M01-L02-Q02 | Merge into CT-A03-M08-L01-Q01 | Sender screenshots versus the recipient's own bank/merchant record is payment confirmation, already covered in Module 08. |
 | CT-A01-M01-L02-Q03 | Keep | Strong reasoning competency: evidence may support one detail without validating the entire request. |
-| CT-A01-M01-L02-Q04 | Merge into Module 15 impersonation verification canonical | Verifying an unusual colleague request through a separate trusted channel belongs with impersonation/social-engineering response. |
+| CT-A01-M01-L02-Q04 | Merge into CT-A05-M14-L02-Q04 | Verifying an unusual colleague request through a separate trusted channel belongs with impersonation/social-engineering response. |
 
 ### Lesson 3 — Separating Claims, Facts and Instructions
 
@@ -51,7 +51,7 @@ All recommendations apply to independent formal-assessment copies only. Academy 
 |---|---|---|
 | CT-A01-M01-L03-Q01 | Keep | Distinguishes an account-status claim from the sender's proposed sign-in route. This is a useful general reasoning skill. |
 | CT-A01-M01-L03-Q02 | Keep | Reinforces claim decomposition: one accurate detail does not validate unrelated statements. |
-| CT-A01-M01-L03-Q03 | Merge into Module 16 scholarship/opportunity verification canonical | Scholarship approval, fee and programme verification are already treated in the fake-opportunity module. |
+| CT-A01-M01-L03-Q03 | Merge into CT-A05-M16-L01-Q02 | Scholarship approval, fee and programme verification are already treated in the fake-opportunity module. |
 | CT-A01-M01-L03-Q04 | Revise | The current item tests rewriting a vague claim, but its distractors are weak. Improve it to require a neutral, independently testable question without accepting the sender's framing. |
 
 **Proposed rewrite — CT-A01-M01-L03-Q04**
@@ -70,7 +70,7 @@ D. “Can the sender promise that the warning is genuine?”
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A01-M01-L04-Q01 | Merge into Module 14 independent-channel canonical | A suspicious message supplying its own second phone number is a direct phishing/verification-channel scenario already covered in the phishing module. |
+| CT-A01-M01-L04-Q01 | Merge into CT-A05-M15-L05-Q01 | A suspicious message supplying its own second phone number is a direct phishing/verification-channel scenario already covered in the phishing module. |
 | CT-A01-M01-L04-Q02 | Merge into Module 07 supplier-beneficiary-change canonical | Repeats the familiar supplier account-change callback workflow. |
 | CT-A01-M01-L04-Q03 | Merge into Module 08 receiving-account confirmation canonical | Official receiving-bank records are the canonical payment confirmation source. |
 | CT-A01-M01-L04-Q04 | Keep | Important general concept: independence depends on authority and separation from the original claim, not simply finding another page or contact. |
@@ -79,7 +79,7 @@ D. “Can the sender promise that the warning is genuine?”
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A01-M01-L05-Q01 | Merge into Module 16 grant/opportunity authenticity canonical | Copied grant branding and unauthorised application/payment destinations are already covered by opportunity-scam questions. |
+| CT-A01-M01-L05-Q01 | Merge into CT-A05-M16-L06-Q01 | Copied grant branding and unauthorised application/payment destinations are already covered by opportunity-scam questions. |
 | CT-A01-M01-L05-Q02 | Revise | Screenshot context is valid but generic. Make it test the danger of an old genuine announcement being recirculated as a current offer. |
 | CT-A01-M01-L05-Q03 | Merge into Module 23 HTTPS/domain-verification canonical | Repeats the HTTPS and bank-logo limitation already owned by website verification. |
 | CT-A01-M01-L05-Q04 | Merge into Module 07 supplier-beneficiary-change canonical | Repeats the supplier invoice and changed payment destination workflow. |
@@ -101,8 +101,8 @@ D. Whether the screenshot has been shared in other groups
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A01-M01-L06-Q01 | Revise | The original contrasts low- and high-consequence actions but is too obvious. Test proportionate verification where a seemingly routine action could expose an organisation to material loss. |
-| CT-A01-M01-L06-Q02 | Merge into Module 14 pressure/urgency canonical | Pressure to bypass checks is already a central phishing and social-engineering competency. |
-| CT-A01-M01-L06-Q03 | Merge into Module 08 safe payment-evidence canonical | Transaction references and official confirmations without authentication secrets are covered in payment evidence. |
+| CT-A01-M01-L06-Q02 | Merge into CT-A05-M14-L02-Q04 | Pressure to bypass checks is already a central phishing and social-engineering competency. |
+| CT-A01-M01-L06-Q03 | Merge into CT-A03-M08-L05-Q03 | Transaction references and official confirmations without authentication secrets are covered in payment evidence. |
 | CT-A01-M01-L06-Q04 | Revise | The family callback agreement is useful but broad. Improve it to test a practical verification protocol for a request arriving through a potentially compromised familiar account. |
 
 **Proposed rewrite — CT-A01-M01-L06-Q01**
@@ -133,20 +133,20 @@ D. Trust the message if it uses a family nickname
 
 | Canonical topic | Merged source ID | Reason |
 |---|---|---|
-| Module 14 phishing independent-channel canonical | CT-A01-M01-L01-Q02 | Contact detail supplied by the suspicious message is not independent. |
-| Module 07 supplier-beneficiary-change canonical | CT-A01-M01-L01-Q03 | Familiar profile does not authenticate new bank details. |
-| Module 23 HTTPS/domain canonical | CT-A01-M01-L01-Q04 | HTTPS does not establish website legitimacy. |
-| Module 08 payment-confirmation canonical | CT-A01-M01-L02-Q02 | Sender screenshot is not proof of receipt. |
-| Module 15 impersonation verification canonical | CT-A01-M01-L02-Q04 | Unusual colleague requests require independent identity verification. |
-| Module 16 scholarship/opportunity canonical | CT-A01-M01-L03-Q03 | Verify programme, award and fee through independent official routes. |
-| Module 14 phishing independent-channel canonical | CT-A01-M01-L04-Q01 | A second number supplied by the same suspicious source is not independent. |
-| Module 07 supplier-beneficiary-change canonical | CT-A01-M01-L04-Q02 | Repeated supplier bank-detail callback. |
-| Module 08 payment-confirmation canonical | CT-A01-M01-L04-Q03 | Receiving bank's own record confirms incoming funds. |
-| Module 16 grant/opportunity canonical | CT-A01-M01-L05-Q01 | Copied branding does not authorise a grant offer or payment destination. |
-| Module 23 HTTPS/domain canonical | CT-A01-M01-L05-Q03 | Repeated HTTPS and branding limitation. |
-| Module 07 supplier-beneficiary-change canonical | CT-A01-M01-L05-Q04 | Repeated supplier invoice beneficiary change. |
-| Module 14 urgency/pressure canonical | CT-A01-M01-L06-Q02 | Pressure to bypass checks is already assessed in social engineering. |
-| Module 08 safe payment-evidence canonical | CT-A01-M01-L06-Q03 | Evidence should not contain passwords, OTPs or recovery phrases. |
+| CT-A05-M15-L05-Q01 | CT-A01-M01-L01-Q02 | Contact detail supplied by the suspicious message is not independent. |
+| CT-A03-M07-L03-Q01 | CT-A01-M01-L01-Q03 | Familiar profile does not authenticate new bank details. |
+| CT-A06-M22-L04-Q01 | CT-A01-M01-L01-Q04 | HTTPS does not establish website legitimacy. |
+| CT-A03-M08-L01-Q01 | CT-A01-M01-L02-Q02 | Sender screenshot is not proof of receipt. |
+| CT-A05-M14-L02-Q04 | CT-A01-M01-L02-Q04 | Unusual colleague requests require independent identity verification. |
+| CT-A05-M16-L01-Q02 | CT-A01-M01-L03-Q03 | Verify programme, award and fee through independent official routes. |
+| CT-A05-M15-L05-Q01 | CT-A01-M01-L04-Q01 | A second number supplied by the same suspicious source is not independent. |
+| CT-A03-M07-L03-Q01 | CT-A01-M01-L04-Q02 | Repeated supplier bank-detail callback. |
+| CT-A03-M08-L01-Q01 | CT-A01-M01-L04-Q03 | Receiving bank's own record confirms incoming funds. |
+| CT-A05-M16-L06-Q01 | CT-A01-M01-L05-Q01 | Copied branding does not authorise a grant offer or payment destination. |
+| CT-A06-M22-L04-Q01 | CT-A01-M01-L05-Q03 | Repeated HTTPS and branding limitation. |
+| CT-A03-M07-L03-Q01 | CT-A01-M01-L05-Q04 | Repeated supplier invoice beneficiary change. |
+| CT-A05-M14-L02-Q04 | CT-A01-M01-L06-Q02 | Pressure to bypass checks is already assessed in social engineering. |
+| CT-A03-M08-L05-Q03 | CT-A01-M01-L06-Q03 | Evidence should not contain passwords, OTPs or recovery phrases. |
 
 All 14 merged source IDs remain in provenance. Do not delete or modify Academy source questions.
 
