@@ -10,9 +10,9 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 14 |
+| Keep | 15 |
 | Revise | 4 |
-| Merge into canonical item | 6 |
+| Merge into canonical item | 5 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total source questions reviewed** | **24** |
