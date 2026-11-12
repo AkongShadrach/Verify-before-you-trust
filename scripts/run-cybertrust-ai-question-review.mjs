@@ -149,9 +149,23 @@ function toCandidate(q) {
 function parseMarkdownCells(line) {
   return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
 }
+function extractQuestionContext(content, questionId) {
+  const paragraphs = content.split(/\n\s*\n/);
+  const matches = [];
+  for (let i = 0; i < paragraphs.length; i++) {
+    if (!paragraphs[i].includes(questionId)) continue;
+    const excerpt = [paragraphs[i - 1], paragraphs[i], paragraphs[i + 1]]
+      .filter(Boolean).join("\n\n").trim();
+    if (excerpt && !matches.includes(excerpt)) matches.push(excerpt.slice(0, 1800));
+    if (matches.length >= 3) break;
+  }
+  return matches;
+}
+
 function loadExistingEditorialContext() {
   const decisions = new Map();
   const canonical = new Map();
+  const moduleDocuments = new Map();
   const conflicts = [];
   const missingDocuments = [];
   const moduleFiles = new Map();
@@ -171,53 +185,38 @@ function loadExistingEditorialContext() {
         missingDocuments.push({ module_number: moduleNumber, source_document: filename });
         continue;
       }
+      const content = fs.readFileSync(fullPath, "utf8");
+      moduleDocuments.set(moduleNumber, { source_document: filename, content });
 
-      const lines = fs.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      // Some files use structured Source ID / Decision tables. Parse only
+      // rows inside those tables and only IDs owned by the current module.
       let inDecisionTable = false;
-      for (const line of lines) {
+      for (const line of content.split(/\r?\n/)) {
         if (!line.trim().startsWith("|")) {
-          if (inDecisionTable) inDecisionTable = false;
+          inDecisionTable = false;
           continue;
         }
         const cells = parseMarkdownCells(line);
-        const isDecisionHeader = cells.length >= 3 &&
-          /^source id$/i.test(cells[0]) &&
-          /^decision$/i.test(cells[1]);
-        if (isDecisionHeader) {
+        if (cells.length >= 3 && /^source id$/i.test(cells[0]) && /^decision$/i.test(cells[1])) {
           inDecisionTable = true;
           continue;
         }
         if (!inDecisionTable || cells.length < 3 ||
             !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0])) continue;
-
-        // Only accept source rows owned by this module. Cross-module IDs can
-        // appear in findings, provenance tables and canonical references.
-        const moduleToken = `-M${String(moduleNumber).padStart(2, "0")}-`;
+        const moduleToken = \`-M\${String(moduleNumber).padStart(2, "0")}-\`;
         if (!cells[0].includes(moduleToken)) continue;
-
         const record = {
           module_number: moduleNumber,
           source_document: filename,
           existing_decision: cells[1],
-          existing_finding: cells.slice(2).join(" | ")
+          existing_finding: cells.slice(2).join(" | "),
+          decision_source_type: "explicit_table_row"
         };
         if (decisions.has(cells[0])) {
-          conflicts.push({
-            source_question_id: cells[0],
-            first: decisions.get(cells[0]),
-            duplicate: record
-          });
+          conflicts.push({ source_question_id: cells[0], first: decisions.get(cells[0]), duplicate: record });
           continue;
         }
         decisions.set(cells[0], record);
-      }
-
-      const rewriteRegex = /\*\*Proposed rewrite [—-] (CT-A\d+-M\d+-L\d+-Q\d+)\*\*[\s\S]*?(?=\n\*\*Proposed rewrite|\n### |\n## |$)/g;
-      for (const match of fs.readFileSync(fullPath, "utf8").matchAll(rewriteRegex)) {
-        const id = match[1];
-        const current = decisions.get(id);
-        if (!current || current.module_number !== moduleNumber) continue;
-        current.proposed_rewrite_excerpt = match[0].slice(0, 5000);
       }
     }
   } else {
@@ -242,7 +241,7 @@ function loadExistingEditorialContext() {
     }
   }
 
-  return { decisions, canonical, conflicts, missingDocuments, moduleFileCount: moduleFiles.size };
+  return { decisions, canonical, moduleDocuments, conflicts, missingDocuments, moduleFileCount: moduleFiles.size };
 }
 function validateReview(review, candidate) {
   const errors = [];
@@ -320,31 +319,40 @@ if (!Array.isArray(inventory.questions) || inventory.questions.length !== 960) f
 const candidates = inventory.questions.map(toCandidate);
 const existingContext = loadExistingEditorialContext();
 if (existingContext.moduleFileCount !== 40) {
-  fail(`Expected 40 linked module review documents, found ${existingContext.moduleFileCount}.`);
+  fail(\`Expected 40 linked module review documents, found \${existingContext.moduleFileCount}.\`);
 }
 if (existingContext.missingDocuments.length) {
-  fail(`Missing review documents: ${JSON.stringify(existingContext.missingDocuments)}`);
+  fail(\`Missing review documents: \${JSON.stringify(existingContext.missingDocuments)}\`);
 }
 if (existingContext.conflicts.length) {
-  fail(`Conflicting review rows or canonical mappings: ${JSON.stringify(existingContext.conflicts.slice(0, 10))}`);
+  fail(\`Conflicting structured review rows or canonical mappings: \${JSON.stringify(existingContext.conflicts.slice(0, 10))}\`);
 }
-if (existingContext.decisions.size !== candidates.length) {
-  fail(`Expected exactly ${candidates.length} source decisions, found ${existingContext.decisions.size}. Review context is incomplete; no packets prepared.`);
-}
+let sourceContextCoverage = 0;
 for (const candidate of candidates) {
-  const decision = existingContext.decisions.get(candidate.source_question_id);
-  if (!decision || decision.module_number !== candidate.module_number) {
-    fail(`Missing or wrong-module editorial decision for ${candidate.source_question_id}.`);
+  const moduleDoc = existingContext.moduleDocuments.get(candidate.module_number);
+  if (!moduleDoc) fail(\`Missing module review document for \${candidate.source_question_id}.\`);
+  const narrativeExcerpts = extractQuestionContext(moduleDoc.content, candidate.source_question_id);
+  const explicitDecision = existingContext.decisions.get(candidate.source_question_id) ?? null;
+  if (explicitDecision && explicitDecision.module_number !== candidate.module_number) {
+    fail(\`Wrong-module editorial decision for \${candidate.source_question_id}.\`);
   }
-  candidate.existing_editorial_review = decision;
+  if (narrativeExcerpts.length || explicitDecision) sourceContextCoverage++;
+  candidate.existing_editorial_review = explicitDecision;
+  candidate.module_review_context = {
+    source_document: moduleDoc.source_document,
+    context_type: explicitDecision ? "explicit_decision_and_document_context" :
+      narrativeExcerpts.length ? "narrative_context_only" : "module_document_only",
+    source_id_excerpts: narrativeExcerpts
+  };
   candidate.existing_canonical_mapping = existingContext.canonical.get(candidate.source_question_id) ?? null;
 }
 const batches = chunk(candidates, batchSize);
 fs.mkdirSync(outputDir, { recursive: true });
 
 const editorialContextSummary = {
-  module_review_decisions_loaded: existingContext.decisions.size,
-  proposed_rewrites_loaded: [...existingContext.decisions.values()].filter(v => v.proposed_rewrite_excerpt).length,
+  explicit_module_review_decisions_loaded: existingContext.decisions.size,
+  candidate_source_context_coverage: sourceContextCoverage,
+  narrative_context_candidates: candidates.filter(c => c.module_review_context.context_type === "narrative_context_only").length,
   exact_canonical_mappings_loaded: existingContext.canonical.size,
   linked_module_documents: existingContext.moduleFileCount,
   parser_conflicts: existingContext.conflicts.length,
