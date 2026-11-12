@@ -141,6 +141,14 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A01-M02-L05-Q02 | CT-A05-M16-L01-Q01 | Fake job offer with urgent personal-account onboarding fee |
 | CT-A01-M02-L06-Q04 | CT-A05-M14-L02-Q04 | General pressure to bypass normal verification |
 
+| CT-A09-M34-L03-Q03 | CT-A02-M04-L01-Q04 | Business phishing-resistant authentication method selection |
+| CT-A09-M34-L04-Q01 | CT-A02-M05-L01-Q02 | Obsolete business recovery phone number |
+| CT-A09-M34-L04-Q04 | CT-A02-M05-L06-Q03 | Review recovery ownership when a staff member leaves |
+| CT-A09-M34-L05-Q03 | CT-A09-M36-L05-Q04 | Volunteer departure and delegated-access removal |
+| CT-A09-M36-L03-Q03 | CT-A02-M04-L01-Q04 | Employee passkey/security-key method selection |
+| CT-A09-M36-L04-Q01 | CT-A09-M35-L02-Q01 | Assign access based on approved duties and least privilege |
+| CT-A09-M36-L04-Q02 | CT-A09-M34-L05-Q02 | Avoid generic shared employee logins |
+
 ## 3. Canonical chains flattened or corrected
 
 | Chain / conflict | Final resolution |
