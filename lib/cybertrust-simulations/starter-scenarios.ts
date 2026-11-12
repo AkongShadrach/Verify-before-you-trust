@@ -785,4 +785,680 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-romance-investment-001",
+  "categoryId": "social-engineering",
+  "slug": "romance-scam-investment-pressure",
+  "title": "A New Online Friend Wants You to Invest",
+  "summary": "A person you met online builds trust, then offers a guaranteed crypto investment and asks you to send money.",
+  "scenarioBrief": "You have chatted with someone on Facebook for several weeks. They are affectionate and attentive. They show screenshots of large investment profits and say they can help you earn daily returns. They ask you to install an unfamiliar trading app and transfer money to a wallet they provide.",
+  "learnerContext": "Romance and investment fraud • Everyday life",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise romance-based grooming and investment fraud warning signs.",
+    "Verify financial services independently and reject guaranteed returns.",
+    "Protect money and preserve evidence when a relationship becomes coercive."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "romance-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The person says the investment is a way to build a future together and asks you to start with ₦20,000 today. What is the safest response?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "romance-1a",
+          "optionKey": "pause-verify",
+          "optionText": "Do not send money or install the app. Independently research the platform and discuss the pressure with someone you trust.",
+          "feedback": "Correct. Emotional trust is not financial verification, and guaranteed returns are a warning sign.",
+          "consequence": "You avoid transferring funds to an unverified platform.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "romance-1b",
+          "optionKey": "send-starter",
+          "optionText": "Send the starter amount because you trust the person and can withdraw the profit later.",
+          "feedback": "A small first payment can be used to build confidence before larger demands.",
+          "consequence": "You may be drawn into escalating deposits.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "romance-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "The person becomes angry and says you do not love or trust them unless you borrow money to invest. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "romance-2a1",
+          "optionKey": "end-pressure",
+          "optionText": "Refuse to borrow or send money, stop engaging with the financial pitch, preserve messages and seek trusted support.",
+          "feedback": "Correct. Emotional pressure and requests to borrow are serious warning signs.",
+          "consequence": "You protect yourself from further financial and emotional coercion.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "romance-2a2",
+          "optionKey": "borrow-send",
+          "optionText": "Borrow money quickly to prove your commitment.",
+          "feedback": "A genuine relationship does not require risky payments or borrowing for an unverified investment.",
+          "consequence": "Your financial exposure increases.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "romance-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "Pause and reconsider",
+      "prompt": "You are still exposed to the situation. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "romance-2b1",
+          "optionKey": "stop-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before taking action.",
+          "consequence": "You reduce the risk of further harm.",
+          "nextStageId": "romance-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "romance-2b2",
+          "optionKey": "continue-pressure",
+          "optionText": "Continue because the sender insists the matter is urgent.",
+          "feedback": "Urgency is not proof. Stop and verify independently.",
+          "consequence": "The risk of loss or compromise increases.",
+          "nextStageId": "romance-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "romance-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You paused, protected sensitive information and used a trusted independent channel. Preserve relevant evidence and review the security of any affected accounts or services.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "romance-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction. Preserve relevant messages and transaction details, contact the relevant provider through an official channel, and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-supplier-invoice-001",
+  "categoryId": "business-and-workplace-security",
+  "slug": "supplier-bank-account-change",
+  "title": "A Supplier Sends New Bank Details",
+  "summary": "An email that looks like it came from a regular supplier asks you to pay an invoice into a different account.",
+  "scenarioBrief": "Your small business receives an invoice from a familiar supplier. A follow-up email says their bank account has changed and asks you to pay today. The sender address is almost identical to the supplier's usual address, with one extra character.",
+  "learnerContext": "Small business protection • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 6,
+  "learningObjectives": [
+    "Recognise business email compromise and invoice redirection.",
+    "Verify changes to payment instructions using a previously known contact channel.",
+    "Preserve suspicious messages and strengthen payment approval procedures."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "supplier-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The new account details arrive just before the payment deadline. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "supplier-1a",
+          "optionKey": "call-known-number",
+          "optionText": "Pause payment and call the supplier using a phone number already on file, not the number in the new email.",
+          "feedback": "Correct. Independently confirm account changes through a trusted, previously established channel.",
+          "consequence": "You prevent an unverified payment redirection.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "supplier-1b",
+          "optionKey": "pay-new-account",
+          "optionText": "Pay the new account because the invoice and supplier logo look familiar.",
+          "feedback": "An attacker can copy logos and imitate email addresses. Bank-detail changes need independent confirmation.",
+          "consequence": "Money could be sent to a fraudster's account.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "supplier-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "Your usual contact confirms they did not send the change. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "supplier-2a1",
+          "optionKey": "preserve-alert",
+          "optionText": "Preserve the email and headers, alert the supplier through the known channel, notify your finance team and follow your bank's guidance if payment was attempted.",
+          "feedback": "Correct. Evidence and prompt notification help contain business email compromise.",
+          "consequence": "Your business can investigate and warn relevant parties.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "supplier-2a2",
+          "optionKey": "delete-only",
+          "optionText": "Delete the email and carry on without telling anyone.",
+          "feedback": "Deleting alone loses evidence and leaves the supplier and colleagues unaware of the impersonation.",
+          "consequence": "The attacker may target another invoice or staff member.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "supplier-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "Pause and reconsider",
+      "prompt": "You are still exposed to the situation. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "supplier-2b1",
+          "optionKey": "stop-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before taking action.",
+          "consequence": "You reduce the risk of further harm.",
+          "nextStageId": "supplier-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "supplier-2b2",
+          "optionKey": "continue-pressure",
+          "optionText": "Continue because the sender insists the matter is urgent.",
+          "feedback": "Urgency is not proof. Stop and verify independently.",
+          "consequence": "The risk of loss or compromise increases.",
+          "nextStageId": "supplier-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "supplier-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You paused, protected sensitive information and used a trusted independent channel. Preserve relevant evidence and review the security of any affected accounts or services.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "supplier-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction. Preserve relevant messages and transaction details, contact the relevant provider through an official channel, and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-wallet-malicious-approval-001",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "unexpected-wallet-token-approval",
+  "title": "A Website Asks You to Approve a Wallet Transaction",
+  "summary": "A token reward page asks you to connect your wallet and approve an unfamiliar contract with broad spending permissions.",
+  "scenarioBrief": "A social media post promises free tokens for community members. The page connects to your crypto wallet and displays an approval request. The contract and requested permissions are unfamiliar, and the page urges you to approve before the offer expires.",
+  "learnerContext": "Crypto wallet safety",
+  "difficulty": "advanced",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Understand that wallet approvals can grant permissions beyond a simple connection.",
+    "Inspect transaction details and contract permissions before signing.",
+    "Reject unexpected approvals and use trusted wallet security guidance."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "approval-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The page says the approval is free and necessary to claim the reward. What is safest?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "approval-1a",
+          "optionKey": "reject-inspect",
+          "optionText": "Reject the request. Do not sign an unfamiliar transaction; verify the project and contract using independent trusted sources.",
+          "feedback": "Correct. A signature or token approval can authorize actions with real financial consequences.",
+          "consequence": "Your wallet is not exposed to an unverified permission request.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "approval-1b",
+          "optionKey": "approve-fast",
+          "optionText": "Approve because the page only asks to connect and claim a free reward.",
+          "feedback": "Approval requests can grant spending permissions or authorize malicious actions. Free rewards can be lures.",
+          "consequence": "The contract may gain dangerous permissions over your assets.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "approval-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "You already approved it and now suspect the site was malicious. What next?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "approval-2a1",
+          "optionKey": "revoke-trusted",
+          "optionText": "Use a trusted device and the wallet's official security guidance to review and revoke risky permissions where supported; move remaining assets to a secure wallet if compromise is suspected.",
+          "feedback": "Correct. Treat unexpected approvals seriously and act through trusted wallet tools, never links sent by the suspicious page.",
+          "consequence": "You reduce ongoing exposure and preserve transaction details.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "approval-2a2",
+          "optionKey": "enter-phrase",
+          "optionText": "Return to the reward page and enter your recovery phrase so it can reverse the approval.",
+          "feedback": "A recovery phrase must never be given to a website or support agent. It cannot safely reverse an approval.",
+          "consequence": "Your entire wallet could be compromised.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "approval-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "Pause and reconsider",
+      "prompt": "You are still exposed to the situation. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "approval-2b1",
+          "optionKey": "stop-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before taking action.",
+          "consequence": "You reduce the risk of further harm.",
+          "nextStageId": "approval-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "approval-2b2",
+          "optionKey": "continue-pressure",
+          "optionText": "Continue because the sender insists the matter is urgent.",
+          "feedback": "Urgency is not proof. Stop and verify independently.",
+          "consequence": "The risk of loss or compromise increases.",
+          "nextStageId": "approval-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "approval-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You paused, protected sensitive information and used a trusted independent channel. Preserve relevant evidence and review the security of any affected accounts or services.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "approval-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction. Preserve relevant messages and transaction details, contact the relevant provider through an official channel, and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-stolen-phone-001",
+  "categoryId": "phone-device-and-application-security",
+  "slug": "stolen-phone-account-protection",
+  "title": "Your Phone Is Stolen at a Busy Bus Stop",
+  "summary": "Your phone is missing, and it contains banking apps, email and messaging accounts.",
+  "scenarioBrief": "You discover your phone is missing after boarding a bus. It has a screen lock, but you are unsure whether notifications show message previews. Your SIM and banking apps are on the device.",
+  "learnerContext": "Device theft and recovery • Everyday life",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Prioritise account and SIM protection after device theft.",
+    "Use official device-location and remote-lock tools safely.",
+    "Report the incident and preserve device identifiers without sharing them publicly."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "stolen-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "What should you do first from a trusted device or another phone?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "stolen-1a",
+          "optionKey": "secure-line",
+          "optionText": "Contact your mobile operator through its official channel to block or protect the SIM, and contact your bank to secure mobile banking access.",
+          "feedback": "Correct. Protecting the number and financial access quickly can reduce account takeover risk.",
+          "consequence": "Your SIM and financial accounts receive urgent protection.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "stolen-1b",
+          "optionKey": "post-details",
+          "optionText": "Post your phone number, IMEI and personal details publicly asking strangers to help track it.",
+          "feedback": "Publicly sharing identifiers and personal data can create additional privacy and fraud risks.",
+          "consequence": "Your information may be misused by strangers.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "stolen-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "You can access your account from another trusted device. What is the next safe action?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "stolen-2a1",
+          "optionKey": "remote-secure",
+          "optionText": "Use the official device-finding service to lock or mark the phone lost, change critical account passwords and review active sessions.",
+          "feedback": "Correct. Use official services, secure email first and sign out sessions where possible.",
+          "consequence": "You reduce access to data and linked accounts.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "stolen-2a2",
+          "optionKey": "meet-tracker",
+          "optionText": "Meet someone who claims to have tracked the phone and asks you to pay a release fee in cash.",
+          "feedback": "Do not trust unofficial recovery claims or meet strangers alone. Report theft through appropriate official channels.",
+          "consequence": "You may face another scam or personal safety risk.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "stolen-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "Pause and reconsider",
+      "prompt": "You are still exposed to the situation. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "stolen-2b1",
+          "optionKey": "stop-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before taking action.",
+          "consequence": "You reduce the risk of further harm.",
+          "nextStageId": "stolen-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "stolen-2b2",
+          "optionKey": "continue-pressure",
+          "optionText": "Continue because the sender insists the matter is urgent.",
+          "feedback": "Urgency is not proof. Stop and verify independently.",
+          "consequence": "The risk of loss or compromise increases.",
+          "nextStageId": "stolen-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "stolen-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You paused, protected sensitive information and used a trusted independent channel. Preserve relevant evidence and review the security of any affected accounts or services.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "stolen-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction. Preserve relevant messages and transaction details, contact the relevant provider through an official channel, and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-fake-bank-support-001",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "fake-bank-customer-care-call",
+  "title": "A Caller Claims Your Bank Account Is Under Attack",
+  "summary": "A caller claiming to be bank security asks you to read out an OTP to stop a suspicious transfer.",
+  "scenarioBrief": "You receive a call from someone who knows your name and the name of your bank. They claim there is an attempted transfer and say they can block it if you read out the OTP that has just arrived by SMS.",
+  "learnerContext": "Banking and impersonation • Nigeria",
+  "difficulty": "beginner",
+  "estimatedMinutes": 5,
+  "learningObjectives": [
+    "Recognise bank-support impersonation and OTP theft.",
+    "End suspicious calls and independently contact the bank.",
+    "Report suspected unauthorised transactions promptly."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "bankcall-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The caller sounds professional and says the OTP is needed to cancel the transfer. What do you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "bankcall-1a",
+          "optionKey": "hangup-official",
+          "optionText": "Do not share the OTP. End the call and contact your bank using the number on your card or its official app or website.",
+          "feedback": "Correct. Never disclose an OTP to an incoming caller. Contact the bank independently.",
+          "consequence": "The caller cannot use the code you kept private.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "bankcall-1b",
+          "optionKey": "read-otp",
+          "optionText": "Read the OTP because the caller says they are stopping fraud.",
+          "feedback": "An OTP may authorise a transaction or account action. A caller's claim does not make disclosure safe.",
+          "consequence": "The caller may gain access or approve an action.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "bankcall-2a",
+      "stageKey": "follow-up",
+      "type": "decision",
+      "title": "A new development",
+      "prompt": "You notice a transaction you do not recognise. What now?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "bankcall-2a1",
+          "optionKey": "report-bank",
+          "optionText": "Contact the bank immediately through its official channel, request a block or investigation, and keep the transaction reference and messages.",
+          "feedback": "Correct. Prompt reporting gives the bank a chance to act and creates a record.",
+          "consequence": "You begin the formal response and evidence trail.",
+          "nextStageId": "safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "bankcall-2a2",
+          "optionKey": "call-back-number",
+          "optionText": "Call the number the suspicious caller sends you to resolve the issue.",
+          "feedback": "That number may belong to the same fraud operation. Find contact details independently.",
+          "consequence": "You may be redirected to another impersonator.",
+          "nextStageId": "risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "bankcall-2b",
+      "stageKey": "alternate-follow-up",
+      "type": "decision",
+      "title": "Pause and reconsider",
+      "prompt": "You are still exposed to the situation. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "bankcall-2b1",
+          "optionKey": "stop-verify",
+          "optionText": "Stop the interaction and verify independently using a trusted official channel.",
+          "feedback": "Correct. Pause and verify before taking action.",
+          "consequence": "You reduce the risk of further harm.",
+          "nextStageId": "bankcall-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "bankcall-2b2",
+          "optionKey": "continue-pressure",
+          "optionText": "Continue because the sender insists the matter is urgent.",
+          "feedback": "Urgency is not proof. Stop and verify independently.",
+          "consequence": "The risk of loss or compromise increases.",
+          "nextStageId": "bankcall-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "bankcall-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You paused, protected sensitive information and used a trusted independent channel. Preserve relevant evidence and review the security of any affected accounts or services.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "bankcall-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction. Preserve relevant messages and transaction details, contact the relevant provider through an official channel, and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
