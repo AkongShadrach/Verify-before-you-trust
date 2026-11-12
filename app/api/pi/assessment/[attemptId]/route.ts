@@ -114,7 +114,7 @@ export async function POST(request: NextRequest, context: Context) {
       const selected = submitted[row.question_id];
       const options = row.question?.options;
       const correctIndex = row.question?.correct_option_index;
-      if (!Number.isInteger(selected) || selected < 0 || !Array.isArray(options) || selected >= options.length ||
+      if (typeof selected !== "number" || !Number.isInteger(selected) || selected < 0 || !Array.isArray(options) || selected >= options.length ||
           !Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
         return fail("One or more answers are invalid. Please review your selections.", 400);
       }
