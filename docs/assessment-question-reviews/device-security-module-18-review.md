@@ -2,154 +2,80 @@
 
 **Repository:** `AkongShadrach/Verify-before-you-trust`  
 **Branch:** `feature/pi-network-integration`  
-**Curriculum module:** 18 — Protect Your Devices  
-**Source file:** `lib/academy/lesson-content/devices.ts`  
-**Review scope:** All Module 18 question records currently present in the registered Academy content source
+**Source:** `lib/academy/lesson-content/devices.ts`  
+**Source blob SHA:** `972b6e853df7c6971b2749b8815ac78d2822a8dd`  
+**Question prefix:** `CT-A06-M18`  
+**Expected and verified:** 24 questions across six lessons  
+**Review status:** Complete — all 24 source questions reviewed
 
-## 1. Important source-content limitation
+## 1. Source reconciliation
 
-The curriculum defines six lessons for Module 18:
+The earlier finding that only Module 18 Lesson 1 existed was incorrect. The corrected source manifest maps all 24 Module 18 questions in Lessons 1–6 to the registered `devices.ts` export. The same audit confirms Module 19 also has 24 questions in that file. See audit run [43183264812](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43183264812), commit `3d080789f62d48c306d4d05ca07a87896f87cdf2`: 240/240 lessons resolved, 960 question slots populated, zero provenance mismatches and zero question-ID/lesson mismatches.
 
-1. Understanding Device Security
-2. Understanding Screen Locks and Device Authentication
-3. Why Software and Security Updates Matter
-4. Understanding Malware and Device Infection
-5. Common Ways Devices Become Compromised
-6. Building a Device Security Routine
+This corrects the previous source-gap statement; no Academy source was modified.
 
-However, the current registered Academy content contains only **one Module 18 lesson**, `CT-A06-M18-L01`, with four knowledge-check questions. The other five Module 18 lesson records and their expected 20 questions are not present in the currently registered content files.
-
-The review below therefore covers **4 available questions, not 24**. It would be misleading to invent or mark the missing 20 as reviewed. This is a source-content completeness issue that should be addressed in the Academy lesson-content workstream before the full module assessment review can be closed.
-
-The source lesson is currently marked `draft`. That status is separate from the formal assessment bank's review and publication lifecycle.
-
-## 2. Review outcome for available questions
+## 2. Disposition
 
 | Disposition | Count |
 |---|---:|
-| Keep | 2 |
-| Revise | 2 |
-| Merge | 0 |
+| Keep | 7 |
+| Revise | 7 |
+| Merge | 10 |
 | Exclude | 0 |
-| Specialist review required | 0 |
-| **Available questions reviewed** | **4** |
+| Specialist review | 0 |
+| **Total** | **24** |
 
-These decisions apply only to the four source questions that exist today.
+## 3. Question-level review
 
-## 3. Question-by-question review
-
-### CT-A06-M18-L01-Q01 — What device security means
-
-**Decision: KEEP**
-
-The question asks for the best description of device security. The correct answer appropriately describes a layered combination of settings, updates, applications and safe habits.
-
-**Why it works**
-- Establishes a useful foundational definition.
-- Avoids suggesting that one antivirus application or one setting is sufficient.
-- Fits the introductory lesson and does not duplicate a narrow technical control.
-
-**Editorial note:** Retain the item in the independent formal bank. In a future assessment version, consider using a short scenario to test layered thinking, but no rewrite is necessary now.
-
-### CT-A06-M18-L01-Q02 — Slow device symptoms
-
-**Decision: KEEP**
-
-The question asks what should be concluded when a phone becomes slow. The correct answer states that the symptom requires investigation but does not prove compromise.
-
-**Why it works**
-- Correctly avoids diagnosing malware from one nonspecific symptom.
-- Encourages evidence-based troubleshooting rather than panic or an immediate factory reset.
-- Supports a valuable distinction between a warning sign and proof of compromise.
-
-**Technical note:** Slow performance can result from storage pressure, background processes, battery or hardware issues, software bugs, updates or malware. A single symptom is not sufficient to attribute cause.
-
-### CT-A06-M18-L01-Q03 — Unknown APK sent as bank protection
-
-**Decision: REVISE**
-
-The current question's correct action—do not install an untrusted file and verify the message with the bank—is sound. However, its specific focus on an unknown APK and an unsolicited installation request belongs more directly in Module 19, Safe Applications and Permissions, which explicitly covers application distribution, malicious applications and sideloading.
-
-**Proposed independent formal-bank rewrite**
-
-A phone displays an unexpected warning claiming that the device is no longer secure. It urges you to disable built-in protection and install a “security cleaner” immediately. What is the safest response?
-
-A. Disable the phone's protections so the cleaner can install  
-B. Install it because the warning appeared on the device  
-C. Do not follow the warning's instructions; check the device's security status through its built-in settings or a trusted support route  
-D. Forward the warning to contacts so they can test it
-
-**Correct option:** C
-
-**Explanation:** A warning can be fabricated by a malicious page, advertisement or application. Do not disable protections or install software because an unverified prompt demands it. Check the device through its built-in security settings or a trusted support channel.
-
-**Boundary:** Module 18 tests safe response to device-level security warnings. Module 19 owns application sourcing, permissions, sideloading and removal of suspicious applications.
-
-### CT-A06-M18-L01-Q04 — Protecting the connected email account
-
-**Decision: REVISE**
-
-The current answer correctly notes that email is often used for account recovery and security notifications. The question is valid but overlaps substantially with Modules 03–06, which already cover password security, authentication, account recovery and sessions. A device-security assessment should test the device-specific consequence of leaving a recovery mailbox exposed on an accessible or shared device.
-
-**Proposed independent formal-bank rewrite**
-
-You lend your unlocked phone to someone so they can make a call. Your email inbox is open, and incoming notifications display account-reset codes. What is the best preventive change before lending the device again?
-
-A. Leave the inbox open but reduce screen brightness  
-B. Secure the device before handing it over, close sensitive sessions where appropriate and hide sensitive notification content on the lock screen  
-C. Share the email password so the other person can close the messages  
-D. Turn off all device updates
-
-**Correct option:** B
-
-**Explanation:** An accessible email session and visible recovery notifications can expose the route used to reset other accounts. Lock the device before lending it, avoid leaving sensitive sessions open and configure notification privacy. Do not share passwords or recovery codes.
-
-**Boundary:** Module 18 tests physical device access and local exposure. Detailed password, MFA and account-recovery controls remain in Modules 03–06.
+| Source ID | Decision | Finding / destination |
+|---|---|---|
+| CT-A06-M18-L01-Q01 | Keep | Foundational layered-device-security definition; retain as the module's introductory competency. |
+| CT-A06-M18-L01-Q02 | Keep | Correctly distinguishes a nonspecific symptom from proof of malware; retain. |
+| CT-A06-M18-L01-Q03 | Revise | Reframe away from the generic unknown-APK scenario, which belongs in Module 19; test response to a deceptive device-security warning and use of built-in settings. |
+| CT-A06-M18-L01-Q04 | Revise | Focus the formal copy on protecting a recovery mailbox on an accessible/shared device; avoid repeating generic password and recovery procedures from Modules 03–06. |
+| CT-A06-M18-L02-Q01 | Keep | PIN as biometric fallback is a useful device-authentication competency; clarify that fallback behaviour varies by OS/device. |
+| CT-A06-M18-L02-Q02 | Revise | Combine a unique device passcode with lock-screen privacy; avoid implying that one universal passcode format is suitable for every device. |
+| CT-A06-M18-L02-Q03 | Revise | Use a realistic one-task lending scenario and test restricted/guest mode where available; otherwise keep the device unlocked only under the owner's control. |
+| CT-A06-M18-L02-Q04 | Merge | Lock-screen previews exposing private messages or codes overlap Module 11 privacy/data exposure; preserve this source ID as provenance there. |
+| CT-A06-M18-L03-Q01 | Merge | Manually opening built-in update settings is the same core action as L03-Q04; keep the more complete official-source version. |
+| CT-A06-M18-L03-Q02 | Keep | Updates can remediate known vulnerabilities without guaranteeing safety; retain this precise limitation. |
+| CT-A06-M18-L03-Q03 | Merge | Unsolicited APK security patch overlaps Module 19 sideloading and untrusted application-source coverage. |
+| CT-A06-M18-L03-Q04 | Keep | Official update settings/manufacturer source is a clear, actionable update-channel item; retain as canonical for the lesson. |
+| CT-A06-M18-L04-Q01 | Keep | Clear definition of malware; retain without suggesting that ordinary data use or battery drain is malware. |
+| CT-A06-M18-L04-Q02 | Merge | Loan app requesting excessive contacts/SMS/accessibility permissions overlaps Module 19 application permissions and Module 17 deceptive installation pressure. |
+| CT-A06-M18-L04-Q03 | Revise | Retain the diagnostic caution, but improve the scenario to require corroborating indicators and safe checks rather than listing generic symptoms alone. |
+| CT-A06-M18-L04-Q04 | Merge | Changing an exposed password and reviewing sessions from a trusted device belongs with Module 30 compromised-account response; retain device isolation as context only. |
+| CT-A06-M18-L05-Q01 | Revise | The generic compromise chain is too broad. Rewrite to test a distinct device compromise path and separate the deceptive contact, user action, resulting access and evidence. |
+| CT-A06-M18-L05-Q02 | Merge | Unsolicited remote-control installation and connection code is covered by Module 17 remote-access social engineering; preserve the device safety angle in that canonical. |
+| CT-A06-M18-L05-Q03 | Merge | Password reuse is already covered by Module 03 password-security canonicals; do not repeat it in a device module. |
+| CT-A06-M18-L05-Q04 | Merge | Combined device/account compromise response belongs with Module 30; do not create a second general account-recovery procedure. |
+| CT-A06-M18-L06-Q01 | Merge | Backup restore testing belongs with Module 39 business backup/recovery or the relevant general backup canonical in Module 32; choose the destination based on audience and avoid a business-only canonical for a personal-device competency. |
+| CT-A06-M18-L06-Q02 | Merge | IMEI as a device identifier, not a public live tracker, is covered in Module 21 lost/stolen-device safety; preserve this source ID there. |
+| CT-A06-M18-L06-Q03 | Merge | Preparing remote-lock capability before loss is a Module 21 lost/stolen-device preparedness competency. |
+| CT-A06-M18-L06-Q04 | Revise | Retain as a periodic personal-device maintenance routine, but distinguish it from Module 39 backup governance and Module 21 lost-device response. |
 
 ## 4. Cross-module boundaries
 
-| Related module | Potential overlap | Module 18 boundary |
-|---|---|---|
-| Module 03 — Password Security | Passwords and credentials stored on devices | Keep password construction, reuse and manager use in Module 03. Module 18 tests local device access and exposure. |
-| Module 04 — Strong Authentication | Screen lock and device authentication | Module 18 should cover device unlock controls and physical access. Module 04 remains the home for MFA, passkeys and authentication factors across services. |
-| Module 05 — Secure Account Recovery | Email and recovery notifications | Module 18 tests device-local exposure of recovery channels; Module 05 owns recovery procedures and recovery-factor protection. |
-| Module 06 — Account Sessions and Connected Applications | Active sessions on a device | Module 18 may identify the risk of an accessible device. Detailed session review, OAuth grants and revocation remain in Module 06. |
-| Module 14 — Recognise Phishing Messages | Malicious prompts and urgent warnings | Module 14 owns message-based phishing recognition. Module 18 tests safe device-level response without assuming every warning is malware. |
-| Module 17 — Specialised Social Engineering Scams | Fake remote support and malicious installation pressure | Module 17 owns the impersonation technique; Module 18 owns the baseline device-protection response. |
-| Module 19 — Safe Applications and Permissions | Unknown APKs, application sources and permissions | Move the specific unknown-APK learning objective to Module 19; keep Module 18 focused on broad device security and safe device behaviour. |
-| Module 20 — SIM and Mobile Security | Phone number and mobile-network risks | Keep SIM replacement, number porting and carrier protections in Module 20. |
-| Module 21 — Lost Devices | Lost or stolen device response | Module 18 should cover preventive device security; Module 21 owns the response after a device is missing or stolen. |
+- **Module 03:** password creation, reuse, managers and credential exposure. Module 18 covers device-local controls.
+- **Module 04:** authentication factors and MFA. Module 18 covers device unlock and local access.
+- **Module 11:** lock-screen disclosure and personal information exposure.
+- **Module 17:** deceptive remote-support and social-engineering techniques. Module 18 covers the device-side protection response.
+- **Module 19:** app distribution, APKs, permissions, sideloading and safe app removal.
+- **Module 21:** lost/stolen devices, IMEI limitations, remote lock and device recovery preparation.
+- **Module 30:** compromised accounts/devices, session revocation and account recovery.
+- **Module 32/39:** backup verification and restoration. Personal-device copies must not be routed into a business-only question where the competency differs.
 
-## 5. Technical and editorial safeguards for the remaining five lessons
+## 5. Technical accuracy safeguards
 
-When the missing lesson content is created, the formal assessment questions should cover these distinct competencies without simply repeating the four available items:
+1. A slow, hot or fast-draining phone is not proof of malware; assess corroborating evidence.
+2. Biometrics may fall back to a PIN/passcode after restart, failed attempts or other platform-defined events; do not state identical behaviour for every device.
+3. Updates reduce known vulnerabilities but do not guarantee that attacks cannot succeed.
+4. An APK is a package format, not inherently malicious; evaluate source, publisher, integrity and update channel in Module 19.
+5. Remote access should not be granted to unsolicited callers. Do not imply that knowing a bank name authenticates a caller.
+6. Removing an app does not reverse credential exposure or automatically revoke sessions.
+7. IMEI identifies a device for legitimate carrier/support processes; it is not a public live GPS tracking tool.
+8. A factory reset may destroy evidence and does not itself secure online accounts.
 
-- **Screen locks and device authentication:** strong, unique device unlock methods; biometric convenience and limitations; lock-screen notification privacy; failed-attempt and auto-lock settings; distinguish device unlock from account MFA.
-- **Software and security updates:** supported operating systems; timely security updates; official update mechanisms; risks of unsupported devices; avoid implying that every update is risk-free or that updates alone prevent compromise.
-- **Malware and device infection:** distinguish malware from ordinary performance problems; recognise suspicious behaviour without overdiagnosis; understand spyware, banking trojans and malicious configuration profiles at an appropriate learner level; safe isolation and reporting.
-- **Common compromise routes:** malicious applications, phishing, unsafe downloads, exposed devices, insecure configurations and social engineering; avoid making any one symptom conclusive.
-- **Device security routine:** backups, update checks, screen lock, app review, notification privacy, device-finding readiness and safe physical handling; distinguish preventive preparation from incident response after loss.
+## 6. Formal-bank readiness
 
-These are coverage recommendations, not a substitute for reviewing source questions that do not yet exist.
-
-## 6. Formal assessment-bank implementation instructions
-
-- Keep the four original Academy questions unchanged.
-- Create independent formal-bank copies only.
-- Apply the two proposed rewrites to Q03 and Q04 in the independent formal bank.
-- Preserve source IDs and provenance for both revised items.
-- Do not invent source IDs or create placeholder questions for the five missing lessons.
-- Do not treat this partial review as full Module 18 approval.
-- When the missing lesson content becomes available, review all new questions and compare them with Modules 03–06 and 14–21 before approving the module's full assessment set.
-- Keep correct answers server-side; do not expose answer keys or correct option IDs to learners.
-- Preserve immutable question/option snapshots for completed assessment attempts.
-
-## 7. Final recommendation
-
-**Available content:** 4 questions reviewed — 2 keep, 2 revise, 0 merge, 0 exclude, 0 specialist escalation.
-
-**Module status:** Partial review only. Five of the six curriculum lessons are missing from the currently registered Academy content source, so 20 expected knowledge-check questions are not available for review.
-
-The immediate priority is to complete or register the five missing lesson-content records. Once they exist, the remaining Module 18 assessment questions can be reviewed properly. The existing Academy source file has not been modified by this review.
-
-**Next module:** Do not mark Module 18 complete until its missing source content is supplied. The next full module review should proceed only after the Module 18 content gap is resolved, or the user explicitly chooses to continue past it and return later.
+All 24 source records have been reviewed. Candidate dispositions are not approval or publication. Any revised formal copy must preserve the source ID and lesson version, have stable independent option IDs, keep the correct answer server-side, and pass independent formal-bank review before publication.
