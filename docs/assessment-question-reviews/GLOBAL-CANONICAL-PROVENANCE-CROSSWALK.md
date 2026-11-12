@@ -157,11 +157,11 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 
 Some review tables name a destination module or competency but do not identify its exact canonical question ID. These must not be silently treated as resolved. The next crosswalk pass must normalise:
 
-- **Module 01:** destinations to Modules 07, 08, 14, 15, 16 and the cross-cutting urgency/pressure competency.
+- **Module 01:** the principal payment, phishing, opportunity and HTTPS destinations now have exact IDs. Remaining lesson-relative source dispositions and revised candidates still need terminal-status checks.
 - **Module 02:** exact IDs are now recorded for family emergency, sextortion, authority threats, caller impersonation, contact-number verification, authentication/authorisation, crypto claim, grant/job fees, supplier-beneficiary changes and OTP response. The composite grant/OTP rewrite remains a distinct revision candidate rather than a merge.
 - **Modules 03–06:** within-module near-duplicate recommendations and cross-module recovery/session destinations described by competency rather than one final source ID.
 - **Modules 07–17:** lesson-relative references (for example `L03-Q01`) must be normalised to full `CT-Axx-Mxx-Lxx-Qxx` IDs.
-- **Module 18:** exact destinations for Module 11 lock-screen privacy, Module 19 app permissions, Module 30 account compromise, Module 32 backup testing and Module 21 IMEI.
+- **Module 18:** exact IDs are recorded for Module 19 app permissions, Module 30 account compromise, Module 32 backup testing, Module 17 remote support, Module 03 password reuse and Module 21 IMEI. Lock-screen preview/privacy remains a module-named destination needing exact-ID confirmation.
 - **Modules 26–28:** module-named destinations to Modules 25, 24, 17, 15 and 27 must be flattened to terminal IDs.
 - **Modules 29–40:** remaining module-named targets include Modules 07, 08, 09, 15, 21, 24, 29, 31, 32 and 38.
 
@@ -171,7 +171,7 @@ Some review tables name a destination module or competency but do not identify i
 2. Every merged source ID maps to exactly one terminal canonical ID.
 3. Every terminal canonical exists in the inventory and is marked Keep or has a completed approved rewrite.
 4. No canonical is itself merged unless the chain is flattened and its terminal item is explicitly recorded.
-5. No cycles, self-references, missing IDs or ambiguous multi-target mappings remain.
+5. The explicit-ID subset has been checked for cycles and multiple destinations; no cycles remain in that subset. Full validation remains open until every module-named destination is normalized.
 6. Each terminal item preserves all merged source IDs, lesson IDs and source versions as lineage.
 7. Every revised candidate has a complete independent formal-bank rewrite, correct answer, explanation, stable option IDs and question-level primary domain.
 8. Formal approval and publication remain separate from editorial review.
