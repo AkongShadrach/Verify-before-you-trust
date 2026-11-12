@@ -18,9 +18,9 @@ This corrects the previous source-gap statement; no Academy source was modified.
 
 | Disposition | Count |
 |---|---:|
-| Keep | 6 |
+| Keep | 7 |
 | Revise | 7 |
-| Merge | 11 |
+| Merge | 10 |
 | Exclude | 0 |
 | Specialist review | 0 |
 | **Total** | **24** |
@@ -51,7 +51,7 @@ This corrects the previous source-gap statement; no Academy source was modified.
 | CT-A06-M18-L05-Q04 | Merge | Combined device/account compromise response belongs with Module 30; do not create a second general account-recovery procedure. |
 | CT-A06-M18-L06-Q01 | Merge | Backup restore testing belongs with Module 39 business backup/recovery or the relevant general backup canonical in Module 32; choose the destination based on audience and avoid a business-only canonical for a personal-device competency. |
 | CT-A06-M18-L06-Q02 | Merge | IMEI as a device identifier, not a public live tracker, is covered in Module 21 lost/stolen-device safety; preserve this source ID there. |
-| CT-A06-M18-L06-Q03 | Merge | Preparing remote-lock capability before loss is a Module 21 lost/stolen-device preparedness competency. |
+| CT-A06-M18-L06-Q03 | Keep | Preparing remote-lock capability before loss is a distinct preventive competency not directly duplicated by Module 21's incident-time remote-lock/erase decisions. Retain as a preparedness item or revise to include pre-incident setup and a safe test. |
 | CT-A06-M18-L06-Q04 | Revise | Retain as a periodic personal-device maintenance routine, but distinguish it from Module 39 backup governance and Module 21 lost-device response. |
 
 ## 4. Cross-module boundaries
