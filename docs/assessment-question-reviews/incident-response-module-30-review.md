@@ -11,9 +11,9 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 9 |
+| Keep | 8 |
 | Revise | 7 |
-| Merge | 8 |
+| Merge | 9 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -232,7 +232,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 ## 7. Final recommendation
 
-**Disposition: 9 keep, 7 revise, 8 merge, 0 exclude and 0 specialist escalation (24 total).**
+**Disposition: 8 keep, 7 revise, 9 merge, 0 exclude and 0 specialist escalation (24 total).**
 
 Module 30 should focus on the account/device compromise lifecycle: how access is gained, how to distinguish compromise from ordinary access failure, how attackers maintain persistence, how to contain compromised email and social accounts, how device loss affects account recovery, and how to validate a completed recovery. Repeated device-loss mechanics and generic recovery advice should remain in their stronger specialist modules.
 
