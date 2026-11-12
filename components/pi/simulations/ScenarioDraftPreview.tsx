@@ -51,7 +51,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                   <div className="ct-sim-evidence-item" key={prompt.id + "-" + index}>
                     <span>SIMULATED · {item.label}</span>
                     {item.filename && <small>{item.filename}</small>}
-                    {item.content && <pre>{item.content}</pre>}
+                    {item.content && <pre>{item.content.replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\t/g, "\t")}</pre>}
                   </div>
                 ))}
               </div>
