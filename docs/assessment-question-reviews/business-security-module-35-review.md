@@ -128,7 +128,7 @@ D. Assume that personal devices cannot create business security risks
 |---|---|---|
 | CT-A09-M35-L05-Q01 | Keep | Tests the mover process: reassess access against new duties rather than retaining the former role's permissions. |
 | CT-A09-M35-L05-Q02 | Keep | Useful temporary overlap scenario. A defined scope, accountable owner and expiry prevent handover access becoming permanent. |
-| CT-A09-M35-L05-Q03 | Merge into CT-A09-M35-L06-Q02 | Both ask who should approve sensitive resource access. Retain the fuller item that includes the authorised manager and resource owner. |
+| CT-A09-M35-L05-Q03 | Merge into CT-A09-M35-L06-Q02 | L06-Q02 is the fuller item: the authorised manager confirms the employee's duties and the resource owner approves access to the sensitive resource. |
 | CT-A09-M35-L05-Q04 | Revise | The correct evidence concept is sound but generic. Test evidence of both approval and actual effective-permission change, rather than relying on HR title updates or verbal assurance. |
 
 **Proposed rewrite — CT-A09-M35-L05-Q04**
@@ -148,7 +148,7 @@ D. The employee promises not to open payroll records
 | Source ID | Decision | Editorial finding |
 |---|---|---|
 | CT-A09-M35-L06-Q01 | Revise | The lifecycle sequence is correct but abstract. Use a real access request to test that approval precedes provisioning and that reviews and removal follow. |
-| CT-A09-M35-L06-Q02 | Merge into CT-A09-M35-L05-Q03 | Both ask who validates sensitive access. Keep the more complete formulation: authorised manager confirms the duty and the resource owner approves access to the resource. |
+| CT-A09-M35-L06-Q02 | Keep — canonical | Retain the complete manager-plus-resource-owner approval decision as the canonical sensitive-access approval item. |
 | CT-A09-M35-L06-Q03 | Merge into Module 36 offboarding records canonical, CT-A09-M36-L05-Q03 | Business-record handling during departure is already covered in the employee offboarding module. Preserve the source ID as provenance. |
 | CT-A09-M35-L06-Q04 | Merge into CT-A09-M36-L05-Q04 | The final check that a departing person's access has been removed is directly covered by Module 36's stronger offboarding completion question. |
 
