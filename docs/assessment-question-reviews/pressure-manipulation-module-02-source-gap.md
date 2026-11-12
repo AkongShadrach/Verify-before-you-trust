@@ -30,7 +30,7 @@ This corrects the earlier report; it does not alter Academy source content. The 
 | Source ID | Decision | Reason / destination |
 |---|---|---|
 | CT-A01-M02-L01-Q01 | Keep | Clear canonical explanation of artificial urgency reducing independent-checking time. |
-| CT-A01-M02-L01-Q02 | Merge | OTP disclosure to a purported bank caller belongs with Module 15 fake-support/OTP canonical. |
+| CT-A01-M02-L01-Q02 | Merge | OTP disclosure to a purported bank caller maps to Module 15 canonical CT-A05-M15-L01-Q01 or the more specific post-disclosure response CT-A05-M15-L03-Q04; retain only the item that matches the tested stage. |
 | CT-A01-M02-L01-Q03 | Keep — canonical | Retain the family-emergency/secrecy scenario as the Module 02 canonical; the repeated L03-Q02 maps here. |
 | CT-A01-M02-L01-Q04 | Keep | Useful distinction: urgency is a risk signal, not proof of fraud; genuine deadlines still require independent verification. |
 | CT-A01-M02-L02-Q01 | Merge | Near-duplicate of L01-Q01; retain L01-Q01 as the artificial-deadline canonical. |
@@ -39,20 +39,20 @@ This corrects the earlier report; it does not alter Academy source content. The 
 | CT-A01-M02-L02-Q04 | Merge | General independent verification of a purported deadline belongs with Module 01's cross-cutting verification method. |
 | CT-A01-M02-L03-Q01 | Revise | Keep the authority-pressure competency but sharpen the distinction between a threat, an asserted official identity and an independently verified legal process; do not imply all official contact is fraudulent. |
 | CT-A01-M02-L03-Q02 | Merge | Repeats the family-emergency secrecy scenario in L01-Q03; retain one canonical and preserve both source IDs. |
-| CT-A01-M02-L03-Q03 | Merge | Extortion/sextortion response is covered more specifically in Module 17; preserve evidence, avoid further disclosure and seek trusted support. |
-| CT-A01-M02-L03-Q04 | Merge | General fear-based manipulation principle is cross-cutting and substantially repeats Module 01's verification mindset. |
-| CT-A01-M02-L04-Q01 | Merge | Executive-name/photo payment impersonation overlaps Module 15 executive impersonation and Module 07 payment-change controls. |
-| CT-A01-M02-L04-Q02 | Merge | Caller knowledge of personal transaction details does not authenticate the caller; overlaps Module 15 fake-support and Module 04 OTP protection. |
-| CT-A01-M02-L04-Q03 | Merge | Do not use contact details supplied by the suspicious message; covered by Module 14/15 independent-channel verification. |
-| CT-A01-M02-L04-Q04 | Merge | Authentication versus authorisation is already owned by the stronger Module 04 canonical item. |
+| CT-A01-M02-L03-Q03 | Merge | Extortion/sextortion response maps to Module 17 canonical CT-A05-M17-L01-Q03; preserve evidence, avoid further disclosure and seek trusted support. |
+| CT-A01-M02-L03-Q04 | Merge | General fear-based manipulation principle maps to Module 01's pressure-response canonical CT-A01-M01-L06-Q02. |
+| CT-A01-M02-L04-Q01 | Merge | Executive-name/photo payment impersonation maps to Module 15 executive-payment control CT-A05-M15-L04-Q03; payment-change handling remains in Module 07. |
+| CT-A01-M02-L04-Q02 | Merge | Caller knowledge of personal transaction details does not authenticate the caller; map to Module 15 caller-impersonation canonical CT-A05-M15-L01-Q01. |
+| CT-A01-M02-L04-Q03 | Merge | Do not use contact details supplied by the suspicious message; map to Module 15 supplier-change/contact canonical CT-A05-M15-L05-Q01. |
+| CT-A01-M02-L04-Q04 | Merge | Authentication versus authorisation maps to Module 04 canonical CT-A02-M04-L01-Q01. |
 | CT-A01-M02-L05-Q01 | Merge | Grant fee plus NIN plus countdown is an opportunity-verification scenario owned by Module 16. |
 | CT-A01-M02-L05-Q02 | Merge | Fake job offer and onboarding payment belongs with Module 16 fake-opportunity/job-scam coverage. |
-| CT-A01-M02-L05-Q03 | Merge | Airdrop page asking for a recovery phrase belongs with Module 28 crypto-scam coverage and Module 24 secret protection. |
+| CT-A01-M02-L05-Q03 | Merge | Airdrop page asking for a recovery phrase maps to Module 28 unsolicited crypto-page canonical CT-A07-M28-L02-Q03; retain Module 24 recovery-secret lineage. |
 | CT-A01-M02-L05-Q04 | Keep | Social-proof/FOMO question adds a distinct manipulation mechanism; retain if its formal version asks learners to evaluate testimonials/screenshots as weak evidence. |
 | CT-A01-M02-L06-Q01 | Revise | Composite grant-fee plus OTP scenario bundles two independent claims. Rewrite to test how to separate and verify the grant/payment claim from the bank-security/OTP claim, without duplicating either canonical item. |
 | CT-A01-M02-L06-Q02 | Revise | Secrecy, changed destination and urgency is a useful combined-risk scenario, but the formal version must test recognition of the combined pattern rather than repeat Module 07's beneficiary-change procedure. |
-| CT-A01-M02-L06-Q03 | Merge | After an OTP is disclosed, immediate account-protection response belongs with Module 30 compromised-account response and Module 15 fake-support incident handling. |
-| CT-A01-M02-L06-Q04 | Merge | General identify-claim/action, verify independently and decide framework is Module 01's cross-cutting competency. |
+| CT-A01-M02-L06-Q03 | Merge | After an OTP is disclosed, immediate response maps to Module 15 canonical CT-A05-M15-L03-Q04. |
+| CT-A01-M02-L06-Q04 | Merge | General identify-claim/action, verify independently and decide framework maps to Module 01 pressure-response canonical CT-A01-M01-L06-Q02. |
 
 **Canonical/provenance caution:** L01-Q03 is the family-emergency canonical; the repeated L03-Q02 maps to it. Final disposition count: **4 Keep, 3 Revise, 17 Merge**.
 
