@@ -2,6 +2,13 @@ name: CyberTrust AI Review Context Validation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/pi-network-integration
+    paths:
+      - '.github/workflows/cybertrust-ai-review-context-validation.yml'
+      - 'scripts/run-cybertrust-ai-question-review.mjs'
+      - 'docs/assessment-question-reviews/**'
 
 permissions:
   contents: read
