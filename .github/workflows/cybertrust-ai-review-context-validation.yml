@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/cybertrust-ai-review-context-validation.yml'
       - 'scripts/run-cybertrust-ai-question-review.mjs'
+      - 'scripts/import-cybertrust-assessment-candidates.mjs'
+      - '.github/workflows/cybertrust-assessment-candidate-import.yml'
       - 'docs/assessment-question-reviews/**'
 
 permissions:
@@ -33,6 +35,9 @@ jobs:
 
       - name: Rebuild Academy question inventory
         run: node scripts/audit-academy-question-bank.mjs
+
+      - name: Validate the no-AI candidate import (dry run)
+        run: node scripts/import-cybertrust-assessment-candidates.mjs
 
       - name: Validate and prepare editorial context (no AI calls)
         run: node scripts/run-cybertrust-ai-question-review.mjs
