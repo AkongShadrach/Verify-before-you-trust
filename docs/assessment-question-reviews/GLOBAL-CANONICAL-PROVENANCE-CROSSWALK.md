@@ -174,6 +174,11 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M40-L06-Q01 | CT-A08-M32-L04-Q03 | Backup usability evidenced by restore testing; flattened to the terminal Module 32 canonical |
 
 
+| CT-A05-M15-L06-Q02 | CT-A05-M15-L03-Q04 | Duplicate response after OTP disclosure to fake bank support |
+| CT-A05-M16-L03-Q04 | CT-A05-M16-L02-Q04 | Immediate response after paying a suspected fake opportunity fee |
+| CT-A05-M16-L05-Q04 | CT-A05-M16-L02-Q04 | Immediate response after paying a suspected fake giveaway organiser |
+| CT-A05-M16-L06-Q02 | CT-A05-M16-L05-Q03 | Charity registration does not establish authorisation of a specific fundraiser |
+
 ## 3. Canonical chains flattened or corrected
 
 | Chain / conflict | Final resolution |
