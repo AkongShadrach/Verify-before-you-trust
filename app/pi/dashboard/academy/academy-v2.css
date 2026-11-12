@@ -202,3 +202,6 @@
 .ct-assessment-app .ct-spin{animation:ct-assessment-spin 1s linear infinite}
 @keyframes ct-assessment-spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.ct-assessment-app .ct-assessment-mode-grid{grid-template-columns:1fr}.ct-assessment-app .ct-assessment-start-row,.ct-assessment-app .ct-assessment-submit-row{align-items:stretch;flex-direction:column}.ct-assessment-app .ct-assessment-start-row button,.ct-assessment-app .ct-assessment-submit-row button{width:100%}.ct-assessment-app .ct-assessment-question-meta{flex-direction:column}.ct-assessment-app .ct-assessment-result-stats{flex-wrap:wrap}.ct-assessment-app .ct-assessment-question{padding:16px}}
+
+.ct-assessment-app .ct-assessment-result{scroll-margin-top:24px}
+.ct-assessment-app .ct-assessment-review-prompt{margin:14px 0 0;color:#83d9d0;font-size:.82rem;font-weight:650;line-height:1.6}
