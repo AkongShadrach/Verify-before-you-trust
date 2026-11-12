@@ -1192,3 +1192,43 @@
 .ct-sim-preview-reset{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 12px;border:1px solid rgba(120,166,190,.25);border-radius:9px;background:transparent;color:#b9ccd7;font:inherit;font-size:.82rem;cursor:pointer}
 .ct-sim-preview-empty{margin-top:20px;padding:25px;border:1px dashed rgba(120,166,190,.3);border-radius:12px;color:#a9bdcb;text-align:center}
 @media(max-width:600px){.ct-sim-preview{padding:16px}.ct-sim-preview-header{flex-direction:column}.ct-sim-preview-stage{padding:16px}}
+
+
+/* Dedicated CyberTrust Simulation Centre */
+.ct-sim-centre{max-width:1240px}
+.ct-sim-topbar-tag{display:inline-flex;align-items:center;gap:7px;color:#8fd7ce;font-size:.67rem;font-weight:850;letter-spacing:.1em}
+.ct-sim-centre-hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:28px;padding:14px 0 34px}
+.ct-sim-centre-hero .ct-eyebrow{display:inline-flex;align-items:center;gap:7px}
+.ct-sim-centre-hero h1,.ct-sim-play-heading h1{max-width:800px;margin:15px 0 12px;color:#fff;font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.08;letter-spacing:-.06em}
+.ct-sim-centre-hero h1 span{color:#53c6bd}
+.ct-sim-centre-hero>div:first-child>p,.ct-sim-play-heading>p{max-width:760px;color:#a9bdcb;font-size:.94rem;line-height:1.8}
+.ct-sim-hero-stat{display:grid;gap:5px;padding:20px;border:1px solid rgba(83,198,189,.25);border-radius:14px;background:linear-gradient(145deg,rgba(18,54,66,.85),rgba(11,32,46,.95))}
+.ct-sim-hero-stat strong{color:#fff;font-size:2.3rem;line-height:1}
+.ct-sim-hero-stat>span{color:#53c6bd;font-size:.62rem;font-weight:900;letter-spacing:.12em}
+.ct-sim-hero-stat small{margin-top:6px;color:#9fb3c1;font-size:.72rem;line-height:1.5}
+.ct-sim-category-row{display:flex;gap:8px;overflow-x:auto;padding:5px 0 18px}
+.ct-sim-category-row button{flex:0 0 auto;min-height:38px;padding:0 14px;border:1px solid rgba(120,166,190,.22);border-radius:999px;background:#0c2231;color:#a9bdcb;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+.ct-sim-category-row button.active{border-color:rgba(83,198,189,.55);background:rgba(83,198,189,.13);color:#9ce8df}
+.ct-sim-library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 0 18px}
+.ct-sim-library-heading h2{margin:8px 0 0;color:#fff;font-size:1.4rem;letter-spacing:-.04em}
+.ct-sim-library-heading>span{color:#8fa5b4;font-size:.75rem}
+.ct-sim-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.ct-sim-library-card{display:flex;flex-direction:column;min-height:265px;padding:20px;border:1px solid rgba(120,166,190,.2);border-radius:13px;background:linear-gradient(150deg,#102a3a,#0b202e)}
+.ct-sim-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#53c6bd;font-size:.59rem;font-weight:900;letter-spacing:.12em}
+.ct-sim-difficulty{padding:5px 8px;border-radius:99px;background:rgba(83,198,189,.1);color:#9ce8df;font-size:.61rem;letter-spacing:0;text-transform:capitalize}
+.ct-sim-difficulty.intermediate{background:rgba(232,184,91,.1);color:#e8c47b}
+.ct-sim-difficulty.advanced{background:rgba(220,120,120,.1);color:#efaaaa}
+.ct-sim-library-card h3{margin:19px 0 8px;color:#fff;font-size:1.02rem;line-height:1.4}
+.ct-sim-library-card>p{margin:0;color:#a9bdcb;font-size:.79rem;line-height:1.7}
+.ct-sim-card-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding:18px 0 14px;color:#8299a9;font-size:.68rem}
+.ct-sim-card-meta span{display:inline-flex;align-items:center;gap:6px}
+.ct-sim-library-card>button{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:0 13px;border:1px solid rgba(83,198,189,.32);border-radius:8px;background:rgba(83,198,189,.08);color:#9ce8df;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
+.ct-sim-library-card>button:hover{background:rgba(83,198,189,.16)}
+.ct-sim-safety-note{display:flex;align-items:flex-start;gap:12px;margin-top:25px;padding:16px;border:1px solid rgba(83,198,189,.17);border-radius:11px;background:rgba(13,42,52,.5);color:#8fd7ce}
+.ct-sim-safety-note p{margin:0;color:#9fb3c1;font-size:.76rem;line-height:1.65}
+.ct-sim-safety-note strong{color:#d8f3ef}
+.ct-sim-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 24px;padding:9px 12px;border:1px solid rgba(120,166,190,.22);border-radius:8px;background:transparent;color:#a9bdcb;font:inherit;font-size:.75rem;font-weight:750;cursor:pointer}
+.ct-sim-play-heading{margin-bottom:25px}
+.ct-sim-disclaimer{margin:15px 0;color:#8299a9;font-size:.72rem;line-height:1.6}
+@media(max-width:1000px){.ct-sim-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ct-sim-centre-hero{grid-template-columns:1fr;gap:18px}.ct-sim-hero-stat{grid-template-columns:auto 1fr;align-items:center;column-gap:12px}.ct-sim-hero-stat strong{grid-row:span 2}.ct-sim-card-grid{grid-template-columns:1fr}.ct-sim-library-card{min-height:235px}.ct-sim-library-heading{align-items:flex-start;flex-direction:column}}
