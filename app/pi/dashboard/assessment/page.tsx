@@ -133,6 +133,7 @@ export default function CyberTrustAssessmentPage() {
   }
 
   const answeredCount = Object.keys(answers).length;
+  const questionCountOptions = [...new Set([10, 20, 24, 30, 40, 50, 60, 80, 100].filter((count) => count <= eligibleCount).concat(eligibleCount > 0 ? [eligibleCount] : []))].sort((a, b) => a - b);
   const score = attempt?.score_percent ?? null;
 
   function reset() {
@@ -189,7 +190,7 @@ export default function CyberTrustAssessmentPage() {
                   </div>
                   {mode === "module" && <label className="ct-assessment-field">Academy module<select value={moduleNumber} onChange={(event) => setModuleNumber(event.target.value)}>{availability.modules.map((item) => <option key={item.moduleNumber} value={item.moduleNumber}>Module {item.moduleNumber} · {item.count} questions</option>)}</select></label>}
                   {mode === "domain" && <label className="ct-assessment-field">Security domain<select value={domain} onChange={(event) => setDomain(event.target.value)}>{availability.domains.map((item) => <option key={item.domain} value={item.domain}>{item.domain} · {item.count} questions</option>)}</select></label>}
-                  <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{[10, 20, 24, 30, 40, 50, 60, 80, 100].filter((count) => count <= eligibleCount).map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
+                  <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
                   <div className="ct-assessment-start-row"><span>{eligibleCount} approved questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 1 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
                 </>
               )}
