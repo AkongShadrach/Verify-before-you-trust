@@ -129,7 +129,7 @@ The module review documents record canonical question choices and merged source 
 | Module review-document coverage | 40/40 documents present | Maintain this index as corrections occur |
 | Question-level review coverage | 960/960 complete across 40 module reviews | Maintain and correct editorial dispositions as crosswalk review proceeds |
 | Source completeness | 960/960 passed; 240/240 lessons resolved; zero provenance or ID mismatches | Preserve the reproducible audit and manifest |
-| Cross-module merge provenance | Phase 1 crosswalk contains 150 exact-ID mappings with no cycles or multi-target source IDs in the explicit subset; some module-named destinations remain | Normalize every remaining target to a terminal source ID and validate all chains |
+| Cross-module merge provenance | Phase 1 crosswalk contains 164 exact-ID mappings with no cycles or multi-target source IDs in the explicit subset; some module-named destinations remain | Normalize every remaining target to a terminal source ID and validate all chains |
 | Formal-bank schema and lifecycle | Design documented separately | Keep independent from Academy source tables |
 | Formal approval/publication | Not completed | Independent review and publication workflow |
 | Production import/deployment | Not authorised | Obtain explicit approval before any production change |
@@ -150,5 +150,5 @@ The module review documents record canonical question choices and merged source 
 
 The repository now has question-level editorial review records for all 40 curriculum modules and all 960 source questions. The corrected Academy source audit passes at 960/960 questions and 240/240 lessons. The earlier 960-versus-900 discrepancy is resolved: the 60 questions were present in source but had not yet been included in the module reviews. Modules 02, 18 and 19 have now been reviewed in full.
 
-**The formal assessment bank is not yet ready for import.** Phase 1 of the global canonical/provenance crosswalk is recorded in [GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md](GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md): 150 exact-ID mappings are recorded, with no cycles, multiple-target source IDs or unflattened chains in that explicit subset. The next audit stage is to normalize remaining module-named destinations to exact terminal question IDs, validate all targets against the review dispositions, and produce the final retained/revised candidate inventory. Formal approval/publication and production import remain separate and unauthorised.
+**The formal assessment bank is not yet ready for import.** Phase 1 of the global canonical/provenance crosswalk is recorded in [GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md](GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md): 164 exact-ID mappings are recorded, with no cycles, multiple-target source IDs or unflattened chains in that explicit subset. The next audit stage is to normalize remaining module-named destinations to exact terminal question IDs, validate all targets against the review dispositions, and produce the final retained/revised candidate inventory. Formal approval/publication and production import remain separate and unauthorised.
 
