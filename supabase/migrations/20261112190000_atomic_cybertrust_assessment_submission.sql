@@ -19,6 +19,7 @@ declare
   v_selected text;
   v_correct_count integer := 0;
   v_total integer := 0;
+  v_answer_count integer := 0;
   v_now timestamptz := now();
   v_score integer;
 begin
@@ -54,7 +55,11 @@ begin
     raise exception 'Assessment question set is incomplete.';
   end if;
 
-  if jsonb_object_length(p_answers) <> v_total then
+  select count(*)::integer
+    into v_answer_count
+    from jsonb_object_keys(p_answers);
+
+  if v_answer_count <> v_total then
     raise exception 'Submitted answer count does not match the assessment.';
   end if;
 
@@ -77,16 +82,16 @@ begin
 
     if not exists (
       select 1
-        from jsonb_array_elements(coalesce(v_question.question_snapshot -> 'options', '[]'::jsonb)) as opt
-       where opt ->> 'id' = v_selected
+        from jsonb_array_elements(coalesce(v_question.question_snapshot -> 'options', '[]'::jsonb)) as options(option)
+       where option ->> 'id' = v_selected
     ) then
       raise exception 'An answer does not match the available options.';
     end if;
 
     if not exists (
       select 1
-        from jsonb_array_elements(coalesce(v_question.question_snapshot -> 'options', '[]'::jsonb)) as opt
-       where opt ->> 'id' = v_question.correct_option_id_snapshot
+        from jsonb_array_elements(coalesce(v_question.question_snapshot -> 'options', '[]'::jsonb)) as options(option)
+       where option ->> 'id' = v_question.correct_option_id_snapshot
     ) then
       raise exception 'The stored answer key is invalid.';
     end if;
