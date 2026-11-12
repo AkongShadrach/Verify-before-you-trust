@@ -1290,3 +1290,6 @@
 
 /* Improve investigation step label contrast on dark cards */
 .ct-sim-investigation-step strong{color:#e8b85b}
+
+/* Evidence analysis question heading: gold for clear contrast on navy */
+.ct-sim-evidence-question h4{color:#e8b85b}
