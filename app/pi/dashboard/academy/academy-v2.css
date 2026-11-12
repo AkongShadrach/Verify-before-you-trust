@@ -196,7 +196,7 @@
 .ct-assessment-app .ct-assessment-question.is-incorrect .ct-assessment-question-meta span:last-child{color:#f0c77d}
 .ct-assessment-app .ct-assessment-option.is-answer{justify-content:space-between;border-color:rgba(54,201,167,.35);background:rgba(54,201,167,.09);color:#a7ead3}
 .ct-assessment-app .ct-assessment-option.is-wrong{border-color:rgba(229,174,80,.35);background:rgba(229,174,80,.08);color:#f0d5a3}
-.ct-assessment-app .ct-assessment-explanation{margin:13px 0 0;padding:13px;border:1px solid rgba(120,166,190,.13);border-radius:9px;background:rgba(7,21,33,.4);color:#b8cbd6;font-size:.8rem;line-height:1.8}
+.ct-assessment-app .ct-assessment-explanation{margin:13px 0 0;padding:18px 19px;border:1px solid rgba(145,131,255,.23);border-radius:13px;background:linear-gradient(145deg,rgba(38,34,75,.5),rgba(13,26,43,.95));color:#b8cbd6;font-size:.8rem;line-height:1.8}.ct-assessment-app .ct-assessment-explanation>span{display:block;margin:0 0 9px;color:#aaa1ff;font-size:.62rem;font-weight:900;letter-spacing:.13em}.ct-assessment-app .ct-assessment-explanation>p{margin:0;color:#b8cbd6;font-size:.85rem;line-height:1.8}
 .ct-assessment-app .ct-assessment-alert{display:flex;max-width:960px;align-items:center;gap:10px;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(229,174,80,.28);border-radius:10px;background:rgba(229,174,80,.08);color:#f0d5a3;font-size:.8rem}
 .ct-assessment-app .ct-assessment-empty{display:flex;align-items:center;gap:12px;padding:30px;color:#a9bfcc}
 .ct-assessment-app .ct-spin{animation:ct-assessment-spin 1s linear infinite}
