@@ -54,7 +54,7 @@ D. Give every staff member administrator access so work can continue during prob
 | CT-A09-M33-L02-Q01 | Keep | Supplier bank details and customer records are realistic examples of sensitive and operationally important information. |
 | CT-A09-M33-L02-Q02 | Revise | The purpose of classification is correct but the question is definition-only. Test how a classification label changes handling, access and sharing decisions. |
 | CT-A09-M33-L02-Q03 | Revise | Mapping storage locations and dependencies is important, but strengthen it with a practical inventory scenario involving cloud, devices and third-party services. |
-| CT-A09-M33-L02-Q04 | Merge into Module 06 access-governance canonical | Removing access when a person no longer needs it is already addressed in the stronger account sessions and connected-applications module. Retain the source ID as provenance. |
+| CT-A09-M33-L02-Q04 | Merge into CT-A09-M35-L03-Q03 | Removing access when a former employee no longer needs it maps to the business access-review removal scenario. |
 
 **Proposed rewrite — CT-A09-M33-L02-Q02**
 
@@ -84,10 +84,10 @@ D. Every employee's personal password
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M33-L03-Q01 | Merge into Module 07 supplier-payment-change canonical | The single-person ability to change and approve supplier bank details is already tested in Module 07's stronger supplier-payment-control material. |
+| CT-A09-M33-L03-Q01 | Merge into CT-A09-M37-L02-Q01 | One employee changing and approving supplier bank details is a separation-of-duties failure; Module 37's canonical payment preparation/approval item is more exact. |
 | CT-A09-M33-L03-Q02 | Keep | Clear definition of a threat as a potential source or event capable of causing harm. |
 | CT-A09-M33-L03-Q03 | Revise | Likelihood and impact are correctly identified, but the question should test their use in prioritisation without implying precise prediction or a universal scoring formula. |
-| CT-A09-M33-L03-Q04 | Merge into Module 07 supplier-payment-change canonical | Independent verification of changed supplier bank details repeats Module 07's established trusted-contact scenario. |
+| CT-A09-M33-L03-Q04 | Merge into CT-A03-M07-L03-Q01 | Independent verification of changed supplier bank details maps to Module 07's canonical callback item. |
 
 **Proposed rewrite — CT-A09-M33-L03-Q03**
 
@@ -127,9 +127,9 @@ D. No security objective was affected if the clinic did not pay a ransom
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A09-M33-L05-Q01 | Keep | Appropriate leadership responsibility: set priorities, provide resources and oversee significant risk rather than personally perform every technical task. |
-| CT-A09-M33-L05-Q02 | Merge into Module 07 payment-separation canonical | Separating payment preparation and approval is already covered by the dedicated payment-control module. |
+| CT-A09-M33-L05-Q02 | Merge into CT-A09-M37-L02-Q01 | Separating payment preparation and approval maps to Module 37's exact business-payment control canonical. |
 | CT-A09-M33-L05-Q03 | Revise | Compensating controls for small organisations are important. Make the scenario require practical oversight without reverting to shared accounts or self-approval. |
-| CT-A09-M33-L05-Q04 | Merge into Module 29 incident-reporting canonical | Prompt reporting through an approved channel and preservation of relevant information are already tested in the general incident-response module. |
+| CT-A09-M33-L05-Q04 | Merge into CT-A08-M29-L02-Q02 | An unexpected account-security alert should be checked through a trusted route; Module 29 owns the exact suspicious-sign-in alert response. |
 
 **Proposed rewrite — CT-A09-M33-L05-Q03**
 
