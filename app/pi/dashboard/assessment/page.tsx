@@ -37,7 +37,11 @@ type Availability = {
   domains: { domain: string; count: number }[];
 };
 
-function optionId(option: Option, index: number) {\n  return typeof option === "string" ? String.fromCharCode(65 + index) : option.id ?? String.fromCharCode(65 + index);\n}\n\nfunction optionText(option: Option) {
+function optionId(option: Option, index: number) {
+  return typeof option === "string" ? String.fromCharCode(65 + index) : option.id ?? String.fromCharCode(65 + index);
+}
+
+function optionText(option: Option) {
   if (typeof option === "string") return option;
   return option.label ?? option.text ?? "Option";
 }
@@ -211,7 +215,7 @@ export default function CyberTrustAssessmentPage() {
                     <article className={question.isCorrect ? "ct-assessment-question is-correct" : "ct-assessment-question is-incorrect"} key={question.questionId}>
                       <div className="ct-assessment-question-meta"><span>Question {question.order}</span><span>{question.isCorrect ? "Correct" : "Review this answer"}</span></div>
                       <h3>{question.prompt}</h3>
-                      <div className="ct-assessment-options">{question.options.map((option, index) => <div key={index} className={optionId(option, index) === question.correctOptionId ? "ct-assessment-option is-answer" : optionId(option, index) === question.selectedOptionId ? "ct-assessment-option is-wrong" : "ct-assessment-option"}>{optionText(option)}{index === question.correctOptionIndex ? <CheckCircle2 size={16}/> : null}</div>)}</div>
+                      <div className="ct-assessment-options">{question.options.map((option, index) => <div key={index} className={optionId(option, index) === question.correctOptionId ? "ct-assessment-option is-answer" : optionId(option, index) === question.selectedOptionId ? "ct-assessment-option is-wrong" : "ct-assessment-option"}>{optionText(option)}{optionId(option, index) === question.correctOptionId ? <CheckCircle2 size={16}/> : null}</div>)}</div>
                       {question.explanation && <p className="ct-assessment-explanation">{question.explanation}</p>}
                     </article>
                   ))}
