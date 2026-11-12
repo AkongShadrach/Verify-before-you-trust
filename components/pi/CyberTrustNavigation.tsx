@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
-  PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen,
+  PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
   ClipboardCheck,
 } from "lucide-react";
 
@@ -87,6 +87,7 @@ export default function CyberTrustNavigation() {
           >
             <span className="ct-nav-icon"><GraduationCap size={20} strokeWidth={1.9}/></span>
             <span className="ct-nav-label">Learning Academy</span>
+            <ChevronDown className={academyExpanded ? "ct-academy-chevron is-open" : "ct-academy-chevron"} size={17} aria-hidden="true"/>
           </button>
           {academyExpanded && <div id="ct-academy-submenu" className="ct-academy-submenu">
             <Link href="/pi/dashboard/academy" className={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
@@ -106,13 +107,16 @@ export default function CyberTrustNavigation() {
     </aside>
     <style jsx>{`
       .ct-academy-nav-group{width:100%}
-      .ct-academy-nav-trigger{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
+      .ct-academy-nav-trigger{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:10px}
+      .ct-academy-nav-trigger .ct-academy-chevron{flex:0 0 auto;margin-left:0;opacity:.82;transition:transform .2s ease,color .2s ease;color:#83e2d8}
+      .ct-academy-nav-trigger .ct-academy-chevron.is-open{transform:rotate(180deg)}
       .ct-academy-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px}
       .ct-academy-subnav-link{display:flex;align-items:center;gap:9px;min-height:34px;padding:7px 10px;border:1px solid #214653;border-radius:9px;background:#0e2937;color:#b5cbd2;text-decoration:none;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
       .ct-academy-subnav-link:hover{background:#153b47;color:#e8ffff}
       .ct-academy-subnav-link.active{background:#174c54;border-color:#28636a;color:#83e2d8;box-shadow:inset 2px 0 #63d6ca}
       .ct-academy-subnav-link svg{flex:0 0 auto}
       .ct-academy-nav-trigger:focus-visible,.ct-academy-subnav-link:focus-visible{outline:2px solid #78ddd4;outline-offset:3px}
+      .ct-sidebar.is-collapsed .ct-academy-nav-trigger .ct-academy-chevron{display:none}
       .ct-sidebar.is-collapsed .ct-academy-submenu{padding-left:8px;padding-right:8px}
       .ct-sidebar.is-collapsed .ct-academy-subnav-link{justify-content:center;padding:10px 4px;font-size:0}
       .ct-sidebar.is-collapsed .ct-academy-subnav-link svg{width:19px;height:19px}
