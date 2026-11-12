@@ -336,8 +336,7 @@ for (const candidate of candidates) {
   if (!decision || decision.module_number !== candidate.module_number) {
     fail(`Missing or wrong-module editorial decision for ${candidate.source_question_id}.`);
   }
-}
-  candidate.existing_editorial_review = existingContext.decisions.get(candidate.source_question_id) ?? null;
+  candidate.existing_editorial_review = decision;
   candidate.existing_canonical_mapping = existingContext.canonical.get(candidate.source_question_id) ?? null;
 }
 const batches = chunk(candidates, batchSize);
