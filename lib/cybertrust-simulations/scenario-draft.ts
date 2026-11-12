@@ -45,6 +45,8 @@ export type CyberTrustScenarioOptionDraft = {
   sortOrder: number;
   /** Authoring-only fields. Never expose these before a learner submits. */
   isCorrect: boolean;
+  /** Optional authored change to simulated threat risk after this choice. */
+  riskDelta?: number;
 };
 
 export type CyberTrustEvidencePromptDraft = {
@@ -71,7 +73,7 @@ export type CyberTrustScenarioPreviewStage = {
   type: CyberTrustScenarioStageType;
   title: string | null;
   prompt: string;
-  options: Array<{ id: string; text: string; nextStageId: string | null }>;
+  options: Array<{ id: string; text: string; nextStageId: string | null; riskDelta: number }>;
 };
 
 /** Allow-listed learner-style projection: deliberately omits correctness, feedback and consequences. */
@@ -90,6 +92,7 @@ export function toScenarioPreviewStages(
         id: option.id,
         text: option.optionText,
         nextStageId: option.nextStageId,
+        riskDelta: option.riskDelta ?? (option.isCorrect ? -12 : 18),
       })),
   }));
 }
