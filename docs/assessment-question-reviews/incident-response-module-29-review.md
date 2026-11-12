@@ -34,7 +34,7 @@ All changes apply only to independent formal-assessment copies. Academy source c
 |---|---|---|
 | CT-A08-M29-L01-Q01 | Keep | Sound definition: an incident is a security-relevant event that compromises or credibly threatens information, accounts, devices or services. |
 | CT-A08-M29-L01-Q02 | Revise | The confidentiality definition is accurate but too much of a vocabulary recall item. Test confidentiality, integrity and availability in a practical situation. |
-| CT-A08-M29-L01-Q03 | Merge into Module 30 account-compromise response canonical | An unauthorised recovery-number change is a specific account-takeover indicator and response already within Module 30's dedicated account-compromise scope. |
+| CT-A08-M29-L01-Q03 | Merge candidate for Module 30 review | An unauthorised recovery-number change is a specific account-takeover indicator and response already within Module 30's dedicated account-compromise scope. |
 | CT-A08-M29-L01-Q04 | Keep | Strong incident-reporting discipline: separate observed facts from assumptions so responders can assess evidence. |
 
 **Proposed rewrite — CT-A08-M29-L01-Q02**
@@ -56,7 +56,7 @@ D. Convenience, because the staff member must review the file
 | CT-A08-M29-L02-Q01 | Revise | A successful unfamiliar sign-in plus messages sent without the owner's knowledge is a strong combination. Improve it by distinguishing corroborating indicators from an isolated location or failed attempt. |
 | CT-A08-M29-L02-Q02 | Keep | Appropriate safe check: independently open the official service and review account activity rather than following an embedded alert link. |
 | CT-A08-M29-L02-Q03 | Keep | Technically sound warning that IP-based location is approximate and can be affected by routing, travel and provider data. |
-| CT-A08-M29-L02-Q04 | Merge into Module 30 compromised-account response canonical | Securing the compromised account and warning contacts is a detailed account-compromise response already covered by Module 30. |
+| CT-A08-M29-L02-Q04 | Merge candidate for Module 30 review | Securing the compromised account and warning contacts is a detailed account-compromise response already covered by Module 30. |
 
 **Proposed rewrite — CT-A08-M29-L02-Q01**
 
@@ -74,7 +74,7 @@ D. The service performed a routine security update
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A08-M29-L03-Q01 | Merge into Module 31 active financial-incident canonical | An unauthorised active financial transfer requires urgent action and is better assessed in the dedicated financial incident-response module. |
+| CT-A08-M29-L03-Q01 | Merge candidate for Module 31 review | An unauthorised active financial transfer requires urgent action and is better assessed in the dedicated financial incident-response module. |
 | CT-A08-M29-L03-Q02 | Merge into Module 07 supplier-payment-change canonical | Independently verifying a supplier's changed bank details and pausing payment is already assessed in the financial-payment module. |
 | CT-A08-M29-L03-Q03 | Revise | The idea that risk changes as evidence changes is sound but abstract. Test reassessment when new evidence reveals wider scope or ongoing access. |
 | CT-A08-M29-L03-Q04 | Revise | Good prioritisation principle, but the distractors are weak. Make learners weigh ongoing harm, severity, scope and time sensitivity rather than popularity or noise. |
@@ -170,15 +170,15 @@ D. Include public links to unknown recovery agents so they can act immediately
 
 | Canonical item | Merged source ID | Reason |
 |---|---|---|
-| Module 30 account-compromise response canonical | CT-A08-M29-L01-Q03 | Unauthorised recovery-number change is a specific account takeover indicator and response. |
-| Module 30 compromised-account response canonical | CT-A08-M29-L02-Q04 | Secure the compromised account and warn contacts through another trusted channel. |
-| Module 31 active financial-incident canonical | CT-A08-M29-L03-Q01 | Active unauthorised financial transfer belongs in the dedicated financial response module. |
+| Module 30 account-compromise item to be confirmed after its review | CT-A08-M29-L01-Q03 | Unauthorised recovery-number change is a specific account takeover indicator and response. |
+| Module 30 compromised-account item to be confirmed after its review | CT-A08-M29-L02-Q04 | Secure the compromised account and warn contacts through another trusted channel. |
+| Module 31 active financial-incident item to be confirmed after its review | CT-A08-M29-L03-Q01 | Active unauthorised financial transfer belongs in the dedicated financial response module. |
 | Module 07 supplier-payment-change canonical | CT-A08-M29-L03-Q02 | Changed supplier bank details and independent verification already have a dedicated assessment item. |
 | Module 21 device evidence-preservation canonical | CT-A08-M29-L04-Q03 | Wiping an affected device may destroy evidence; covered in the lost/compromised-device response. |
 | Module 24 compromised-phrase canonical — CT-A07-M24-L03-Q04 | CT-A08-M29-L05-Q03 | Exposed wallet recovery phrase and wallet compromise response. |
 | Module 24 recovery-secret storage canonical | CT-A08-M29-L06-Q02 | Recovery phrases should not be stored inside an ordinary incident response plan. |
 
-All seven merged source IDs remain in formal-bank provenance. Do not delete or modify Academy source questions.
+The Module 07, 21 and 24 mappings point to already reviewed canonical material. The Module 30 and 31 mappings are **provisional merge candidates** only; confirm the exact canonical question after those modules have been reviewed. Do not publish a merge until the destination item is confirmed. All seven source IDs remain in provenance. Do not delete or modify Academy source questions.
 
 ## 4. Cross-module boundaries
 
