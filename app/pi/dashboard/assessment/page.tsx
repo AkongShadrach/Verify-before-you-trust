@@ -14,8 +14,8 @@ type Question = {
   options: Option[];
   moduleNumber?: number;
   domain?: string;
-  selectedOptionIndex?: number | null;
-  correctOptionIndex?: number;
+  selectedOptionId?: string | null;
+  correctOptionId?: string;
   isCorrect?: boolean | null;
   explanation?: string;
 };
@@ -37,7 +37,7 @@ type Availability = {
   domains: { domain: string; count: number }[];
 };
 
-function optionText(option: Option) {
+function optionId(option: Option, index: number) {\n  return typeof option === "string" ? String.fromCharCode(65 + index) : option.id ?? String.fromCharCode(65 + index);\n}\n\nfunction optionText(option: Option) {
   if (typeof option === "string") return option;
   return option.label ?? option.text ?? "Option";
 }
@@ -51,7 +51,7 @@ export default function CyberTrustAssessmentPage() {
   const [questionCount, setQuestionCount] = useState("20");
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [review, setReview] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -211,7 +211,7 @@ export default function CyberTrustAssessmentPage() {
                     <article className={question.isCorrect ? "ct-assessment-question is-correct" : "ct-assessment-question is-incorrect"} key={question.questionId}>
                       <div className="ct-assessment-question-meta"><span>Question {question.order}</span><span>{question.isCorrect ? "Correct" : "Review this answer"}</span></div>
                       <h3>{question.prompt}</h3>
-                      <div className="ct-assessment-options">{question.options.map((option, index) => <div key={index} className={index === question.correctOptionIndex ? "ct-assessment-option is-answer" : index === question.selectedOptionIndex ? "ct-assessment-option is-wrong" : "ct-assessment-option"}>{optionText(option)}{index === question.correctOptionIndex ? <CheckCircle2 size={16}/> : null}</div>)}</div>
+                      <div className="ct-assessment-options">{question.options.map((option, index) => <div key={index} className={optionId(option, index) === question.correctOptionId ? "ct-assessment-option is-answer" : optionId(option, index) === question.selectedOptionId ? "ct-assessment-option is-wrong" : "ct-assessment-option"}>{optionText(option)}{index === question.correctOptionIndex ? <CheckCircle2 size={16}/> : null}</div>)}</div>
                       {question.explanation && <p className="ct-assessment-explanation">{question.explanation}</p>}
                     </article>
                   ))}
@@ -225,7 +225,7 @@ export default function CyberTrustAssessmentPage() {
                     <article className="ct-assessment-question" key={question.questionId}>
                       <div className="ct-assessment-question-meta"><span>Question {question.order} of {questions.length}</span><span>Module {question.moduleNumber} · {question.domain}</span></div>
                       <h3>{question.prompt}</h3>
-                      <div className="ct-assessment-options">{question.options.map((option, index) => <button type="button" key={index} className={answers[question.questionId] === index ? "ct-assessment-option is-selected" : "ct-assessment-option"} onClick={() => setAnswers((current) => ({ ...current, [question.questionId]: index }))}><span className="ct-assessment-option-letter">{String.fromCharCode(65 + index)}</span>{optionText(option)}</button>)}</div>
+                      <div className="ct-assessment-options">{question.options.map((option, index) => <button type="button" key={index} className={answers[question.questionId] === optionId(option, index) ? "ct-assessment-option is-selected" : "ct-assessment-option"} onClick={() => setAnswers((current) => ({ ...current, [question.questionId]: optionId(option, index) }))}><span className="ct-assessment-option-letter">{String.fromCharCode(65 + index)}</span>{optionText(option)}</button>)}</div>
                     </article>
                   ))}
                   <div className="ct-assessment-submit-row"><span>{questions.length - answeredCount} questions remaining</span><button type="button" onClick={submitAssessment} disabled={busy || answeredCount !== questions.length}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Submit answers"} <ChevronRight size={17}/></button></div>
