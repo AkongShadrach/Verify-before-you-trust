@@ -119,7 +119,7 @@ The module review documents record canonical question choices and merged source 
 - Preserve the original Academy source ID(s) as lineage on the independent assessment copy.
 - Do not delete Academy questions when their formal assessment copies are merged.
 - Do not count a merge as an exclusion. The source question remains in Academy; only redundant independent formal-bank copies are consolidated.
-- Where a review says a target canonical is provisional pending review of a later module, confirm the target exists and is still the stronger item before import.
+- Use [GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md](GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md) as the consolidated register. Module-only destination labels remain open until converted to exact terminal source IDs.
 - Do not silently change the primary domain when moving an item between modules. Record the approved domain correction in the independent bank manifest.
 
 ## 6. Readiness and outstanding work
@@ -127,9 +127,9 @@ The module review documents record canonical question choices and merged source 
 | Workstream | Current state | Required before import |
 |---|---|---|
 | Module review-document coverage | 40/40 documents present | Maintain this index as corrections occur |
-| Question-level review coverage | 900/960 by module-review evidence | Reconcile the 60-record discrepancy |
-| Source completeness | Modules 02, 18, 19 incomplete | Restore or locate missing Academy source questions |
-| Cross-module merge provenance | Recorded across individual reports; not yet globally reconciled | Build and validate the canonical/provenance crosswalk |
+| Question-level review coverage | 960/960 complete across 40 module reviews | Maintain and correct editorial dispositions as crosswalk review proceeds |
+| Source completeness | 960/960 passed; 240/240 lessons resolved; zero provenance or ID mismatches | Preserve the reproducible audit and manifest |
+| Cross-module merge provenance | Phase 1 exact-ID crosswalk created; some module-named destinations remain | Normalize every remaining target to a terminal source ID and validate all chains |
 | Formal-bank schema and lifecycle | Design documented separately | Keep independent from Academy source tables |
 | Formal approval/publication | Not completed | Independent review and publication workflow |
 | Production import/deployment | Not authorised | Obtain explicit approval before any production change |
@@ -148,7 +148,7 @@ The module review documents record canonical question choices and merged source 
 
 ## 8. Phase 1 conclusion
 
-The repository now has a review or source-gap document for all 40 curriculum modules. The module-level review records show 37 modules with complete 24-question reviews, two partially available modules and one module with no available questions.
+The repository now has question-level editorial review records for all 40 curriculum modules and all 960 source questions. The corrected Academy source audit passes at 960/960 questions and 240/240 lessons. The earlier 960-versus-900 discrepancy is resolved: the 60 questions were present in source but had not yet been included in the module reviews. Modules 02, 18 and 19 have now been reviewed in full.
 
-**This does not mean the formal assessment bank is ready for import.** The automated 960-versus-module-review 900 discrepancy and the global merge-provenance crosswalk remain open blockers. The next technical audit should resolve the source manifest discrepancy first, then validate all canonical references and produce the final retained/revised candidate inventory.
+**The formal assessment bank is not yet ready for import.** Phase 1 of the global canonical/provenance crosswalk is recorded in [GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md](GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md). The next audit stage is to normalize remaining module-named destinations to exact terminal question IDs, flatten every merge chain, verify no cycles or dangling references remain, and produce the final retained/revised candidate inventory. Formal approval/publication and production import remain separate and unauthorised.
 
