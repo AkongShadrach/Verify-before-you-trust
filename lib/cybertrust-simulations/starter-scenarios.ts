@@ -4352,4 +4352,309 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+
+,
+  {
+    id: "ct-facebook-password-changed-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "facebook-password-changed-without-permission",
+    title: "Your Facebook Password Has Been Changed",
+    summary: "You try to open Facebook but your password no longer works, and you receive an alert about a password change you did not make.",
+    scenarioBrief: "You run a small food business and use Facebook to speak with customers. One morning, you try to open your account but your usual password no longer works. An email notification says the password was changed late last night. You did not make that change. You are worried because the account contains customer messages and your business page.",
+    learnerContext: "Social media account safety • Everyday life",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise signs that a social media account may have been taken over.",
+      "Use the platform's genuine recovery process instead of unofficial helpers.",
+      "Protect linked email, warn contacts and check account activity after recovery."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-facebook-password-001",
+        promptTitle: "Review the fictional password-change alert",
+        instructions: "Look at the alert and account details. Use the platform's genuine app or website to verify activity; do not follow links in the fictional alert.",
+        simulatedEvidence: [
+          {
+            label: "Fictional password-change email",
+            filename: "SIMULATED_facebook_password_change.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nA password for your social account was changed.\nTime: 1:18 AM\nDevice: Browser on an unfamiliar device\nYou do not recognise this activity.\n\nTraining clue: the password change happened while you were not using the account. Check through the platform's official recovery route.",
+            simulated: true
+          },
+          {
+            label: "Fictional account-owner notes",
+            filename: "SIMULATED_account_owner_notes.txt",
+            content: "[SIMULATED NOTES — NO REAL ACCOUNT]\nUsual device: Your own Android phone\nLast successful sign-in: Yesterday evening\nCurrent result: Usual password is rejected\nLinked email: You can still open it\n\nTraining clue: protect the linked email as well as the social account.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "facebook-password-q1",
+            question: "What should you do before trying to recover the Facebook account?",
+            options: [
+              { id: "a", text: "Pay someone who promises to hack the account back" },
+              { id: "b", text: "Open the platform's genuine app or type its known website address yourself, and use its official recovery process" },
+              { id: "c", text: "Send your email password to the person who contacted you" }
+            ],
+            correctOptionId: "b",
+            explanation: "Use the platform's own recovery route. Unofficial recovery helpers may be scammers, and your email password must remain private."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "fb-pass-1",
+        stageKey: "password-no-longer-works",
+        type: "decision",
+        title: "Your password suddenly stops working",
+        prompt: "Facebook says your password is incorrect, and you receive an alert that it was changed overnight. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "fb-pass-1a",
+            optionKey: "official-recovery",
+            optionText: "Open the genuine Facebook app or type its known website address yourself and follow the official account recovery steps.",
+            feedback: "Correct. Start with the platform's own recovery process rather than links or people sent by strangers.",
+            consequence: "You begin recovery through a route designed to verify that you own the account.",
+            nextStageId: "fb-pass-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-1b",
+            optionKey: "message-recovery-stranger",
+            optionText: "Post publicly that you are locked out and accept help from the first person who says they can recover it.",
+            feedback: "Be careful. People who search for public account-recovery requests may target you with more scams.",
+            consequence: "A stranger may ask for money, login codes or access to your email.",
+            nextStageId: "fb-pass-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-2a",
+        stageKey: "recovery-email-check",
+        type: "decision",
+        title: "You can still open your linked email",
+        prompt: "The official recovery process sends a message to your linked email address. You can still access that email. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "fb-pass-2a1",
+            optionKey: "secure-email-first",
+            optionText: "Check the recovery message inside your email account, secure that email with a new unique password and two-step verification, then continue the official recovery.",
+            feedback: "Good. Your email can be used to reset your social account, so it must be protected too.",
+            consequence: "You reduce the chance that the intruder can also take over the email used for recovery.",
+            nextStageId: "fb-pass-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-2a2",
+            optionKey: "share-email-code",
+            optionText: "Forward the recovery code to someone who says they are helping you.",
+            feedback: "Never share a recovery code. It may allow another person to take control of your account.",
+            consequence: "The person may complete the recovery process as if they were you.",
+            nextStageId: "fb-pass-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-2b",
+        stageKey: "unofficial-helper-contact",
+        type: "decision",
+        title: "A recovery helper contacts you",
+        prompt: "A person messages you privately and says they can restore your account in five minutes. They ask for the code sent to your email. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "fb-pass-2b1",
+            optionKey: "refuse-code-use-official",
+            optionText: "Do not share the code. Stop the conversation and return to the platform's official recovery process.",
+            feedback: "Correct. A recovery code is for you to use in the genuine recovery process, not to give to another person.",
+            consequence: "You avoid giving the stranger a way to take over the account or recovery process.",
+            nextStageId: "fb-pass-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-2b2",
+            optionKey: "send-code-helper",
+            optionText: "Send the code because the helper promises to return the account to you.",
+            feedback: "A promise does not make the person trustworthy. Sharing the code may hand over control.",
+            consequence: "The stranger may use the code to access or change your account.",
+            nextStageId: "fb-pass-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-3a",
+        stageKey: "account-recovered",
+        type: "decision",
+        title: "You regain access",
+        prompt: "The platform confirms that you have recovered the account. What should you check before returning to normal use?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "fb-pass-3a1",
+            optionKey: "review-sessions-and-details",
+            optionText: "Change to a new unique password, sign out devices you do not recognise, check recovery details and turn on two-step verification.",
+            feedback: "Correct. Recovery should be followed by a security check so an intruder cannot easily return.",
+            consequence: "You remove unfamiliar access and strengthen the account against another takeover.",
+            nextStageId: "fb-pass-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-3a2",
+            optionKey: "reuse-old-password",
+            optionText: "Use your old password again because you have recovered the account.",
+            feedback: "If someone discovered the old password, using it again leaves the account exposed.",
+            consequence: "The intruder may be able to sign in again.",
+            nextStageId: "fb-pass-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-3b",
+        stageKey: "recovery-code-shared",
+        type: "decision",
+        title: "You have already shared the recovery code",
+        prompt: "You realise you sent the code to the stranger. They now ask for another code. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "fb-pass-3b1",
+            optionKey: "stop-and-secure-email",
+            optionText: "Do not send another code. Secure your email immediately and continue account recovery only through the genuine platform.",
+            feedback: "Correct. Stop the sharing and protect the email account that receives recovery messages.",
+            consequence: "You reduce the chance of further takeover and begin regaining control safely.",
+            nextStageId: "fb-pass-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-3b2",
+            optionKey: "send-another-code",
+            optionText: "Send the second code because the helper says the first one expired.",
+            feedback: "Do not send any recovery code to another person, even if they claim the first one failed.",
+            consequence: "The stranger may gain more control over your email or social account.",
+            nextStageId: "fb-pass-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-3c",
+        stageKey: "official-recovery-continues",
+        type: "decision",
+        title: "The official recovery process continues",
+        prompt: "You have stopped speaking to the stranger. The platform asks you to confirm that you own the account. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "fb-pass-3c1",
+            optionKey: "complete-platform-check",
+            optionText: "Complete the ownership checks inside the genuine app or website and follow its instructions.",
+            feedback: "Correct. Keep the recovery process inside the genuine service.",
+            consequence: "You continue recovery without giving a stranger control of your account.",
+            nextStageId: "fb-pass-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-3c2",
+            optionKey: "pay-unofficial-agent",
+            optionText: "Pay the stranger's fee so they can complete the recovery for you.",
+            feedback: "An unofficial fee does not prove that someone can recover your account. The person may simply demand more money.",
+            consequence: "You risk losing money while your account remains inaccessible.",
+            nextStageId: "fb-pass-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-3d",
+        stageKey: "recovery-code-given-away",
+        type: "decision",
+        title: "The stranger has your code",
+        prompt: "After you share the code, the stranger says they need your email password too. What should you do now?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "fb-pass-3d1",
+            optionKey: "refuse-password-protect",
+            optionText: "Do not share your email password. Change it through the genuine email service immediately and use the platform's official account recovery.",
+            feedback: "Correct. Your email password must remain private. Secure it from the real provider, not through the stranger.",
+            consequence: "You limit further exposure and protect the account used for recovery.",
+            nextStageId: "fb-pass-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "fb-pass-3d2",
+            optionKey: "send-email-password",
+            optionText: "Send the email password because the stranger says it is the final step.",
+            feedback: "Never share your email password. A person who receives it may access many of your other accounts.",
+            consequence: "Your email and accounts linked to it may be taken over.",
+            nextStageId: "fb-pass-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "fb-pass-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You recover and secure your account",
+        prompt: "You used the platform's genuine recovery process, kept recovery codes private, secured your linked email, removed unfamiliar sessions and enabled two-step verification. Let friends and customers know through a separate trusted channel if the account sent messages while it was under someone else's control.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "fb-pass-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have reduced the risk",
+        prompt: "You stopped sharing information and began securing the linked email and social account. Finish the official recovery process, review unknown sessions and recovery details, change any exposed or reused passwords, and warn contacts about suspicious messages.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "fb-pass-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your accounts may still be exposed",
+        prompt: "Stop communicating with the unofficial helper. Do not send more codes, passwords or money. Secure your email through its genuine provider, use the platform's official recovery process, review account activity and warn contacts through another trusted channel. If you cannot regain access, follow the platform's official hacked-account guidance.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
