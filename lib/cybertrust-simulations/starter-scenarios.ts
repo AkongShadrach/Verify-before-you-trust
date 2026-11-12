@@ -3441,4 +3441,307 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-electricity-disconnection-scam-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-electricity-disconnection-message",
+    title: "Your Electricity Will Be Disconnected Tonight",
+    summary: "A text message claims your electricity meter will be disconnected unless you pay immediately through a link or call a number.",
+    scenarioBrief: "You receive an SMS saying your electricity supply will be disconnected by 8 p.m. because of an unpaid bill. You are not sure whether the message is genuine. It includes a payment link and a phone number for an agent who promises to stop the disconnection if you pay ₦5,000 immediately.",
+    learnerContext: "Utility payment and SMS safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise fake utility disconnection messages and urgent payment demands.",
+      "Check bills and payment status using the provider's official channels.",
+      "Respond safely if money or personal information has already been sent."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-electricity-001",
+        promptTitle: "Inspect the fictional disconnection notice",
+        instructions: "Look at the sender's demand and decide how to check whether your electricity account really has a problem.",
+        simulatedEvidence: [
+          {
+            label: "Fictional SMS notice",
+            filename: "SIMULATED_disconnection_notice.txt",
+            content: "[SIMULATED SMS — FICTIONAL UTILITY NOTICE]\\nFINAL WARNING: Your electricity meter will be disconnected at 8:00 p.m. due to unpaid arrears. Pay ₦5,000 now using this link: example.com/fake-payment or call our emergency agent on 0800-000-0000.\\n\\nTraining clues: urgent deadline; payment link in unsolicited SMS; unfamiliar phone number; demand for immediate payment.",
+            simulated: true
+          },
+          {
+            label: "Fictional follow-up from an agent",
+            filename: "SIMULATED_utility_agent_chat.txt",
+            content: "[SIMULATED CHAT — NOT A REAL UTILITY PROVIDER]\\nAgent: I can stop the disconnection for you. Send your meter number, phone number and payment screenshot here. If the payment page asks for a bank code, send that too so I can confirm.\\n\\nTraining clues: moves the conversation to a private contact; requests personal details; asks for a bank verification code.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "electricity-q1",
+            question: "What is the safest first way to check this disconnection warning?",
+            options: [
+              { id: "a", text: "Pay through the link because the message says FINAL WARNING" },
+              { id: "b", text: "Check your bill or account through the provider's official app, office or contact details you find independently" },
+              { id: "c", text: "Send the agent your bank code so they can check the bill" }
+            ],
+            correctOptionId: "b",
+            explanation: "Use a contact or payment channel you find independently. Do not trust links or phone numbers in an unexpected urgent message, and never share a bank or one-time verification code."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "electricity-1",
+        stageKey: "urgent-disconnection",
+        type: "decision",
+        title: "The disconnection warning arrives",
+        prompt: "The SMS says your power will be cut off tonight and gives you a payment link. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "electricity-1a",
+            optionKey: "check-official-account",
+            optionText: "Do not use the link. Check your bill or account using the provider's official app, office or independently found contact details.",
+            feedback: "Good choice. Check the account through a channel you already trust or find independently.",
+            consequence: "You can confirm whether there is really an unpaid bill before paying.",
+            nextStageId: "electricity-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-1b",
+            optionKey: "pay-urgent-link",
+            optionText: "Pay immediately through the link because you cannot risk losing electricity.",
+            feedback: "Scammers use fear of disconnection to make people pay without checking. An urgent message is not proof.",
+            consequence: "You may send money to a scammer or expose your payment details.",
+            nextStageId: "electricity-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-2a",
+        stageKey: "official-check-path",
+        type: "decision",
+        title: "You check your account",
+        prompt: "Your provider's official account shows no overdue bill. The SMS sender now calls and says the system has not updated. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "electricity-2a1",
+            optionKey: "ignore-and-report",
+            optionText: "Do not pay the caller. Contact the provider through its official channel to confirm, then report the suspicious message.",
+            feedback: "Correct. Let the provider confirm the account. Do not let an unsolicited caller override the official record.",
+            consequence: "You avoid an unnecessary payment and can report the attempted scam.",
+            nextStageId: "electricity-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-2a2",
+            optionKey: "trust-caller",
+            optionText: "Trust the caller and pay because they say the official system is delayed.",
+            feedback: "A caller's claim is not proof. Use the provider's official contact details rather than the incoming call.",
+            consequence: "You may pay a fraudster even though your account is up to date.",
+            nextStageId: "electricity-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-2b",
+        stageKey: "payment-link-path",
+        type: "decision",
+        title: "The payment page asks for more",
+        prompt: "After entering some details, the page says your payment failed and asks for your bank one-time code to complete the transaction. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "electricity-2b1",
+            optionKey: "stop-code",
+            optionText: "Stop. Do not enter or share the code. Close the page and contact your bank through its official app or number if you entered payment details.",
+            feedback: "Correct. Never disclose a one-time code to a page or caller from an unsolicited message.",
+            consequence: "You prevent the page from using the code and can check whether your payment details need protection.",
+            nextStageId: "electricity-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-2b2",
+            optionKey: "enter-code",
+            optionText: "Enter the code because the page says it is needed to complete the electricity payment.",
+            feedback: "A one-time code may approve a bank transaction or account action. Do not enter it into an unverified payment page.",
+            consequence: "Your bank account or money may be put at risk.",
+            nextStageId: "electricity-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-3a",
+        stageKey: "report-suspicious-message",
+        type: "decision",
+        title: "The sender keeps insisting",
+        prompt: "The sender says you must pay a ₦2,000 'inspection charge' or your meter will be blocked. What now?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "electricity-3a1",
+            optionKey: "refuse-extra-fee",
+            optionText: "Do not pay. Keep the message and report it through the provider's official customer-care channel.",
+            feedback: "Correct. An unexpected fee from an unverified sender should not be paid.",
+            consequence: "You keep a record and avoid further payment pressure.",
+            nextStageId: "electricity-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-3a2",
+            optionKey: "pay-inspection-fee",
+            optionText: "Pay the inspection fee to stop the repeated calls.",
+            feedback: "Paying to stop pressure may encourage more demands. Verify every charge through the provider.",
+            consequence: "The sender may invent additional fees.",
+            nextStageId: "electricity-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-3b",
+        stageKey: "caller-pressure",
+        type: "decision",
+        title: "The caller asks for your bank details",
+        prompt: "The caller says they need your card PIN or one-time code to reverse a payment. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "electricity-3b1",
+            optionKey: "end-call",
+            optionText: "End the call. Never share your PIN or code. Call your bank or electricity provider using official contact details.",
+            feedback: "Correct. No utility agent needs your bank PIN or one-time code.",
+            consequence: "You stop the caller from obtaining information that could be used against you.",
+            nextStageId: "electricity-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-3b2",
+            optionKey: "share-bank-code",
+            optionText: "Give the code because the caller says it will reverse the payment.",
+            feedback: "Never share a one-time code with a caller. It may authorise a transaction rather than reverse one.",
+            consequence: "Your money or bank account may be exposed.",
+            nextStageId: "electricity-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-3c",
+        stageKey: "details-entered",
+        type: "decision",
+        title: "You entered some payment details",
+        prompt: "You closed the page before entering the code, but you had already entered your card details. What should you do now?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "electricity-3c1",
+            optionKey: "contact-bank",
+            optionText: "Contact your bank immediately through its official app or number, explain what happened and follow its advice about protecting the card.",
+            feedback: "Good. Tell the bank what information you entered so it can advise on the right protective steps.",
+            consequence: "You act quickly to reduce the chance of unauthorised use.",
+            nextStageId: "electricity-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-3c2",
+            optionKey: "wait-and-see",
+            optionText: "Do nothing unless money disappears from your account.",
+            feedback: "It is safer to contact your bank promptly when card details have been entered on a suspicious page.",
+            consequence: "An opportunity to protect the card may be missed.",
+            nextStageId: "electricity-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-3d",
+        stageKey: "code-entered",
+        type: "decision",
+        title: "You entered the one-time code",
+        prompt: "You now see an unfamiliar transaction alert. What is the safest immediate response?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "electricity-3d1",
+            optionKey: "urgent-bank-contact",
+            optionText: "Contact your bank immediately using its official channel, report the transaction and ask it to secure the account or card.",
+            feedback: "Correct. Act quickly and use only the bank's official contact route.",
+            consequence: "You begin limiting further loss and creating a record of the incident.",
+            nextStageId: "electricity-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "electricity-3d2",
+            optionKey: "call-sms-agent",
+            optionText: "Call the number in the SMS and ask the sender to cancel the transaction.",
+            feedback: "Do not return to the suspicious contact. The sender may be the person behind the attempt.",
+            consequence: "The scammer may pressure you for more information or another code.",
+            nextStageId: "electricity-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "electricity-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You verify the bill safely",
+        prompt: "You checked your electricity account independently, refused unexpected fees and kept your bank codes private. Remember: use the provider's official payment options and never let an SMS deadline force you into paying an unknown person.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "electricity-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You take steps to protect your money",
+        prompt: "You stopped using the suspicious page and contacted your bank through an official channel. Follow the bank's advice, check for unfamiliar transactions, preserve the messages and report the fake disconnection notice to your electricity provider.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "electricity-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "The risk has increased",
+        prompt: "Stop interacting with the sender. Do not share any more codes or details. Contact your bank promptly through an official channel if payment information was exposed, preserve the SMS and transaction alerts, and report the message to your electricity provider.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
 ];
