@@ -75,7 +75,7 @@ D. Click the message link to see whether the sender is genuine
 | CT-A08-M32-L03-Q01 | Merge into Module 31 official financial reporting canonical | The question specifically concerns an unauthorised bank transfer. Module 31 already tests prompt reporting through a bank's independently verified official channel. |
 | CT-A08-M32-L03-Q02 | Revise | A factual incident report is a core general competency. Strengthen it to include a concise timeline, affected systems, observed impact, containment already taken and clearly labelled uncertainties. |
 | CT-A08-M32-L03-Q03 | Merge into Module 31 complaint-reference canonical | The use of a complaint reference to track a bank case is already assessed in Module 31. |
-| CT-A08-M32-L03-Q04 | Merge into Module 31 independent-contact canonical | Verifying a support number independently rather than using one supplied in a suspicious message repeats the stronger financial reporting-channel item in Module 31. |
+| CT-A08-M32-L03-Q04 | Merge into CT-A05-M15-L05-Q01 | A suspicious message supplying its own verification phone number is the same independent-contact failure as the supplier-change impersonation scenario in Module 15. Preserve provenance there. |
 
 **Proposed rewrite — CT-A08-M32-L03-Q02**
 
@@ -172,7 +172,7 @@ D. The incident report has been closed
 | Module 31 financial evidence-redaction canonical | CT-A08-M32-L02-Q04 | Do not include PINs, OTPs, passwords or recovery secrets in evidence bundles. |
 | Module 31 official bank reporting canonical | CT-A08-M32-L03-Q01 | Bank transfer incidents should be reported through the independently verified bank channel. |
 | Module 31 complaint-reference canonical | CT-A08-M32-L03-Q03 | A complaint reference helps track the bank's case; it does not guarantee an outcome. |
-| Module 31 independent-contact canonical | CT-A08-M32-L03-Q04 | Verify support contact details independently rather than using details in a suspicious message. |
+| CT-A05-M15-L05-Q01 | CT-A08-M32-L03-Q04 | Do not trust the phone number supplied by the suspicious message; use an established contact route. |
 | Module 30 account-persistence canonical | CT-A08-M32-L05-Q03 | Sessions, forwarding rules and connected applications are detailed account-compromise controls. |
 | Module 07 supplier-payment-change canonical | CT-A08-M32-L06-Q02 | Independent supplier verification and separate approval are payment-prevention controls. |
 
