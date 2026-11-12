@@ -102,7 +102,7 @@ D. The application accepts whichever response arrives first without checking dif
 | CT-A07-M26-L04-Q01 | Keep | Correct signing boundary: wallet or trusted signing device performs the private-key operation; an RPC provider should not receive the private key. |
 | CT-A07-M26-L04-Q02 | Keep | Correct RPC role: provide network data and potentially relay signed transactions. |
 | CT-A07-M26-L04-Q03 | Revise | Important token-approval distinction. Make the permission's possible scope and the need to inspect spender, token and allowance explicit. |
-| CT-A07-M26-L04-Q04 | Merge into Module 25 hash-verification canonical | A transaction hash after submission is already covered by Module 25's canonical hash and explorer questions. |
+| CT-A07-M26-L04-Q04 | Merge into CT-A07-M25-L05-Q01 | A transaction hash after submission is already covered by Module 25's canonical transaction-hash purpose item. |
 
 **Proposed rewrite — CT-A07-M26-L04-Q03**
 
@@ -153,10 +153,10 @@ D. Delete all configuration and transaction evidence
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A07-M26-L06-Q01 | Merge into Module 25 hash canonical | A transaction hash identifies a transaction record; this is already covered in Module 25 L05-Q01. |
+| CT-A07-M26-L06-Q01 | Merge into CT-A07-M25-L05-Q01 | A transaction hash identifies a transaction record; this is already covered by Module 25's canonical hash-purpose item. |
 | CT-A07-M26-L06-Q02 | Keep | Valuable technical distinction: for contract-based token transfers, inspect the transfer event/decoded action to identify the actual recipient and amount rather than relying only on the top-level contract destination. |
-| CT-A07-M26-L06-Q03 | Merge into Module 25 pending-status canonical | Pending is not final; this repeats the pending and duplicate-payment competency in Module 25 L06-Q01. |
-| CT-A07-M26-L06-Q04 | Merge into Module 25 exchange-crediting canonical | On-chain confirmation and exchange crediting are separate; this is already covered by Module 25 L04-Q03. |
+| CT-A07-M26-L06-Q03 | Merge into CT-A07-M25-L06-Q01 | Pending is not final; this repeats Module 25's canonical pending-transfer response. |
+| CT-A07-M26-L06-Q04 | Merge into CT-A07-M25-L04-Q03 | On-chain confirmation and exchange crediting are separate; this is already covered by Module 25's exchange-crediting item. |
 
 ## 3. Consolidation and provenance map
 
