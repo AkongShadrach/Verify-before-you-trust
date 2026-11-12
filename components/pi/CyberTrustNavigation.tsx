@@ -13,6 +13,7 @@ import {
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
   { label: "Learning Academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
+  { label: "Assessment Centre", href: "/pi/dashboard/assessment", Icon: ChartNoAxesCombined },
   { label: "Security Centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
   { label: "Simulation Centre", href: "/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/adventure", Icon: Gamepad2 },
