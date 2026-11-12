@@ -19,7 +19,20 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     moduleSlug: null,
     lessonId: null,
     xpReward: null,
-    evidencePrompts: [],
+    "evidencePrompts": [
+  {
+    "id": "ev-wa-001",
+    "promptTitle": "Inspect a suspicious WhatsApp message",
+    "instructions": "Review the fictional message. Identify the pressure tactic and the secret the sender is trying to obtain.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional chat message",
+        "content": "[SIMULATED CHAT]\\nUnknown contact: Hello, I am helping WhatsApp security. Your account will be disabled in 10 minutes. Send me the 6-digit code you just received so I can protect your account.\\n\\nTraining clues: unsolicited support claim; urgent threat; request for verification code.",
+        "simulated": true
+      }
+    ]
+  }
+],
     stages: [
       { id: "wa-1", stageKey: "first-response", type: "decision", title: "What should you do first?", prompt: "Your sister says your WhatsApp is requesting money from relatives. You have been logged out. What is the safest immediate response?", isEntry: true, stageOrder: 1, options: [
         { id: "wa-1a", optionKey: "reverify", optionText: "Open the official WhatsApp app and begin account re-verification with your own phone number.", feedback: "Correct. Use the genuine app and your own number. Never give a verification code to another person.", consequence: "You begin the legitimate recovery process.", nextStageId: "wa-2a", sortOrder: 1, isCorrect: true },
@@ -55,7 +68,20 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     moduleSlug: null,
     lessonId: null,
     xpReward: null,
-    evidencePrompts: [],
+    "evidencePrompts": [
+  {
+    "id": "ev-grant-001",
+    "promptTitle": "Examine a fictional grant announcement",
+    "instructions": "Look for details that require independent verification before you apply or pay.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional social post",
+        "content": "[SIMULATED NOTICE — NOT A REAL GOVERNMENT PROGRAM]\\nCOMMUNITY EMPOWERMENT GRANT: ₦250,000 FOR EVERY APPLICANT. Pay ₦3,500 registration fee to the coordinator's personal account today. Limited slots. Send your NIN and bank details on WhatsApp.\\n\\nTraining clues: guaranteed award; personal-account fee; urgency; sensitive-data request.",
+        "simulated": true
+      }
+    ]
+  }
+],
     stages: [
       { id: "gr-1", stageKey: "fee-request", type: "decision", title: "The payment deadline", prompt: "The post looks official, but the payment is going to an individual's account and the deadline is only a few hours away. What do you do?", isEntry: true, stageOrder: 1, options: [
         { id: "gr-1a", optionKey: "verify-official", optionText: "Do not pay. Find the agency's official website or verified contact independently and confirm the programme.", feedback: "Correct. Independent verification matters more than logos, forwarded messages or urgency.", consequence: "You avoid paying until the opportunity is confirmed through an official source.", nextStageId: "gr-2a", sortOrder: 1, isCorrect: true },
@@ -939,7 +965,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-supplier-001",
+    "promptTitle": "Inspect a supplier bank-detail change request",
+    "instructions": "Compare the sender identity and payment instruction. Decide what must be verified outside this message.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional invoice email",
+        "filename": "SIMULATED_supplier_account_change.eml.txt",
+        "content": "From: accounts@brightstar-suppller.example\\nSubject: URGENT — New bank account for invoice 1048\\nPlease ignore our previous account and pay today into: Example Bank / 0000000000 / Sample Recipient. Do not call the office because our lines are busy.\\n\\nTraining clues: lookalike sender spelling; changed account; urgency; discourages independent contact.",
+        "simulated": true
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "supplier-1",
@@ -1749,7 +1789,20 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-shop-001",
+    "promptTitle": "Check a suspicious online shop offer",
+    "instructions": "Identify the warning signs before deciding whether to make payment.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional shop advert",
+        "content": "[SIMULATED LISTING]\\nBrand-new smartphone — ₦45,000 (usual price much higher). Pay 100% now to this personal account. No pickup, no inspection, no refund. Offer expires in 8 minutes.\\n\\nTraining clues: implausible price; advance transfer; refusal of safer options; countdown pressure.",
+        "simulated": true
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "shop-1",
@@ -2019,7 +2072,27 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-preserve-001",
+    "promptTitle": "Review a fictional incident evidence pack",
+    "instructions": "Select the records that help establish what happened. Preserve originals securely and do not publish private data.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional transaction notification",
+        "filename": "SIMULATED_bank_alert.txt",
+        "content": "[SIMULATED BANK ALERT — NO REAL ACCOUNT]\\nDate: 12 Nov 2026 | Time: 14:32 WAT\\nAmount: ₦18,500 | Reference: DEMO-REF-000184\\nRecipient: SAMPLE MERCHANT (FICTIONAL)\\nStatus: Successful (training example only).",
+        "simulated": true
+      },
+      {
+        "label": "Fictional chat excerpt",
+        "filename": "SIMULATED_chat_excerpt.txt",
+        "content": "[SIMULATED CHAT]\\nSeller: Payment confirmed. Your order will arrive tomorrow.\\nBuyer: Please share the dispatch reference.\\nSeller: Send another ₦2,000 to release the package.\\n\\nTraining clues: preserve timestamps, original conversation and payment reference; do not pay an unexpected extra fee.",
+        "simulated": true
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "evidence-1",
