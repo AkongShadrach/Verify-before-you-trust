@@ -19,9 +19,9 @@ This supersedes the previous source-gap conclusion. It does not modify Academy l
 
 | Disposition | Count |
 |---|---:|
-| Keep | 10 |
+| Keep | 11 |
 | Revise | 2 |
-| Merge | 12 |
+| Merge | 11 |
 | Exclude | 0 |
 | Specialist review | 0 |
 | **Total** | **24** |
