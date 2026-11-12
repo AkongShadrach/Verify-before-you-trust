@@ -3137,4 +3137,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+
+  {
+    id: "ct-fake-giveaway-otp-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-social-media-giveaway-otp",
+    title: "You Have Won a Giveaway You Never Entered",
+    summary: "A social media account claims you have won a phone or cash prize and asks you to follow a link and provide a verification code.",
+    scenarioBrief: "You see a Facebook post announcing a phone and cash giveaway. Later, an account using the company's logo sends you a private message saying your name was selected. To claim the prize, it asks you to fill in a short form, pay a small delivery fee and send the six-digit code that arrives by SMS. You did not enter any competition.",
+    learnerContext: "Social media giveaways and account safety • Everyday life",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise fake prize messages and giveaway impersonation.",
+      "Avoid sharing one-time codes or paying unexpected prize-release fees.",
+      "Know how to respond if a code or payment has already been shared."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-giveaway-001",
+        promptTitle: "Inspect the fictional prize notification",
+        instructions: "Check what the sender is asking you to do before claiming the prize. A logo or familiar brand name does not prove the account is genuine.",
+        simulatedEvidence: [
+          {
+            label: "Fictional giveaway message",
+            filename: "SIMULATED_prize_notification.txt",
+            content: "[SIMULATED SOCIAL MEDIA MESSAGE]\\nCongratulations! Your account has been selected to receive a new smartphone and ₦100,000. Click the claim form within 15 minutes. Pay ₦2,500 delivery fee and send the six-digit code sent to your phone to confirm your identity.\\n\\nTraining clues: unsolicited prize; short deadline; unexpected fee; request for a one-time code.",
+            simulated: true
+          },
+          {
+            label: "Fictional profile details",
+            filename: "SIMULATED_giveaway_profile.txt",
+            content: "[SIMULATED PROFILE — NOT A REAL BRAND]\\nDisplay name: Official Prize Support\\nProfile note: Newly created account. The username contains an extra character compared with the brand name.\\nContact method: Private message only.\\n\\nTraining clue: check the exact account identity and verify promotions through the organisation's independently found official page.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "giveaway-q1",
+            question: "Which part of this message should make you stop immediately?",
+            options: [
+              { id: "a", text: "It says congratulations" },
+              { id: "b", text: "It asks for a six-digit code and an unexpected fee to release a prize" },
+              { id: "c", text: "It mentions a smartphone" }
+            ],
+            correctOptionId: "b",
+            explanation: "A one-time code can give someone access to an account or approve an action. An unexpected fee and deadline are also warning signs. Never disclose a code to claim a prize."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "giveaway-1",
+        stageKey: "unexpected-prize",
+        type: "decision",
+        title: "The prize message arrives",
+        prompt: "You never entered the giveaway. The account says your name was selected and gives you 15 minutes to claim. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "giveaway-1a",
+            optionKey: "verify-promotion",
+            optionText: "Do not click yet. Find the organisation's real page independently and check whether the giveaway is announced there.",
+            feedback: "Good choice. Verify the promotion using a page or contact you find yourself, not the link in the message.",
+            consequence: "You avoid rushing into an unverified prize claim.",
+            nextStageId: "giveaway-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-1b",
+            optionKey: "open-claim-link",
+            optionText: "Open the link quickly because the 15-minute deadline may be real.",
+            feedback: "A countdown is often used to stop people from checking. Do not let urgency make the decision for you.",
+            consequence: "The page may collect personal details or lead you into another step of the scam.",
+            nextStageId: "giveaway-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-2a",
+        stageKey: "independent-check",
+        type: "decision",
+        title: "You check the real page",
+        prompt: "You cannot find the giveaway on the organisation's real page. The private account sends you a screenshot of a supposed winner list. What next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "giveaway-2a1",
+            optionKey: "decline-and-report",
+            optionText: "Treat the message as suspicious, do not pay or share details, and report the account on the platform.",
+            feedback: "Correct. A screenshot can be fabricated. The promotion could not be independently confirmed.",
+            consequence: "You avoid giving the account money or personal information.",
+            nextStageId: "giveaway-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-2a2",
+            optionKey: "trust-winner-list",
+            optionText: "Trust the winner-list screenshot because it looks official.",
+            feedback: "Images and lists can be edited or copied. They are not independent proof of a real promotion.",
+            consequence: "You may be drawn back into the claim process.",
+            nextStageId: "giveaway-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-2b",
+        stageKey: "claim-page-opened",
+        type: "decision",
+        title: "The claim page asks for details",
+        prompt: "The page asks for your phone number and then says it has sent a six-digit code. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "giveaway-2b1",
+            optionKey: "stop-code-request",
+            optionText: "Stop the process. Do not enter or send the code, close the page and verify the promotion through the real organisation.",
+            feedback: "Correct. A prize claim should not require you to disclose a login or verification code.",
+            consequence: "You prevent the page or account from using the code to access something linked to your number.",
+            nextStageId: "giveaway-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-2b2",
+            optionKey: "share-code",
+            optionText: "Send the code to the account because it says the code confirms you are the winner.",
+            feedback: "Never share a one-time code with another person or an unverified page. It may be used to access an account or approve an action.",
+            consequence: "Someone else may use the code before you realise what it was for.",
+            nextStageId: "giveaway-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-3a",
+        stageKey: "safe-reporting",
+        type: "decision",
+        title: "The account sends one last message",
+        prompt: "After you report the account, it contacts you from another profile and says you must pay a ₦2,500 delivery fee. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "giveaway-3a1",
+            optionKey: "block-new-account",
+            optionText: "Do not pay. Save the new message, report the new profile and stop engaging.",
+            feedback: "Correct. A new account does not make the offer genuine. Keep a record and report it.",
+            consequence: "You avoid the fee and reduce further contact.",
+            nextStageId: "giveaway-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-3a2",
+            optionKey: "pay-delivery-fee",
+            optionText: "Pay the small fee so the account will stop disturbing you.",
+            feedback: "A small payment can lead to more invented charges. Do not pay to claim an unverified prize.",
+            consequence: "The sender may demand additional fees.",
+            nextStageId: "giveaway-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-3b",
+        stageKey: "screenshot-pressure",
+        type: "decision",
+        title: "The sender wants your personal details",
+        prompt: "The account says the winner list proves the prize is real and asks for your date of birth and home address. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "giveaway-3b1",
+            optionKey: "refuse-details",
+            optionText: "Do not send the details. Stop the conversation and check the promotion only through the organisation's real page.",
+            feedback: "Correct. Do not hand personal information to an account whose promotion cannot be verified.",
+            consequence: "You reduce the risk of identity misuse and further targeting.",
+            nextStageId: "giveaway-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-3b2",
+            optionKey: "send-details",
+            optionText: "Send the details because the screenshot appears convincing.",
+            feedback: "A screenshot does not prove the sender is genuine. Personal information can be misused.",
+            consequence: "Your details may be used in further scams or impersonation attempts.",
+            nextStageId: "giveaway-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-3c",
+        stageKey: "code-not-shared",
+        type: "decision",
+        title: "You closed the page",
+        prompt: "You closed the page without sharing the code. You are worried that entering your phone number may still lead to unwanted messages. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "giveaway-3c1",
+            optionKey: "secure-and-report",
+            optionText: "Ignore follow-up claim messages, report the suspicious profile and check your important accounts for unexpected login or verification alerts.",
+            feedback: "Good. Do not respond to more claim messages. Pay attention to genuine security alerts from services you use.",
+            consequence: "You stay alert for misuse without giving the sender more information.",
+            nextStageId: "giveaway-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-3c2",
+            optionKey: "reply-for-assurance",
+            optionText: "Reply with more details and ask the account to promise it will not misuse your number.",
+            feedback: "The suspicious account cannot be trusted to protect your information. Stop engaging and report it.",
+            consequence: "You give the sender another opportunity to pressure you.",
+            nextStageId: "giveaway-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-3d",
+        stageKey: "code-shared",
+        type: "decision",
+        title: "You already shared the code",
+        prompt: "You realise the code may have been used to access one of your accounts. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "giveaway-3d1",
+            optionKey: "recover-account",
+            optionText: "Use the official service to secure or recover the affected account, sign out unknown sessions if available, and contact its support through a trusted channel.",
+            feedback: "Correct. Act through the real service quickly. Do not accept help from another stranger who contacts you.",
+            consequence: "You begin limiting possible account misuse.",
+            nextStageId: "giveaway-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "giveaway-3d2",
+            optionKey: "pay-helper",
+            optionText: "Pay someone who messages you and promises to reverse the code or recover the account.",
+            feedback: "Be careful of recovery scams. Use the service's own recovery process and do not pay strangers for guaranteed help.",
+            consequence: "You may lose more money while the account remains at risk.",
+            nextStageId: "giveaway-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "giveaway-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You avoid the fake prize trap",
+        prompt: "You checked the promotion independently, refused unexpected fees and kept verification codes private. Remember: you do not have to pay or reveal a code to prove you deserve an unsolicited prize.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "giveaway-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "You take steps to protect yourself",
+        prompt: "You stopped engaging and used the real service to check or secure your account. Watch for unexpected login alerts, preserve suspicious messages and report the fake profile. Never share another code with someone claiming to help.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "giveaway-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "The risk has increased",
+        prompt: "Do not send more money or codes. Use the affected service's official recovery and security options, contact your bank through an official channel if payment details may be involved, preserve the messages and report the profile. Ignore anyone promising guaranteed recovery for a fee.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
 ];
