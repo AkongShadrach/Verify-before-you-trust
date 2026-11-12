@@ -6177,4 +6177,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-account-locked-login-attempts-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "account-locked-after-repeated-login-attempts",
+    title: "Your Account Is Locked After Several Login Attempts",
+    summary: "You try to sign in to an account, but it says access has been temporarily locked after too many attempts you did not make.",
+    scenarioBrief: "You are trying to open the email account you use for family messages and your small business. The service says there have been too many failed sign-in attempts and temporarily blocks access. You only tried your password once. You begin to worry that someone else may have been guessing your password, or that the lock message could be fake.",
+    learnerContext: "Everyday account safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise repeated failed sign-in attempts as a possible warning that someone is trying to access an account.",
+      "Avoid fake unlock links and use the genuine provider's recovery or unlock process.",
+      "Secure the account after access is restored and check whether other accounts may be affected."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-account-lock-001",
+        promptTitle: "Inspect the fictional account-lock notice",
+        instructions: "Review the simulated notice and the owner's notes. The example contains no real account details or working links.",
+        simulatedEvidence: [
+          {
+            label: "Fictional sign-in lock notification",
+            filename: "SIMULATED_account_lock_notice.txt",
+            content: "[SIMULATED ACCOUNT NOTICE — FICTIONAL]\nSign-in temporarily blocked after several unsuccessful attempts.\nTime: 8:41 PM\nAccount owner: Reports making only one sign-in attempt.\nAction suggested: Wait briefly or use the provider's official account recovery process.\n\nTraining clue: repeated failed attempts may come from someone guessing a password, but confirm the notice through the genuine service.",
+            simulated: true
+          },
+          {
+            label: "Fictional message offering to unlock the account",
+            filename: "SIMULATED_unlock_offer.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nUnknown contact: I can unlock your email immediately. Click my private unlock link and enter your password and the code sent to your phone.\n\nTraining clue: an unsolicited helper asking for a password or sign-in code may be trying to steal access.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "account-lock-q1",
+            question: "Your account is locked after attempts you did not make. Which response is safest?",
+            options: [
+              { id: "a", text: "Use an unlock link sent by a stranger and provide your password" },
+              { id: "b", text: "Open the provider's genuine app or website yourself and follow its official recovery instructions" },
+              { id: "c", text: "Send your sign-in code to someone who promises to unlock it" }
+            ],
+            correctOptionId: "b",
+            explanation: "Use the provider's genuine recovery route. Do not give passwords or one-time codes to an unknown person or enter them on a link they send."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "account-lock-1",
+        stageKey: "unexpected-account-lock",
+        type: "decision",
+        title: "You are locked out unexpectedly",
+        prompt: "The service says your account is temporarily locked after several failed attempts, but you only tried once. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "account-lock-1a",
+            optionKey: "open-genuine-provider",
+            optionText: "Open the provider's genuine app or type its known website address yourself and check the account status there.",
+            feedback: "Correct. Confirm the lock through a trusted route before following any instructions in messages.",
+            consequence: "You avoid relying on a possibly fake lock notification and begin with the real service.",
+            nextStageId: "account-lock-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-1b",
+            optionKey: "use-unlock-link",
+            optionText: "Tap the unlock link in the unexpected message and enter your password.",
+            feedback: "A link in an unexpected message may lead to a fake sign-in page. Open the service independently instead.",
+            consequence: "You may expose your password to someone pretending to help.",
+            nextStageId: "account-lock-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-2a",
+        stageKey: "lock-confirmed",
+        type: "decision",
+        title: "The genuine service confirms the lock",
+        prompt: "You check through the real service and confirm that access is temporarily blocked. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "account-lock-2a1",
+            optionKey: "follow-official-recovery",
+            optionText: "Follow the provider's own unlock or account-recovery instructions, and complete any ownership checks only inside its genuine service.",
+            feedback: "Good. The provider's official process is the safest way to restore access and confirm that you own the account.",
+            consequence: "You begin recovery without handing account details to an outsider.",
+            nextStageId: "account-lock-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-2a2",
+            optionKey: "pay-unofficial-unlocker",
+            optionText: "Pay the person who says they can bypass the lock for you.",
+            feedback: "An outsider cannot be trusted to bypass a provider's security checks. They may take your money or credentials.",
+            consequence: "You risk losing money and exposing more account information.",
+            nextStageId: "account-lock-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-2b",
+        stageKey: "unlock-link-opened",
+        type: "decision",
+        title: "The message asks for your password",
+        prompt: "The page asks for your password and the code sent to your phone. You have not entered either one yet. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "account-lock-2b1",
+            optionKey: "close-fake-page",
+            optionText: "Close the page without entering anything. Open the genuine provider separately and use its official recovery process.",
+            feedback: "Correct. Do not enter account details on a page reached through an unexpected unlock link.",
+            consequence: "You avoid disclosing credentials and return to the trusted recovery route.",
+            nextStageId: "account-lock-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-2b2",
+            optionKey: "enter-password-and-code",
+            optionText: "Enter both details because the page says they are required to remove the lock.",
+            feedback: "A fake page may collect both details and use them to take over the account. Do not proceed.",
+            consequence: "Your password and sign-in code may be exposed.",
+            nextStageId: "account-lock-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-3a",
+        stageKey: "access-restored",
+        type: "decision",
+        title: "You regain access",
+        prompt: "The provider restores your access. What should you do before returning to normal use?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "account-lock-3a1",
+            optionKey: "change-password-review-security",
+            optionText: "Set a new unique password, review recent sign-ins and recovery details, sign out unfamiliar sessions and enable two-step verification.",
+            feedback: "Correct. A lock may have prevented access, but you should still check whether anyone succeeded or changed account settings.",
+            consequence: "You strengthen the account and remove access you do not recognise.",
+            nextStageId: "account-lock-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-3a2",
+            optionKey: "return-with-old-password",
+            optionText: "Continue using the old password without checking account activity.",
+            feedback: "If someone has guessed or discovered the old password, continuing to use it may leave the account exposed.",
+            consequence: "The same person may try again, and unfamiliar account changes may go unnoticed.",
+            nextStageId: "account-lock-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-3b",
+        stageKey: "unofficial-unlocker-contacted",
+        type: "decision",
+        title: "The unofficial helper asks for a code",
+        prompt: "The person says they need the code sent to your phone to complete the unlock. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "account-lock-3b1",
+            optionKey: "refuse-code-use-provider",
+            optionText: "Do not share the code. Stop the conversation and continue only through the provider's genuine recovery process.",
+            feedback: "Correct. A sign-in or recovery code is for you to use in the genuine service, not to give to a stranger.",
+            consequence: "You avoid giving the helper a way to enter or reset your account.",
+            nextStageId: "account-lock-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-3b2",
+            optionKey: "send-code-to-helper",
+            optionText: "Send the code because the helper says it is the final step.",
+            feedback: "Never share a one-time code. A person who receives it may be able to access or reset your account.",
+            consequence: "The helper may gain control of the account or its recovery process.",
+            nextStageId: "account-lock-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-3c",
+        stageKey: "fake-page-avoided",
+        type: "decision",
+        title: "You avoided entering your details",
+        prompt: "You have closed the suspicious page. What should you do with the message that contained the unlock link?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "account-lock-3c1",
+            optionKey: "preserve-and-report",
+            optionText: "Keep a screenshot or note of the suspicious message if needed, then report and block the sender. Continue recovery through the genuine provider.",
+            feedback: "Correct. Preserve useful details safely and report the message without reopening its link.",
+            consequence: "You retain information that may help a report and avoid further contact.",
+            nextStageId: "account-lock-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-3c2",
+            optionKey: "forward-link-to-friends",
+            optionText: "Forward the unlock link to friends and ask them to test whether it works.",
+            feedback: "Do not spread a suspicious link. Friends could accidentally enter their own details on the fake page.",
+            consequence: "More people may be exposed to the same credential-stealing attempt.",
+            nextStageId: "account-lock-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-3d",
+        stageKey: "credentials-entered-on-fake-page",
+        type: "decision",
+        title: "You entered your details on the page",
+        prompt: "You now suspect the unlock page was fake. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "account-lock-3d1",
+            optionKey: "secure-from-genuine-service",
+            optionText: "From a trusted device, open the genuine provider, change the exposed password, end unfamiliar sessions and use official recovery if you cannot sign in.",
+            feedback: "Correct. Treat the password and code as exposed. Do not return to the suspicious page.",
+            consequence: "You act quickly to limit the use of the disclosed details.",
+            nextStageId: "account-lock-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "account-lock-3d2",
+            optionKey: "wait-for-unlocker",
+            optionText: "Wait for the person who sent the link to confirm that your account is safe.",
+            feedback: "Do not rely on the person who requested your credentials. Secure the account yourself through the real provider.",
+            consequence: "The person may have more time to use the exposed details.",
+            nextStageId: "account-lock-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "account-lock-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You restore and strengthen the account",
+        prompt: "You used the provider's genuine recovery process, changed to a unique password, reviewed sign-ins and recovery details, removed unfamiliar sessions and enabled two-step verification. Keep an eye on future security alerts and never share one-time codes with anyone.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "account-lock-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have taken useful protective steps",
+        prompt: "You avoided or stopped the unofficial unlock attempt and began using the provider's genuine recovery route. Finish by changing any exposed password, checking recent sign-ins and recovery details, removing unfamiliar sessions and enabling stronger sign-in protection.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "account-lock-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your account may still be exposed",
+        prompt: "Do not share more codes or passwords and do not revisit the suspicious link. From a trusted device, use the provider's genuine recovery process, change exposed passwords, end unfamiliar sessions and check recovery details. If you cannot regain access, follow the provider's official account recovery steps.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
