@@ -1062,7 +1062,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Pause payment and call the supplier using a phone number already on file, not the number in the new email.",
           "feedback": "Correct. Independently confirm account changes through a trusted, previously established channel.",
           "consequence": "You prevent an unverified payment redirection.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "supplier-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1072,7 +1072,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Pay the new account because the invoice and supplier logo look familiar.",
           "feedback": "An attacker can copy logos and imitate email addresses. Bank-detail changes need independent confirmation.",
           "consequence": "Money could be sent to a fraudster's account.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "supplier-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1093,7 +1093,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Preserve the email and headers, alert the supplier through the known channel, notify your finance team and follow your bank's guidance if payment was attempted.",
           "feedback": "Correct. Evidence and prompt notification help contain business email compromise.",
           "consequence": "Your business can investigate and warn relevant parties.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "supplier-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1103,7 +1103,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Delete the email and carry on without telling anyone.",
           "feedback": "Deleting alone loses evidence and leaves the supplier and colleagues unaware of the impersonation.",
           "consequence": "The attacker may target another invoice or staff member.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "supplier-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1197,7 +1197,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Reject the request. Do not sign an unfamiliar transaction; verify the project and contract using independent trusted sources.",
           "feedback": "Correct. A signature or token approval can authorize actions with real financial consequences.",
           "consequence": "Your wallet is not exposed to an unverified permission request.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "approval-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1207,7 +1207,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Approve because the page only asks to connect and claim a free reward.",
           "feedback": "Approval requests can grant spending permissions or authorize malicious actions. Free rewards can be lures.",
           "consequence": "The contract may gain dangerous permissions over your assets.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "approval-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1228,7 +1228,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Use a trusted device and the wallet's official security guidance to review and revoke risky permissions where supported; move remaining assets to a secure wallet if compromise is suspected.",
           "feedback": "Correct. Treat unexpected approvals seriously and act through trusted wallet tools, never links sent by the suspicious page.",
           "consequence": "You reduce ongoing exposure and preserve transaction details.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "approval-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1238,7 +1238,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Return to the reward page and enter your recovery phrase so it can reverse the approval.",
           "feedback": "A recovery phrase must never be given to a website or support agent. It cannot safely reverse an approval.",
           "consequence": "Your entire wallet could be compromised.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "approval-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1332,7 +1332,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Contact your mobile operator through its official channel to block or protect the SIM, and contact your bank to secure mobile banking access.",
           "feedback": "Correct. Protecting the number and financial access quickly can reduce account takeover risk.",
           "consequence": "Your SIM and financial accounts receive urgent protection.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "stolen-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1342,7 +1342,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Post your phone number, IMEI and personal details publicly asking strangers to help track it.",
           "feedback": "Publicly sharing identifiers and personal data can create additional privacy and fraud risks.",
           "consequence": "Your information may be misused by strangers.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "stolen-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1363,7 +1363,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Use the official device-finding service to lock or mark the phone lost, change critical account passwords and review active sessions.",
           "feedback": "Correct. Use official services, secure email first and sign out sessions where possible.",
           "consequence": "You reduce access to data and linked accounts.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "stolen-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1373,7 +1373,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Meet someone who claims to have tracked the phone and asks you to pay a release fee in cash.",
           "feedback": "Do not trust unofficial recovery claims or meet strangers alone. Report theft through appropriate official channels.",
           "consequence": "You may face another scam or personal safety risk.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "stolen-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1467,7 +1467,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Do not share the OTP. End the call and contact your bank using the number on your card or its official app or website.",
           "feedback": "Correct. Never disclose an OTP to an incoming caller. Contact the bank independently.",
           "consequence": "The caller cannot use the code you kept private.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "bankcall-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1477,7 +1477,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Read the OTP because the caller says they are stopping fraud.",
           "feedback": "An OTP may authorise a transaction or account action. A caller's claim does not make disclosure safe.",
           "consequence": "The caller may gain access or approve an action.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "bankcall-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1498,7 +1498,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Contact the bank immediately through its official channel, request a block or investigation, and keep the transaction reference and messages.",
           "feedback": "Correct. Prompt reporting gives the bank a chance to act and creates a record.",
           "consequence": "You begin the formal response and evidence trail.",
-          "nextStageId": "romance-safe",
+          "nextStageId": "bankcall-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1508,7 +1508,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Call the number the suspicious caller sends you to resolve the issue.",
           "feedback": "That number may belong to the same fraud operation. Find contact details independently.",
           "consequence": "You may be redirected to another impersonator.",
-          "nextStageId": "romance-risk",
+          "nextStageId": "bankcall-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
