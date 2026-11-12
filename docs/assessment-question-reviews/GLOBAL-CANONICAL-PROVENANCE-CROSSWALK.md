@@ -49,9 +49,6 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A06-M19-L06-Q02 | CT-A08-M30-L01-Q04 | Password exposure and session review after suspicious app |
 | CT-A06-M19-L06-Q03 | CT-A06-M21-L01-Q03 | Factory reset/remote erase can destroy evidence |
 | CT-A06-M19-L06-Q04 | CT-A07-M24-L03-Q04 | Exposed wallet recovery phrase means compromise |
-| CT-A06-M19-L02-Q04 | CT-A06-M19-L05-Q01 | Duplicate sideloading-source/definition item |
-| CT-A06-M19-L03-Q02 | CT-A04-M13-L03-Q01 | Same calculator permission scenario |
-| CT-A06-M19-L05-Q02 | CT-A06-M19-L01-Q04 | Same modified APK/security-protection bypass scenario |
 | CT-A06-M20-L03-Q02 | CT-A06-M20-L01-Q02 | OTP disclosure |
 | CT-A06-M20-L03-Q03 | CT-A06-M20-L01-Q04 | SIM PIN limitation |
 | CT-A06-M20-L04-Q04 | CT-A06-M20-L01-Q04 | SIM PIN versus operator-side safeguard |
