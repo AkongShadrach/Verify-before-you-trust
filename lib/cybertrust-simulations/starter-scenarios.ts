@@ -3744,4 +3744,307 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-fake-delivery-fee-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-parcel-delivery-fee-message",
+    title: "Your Parcel Is on Hold — Pay a Small Delivery Fee",
+    summary: "An unexpected text claims a parcel cannot be delivered until you pay a small fee through a link.",
+    scenarioBrief: "You receive an SMS saying a parcel addressed to you is being held because the delivery address is incomplete. The message asks you to pay ₦1,500 to reschedule delivery. You recently ordered something online, but you are not sure which courier is handling it. The link looks like a delivery tracking page.",
+    learnerContext: "Online shopping and delivery safety • Everyday life",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise unexpected parcel-fee messages and fake delivery links.",
+      "Check an order using the retailer or courier's official app or website.",
+      "Protect payment details and respond if information or money has already been exposed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-delivery-fee-001",
+        promptTitle: "Inspect the fictional parcel notification",
+        instructions: "Compare the message with the order information you already have. Do not rely on a link or phone number in an unexpected SMS.",
+        simulatedEvidence: [
+          {
+            label: "Fictional parcel SMS",
+            filename: "SIMULATED_parcel_hold_notice.txt",
+            content: "[SIMULATED SMS — FICTIONAL COURIER]\\nDelivery attempt failed. Your parcel is on hold because your address is incomplete. Pay ₦1,500 redelivery fee within 6 hours: example.com/parcel-redelivery\\n\\nTraining clues: unexpected fee; short deadline; generic delivery details; link supplied in an unsolicited message.",
+            simulated: true
+          },
+          {
+            label: "Fictional order record",
+            filename: "SIMULATED_order_status.txt",
+            content: "[SIMULATED SHOPPING ORDER — NO REAL ORDER]\\nRetailer order status: Processing\\nCourier: Not yet assigned\\nDelivery fee: Already included at checkout\\nTracking number: Not issued\\n\\nTraining clue: the retailer's own order record does not match the SMS claim.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "delivery-fee-q1",
+            question: "What is the clearest warning sign in this example?",
+            options: [
+              { id: "a", text: "The SMS mentions a parcel" },
+              { id: "b", text: "The retailer's order record shows no courier, but the SMS demands an extra fee through its own link" },
+              { id: "c", text: "The message arrived during the day" }
+            ],
+            correctOptionId: "b",
+            explanation: "Check the order through the retailer or courier's official service. Do not pay an unexpected fee through a link in an unsolicited message."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "delivery-1",
+        stageKey: "parcel-hold-message",
+        type: "decision",
+        title: "The parcel message arrives",
+        prompt: "The SMS says your parcel is on hold and asks for ₦1,500. You are unsure whether it is genuine. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "delivery-1a",
+            optionKey: "check-retailer-order",
+            optionText: "Open the shopping app or website you normally use and check the order status there.",
+            feedback: "Good choice. Start with the order record you already trust instead of the link in the SMS.",
+            consequence: "You can compare the message with the real delivery information.",
+            nextStageId: "delivery-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-1b",
+            optionKey: "pay-message-link",
+            optionText: "Pay the small fee through the link so the parcel is not returned.",
+            feedback: "A small fee and a short deadline can be used to make a fake delivery message seem harmless.",
+            consequence: "You may send money or payment details to a scammer.",
+            nextStageId: "delivery-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-2a",
+        stageKey: "order-check-path",
+        type: "decision",
+        title: "Your order does not show a courier",
+        prompt: "Your shopping account says the order is still processing and no courier has been assigned. The SMS sender says the retailer's system is delayed. What next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "delivery-2a1",
+            optionKey: "contact-retailer",
+            optionText: "Contact the retailer through the app or website you normally use and ask them to confirm the delivery status.",
+            feedback: "Correct. The retailer can confirm whether a courier has actually been assigned.",
+            consequence: "You avoid relying on the unknown sender's explanation.",
+            nextStageId: "delivery-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-2a2",
+            optionKey: "trust-sms-agent",
+            optionText: "Reply to the SMS and ask the sender to explain the fee.",
+            feedback: "Replying confirms that your number is active and keeps you engaged with an unverified sender.",
+            consequence: "The sender may pressure you for payment or personal information.",
+            nextStageId: "delivery-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-2b",
+        stageKey: "payment-page-path",
+        type: "decision",
+        title: "The payment page asks for card details",
+        prompt: "The page asks for your card number and then requests the one-time code sent by your bank. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "delivery-2b1",
+            optionKey: "stop-payment-page",
+            optionText: "Stop. Do not enter or share the code. Close the page and contact your bank through its official app or trusted number if you entered card details.",
+            feedback: "Correct. Never disclose a bank verification code on an unverified delivery page.",
+            consequence: "You prevent the page from using the code and can protect any payment details already entered.",
+            nextStageId: "delivery-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-2b2",
+            optionKey: "enter-bank-code",
+            optionText: "Enter the code because the page says it is needed to confirm the delivery fee.",
+            feedback: "A bank code may approve a payment or account action. It is not proof of delivery.",
+            consequence: "Your card or bank account may be exposed to unauthorised use.",
+            nextStageId: "delivery-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-3a",
+        stageKey: "retailer-confirms-fake",
+        type: "decision",
+        title: "The retailer confirms there is no delivery fee",
+        prompt: "The retailer confirms that no courier has been assigned and no extra fee is due. What should you do with the SMS?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "delivery-3a1",
+            optionKey: "report-delete-block",
+            optionText: "Keep a record if needed, report the message as spam or phishing and block the sender.",
+            feedback: "Correct. You have confirmed the message is not part of your order. Report it and stop engaging.",
+            consequence: "You reduce further contact and may help the platform identify the scam.",
+            nextStageId: "delivery-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-3a2",
+            optionKey: "pay-to-end-messages",
+            optionText: "Pay the fee anyway so the sender will stop messaging you.",
+            feedback: "Paying an unverified sender can lead to more demands. You have already confirmed through the retailer that no fee is due.",
+            consequence: "You may lose money and receive further payment requests.",
+            nextStageId: "delivery-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-3b",
+        stageKey: "sender-asks-details",
+        type: "decision",
+        title: "The sender asks for your address",
+        prompt: "The sender asks you to provide your full home address, date of birth and a photo of an identity document to arrange delivery. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "delivery-3b1",
+            optionKey: "refuse-personal-details",
+            optionText: "Do not send the information. Stop replying and confirm delivery only through the retailer's official service.",
+            feedback: "Correct. An unknown sender should not receive identity documents or unnecessary personal information.",
+            consequence: "You reduce the risk of identity misuse and further targeting.",
+            nextStageId: "delivery-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-3b2",
+            optionKey: "send-identity",
+            optionText: "Send the documents because the sender says they need them to locate the parcel.",
+            feedback: "The sender has not been verified. Identity documents can be misused.",
+            consequence: "Your personal information may be used in further scams or impersonation attempts.",
+            nextStageId: "delivery-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-3c",
+        stageKey: "card-details-entered",
+        type: "decision",
+        title: "You entered card details but stopped",
+        prompt: "You closed the page before entering the bank code, but you had already entered your card details. What should you do now?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "delivery-3c1",
+            optionKey: "bank-card-protection",
+            optionText: "Contact your bank immediately through an official channel, explain what you entered and follow its advice about protecting the card.",
+            feedback: "Good. Tell the bank exactly what information was entered so it can advise on the right steps.",
+            consequence: "You act quickly to reduce the chance of unauthorised card use.",
+            nextStageId: "delivery-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-3c2",
+            optionKey: "wait-for-loss",
+            optionText: "Wait to see whether money disappears before contacting the bank.",
+            feedback: "It is safer to contact the bank promptly when card details have been entered on a suspicious page.",
+            consequence: "An opportunity to protect the card may be missed.",
+            nextStageId: "delivery-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-3d",
+        stageKey: "bank-code-entered",
+        type: "decision",
+        title: "You entered the bank code",
+        prompt: "You now receive an alert for a payment you did not intend to make. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "delivery-3d1",
+            optionKey: "urgent-bank-report",
+            optionText: "Contact your bank immediately through its official app or number, report the transaction and ask it to secure the card or account.",
+            feedback: "Correct. Act quickly and use only the bank's genuine contact route.",
+            consequence: "You begin limiting further loss and creating a record of the incident.",
+            nextStageId: "delivery-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "delivery-3d2",
+            optionKey: "call-sms-sender",
+            optionText: "Call the number in the SMS and ask the sender to reverse the payment.",
+            feedback: "Do not return to the suspicious contact. The sender may be behind the attempted fraud.",
+            consequence: "The sender may pressure you for more details or another code.",
+            nextStageId: "delivery-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "delivery-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You avoid the fake delivery fee",
+        prompt: "You checked your order through the retailer's real service, refused the unexpected fee and kept personal information private. Remember: a genuine delivery update should match the order information you can verify independently.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "delivery-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You take steps to protect your money",
+        prompt: "You stopped using the suspicious page and contacted your bank through an official channel. Follow the bank's advice, check for unfamiliar transactions, preserve the SMS and report the fake delivery message.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "delivery-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "The risk has increased",
+        prompt: "Stop interacting with the sender. Do not share more codes or personal details. Contact your bank promptly through an official channel if payment information was exposed, preserve the messages and report the suspicious delivery notice.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
 ];
