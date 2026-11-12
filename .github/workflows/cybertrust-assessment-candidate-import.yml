@@ -1,6 +1,13 @@
 name: CyberTrust Assessment Candidate Import
 
 on:
+  # A dedicated marker-file push is used because workflow_dispatch is not
+  # available until this workflow exists on the repository default branch.
+  push:
+    branches:
+      - feature/pi-network-integration
+    paths:
+      - ".github/assessment-import-trigger/IMPORT_960_FROM_ACADEMY.txt"
   workflow_dispatch:
     inputs:
       execute_import:
@@ -44,12 +51,13 @@ jobs:
         run: node scripts/import-cybertrust-assessment-candidates.mjs
 
       - name: Import validated Academy questions
-        if: inputs.execute_import
+        if: github.event_name == 'push' || inputs.execute_import
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: |
-          if [ "${{ inputs.publish_questions }}" = "true" ]; then
+          # The exact marker-file push is the explicit, one-time publish trigger.
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.publish_questions }}" = "true" ]; then
             node scripts/import-cybertrust-assessment-candidates.mjs --execute --publish
           else
             node scripts/import-cybertrust-assessment-candidates.mjs --execute
