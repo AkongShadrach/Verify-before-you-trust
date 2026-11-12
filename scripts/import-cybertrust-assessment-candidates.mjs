@@ -17,8 +17,7 @@ const reportDir = path.join(root, "artifacts/academy-question-audit");
 const inventoryPath = path.join(reportDir, "academy-question-inventory.json");
 const manifestPath = path.join(reportDir, "academy-question-source-manifest.json");
 const execute = process.argv.includes("--execute");
-const publish = process.argv.includes("--publish");
-if (publish && !execute) fail("--publish requires --execute.");
+
 const fail = (message) => { console.error(message); process.exit(1); };
 
 if (!fs.existsSync(inventoryPath) || !fs.existsSync(manifestPath)) {
@@ -68,32 +67,30 @@ const rows = questions.map((q, index) => {
     explanation: q.explanation,
     structural_validation: q.structuralValidation,
     structural_issues: q.structuralIssues ?? [],
-    editorial_review_status: publish ? "approved" : "pending",
-    publication_status: publish ? "published" : "draft",
+    editorial_review_status: "pending",
+    publication_status: "draft",
     source_file: source.sourceFile,
     source_blob_sha: source.sourceBlobSha,
     source_manifest_verified: true,
-    active: publish,
+    active: false,
     sort_order: index + 1,
   };
 });
 
-if (rows.some((row) => publish ? row.editorial_review_status !== "approved" || row.publication_status !== "published" || !row.active : row.editorial_review_status !== "pending" || row.publication_status !== "draft" || row.active)) fail("Import target-state validation failed.");
+if (rows.some((row) => row.editorial_review_status !== "pending" || row.publication_status !== "draft" || row.active)) fail("Safety check failed: imported candidates must remain pending, draft and inactive.");
 console.log(JSON.stringify({
-  mode: execute ? (publish ? "EXECUTE_AND_PUBLISH" : "EXECUTE_DRAFTS") : "DRY_RUN",
-  publicationRequested: publish,
+  mode: execute ? "EXECUTE_DRAFTS" : "DRY_RUN",
   candidateCount: rows.length,
   uniqueSourceIds: new Set(rows.map((r) => r.source_question_id)).size,
   verifiedProvenanceCount: rows.filter((r) => r.source_manifest_verified).length,
   draftCount: rows.filter((r) => r.publication_status === "draft" && !r.active).length,
-  publishedActiveCount: rows.filter((r) => r.publication_status === "published" && r.active).length,
-  editorialStatus: publish ? "approved by explicit source-reuse decision" : "pending for every row",
+  editorialStatus: "pending for every row",
   sourceFiles: new Set(rows.map((r) => r.source_file)).size,
-  note: publish ? "Direct reuse of existing Academy knowledge checks; this is not an AI editorial review." : "No candidate is approved or published by this import.",
+  note: "No candidate is approved or published by this import.",
 }, null, 2));
 
 if (!execute) {
-  console.log("Dry run only. Pass --execute to write drafts, or --execute --publish to make structurally valid source questions learner-available.");
+  console.log("Dry run only. Pass --execute and provide SUPABASE_URL and SUPABASE_SECRET_KEY to write.");
   process.exit(0);
 }
 const url = process.env.SUPABASE_URL;
