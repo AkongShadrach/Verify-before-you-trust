@@ -203,7 +203,7 @@ function loadExistingEditorialContext() {
         }
         if (!inDecisionTable || cells.length < 3 ||
             !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0])) continue;
-        const moduleToken = \`-M\${String(moduleNumber).padStart(2, "0")}-\`;
+        const moduleToken = `-M${String(moduleNumber).padStart(2, "0")}-`;
         if (!cells[0].includes(moduleToken)) continue;
         const record = {
           module_number: moduleNumber,
@@ -319,22 +319,22 @@ if (!Array.isArray(inventory.questions) || inventory.questions.length !== 960) f
 const candidates = inventory.questions.map(toCandidate);
 const existingContext = loadExistingEditorialContext();
 if (existingContext.moduleFileCount !== 40) {
-  fail(\`Expected 40 linked module review documents, found \${existingContext.moduleFileCount}.\`);
+  fail(`Expected 40 linked module review documents, found ${existingContext.moduleFileCount}.`);
 }
 if (existingContext.missingDocuments.length) {
-  fail(\`Missing review documents: \${JSON.stringify(existingContext.missingDocuments)}\`);
+  fail(`Missing review documents: ${JSON.stringify(existingContext.missingDocuments)}`);
 }
 if (existingContext.conflicts.length) {
-  fail(\`Conflicting structured review rows or canonical mappings: \${JSON.stringify(existingContext.conflicts.slice(0, 10))}\`);
+  fail(`Conflicting structured review rows or canonical mappings: ${JSON.stringify(existingContext.conflicts.slice(0, 10))}`);
 }
 let sourceContextCoverage = 0;
 for (const candidate of candidates) {
   const moduleDoc = existingContext.moduleDocuments.get(candidate.module_number);
-  if (!moduleDoc) fail(\`Missing module review document for \${candidate.source_question_id}.\`);
+  if (!moduleDoc) fail(`Missing module review document for ${candidate.source_question_id}.`);
   const narrativeExcerpts = extractQuestionContext(moduleDoc.content, candidate.source_question_id);
   const explicitDecision = existingContext.decisions.get(candidate.source_question_id) ?? null;
   if (explicitDecision && explicitDecision.module_number !== candidate.module_number) {
-    fail(\`Wrong-module editorial decision for \${candidate.source_question_id}.\`);
+    fail(`Wrong-module editorial decision for ${candidate.source_question_id}.`);
   }
   if (narrativeExcerpts.length || explicitDecision) sourceContextCoverage++;
   candidate.existing_editorial_review = explicitDecision;
