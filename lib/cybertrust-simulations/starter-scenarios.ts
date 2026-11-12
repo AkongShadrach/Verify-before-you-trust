@@ -821,7 +821,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Do not send money or install the app. Independently research the platform and discuss the pressure with someone you trust.",
           "feedback": "Correct. Emotional trust is not financial verification, and guaranteed returns are a warning sign.",
           "consequence": "You avoid transferring funds to an unverified platform.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -831,7 +831,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Send the starter amount because you trust the person and can withdraw the profit later.",
           "feedback": "A small first payment can be used to build confidence before larger demands.",
           "consequence": "You may be drawn into escalating deposits.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -852,7 +852,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Refuse to borrow or send money, stop engaging with the financial pitch, preserve messages and seek trusted support.",
           "feedback": "Correct. Emotional pressure and requests to borrow are serious warning signs.",
           "consequence": "You protect yourself from further financial and emotional coercion.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -862,7 +862,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Borrow money quickly to prove your commitment.",
           "feedback": "A genuine relationship does not require risky payments or borrowing for an unverified investment.",
           "consequence": "Your financial exposure increases.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -956,7 +956,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Pause payment and call the supplier using a phone number already on file, not the number in the new email.",
           "feedback": "Correct. Independently confirm account changes through a trusted, previously established channel.",
           "consequence": "You prevent an unverified payment redirection.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -966,7 +966,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Pay the new account because the invoice and supplier logo look familiar.",
           "feedback": "An attacker can copy logos and imitate email addresses. Bank-detail changes need independent confirmation.",
           "consequence": "Money could be sent to a fraudster's account.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -987,7 +987,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Preserve the email and headers, alert the supplier through the known channel, notify your finance team and follow your bank's guidance if payment was attempted.",
           "feedback": "Correct. Evidence and prompt notification help contain business email compromise.",
           "consequence": "Your business can investigate and warn relevant parties.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -997,7 +997,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Delete the email and carry on without telling anyone.",
           "feedback": "Deleting alone loses evidence and leaves the supplier and colleagues unaware of the impersonation.",
           "consequence": "The attacker may target another invoice or staff member.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1091,7 +1091,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Reject the request. Do not sign an unfamiliar transaction; verify the project and contract using independent trusted sources.",
           "feedback": "Correct. A signature or token approval can authorize actions with real financial consequences.",
           "consequence": "Your wallet is not exposed to an unverified permission request.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1101,7 +1101,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Approve because the page only asks to connect and claim a free reward.",
           "feedback": "Approval requests can grant spending permissions or authorize malicious actions. Free rewards can be lures.",
           "consequence": "The contract may gain dangerous permissions over your assets.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1122,7 +1122,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Use a trusted device and the wallet's official security guidance to review and revoke risky permissions where supported; move remaining assets to a secure wallet if compromise is suspected.",
           "feedback": "Correct. Treat unexpected approvals seriously and act through trusted wallet tools, never links sent by the suspicious page.",
           "consequence": "You reduce ongoing exposure and preserve transaction details.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1132,7 +1132,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Return to the reward page and enter your recovery phrase so it can reverse the approval.",
           "feedback": "A recovery phrase must never be given to a website or support agent. It cannot safely reverse an approval.",
           "consequence": "Your entire wallet could be compromised.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1226,7 +1226,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Contact your mobile operator through its official channel to block or protect the SIM, and contact your bank to secure mobile banking access.",
           "feedback": "Correct. Protecting the number and financial access quickly can reduce account takeover risk.",
           "consequence": "Your SIM and financial accounts receive urgent protection.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1236,7 +1236,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Post your phone number, IMEI and personal details publicly asking strangers to help track it.",
           "feedback": "Publicly sharing identifiers and personal data can create additional privacy and fraud risks.",
           "consequence": "Your information may be misused by strangers.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1257,7 +1257,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Use the official device-finding service to lock or mark the phone lost, change critical account passwords and review active sessions.",
           "feedback": "Correct. Use official services, secure email first and sign out sessions where possible.",
           "consequence": "You reduce access to data and linked accounts.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1267,7 +1267,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Meet someone who claims to have tracked the phone and asks you to pay a release fee in cash.",
           "feedback": "Do not trust unofficial recovery claims or meet strangers alone. Report theft through appropriate official channels.",
           "consequence": "You may face another scam or personal safety risk.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1361,7 +1361,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Do not share the OTP. End the call and contact your bank using the number on your card or its official app or website.",
           "feedback": "Correct. Never disclose an OTP to an incoming caller. Contact the bank independently.",
           "consequence": "The caller cannot use the code you kept private.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1371,7 +1371,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Read the OTP because the caller says they are stopping fraud.",
           "feedback": "An OTP may authorise a transaction or account action. A caller's claim does not make disclosure safe.",
           "consequence": "The caller may gain access or approve an action.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1392,7 +1392,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Contact the bank immediately through its official channel, request a block or investigation, and keep the transaction reference and messages.",
           "feedback": "Correct. Prompt reporting gives the bank a chance to act and creates a record.",
           "consequence": "You begin the formal response and evidence trail.",
-          "nextStageId": "safe",
+          "nextStageId": "romance-safe",
           "sortOrder": 1,
           "isCorrect": true
         },
@@ -1402,7 +1402,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           "optionText": "Call the number the suspicious caller sends you to resolve the issue.",
           "feedback": "That number may belong to the same fraud operation. Find contact details independently.",
           "consequence": "You may be redirected to another impersonator.",
-          "nextStageId": "risk",
+          "nextStageId": "romance-risk",
           "sortOrder": 2,
           "isCorrect": false
         }
@@ -1455,6 +1455,681 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       "type": "outcome",
       "title": "The risk increases",
       "prompt": "Stop further interaction. Preserve relevant messages and transaction details, contact the relevant provider through an official channel, and secure affected accounts from a trusted device.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-family-child-safety-001",
+  "categoryId": "social-media-and-privacy",
+  "slug": "child-online-contact-and-grooming",
+  "title": "A Stranger Keeps Messaging Your Child",
+  "summary": "A new online contact asks your child to move to a private chat and keep the friendship secret.",
+  "scenarioBrief": "Your child shows you messages from a gaming contact who has been asking personal questions, requesting photos and suggesting they chat on another app. The contact says parents would not understand and asks your child not to tell anyone.",
+  "learnerContext": "Family and child online safety • Everyday life",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "learningObjectives": [
+    "Recognise secrecy, personal questions and off-platform contact as grooming warning signs.",
+    "Respond calmly so a child feels safe reporting uncomfortable interactions.",
+    "Use platform safety tools and preserve evidence without confronting the suspected offender."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "family-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The contact asks your child to share their school, location and a private photo. How should you respond?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "family-1a",
+          "optionKey": "safe-choice",
+          "optionText": "Pause and use a trusted, independently verified channel or service. Do not share secrets or pay under pressure.",
+          "feedback": "Correct. A pause and independent verification protect you from manipulation.",
+          "consequence": "You reduce the immediate risk.",
+          "nextStageId": "family-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "family-1b",
+          "optionKey": "unsafe-choice",
+          "optionText": "Follow the urgent instructions without checking because the person or page looks convincing.",
+          "feedback": "Appearance and urgency are not proof of legitimacy.",
+          "consequence": "You may expose yourself or others to harm.",
+          "nextStageId": "family-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "family-2a",
+      "stageKey": "safe-follow-up",
+      "type": "decision",
+      "title": "Take the protective next step",
+      "prompt": "You have reassured your child and the messages are still available. What should you do next? ",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "family-2a1",
+          "optionKey": "protect-report",
+          "optionText": "Protect affected accounts or people, report through a trusted official channel and preserve relevant evidence.",
+          "feedback": "Correct. Containment, reporting and evidence preservation support recovery.",
+          "consequence": "You reduce further exposure and create a useful record.",
+          "nextStageId": "family-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "family-2a2",
+          "optionKey": "ignore-warning",
+          "optionText": "Ignore the warning and continue as normal.",
+          "feedback": "Ignoring credible warning signs can allow harm to continue.",
+          "consequence": "The risk remains unresolved.",
+          "nextStageId": "family-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "family-2b",
+      "stageKey": "unsafe-follow-up",
+      "type": "decision",
+      "title": "Reconsider before the situation escalates",
+      "prompt": "The situation is becoming more urgent. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "family-2b1",
+          "optionKey": "stop-check",
+          "optionText": "Stop the interaction and verify independently before taking any further action.",
+          "feedback": "Correct. You can still stop, verify and protect yourself.",
+          "consequence": "You prevent additional exposure.",
+          "nextStageId": "family-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "family-2b2",
+          "optionKey": "continue-share",
+          "optionText": "Continue following the unverified instructions.",
+          "feedback": "Pressure is a warning sign, not a reason to comply.",
+          "consequence": "The risk of harm increases.",
+          "nextStageId": "family-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "family-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You stop the risky interaction, protect the people or accounts involved, report through a trusted channel and preserve relevant evidence. Never share passwords, OTPs, recovery phrases or intimate material as part of a verification or recovery process.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "family-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction now. Do not send money or sensitive information. Secure affected accounts using official services, seek trusted help, report the incident and preserve relevant evidence.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-sextortion-001",
+  "categoryId": "social-media-and-privacy",
+  "slug": "intimate-image-blackmail-threat",
+  "title": "Someone Threatens to Share a Private Image",
+  "summary": "A person online threatens to publish an intimate image unless you pay or send more material.",
+  "scenarioBrief": "After a private online conversation, an account threatens to share an intimate image with your contacts unless you transfer money immediately. The person says paying once will make the problem disappear.",
+  "learnerContext": "Online blackmail and personal safety",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise sextortion and avoid escalating demands.",
+    "Preserve evidence and report through platform and appropriate support channels.",
+    "Seek trusted help and avoid sharing additional images, money or account credentials."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "sextort-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The person demands money and threatens to send the image to your family. What is the safest response?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "sextort-1a",
+          "optionKey": "safe-choice",
+          "optionText": "Pause and use a trusted, independently verified channel or service. Do not share secrets or pay under pressure.",
+          "feedback": "Correct. A pause and independent verification protect you from manipulation.",
+          "consequence": "You reduce the immediate risk.",
+          "nextStageId": "sextort-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "sextort-1b",
+          "optionKey": "unsafe-choice",
+          "optionText": "Follow the urgent instructions without checking because the person or page looks convincing.",
+          "feedback": "Appearance and urgency are not proof of legitimacy.",
+          "consequence": "You may expose yourself or others to harm.",
+          "nextStageId": "sextort-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sextort-2a",
+      "stageKey": "safe-follow-up",
+      "type": "decision",
+      "title": "Take the protective next step",
+      "prompt": "The account sends another threat and increases the amount demanded. What should you do? ",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "sextort-2a1",
+          "optionKey": "protect-report",
+          "optionText": "Protect affected accounts or people, report through a trusted official channel and preserve relevant evidence.",
+          "feedback": "Correct. Containment, reporting and evidence preservation support recovery.",
+          "consequence": "You reduce further exposure and create a useful record.",
+          "nextStageId": "sextort-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "sextort-2a2",
+          "optionKey": "ignore-warning",
+          "optionText": "Ignore the warning and continue as normal.",
+          "feedback": "Ignoring credible warning signs can allow harm to continue.",
+          "consequence": "The risk remains unresolved.",
+          "nextStageId": "sextort-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sextort-2b",
+      "stageKey": "unsafe-follow-up",
+      "type": "decision",
+      "title": "Reconsider before the situation escalates",
+      "prompt": "The situation is becoming more urgent. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "sextort-2b1",
+          "optionKey": "stop-check",
+          "optionText": "Stop the interaction and verify independently before taking any further action.",
+          "feedback": "Correct. You can still stop, verify and protect yourself.",
+          "consequence": "You prevent additional exposure.",
+          "nextStageId": "sextort-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "sextort-2b2",
+          "optionKey": "continue-share",
+          "optionText": "Continue following the unverified instructions.",
+          "feedback": "Pressure is a warning sign, not a reason to comply.",
+          "consequence": "The risk of harm increases.",
+          "nextStageId": "sextort-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sextort-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You stop the risky interaction, protect the people or accounts involved, report through a trusted channel and preserve relevant evidence. Never share passwords, OTPs, recovery phrases or intimate material as part of a verification or recovery process.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "sextort-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction now. Do not send money or sensitive information. Secure affected accounts using official services, seek trusted help, report the incident and preserve relevant evidence.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-fake-shop-001",
+  "categoryId": "scam-detection-and-fraud-prevention",
+  "slug": "fake-online-shop-payment-trap",
+  "title": "The Online Shop Offers a Phone at an Unbelievable Price",
+  "summary": "A social media seller pressures you to transfer full payment to a personal account before delivery.",
+  "scenarioBrief": "You find a social media shop advertising a popular phone far below normal market price. The seller has copied product photos and several comments praising the shop. They insist on immediate transfer to a personal account and refuse collection or safer payment options.",
+  "learnerContext": "Online shopping fraud • Nigeria",
+  "difficulty": "beginner",
+  "estimatedMinutes": 5,
+  "learningObjectives": [
+    "Identify fake-shop warning signs and manipulated social proof.",
+    "Verify a seller independently and use safer payment methods.",
+    "Respond quickly if a payment has already been made."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "shop-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The seller says the discount expires in ten minutes and requests a bank transfer. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "shop-1a",
+          "optionKey": "safe-choice",
+          "optionText": "Pause and use a trusted, independently verified channel or service. Do not share secrets or pay under pressure.",
+          "feedback": "Correct. A pause and independent verification protect you from manipulation.",
+          "consequence": "You reduce the immediate risk.",
+          "nextStageId": "shop-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "shop-1b",
+          "optionKey": "unsafe-choice",
+          "optionText": "Follow the urgent instructions without checking because the person or page looks convincing.",
+          "feedback": "Appearance and urgency are not proof of legitimacy.",
+          "consequence": "You may expose yourself or others to harm.",
+          "nextStageId": "shop-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "shop-2a",
+      "stageKey": "safe-follow-up",
+      "type": "decision",
+      "title": "Take the protective next step",
+      "prompt": "You search independently and find complaints that buyers never receive their items. What next? ",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "shop-2a1",
+          "optionKey": "protect-report",
+          "optionText": "Protect affected accounts or people, report through a trusted official channel and preserve relevant evidence.",
+          "feedback": "Correct. Containment, reporting and evidence preservation support recovery.",
+          "consequence": "You reduce further exposure and create a useful record.",
+          "nextStageId": "shop-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "shop-2a2",
+          "optionKey": "ignore-warning",
+          "optionText": "Ignore the warning and continue as normal.",
+          "feedback": "Ignoring credible warning signs can allow harm to continue.",
+          "consequence": "The risk remains unresolved.",
+          "nextStageId": "shop-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "shop-2b",
+      "stageKey": "unsafe-follow-up",
+      "type": "decision",
+      "title": "Reconsider before the situation escalates",
+      "prompt": "The situation is becoming more urgent. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "shop-2b1",
+          "optionKey": "stop-check",
+          "optionText": "Stop the interaction and verify independently before taking any further action.",
+          "feedback": "Correct. You can still stop, verify and protect yourself.",
+          "consequence": "You prevent additional exposure.",
+          "nextStageId": "shop-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "shop-2b2",
+          "optionKey": "continue-share",
+          "optionText": "Continue following the unverified instructions.",
+          "feedback": "Pressure is a warning sign, not a reason to comply.",
+          "consequence": "The risk of harm increases.",
+          "nextStageId": "shop-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "shop-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You stop the risky interaction, protect the people or accounts involved, report through a trusted channel and preserve relevant evidence. Never share passwords, OTPs, recovery phrases or intimate material as part of a verification or recovery process.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "shop-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction now. Do not send money or sensitive information. Secure affected accounts using official services, seek trusted help, report the incident and preserve relevant evidence.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-account-recovery-fraud-001",
+  "categoryId": "account-security-and-hijacking",
+  "slug": "fake-account-recovery-agent",
+  "title": "A Recovery Agent Promises to Restore Your Account",
+  "summary": "An unofficial support account claims it can recover your hacked account if you provide an OTP or recovery phrase.",
+  "scenarioBrief": "You post that your social media account was hacked. Someone claiming to be a recovery specialist contacts you, promises guaranteed recovery and asks for a fee plus the login code sent to your phone.",
+  "learnerContext": "Account recovery and impersonation",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 6,
+  "learningObjectives": [
+    "Distinguish official account recovery from recovery-agent scams.",
+    "Keep OTPs, passwords and recovery phrases private.",
+    "Use official recovery routes and secure linked email and phone accounts."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "recovery-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "The agent asks you to send the OTP that just arrived so they can verify ownership. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "recovery-1a",
+          "optionKey": "safe-choice",
+          "optionText": "Pause and use a trusted, independently verified channel or service. Do not share secrets or pay under pressure.",
+          "feedback": "Correct. A pause and independent verification protect you from manipulation.",
+          "consequence": "You reduce the immediate risk.",
+          "nextStageId": "recovery-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "recovery-1b",
+          "optionKey": "unsafe-choice",
+          "optionText": "Follow the urgent instructions without checking because the person or page looks convincing.",
+          "feedback": "Appearance and urgency are not proof of legitimacy.",
+          "consequence": "You may expose yourself or others to harm.",
+          "nextStageId": "recovery-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "recovery-2a",
+      "stageKey": "safe-follow-up",
+      "type": "decision",
+      "title": "Take the protective next step",
+      "prompt": "The agent says they will refund the fee if you share your recovery phrase. What now? ",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "recovery-2a1",
+          "optionKey": "protect-report",
+          "optionText": "Protect affected accounts or people, report through a trusted official channel and preserve relevant evidence.",
+          "feedback": "Correct. Containment, reporting and evidence preservation support recovery.",
+          "consequence": "You reduce further exposure and create a useful record.",
+          "nextStageId": "recovery-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "recovery-2a2",
+          "optionKey": "ignore-warning",
+          "optionText": "Ignore the warning and continue as normal.",
+          "feedback": "Ignoring credible warning signs can allow harm to continue.",
+          "consequence": "The risk remains unresolved.",
+          "nextStageId": "recovery-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "recovery-2b",
+      "stageKey": "unsafe-follow-up",
+      "type": "decision",
+      "title": "Reconsider before the situation escalates",
+      "prompt": "The situation is becoming more urgent. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "recovery-2b1",
+          "optionKey": "stop-check",
+          "optionText": "Stop the interaction and verify independently before taking any further action.",
+          "feedback": "Correct. You can still stop, verify and protect yourself.",
+          "consequence": "You prevent additional exposure.",
+          "nextStageId": "recovery-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "recovery-2b2",
+          "optionKey": "continue-share",
+          "optionText": "Continue following the unverified instructions.",
+          "feedback": "Pressure is a warning sign, not a reason to comply.",
+          "consequence": "The risk of harm increases.",
+          "nextStageId": "recovery-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "recovery-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You stop the risky interaction, protect the people or accounts involved, report through a trusted channel and preserve relevant evidence. Never share passwords, OTPs, recovery phrases or intimate material as part of a verification or recovery process.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "recovery-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction now. Do not send money or sensitive information. Secure affected accounts using official services, seek trusted help, report the incident and preserve relevant evidence.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+},
+{
+  "id": "ct-evidence-preservation-001",
+  "categoryId": "evidence-preservation",
+  "slug": "preserve-evidence-after-online-scam",
+  "title": "You Discover an Online Scam and Need to Preserve Evidence",
+  "summary": "You are preparing to report a scam and need to preserve useful evidence without exposing more personal information.",
+  "scenarioBrief": "A suspicious account has taken payment for a service that was never delivered. You still have the chat, profile details, transfer notification and a link. A friend suggests deleting everything and confronting the account publicly.",
+  "learnerContext": "Evidence preservation • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Preserve original messages, timestamps, transaction references and relevant account details.",
+    "Avoid altering evidence or publicly exposing sensitive personal information.",
+    "Report through appropriate platform, bank and official channels."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [],
+  "stages": [
+    {
+      "id": "evidence-1",
+      "stageKey": "first-decision",
+      "type": "decision",
+      "title": "Choose your response",
+      "prompt": "What is the best first step before reporting the incident?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "evidence-1a",
+          "optionKey": "safe-choice",
+          "optionText": "Pause and use a trusted, independently verified channel or service. Do not share secrets or pay under pressure.",
+          "feedback": "Correct. A pause and independent verification protect you from manipulation.",
+          "consequence": "You reduce the immediate risk.",
+          "nextStageId": "evidence-2a",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "evidence-1b",
+          "optionKey": "unsafe-choice",
+          "optionText": "Follow the urgent instructions without checking because the person or page looks convincing.",
+          "feedback": "Appearance and urgency are not proof of legitimacy.",
+          "consequence": "You may expose yourself or others to harm.",
+          "nextStageId": "evidence-2b",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evidence-2a",
+      "stageKey": "safe-follow-up",
+      "type": "decision",
+      "title": "Take the protective next step",
+      "prompt": "You have captured the relevant records. What should you avoid doing next? ",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "evidence-2a1",
+          "optionKey": "protect-report",
+          "optionText": "Protect affected accounts or people, report through a trusted official channel and preserve relevant evidence.",
+          "feedback": "Correct. Containment, reporting and evidence preservation support recovery.",
+          "consequence": "You reduce further exposure and create a useful record.",
+          "nextStageId": "evidence-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "evidence-2a2",
+          "optionKey": "ignore-warning",
+          "optionText": "Ignore the warning and continue as normal.",
+          "feedback": "Ignoring credible warning signs can allow harm to continue.",
+          "consequence": "The risk remains unresolved.",
+          "nextStageId": "evidence-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evidence-2b",
+      "stageKey": "unsafe-follow-up",
+      "type": "decision",
+      "title": "Reconsider before the situation escalates",
+      "prompt": "The situation is becoming more urgent. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "evidence-2b1",
+          "optionKey": "stop-check",
+          "optionText": "Stop the interaction and verify independently before taking any further action.",
+          "feedback": "Correct. You can still stop, verify and protect yourself.",
+          "consequence": "You prevent additional exposure.",
+          "nextStageId": "evidence-safe",
+          "sortOrder": 1,
+          "isCorrect": true
+        },
+        {
+          "id": "evidence-2b2",
+          "optionKey": "continue-share",
+          "optionText": "Continue following the unverified instructions.",
+          "feedback": "Pressure is a warning sign, not a reason to comply.",
+          "consequence": "The risk of harm increases.",
+          "nextStageId": "evidence-risk",
+          "sortOrder": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evidence-safe",
+      "stageKey": "safe-outcome",
+      "type": "outcome",
+      "title": "You take the safer path",
+      "prompt": "You stop the risky interaction, protect the people or accounts involved, report through a trusted channel and preserve relevant evidence. Never share passwords, OTPs, recovery phrases or intimate material as part of a verification or recovery process.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "evidence-risk",
+      "stageKey": "risk-outcome",
+      "type": "outcome",
+      "title": "The risk increases",
+      "prompt": "Stop further interaction now. Do not send money or sensitive information. Secure affected accounts using official services, seek trusted help, report the incident and preserve relevant evidence.",
       "isEntry": false,
       "stageOrder": 5,
       "options": []
