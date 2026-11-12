@@ -86,7 +86,7 @@ D. The personal account of a former contractor
 |---|---|---|
 | CT-A09-M36-L03-Q01 | Merge into CT-A02-M04-L01-Q02 | Password plus registered security key as two different factor categories is already covered by Module 04's factor-type canonical. |
 | CT-A09-M36-L03-Q02 | Merge into CT-A02-M04-L01-Q03 | Denying an unexpected MFA prompt and reporting it through an official route is already covered in Module 04. |
-| CT-A09-M36-L03-Q03 | Merge into Module 04 phishing-resistant authentication canonical | Passkeys and hardware security keys are already assessed in Module 04. Keep the strongest reviewed version there rather than repeating the same method-selection fact. |
+| CT-A09-M36-L03-Q03 | Merge into CT-A02-M04-L01-Q04 | Passkeys and hardware security keys are already assessed by Module 04's phishing-resistant authentication canonical. |
 | CT-A09-M36-L03-Q04 | Merge into CT-A05-M15-L03-Q04 | Refusing to disclose a one-time code to a purported IT/support caller is already covered by Module 15's fake-support canonical. |
 
 All four source IDs remain in provenance. Module 36 can still teach MFA enrolment operationally in its lesson content; the formal assessment does not need four repeated generic MFA questions.
