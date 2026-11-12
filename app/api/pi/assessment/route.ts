@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
       const optionShuffle = [...(question.options as Array<{ id: string; text: string }>)];
       for (let optionIndex = optionShuffle.length - 1; optionIndex > 0; optionIndex -= 1) {
         const swapIndex = Math.floor(Math.random() * (optionIndex + 1));
-        [optionShuffle[optionIndex], optionShuffle[optionIndex]] = [optionShuffle[swapIndex], optionShuffle[optionIndex]];
+        [optionShuffle[optionIndex], optionShuffle[swapIndex]] = [optionShuffle[swapIndex], optionShuffle[optionIndex]];
       }
       return {
         attempt_id: attempt.id,
