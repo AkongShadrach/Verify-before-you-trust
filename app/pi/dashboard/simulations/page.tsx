@@ -77,7 +77,7 @@ export default function CyberTrustSimulationCentrePage() {
                     <h3>{scenario.title}</h3>
                     <p>{scenario.summary}</p>
                     <div className="ct-sim-card-meta"><span><Clock3 size={14}/>{scenario.estimatedMinutes} min</span><span>{scenario.stages.filter((stage) => stage.type === "decision").length} decision points</span></div>
-                    <button type="button" onClick={() => setActiveId(scenario.id)}>Start simulation <ArrowRight size={16}/></button>
+                    <button type="button" onClick={() => setActiveId(scenario.id ?? null)}>Start simulation <ArrowRight size={16}/></button>
                   </article>
                 ))}
               </div>
