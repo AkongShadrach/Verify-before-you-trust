@@ -31,10 +31,10 @@ All recommendations apply to independent formal-assessment copies only. Academy 
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M38-L01-Q01 | Merge into Module 29 incident-recognition canonical | Reporting a credible suspicious sign-in before confirming a breach is already covered by the general incident-identification and reporting competency. |
-| CT-A09-M38-L01-Q02 | Merge into Module 29 initial-triage canonical | Recording what happened, when, affected assets, known impact and actions taken is the established incident-triage skill. |
+| CT-A09-M38-L01-Q01 | Merge into CT-A08-M29-L01-Q01 | Reporting a credible security event through incident response maps to the general incident-definition canonical. |
+| CT-A09-M38-L01-Q02 | Merge into CT-A08-M29-L01-Q04 | Initial triage must separate observed facts from assumptions; Module 29's canonical fact-versus-assumption item is the closest general triage control. |
 | CT-A09-M38-L01-Q03 | Merge into CT-A08-M30-L01-Q04 / Module 30 containment-persistence canonical | Revoking sessions and restricting a compromised account overlap the stronger account-compromise response and persistence checklist. |
-| CT-A09-M38-L01-Q04 | Merge into Module 32 evidence-preservation canonical | Preserving original messages, logs and action records is already assessed in the evidence/reporting module. |
+| CT-A09-M38-L01-Q04 | Merge into CT-A08-M32-L02-Q01 | Preserving original messages and records maps to Module 32's canonical original-message preservation item. |
 
 ### Lesson 2 — Responding to Business Account Compromise
 
@@ -74,7 +74,7 @@ D. Wait for suppliers to report losses before taking action
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A09-M38-L03-Q01 | Keep | Distinct technical investigation competency: correlate identity, API-token and database records to determine the scope of privileged access. |
-| CT-A09-M38-L03-Q02 | Merge into Module 32 evidence-integrity/provenance canonical | Preserving original logs and recording collection/handling provenance is already covered by the evidence module. |
+| CT-A09-M38-L03-Q02 | Merge into CT-A08-M32-L01-Q02 | Original logs and collection provenance support the integrity of a digital evidence record. |
 | CT-A09-M38-L03-Q03 | Keep | Strong uncertainty discipline: database access is evidenced, but export is not established. Do not infer either no exposure or confirmed theft. |
 | CT-A09-M38-L03-Q04 | Keep | Retaining original timestamps/time zones and documenting normalisation is a distinct cross-system investigation skill, not merely generic evidence preservation. |
 
@@ -103,9 +103,9 @@ D. Delete the folder and logs before anyone else reviews them
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M38-L05-Q01 | Merge into Module 21 lost-device canonical | Reporting a missing encrypted laptop and assessing stored data, sessions and connected access are already covered by the lost/stolen-device module. |
+| CT-A09-M38-L05-Q01 | Merge into CT-A06-M21-L01-Q01 | A missing encrypted laptop still requires the lost-device response and account/session risk assessment. |
 | CT-A09-M38-L05-Q02 | Revise | The current instruction to follow isolation guidance and contact responders is generic and overlaps Module 29. Use a business operations scenario to test coordinated isolation of an affected endpoint while avoiding indiscriminate shutdown of unrelated critical systems. |
-| CT-A09-M38-L05-Q03 | Merge into Module 29 ransomware/evidence-preservation canonical | Avoiding reboot or wipe before responder guidance is already covered in the general incident-response module. |
+| CT-A09-M38-L05-Q03 | Merge into CT-A08-M29-L04-Q03 | Avoiding immediate wipe/reboot of a suspected infected device is the Module 29 evidence-preservation canonical. |
 | CT-A09-M38-L05-Q04 | Merge into CT-A08-M30-L01-Q04 | Reviewing sessions, tokens, credentials and connected services after endpoint loss/compromise is the Module 30 persistence checklist. |
 
 **Proposed rewrite — CT-A09-M38-L05-Q02**
@@ -124,9 +124,9 @@ D. Restore all finance files from the most recent backup before responders asses
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M38-L06-Q01 | Merge into Module 31 official bank-reporting canonical | Prompt contact with the bank through a verified official channel after an unfamiliar transfer is already covered in financial incident response. |
-| CT-A09-M38-L06-Q02 | Merge into Module 31 safe-account/secondary-fraud canonical | Refusing an unsolicited safe-account instruction and contacting the bank independently is already covered. |
-| CT-A09-M38-L06-Q03 | Merge into Module 31 financial-evidence canonical | Preserving transaction records, original messages, approval history and timestamps is already covered in the financial incident module. |
+| CT-A09-M38-L06-Q01 | Merge into CT-A08-M31-L01-Q02 | Prompt reporting of an unauthorised debit maps to Module 31's canonical immediate-reporting item. |
+| CT-A09-M38-L06-Q02 | Merge into CT-A08-M31-L05-Q01 | Refusing a caller's instruction to transfer funds to a safe account maps to Module 31's canonical safe-account scam response. |
+| CT-A09-M38-L06-Q03 | Merge into CT-A08-M31-L06-Q02 | Preserving original receipts and messages is the Module 31 financial-evidence canonical. |
 | CT-A09-M38-L06-Q04 | Revise | Investigating the instruction path is useful, but the current question overlaps generic business-email-compromise detection. Reframe it around post-incident control improvement and testing whether remediation actually prevents a repeat payment diversion. |
 
 **Proposed rewrite — CT-A09-M38-L06-Q04**
