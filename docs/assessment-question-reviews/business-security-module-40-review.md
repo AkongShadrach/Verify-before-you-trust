@@ -100,7 +100,7 @@ D. Mark the action complete when the first department finishes
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M40-L06-Q01 | Merge into CT-A09-M39-L01-Q04 | Successful restoration exercises as evidence of backup usability are already assessed by Module 39's canonical backup-test question. |
+| CT-A09-M40-L06-Q01 | Merge into CT-A08-M32-L04-Q03 | Successful restoration exercises as evidence of backup usability map directly to Module 32's terminal backup-test canonical; Module 39's related source also merges there. |
 | CT-A09-M40-L06-Q02 | Keep | Important interpretation of low incident counts: management must consider detection coverage, reporting confidence and under-reporting before concluding risk has fallen. |
 | CT-A09-M40-L06-Q03 | Revise | A broad collection of control, remediation, exercise and residual-risk metrics is useful but too list-like. Test whether management can distinguish activity/volume metrics from evidence of control effectiveness and exposure. |
 | CT-A09-M40-L06-Q04 | Revise | Escalation of an overdue high-risk action is sound but broad. Make the scenario require management to decide how to handle residual risk when a remediation deadline cannot be met, including interim safeguards and explicit risk acceptance authority. |
