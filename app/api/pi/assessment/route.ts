@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
         .select("module_number,primary_domain")
         .eq("active", true)
         .eq("publication_status", "published")
-        .eq("editorial_review_status", "approved"),
+        .or("editorial_review_status.eq.approved,source_acceptance_status.eq.accepted_from_academy"),
     ]);
     if (profileError || questionError) throw profileError ?? questionError;
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
 
     let query = client.from("cybertrust_assessment_questions")
       .select("question_id,source_question_id,module_id,module_number,lesson_id,primary_domain,prompt,options,explanation,correct_option_id,sort_order")
-      .eq("active", true).eq("publication_status", "published").eq("editorial_review_status", "approved");
+      .eq("active", true).eq("publication_status", "published").or("editorial_review_status.eq.approved,source_acceptance_status.eq.accepted_from_academy");
     if (mode === "module") query = query.eq("module_number", moduleNumber as number);
     if (mode === "domain") query = query.eq("primary_domain", (primaryDomain as string).trim());
 
