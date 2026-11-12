@@ -2529,4 +2529,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+
+  {
+    id: "ct-marketplace-fake-transfer-001",
+    categoryId: "banking-payments-and-pos-safety",
+    slug: "marketplace-fake-transfer-alert",
+    title: "The Buyer Says They Have Paid, but Your Account Is Empty",
+    summary: "A buyer sends a transfer alert and pressures you to release your item before the money appears in your account.",
+    scenarioBrief: "You advertise a used phone in a local marketplace group. A buyer agrees to your price and says a dispatch rider is waiting. They send you a screenshot showing a successful transfer, but your banking app balance has not changed. The buyer insists the bank is delaying the alert and asks you to hand the phone to the rider.",
+    learnerContext: "Online selling and payment safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Understand that a transfer screenshot is not proof that money has reached your account.",
+      "Check payments using your own bank's official app or independently obtained support channel.",
+      "Avoid releasing goods under pressure and know what to do if you have already handed them over."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-marketplace-payment-001",
+        promptTitle: "Check the buyer's fictional payment evidence",
+        instructions: "Compare the buyer's claim with what you can confirm yourself. A screenshot can be edited or reused.",
+        simulatedEvidence: [
+          {
+            label: "Fictional transfer alert screenshot",
+            filename: "SIMULATED_buyer_transfer_alert.txt",
+            content: "[SIMULATED TRANSFER NOTICE — NO REAL ACCOUNT]\\nAmount: ₦85,000\\nStatus shown on screenshot: SUCCESSFUL\\nSender: SAMPLE BUYER\\nReference: DEMO-PAY-85000\\n\\nTraining clue: the seller's own bank account has not received the funds. The screenshot alone does not prove payment.",
+            simulated: true
+          },
+          {
+            label: "Fictional buyer message",
+            filename: "SIMULATED_buyer_chat.txt",
+            content: "[SIMULATED CHAT]\\nBuyer: I have paid. Check the screenshot.\\nBuyer: The rider is already outside. Please release the phone now.\\nBuyer: Your bank will reflect it soon. Do not delay the rider.\\n\\nTraining clues: urgency; pressure to release goods; asks you to trust a screenshot instead of your own account.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "marketplace-pay-q1",
+            question: "What is the safest way to confirm this payment?",
+            options: [
+              { id: "a", text: "Trust the screenshot because it says successful" },
+              { id: "b", text: "Check your own bank account through the official app or a trusted bank channel" },
+              { id: "c", text: "Ask the rider to confirm that the buyer has paid" }
+            ],
+            correctOptionId: "b",
+            explanation: "A screenshot or SMS shown by the buyer can be fake. Confirm the money in your own account using your bank's official service before releasing the item."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "market-1",
+        stageKey: "payment-proof",
+        type: "decision",
+        title: "The buyer sends a transfer screenshot",
+        prompt: "Your banking app still shows no payment. The buyer says the transfer is successful. What do you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "market-1a",
+            optionKey: "check-own-account",
+            optionText: "Check your own account through your bank's official app or a trusted bank channel, and keep the phone until the money arrives.",
+            feedback: "Good choice. You should rely on your own account record, not an image sent by the buyer.",
+            consequence: "The item stays with you while you verify the payment.",
+            nextStageId: "market-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-1b",
+            optionKey: "trust-screenshot",
+            optionText: "Accept the screenshot as proof and give the phone to the waiting rider.",
+            feedback: "A screenshot can be edited or reused. It does not prove that your account has received the money.",
+            consequence: "You may lose the phone without receiving payment.",
+            nextStageId: "market-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-2a",
+        stageKey: "verification-safe-path",
+        type: "decision",
+        title: "The money is still not showing",
+        prompt: "You checked your account and there is still no credit. The buyer now says you should call a number they sent to 'clear' the transfer. What next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "market-2a1",
+            optionKey: "use-own-bank-contact",
+            optionText: "Do not call the buyer's number. Contact your bank only through the number or support option in its official app or on your card.",
+            feedback: "Correct. A buyer-provided number could belong to someone pretending to be bank staff.",
+            consequence: "You keep the payment check within a channel you can trust.",
+            nextStageId: "market-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-2a2",
+            optionKey: "call-buyer-number",
+            optionText: "Call the number the buyer sent because they say the person can make the transfer reflect immediately.",
+            feedback: "Do not use contact details supplied by the person whose payment you are trying to verify.",
+            consequence: "You may be drawn into another scam or pressured to reveal private banking information.",
+            nextStageId: "market-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-2b",
+        stageKey: "item-released-path",
+        type: "decision",
+        title: "You have handed over the phone",
+        prompt: "The rider has collected the phone, but the money still has not arrived. The buyer stops replying. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "market-2b1",
+            optionKey: "contact-bank-preserve",
+            optionText: "Contact your bank promptly through an official channel, preserve the chat and transfer screenshot, and report the suspected fraud.",
+            feedback: "Good. Quick contact with your bank and preserving the original messages may help you respond and make a report.",
+            consequence: "You begin a safer recovery and reporting process.",
+            nextStageId: "market-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-2b2",
+            optionKey: "pay-recovery-agent",
+            optionText: "Pay someone who messages you claiming they can trace the rider and recover the phone immediately.",
+            feedback: "Be careful. Recovery scammers often target people who have just lost money or property.",
+            consequence: "You risk losing more money to someone exploiting the situation.",
+            nextStageId: "market-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-3a",
+        stageKey: "safe-final-check",
+        type: "decision",
+        title: "The bank confirms no payment arrived",
+        prompt: "Your bank confirms that no money has been received. The buyer says you are wasting their time and asks you to release the phone anyway. What do you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "market-3a1",
+            optionKey: "hold-item",
+            optionText: "Politely cancel or pause the sale. Release the phone only after the payment appears in your own account.",
+            feedback: "Exactly. A genuine buyer can wait for a confirmed payment.",
+            consequence: "You avoid releasing the item without payment.",
+            nextStageId: "market-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-3a2",
+            optionKey: "release-anyway",
+            optionText: "Release the phone to avoid upsetting the buyer.",
+            feedback: "Pressure or fear of losing a sale is not a reason to ignore an unconfirmed payment.",
+            consequence: "You may lose the item and have no confirmed payment.",
+            nextStageId: "market-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-3b",
+        stageKey: "unsafe-contact-final",
+        type: "decision",
+        title: "The number asks for a code",
+        prompt: "The person who answered claims to be bank support and asks you to read out a code sent to your phone to release the transfer. What now?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "market-3b1",
+            optionKey: "refuse-code",
+            optionText: "End the call. Never share the code. Contact your bank using its official app or trusted number.",
+            feedback: "Correct. One-time codes can approve transactions or give access to accounts. Bank staff should not ask you to disclose them.",
+            consequence: "You prevent the fake support caller from obtaining a sensitive code.",
+            nextStageId: "market-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-3b2",
+            optionKey: "share-code",
+            optionText: "Read out the code because the caller says it is needed to locate the transfer.",
+            feedback: "Never disclose a one-time code to a caller. A payment query does not require you to hand over account access.",
+            consequence: "Your account or money could be put at further risk.",
+            nextStageId: "market-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-3c",
+        stageKey: "reporting-final",
+        type: "decision",
+        title: "You are preparing to report",
+        prompt: "You have contacted your bank. Someone advises you to delete the chat so you can move on. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "market-3c1",
+            optionKey: "preserve-report",
+            optionText: "Keep the original chat, buyer profile, call details, screenshot and any dispatch information. Share them only through appropriate reporting channels.",
+            feedback: "Good. Preserve useful records without posting private details publicly.",
+            consequence: "You retain information that may help your bank or an appropriate authority understand what happened.",
+            nextStageId: "market-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-3c2",
+            optionKey: "delete-evidence",
+            optionText: "Delete everything and publicly post the buyer's personal details.",
+            feedback: "Deleting records may make reporting harder, while public exposure can create additional privacy and safety problems.",
+            consequence: "Useful information may be lost and the situation could escalate.",
+            nextStageId: "market-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-3d",
+        stageKey: "recovery-scam-final",
+        type: "decision",
+        title: "A recovery agent demands an advance fee",
+        prompt: "The stranger asks for another payment before they will 'start tracing'. What is the safer response?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "market-3d1",
+            optionKey: "refuse-recovery-fee",
+            optionText: "Do not pay. Stop contact and continue through your bank and appropriate official reporting channels.",
+            feedback: "Correct. Be wary of anyone promising guaranteed recovery for an advance fee.",
+            consequence: "You avoid a second likely loss and continue with safer reporting steps.",
+            nextStageId: "market-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "market-3d2",
+            optionKey: "pay-recovery-fee",
+            optionText: "Pay the fee because you need the phone back urgently.",
+            feedback: "Urgency and promises of guaranteed recovery are common ways to target people after a loss.",
+            consequence: "You may lose more money without recovering the phone.",
+            nextStageId: "market-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "market-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You protect the sale",
+        prompt: "You keep the item until your own account confirms payment, refuse to share codes and use only official bank contact details. Remember: a buyer's screenshot is not the same as money received.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "market-caution",
+        stageKey: "recovery-outcome",
+        type: "outcome",
+        title: "You take steps to limit the loss",
+        prompt: "The item may already be gone, but you can still act. Contact your bank promptly, preserve the original messages and dispatch details, report through appropriate channels and ignore anyone promising guaranteed recovery for an advance fee. Do not share passwords, PINs or OTPs.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "market-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "The risk has increased",
+        prompt: "Stop further payments and do not share any more codes or banking information. Contact your bank immediately through an official channel, secure affected accounts if needed, preserve whatever records remain and make an appropriate report. Do not pay a stranger to recover the item.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
 ];
