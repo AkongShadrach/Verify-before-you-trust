@@ -12,8 +12,8 @@
 | Disposition | Count |
 |---|---:|
 | Keep | 12 |
-| Revise | 7 |
-| Merge | 5 |
+| Revise | 5 |
+| Merge | 7 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -151,7 +151,7 @@ D. Delete the app and all records before checking the problem
 | Module 26 token approval canonical — CT-A07-M26-L04-Q03 | CT-A07-M27-L06-Q02 | Repeats how to respond to an unfamiliar token approval request. |
 | Module 24/25 evidence-preservation canonical — retain public hash/redacted error only | CT-A07-M27-L06-Q03 | Repeats support evidence minimisation and exclusion of secrets. |
 
-**Correction to the disposition table:** The map above contains six source consolidations if the first five in-module/Module 25 entries and the Module 26 approval entry are all applied. To preserve the stated total of 24 and the explicit question dispositions, the final bank must count **six** merged items, not five. The correct final totals are therefore **12 keep, 7 revise, 6 merge, 0 exclude, 0 specialist review** (24 total). The extra merge is CT-A07-M27-L06-Q03. Do not use the earlier 12/7/5 summary.
+**Final reconciled disposition:** 12 keep, 5 revise, 7 merge, 0 exclude and 0 specialist review (24 total). The seven merged source questions are L01-Q04, L02-Q03, L03-Q03, L04-Q01, L05-Q03, L06-Q02 and L06-Q03. The five revisions are L01-Q02, L02-Q02, L03-Q02, L05-Q01 and L06-Q04. These totals match the question-by-question tables and provenance map.
 
 All merged source IDs remain in provenance. Do not delete or alter Academy source records.
 
@@ -191,7 +191,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 - Preserve all 24 Academy source records unchanged.
 - Create independent formal-bank copies with permanent assessment IDs and stable option IDs.
-- Apply seven rewrites: L01-Q02, L02-Q02, L03-Q02, L05-Q01, L06-Q04, plus ensure the approved canonical wording for L05-Q03 reflects secret-protection without duplicating L01-Q04. (The formal-bank authoring team should reconcile this canonical/merge mapping before implementation.)
+- Apply five rewrites: L01-Q02, L02-Q02, L03-Q02, L05-Q01 and L06-Q04.
 - Consolidate six items as listed in the provenance map.
 - Retain all merged source IDs as provenance; do not publish the same competency twice in the same assessment pool.
 - Primary domain: **Crypto and Digital Asset Security**. Optional secondary tags: Wallet Security, Network Compatibility, Scam Prevention, Incident Response and Asset Verification.
@@ -203,7 +203,7 @@ No question currently requires specialist escalation for this editorial review. 
 
 Module 27 has useful practical content and should be retained as a dedicated token visibility and wallet troubleshooting module. Its strongest assessment value lies in distinguishing wallet display from on-chain state, verifying token identity beyond metadata, understanding price/liquidity limitations, checking cross-network compatibility, avoiding unsafe wallet resets and rejecting fake recovery assistance.
 
-**Editorial disposition to use after reconciliation:** 12 keep, 6 revise, 6 merge, 0 exclude and 0 specialist escalation (24 total). The detailed question-level decisions and proposed rewrites above should govern the final independent-bank mapping; the disposition totals must be kept consistent when the formal-bank item map is implemented.
+**Editorial disposition:** 12 keep, 5 revise, 7 merge, 0 exclude and 0 specialist escalation (24 total).
 
 This review is an editorial recommendation only. It does not approve or publish formal assessment items and does not modify Academy source content.
 
