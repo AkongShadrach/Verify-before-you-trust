@@ -5,3 +5,5 @@ Import the 960 structurally validated Academy knowledge-check questions into the
 Authorized retry after repository-level Supabase secrets were configured.
 
 Retry after SUPABASE_SECRET_KEY was corrected.
+
+Retry after narrowly granting SELECT, INSERT, UPDATE to service_role on the assessment questions table; RLS remains enabled.
