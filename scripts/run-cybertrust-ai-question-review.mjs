@@ -158,10 +158,10 @@ function loadExistingEditorialContext() {
 
   if (fs.existsSync(reviewIndexPath) && fs.existsSync(reviewDocsDir)) {
     const index = fs.readFileSync(reviewIndexPath, "utf8");
-    for (const line of index.split(/\\r?\\n/)) {
+    for (const line of index.split(/\r?\n/)) {
       const cells = parseMarkdownCells(line);
-      if (cells.length < 4 || !/^\\d{2}$/.test(cells[0])) continue;
-      const link = cells[3].match(/\\[Review\\]\\(([^)]+)\\)/);
+      if (cells.length < 4 || !/^\d{2}$/.test(cells[0])) continue;
+      const link = cells[3].match(/\[Review\]\(([^)]+)\)/);
       if (link) moduleFiles.set(Number(cells[0]), link[1]);
     }
 
@@ -172,7 +172,7 @@ function loadExistingEditorialContext() {
         continue;
       }
 
-      const lines = fs.readFileSync(fullPath, "utf8").split(/\\r?\\n/);
+      const lines = fs.readFileSync(fullPath, "utf8").split(/\r?\n/);
       let inDecisionTable = false;
       for (const line of lines) {
         if (!line.trim().startsWith("|")) {
@@ -188,7 +188,7 @@ function loadExistingEditorialContext() {
           continue;
         }
         if (!inDecisionTable || cells.length < 3 ||
-            !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0])) continue;
+            !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0])) continue;
 
         // Only accept source rows owned by this module. Cross-module IDs can
         // appear in findings, provenance tables and canonical references.
@@ -212,7 +212,7 @@ function loadExistingEditorialContext() {
         decisions.set(cells[0], record);
       }
 
-      const rewriteRegex = /\\*\\*Proposed rewrite [—-] (CT-A\\d+-M\\d+-L\\d+-Q\\d+)\\*\\*[\\s\\S]*?(?=\\n\\*\\*Proposed rewrite|\\n### |\\n## |$)/g;
+      const rewriteRegex = /\*\*Proposed rewrite [—-] (CT-A\d+-M\d+-L\d+-Q\d+)\*\*[\s\S]*?(?=\n\*\*Proposed rewrite|\n### |\n## |$)/g;
       for (const match of fs.readFileSync(fullPath, "utf8").matchAll(rewriteRegex)) {
         const id = match[1];
         const current = decisions.get(id);
@@ -226,11 +226,11 @@ function loadExistingEditorialContext() {
 
   if (fs.existsSync(crosswalkPath)) {
     const crosswalk = fs.readFileSync(crosswalkPath, "utf8");
-    for (const line of crosswalk.split(/\\r?\\n/)) {
+    for (const line of crosswalk.split(/\r?\n/)) {
       if (!line.trim().startsWith("|")) continue;
       const cells = parseMarkdownCells(line);
-      if (cells.length < 3 || !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0]) ||
-          !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[1])) continue;
+      if (cells.length < 3 || !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[0]) ||
+          !/^CT-A\d+-M\d+-L\d+-Q\d+$/.test(cells[1])) continue;
       if (canonical.has(cells[0])) {
         conflicts.push({ source_question_id: cells[0], type: "duplicate_canonical_mapping" });
         continue;
