@@ -87,64 +87,45 @@ export async function POST(request: NextRequest, context: Context) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return fail("Provide your assessment answers.", 400);
   const answers = (body as Record<string, unknown>).answers;
   if (!answers || typeof answers !== "object" || Array.isArray(answers)) return fail("Provide answers for every question.", 400);
-  const submitted = answers as Record<string, unknown>;
 
   try {
     const client = admin();
-    const { data: attempt, error: attemptError } = await client.from("cybertrust_assessment_attempts")
-      .select("id,status,question_count,started_at")
-      .eq("id", attemptId).eq("pi_uid", session.uid).maybeSingle();
-    if (attemptError) throw attemptError;
-    if (!attempt) return fail("Assessment attempt was not found.", 404);
-    if (attempt.status !== "in_progress") return fail("This assessment has already been submitted.", 409);
-    const { data: rows, error: rowsError } = await client.from("cybertrust_assessment_attempt_questions")
-      .select("question_id,question_order,question_snapshot,correct_option_id_snapshot")
-      .eq("attempt_id", attemptId).order("question_order", { ascending: true });
-    if (rowsError) throw rowsError;
-    if (!rows?.length || rows.length !== attempt.question_count) throw new Error("Assessment question set is incomplete.");
-    const expectedIds = new Set(rows.map((row: any) => row.question_id));
-    const suppliedIds = Object.keys(submitted);
-    if (suppliedIds.length !== expectedIds.size || suppliedIds.some((id) => !expectedIds.has(id))) {
-      return fail("Your answers do not match this assessment. Please reload and try again.", 400);
-    }
+    const { error: submitError } = await client.rpc("submit_cybertrust_assessment_attempt", {
+      p_attempt_id: attemptId,
+      p_pi_uid: session.uid,
+      p_answers: answers,
+    });
 
-    const now = new Date().toISOString();
-    let correctCount = 0;
-    for (const row of rows as any[]) {
-      const selected = submitted[row.question_id];
-      const options = row.question_snapshot?.options;
-      const validOptionIds = Array.isArray(options) ? options.map((option: any) => option?.id) : [];
-      const correctOptionId = row.correct_option_id_snapshot;
-      if (typeof selected !== "string" || !validOptionIds.includes(selected) || typeof correctOptionId !== "string" || !validOptionIds.includes(correctOptionId)) {
+    if (submitError) {
+      const message = submitError.message || "";
+      if (message.includes("already been submitted") || message.includes("submitted elsewhere")) {
+        return fail("This assessment has already been submitted. Refresh to view your result.", 409);
+      }
+      if (
+        message.includes("Submitted answer count") ||
+        message.includes("required answer") ||
+        message.includes("invalid format") ||
+        message.includes("available options") ||
+        message.includes("stored answer key") ||
+        message.includes("JSON object")
+      ) {
         return fail("One or more answers are invalid. Please review your selections.", 400);
       }
-      const isCorrect = selected === correctOptionId;
-      if (isCorrect) correctCount += 1;
-      const { error: answerError } = await client.from("cybertrust_assessment_attempt_questions")
-        .update({ selected_option_id: selected, is_correct: isCorrect, answered_at: now })
-        .eq("attempt_id", attemptId).eq("question_id", row.question_id);
-      if (answerError) throw answerError;
+      if (message.includes("not found")) return fail("Assessment attempt was not found.", 404);
+      throw submitError;
     }
-    const scorePercent = Math.round((correctCount / rows.length) * 100);
-    const { data: completed, error: updateError } = await client.from("cybertrust_assessment_attempts")
-      .update({
-        status: "submitted",
-        answered_count: rows.length,
-        correct_count: correctCount,
-        score_percent: scorePercent,
-        submitted_at: now,
-        updated_at: now,
-      })
-      .eq("id", attemptId).eq("pi_uid", session.uid).eq("status", "in_progress")
+
+    const { data: completed, error: completedError } = await client.from("cybertrust_assessment_attempts")
       .select("id,status,question_count,answered_count,correct_count,score_percent,submitted_at")
-      .maybeSingle();
-    if (updateError) throw updateError;
-    if (!completed) return fail("This assessment was submitted elsewhere. Refresh to view your result.", 409);
+      .eq("id", attemptId).eq("pi_uid", session.uid).eq("status", "submitted").maybeSingle();
+    if (completedError) throw completedError;
+    if (!completed) throw new Error("Submitted assessment result could not be loaded.");
 
     const { data: reviewRows, error: reviewError } = await client.from("cybertrust_assessment_attempt_questions")
       .select("question_id,question_order,selected_option_id,is_correct,question_snapshot,correct_option_id_snapshot")
       .eq("attempt_id", attemptId).order("question_order", { ascending: true });
     if (reviewError) throw reviewError;
+
     return NextResponse.json({
       attempt: completed,
       questions: (reviewRows ?? []).map((row: any) => ({
@@ -162,7 +143,7 @@ export async function POST(request: NextRequest, context: Context) {
       xpAwarded: 0,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
-    console.error("[CyberTrust Assessment] Submission failed:", cause);
+    console.error("[CyberTrust Assessment] Atomic submission failed:", cause);
     return fail("We could not submit your assessment. Your attempt remains available; please try again.", 503);
   }
 }
