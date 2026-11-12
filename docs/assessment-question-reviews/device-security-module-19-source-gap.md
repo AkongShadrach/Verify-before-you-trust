@@ -2,80 +2,83 @@
 
 **Repository:** `AkongShadrach/Verify-before-you-trust`  
 **Branch:** `feature/pi-network-integration`  
-**Curriculum module:** 19 — Safe Applications and Permissions  
 **Curriculum slug:** `safe-applications-and-permissions`  
-**Review scope:** Source-content availability and assessment-readiness audit
+**Source:** `lib/academy/lesson-content/devices.ts`  
+**Source blob SHA:** `972b6e853df7c6971b2749b8815ac78d2822a8dd`  
+**Question prefix:** `CT-A06-M19`  
+**Expected and verified:** 24 questions across six lessons  
+**Review status:** Complete — all 24 source questions reviewed
 
-## 1. Review outcome: source questions unavailable
+## 1. Source reconciliation
 
-The curriculum defines six lessons for Module 19:
+The earlier source-gap finding (0/24) was incorrect. The corrected source manifest maps all 24 Module 19 questions in Lessons 1–6 to the registered `ACADEMY_LESSON_CONTENT` export in `devices.ts`. The same file contains Module 18 and Module 21 records. Audit run [43183264812](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43183264812), commit `3d080789f62d48c306d4d05ca07a87896f87cdf2`, verifies all 960 question slots, all 240 lessons, and zero provenance or lesson-ID mismatches.
 
-1. Understanding Application Download Safety
-2. How Mobile Applications Are Distributed
-3. Understanding Application Permissions
-4. Recognising Malicious and Fake Applications
-5. Understanding Sideloading and Untrusted APK Files
-6. Removing Suspicious Applications Safely
+This supersedes the previous source-gap conclusion. It does not modify Academy lesson content or imply that these draft Academy questions are approved for formal assessment publication.
 
-However, the registered Academy lesson-content sources do not currently contain any Module 19 question IDs (`CT-A06-M19-...`). The current branch was rechecked during the consolidated inventory pass. The registered content source `lib/academy/lesson-content/devices.ts` (blob SHA `972b6e853df7c6971b2749b8815ac78d2822a8dd`) contains Module 18 Lesson 1 (4 questions) and Module 21 Lessons 1–6 (24 questions), but no Module 19 question IDs. The adjacent privacy source `lib/academy/lesson-content/privacy-permissions-and-digital-exposure.ts` (blob SHA `9aa14baf9bbe068037a4ecf403735ed41c49f9f2`) also contains no Module 19 question IDs. A fresh listing of the entire `lib/academy/lesson-content/` directory found no separately named Module 19 lesson-content file. The curriculum itself still defines all six Module 19 lessons.
+## 2. Disposition
 
-**Available Module 19 questions: 0 of the expected 24. This finding was reconfirmed on the current `feature/pi-network-integration` branch.**
+| Disposition | Count |
+|---|---:|
+| Keep | 9 |
+| Revise | 2 |
+| Merge | 13 |
+| Exclude | 0 |
+| Specialist review | 0 |
+| **Total** | **24** |
 
-This is a source-content availability finding, not a question-quality judgement. No question can honestly be classified as Keep, Revise, Merge, Exclude or Specialist Review when the source question itself is unavailable.
+## 3. Question-level review
 
-## 2. Curriculum lesson map and missing source records
+| Source ID | Decision | Finding / destination |
+|---|---|---|
+| CT-A06-M19-L01-Q01 | Keep | Trusted distribution route plus independent publisher confirmation is a sound starting competency. |
+| CT-A06-M19-L01-Q02 | Keep | Correctly states that app-store presence is not a safety guarantee; retain the nuanced qualification. |
+| CT-A06-M19-L01-Q03 | Merge | Wallet download link and bonus in a messaging group overlaps Module 27 wallet troubleshooting and Module 28 crypto scams; preserve recovery-phrase safety in Module 24. |
+| CT-A06-M19-L01-Q04 | Merge | Urgent request to disable protections and install an unknown file overlaps Module 18 device-warning and Module 19 sideloading canonicals; retain one strongest scenario. |
+| CT-A06-M19-L02-Q01 | Keep | Accurate definition of APK; explicitly state that APK format itself is neither proof of malware nor proof of safety. |
+| CT-A06-M19-L02-Q02 | Keep | School attendance-app deployment from an unverified WhatsApp contact is a useful organisation-specific authorisation and distribution scenario. |
+| CT-A06-M19-L02-Q03 | Keep | Correctly extends supply-chain verification to future updates; retain with emphasis on trusted update channel. |
+| CT-A06-M19-L02-Q04 | Merge | General sideloading-source risk duplicates L05-Q01; keep the more direct definition/context and preserve both source IDs. |
+| CT-A06-M19-L03-Q01 | Merge | General least-privilege principle overlaps Module 06/13 permission governance; retain the strongest canonical where it tests access minimisation. |
+| CT-A06-M19-L03-Q02 | Revise | Calculator asking for contacts/microphone is clear but simplistic. Make the learner assess a specific permission against the actual app function and available alternatives; avoid claiming every permission request is malicious. |
+| CT-A06-M19-L03-Q03 | Merge | One-time/while-in-use permissions overlap Module 13 privacy and permission controls; preserve the temporary-access distinction there. |
+| CT-A06-M19-L03-Q04 | Merge | Unverified bank-reward app requesting accessibility access overlaps Module 18 suspicious app/permission scenarios; preserve the high-risk privilege warning in one canonical item. |
+| CT-A06-M19-L04-Q01 | Merge | Following the bank's independently reached website to its app listing is a website/domain verification competency covered in Module 23; retain the best bank-app example there. |
+| CT-A06-M19-L04-Q02 | Revise | Fake app copying a trusted interface is valid but broad. Rewrite to test publisher/package identity and distinguish visual branding from independent publisher verification. |
+| CT-A06-M19-L04-Q03 | Merge | Wallet support requesting recovery phrase duplicates Module 24 recovery-secret protection; retain the strongest crypto-specific canonical there. |
+| CT-A06-M19-L04-Q04 | Keep | Publisher identity, independent confirmation and permission fit form a useful multi-signal assessment; retain as a synthesis item. |
+| CT-A06-M19-L05-Q01 | Merge | Definition of sideloading duplicates L02-Q04; retain one concise canonical definition. |
+| CT-A06-M19-L05-Q02 | Merge | Modified APK plus request to disable protections duplicates L01-Q04 and Module 18 warning-response content; retain one scenario. |
+| CT-A06-M19-L05-Q03 | Keep | Checksum comparison using an independently verified publisher value is a distinct integrity competency. Explanation must say a matching checksum supports file-integrity comparison; it does not prove the app is benign or vulnerability-free. |
+| CT-A06-M19-L05-Q04 | Keep | Internal organisation APK requires exact package/version confirmation through an authorised administrator and controlled distribution; useful enterprise-specific competency. |
+| CT-A06-M19-L06-Q01 | Keep | Special accessibility/device-administrator privileges complicating removal is a distinct safe-removal scenario; direct user to documented OS guidance or trusted support. |
+| CT-A06-M19-L06-Q02 | Merge | Password entered into suspicious app and post-exposure session review belongs with Module 30 compromised-account response. |
+| CT-A06-M19-L06-Q03 | Merge | Factory reset may destroy evidence and does not revoke remote sessions; preserve the incident-evidence distinction in Module 32/21. |
+| CT-A06-M19-L06-Q04 | Merge | Exposed wallet recovery phrase means wallet compromise; canonical secret-protection and migration response belongs with Module 24. |
 
-| Lesson | Curriculum status | Assessment questions found |
-|---|---|---:|
-| Understanding Application Download Safety | expand | 0 |
-| How Mobile Applications Are Distributed | new | 0 |
-| Understanding Application Permissions | expand | 0 |
-| Recognising Malicious and Fake Applications | new | 0 |
-| Understanding Sideloading and Untrusted APK Files | new | 0 |
-| Removing Suspicious Applications Safely | new | 0 |
-| **Total** | **6 lessons** | **0 / 24** |
+## 4. Cross-module boundaries
 
-The curriculum status labels describe the Academy lesson-content plan; they are not formal assessment-bank review statuses.
+- **Module 06:** account-level connected applications, OAuth grants and session permissions; Module 19 focuses on permissions granted on the device.
+- **Module 13:** privacy settings, personal-data exposure and temporary permission choices.
+- **Module 17:** social engineering that persuades users to install remote-control or malicious apps.
+- **Module 18:** general device security, malware symptoms and safe device response.
+- **Module 23:** website/domain verification and independently navigating to a provider's app listing.
+- **Module 24:** wallet recovery phrase secrecy and response to phrase exposure.
+- **Module 27/28:** wallet app authenticity, token/crypto scams and misleading reward links.
+- **Module 30:** credential exposure and compromised-account response.
+- **Module 32:** evidence preservation and recovery decisions.
 
-## 3. Review boundary and overlap risks
+## 5. Technical accuracy safeguards
 
-When Module 19 lesson content is supplied, its questions should be compared against:
+1. An APK is an Android application package format, not inherently malware.
+2. Official app-store presence is one signal, not a guarantee of safety.
+3. Sideloading is not automatically malicious; assess source, publisher, integrity, need, permissions and update channel.
+4. A checksum is useful only when the expected value comes from an independently verified publisher channel. A match does not prove software is safe.
+5. Accessibility and device-administrator privileges can be powerful; do not imply that every app requesting accessibility access is malicious. Evaluate the stated function and trustworthiness.
+6. Permission fit depends on the application's actual feature set and OS behaviour; avoid universal claims based solely on app category.
+7. Uninstalling an app does not undo credential or wallet-secret disclosure and does not automatically revoke online sessions.
+8. A factory reset can destroy evidence and does not automatically secure remote accounts or revoke sessions.
+9. Once a wallet recovery phrase is exposed, do not reuse it or send it to support; follow trusted wallet guidance to secure remaining assets using new recovery material.
 
-- **Module 18 — Protect Your Devices:** broad device security, screen locks, software updates, malware concepts and device-security routines. Module 19 should own the application-specific controls.
-- **Module 14 — Recognise Phishing Messages:** malicious links and deceptive messages. Module 19 should test the safety of the application package, publisher, distribution channel and permissions after a download prompt.
-- **Module 17 — Specialised Social Engineering Scams:** fake support agents persuading users to install remote-access software. Module 17 owns the impersonation tactic; Module 19 owns the app source, permission and removal decisions.
-- **Module 06 — Account Sessions and Connected Applications:** OAuth grants and connected service access. Module 19 owns permissions requested by applications on the device; Module 06 owns account-level authorisations and session revocation.
-- **Module 13 — Privacy, Permissions and Digital Exposure:** privacy settings, location sharing and data exposure. Module 19 should focus on application-specific permission decisions and the principle of granting only what is necessary.
-- **Module 21 — Lost Devices:** response to a missing or stolen device. Module 19 should focus on suspicious application installation and safe removal, not the full lost-device incident procedure.
+## 6. Formal-bank readiness
 
-## 4. Coverage requirements for the future review
-
-When the six lesson records and their 24 knowledge-check questions become available, the review should test distinct competencies:
-
-1. **Download safety:** distinguish trusted distribution routes from lookalike pages, sponsored results, cloned listings and unsolicited installation prompts.
-2. **Application distribution:** understand official app stores, vendor websites, enterprise distribution and other legitimate channels without claiming that any channel guarantees safety.
-3. **Permissions:** evaluate whether requested access is proportionate to the application's stated function; recognise that permission prompts are not proof of maliciousness by themselves.
-4. **Malicious and fake applications:** identify impersonation, misleading publisher names, cloned branding, suspicious behaviour and deceptive reviews while avoiding overreliance on any single signal.
-5. **Sideloading and APKs:** understand that an APK is an Android application package, not inherently malware; evaluate the source, publisher, integrity and necessity before installation. Avoid blanket claims that all sideloading is malicious or all store apps are safe.
-6. **Safe removal:** distinguish an ordinary uninstall from situations involving device administrator privileges, accessibility access, management profiles or suspected persistent compromise. Escalate where safe removal cannot be completed through normal settings.
-
-## 5. Formal assessment-bank safeguards
-
-- Do not create invented placeholders and count them as reviewed questions.
-- Do not borrow questions from Module 18 or other modules merely to fill the 24-question expectation.
-- Preserve the Academy source questions once the missing records are supplied.
-- Create independent formal assessment copies with stable assessment IDs and source provenance.
-- Review every available question against the above boundaries and earlier reviewed modules.
-- Keep answer keys server-side and do not expose correct option IDs in learner payloads.
-- Require formal-bank approval before publication.
-- Preserve immutable question and option snapshots for completed attempts.
-
-## 6. Final recommendation
-
-**Module 19 cannot yet receive a question-level editorial disposition.** Its curriculum specifies 24 expected knowledge-check questions, but no Module 19 question records were found in the registered Academy lesson-content sources inspected for this review.
-
-The Academy content team should create or register the six missing lesson records and their knowledge checks. Once available, the 24 questions can be reviewed in the same AI-led process used for the preceding modules.
-
-This report does not modify Academy lesson content, assessment data, database schema, production data or deployment configuration. It records a gap so the audit does not mistake absent source material for completed review.
-
-**Module 19 status: BLOCKED — source questions not available.**
+All 24 questions have editorial dispositions. Merges must resolve to one final canonical assessment item, preserving every source ID as provenance. Revised copies remain independent from Academy source content. No item is approved or published by this review alone.
