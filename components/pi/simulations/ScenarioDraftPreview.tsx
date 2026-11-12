@@ -11,6 +11,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
+  const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
@@ -53,6 +54,42 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                   </div>
                 ))}
               </div>
+              {prompt.analysisQuestions?.map((question) => {
+                const selected = evidenceAnswers[question.id];
+                const submitted = Boolean(selected);
+                const correct = selected === question.correctOptionId;
+                return (
+                  <div className="ct-sim-evidence-question" key={question.id}>
+                    <h4>{question.question}</h4>
+                    <div className="ct-sim-evidence-question-options">
+                      {question.options.map((option, index) => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          className={selected === option.id ? "selected" : ""}
+                          disabled={submitted}
+                          onClick={() => setEvidenceAnswers((previous) => ({ ...previous, [question.id]: option.id }))}
+                        >
+                          <span>{String.fromCharCode(65 + index)}</span>{option.text}
+                        </button>
+                      ))}
+                    </div>
+                    {submitted && (
+                      <div className={"ct-sim-evidence-feedback " + (correct ? "correct" : "incorrect")} role="status">
+                        <strong>{correct ? "Correct identification" : "Not quite — review the evidence"}</strong>
+                        <p>{question.explanation}</p>
+                      </div>
+                    )}
+                    {submitted && (
+                      <button type="button" className="ct-sim-evidence-retry" onClick={() => setEvidenceAnswers((previous) => {
+                        const next = { ...previous };
+                        delete next[question.id];
+                        return next;
+                      })}>Try this question again</button>
+                    )}
+                  </div>
+                );
+              })}
             </article>
           ))}
         </section>
@@ -80,7 +117,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
               {current.options.length === 0 && <p>This decision has no options yet.</p>}
             </div>
           )}
-          <button className="ct-sim-preview-reset" type="button" onClick={() => setCurrentStageId(entry?.id ?? null)}>
+          <button className="ct-sim-preview-reset" type="button" onClick={() => { setCurrentStageId(entry?.id ?? null); setEvidenceAnswers({}); }}>
             <RotateCcw size={15}/> Restart preview
           </button>
         </div>
