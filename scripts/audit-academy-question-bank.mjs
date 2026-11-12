@@ -95,7 +95,7 @@ function nonEmptyString(value) {
 // Build provenance from the actual loaded Academy TypeScript modules.
 function gitBlobSha(filePath) {
   const bytes = fs.readFileSync(filePath);
-  return crypto.createHash("sha1").update(`blob ${bytes.length}\\0`).update(bytes).digest("hex");
+  return crypto.createHash("sha1").update(Buffer.from(`blob ${bytes.length}`)).update(Buffer.from([0])).update(bytes).digest("hex");
 }
 const sourceByContent = new Map();
 for (const cachedModule of Object.values(require.cache)) {
@@ -148,6 +148,18 @@ for (const moduleRecord of modules) {
         sourceVersion: null,
         issues,
       });
+      for (let slot = 1; slot <= 4; slot += 1) {
+        sourceManifest.push({
+          expectedQuestionId: `${lesson.id}-Q${String(slot).padStart(2, "0")}`,
+          sourceQuestionId: null,
+          expectedLessonId: lesson.id,
+          resolvedContentLessonId: null,
+          sourceFile: null,
+          sourceBlobSha: null,
+          sourceRegistryMembership: false,
+          questionIdMatchesExpectedLesson: false,
+        });
+      }
       continue;
     }
 
@@ -240,6 +252,19 @@ for (const moduleRecord of modules) {
           question.correctOption < options.length,
         structuralValidation: questionIssues.length === 0 ? "pass" : "review",
         structuralIssues: questionIssues,
+      });
+    }
+
+    for (let slot = questions.length + 1; slot <= 4; slot += 1) {
+      sourceManifest.push({
+        expectedQuestionId: `${lesson.id}-Q${String(slot).padStart(2, "0")}`,
+        sourceQuestionId: null,
+        expectedLessonId: lesson.id,
+        resolvedContentLessonId: content.lessonId ?? null,
+        sourceFile: provenance?.sourceFile ?? null,
+        sourceBlobSha: provenance?.sourceBlobSha ?? null,
+        sourceRegistryMembership: Boolean(provenance),
+        questionIdMatchesExpectedLesson: false,
       });
     }
 
