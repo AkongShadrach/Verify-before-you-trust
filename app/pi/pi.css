@@ -1293,3 +1293,23 @@
 
 /* Evidence analysis question heading: gold for clear contrast on navy */
 .ct-sim-evidence-question h4{color:#e8b85b}
+
+/* Live simulated threat meter: positioned at the top of each decision card */
+.ct-sim-risk-meter{margin:0 0 22px;padding:14px 15px;border:1px solid rgba(45,212,191,.28);border-radius:13px;background:rgba(13,148,136,.07)}
+.ct-sim-risk-meter-top,.ct-sim-risk-meter-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ct-sim-risk-meter-top>span{color:#a9bdcb;font-size:10px;font-weight:800;letter-spacing:.12em}
+.ct-sim-risk-meter-top>strong{font-size:11px;letter-spacing:.06em}
+.ct-sim-risk-track{height:9px;margin:11px 0;border-radius:999px;overflow:hidden;background:rgba(148,163,184,.18)}
+.ct-sim-risk-track>span{display:block;height:100%;border-radius:inherit;transition:width .35s ease,background-color .35s ease}
+.ct-sim-risk-meter-bottom{align-items:flex-start}
+.ct-sim-risk-meter-bottom>strong{font-size:21px;line-height:1}
+.ct-sim-risk-meter-bottom>span{max-width:78%;color:#a9bdcb;font-size:11px;line-height:1.5;text-align:right}
+.ct-sim-risk-meter.low{border-color:rgba(34,197,94,.38);background:rgba(34,197,94,.07)}
+.ct-sim-risk-meter.low .ct-sim-risk-meter-top>strong,.ct-sim-risk-meter.low .ct-sim-risk-meter-bottom>strong{color:#4ade80}
+.ct-sim-risk-meter.low .ct-sim-risk-track>span{background:#22c55e}
+.ct-sim-risk-meter.elevated{border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.07)}
+.ct-sim-risk-meter.elevated .ct-sim-risk-meter-top>strong,.ct-sim-risk-meter.elevated .ct-sim-risk-meter-bottom>strong{color:#fbbf24}
+.ct-sim-risk-meter.elevated .ct-sim-risk-track>span{background:#f59e0b}
+.ct-sim-risk-meter.critical{border-color:rgba(239,68,68,.48);background:rgba(239,68,68,.07)}
+.ct-sim-risk-meter.critical .ct-sim-risk-meter-top>strong,.ct-sim-risk-meter.critical .ct-sim-risk-meter-bottom>strong{color:#f87171}
+.ct-sim-risk-meter.critical .ct-sim-risk-track>span{background:#ef4444}
