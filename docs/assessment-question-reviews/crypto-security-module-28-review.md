@@ -66,7 +66,7 @@ D. Confirmation that the funds are recorded at the address you control
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A07-M28-L02-Q01 | Keep | Strong crypto-specific suspension alert scenario. Independent navigation to the wallet's official service is the right response to an unsolicited link. |
-| CT-A07-M28-L02-Q02 | Merge into Module 23 website-verification canonical | HTTPS limitations are already covered in the website verification module. Retain the source ID as provenance rather than testing the same TLS misconception again here. |
+| CT-A07-M28-L02-Q02 | Merge into CT-A06-M22-L04-Q01 | HTTPS/TLS limitations in Module 23 resolve to Module 22's canonical TLS explanation; map directly to the final canonical rather than leaving an intermediate Module 23 reference. |
 | CT-A07-M28-L02-Q03 | Revise | Phrase disclosure and unexplained signatures are dangerous, but these are different actions with different effects. Make the question test a crypto-specific deceptive signing request, such as a message signature that grants access or authorises an action, rather than treating every signature as equivalent to key disclosure. |
 | CT-A07-M28-L02-Q04 | Keep | Independent verification of a wallet announcement is useful in the crypto ecosystem where fake upgrade, migration and suspension announcements are common. |
 
@@ -171,7 +171,7 @@ D. That it promises to recover tokens already transferred by the spender
 | Canonical item | Merged source ID | Reason |
 |---|---|---|
 | Module 26 canonical — CT-A07-M26-L04-Q03 (connection versus approval; inspect permission) | CT-A07-M28-L01-Q04 | Generic list of wallet connections, signatures and approvals repeats the more precise approval/permission competency. |
-| Module 23 website-verification canonical | CT-A07-M28-L02-Q02 | HTTPS protects the connection but does not prove website legitimacy. |
+| CT-A06-M22-L04-Q01 | CT-A07-M28-L02-Q02 | HTTPS protects transport but does not prove that a website or offer is legitimate. |
 | Module 17 canonical — CT-A05-M17-L03-Q01 | CT-A07-M28-L03-Q01 | Guaranteed recovery, upfront payment and recovery-phrase request are the same recovery-scam pattern. |
 | Module 17 canonical — CT-A05-M17-L03-Q02 | CT-A07-M28-L03-Q02 | Generic recovery agent cannot promise reversal of confirmed blockchain transfers. |
 | Module 27 canonical — CT-A07-M27-L06-Q03 | CT-A07-M28-L03-Q03 | Preserve non-secret hashes, addresses, messages, dates and payment evidence. |
