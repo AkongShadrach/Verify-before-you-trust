@@ -54,8 +54,6 @@ const rows = questions.map((q, index) => {
   const normalizedOptions = q.options.map((value) => value.trim().toLocaleLowerCase());
   if (new Set(normalizedOptions).size !== normalizedOptions.length) fail("Duplicate answer options detected for " + q.sourceQuestionId + ".");
   if (typeof q.prompt !== "string" || !q.prompt.trim() || typeof q.explanation !== "string" || !q.explanation.trim()) fail("Prompt/explanation validation failed for " + q.sourceQuestionId + ".");
-  const normalizedOptions = q.options.map((value) => value.trim().toLocaleLowerCase());
-  if (new Set(normalizedOptions).size !== normalizedOptions.length) fail("Duplicate answer options detected for " + q.sourceQuestionId + ".");
   const options = q.options.map((text, i) => ({ id: String.fromCharCode(65 + i), text }));
   return {
     source_question_id: q.sourceQuestionId,
