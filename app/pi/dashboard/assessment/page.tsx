@@ -85,6 +85,12 @@ export default function CyberTrustAssessmentPage() {
     return availability.publishedQuestionCount;
   }, [availability, mode, moduleNumber, domain]);
 
+  useEffect(() => {
+    if (eligibleCount > 0 && Number(questionCount) > eligibleCount) {
+      setQuestionCount(String(eligibleCount));
+    }
+  }, [eligibleCount, questionCount]);
+
   async function startAssessment() {
     setBusy(true);
     setError("");
@@ -168,22 +174,22 @@ export default function CyberTrustAssessmentPage() {
           {error && <div className="ct-assessment-alert" role="alert"><AlertCircle size={18}/>{error}</div>}
 
           {loading ? (
-            <div className="ct-assessment-empty"><Loader2 className="ct-spin" size={24}/> Checking approved assessment questions…</div>
+            <div className="ct-assessment-empty"><Loader2 className="ct-spin" size={24}/> Checking published assessment questions…</div>
           ) : !attempt ? (
             <section className="ct-assessment-setup">
-              <div className="ct-assessment-setup-title"><div className="ct-assessment-icon"><ShieldCheck size={22}/></div><div><h2>Choose your assessment</h2><p>{availability?.publishedQuestionCount ?? 0} approved questions currently available</p></div></div>
+              <div className="ct-assessment-setup-title"><div className="ct-assessment-icon"><ShieldCheck size={22}/></div><div><h2>Choose your assessment</h2><p>{availability?.publishedQuestionCount ?? 0} published questions currently available</p></div></div>
               {!availability?.available ? (
                 <div className="ct-assessment-review-note">
                   <div className="ct-assessment-review-icon"><ClipboardCheck size={25}/></div>
-                  <h3>Your question bank is being prepared</h3>
-                  <p>The Academy question inventory has been identified, but questions must pass editorial review and be deliberately published before they appear in an assessment. Your Academy lessons remain available while this work continues.</p>
+                  <h3>No published assessment questions are available</h3>
+                  <p>Academy lesson knowledge checks can be reused after their source and structure are validated. This source-acceptance process is separate from formal editorial review, so a question can be published for assessment use while editorial review remains pending. Your Academy lessons remain available.</p>
                   <Link href="/pi/dashboard/academy">Continue learning <ChevronRight size={16}/></Link>
                 </div>
               ) : (
                 <>
                   <div className="ct-assessment-mode-grid">
                     {([
-                      ["full", "Full assessment", "Questions drawn across the approved curriculum."],
+                      ["full", "Full assessment", "Questions drawn across the published curriculum."],
                       ["module", "Module assessment", "Focus on one Academy module."],
                       ["domain", "Domain assessment", "Focus on one cybersecurity domain."],
                     ] as [Mode, string, string][]).map(([value, title, description]) => (
@@ -195,7 +201,7 @@ export default function CyberTrustAssessmentPage() {
                   {mode === "module" && <label className="ct-assessment-field">Academy module<select value={moduleNumber} onChange={(event) => setModuleNumber(event.target.value)}>{availability.modules.map((item) => <option key={item.moduleNumber} value={item.moduleNumber}>Module {item.moduleNumber} · {item.count} questions</option>)}</select></label>}
                   {mode === "domain" && <label className="ct-assessment-field">Security domain<select value={domain} onChange={(event) => setDomain(event.target.value)}>{availability.domains.map((item) => <option key={item.domain} value={item.domain}>{item.domain} · {item.count} questions</option>)}</select></label>}
                   <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
-                  <div className="ct-assessment-start-row"><span>{eligibleCount} approved questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 1 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
+                  <div className="ct-assessment-start-row"><span>{eligibleCount} published questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 1 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
                 </>
               )}
             </section>
