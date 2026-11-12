@@ -179,6 +179,21 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A05-M16-L05-Q04 | CT-A05-M16-L02-Q04 | Immediate response after paying a suspected fake giveaway organiser |
 | CT-A05-M16-L06-Q02 | CT-A05-M16-L05-Q03 | Charity registration does not establish authorisation of a specific fundraiser |
 
+| CT-A07-M26-L04-Q04 | CT-A07-M25-L05-Q01 | Submitted transaction hash purpose and explorer verification |
+| CT-A07-M26-L06-Q01 | CT-A07-M25-L05-Q01 | Transaction hash identifies a transaction record |
+| CT-A07-M26-L06-Q03 | CT-A07-M25-L06-Q01 | Pending status is not final and does not justify duplicate payment |
+| CT-A07-M26-L06-Q04 | CT-A07-M25-L04-Q03 | On-chain confirmation and exchange crediting are separate |
+| CT-A07-M27-L03-Q03 | CT-A07-M25-L04-Q03 | Unsupported exchange deposit network and official support response |
+| CT-A07-M27-L06-Q02 | CT-A07-M26-L04-Q03 | Unfamiliar token approval inspection and refusal to sign |
+| CT-A07-M28-L01-Q04 | CT-A07-M26-L04-Q03 | Distinguish wallet connection, signature and approval |
+| CT-A07-M28-L03-Q01 | CT-A05-M17-L03-Q01 | Crypto recovery scam with guaranteed recovery and upfront fee |
+| CT-A07-M28-L03-Q02 | CT-A05-M17-L03-Q02 | No generic agent can reverse every confirmed blockchain transfer |
+| CT-A07-M28-L03-Q03 | CT-A07-M27-L06-Q03 | Non-secret crypto support evidence and records to preserve |
+| CT-A07-M28-L04-Q01 | CT-A05-M15-L01-Q04 | Fake wallet support requesting OTP/remote access |
+| CT-A07-M28-L04-Q02 | CT-A07-M27-L06-Q03 | Safe non-secret evidence to provide verified crypto support |
+| CT-A07-M28-L06-Q02 | CT-A07-M24-L03-Q04 | Recovery phrase exposure means wallet compromise |
+| CT-A07-M28-L06-Q03 | CT-A07-M27-L06-Q03 | Non-secret evidence list for crypto support |
+
 ## 3. Canonical chains flattened or corrected
 
 | Chain / conflict | Final resolution |
