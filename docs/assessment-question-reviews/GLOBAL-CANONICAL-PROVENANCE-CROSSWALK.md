@@ -174,31 +174,6 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M40-L01-Q04 | CT-A08-M29-L04-Q01 | Containment purpose and evidence-aware response |
 | CT-A09-M40-L06-Q01 | CT-A08-M32-L04-Q03 | Backup usability evidenced by restore testing; flattened to the terminal Module 32 canonical |
 
-| CT-A09-M33-L02-Q04 | CT-A09-M35-L03-Q03 | Remove access when a former employee no longer needs it |
-| CT-A09-M33-L03-Q01 | CT-A09-M37-L02-Q01 | One employee must not both change and approve supplier payment details |
-| CT-A09-M33-L03-Q04 | CT-A03-M07-L03-Q01 | Independent verification of changed supplier bank details |
-| CT-A09-M33-L05-Q02 | CT-A09-M37-L02-Q01 | Separate payment preparation and approval |
-| CT-A09-M33-L05-Q04 | CT-A08-M29-L02-Q02 | Verify an unexpected account-security alert through a trusted route |
-| CT-A09-M37-L01-Q01 | CT-A03-M07-L06-Q01 | Verify purchase, delivery, amount and beneficiary before payment |
-| CT-A09-M37-L03-Q04 | CT-A08-M31-L01-Q02 | Prompt reporting after a suspected fraudulent transfer |
-| CT-A09-M37-L04-Q01 | CT-A05-M15-L04-Q03 | Executive impersonation and payment-control bypass |
-| CT-A09-M37-L04-Q02 | CT-A05-M15-L04-Q03 | Independently verify an unusual director transfer request |
-| CT-A09-M37-L04-Q04 | CT-A05-M15-L04-Q03 | Seniority does not exempt payment requests from controls |
-| CT-A09-M37-L05-Q02 | CT-A05-M15-L05-Q01 | Do not use a phone number supplied with a bank-change request |
-| CT-A09-M37-L06-Q02 | CT-A05-M15-L04-Q03 | Director request outside approved payment workflow |
-| CT-A09-M38-L01-Q01 | CT-A08-M29-L01-Q01 | Business event reporting and incident identification |
-| CT-A09-M38-L01-Q02 | CT-A08-M29-L01-Q04 | Initial triage separates observed facts from assumptions |
-| CT-A09-M38-L01-Q04 | CT-A08-M32-L02-Q01 | Preserve original messages and evidence records |
-| CT-A09-M38-L03-Q02 | CT-A08-M32-L01-Q02 | Original logs and collection provenance support evidence integrity |
-| CT-A09-M38-L05-Q01 | CT-A06-M21-L01-Q01 | Missing encrypted laptop still requires lost-device response |
-| CT-A09-M38-L05-Q03 | CT-A08-M29-L04-Q03 | Avoid immediate wipe/reboot of suspected infected device |
-| CT-A09-M38-L06-Q01 | CT-A08-M31-L01-Q02 | Prompt reporting of an unauthorised business debit |
-| CT-A09-M38-L06-Q02 | CT-A08-M31-L05-Q01 | Refuse safe-account transfer instructions from an unverified caller |
-| CT-A09-M38-L06-Q03 | CT-A08-M31-L06-Q02 | Preserve original receipts and messages in financial incident |
-| CT-A09-M39-L04-Q01 | CT-A08-M29-L05-Q02 | Do not restore before attacker access is contained |
-| CT-A09-M39-L04-Q04 | CT-A08-M29-L05-Q02 | Safe ransomware restoration sequence |
-| CT-A09-M40-L01-Q04 | CT-A08-M29-L04-Q01 | Containment purpose and evidence-aware response |
-| CT-A09-M40-L06-Q01 | CT-A08-M32-L04-Q03 | Backup usability evidenced by restore testing; terminal Module 32 canonical |
 
 ## 3. Canonical chains flattened or corrected
 
