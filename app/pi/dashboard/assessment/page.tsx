@@ -169,7 +169,7 @@ export default function CyberTrustAssessmentPage() {
             <Link href="/pi/dashboard/academy" className="ct-assessment-back"><ArrowLeft size={16}/> Back to Academy</Link>
             <span className="ct-eyebrow">CYBERTRUST ASSESSMENT CENTRE</span>
             <h1>Test what you <span>know.</span></h1>
-            <p>Measure your cybersecurity knowledge and decision-making across the Academy curriculum. Your answers are scored securely on the server.</p>
+            <p>Measure your cybersecurity knowledge and decision-making across the Academy curriculum.</p>
           </div>
 
           {error && <div className="ct-assessment-alert" role="alert"><AlertCircle size={18}/>{error}</div>}
