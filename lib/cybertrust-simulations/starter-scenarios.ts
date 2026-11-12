@@ -4657,4 +4657,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-whatsapp-linked-device-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "someone-reading-whatsapp-from-another-device",
+    title: "Someone Is Reading Your WhatsApp from Another Device",
+    summary: "You notice a computer or phone linked to your WhatsApp account that you do not recognise. Someone may be reading your chats without changing your password.",
+    scenarioBrief: "You run a small provisions business in Calabar and use WhatsApp to speak with customers and family. A friend mentions that a private message you sent appears to have been seen by someone else. When you check WhatsApp settings, you notice a linked computer you do not recognise. Your phone still works normally, so you are unsure whether anyone else can see your messages.",
+    learnerContext: "WhatsApp account privacy • Everyday life in Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise that an unknown linked device can expose private WhatsApp messages.",
+      "Check linked devices and remove sessions you do not recognise using the genuine app.",
+      "Protect the phone, strengthen account settings and warn contacts if messages were misused."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-linked-device-001",
+        promptTitle: "Check the unfamiliar linked-device record",
+        instructions: "This is fictional training evidence. Look at the device and activity details. Do not try to contact or sign in to the device shown.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp linked-device list",
+            filename: "SIMULATED_linked_devices.txt",
+            content: "[SIMULATED ACCOUNT VIEW — NO REAL ACCOUNT]\nLinked device: Desktop browser\nDevice location shown: Unknown\nLast active: Today, 10:42 AM\nOwner's usual devices: Personal Android phone only\n\nTraining clue: the desktop session is not recognised by the account owner.",
+            simulated: true
+          },
+          {
+            label: "Fictional message from a friend",
+            filename: "SIMULATED_friend_message.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nFriend: I noticed someone seemed to know about the message you sent yesterday. Did you share it with anybody else?\nAccount owner: No. I only use WhatsApp on my phone.\n\nTraining clue: private information may have been viewed through an unknown linked session.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "linked-device-q1",
+            question: "What is the safest first step after finding a linked device you do not recognise?",
+            options: [
+              { id: "a", text: "Message the unknown device and ask who is using it" },
+              { id: "b", text: "Use WhatsApp's genuine Linked Devices settings to log out the unfamiliar session" },
+              { id: "c", text: "Share your WhatsApp verification code with a person who offers to investigate" }
+            ],
+            correctOptionId: "b",
+            explanation: "Use the genuine app's own Linked Devices screen to remove access you do not recognise. Never share verification codes or engage with an unknown user."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "whats-linked-1",
+        stageKey: "unknown-device-discovered",
+        type: "decision",
+        title: "You find a device you do not recognise",
+        prompt: "The Linked Devices screen shows a desktop browser you have never used. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "whats-linked-1a",
+            optionKey: "log-out-unknown-session",
+            optionText: "Tap the unfamiliar device in the genuine WhatsApp app and log it out.",
+            feedback: "Correct. Removing a session you do not recognise is the quickest way to stop that device continuing to access your WhatsApp.",
+            consequence: "The unfamiliar linked session is disconnected from your account.",
+            nextStageId: "whats-linked-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-1b",
+            optionKey: "ignore-device",
+            optionText: "Leave it there because your WhatsApp still works normally on your phone.",
+            feedback: "An account can remain usable on your phone while another linked device can still read messages.",
+            consequence: "The unknown device may continue viewing new messages.",
+            nextStageId: "whats-linked-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-2a",
+        stageKey: "session-removed",
+        type: "decision",
+        title: "The unknown device is logged out",
+        prompt: "You have removed the unfamiliar device. What should you check next to reduce the chance of someone linking again?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "whats-linked-2a1",
+            optionKey: "enable-two-step",
+            optionText: "Turn on WhatsApp two-step verification and add an email address you control for recovery.",
+            feedback: "Good. Two-step verification adds another layer of protection. Keep its PIN private.",
+            consequence: "A person who tries to register your number faces an additional protection step.",
+            nextStageId: "whats-linked-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-2a2",
+            optionKey: "share-pin-for-help",
+            optionText: "Ask a stranger online to check the account and give them any code or PIN they request.",
+            feedback: "Never give another person your verification code or two-step verification PIN. An unsolicited helper may be trying to take over the account.",
+            consequence: "You could hand an attacker the information needed to regain access.",
+            nextStageId: "whats-linked-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-2b",
+        stageKey: "session-left-active",
+        type: "decision",
+        title: "The device is still connected",
+        prompt: "You decide to check again after your friend says another private message has been mentioned. What is the safest action now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "whats-linked-2b1",
+            optionKey: "remove-and-review",
+            optionText: "Open Linked Devices in the genuine app, log out every device you do not recognise and review the list again.",
+            feedback: "Correct. Do not wait for another privacy incident. Remove unfamiliar sessions directly in the app.",
+            consequence: "You disconnect access that should not be there.",
+            nextStageId: "whats-linked-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-2b2",
+            optionKey: "confront-stranger",
+            optionText: "Try to identify the person by sending a message to the unknown device.",
+            feedback: "The linked-device list is not a safe way to contact or identify an unknown user. Remove the session instead.",
+            consequence: "The session remains active while you try to investigate it.",
+            nextStageId: "whats-linked-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-3a",
+        stageKey: "protection-settings",
+        type: "decision",
+        title: "Strengthen the account",
+        prompt: "Two-step verification is now enabled. What should you do about the phone itself?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "whats-linked-3a1",
+            optionKey: "secure-phone",
+            optionText: "Set a strong phone screen lock, do not leave the phone unlocked with others, and keep WhatsApp updated from the official app store.",
+            feedback: "Correct. Someone with physical access to an unlocked phone may be able to link another device.",
+            consequence: "You reduce the chance of another person linking a session while using your phone.",
+            nextStageId: "whats-linked-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-3a2",
+            optionKey: "leave-phone-unlocked",
+            optionText: "Leave your phone unlocked at work because the WhatsApp PIN now protects everything.",
+            feedback: "Two-step verification does not replace a phone screen lock. Protect the device as well as the account.",
+            consequence: "Someone who can handle your unlocked phone may still misuse it.",
+            nextStageId: "whats-linked-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-3b",
+        stageKey: "pin-disclosure-risk",
+        type: "decision",
+        title: "A stranger asks for your PIN",
+        prompt: "You have not shared the PIN yet. The stranger says they need it to remove the linked device for you. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "whats-linked-3b1",
+            optionKey: "refuse-and-use-app",
+            optionText: "Refuse to share anything, block the stranger and manage the account only inside the genuine WhatsApp app.",
+            feedback: "Correct. No outside helper needs your verification code or two-step PIN to guide you to the Linked Devices screen.",
+            consequence: "You avoid giving the stranger control of your account.",
+            nextStageId: "whats-linked-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-3b2",
+            optionKey: "send-pin",
+            optionText: "Send the PIN because the stranger says they are an account security worker.",
+            feedback: "A title or profile picture does not prove identity. Keep your PIN and verification codes private.",
+            consequence: "The stranger may use the information to compromise your account.",
+            nextStageId: "whats-linked-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-3c",
+        stageKey: "privacy-check",
+        type: "decision",
+        title: "You have removed the unknown session",
+        prompt: "You suspect someone may have read private chats. What should you do for people who may have received messages from the account?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "whats-linked-3c1",
+            optionKey: "warn-contacts",
+            optionText: "If anything was sent without your permission, warn affected contacts through a phone call or another trusted channel.",
+            feedback: "Good. A separate channel helps people avoid acting on messages they did not genuinely receive from you.",
+            consequence: "Friends and customers know to verify unusual requests before responding.",
+            nextStageId: "whats-linked-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-3c2",
+            optionKey: "say-nothing",
+            optionText: "Say nothing even if contacts report strange messages.",
+            feedback: "A short warning can prevent people from sending money or sharing information in response to messages sent without your permission.",
+            consequence: "Contacts may continue trusting suspicious messages from the account.",
+            nextStageId: "whats-linked-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-3d",
+        stageKey: "unknown-session-investigation",
+        type: "decision",
+        title: "The unknown session has not been removed",
+        prompt: "You still cannot identify the device. What should you do instead of trying to contact its user?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "whats-linked-3d1",
+            optionKey: "log-out-and-document",
+            optionText: "Log out the unfamiliar device, note the device description and last-active time for your records, then review the list again.",
+            feedback: "Correct. Remove the access first and keep a simple record of what you observed.",
+            consequence: "You stop the session and retain useful details in case you need to report misuse.",
+            nextStageId: "whats-linked-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "whats-linked-3d2",
+            optionKey: "keep-session-for-proof",
+            optionText: "Leave the device connected so you can watch what it does.",
+            feedback: "Keeping an unknown session active exposes more private messages. You do not need to leave it connected to record what you saw.",
+            consequence: "The unknown device may continue reading conversations.",
+            nextStageId: "whats-linked-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "whats-linked-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You remove the unwanted access",
+        prompt: "You logged out the unfamiliar linked device, strengthened WhatsApp with two-step verification, secured your phone and warned affected contacts through another trusted channel. Check Linked Devices again from time to time and never share verification codes or your PIN.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "whats-linked-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have reduced the risk",
+        prompt: "You have started removing unwanted access, but complete the checks: log out every device you do not recognise, enable two-step verification, secure your phone with a screen lock and warn contacts if messages may have been seen or sent without your permission.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "whats-linked-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your private chats may still be exposed",
+        prompt: "Do not share any code or PIN. Open WhatsApp directly, remove unfamiliar linked devices, enable two-step verification and secure your phone. If messages were misused, warn affected contacts through another trusted channel and preserve screenshots or notes of the incident.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
