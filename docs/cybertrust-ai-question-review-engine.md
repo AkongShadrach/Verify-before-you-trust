@@ -8,7 +8,9 @@ Run a controlled AI-led editorial quality-control pass over the 960 Academy ques
 
 1. Run `node scripts/audit-academy-question-bank.mjs` to regenerate the authoritative source inventory.
 2. The engine reads `artifacts/academy-question-audit/academy-question-inventory.json`.
-3. It includes a bounded excerpt of the global canonical/provenance crosswalk as duplicate context. The complete crosswalk remains the authoritative human-authored source reference.
+3. It reads the consolidated review index and follows its links to the 40 module review documents.
+4. It attaches each candidate's existing decision/finding and any proposed rewrite excerpt.
+5. It attaches exact source-to-canonical mappings from the global canonical/provenance crosswalk. These are comparison signals, not unquestionable instructions.
 
 ## Safe preparation
 
@@ -51,7 +53,7 @@ Each review also returns a single primary domain, difficulty, competency, item t
 ## Batch safety and resumability
 
 - Batch size is configurable from 1 to 40; default is 20.
-- Every response must contain exactly the expected source IDs once each.
+- Existing editorial context is attached per question: module decision, finding, proposed rewrite excerpt and exact canonical mapping where present.\n- Every response must contain exactly the expected source IDs once each.
 - Stable option IDs must be preserved.
 - The recommended correct option must exist in the option set.
 - Rubric fields, classifications and confidence are validated before the batch is saved.
@@ -65,7 +67,7 @@ Each review also returns a single primary domain, difficulty, competency, item t
 - `review-results.json`: validated AI editorial recommendations.
 - `review-manifest.json`: run progress and non-authoritative status.
 
-These are review artifacts, not a formal assessment-bank import payload. The results must be reconciled with the 40 existing module review documents and global crosswalk. Disagreements, low-confidence answers, major answer-key issues and specialist flags require focused adjudication.
+These are review artifacts, not a formal assessment-bank import payload. The results are compared against the existing 40 module review documents and global crosswalk. Disagreements, low-confidence answers, major answer-key issues and specialist flags require focused adjudication. The AI is instructed to flag disagreement with prior editorial decisions and never silently replace the existing canonical mapping.
 
 ## Non-negotiable release gates
 
