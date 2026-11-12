@@ -10,7 +10,7 @@
 
 ## 1. Source reconciliation
 
-The earlier source-gap finding (8/24) was incorrect. The new exact-source audit successfully resolves all six lesson records and maps all 24 question IDs to the registered Academy export in `pressure-manipulation.ts`. Audit run [43183264812](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43183264812), at commit `3d080789f62d48c306d4d05ca07a87896f87cdf2`, reports 240/240 lessons resolved, 960/960 question slots populated, zero provenance mismatches and zero question-ID/lesson mismatches. The source manifest records four questions for each Module 02 lesson.
+The earlier source-gap finding (8/24) was incorrect. The new exact-source audit successfully resolves all six lesson records and maps all 24 question IDs to the registered Academy export in `pressure-manipulation.ts`. Audit run [43184063616](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43184063616), at commit `35c8df02d1d5500931560e08391046cb918f919e`, reports 240/240 lessons resolved, 960/960 question slots populated, zero provenance mismatches and zero question-ID/lesson mismatches. The source manifest records four questions for each Module 02 lesson.
 
 This corrects the earlier report; it does not alter Academy source content. The source lesson status remains separate from formal-bank approval.
 
