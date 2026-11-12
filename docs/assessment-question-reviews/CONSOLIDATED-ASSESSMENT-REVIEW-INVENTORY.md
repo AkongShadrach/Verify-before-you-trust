@@ -129,7 +129,7 @@ The module review documents record canonical question choices and merged source 
 | Module review-document coverage | 40/40 documents present | Maintain this index as corrections occur |
 | Question-level review coverage | 960/960 complete across 40 module reviews | Maintain and correct editorial dispositions as crosswalk review proceeds |
 | Source completeness | 960/960 passed; 240/240 lessons resolved; zero provenance or ID mismatches | Preserve the reproducible audit and manifest |
-| Cross-module merge provenance | Phase 1 crosswalk contains 134 exact-ID mappings with no cycles or multi-target source IDs in the explicit subset; some module-named destinations remain | Normalize every remaining target to a terminal source ID and validate all chains |
+| Cross-module merge provenance | Phase 1 crosswalk contains 147 exact-ID mappings with no cycles or multi-target source IDs in the explicit subset; some module-named destinations remain | Normalize every remaining target to a terminal source ID and validate all chains |
 | Formal-bank schema and lifecycle | Design documented separately | Keep independent from Academy source tables |
 | Formal approval/publication | Not completed | Independent review and publication workflow |
 | Production import/deployment | Not authorised | Obtain explicit approval before any production change |
