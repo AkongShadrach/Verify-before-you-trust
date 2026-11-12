@@ -152,16 +152,17 @@ function parseMarkdownCells(line) {
 function extractQuestionContext(content, questionId) {
   const paragraphs = content.split(/\n\s*\n/);
   const matches = [];
-  for (let i = 0; i < paragraphs.length; i++) {
-    if (!paragraphs[i].includes(questionId)) continue;
-    const excerpt = [paragraphs[i - 1], paragraphs[i], paragraphs[i + 1]]
-      .filter(Boolean).join("\n\n").trim();
-    if (excerpt && !matches.includes(excerpt)) matches.push(excerpt.slice(0, 1800));
-    if (matches.length >= 3) break;
+  for (const paragraph of paragraphs) {
+    if (!paragraph.includes(questionId)) continue;
+    // A proposed rewrite belongs only to the exact source ID in its heading.
+    const rewriteHeading = paragraph.match(/\*\*Proposed rewrite [—-] (CT-A\d+-M\d+-L\d+-Q\d+)\*\*/);
+    if (rewriteHeading && rewriteHeading[1] !== questionId) continue;
+    const excerpt = paragraph.trim();
+    if (excerpt && !matches.includes(excerpt)) matches.push(excerpt.slice(0, 3000));
+    if (matches.length >= 4) break;
   }
   return matches;
 }
-
 function loadExistingEditorialContext() {
   const decisions = new Map();
   const canonical = new Map();
