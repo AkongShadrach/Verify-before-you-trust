@@ -1180,7 +1180,42 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-wallet-001",
+    "promptTitle": "Inspect a fictional wallet approval request",
+    "instructions": "Read the mock transaction description. Decide what should be verified before signing.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional wallet prompt",
+        "content": "[SIMULATED WALLET PROMPT]\nSite: claim-reward.example\nAction: Approve token spending\nRequested permission: Unfamiliar contract requests broad token allowance\nBanner: Sign within 60 seconds or lose your reward.\n\nTraining clues: unfamiliar contract; broad allowance; countdown; unsolicited reward.",
+        "simulated": true
+      }
+    ],
+    "analysisQuestions": [
+      {
+        "id": "wallet-q1",
+        "question": "What should you do with this request?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Approve because the reward is free"
+          },
+          {
+            "id": "b",
+            "text": "Reject it and independently verify the project and contract"
+          },
+          {
+            "id": "c",
+            "text": "Share your recovery phrase with support"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A token approval can grant spending permissions. Never sign an unfamiliar request under time pressure or share a recovery phrase."
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "approval-1",
@@ -1315,7 +1350,42 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-stolen-001",
+    "promptTitle": "Review a fictional stolen-phone incident note",
+    "instructions": "Choose which actions should be prioritised. All identifiers are placeholders.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional incident note",
+        "content": "[SIMULATED INCIDENT NOTE]\nDevice: Demo Android handset\nSIM: Active at time of theft\nApps: Email, messaging and mobile banking\nDevice identifier: DEMO-IMEI-000000\n\nTraining clues: SIM control; email access; banking sessions; device lock and remote-lock options.",
+        "simulated": true
+      }
+    ],
+    "analysisQuestions": [
+      {
+        "id": "stolen-q1",
+        "question": "Which response best reduces immediate risk?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Post the device identifier and phone number publicly"
+          },
+          {
+            "id": "b",
+            "text": "Contact the mobile operator and bank, secure email and use official device-lock tools"
+          },
+          {
+            "id": "c",
+            "text": "Pay an unknown person who claims to track phones"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Protect the SIM and financial access, secure the email account used for password resets and use official device-lock services. Do not publish identifiers or trust unofficial trackers."
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "stolen-1",
@@ -1450,7 +1520,42 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-bankcall-001",
+    "promptTitle": "Inspect a fictional bank-support call transcript",
+    "instructions": "Identify the request that an incoming caller should never ask you to disclose.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional call transcript",
+        "content": "[SIMULATED CALL TRANSCRIPT]\nCaller: I am from bank security. An attacker is moving your money. Read me the OTP you just received so I can cancel it. Do not hang up.\n\nTraining clues: incoming caller; OTP request; urgency; discourages independent contact.",
+        "simulated": true
+      }
+    ],
+    "analysisQuestions": [
+      {
+        "id": "bankcall-q1",
+        "question": "What is the safest action?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Read the OTP to stop the transfer"
+          },
+          {
+            "id": "b",
+            "text": "End the call and contact the bank through an independently verified official channel"
+          },
+          {
+            "id": "c",
+            "text": "Ask the caller to send another OTP"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Never disclose an OTP to an incoming caller. End the call and contact your bank using a trusted number or official app."
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "bankcall-1",
@@ -1585,7 +1690,42 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-child-001",
+    "promptTitle": "Review a fictional gaming chat",
+    "instructions": "Identify the behaviour that should prompt a calm safeguarding response. No real images are used.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional chat excerpt",
+        "content": "[SIMULATED CHAT]\nNew contact: How old are you? Which school do you attend? Send me a private photo. Let's move to another app and don't tell your parents.\n\nTraining clues: personal location questions; request for private image; secrecy; moving to private channel.",
+        "simulated": true
+      }
+    ],
+    "analysisQuestions": [
+      {
+        "id": "child-q1",
+        "question": "Which combination is most concerning?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Asking about a game"
+          },
+          {
+            "id": "b",
+            "text": "Requesting personal details and a private image while insisting on secrecy"
+          },
+          {
+            "id": "c",
+            "text": "Using a gaming username"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Requests for identifying details or private images, secrecy and moving conversations away from visible moderation are warning signs. Listen calmly, preserve evidence and use platform safety tools."
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "family-1",
@@ -1720,7 +1860,42 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-sextort-001",
+    "promptTitle": "Inspect a fictional blackmail threat",
+    "instructions": "This text-only example contains no intimate image.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional threat message",
+        "content": "[SIMULATED MESSAGE]\nI will send your private picture to everyone you know unless you transfer money in 30 minutes. If you pay, I may ask for more later.\n\nTraining clues: threat to distribute private material; payment demand; deadline; repeat extortion risk.",
+        "simulated": true
+      }
+    ],
+    "analysisQuestions": [
+      {
+        "id": "sextort-q1",
+        "question": "What is the safest immediate response?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pay quickly to make the threat disappear"
+          },
+          {
+            "id": "b",
+            "text": "Send more material to negotiate"
+          },
+          {
+            "id": "c",
+            "text": "Do not pay or send more material; preserve the threat and seek trusted reporting support"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Payment does not guarantee deletion and can lead to further demands. Preserve messages and account details, report through the platform and appropriate support channels, and seek trusted help."
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "sextort-1",
@@ -2025,7 +2200,42 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   "moduleSlug": null,
   "lessonId": null,
   "xpReward": null,
-  "evidencePrompts": [],
+  "evidencePrompts": [
+  {
+    "id": "ev-recovery-001",
+    "promptTitle": "Inspect a fake account-recovery offer",
+    "instructions": "Identify what the supposed recovery agent wants to obtain.",
+    "simulatedEvidence": [
+      {
+        "label": "Fictional direct message",
+        "content": "[SIMULATED MESSAGE]\nI am an account recovery expert. Pay my recovery fee and send the six-digit code from your SMS. I can guarantee your account back in 10 minutes.\n\nTraining clues: unsolicited agent; guaranteed result; fee; OTP request.",
+        "simulated": true
+      }
+    ],
+    "analysisQuestions": [
+      {
+        "id": "recovery-q1",
+        "question": "Which detail makes this a dangerous recovery offer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It promises quick guaranteed recovery and requests an OTP"
+          },
+          {
+            "id": "b",
+            "text": "It uses a profile picture"
+          },
+          {
+            "id": "c",
+            "text": "It mentions account recovery"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "A third party asking for an OTP can take control of an account. Use the platform's official recovery process and never disclose codes or passwords."
+      }
+    ]
+  }
+],
   "stages": [
     {
       "id": "recovery-1",
