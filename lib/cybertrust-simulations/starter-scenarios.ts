@@ -5873,4 +5873,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-whatsapp-registration-attempt-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "stranger-trying-to-register-your-whatsapp-number",
+    title: "A Stranger Is Trying to Register Your Number on WhatsApp",
+    summary: "You receive a WhatsApp registration code you did not request, followed by a message from someone asking you to read it out.",
+    scenarioBrief: "You are arranging deliveries for your small business in Ugep when an unexpected WhatsApp registration code arrives by SMS. A few minutes later, a person messages you and says they entered your number by mistake. They ask you to forward the code so they can finish setting up their own account. Your WhatsApp still works, but you are unsure whether the request is harmless.",
+    learnerContext: "WhatsApp account safety • Everyday life in Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise unexpected WhatsApp registration codes as a possible account-takeover attempt.",
+      "Keep registration and verification codes private, even when someone claims the request was accidental.",
+      "Strengthen WhatsApp settings and respond safely if a code has already been shared."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-whatsapp-registration-001",
+        promptTitle: "Inspect the unexpected registration request",
+        instructions: "Review the fictional messages. The displayed code is deliberately replaced with a placeholder and cannot be used to register an account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp registration notification",
+            filename: "SIMULATED_whatsapp_registration.txt",
+            content: "[SIMULATED SMS — FICTIONAL]\nWhatsApp registration code requested for this phone number. Do not share this code with anyone.\nTime: 4:32 PM\nAccount owner: Did not request a new registration.\n\nTraining clue: an unexpected code may mean someone is trying to register your number on another device.",
+            simulated: true
+          },
+          {
+            label: "Fictional message from an unknown person",
+            filename: "SIMULATED_wrong_number_request.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nUnknown contact: Sorry, I typed my number wrongly. A WhatsApp code has gone to your phone. Please send it to me so I can complete my registration.\n\nTraining clue: the explanation may sound reasonable, but sharing the code could allow someone to register your number.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "whatsapp-registration-q1",
+            question: "Someone says a WhatsApp code reached you by mistake and asks you to forward it. What should you do?",
+            options: [
+              { id: "a", text: "Forward it because the person says they entered the wrong number" },
+              { id: "b", text: "Keep the code private, stop the conversation and secure your WhatsApp settings" },
+              { id: "c", text: "Post the code in a group so others can explain it" }
+            ],
+            correctOptionId: "b",
+            explanation: "A WhatsApp registration code is used to verify control of a phone number. Anyone who receives it may be able to register the account. Never forward it, whatever explanation the sender gives."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "wa-register-1",
+        stageKey: "unexpected-registration-code",
+        type: "decision",
+        title: "A WhatsApp code arrives unexpectedly",
+        prompt: "You did not try to register WhatsApp, but a registration code arrives on your phone. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "wa-register-1a",
+            optionKey: "keep-code-private",
+            optionText: "Keep the code private. Do not forward it or enter it on a page or device you did not open yourself.",
+            feedback: "Correct. The code is proof that you control the number. It should only be used by you in a registration process you started.",
+            consequence: "You do not give another person the information needed to register your number.",
+            nextStageId: "wa-register-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-1b",
+            optionKey: "forward-code",
+            optionText: "Send the code to the person who says they entered the wrong number.",
+            feedback: "Do not forward a registration code. The person's story does not change what the code can allow them to do.",
+            consequence: "The other person may be able to register your WhatsApp number on their device.",
+            nextStageId: "wa-register-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-2a",
+        stageKey: "code-kept-private",
+        type: "decision",
+        title: "The sender asks again",
+        prompt: "The unknown person says they urgently need the code and promises not to access your chats. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "wa-register-2a1",
+            optionKey: "stop-contact-check-app",
+            optionText: "Do not reply with any code. Stop engaging and check that your WhatsApp is still working normally.",
+            feedback: "Good. You do not need to negotiate. Check your own account through the genuine app.",
+            consequence: "You keep the registration code private and check for signs of an actual account change.",
+            nextStageId: "wa-register-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-2a2",
+            optionKey: "send-partial-code",
+            optionText: "Send only part of the code to prove that you are willing to help.",
+            feedback: "Do not share any part of a verification code. Keep the entire code private.",
+            consequence: "You may encourage further pressure and expose information that should remain secret.",
+            nextStageId: "wa-register-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-2b",
+        stageKey: "registration-code-shared",
+        type: "decision",
+        title: "You have forwarded the code",
+        prompt: "You sent the code. WhatsApp then logs out on your phone, and the person asks for another code. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "wa-register-2b1",
+            optionKey: "recover-officially",
+            optionText: "Do not send another code. Open the genuine WhatsApp app and follow its phone-number re-verification process. Warn close contacts through another channel.",
+            feedback: "Correct. Stop sharing codes and use the official app to try to regain control. A separate warning can protect your contacts.",
+            consequence: "You begin legitimate recovery and reduce the chance that contacts will trust fraudulent messages.",
+            nextStageId: "wa-register-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-2b2",
+            optionKey: "send-another-code",
+            optionText: "Send the new code because the person says the first one did not work.",
+            feedback: "Never send another code. Each code may allow the other person to continue the takeover.",
+            consequence: "The other person may retain or strengthen control of your account.",
+            nextStageId: "wa-register-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-3a",
+        stageKey: "account-still-working",
+        type: "decision",
+        title: "Your WhatsApp still works",
+        prompt: "You can still use WhatsApp. What extra protection should you enable so that registering your number requires another security step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "wa-register-3a1",
+            optionKey: "enable-two-step-verification",
+            optionText: "Turn on WhatsApp two-step verification and add a recovery email address that you control.",
+            feedback: "Correct. Two-step verification adds a PIN that is separate from the SMS registration code. Keep both private.",
+            consequence: "Your account gains an extra layer of protection against unauthorised registration.",
+            nextStageId: "wa-register-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-3a2",
+            optionKey: "share-pin-for-protection",
+            optionText: "Tell a trusted contact your new WhatsApp PIN so they can help if another code arrives.",
+            feedback: "Keep your two-step verification PIN private too. A trusted person does not need to know it.",
+            consequence: "Sharing the PIN creates another way for someone else to interfere with your account.",
+            nextStageId: "wa-register-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-3b",
+        stageKey: "partial-code-pressure",
+        type: "decision",
+        title: "The sender keeps pressuring you",
+        prompt: "The person now threatens to report your number unless you send the complete code. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "wa-register-3b1",
+            optionKey: "block-and-protect",
+            optionText: "Do not send the code. Block or report the contact if appropriate, and enable two-step verification in WhatsApp settings.",
+            feedback: "Correct. Threats do not make a code request legitimate. Use the app's own security settings.",
+            consequence: "You avoid giving away the code and add protection to your account.",
+            nextStageId: "wa-register-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-3b2",
+            optionKey: "send-complete-code",
+            optionText: "Send the complete code to stop the threats.",
+            feedback: "Sending the code may hand over the account. Do not let threats pressure you into sharing it.",
+            consequence: "The other person may register your number and impersonate you.",
+            nextStageId: "wa-register-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-3c",
+        stageKey: "official-recovery-underway",
+        type: "decision",
+        title: "You are trying to recover WhatsApp",
+        prompt: "You are back in the genuine app and it asks you to verify your phone number. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "wa-register-3c1",
+            optionKey: "verify-own-number",
+            optionText: "Enter the code delivered to your own phone only inside the genuine WhatsApp app, and follow its official recovery instructions.",
+            feedback: "Correct. Use the code yourself in the app. Never read it to a caller or send it to a contact.",
+            consequence: "You continue account recovery without handing the code to another person.",
+            nextStageId: "wa-register-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-3c2",
+            optionKey: "use-unofficial-recovery-helper",
+            optionText: "Ask the person who requested the code to complete the recovery for you.",
+            feedback: "Do not rely on the person who asked for your code. Use the genuine app and its own instructions.",
+            consequence: "The person may continue controlling the account or demand more information.",
+            nextStageId: "wa-register-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-3d",
+        stageKey: "second-code-disclosure",
+        type: "decision",
+        title: "The person has asked for another code",
+        prompt: "You have not sent the second code yet. What is the safest action now?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "wa-register-3d1",
+            optionKey: "stop-and-warn",
+            optionText: "Stop replying, do not send another code, start recovery through the genuine app and warn contacts using another channel.",
+            feedback: "Correct. Stop the disclosure and take control of recovery yourself.",
+            consequence: "You reduce further exposure and help contacts recognise possible impersonation.",
+            nextStageId: "wa-register-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "wa-register-3d2",
+            optionKey: "keep-cooperating",
+            optionText: "Continue following the person's instructions because they already received the first code.",
+            feedback: "The first disclosure is not a reason to disclose more. Stop immediately and secure the account.",
+            consequence: "Further codes may make it easier for the other person to keep control.",
+            nextStageId: "wa-register-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "wa-register-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You keep control of your WhatsApp number",
+        prompt: "You kept the unexpected code private, ignored the pressure, checked the genuine app and enabled two-step verification with a recovery email you control. Keep your PIN private, review Linked Devices and warn contacts if you ever notice messages sent without your permission.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "wa-register-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have started protecting or recovering the account",
+        prompt: "You stopped sharing codes and returned to the genuine WhatsApp app. Complete the phone-number verification or recovery steps, enable two-step verification, check Linked Devices and warn contacts through another channel if your account may have been accessed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "wa-register-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your WhatsApp account may be under someone else's control",
+        prompt: "Do not send any more codes or PINs. Use the genuine WhatsApp app and its official phone-number re-verification or recovery process. Warn friends, family and customers through calls or another trusted channel not to send money or share codes in response to messages from your account. Preserve relevant messages and screenshots.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
