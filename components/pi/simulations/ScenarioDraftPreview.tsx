@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Eye, RotateCcw, ShieldCheck } from "lucide-react";
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
@@ -12,6 +12,8 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
   const [riskScore, setRiskScore] = useState(30);
+  const riskMeterRef = useRef<HTMLDivElement | null>(null);
+  const shouldScrollToRiskMeter = useRef(false);
   const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
   const [evidenceSteps, setEvidenceSteps] = useState<Record<string, boolean>>({});
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
@@ -19,10 +21,19 @@ export default function ScenarioDraftPreview({ draft }: Props) {
 
   function choose(option: { nextStageId: string | null; riskDelta: number }) {
     if (option.nextStageId) {
+      shouldScrollToRiskMeter.current = true;
       setRiskScore((score) => Math.max(0, Math.min(100, score + option.riskDelta)));
       setCurrentStageId(option.nextStageId);
     }
   }
+
+  useEffect(() => {
+    if (!shouldScrollToRiskMeter.current) return;
+    shouldScrollToRiskMeter.current = false;
+    requestAnimationFrame(() => {
+      riskMeterRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, [currentStageId, riskScore]);
 
   const riskLevel = riskScore < 35 ? "low" : riskScore < 70 ? "elevated" : "critical";
   const riskLabel = riskLevel === "low" ? "LOW RISK" : riskLevel === "elevated" ? "ELEVATED RISK" : "CRITICAL RISK";
@@ -143,12 +154,12 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       )}
       {current ? (
         <div className="ct-sim-preview-stage">
-          <div className={"ct-sim-risk-meter " + riskLevel} role="status" aria-live="polite">
+          <div ref={riskMeterRef} className={"ct-sim-risk-meter " + riskLevel} role="status" aria-live="polite">
             <div className="ct-sim-risk-meter-top"><span>SIMULATED THREAT LEVEL</span><strong>{riskLabel}</strong></div>
             <div className="ct-sim-risk-track" aria-label={"Risk level " + riskScore + " percent"}><span style={{ width: riskScore + "%" }} /></div>
             <div className="ct-sim-risk-meter-bottom"><strong>{riskScore}%</strong><span>{riskMessage}</span></div>
           </div>
-          <div className="ct-sim-preview-stage-meta">
+          <div className={"ct-sim-preview-stage-meta " + riskLevel}>
             <span>{isTerminal ? "SCENARIO OUTCOME" : "DECISION POINT"}</span>
             <span>{previewStages.findIndex((stage) => stage.id === current.id) + 1} / {previewStages.length}</span>
           </div>
