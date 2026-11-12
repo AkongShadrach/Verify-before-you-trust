@@ -37,20 +37,20 @@ This corrects the previous source-gap statement; no Academy source was modified.
 | CT-A06-M18-L02-Q02 | Revise | Combine a unique device passcode with lock-screen privacy; avoid implying that one universal passcode format is suitable for every device. |
 | CT-A06-M18-L02-Q03 | Revise | Use a realistic one-task lending scenario and test restricted/guest mode where available; otherwise keep the device unlocked only under the owner's control. |
 | CT-A06-M18-L02-Q04 | Merge | Lock-screen previews exposing private messages or codes overlap Module 11 privacy/data exposure; preserve this source ID as provenance there. |
-| CT-A06-M18-L03-Q01 | Merge | Manually opening built-in update settings is the same core action as L03-Q04; keep the more complete official-source version. |
+| CT-A06-M18-L03-Q01 | Merge into CT-A06-M18-L03-Q04 | Manually opening built-in update settings is the same core action as the more complete official-source version. |
 | CT-A06-M18-L03-Q02 | Keep | Updates can remediate known vulnerabilities without guaranteeing safety; retain this precise limitation. |
-| CT-A06-M18-L03-Q03 | Merge | Unsolicited APK security patch overlaps Module 19 sideloading and untrusted application-source coverage. |
+| CT-A06-M18-L03-Q03 | Merge into CT-A06-M19-L01-Q04 | An unsolicited APK security patch and request to bypass protection maps to Module 19's canonical unknown-package/protection-bypass scenario. |
 | CT-A06-M18-L03-Q04 | Keep | Official update settings/manufacturer source is a clear, actionable update-channel item; retain as canonical for the lesson. |
 | CT-A06-M18-L04-Q01 | Keep | Clear definition of malware; retain without suggesting that ordinary data use or battery drain is malware. |
-| CT-A06-M18-L04-Q02 | Merge | Loan app requesting excessive contacts/SMS/accessibility permissions overlaps Module 19 application permissions and Module 17 deceptive installation pressure. |
+| CT-A06-M18-L04-Q02 | Merge into CT-A06-M19-L03-Q04 | The excessive-permission loan-app scenario maps to the revised Module 19 high-risk accessibility-permission competency. |
 | CT-A06-M18-L04-Q03 | Revise | Retain the diagnostic caution, but improve the scenario to require corroborating indicators and safe checks rather than listing generic symptoms alone. |
-| CT-A06-M18-L04-Q04 | Merge | Changing an exposed password and reviewing sessions from a trusted device belongs with Module 30 compromised-account response; retain device isolation as context only. |
+| CT-A06-M18-L04-Q04 | Merge into CT-A08-M30-L01-Q04 | Changing an exposed password and reviewing sessions from a trusted device belongs with Module 30's consolidated compromise/persistence review. |
 | CT-A06-M18-L05-Q01 | Revise | The generic compromise chain is too broad. Rewrite to test a distinct device compromise path and separate the deceptive contact, user action, resulting access and evidence. |
-| CT-A06-M18-L05-Q02 | Merge | Unsolicited remote-control installation and connection code is covered by Module 17 remote-access social engineering; preserve the device safety angle in that canonical. |
-| CT-A06-M18-L05-Q03 | Merge | Password reuse is already covered by Module 03 password-security canonicals; do not repeat it in a device module. |
-| CT-A06-M18-L05-Q04 | Merge | Combined device/account compromise response belongs with Module 30; do not create a second general account-recovery procedure. |
-| CT-A06-M18-L06-Q01 | Merge | Backup restore testing belongs with Module 39 business backup/recovery or the relevant general backup canonical in Module 32; choose the destination based on audience and avoid a business-only canonical for a personal-device competency. |
-| CT-A06-M18-L06-Q02 | Merge | IMEI as a device identifier, not a public live tracker, is covered in Module 21 lost/stolen-device safety; preserve this source ID there. |
+| CT-A06-M18-L05-Q02 | Merge into CT-A05-M17-L05-Q01 | Unsolicited remote-control installation is covered by Module 17's fake-bank remote-access canonical. |
+| CT-A06-M18-L05-Q03 | Merge into CT-A02-M03-L01-Q01 | Password reuse is already covered by Module 03's canonical password-reuse item. |
+| CT-A06-M18-L05-Q04 | Merge into CT-A08-M30-L01-Q04 | Combined device/account compromise response belongs with Module 30's consolidated account-persistence review. |
+| CT-A06-M18-L06-Q01 | Merge into CT-A08-M32-L04-Q03 | The general principle that a backup must be restore-tested is already represented by Module 32's canonical backup-test question. |
+| CT-A06-M18-L06-Q02 | Merge into CT-A06-M21-L05-Q01 | IMEI as a device identifier is covered by Module 21's canonical IMEI definition. |
 | CT-A06-M18-L06-Q03 | Keep | Preparing remote-lock capability before loss is a distinct preventive competency not directly duplicated by Module 21's incident-time remote-lock/erase decisions. Retain as a preparedness item or revise to include pre-incident setup and a safe test. |
 | CT-A06-M18-L06-Q04 | Revise | Retain as a periodic personal-device maintenance routine, but distinguish it from Module 39 backup governance and Module 21 lost-device response. |
 
