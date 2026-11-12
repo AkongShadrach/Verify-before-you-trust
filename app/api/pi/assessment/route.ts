@@ -105,9 +105,9 @@ export async function POST(request: NextRequest) {
 
     const { data: candidates, error: candidatesError } = await query;
     if (candidatesError) throw candidatesError;
-    if (!candidates?.length) return fail("There are no approved questions available for this assessment yet.", 409);
+    if (!candidates?.length) return fail("There are no published questions available for this assessment yet.", 409);
     if ((questionCount as number) > candidates.length) {
-      return fail(`Only ${candidates.length} approved questions are available for this selection.`, 409);
+      return fail(`Only ${candidates.length} published questions are available for this selection.`, 409);
     }
 
     const shuffled = [...candidates];
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
       const optionShuffle = [...(question.options as Array<{ id: string; text: string }>)];
       for (let optionIndex = optionShuffle.length - 1; optionIndex > 0; optionIndex -= 1) {
         const swapIndex = Math.floor(Math.random() * (optionIndex + 1));
-        [optionShuffle[optionIndex], optionShuffle[swapIndex]] = [optionShuffle[swapIndex], optionShuffle[optionIndex]];
+        [optionShuffle[optionIndex], optionShuffle[optionIndex]] = [optionShuffle[swapIndex], optionShuffle[optionIndex]];
       }
       return {
         attempt_id: attempt.id,
