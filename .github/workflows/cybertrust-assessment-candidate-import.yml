@@ -8,11 +8,6 @@ on:
         required: true
         type: boolean
         default: false
-      publish_questions:
-        description: "Make imported questions available to learners immediately (requires execute_import)"
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -43,17 +38,12 @@ jobs:
       - name: Validate import payload (dry run)
         run: node scripts/import-cybertrust-assessment-candidates.mjs
 
-      - name: Import validated questions
+      - name: Import inactive draft candidates
         if: inputs.execute_import
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: |
-          if [ "${{ inputs.publish_questions }}" = "true" ]; then
-            node scripts/import-cybertrust-assessment-candidates.mjs --execute --publish
-          else
-            node scripts/import-cybertrust-assessment-candidates.mjs --execute
-          fi
+        run: node scripts/import-cybertrust-assessment-candidates.mjs --execute
 
       - name: Upload audit reports
         if: always() && hashFiles('artifacts/academy-question-audit/*.json') != ''
