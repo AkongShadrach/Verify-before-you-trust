@@ -31,7 +31,7 @@ All recommendations apply to independent formal-assessment copies only. Academy 
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M37-L01-Q01 | Merge into Module 07 invoice-reconciliation canonical | Checking the order, delivery, amount and beneficiary is already covered by the stronger supplier-payment verification workflow. Keep the Module 07 version that distinguishes commercial evidence from beneficiary verification. |
+| CT-A09-M37-L01-Q01 | Merge into CT-A03-M07-L06-Q01 | Checking purchase, delivery, amount and beneficiary is already represented by Module 07's strongest safe-payment check set. |
 | CT-A09-M37-L01-Q02 | Merge into CT-A03-M07-L03-Q01 | Independent verification of changed supplier bank details is the established Module 07 canonical competency. |
 | CT-A09-M37-L01-Q03 | Keep | Three-way matching of purchase authorisation, invoice and independently confirmed receipt is a distinct control. Retain the explicit warning that this does not prove ownership of the beneficiary account. |
 | CT-A09-M37-L01-Q04 | Merge into Module 07 urgency/approval-bypass canonical | Pausing when pressured to bypass payment checks is already covered by Module 07's executive impersonation and approval-control items. |
@@ -76,16 +76,16 @@ D. A verbal assurance from the employee who prepared the payment
 | CT-A09-M37-L03-Q01 | Merge into CT-A03-M07-L03-Q01 | A replacement invoice with new bank details is the same changed-beneficiary verification competency already represented in Module 07. |
 | CT-A09-M37-L03-Q02 | Keep | A genuine supplier mailbox may be compromised. This is a distinct business-email-compromise signal; a familiar sender address does not authenticate a new instruction. |
 | CT-A09-M37-L03-Q03 | Merge into CT-A09-M37-L01-Q03 | Both questions test matching an approved purchase with independently confirmed delivery or service records. Retain the clearer three-way-match item in Lesson 1. |
-| CT-A09-M37-L03-Q04 | Merge into Module 31 official financial-incident reporting canonical | Prompt bank contact through an official route and evidence preservation after a fraudulent transfer are already covered in Module 31. |
+| CT-A09-M37-L03-Q04 | Merge into CT-A08-M31-L01-Q02 | Prompt bank contact after a suspected fraudulent transfer maps to Module 31's canonical immediate-reporting item. |
 
 ### Lesson 4 — Executive Impersonation and Payment Fraud
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M37-L04-Q01 | Merge into Module 15 executive-impersonation canonical | Secrecy and pressure to bypass normal approval are already covered in the social-engineering module. |
-| CT-A09-M37-L04-Q02 | Merge into Module 15 independent-verification canonical | Verifying an unusual executive request through a previously known contact route is already covered there. |
+| CT-A09-M37-L04-Q01 | Merge into CT-A05-M15-L04-Q03 | Executive impersonation and pressure to bypass payment controls map to Module 15's executive-payment canonical. |
+| CT-A09-M37-L04-Q02 | Merge into CT-A05-M15-L04-Q03 | Unusual director transfer requests require independent verification and ordinary approval controls. |
 | CT-A09-M37-L04-Q03 | Revise | Synthetic voice is a useful emerging threat, but the item should test verification of a specific payment instruction rather than merely identify deepfake audio as possible. |
-| CT-A09-M37-L04-Q04 | Merge into Module 15 executive-control canonical | Seniority does not exempt a requester from verification and approval controls; this repeats Module 15's executive-impersonation principle. |
+| CT-A09-M37-L04-Q04 | Merge into CT-A05-M15-L04-Q03 | Seniority does not exempt a payment request from verification and approval controls. |
 
 **Proposed rewrite — CT-A09-M37-L04-Q03**
 
@@ -104,7 +104,7 @@ D. Ask the sender to repeat the voice note more slowly
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A09-M37-L05-Q01 | Merge into CT-A03-M07-L03-Q01 | A genuine invoice paired with a fraudulent replacement beneficiary is the same supplier bank-change scenario. |
-| CT-A09-M37-L05-Q02 | Merge into CT-A03-M07-L03-Q01 | Using a previously verified supplier contact to validate changed details is already represented by the Module 07 canonical item. |
+| CT-A09-M37-L05-Q02 | Merge into CT-A05-M15-L05-Q01 | A new phone number supplied with a supplier bank-change request must not be used as the independent verification route. |
 | CT-A09-M37-L05-Q03 | Revise | The current explanation correctly limits beneficiary-name matching, but the scenario is too abstract. Test what an approver should conclude when the displayed name matches but the independently verified supplier account does not match the proposed destination. |
 | CT-A09-M37-L05-Q04 | Merge into CT-A09-M37-L02-Q01 | Separating change entry, independent verification and approval is the same separation-of-duties competency. Retain the general canonical in Lesson 2. |
 
@@ -125,7 +125,7 @@ D. Pay a small amount and ask the supplier to confirm receipt
 | Source ID | Decision | Finding |
 |---|---|---|
 | CT-A09-M37-L06-Q01 | Revise | The current end-to-end sequence is useful but too broad and overlaps multiple earlier questions. Refocus on post-payment reconciliation: compare bank execution records with the approved payment instruction and investigate discrepancies independently. |
-| CT-A09-M37-L06-Q02 | Merge into CT-A09-M37-L02-Q01 | Emergency exceptions must still preserve separation of duties and authorisation. The core control is already represented by the approval canonical; avoid another generic urgency question. |
+| CT-A09-M37-L06-Q02 | Merge into CT-A05-M15-L04-Q03 | A director's urgent request outside the approved workflow remains subject to independent verification and normal approval controls. |
 | CT-A09-M37-L06-Q03 | Keep | Independent reconciliation after payment is distinct from pre-payment approval. Retain the principle that a person other than the preparer should review records where practicable. |
 | CT-A09-M37-L06-Q04 | Merge into CT-A03-M07-L03-Q01 | This repeats independent supplier contact, beneficiary validation and separate approval for a bank-detail change. |
 
