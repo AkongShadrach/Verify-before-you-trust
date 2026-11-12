@@ -51,7 +51,7 @@ export async function GET(request: NextRequest, context: Context) {
     if (!attempt) return fail("Assessment attempt was not found.", 404);
 
     const { data: rows, error: rowsError } = await client.from("cybertrust_assessment_attempt_questions")
-      .select("question_id,question_order,selected_option_id,is_correct,answered_at,question:cybertrust_assessment_questions(question_id,module_number,primary_domain,prompt,options,explanation)")
+      .select("question_id,question_order,selected_option_id,is_correct,answered_at,question_snapshot")
       .eq("attempt_id", attemptId).order("question_order", { ascending: true });
     if (rowsError) throw rowsError;
     return NextResponse.json({
@@ -61,11 +61,11 @@ export async function GET(request: NextRequest, context: Context) {
         order: row.question_order,
         selectedOptionId: attempt.status === "submitted" ? row.selected_option_id : null,
         isCorrect: attempt.status === "submitted" ? row.is_correct : null,
-        moduleNumber: row.question?.module_number,
-        domain: row.question?.primary_domain,
-        prompt: row.question?.prompt,
-        options: row.question?.options,
-        ...(attempt.status === "submitted" ? { explanation: row.question?.explanation } : {}),
+        moduleNumber: row.question_snapshot?.moduleNumber,
+        domain: row.question_snapshot?.domain,
+        prompt: row.question_snapshot?.prompt,
+        options: row.question_snapshot?.options,
+        ...(attempt.status === "submitted" ? { explanation: row.question_snapshot?.explanation } : {}),
       })),
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
@@ -98,7 +98,7 @@ export async function POST(request: NextRequest, context: Context) {
     if (!attempt) return fail("Assessment attempt was not found.", 404);
     if (attempt.status !== "in_progress") return fail("This assessment has already been submitted.", 409);
     const { data: rows, error: rowsError } = await client.from("cybertrust_assessment_attempt_questions")
-      .select("question_id,question_order,question:cybertrust_assessment_questions(correct_option_id,options,explanation)")
+      .select("question_id,question_order,question_snapshot,correct_option_id_snapshot")
       .eq("attempt_id", attemptId).order("question_order", { ascending: true });
     if (rowsError) throw rowsError;
     if (!rows?.length || rows.length !== attempt.question_count) throw new Error("Assessment question set is incomplete.");
@@ -112,9 +112,9 @@ export async function POST(request: NextRequest, context: Context) {
     let correctCount = 0;
     for (const row of rows as any[]) {
       const selected = submitted[row.question_id];
-      const options = row.question?.options;
+      const options = row.question_snapshot?.options;
       const validOptionIds = Array.isArray(options) ? options.map((option: any) => option?.id) : [];
-      const correctOptionId = row.question?.correct_option_id;
+      const correctOptionId = row.correct_option_id_snapshot;
       if (typeof selected !== "string" || !validOptionIds.includes(selected) || typeof correctOptionId !== "string" || !validOptionIds.includes(correctOptionId)) {
         return fail("One or more answers are invalid. Please review your selections.", 400);
       }
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest, context: Context) {
     if (!completed) return fail("This assessment was submitted elsewhere. Refresh to view your result.", 409);
 
     const { data: reviewRows, error: reviewError } = await client.from("cybertrust_assessment_attempt_questions")
-      .select("question_id,question_order,selected_option_id,is_correct,question:cybertrust_assessment_questions(prompt,options,correct_option_id,explanation,primary_domain,module_number)")
+      .select("question_id,question_order,selected_option_id,is_correct,question_snapshot,correct_option_id_snapshot")
       .eq("attempt_id", attemptId).order("question_order", { ascending: true });
     if (reviewError) throw reviewError;
     return NextResponse.json({
@@ -150,14 +150,14 @@ export async function POST(request: NextRequest, context: Context) {
       questions: (reviewRows ?? []).map((row: any) => ({
         questionId: row.question_id,
         order: row.question_order,
-        prompt: row.question?.prompt,
-        options: row.question?.options,
+        prompt: row.question_snapshot?.prompt,
+        options: row.question_snapshot?.options,
         selectedOptionId: row.selected_option_id,
-        correctOptionId: row.question?.correct_option_id,
+        correctOptionId: row.correct_option_id_snapshot,
         isCorrect: row.is_correct,
-        explanation: row.question?.explanation,
-        domain: row.question?.primary_domain,
-        moduleNumber: row.question?.module_number,
+        explanation: row.question_snapshot?.explanation,
+        domain: row.question_snapshot?.domain,
+        moduleNumber: row.question_snapshot?.moduleNumber,
       })),
       xpAwarded: 0,
     }, { headers: { "Cache-Control": "no-store" } });
