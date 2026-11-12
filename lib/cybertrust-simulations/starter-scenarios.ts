@@ -31,6 +31,28 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "simulated": true
       }
     ]
+    "analysisQuestions": [
+  {
+    "id": "wa-q1",
+    "question": "Which clue most clearly shows an attempt to take over the account?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A familiar greeting"
+      },
+      {
+        "id": "b",
+        "text": "The urgent threat and request for a six-digit verification code"
+      },
+      {
+        "id": "c",
+        "text": "The message is short"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Legitimate support should not ask you to disclose a login code. The unsolicited support claim, countdown and code request are strong account-takeover indicators."
+  }
+]
   }
 ],
     stages: [
@@ -80,6 +102,28 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "simulated": true
       }
     ]
+    "analysisQuestions": [
+  {
+    "id": "grant-q1",
+    "question": "Which detail is the strongest warning sign in this grant post?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It describes a community grant"
+      },
+      {
+        "id": "b",
+        "text": "It asks for a fee to a personal account and sensitive identity details"
+      },
+      {
+        "id": "c",
+        "text": "It mentions a deadline"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "A personal-account processing fee combined with a demand for sensitive information and guaranteed funding is a strong fraud warning. Verify any programme through independently found official channels."
+  }
+]
   }
 ],
     stages: [
@@ -978,6 +1022,28 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "simulated": true
       }
     ]
+    "analysisQuestions": [
+  {
+    "id": "supplier-q1",
+    "question": "What should be verified before paying this invoice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The new bank details through a previously known supplier phone number"
+      },
+      {
+        "id": "b",
+        "text": "The logo in the email"
+      },
+      {
+        "id": "c",
+        "text": "The sender's urgent deadline"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A changed payment destination must be confirmed through a trusted contact method already on file, not through details supplied in the suspicious email."
+  }
+]
   }
 ],
   "stages": [
@@ -1801,6 +1867,28 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "simulated": true
       }
     ]
+    "analysisQuestions": [
+  {
+    "id": "shop-q1",
+    "question": "Which combination should make you stop before paying?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Product photo and product description"
+      },
+      {
+        "id": "b",
+        "text": "Unusually low price, full advance transfer and refusal of safer options"
+      },
+      {
+        "id": "c",
+        "text": "A social media account name"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The combination of an implausible price, pressure to transfer to a personal account and refusal of inspection or safer payment methods is highly suspicious."
+  }
+]
   }
 ],
   "stages": [
@@ -2091,6 +2179,28 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "simulated": true
       }
     ]
+    "analysisQuestions": [
+  {
+    "id": "evidence-q1",
+    "question": "Which records are most useful to preserve for a report?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Original chat, timestamps and transaction reference"
+      },
+      {
+        "id": "b",
+        "text": "Only a cropped screenshot with no date"
+      },
+      {
+        "id": "c",
+        "text": "A public post accusing the seller"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Preserve original messages where possible, timestamps, transaction references and relevant account details securely. Avoid altering evidence or exposing private information publicly."
+  }
+]
   }
 ],
   "stages": [
