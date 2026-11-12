@@ -32,6 +32,31 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         <ShieldCheck size={17}/>
         <span>Preview only. Choices do not save responses, award XP or publish this scenario.</span>
       </div>
+
+      {draft.evidencePrompts.length > 0 && (
+        <section className="ct-sim-evidence" aria-label="Simulated evidence exercise">
+          <div className="ct-sim-evidence-heading">
+            <span>SAFE PRACTICE MATERIAL</span>
+            <strong>Simulated evidence</strong>
+            <p>These examples are fictional training material. They are not real messages, accounts, receipts or transaction records.</p>
+          </div>
+          {draft.evidencePrompts.map((prompt) => (
+            <article className="ct-sim-evidence-card" key={prompt.id}>
+              <h3>{prompt.promptTitle}</h3>
+              <p>{prompt.instructions}</p>
+              <div className="ct-sim-evidence-items">
+                {prompt.simulatedEvidence.map((item, index) => (
+                  <div className="ct-sim-evidence-item" key={prompt.id + "-" + index}>
+                    <span>SIMULATED · {item.label}</span>
+                    {item.filename && <small>{item.filename}</small>}
+                    {item.content && <pre>{item.content}</pre>}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
       {current ? (
         <div className="ct-sim-preview-stage">
           <div className="ct-sim-preview-stage-meta">
