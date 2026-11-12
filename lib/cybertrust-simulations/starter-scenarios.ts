@@ -5265,4 +5265,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-password-reuse-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "same-password-used-on-several-websites",
+    title: "Your Password Is Being Used on Several Websites",
+    summary: "You hear that a website you use has exposed customer passwords. You realise you used that same password on your email and other accounts.",
+    scenarioBrief: "You run a small online clothing business and use several websites to manage orders, social media and email. One evening, you see a notice that a shopping website you once used has suffered a data leak. You remember using the same password there as on your email and social media accounts. You have not noticed anything unusual yet, but you are worried someone may try that password elsewhere.",
+    learnerContext: "Everyday password safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Understand why reusing one password across different websites can put several accounts at risk.",
+      "Prioritise changing exposed passwords, especially on email and important accounts.",
+      "Use unique passwords and stronger sign-in protection to reduce the impact of future data leaks."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-password-reuse-001",
+        promptTitle: "Review the fictional data-leak notice",
+        instructions: "This is a fictional training notice. It does not identify a real company or contain real account information.",
+        simulatedEvidence: [
+          {
+            label: "Fictional website security notice",
+            filename: "SIMULATED_data_notice.txt",
+            content: "[SIMULATED NOTICE — FICTIONAL WEBSITE]\nA website you previously used has reported that some customer login details may have been exposed. Users are advised to change passwords used on this website.\n\nTraining clue: if you reused the same password on other services, those accounts may also be at risk.",
+            simulated: true
+          },
+          {
+            label: "Fictional password-use reminder",
+            filename: "SIMULATED_password_reminder.txt",
+            content: "[SIMULATED PERSONAL NOTE — NO REAL PASSWORDS]\nEmail account: same password as shopping website\nSocial media account: same password as shopping website\nBusiness account: same password as shopping website\n\nTraining clue: one exposed password may put every account using it at risk. No actual password is shown or requested.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "password-reuse-q1",
+            question: "Why is using the same password on several websites risky?",
+            options: [
+              { id: "a", text: "A password exposed on one website may be tried on your other accounts" },
+              { id: "b", text: "It makes your phone battery finish faster" },
+              { id: "c", text: "It prevents websites from sending notifications" }
+            ],
+            correctOptionId: "a",
+            explanation: "Criminals may try leaked passwords on other services. Unique passwords help stop one website's data leak from opening the door to your other accounts."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "password-reuse-1",
+        stageKey: "shared-password-discovered",
+        type: "decision",
+        title: "One password was used everywhere",
+        prompt: "You learn that a website may have exposed customer passwords. You used the same password for your email and social media. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "password-reuse-1a",
+            optionKey: "secure-email-first",
+            optionText: "From the genuine email service, change the reused password to a new, unique one. Then secure other important accounts that used it.",
+            feedback: "Correct. Email is especially important because it is often used to reset passwords on other accounts.",
+            consequence: "You protect a key recovery account and begin closing other doors opened by the reused password.",
+            nextStageId: "password-reuse-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-1b",
+            optionKey: "keep-same-password",
+            optionText: "Keep using the password because you have not noticed anyone entering your accounts.",
+            feedback: "A lack of visible activity does not mean the password is safe. Someone may try the exposed password later.",
+            consequence: "Your email and other accounts remain vulnerable to attempts using the leaked password.",
+            nextStageId: "password-reuse-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-2a",
+        stageKey: "email-password-changed",
+        type: "decision",
+        title: "Your email now has a new password",
+        prompt: "You have changed your email password. What should you do about the other accounts where you used the old password?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "password-reuse-2a1",
+            optionKey: "change-each-reused-password",
+            optionText: "Change each affected account to a different, unique password using that service's genuine app or website.",
+            feedback: "Correct. Do not simply change all accounts to the same new password. Each account needs its own password.",
+            consequence: "A password exposed on one service will be less useful against your other accounts.",
+            nextStageId: "password-reuse-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-2a2",
+            optionKey: "change-only-email",
+            optionText: "Change only your email password because the other accounts are less important.",
+            feedback: "Any account using the exposed password may be targeted. Prioritise important accounts, but change the password everywhere it was reused.",
+            consequence: "Other accounts may still be accessed with the old password.",
+            nextStageId: "password-reuse-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-2b",
+        stageKey: "password-left-unchanged",
+        type: "decision",
+        title: "You have not changed the password",
+        prompt: "A friend tells you that criminals sometimes try leaked passwords on email and social media. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "password-reuse-2b1",
+            optionKey: "change-reused-passwords",
+            optionText: "Use the genuine services to change the password on every account where you reused it, starting with email and financial or business accounts.",
+            feedback: "Correct. Act before you see signs of misuse. Prioritise accounts that could expose other accounts or cause financial harm.",
+            consequence: "You reduce the chance that the leaked password can be used to enter your accounts.",
+            nextStageId: "password-reuse-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-2b2",
+            optionKey: "send-password-to-friend",
+            optionText: "Send your password to your friend so they can check whether it has been leaked.",
+            feedback: "Never send your password to another person. You can check account security through the genuine service without disclosing the password.",
+            consequence: "You create another opportunity for your password to be exposed.",
+            nextStageId: "password-reuse-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-3a",
+        stageKey: "unique-passwords-created",
+        type: "decision",
+        title: "Your accounts now have different passwords",
+        prompt: "You have changed the reused passwords. What extra step will help protect the accounts going forward?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "password-reuse-3a1",
+            optionKey: "enable-mfa-and-password-manager",
+            optionText: "Turn on two-step verification where available and use a reputable password manager to create and store unique passwords.",
+            feedback: "Correct. A password manager can help you avoid reusing passwords, while two-step verification adds another layer of protection.",
+            consequence: "Your accounts become easier to protect without having to remember one shared password.",
+            nextStageId: "password-reuse-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-3a2",
+            optionKey: "write-passwords-publicly",
+            optionText: "Write all the new passwords in a note on a shared phone or public computer.",
+            feedback: "Do not store passwords where other people can easily see or access them. Use a secure password manager or another safe private method.",
+            consequence: "Someone with access to the shared note could obtain several account passwords.",
+            nextStageId: "password-reuse-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-3b",
+        stageKey: "some-passwords-unchanged",
+        type: "decision",
+        title: "Some accounts still use the old password",
+        prompt: "You have changed only your email password. You receive an unexpected sign-in alert for your social media account. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "password-reuse-3b1",
+            optionKey: "secure-social-account",
+            optionText: "Open the genuine social media service, change its password to a unique one, sign out unfamiliar sessions and review recovery details.",
+            feedback: "Correct. Treat an unexpected sign-in alert seriously and secure the account through its genuine service.",
+            consequence: "You reduce the chance of further access and check whether anyone changed account settings.",
+            nextStageId: "password-reuse-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-3b2",
+            optionKey: "ignore-social-alert",
+            optionText: "Ignore the alert because you already changed your email password.",
+            feedback: "Changing your email password does not change the password on your social media account.",
+            consequence: "The social media account may remain accessible with the old password.",
+            nextStageId: "password-reuse-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-3c",
+        stageKey: "passwords-being-updated",
+        type: "decision",
+        title: "You are updating the affected accounts",
+        prompt: "A message arrives offering to check all your passwords for free if you send them to the person. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "password-reuse-3c1",
+            optionKey: "refuse-password-checker",
+            optionText: "Do not send any passwords. Continue changing them through each genuine service and use a trusted password manager if helpful.",
+            feedback: "Correct. A legitimate security check should not require you to send your passwords to a stranger.",
+            consequence: "You avoid exposing the new passwords while completing the account checks.",
+            nextStageId: "password-reuse-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-3c2",
+            optionKey: "send-all-passwords",
+            optionText: "Send the passwords because the person says they will check them and delete the message afterwards.",
+            feedback: "A promise to delete a message does not make sharing passwords safe. Keep credentials private.",
+            consequence: "The stranger could access several accounts using the passwords you disclose.",
+            nextStageId: "password-reuse-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-3d",
+        stageKey: "password-shared-for-checking",
+        type: "decision",
+        title: "You have sent your password to someone",
+        prompt: "You realise that sending the password was unsafe. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "password-reuse-3d1",
+            optionKey: "replace-disclosed-passwords",
+            optionText: "Change every password you disclosed, using unique passwords on the genuine services, and review recent account activity.",
+            feedback: "Correct. Treat every disclosed password as exposed and replace it promptly.",
+            consequence: "You limit how long the disclosed passwords can be used.",
+            nextStageId: "password-reuse-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "password-reuse-3d2",
+            optionKey: "trust-the-helper",
+            optionText: "Wait for the person to finish checking before changing anything.",
+            feedback: "Do not wait for someone who has received your passwords. Secure the accounts yourself through their genuine services.",
+            consequence: "The person has more time to use the passwords or access your accounts.",
+            nextStageId: "password-reuse-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "password-reuse-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "One leak no longer puts every account at risk",
+        prompt: "You changed every reused password to a different, unique one, protected important accounts with two-step verification and adopted a safer way to manage passwords. Keep recovery details current and review account alerts. Never send passwords to anyone offering to check them.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "password-reuse-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have reduced some of the risk",
+        prompt: "You have started protecting your accounts, but make sure every account that used the old password now has its own unique password. Check sign-in activity, recovery details and unfamiliar sessions, then enable two-step verification where available.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "password-reuse-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Some accounts may still be exposed",
+        prompt: "Treat any password you shared or reused as exposed. From a trusted device, change it on every affected account through the genuine service, starting with email and important financial or business accounts. Sign out unfamiliar sessions, review recovery details and turn on stronger sign-in protection. Never send passwords to a stranger.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
