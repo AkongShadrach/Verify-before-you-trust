@@ -88,7 +88,6 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M35-L01-Q02 | CT-A02-M04-L01-Q01 | Authentication versus authorisation |
 | CT-A09-M35-L04-Q01 | CT-A09-M36-L04-Q03 | Employee device handover record |
 | CT-A09-M35-L05-Q03 | CT-A09-M35-L06-Q02 | Sensitive access approval; L06-Q02 is the fuller manager-plus-resource-owner item |
-| CT-A09-M35-L06-Q04 | CT-A09-M36-L05-Q04 | Employee offboarding completion check |
 | CT-A09-M36-L02-Q01 | CT-A09-M36-L01-Q02 | Named employee identity/accountability |
 | CT-A09-M36-L03-Q01 | CT-A02-M04-L01-Q02 | Authentication factor categories |
 | CT-A09-M36-L03-Q02 | CT-A02-M04-L01-Q03 | Unexpected authentication prompt |
