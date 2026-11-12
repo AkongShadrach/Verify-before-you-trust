@@ -11,7 +11,7 @@
 
 ## 1. Source reconciliation
 
-The earlier source-gap finding (0/24) was incorrect. The corrected source manifest maps all 24 Module 19 questions in Lessons 1–6 to the registered `ACADEMY_LESSON_CONTENT` export in `devices.ts`. The same file contains Module 18 and Module 21 records. Audit run [43183264812](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43183264812), commit `3d080789f62d48c306d4d05ca07a87896f87cdf2`, verifies all 960 question slots, all 240 lessons, and zero provenance or lesson-ID mismatches.
+The earlier source-gap finding (0/24) was incorrect. The corrected source manifest maps all 24 Module 19 questions in Lessons 1–6 to the registered `ACADEMY_LESSON_CONTENT` export in `devices.ts`. The same file contains Module 18 and Module 21 records. Audit run [43184063616](https://github.com/AkongShadrach/Verify-before-you-trust/actions/runs/43184063616), commit `35c8df02d1d5500931560e08391046cb918f919e`, verifies all 960 question slots, all 240 lessons, and zero provenance or lesson-ID mismatches.
 
 This supersedes the previous source-gap conclusion. It does not modify Academy lesson content or imply that these draft Academy questions are approved for formal assessment publication.
 
