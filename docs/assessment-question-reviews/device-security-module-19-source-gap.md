@@ -32,7 +32,7 @@ This supersedes the previous source-gap conclusion. It does not modify Academy l
 |---|---|---|
 | CT-A06-M19-L01-Q01 | Keep | Trusted distribution route plus independent publisher confirmation is a sound starting competency. |
 | CT-A06-M19-L01-Q02 | Keep | Correctly states that app-store presence is not a safety guarantee; retain the nuanced qualification. |
-| CT-A06-M19-L01-Q03 | Merge | Wallet download link and bonus in a messaging group overlaps Module 27 wallet troubleshooting and Module 28 crypto scams; preserve recovery-phrase safety in Module 24. |
+| CT-A06-M19-L01-Q03 | Merge into CT-A07-M28-L02-Q04 | A wallet download/bonus announcement from a messaging group maps to the crypto-specific wallet-announcement verification item. |
 | CT-A06-M19-L01-Q04 | Keep — canonical | Retain as the canonical scenario for an urgent request to disable built-in protections and install an unknown package. Merge the repeated L05-Q02 and route the Module 18 APK-patch variant here. |
 | CT-A06-M19-L02-Q01 | Keep | Accurate definition of APK; explicitly state that APK format itself is neither proof of malware nor proof of safety. |
 | CT-A06-M19-L02-Q02 | Keep | School attendance-app deployment from an unverified WhatsApp contact is a useful organisation-specific authorisation and distribution scenario. |
@@ -40,20 +40,20 @@ This supersedes the previous source-gap conclusion. It does not modify Academy l
 | CT-A06-M19-L02-Q04 | Merge into CT-A06-M19-L05-Q01 | General sideloading-source risk duplicates the more direct sideloading definition in L05-Q01. |
 | CT-A06-M19-L03-Q01 | Keep — canonical | Retain the general least-privilege principle as the module's foundational app-permission item; more specific permission scenarios should not duplicate this definition. |
 | CT-A06-M19-L03-Q02 | Merge into CT-A04-M13-L03-Q01 | This is substantively the same calculator-versus-unrelated-contacts/microphone permission scenario already canonical in Module 13. Preserve both source IDs as provenance. |
-| CT-A06-M19-L03-Q03 | Merge | One-time/while-in-use permissions overlap Module 13 privacy and permission controls; preserve the temporary-access distinction there. |
+| CT-A06-M19-L03-Q03 | Merge into CT-A04-M13-L03-Q04 | Temporary/while-in-use permission choices belong with Module 13's permission-review competency. |
 | CT-A06-M19-L03-Q04 | Revise | Retain the high-risk accessibility-permission competency but make the app's stated function and required accessibility feature explicit; avoid assuming every accessibility request is malicious. Keep distinct from the generic excessive-permission scenario. |
-| CT-A06-M19-L04-Q01 | Merge | Following the bank's independently reached website to its app listing is a website/domain verification competency covered in Module 23; retain the best bank-app example there. |
+| CT-A06-M19-L04-Q01 | Merge into CT-A06-M23-L01-Q01 | Following the independently reached bank website to its app listing maps to Module 23's canonical safe bank-navigation item. |
 | CT-A06-M19-L04-Q02 | Revise | Fake app copying a trusted interface is valid but broad. Rewrite to test publisher/package identity and distinguish visual branding from independent publisher verification. |
-| CT-A06-M19-L04-Q03 | Merge | Wallet support requesting recovery phrase duplicates Module 24 recovery-secret protection; retain the strongest crypto-specific canonical there. |
+| CT-A06-M19-L04-Q03 | Merge into CT-A07-M24-L02-Q02 | Wallet support requesting a recovery phrase maps to Module 24's canonical support-disclosure prohibition. |
 | CT-A06-M19-L04-Q04 | Keep | Publisher identity, independent confirmation and permission fit form a useful multi-signal assessment; retain as a synthesis item. |
 | CT-A06-M19-L05-Q01 | Merge | Definition of sideloading duplicates L02-Q04; retain one concise canonical definition. |
 | CT-A06-M19-L05-Q02 | Merge into CT-A06-M19-L01-Q04 | Modified APK plus request to disable protections duplicates the L01-Q04 canonical scenario. |
 | CT-A06-M19-L05-Q03 | Keep | Checksum comparison using an independently verified publisher value is a distinct integrity competency. Explanation must say a matching checksum supports file-integrity comparison; it does not prove the app is benign or vulnerability-free. |
 | CT-A06-M19-L05-Q04 | Keep | Internal organisation APK requires exact package/version confirmation through an authorised administrator and controlled distribution; useful enterprise-specific competency. |
 | CT-A06-M19-L06-Q01 | Keep | Special accessibility/device-administrator privileges complicating removal is a distinct safe-removal scenario; direct user to documented OS guidance or trusted support. |
-| CT-A06-M19-L06-Q02 | Merge | Password entered into suspicious app and post-exposure session review belongs with Module 30 compromised-account response. |
-| CT-A06-M19-L06-Q03 | Merge | Factory reset may destroy evidence and does not revoke remote sessions; preserve the incident-evidence distinction in Module 32/21. |
-| CT-A06-M19-L06-Q04 | Merge | Exposed wallet recovery phrase means wallet compromise; canonical secret-protection and migration response belongs with Module 24. |
+| CT-A06-M19-L06-Q02 | Merge into CT-A08-M30-L01-Q04 | Password exposure and subsequent session review belong with Module 30's account-compromise persistence canonical. |
+| CT-A06-M19-L06-Q03 | Merge into CT-A06-M21-L01-Q03 | A reset/erase may remove evidence and does not secure remote accounts; map to Module 21's canonical remote-erase limitation. |
+| CT-A06-M19-L06-Q04 | Merge into CT-A07-M24-L03-Q04 | Exposed wallet recovery phrase maps to Module 24's canonical compromised-phrase response. |
 
 ## 4. Cross-module boundaries
 
