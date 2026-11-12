@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
     let query = client.from("cybertrust_assessment_questions")
-      .select("question_id,source_question_id,module_id,module_number,lesson_id,primary_domain,prompt,options,sort_order")
+      .select("question_id,source_question_id,module_id,module_number,lesson_id,primary_domain,prompt,options,explanation,correct_option_id,sort_order")
       .eq("active", true).eq("publication_status", "published").eq("editorial_review_status", "approved");
     if (mode === "module") query = query.eq("module_number", moduleNumber as number);
     if (mode === "domain") query = query.eq("primary_domain", (primaryDomain as string).trim());
@@ -126,9 +126,27 @@ export async function POST(request: NextRequest) {
     }).select("id,assessment_mode,module_number,primary_domain,question_count,started_at").single();
     if (attemptError || !attempt) throw attemptError ?? new Error("Assessment attempt could not be created.");
 
-    const { error: linkError } = await client.from("cybertrust_assessment_attempt_questions").insert(
-      selected.map((question, index) => ({ attempt_id: attempt.id, question_id: question.question_id, question_order: index + 1 }))
-    );
+    const attemptQuestionRows = selected.map((question, index) => {
+      const optionShuffle = [...(question.options as Array<{ id: string; text: string }>)];
+      for (let optionIndex = optionShuffle.length - 1; optionIndex > 0; optionIndex -= 1) {
+        const swapIndex = Math.floor(Math.random() * (optionIndex + 1));
+        [optionShuffle[optionIndex], optionShuffle[swapIndex]] = [optionShuffle[swapIndex], optionShuffle[optionIndex]];
+      }
+      return {
+        attempt_id: attempt.id,
+        question_id: question.question_id,
+        question_order: index + 1,
+        question_snapshot: {
+          prompt: question.prompt,
+          options: optionShuffle,
+          explanation: question.explanation,
+          moduleNumber: question.module_number,
+          domain: question.primary_domain,
+        },
+        correct_option_id_snapshot: question.correct_option_id,
+      };
+    });
+    const { error: linkError } = await client.from("cybertrust_assessment_attempt_questions").insert(attemptQuestionRows);
     if (linkError) {
       await client.from("cybertrust_assessment_attempts").delete().eq("id", attempt.id).eq("pi_uid", session.uid);
       throw linkError;
@@ -141,7 +159,7 @@ export async function POST(request: NextRequest) {
         moduleNumber: question.module_number,
         domain: question.primary_domain,
         prompt: question.prompt,
-        options: question.options,
+        options: attemptQuestionRows[index].question_snapshot.options,
         order: index + 1,
       })),
     }, { status: 201, headers: { "Cache-Control": "no-store" } });
