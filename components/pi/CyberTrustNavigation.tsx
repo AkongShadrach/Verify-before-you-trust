@@ -7,13 +7,12 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
-  PanelLeftOpen, Menu, X, LifeBuoy, Info,
+  PanelLeftOpen, Menu, X, LifeBuoy, Info, ChevronDown, BookOpen,
+  ClipboardCheck,
 } from "lucide-react";
 
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
-  { label: "Learning Academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
-  { label: "Assessment Centre", href: "/pi/dashboard/assessment", Icon: ChartNoAxesCombined },
   { label: "Security Centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
   { label: "Simulation Centre", href: "/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/adventure", Icon: Gamepad2 },
@@ -33,6 +32,15 @@ export default function CyberTrustNavigation() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const academyActive = pathname === "/pi/dashboard/academy" ||
+    pathname.startsWith("/pi/dashboard/academy/") ||
+    pathname === "/pi/dashboard/assessment" ||
+    pathname.startsWith("/pi/dashboard/assessment/");
+  const [academyExpanded, setAcademyExpanded] = useState(academyActive);
+
+  useEffect(() => {
+    if (academyActive) setAcademyExpanded(true);
+  }, [academyActive]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -63,11 +71,56 @@ export default function CyberTrustNavigation() {
         <button className="ct-mobile-nav-close" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={21}/></button>
       </div>
       <div className="ct-workspace-label">WORKSPACE</div>
-      <nav className="ct-side-nav" aria-label="CyberTrust main navigation">{links(sections)}</nav>
+      <nav className="ct-side-nav" aria-label="CyberTrust main navigation">
+        {links([sections[0]])}
+        <div className={academyActive ? "ct-academy-nav-group is-active" : "ct-academy-nav-group"}>
+          <button
+            type="button"
+            className={academyActive ? "ct-nav-link ct-academy-nav-trigger active" : "ct-nav-link ct-academy-nav-trigger"}
+            title={collapsed ? "Learning Academy" : undefined}
+            aria-expanded={academyExpanded}
+            aria-controls="ct-academy-submenu"
+            onClick={() => {
+              if (collapsed) setCollapsed(false);
+              setAcademyExpanded((expanded) => !expanded);
+            }}
+          >
+            <span className="ct-nav-icon"><GraduationCap size={20} strokeWidth={1.9}/></span>
+            <span className="ct-nav-label">Learning Academy</span>
+            <ChevronDown className={academyExpanded ? "ct-academy-chevron is-open" : "ct-academy-chevron"} size={17}/>
+          </button>
+          {academyExpanded && <div id="ct-academy-submenu" className="ct-academy-submenu">
+            <Link href="/pi/dashboard/academy" className={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
+              <BookOpen size={17}/><span>Lessons</span>
+            </Link>
+            <Link href="/pi/dashboard/assessment" className={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
+              <ClipboardCheck size={17}/><span>Assessment</span>
+            </Link>
+          </div>}
+        </div>
+        {links(sections.slice(1))}
+      </nav>
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
       <nav className="ct-side-nav" aria-label="Account navigation">{links(account)}</nav>
       <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
     </aside>
+    <style jsx>{`
+      .ct-academy-nav-group{width:100%}
+      .ct-academy-nav-trigger{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
+      .ct-academy-nav-trigger .ct-academy-chevron{margin-left:auto;flex:0 0 auto;transition:transform .2s ease;opacity:.75}
+      .ct-academy-nav-trigger .ct-academy-chevron.is-open{transform:rotate(180deg)}
+      .ct-academy-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px}
+      .ct-academy-subnav-link{display:flex;align-items:center;gap:11px;min-height:42px;padding:9px 12px;border-radius:10px;color:#a8c4ce;text-decoration:none;font-size:14px;font-weight:600;transition:background .18s ease,color .18s ease}
+      .ct-academy-subnav-link:hover{background:#153b47;color:#e8ffff}
+      .ct-academy-subnav-link.active{background:#174c54;color:#83e2d8;box-shadow:inset 2px 0 #63d6ca}
+      .ct-academy-subnav-link svg{flex:0 0 auto}
+      .ct-academy-nav-trigger:focus-visible,.ct-academy-subnav-link:focus-visible{outline:2px solid #78ddd4;outline-offset:3px}
+      .ct-sidebar.is-collapsed .ct-academy-nav-trigger .ct-academy-chevron{display:none}
+      .ct-sidebar.is-collapsed .ct-academy-submenu{padding-left:8px;padding-right:8px}
+      .ct-sidebar.is-collapsed .ct-academy-subnav-link{justify-content:center;padding:10px 4px;font-size:0}
+      .ct-sidebar.is-collapsed .ct-academy-subnav-link svg{width:19px;height:19px}
+      @media(max-width:900px){.ct-academy-submenu{padding-left:52px}}
+    `}</style>
   </>;
 }
