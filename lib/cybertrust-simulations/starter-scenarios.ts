@@ -5569,4 +5569,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-account-recovery-details-changed-001",
+    categoryId: "account-security-and-hijacking",
+    slug: "account-recovery-details-changed-without-permission",
+    title: "Someone Has Changed Your Account Recovery Details",
+    summary: "You receive an alert that the recovery email address or phone number on your account has been changed, but you did not make the change.",
+    scenarioBrief: "You use an email account to manage your small business orders and to reset passwords for other services. One afternoon, you receive a security notification saying the recovery phone number on your account has been changed. When you check the genuine account settings, you also notice an unfamiliar recovery email address. You can still sign in, but you worry that someone may be trying to make it harder for you to recover your account.",
+    learnerContext: "Everyday account safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise unauthorised changes to account recovery details as a serious warning sign.",
+      "Use the genuine service to restore recovery details and secure the account.",
+      "Review active sessions, protect linked accounts and respond if access has already been lost."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-recovery-details-001",
+        promptTitle: "Review the fictional recovery-change alert",
+        instructions: "This training evidence is entirely fictional. Check what changed and compare it with the account owner's known details. Do not contact the unfamiliar address or number.",
+        simulatedEvidence: [
+          {
+            label: "Fictional account security notification",
+            filename: "SIMULATED_recovery_change_alert.txt",
+            content: "[SIMULATED SECURITY ALERT — FICTIONAL]\nAccount: example email account\nChange detected: Recovery phone number updated\nTime: 2:06 PM\nDevice: Browser on an unfamiliar device\nAccount owner: Did not request this change\n\nTraining clue: a recovery method you do not recognise may allow another person to reset your password or block your recovery.",
+            simulated: true
+          },
+          {
+            label: "Fictional recovery settings snapshot",
+            filename: "SIMULATED_recovery_settings.txt",
+            content: "[SIMULATED SETTINGS — NO REAL ACCOUNT]\nRecovery email: unfamiliar-address@example.com\nRecovery phone: unfamiliar number ending 0184\nOwner's expected recovery email: personal address they control\nOwner's expected phone: their own current number\n\nTraining clue: the displayed recovery details do not belong to the account owner. The example address and number are fictional.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "recovery-details-q1",
+            question: "Why is an unfamiliar recovery email or phone number especially concerning?",
+            options: [
+              { id: "a", text: "It may allow another person to reset the password or interfere with account recovery" },
+              { id: "b", text: "It only changes the colour of the account page" },
+              { id: "c", text: "It means the account has automatically been deleted" }
+            ],
+            correctOptionId: "a",
+            explanation: "Recovery details can be used to regain access to an account. If someone replaces yours with their own, they may be able to control future password resets or make it harder for you to recover the account."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "recovery-details-1",
+        stageKey: "unfamiliar-recovery-change",
+        type: "decision",
+        title: "Your recovery details have changed",
+        prompt: "You are still signed in, but the genuine account settings show an unfamiliar recovery phone number and email address. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "recovery-details-1a",
+            optionKey: "secure-account-through-provider",
+            optionText: "Use the genuine service's security settings to remove the unfamiliar recovery details and restore details you control. If the service blocks the change, follow its official account-security or recovery process.",
+            feedback: "Correct. Act through the genuine provider while you still have access. Do not use contact details supplied by the person who changed the account.",
+            consequence: "You begin restoring control over the ways the account can be recovered.",
+            nextStageId: "recovery-details-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-1b",
+            optionKey: "contact-new-recovery-address",
+            optionText: "Send a message to the unfamiliar recovery email address and ask its owner to remove it.",
+            feedback: "That address may belong to the person interfering with your account. Do not rely on or contact an unknown recovery method.",
+            consequence: "You alert the person that you noticed the change while leaving the account settings exposed.",
+            nextStageId: "recovery-details-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-2a",
+        stageKey: "recovery-details-restored",
+        type: "decision",
+        title: "You restore your own recovery details",
+        prompt: "The service accepts your changes. What should you do next to make sure the other person cannot simply return?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "recovery-details-2a1",
+            optionKey: "change-password-review-sessions",
+            optionText: "Change the password to a new, unique one, sign out devices you do not recognise and turn on two-step verification.",
+            feedback: "Good. Restoring recovery details is important, but you should also remove unfamiliar access and strengthen sign-in protection.",
+            consequence: "You reduce the chance that the person can sign in again and change the details back.",
+            nextStageId: "recovery-details-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-2a2",
+            optionKey: "stop-after-email-fix",
+            optionText: "Stop checking because your own recovery phone number is back.",
+            feedback: "The account may still have unfamiliar sessions or a password known to someone else. Complete the wider security review.",
+            consequence: "An intruder may remain signed in and change the recovery details again.",
+            nextStageId: "recovery-details-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-2b",
+        stageKey: "unknown-address-contacted",
+        type: "decision",
+        title: "You contacted the unfamiliar address",
+        prompt: "No one replies, and you notice another alert saying an account setting has changed. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "recovery-details-2b1",
+            optionKey: "use-official-recovery",
+            optionText: "Stop contacting the unfamiliar address. Open the genuine service directly and use its security or account-recovery process to regain control of your details.",
+            feedback: "Correct. The provider's genuine recovery process is the safe route. Do not negotiate with an unknown recovery contact.",
+            consequence: "You return to a trusted process and address the unauthorised changes.",
+            nextStageId: "recovery-details-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-2b2",
+            optionKey: "share-more-information",
+            optionText: "Send the person your password and a sign-in code so they can prove the account belongs to you.",
+            feedback: "Never send your password or sign-in code to an unknown person. Those details can give them more control.",
+            consequence: "The person may gain access or make recovery more difficult.",
+            nextStageId: "recovery-details-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-3a",
+        stageKey: "account-protection-review",
+        type: "decision",
+        title: "You have strengthened sign-in protection",
+        prompt: "You changed your password and removed unfamiliar sessions. What else should you check because this email account is used to recover other accounts?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "recovery-details-3a1",
+            optionKey: "check-linked-accounts",
+            optionText: "Review important accounts that use this email for password resets, and check their recovery details and recent activity too.",
+            feedback: "Correct. If someone accessed your email, they may also have tried to reach other accounts connected to it.",
+            consequence: "You identify and protect other accounts that may have been affected.",
+            nextStageId: "recovery-details-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-3a2",
+            optionKey: "assume-other-accounts-safe",
+            optionText: "Assume every other account is safe because you changed this email password.",
+            feedback: "Changing one password does not undo changes someone may already have made on other services. Check important linked accounts.",
+            consequence: "An affected social, shopping or business account may remain exposed.",
+            nextStageId: "recovery-details-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-3b",
+        stageKey: "recovery-details-not-fully-reviewed",
+        type: "decision",
+        title: "You have not checked who is signed in",
+        prompt: "A new sign-in alert arrives from a device you do not recognise. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "recovery-details-3b1",
+            optionKey: "remove-unknown-access",
+            optionText: "Use the genuine service to review active devices, sign out unfamiliar sessions and change the password if you have not already done so.",
+            feedback: "Correct. Remove access you do not recognise and complete the account security checks.",
+            consequence: "You reduce the chance of continued access by the unfamiliar device.",
+            nextStageId: "recovery-details-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-3b2",
+            optionKey: "ignore-sign-in",
+            optionText: "Ignore the alert because the recovery phone number has already been corrected.",
+            feedback: "Correcting recovery details does not automatically sign out an intruder. Review and remove unfamiliar sessions.",
+            consequence: "The unknown device may remain signed in.",
+            nextStageId: "recovery-details-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-3c",
+        stageKey: "official-recovery-underway",
+        type: "decision",
+        title: "The provider asks you to confirm ownership",
+        prompt: "The genuine service asks you to complete an account ownership check. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "recovery-details-3c1",
+            optionKey: "complete-official-check",
+            optionText: "Complete the ownership check only inside the genuine service or its official recovery page that you opened yourself.",
+            feedback: "Correct. Follow the provider's own instructions and keep passwords and one-time codes private from other people.",
+            consequence: "You continue recovery without giving a stranger control of the process.",
+            nextStageId: "recovery-details-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-3c2",
+            optionKey: "use-stranger-recovery-link",
+            optionText: "Use a recovery link sent by the person whose unfamiliar email address appeared in your settings.",
+            feedback: "Do not trust a recovery link from an unknown contact. Return to the service through its known app or website.",
+            consequence: "The link may lead to a fake page that collects your sign-in details.",
+            nextStageId: "recovery-details-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-3d",
+        stageKey: "password-or-code-disclosed",
+        type: "decision",
+        title: "You nearly gave away account access",
+        prompt: "You realise the person may be trying to take over the account. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "recovery-details-3d1",
+            optionKey: "stop-disclosure-secure",
+            optionText: "Do not send anything else. From a trusted device, change the exposed password, use the genuine recovery process and review all account access and recovery details.",
+            feedback: "Correct. Treat any password or code you disclosed as exposed and secure the account through the real provider.",
+            consequence: "You limit further disclosure and begin restoring account control.",
+            nextStageId: "recovery-details-risk",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "recovery-details-3d2",
+            optionKey: "send-requested-details",
+            optionText: "Send the remaining details because the person says they need them to reverse the change.",
+            feedback: "Do not provide more credentials. The person who asks for them may be the one changing your account.",
+            consequence: "The account may be taken over more completely.",
+            nextStageId: "recovery-details-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "recovery-details-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You restore control of your recovery settings",
+        prompt: "You restored recovery details you control, changed the password, removed unfamiliar sessions, enabled two-step verification and checked other accounts that rely on this email. Keep recovery details current and never share passwords or sign-in codes with anyone who contacts you.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "recovery-details-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have started securing the account",
+        prompt: "You have begun restoring your recovery details and checking account access. Finish by changing any exposed password, removing unfamiliar sessions, enabling stronger sign-in protection and reviewing other accounts that use this email for recovery.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "recovery-details-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Someone may still control account recovery",
+        prompt: "Do not share more passwords or codes and do not use links sent by unknown contacts. Use the provider's genuine recovery process from a trusted device. If you can still sign in, restore recovery details you control, change the password and remove unfamiliar sessions. If you are locked out, follow the provider's official account recovery steps and check other accounts that depend on this email.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
+
 ];
