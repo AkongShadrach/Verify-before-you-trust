@@ -34,7 +34,7 @@ All recommendations apply to independent formal-assessment copies only. Academy 
 | CT-A09-M40-L01-Q01 | Keep | Business-specific evidence recovery after an employee deletes a suspicious supplier email. Retain the requirement to use authorised retention/audit recovery and document the deletion. |
 | CT-A09-M40-L01-Q02 | Keep | Clear provenance concept: source, collector, time, method and storage/transfer history. |
 | CT-A09-M40-L01-Q03 | Merge into CT-A08-M32-L01-Q02 | Hashes can support file-integrity comparison but do not establish authorship or truth. Module 32 already owns the stronger explicit distinction. |
-| CT-A09-M40-L01-Q04 | Merge into Module 29 containment/evidence-handling canonical | Balancing urgent containment with evidence-aware authorised handling is covered by Module 29's first-response and safe-containment material. |
+| CT-A09-M40-L01-Q04 | Merge into CT-A08-M29-L04-Q01 | Balancing urgent containment with evidence-aware authorised handling maps to Module 29's canonical containment-purpose item. |
 
 ### Lesson 2 — Documenting Business Security Incidents
 
@@ -100,7 +100,7 @@ D. Mark the action complete when the first department finishes
 
 | Source ID | Decision | Finding |
 |---|---|---|
-| CT-A09-M40-L06-Q01 | Merge into Module 39 recovery-test canonical | Successful restoration exercises as evidence of backup usability are already assessed in Module 39. Module 40 should not repeat a backup-specific outcome metric. |
+| CT-A09-M40-L06-Q01 | Merge into CT-A09-M39-L01-Q04 | Successful restoration exercises as evidence of backup usability are already assessed by Module 39's canonical backup-test question. |
 | CT-A09-M40-L06-Q02 | Keep | Important interpretation of low incident counts: management must consider detection coverage, reporting confidence and under-reporting before concluding risk has fallen. |
 | CT-A09-M40-L06-Q03 | Revise | A broad collection of control, remediation, exercise and residual-risk metrics is useful but too list-like. Test whether management can distinguish activity/volume metrics from evidence of control effectiveness and exposure. |
 | CT-A09-M40-L06-Q04 | Revise | Escalation of an overdue high-risk action is sound but broad. Make the scenario require management to decide how to handle residual risk when a remediation deadline cannot be met, including interim safeguards and explicit risk acceptance authority. |
