@@ -16,6 +16,7 @@ const categories = [
   { id: "crypto-wallet-and-pi-network-safety", label: "Crypto and Pi Network" },
   { id: "social-engineering", label: "Social engineering" },
   { id: "business-and-workplace-security", label: "Business protection" },
+  { id: "evidence-preservation", label: "Evidence preservation" },
 ];
 
 export default function CyberTrustSimulationCentrePage() {
