@@ -20,7 +20,9 @@ import crypto from "node:crypto";
 const root = process.cwd();
 const inputPath = path.join(root, "artifacts/academy-question-audit/academy-question-inventory.json");
 const outputDir = path.join(root, "artifacts/cybertrust-ai-question-review");
-const crosswalkPath = path.join(root, "docs/assessment-question-reviews/GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md");
+const reviewDocsDir = path.join(root, "docs/assessment-question-reviews");
+const crosswalkPath = path.join(reviewDocsDir, "GLOBAL-CANONICAL-PROVENANCE-CROSSWALK.md");
+const reviewIndexPath = path.join(reviewDocsDir, "CONSOLIDATED-ASSESSMENT-REVIEW-INVENTORY.md");
 const prepareOnly = !process.argv.includes("--review");
 const batchSize = Number(process.env.CYBERTRUST_AI_BATCH_SIZE ?? 20);
 const apiKey = process.env.CYBERTRUST_AI_API_KEY;
@@ -100,7 +102,10 @@ Rules:
 - Use exactly one primary domain from the allowed list. Module 01 is cross-cutting only when the item truly tests general verification reasoning; otherwise classify by competency.
 - Difficulty must reflect reasoning required, not length or technical vocabulary.
 - A scenario/judgement item requires the learner to apply a principle to a decision or context; otherwise use knowledge.
-- A duplicate signal is only a lead for comparison, never proof. If crosswalk context indicates an existing mapping, evaluate whether it really tests the same competency and flag disagreement.
+- Existing editorial review decisions and canonical mappings are prior human-authored recommendations, not unquestionable truth. Compare your independent analysis with them explicitly.
+- If your recommendation disagrees with an existing Keep/Revise/Merge/Exclude/Specialist recommendation, add a clear uncertainty flag such as "disagrees_with_existing_editorial_review" and explain the disagreement.
+- If an existing canonical mapping points this source to another item, evaluate whether the mapped item genuinely tests the same competency. Do not treat a mapping as proof of duplication; flag disagreement rather than silently overwriting it.
+- A duplicate signal is only a lead for comparison, never proof.
 - Improvement-first: rewrite a weak or overlapping item to test a distinct useful competency where defensible; recommend merge only when a distinct item cannot be justified. Never invent unsupported facts to differentiate items.
 - Nigerian/African context is welcome when natural (e.g. bank transfers, POS, mobile money, supplier changes), but do not force localisation or invent institution-specific procedures.
 - For crypto, wallet, incident response, legal/regulatory or fast-changing technical claims, be conservative. Flag specialist review if accuracy depends on current authoritative guidance.
@@ -140,6 +145,60 @@ function toCandidate(q) {
     structural_validation: q.structuralValidation,
     structural_issues: q.structuralIssues ?? []
   };
+}
+function parseMarkdownCells(line) {
+  return line.trim().replace(/^\\|/, "").replace(/\\|$/, "").split("|").map(cell => cell.trim());
+}
+function loadExistingEditorialContext() {
+  const decisions = new Map();
+  const canonical = new Map();
+  if (fs.existsSync(reviewIndexPath) && fs.existsSync(reviewDocsDir)) {
+    const index = fs.readFileSync(reviewIndexPath, "utf8");
+    const moduleFiles = new Map();
+    for (const line of index.split(/\\r?\\n/)) {
+      const cells = parseMarkdownCells(line);
+      if (cells.length < 4 || !/^\\d{2}$/.test(cells[0])) continue;
+      const link = cells[3].match(/\\[Review\\]\\(([^)]+)\\)/);
+      if (link) moduleFiles.set(Number(cells[0]), link[1]);
+    }
+    for (const [moduleNumber, filename] of moduleFiles) {
+      const fullPath = path.join(reviewDocsDir, filename);
+      if (!fs.existsSync(fullPath)) continue;
+      const content = fs.readFileSync(fullPath, "utf8");
+      const lines = content.split(/\\r?\\n/);
+      for (const line of lines) {
+        if (!line.trim().startsWith("|")) continue;
+        const cells = parseMarkdownCells(line);
+        if (cells.length < 3 || !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0])) continue;
+        if (/^source id$/i.test(cells[0]) || /^-+$/.test(cells[0])) continue;
+        decisions.set(cells[0], {
+          module_number: moduleNumber,
+          source_document: filename,
+          existing_decision: cells[1],
+          existing_finding: cells.slice(2).join(" | ")
+        });
+      }
+      const rewriteRegex = /\\*\\*Proposed rewrite [—-] (CT-A\\d+-M\\d+-L\\d+-Q\\d+)\\*\\*[\\s\\S]*?(?=\\n\\*\\*Proposed rewrite|\\n### |\\n## |$)/g;
+      for (const match of content.matchAll(rewriteRegex)) {
+        const id = match[1];
+        const block = match[0].slice(0, 5000);
+        const current = decisions.get(id) ?? { module_number: moduleNumber, source_document: filename };
+        current.proposed_rewrite_excerpt = block;
+        decisions.set(id, current);
+      }
+    }
+  }
+  if (fs.existsSync(crosswalkPath)) {
+    const crosswalk = fs.readFileSync(crosswalkPath, "utf8");
+    for (const line of crosswalk.split(/\\r?\\n/)) {
+      if (!line.trim().startsWith("|")) continue;
+      const cells = parseMarkdownCells(line);
+      if (cells.length < 3 || !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[0]) ||
+          !/^CT-A\\d+-M\\d+-L\\d+-Q\\d+$/.test(cells[1])) continue;
+      canonical.set(cells[0], { canonical_source_question_id: cells[1], mapping_basis: cells.slice(2).join(" | ") });
+    }
+  }
+  return { decisions, canonical };
 }
 function validateReview(review, candidate) {
   const errors = [];
@@ -277,7 +336,7 @@ for (let i = 0; i < batches.length; i++) {
   const batchId = `batch-${String(i + 1).padStart(3, "0")}`;
   const pending = batches[i].filter(c => !completedIds.has(c.source_question_id));
   if (!pending.length) { completedBatches++; continue; }
-  const result = await requestBatch(batchId, pending, crosswalkExcerpt);
+  const result = await requestBatch(batchId, pending, editorialContextSummary);
   if (result.batch_id !== batchId || !Array.isArray(result.reviews)) fail(`Invalid response envelope for ${batchId}.`);
   const expected = new Map(pending.map(c => [c.source_question_id, c]));
   if (result.reviews.length !== pending.length) fail(`${batchId}: expected ${pending.length} reviews, received ${result.reviews.length}. Nothing from this batch saved.`);
