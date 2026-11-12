@@ -3,3 +3,5 @@ AUTHORIZED ONE-TIME IMPORT AND PUBLICATION
 Import the 960 structurally validated Academy knowledge-check questions into the CyberTrust Assessment Centre using the Academy-source acceptance path. Keep editorial_review_status=pending for every question. Do not call any AI provider. Do not award XP. Preserve correct-answer secrecy in learner-facing responses.
 
 Authorized retry after repository-level Supabase secrets were configured.
+
+Retry after SUPABASE_SECRET_KEY was corrected.
