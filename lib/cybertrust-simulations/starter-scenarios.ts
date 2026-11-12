@@ -2833,4 +2833,308 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+
+  {
+    id: "ct-family-emergency-impersonation-001",
+    categoryId: "social-engineering",
+    slug: "family-emergency-new-number-money-request",
+    title: "A Family Member Messages You from a New Number",
+    summary: "Someone using a relative's name claims there is an emergency and asks you to transfer money immediately.",
+    scenarioBrief: "Late in the evening, a WhatsApp message arrives from a new number using your younger brother's name and photo. The sender says their phone was damaged and they urgently need ₦45,000 for a hospital bill. They ask you not to call because they are in a noisy place. A second message says time is running out.",
+    learnerContext: "Family and WhatsApp safety • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise family-impersonation messages that use urgency and emotional pressure.",
+      "Verify an emergency request through a contact method you already trust.",
+      "Respond safely if money has already been sent or the real relative cannot be reached."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-family-emergency-001",
+        promptTitle: "Review the fictional family emergency messages",
+        instructions: "Look for pressure tactics and details you can verify without relying on the new number.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp message",
+            filename: "SIMULATED_new_number_emergency.txt",
+            content: "[SIMULATED CHAT — FICTIONAL FAMILY]\\nNew number: It's me. My phone spoiled, so save this number. I need ₦45,000 urgently for hospital treatment. Please transfer now.\\nNew number: Don't call this line. I can't talk. Time is running out.\\n\\nTraining clues: new number; urgent money request; discourages a voice call; emotional pressure.",
+            simulated: true
+          },
+          {
+            label: "Fictional follow-up message",
+            filename: "SIMULATED_payment_follow_up.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\\nNew number: Have you sent it? Use this account name: SAMPLE RECIPIENT. I will explain everything later. Please don't tell the family yet.\\n\\nTraining clues: unfamiliar payment recipient; secrecy; pressure to act before checking.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "family-emergency-q1",
+            question: "What is the strongest reason to pause before sending money?",
+            options: [
+              { id: "a", text: "The message uses your brother's name and photo" },
+              { id: "b", text: "It comes from a new number, demands urgent money and discourages a call" },
+              { id: "c", text: "It arrived late in the evening" }
+            ],
+            correctOptionId: "b",
+            explanation: "A familiar name or photo can be copied. Verify the request through a number you already have for your relative or another trusted family member before sending money."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "family-1",
+        stageKey: "new-number-request",
+        type: "decision",
+        title: "The urgent message arrives",
+        prompt: "The sender says they are your brother but asks you not to call. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "family-1a",
+            optionKey: "verify-known-number",
+            optionText: "Pause and call your brother using the number already saved in your contacts.",
+            feedback: "Good choice. Use a contact method you already trust, not the new number in the message.",
+            consequence: "You begin checking whether the emergency request is genuine.",
+            nextStageId: "family-2a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-1b",
+            optionKey: "send-immediately",
+            optionText: "Transfer the money quickly because it may be a real emergency.",
+            feedback: "A real emergency deserves help, but scammers exploit fear and urgency. Verify first.",
+            consequence: "Money could be sent to an impersonator.",
+            nextStageId: "family-2b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-2a",
+        stageKey: "verification-safe-route",
+        type: "decision",
+        title: "You try the number you know",
+        prompt: "Your brother does not answer. The new number sends a voice note saying the hospital staff are waiting. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "family-2a1",
+            optionKey: "check-family-contact",
+            optionText: "Contact another trusted family member who can reach him or confirm where he is.",
+            feedback: "Correct. Check the story through a separate trusted person before paying.",
+            consequence: "You gather independent information without trusting the new number.",
+            nextStageId: "family-3a",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-2a2",
+            optionKey: "trust-voice-note",
+            optionText: "Trust the voice note and transfer because it sounds like someone in distress.",
+            feedback: "A voice note is not enough proof. Audio can be copied, edited or generated, and distress can be acted.",
+            consequence: "You may send money before confirming who is asking.",
+            nextStageId: "family-3b",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-2b",
+        stageKey: "after-payment-route",
+        type: "decision",
+        title: "The sender asks for another transfer",
+        prompt: "After your first transfer, the sender says the hospital needs another ₦20,000 and asks you to keep it secret. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "family-2b1",
+            optionKey: "stop-and-verify",
+            optionText: "Do not send more. Contact your relative and family through numbers you already trust.",
+            feedback: "Good. Stop the payments and independently check the emergency.",
+            consequence: "You prevent another transfer while checking what happened.",
+            nextStageId: "family-3c",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-2b2",
+            optionKey: "send-second-transfer",
+            optionText: "Send the extra money because the first payment has already been made.",
+            feedback: "A previous payment does not prove the request is genuine. Scammers often invent additional costs.",
+            consequence: "You may lose more money to the same impersonator.",
+            nextStageId: "family-3d",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-3a",
+        stageKey: "independent-check",
+        type: "decision",
+        title: "A family member confirms the story is false",
+        prompt: "Your aunt reaches your brother on his usual number. He is safe and has not changed his phone. What should you do with the new-number account?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "family-3a1",
+            optionKey: "report-impersonator",
+            optionText: "Do not pay. Save the messages, warn the family group and report the account on WhatsApp.",
+            feedback: "Correct. Warn others through a trusted channel and report the impersonation.",
+            consequence: "Your family is alerted before more people respond.",
+            nextStageId: "family-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-3a2",
+            optionKey: "argue-with-scammer",
+            optionText: "Confront the sender and threaten them until they admit who they are.",
+            feedback: "Confrontation may lead to more pressure or harassment. Preserve the messages, report and stop engaging.",
+            consequence: "The sender may continue contacting or manipulating you.",
+            nextStageId: "family-caution",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-3b",
+        stageKey: "voice-note-doubt",
+        type: "decision",
+        title: "You are still unsure",
+        prompt: "The voice note sounds familiar, but nobody has independently confirmed the emergency. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "family-3b1",
+            optionKey: "wait-confirm",
+            optionText: "Wait to confirm through a known number or trusted family member before sending anything.",
+            feedback: "Correct. It is safer to verify than to let pressure make the decision for you.",
+            consequence: "You avoid acting on an unconfirmed identity.",
+            nextStageId: "family-safe",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-3b2",
+            optionKey: "send-under-pressure",
+            optionText: "Send the money because the voice sounds close enough.",
+            feedback: "A familiar-sounding voice is not independent confirmation.",
+            consequence: "You may send money to the wrong person.",
+            nextStageId: "family-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-3c",
+        stageKey: "after-first-transfer",
+        type: "decision",
+        title: "You may have sent money to an impersonator",
+        prompt: "Your relative confirms they never asked for money. What should you do now?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "family-3c1",
+            optionKey: "contact-bank-now",
+            optionText: "Contact your bank immediately through its official app or trusted number, explain the suspected fraud and preserve the transfer receipt and messages.",
+            feedback: "Good. Contacting the bank quickly may help it advise on available steps. Recovery is not guaranteed.",
+            consequence: "You start a prompt, documented response.",
+            nextStageId: "family-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-3c2",
+            optionKey: "pay-recovery-person",
+            optionText: "Pay a stranger who promises to recover the transfer if you send another fee.",
+            feedback: "Be careful of recovery scams. Do not pay strangers who promise guaranteed recovery.",
+            consequence: "You risk losing more money.",
+            nextStageId: "family-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-3d",
+        stageKey: "extra-payment-pressure",
+        type: "decision",
+        title: "The sender keeps asking for money",
+        prompt: "The new number says the situation will become worse unless you send one more payment. What is the safer response?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "family-3d1",
+            optionKey: "stop-contact-report",
+            optionText: "Stop sending money, contact your bank through an official channel and report the suspicious account.",
+            feedback: "Correct. Do not let threats or repeated requests trigger another payment.",
+            consequence: "You limit further loss and begin reporting.",
+            nextStageId: "family-caution",
+            sortOrder: 1,
+            isCorrect: true
+          },
+          {
+            id: "family-3d2",
+            optionKey: "keep-paying",
+            optionText: "Keep paying because the sender says the emergency depends on it.",
+            feedback: "Pressure is not proof. Stop and verify through someone you already trust.",
+            consequence: "The impersonator may continue demanding money.",
+            nextStageId: "family-risk",
+            sortOrder: 2,
+            isCorrect: false
+          }
+        ]
+      },
+      {
+        id: "family-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You verify before helping",
+        prompt: "You checked through a known number or trusted family member, avoided an unverified transfer and warned relatives about the fake account. Remember: a familiar name, profile photo or voice note does not prove who is messaging you.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "family-caution",
+        stageKey: "recovery-outcome",
+        type: "outcome",
+        title: "You take steps to limit the damage",
+        prompt: "Stop further payments. Contact your bank promptly through an official channel if you transferred money, keep the original messages and receipts, warn your family through trusted contacts and report the account. Be cautious of anyone promising guaranteed recovery for a fee.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "family-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "The risk has increased",
+        prompt: "Do not send more money or share any codes. Contact your bank immediately through an official channel, preserve the messages and transaction details, warn trusted family members and make an appropriate report. Do not pay a stranger to recover the money.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
 ];
