@@ -17,9 +17,9 @@ The curriculum defines six lessons for Module 19:
 5. Understanding Sideloading and Untrusted APK Files
 6. Removing Suspicious Applications Safely
 
-However, the registered Academy lesson-content sources do not currently contain any Module 19 question IDs (`CT-A06-M19-...`). The Academy registry exports the combined `devices.ts` content source, but that file contains Module 18 and Module 21 records and no Module 19 records. The other likely adjacent device/privacy source files inspected do not supply Module 19 questions either.
+However, the registered Academy lesson-content sources do not currently contain any Module 19 question IDs (`CT-A06-M19-...`). The current branch was rechecked during the consolidated inventory pass. The registered content source `lib/academy/lesson-content/devices.ts` (blob SHA `972b6e853df7c6971b2749b8815ac78d2822a8dd`) contains Module 18 Lesson 1 (4 questions) and Module 21 Lessons 1–6 (24 questions), but no Module 19 question IDs. The adjacent privacy source `lib/academy/lesson-content/privacy-permissions-and-digital-exposure.ts` (blob SHA `9aa14baf9bbe068037a4ecf403735ed41c49f9f2`) also contains no Module 19 question IDs. A fresh listing of the entire `lib/academy/lesson-content/` directory found no separately named Module 19 lesson-content file. The curriculum itself still defines all six Module 19 lessons.
 
-**Available Module 19 questions: 0 of the expected 24.**
+**Available Module 19 questions: 0 of the expected 24. This finding was reconfirmed on the current `feature/pi-network-integration` branch.**
 
 This is a source-content availability finding, not a question-quality judgement. No question can honestly be classified as Keep, Revise, Merge, Exclude or Specialist Review when the source question itself is unavailable.
 
