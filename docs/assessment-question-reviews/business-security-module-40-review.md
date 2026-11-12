@@ -12,9 +12,9 @@
 
 | Disposition | Count |
 |---|---:|
-| Keep | 7 |
-| Revise | 6 |
-| Merge | 11 |
+| Keep | 13 |
+| Revise | 4 |
+| Merge | 7 |
 | Exclude | 0 |
 | Specialist review required | 0 |
 | **Total** | **24** |
@@ -180,7 +180,7 @@ No question requires specialist escalation for this editorial review. Formal for
 
 - Preserve all 24 Academy source questions unchanged.
 - Create independent formal-bank copies with permanent assessment IDs and stable option IDs.
-- Apply six rewrites: L02-Q03, L03-Q03, L05-Q03, L06-Q03 and L06-Q04, plus the revised action-verification item in L02-Q03 only once. **Implementation count: five distinct source questions** — L02-Q03, L05-Q03, L06-Q03 and L06-Q04 are the four revised items explicitly specified above; the review contains five if an additional source is approved. Do not create a sixth rewrite without a separate decision.
+- Apply four rewrites: L02-Q03, L05-Q03, L06-Q03 and L06-Q04. Each rewritten item has one source ID and one independent formal-bank copy.
 - Consolidate the seven source items listed in the provenance map; retain every source ID as provenance.
 - Primary domain: **Business and Organisational Security**. Optional secondary tags: Evidence Governance, Incident Documentation, Post-Incident Review, Control Assurance, Risk Exceptions, Corrective Action, Security Metrics and Management Reporting.
 - Use one primary domain per question for scoring; secondary tags must not double-count an item.
@@ -190,7 +190,7 @@ No question requires specialist escalation for this editorial review. Formal for
 
 ## 7. Final recommendation
 
-**Disposition: 7 keep, 6 revise, 11 merge, 0 exclude and 0 specialist escalation (24 total).**
+**Disposition: 13 keep, 4 revise, 7 merge, 0 exclude and 0 specialist escalation (24 total).**
 
 Module 40 should own business evidence governance and continuous improvement: preserving provenance, factual incident records, traceable amendments, fair post-incident review, control design/operation assessment, authorised exceptions, accountable corrective action, effectiveness testing, residual-risk management and meaningful security metrics. Module 32 remains the general evidence/recovery foundation; Module 38 owns business incident coordination; Module 37 owns payment prevention; Module 39 owns backup/recovery testing. This gives the final business module a distinct governance and improvement role rather than repeating technical response content.
 
