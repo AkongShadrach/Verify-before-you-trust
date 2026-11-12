@@ -99,9 +99,7 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M37-L03-Q01 | CT-A03-M07-L03-Q01 | Replacement invoice/new bank details |
 | CT-A09-M37-L03-Q03 | CT-A09-M37-L01-Q03 | Three-way match of purchase, delivery and invoice |
 | CT-A09-M37-L05-Q01 | CT-A03-M07-L03-Q01 | Fraudulent replacement beneficiary |
-| CT-A09-M37-L05-Q02 | CT-A03-M07-L03-Q01 | Independent supplier contact to validate changed details |
 | CT-A09-M37-L05-Q04 | CT-A09-M37-L02-Q01 | Separation of payment preparation and approval |
-| CT-A09-M37-L06-Q02 | CT-A09-M37-L02-Q01 | Emergency exception must preserve separation of duties |
 | CT-A09-M37-L06-Q04 | CT-A03-M07-L03-Q01 | Supplier contact, beneficiary validation and approval |
 | CT-A09-M38-L01-Q03 | CT-A08-M30-L01-Q04 | Session revocation and persistence after account compromise |
 | CT-A09-M38-L02-Q02 | CT-A08-M30-L01-Q04 | Password reset may leave sessions/tokens/forwarding |
