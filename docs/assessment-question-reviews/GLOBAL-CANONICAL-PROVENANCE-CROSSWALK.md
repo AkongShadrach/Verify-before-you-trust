@@ -20,6 +20,35 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 
 | Merged source ID | Canonical source ID | Mapping basis |
 |---|---|---|
+| CT-A01-M02-L01-Q02 | CT-A05-M15-L01-Q01 | Caller claiming to be bank security and requesting an OTP |
+| CT-A01-M02-L03-Q02 | CT-A01-M02-L01-Q03 | Duplicate family-emergency/secrecy scenario |
+| CT-A01-M02-L03-Q03 | CT-A05-M17-L01-Q03 | Sextortion/extortion threat and safe response |
+| CT-A01-M02-L04-Q01 | CT-A05-M15-L04-Q03 | Executive impersonation and urgent payment-change control |
+| CT-A01-M02-L04-Q02 | CT-A05-M15-L01-Q01 | Caller knowledge of transaction details does not authenticate caller |
+| CT-A01-M02-L04-Q03 | CT-A05-M15-L05-Q01 | Suspicious message supplies its own verification number |
+| CT-A01-M02-L04-Q04 | CT-A02-M04-L01-Q01 | Authentication versus authorisation |
+| CT-A01-M02-L05-Q03 | CT-A07-M28-L02-Q03 | Crypto claim page asks for recovery phrase |
+| CT-A01-M02-L06-Q03 | CT-A05-M15-L03-Q04 | OTP already disclosed to fake bank support |
+| CT-A01-M02-L06-Q04 | CT-A01-M01-L06-Q02 | General pressure to skip a normal security check |
+| CT-A06-M18-L03-Q01 | CT-A06-M18-L03-Q04 | Duplicate official update-channel instruction |
+| CT-A06-M18-L03-Q03 | CT-A06-M19-L01-Q04 | Unsolicited APK security patch and protection bypass |
+| CT-A06-M18-L04-Q02 | CT-A06-M19-L03-Q04 | Excessive permissions and high-risk accessibility access |
+| CT-A06-M18-L04-Q04 | CT-A08-M30-L01-Q04 | Exposed password and session review after suspected malware |
+| CT-A06-M18-L05-Q02 | CT-A05-M17-L05-Q01 | Unsolicited remote-control software installation |
+| CT-A06-M18-L05-Q03 | CT-A02-M03-L01-Q01 | Password reuse |
+| CT-A06-M18-L05-Q04 | CT-A08-M30-L01-Q04 | Combined device/account compromise and persistence review |
+| CT-A06-M18-L06-Q01 | CT-A08-M32-L04-Q03 | Backup restore testing |
+| CT-A06-M18-L06-Q02 | CT-A06-M21-L05-Q01 | IMEI as a device identifier |
+| CT-A06-M19-L01-Q03 | CT-A07-M28-L02-Q04 | Verify wallet download/announcement from a messaging group |
+| CT-A06-M19-L02-Q04 | CT-A06-M19-L05-Q01 | Duplicate sideloading-source/definition item |
+| CT-A06-M19-L03-Q02 | CT-A04-M13-L03-Q01 | Same calculator permission scenario |
+| CT-A06-M19-L03-Q03 | CT-A04-M13-L03-Q04 | Temporary/while-in-use app permission |
+| CT-A06-M19-L04-Q01 | CT-A06-M23-L01-Q01 | Independently reach bank website and follow its app listing |
+| CT-A06-M19-L04-Q03 | CT-A07-M24-L02-Q02 | Wallet support must not request recovery phrase |
+| CT-A06-M19-L05-Q02 | CT-A06-M19-L01-Q04 | Modified APK/security-protection bypass |
+| CT-A06-M19-L06-Q02 | CT-A08-M30-L01-Q04 | Password exposure and session review after suspicious app |
+| CT-A06-M19-L06-Q03 | CT-A06-M21-L01-Q03 | Factory reset/remote erase can destroy evidence |
+| CT-A06-M19-L06-Q04 | CT-A07-M24-L03-Q04 | Exposed wallet recovery phrase means compromise |
 | CT-A06-M19-L02-Q04 | CT-A06-M19-L05-Q01 | Duplicate sideloading-source/definition item |
 | CT-A06-M19-L03-Q02 | CT-A04-M13-L03-Q01 | Same calculator permission scenario |
 | CT-A06-M19-L05-Q02 | CT-A06-M19-L01-Q04 | Same modified APK/security-protection bypass scenario |
@@ -110,7 +139,7 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 Some review tables name a destination module or competency but do not identify its exact canonical question ID. These must not be silently treated as resolved. The next crosswalk pass must normalise:
 
 - **Module 01:** destinations to Modules 07, 08, 14, 15, 16 and the cross-cutting urgency/pressure competency.
-- **Module 02:** grant/opportunity destinations (Module 16), supplier-beneficiary changes (Module 07), and the composite grant/OTP rewrite. Exact mappings for family emergency, sextortion, caller impersonation, contact-number verification, authentication/authorisation and crypto claim are recorded in its module review.
+- **Module 02:** exact mappings are now recorded for family emergency, sextortion, caller impersonation, contact-number verification, authentication/authorisation, crypto claim and OTP response. Grant/opportunity destinations (Module 16), supplier-beneficiary changes (Module 07), and the composite grant/OTP rewrite still need final normalization.
 - **Modules 03–06:** within-module near-duplicate recommendations and cross-module recovery/session destinations described by competency rather than one final source ID.
 - **Modules 07–17:** lesson-relative references (for example `L03-Q01`) must be normalised to full `CT-Axx-Mxx-Lxx-Qxx` IDs.
 - **Module 18:** exact destinations for Module 11 lock-screen privacy, Module 19 app permissions, Module 30 account compromise, Module 32 backup testing and Module 21 IMEI.
