@@ -149,6 +149,19 @@ This register consolidates source-to-canonical mappings recorded in the 40 modul
 | CT-A09-M36-L04-Q01 | CT-A09-M35-L02-Q01 | Assign access based on approved duties and least privilege |
 | CT-A09-M36-L04-Q02 | CT-A09-M34-L05-Q02 | Avoid generic shared employee logins |
 
+| CT-A09-M33-L02-Q04 | CT-A09-M35-L03-Q03 | Remove access when a former employee no longer needs it |
+| CT-A09-M33-L03-Q01 | CT-A09-M37-L02-Q01 | One employee must not both change and approve supplier payment details |
+| CT-A09-M33-L03-Q04 | CT-A03-M07-L03-Q01 | Independent verification of changed supplier bank details |
+| CT-A09-M33-L05-Q02 | CT-A09-M37-L02-Q01 | Separate payment preparation and approval |
+| CT-A09-M33-L05-Q04 | CT-A08-M29-L02-Q02 | Verify an unexpected account-security alert through a trusted route |
+| CT-A09-M37-L01-Q01 | CT-A03-M07-L06-Q01 | Verify purchase, delivery, amount and beneficiary before payment |
+| CT-A09-M37-L03-Q04 | CT-A08-M31-L01-Q02 | Prompt reporting after a suspected fraudulent transfer |
+| CT-A09-M37-L04-Q01 | CT-A05-M15-L04-Q03 | Executive impersonation and payment-control bypass |
+| CT-A09-M37-L04-Q02 | CT-A05-M15-L04-Q03 | Independently verify an unusual director transfer request |
+| CT-A09-M37-L04-Q04 | CT-A05-M15-L04-Q03 | Seniority does not exempt payment requests from controls |
+| CT-A09-M37-L05-Q02 | CT-A05-M15-L05-Q01 | Do not use a phone number supplied with a bank-change request |
+| CT-A09-M37-L06-Q02 | CT-A05-M15-L04-Q03 | Director request outside approved payment workflow |
+
 ## 3. Canonical chains flattened or corrected
 
 | Chain / conflict | Final resolution |
