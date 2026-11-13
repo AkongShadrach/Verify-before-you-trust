@@ -37024,5 +37024,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "invoice-032-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided the immediate trap but left a reporting gap", prompt: "You did not complete the unsafe action, but the suspicious email was not properly reported or preserved. Notify IT/security and your supervisor, retain relevant evidence and help the organisation check whether other staff received the same message.", isEntry: false, stageOrder: 6, options: [] },
       { id: "invoice-032-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The workstation may have been exposed to malware", prompt: "Treat the event as a potential malware incident. Stop interacting with the attachment and notify IT/security immediately. Follow the organisation's containment instructions, including disconnecting the affected device from networks when directed or required by the incident plan. From a clean device, follow guidance to secure potentially exposed accounts and review relevant access. Preserve the original email, attachment, timestamps, sender details and security alerts. Do not delete files, run random cleanup tools or reconnect the workstation until the authorised response team has assessed it.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-whatsapp-account-takeover-033",
+    categoryId: "business-protection",
+    slug: "business-whatsapp-account-takeover",
+    title: "A Scammer Takes Over the Business WhatsApp Account",
+    summary: "A fraudster tricks an employee into sharing a WhatsApp verification code, registers the business number on another device and begins impersonating the company to customers and suppliers.",
+    scenarioBrief: "You help manage customer orders for a small fashion and household-goods business in Uyo. The business uses one WhatsApp Business number to receive orders, confirm transfers, send delivery updates and communicate with suppliers. One afternoon, you receive a call from someone claiming to be a platform support agent. The caller says the business account has a duplicate-registration problem and that a six-digit code will arrive by SMS to confirm ownership. Almost immediately, a code arrives on the business phone. The caller asks you to read it out and says the account will be suspended if you delay. You share the code. A few minutes later, WhatsApp logs out on the business phone. Customers begin calling to ask why the business is requesting advance payments to a different bank account. You suspect someone has taken over the account and is impersonating the business.",
+    learnerContext: "Business messaging account takeover • Verification-code theft • Customer impersonation • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise social engineering attempts to obtain messaging-app registration and verification codes.",
+      "Understand how sharing a one-time code can allow an attacker to register a business number on another device.",
+      "Respond quickly to a suspected business messaging-account takeover and warn affected contacts.",
+      "Strengthen business messaging security with two-step verification, restricted account access and staff procedures."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-business-whatsapp-033",
+        promptTitle: "Inspect the account takeover warning signs",
+        instructions: "Review the fictional support call summary and customer complaint. Identify how the attacker gained control and what the business should do to contain the incident.",
+        simulatedEvidence: [
+          {
+            label: "Fictional verification-code request",
+            filename: "SIMULATED_business_whatsapp_code_request.txt",
+            content: "[SIMULATED CALL SUMMARY — FICTIONAL]\nCaller identity claimed: Messaging platform support agent\nClaim: Business number has a duplicate-registration problem and must be re-confirmed.\nRequest: Read out the six-digit SMS registration code immediately.\nPressure: Account may be suspended if the code is not provided.\nObserved result: Business phone is logged out shortly after the code is shared.\nTraining clues: unsolicited support call; request for one-time code; urgency; unexpected logout.",
+            simulated: true
+          },
+          {
+            label: "Fictional customer complaint log",
+            filename: "SIMULATED_business_whatsapp_customer_reports.txt",
+            content: "[SIMULATED CUSTOMER REPORTS — FICTIONAL]\nCustomer A: The business WhatsApp account asked me to pay a deposit into a new personal bank account.\nCustomer B: The account sent a message saying the normal business account is temporarily unavailable.\nCustomer C: The account requested an urgent transfer to secure an order.\nTraining clues: suspicious payment instructions; account impersonation; possible customer financial loss.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "business-wa-033-q1",
+            question: "What most likely enabled the attacker to take over the business WhatsApp number?",
+            options: [
+              { id: "business-wa-033-q1-a", text: "The employee shared the SMS registration code, allowing the attacker to register the number on another device" },
+              { id: "business-wa-033-q1-b", text: "The business posted its opening hours online" },
+              { id: "business-wa-033-q1-c", text: "Customers saved the business number in their contacts" }
+            ],
+            correctOptionId: "business-wa-033-q1-a",
+            explanation: "A registration code is a security credential. Giving it to another person can let that person register the number and take control of the account."
+          },
+          {
+            id: "business-wa-033-q2",
+            question: "Which action should the business prioritise after discovering that the account is sending fraudulent payment instructions?",
+            options: [
+              { id: "business-wa-033-q2-a", text: "Wait for customers to report more suspicious messages before taking action" },
+              { id: "business-wa-033-q2-b", text: "Warn customers through independent trusted channels, alert staff and follow the platform's official account-recovery process" },
+              { id: "business-wa-033-q2-c", text: "Send the attacker another code and ask them to return the account" }
+            ],
+            correctOptionId: "business-wa-033-q2-b",
+            explanation: "The business must limit customer harm immediately, communicate through channels it still controls and use official recovery procedures. Never negotiate with the attacker or share more codes."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "business-wa-033-1",
+        stageKey: "verification-code-call",
+        type: "decision",
+        title: "A caller asks for the business WhatsApp code",
+        prompt: "The caller claims to be platform support and says the business account will be suspended unless you read out the six-digit SMS code. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "business-wa-033-1a", optionKey: "refuse-code-and-verify", optionText: "Do not share the code. End the call and check the account only through the official app or support channels you independently locate.", feedback: "Correct. Registration and verification codes must remain private. A caller's claim of being support does not establish identity.", consequence: "The attacker does not receive the credential needed to register the business number.", nextStageId: "business-wa-033-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "business-wa-033-1b", optionKey: "read-code-to-caller", optionText: "Read out the code because the caller says it is needed to prevent account suspension.", feedback: "A one-time registration code can transfer control of the account. Legitimate support should not need you to disclose it to a caller.", consequence: "The attacker may register the business number on another device and lock out the genuine operator.", nextStageId: "business-wa-033-2b", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "business-wa-033-2a",
+        stageKey: "code-not-shared",
+        type: "decision",
+        title: "You refused to disclose the code",
+        prompt: "You ended the call without sharing the code. What should you do to protect the business account going forward?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "business-wa-033-2a1", optionKey: "enable-two-step-and-limit-access", optionText: "Enable the app's two-step verification PIN, secure the phone and linked devices, restrict who can administer the account and brief staff never to share registration codes.", feedback: "Correct. Additional verification and controlled access reduce the chance that a stolen SMS code alone will compromise the account.", consequence: "The business improves account resilience and staff awareness.", nextStageId: "business-wa-033-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "business-wa-033-2a2", optionKey: "share-codes-with-team", optionText: "Create a group chat where all staff can post verification codes so anyone can help if support calls again.", feedback: "Verification codes should not be circulated among staff. Limit access to authorised administrators and keep credentials private.", consequence: "More people and devices become potential points of compromise.", nextStageId: "business-wa-033-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "business-wa-033-2b",
+        stageKey: "account-taken-over",
+        type: "decision",
+        title: "The business phone has been logged out",
+        prompt: "After sharing the code, the business phone is logged out and customers report suspicious payment requests. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "business-wa-033-2b1", optionKey: "warn-customers-and-recover-officially", optionText: "Use independent channels still under business control to warn customers and suppliers not to follow payment instructions from the compromised account. Alert management and staff, then follow the platform's official account-recovery process.", feedback: "Correct. Stop further customer harm while the business works through the official recovery process.", consequence: "Customers receive a warning that can prevent additional fraudulent payments.", nextStageId: "business-wa-033-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "business-wa-033-2b2", optionKey: "send-attacker-another-code", optionText: "Contact the person who called and offer another code if they promise to restore the account.", feedback: "Never give the attacker additional credentials or negotiate for account recovery. Use official recovery and incident channels.", consequence: "The attacker may deepen control or compromise other accounts.", nextStageId: "business-wa-033-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "business-wa-033-3a",
+        stageKey: "business-account-protection",
+        type: "decision",
+        title: "The account remains under the business's control",
+        prompt: "Your manager asks how to reduce the chance of another takeover. Which practice is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "business-wa-033-3a1", optionKey: "formalise-messaging-account-security", optionText: "Use two-step verification, keep recovery details secure, review linked devices, limit administrator access and train staff never to disclose registration codes or PINs.", feedback: "Correct. Layered account controls and staff procedures reduce the risk of social-engineering-led takeover.", consequence: "The business makes its customer communication channel harder to hijack.", nextStageId: "business-wa-033-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "business-wa-033-3a2", optionKey: "rely-on-sms-code-only", optionText: "Rely on the SMS code alone and let any employee who holds the phone manage the account.", feedback: "A single SMS code and uncontrolled administrator access create avoidable weaknesses. Use additional verification and clear ownership.", consequence: "A future caller may repeat the same takeover attempt.", nextStageId: "business-wa-033-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "business-wa-033-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected the business messaging account", prompt: "You refused to share the registration code, verified the claim independently and strengthened two-step verification and administrator controls. Keep recovery information secure, review linked devices and train every staff member who handles the business number.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "business-wa-033-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided one mistake but left the account exposed", prompt: "The immediate attempt may have failed, but account access and staff practices still need attention. Review linked devices, enable additional verification, restrict administration and remind staff that registration codes and PINs must never be shared.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "business-wa-033-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business account may be controlled by a fraudster", prompt: "Treat this as an active account-takeover incident. Warn customers, suppliers and staff through channels the business still controls; clearly state that payment instructions from the compromised account must not be trusted until recovery is confirmed. Notify management and follow the platform's official account-recovery process. Contact the business's mobile operator through an official channel if SIM or number control is also in doubt. Preserve screenshots, message timestamps, caller details and customer reports. Check with the finance team for payments made to suspicious beneficiaries and advise affected customers to contact their banks promptly through official channels. After recovery, review linked devices, administrator access and two-step verification, and investigate whether other business accounts were exposed.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
