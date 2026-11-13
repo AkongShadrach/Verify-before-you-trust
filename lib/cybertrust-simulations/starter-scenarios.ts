@@ -25774,4 +25774,217 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-sim-swap-refund-022",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-pos-terminal-is-swapped-after-your-payment",
+  "title": "The POS Terminal Is Swapped After Your Payment",
+  "summary": "After a card payment, a merchant says the first terminal failed and asks the customer to tap or insert the card on a second device. The learner must identify the risk of duplicate or unauthorised transactions and verify the first transaction before retrying.",
+  "scenarioBrief": "You buy a household appliance for ₦86,000 at an electronics shop in Onitsha, Anambra State. You insert your debit card into the POS terminal, enter your PIN and wait. The terminal displays PROCESSING for several seconds, then the shop attendant says the device has frozen. A second attendant arrives with another POS terminal and says you must repeat the payment immediately or the shop cannot release the item. Your phone has not yet received a debit alert, but you know that alerts can be delayed. The first terminal is still on the counter, and the attendant is unwilling to show you a transaction status or receipt. You must decide whether to pay again, how to check the first transaction and what evidence to preserve.",
+  "learnerContext": "A delayed alert or a terminal that appears frozen does not prove that a transaction failed. Repeating a card payment before checking the first transaction can cause a duplicate debit. Do not surrender your card or PIN, and do not allow staff to move your card between devices without your oversight. Ask for the first terminal's transaction status or receipt, check your own bank app or contact the bank through an official channel, and obtain a reference for any pending or disputed transaction. Only retry when the first transaction's status has been established and the bank or payment provider's guidance supports it.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Recognise that a processing or frozen POS terminal does not establish transaction failure.",
+    "Avoid repeating a card payment before checking the status of the first transaction.",
+    "Keep control of the payment card and protect the PIN during terminal changes.",
+    "Preserve receipts, terminal details and transaction references when disputing a payment."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pos-terminal-swap-evidence",
+      "promptTitle": "Review the two-terminal payment situation",
+      "instructions": "Examine the simulated first-terminal status and the attendant's request to use a second device. Determine what must be verified before another payment is attempted.",
+      "simulatedEvidence": [
+        {
+          "label": "First POS terminal display",
+          "simulated": true,
+          "filename": "first-pos-terminal-status.txt",
+          "content": "[SIMULATED TERMINAL DISPLAY] Merchant: Onyx Home Appliances, Onitsha. Amount: ₦86,000.00. Status: PROCESSING — PLEASE WAIT. Terminal ID: POS-ON-4418. No final approval or decline message displayed. Date: 13 November 2026. Time: 4:32 PM."
+        },
+        {
+          "label": "Second terminal request",
+          "simulated": true,
+          "filename": "second-pos-terminal-request.txt",
+          "content": "[SIMULATED OBSERVATION] Attendant says: 'This machine has frozen. Use this other terminal now. Your bank alert has not come, so the first payment did not go through. We need you to enter your PIN again.'"
+        },
+        {
+          "label": "Customer bank app",
+          "simulated": true,
+          "filename": "customer-bank-app-status.txt",
+          "content": "[SIMULATED APP VIEW] Recent transactions: No new POS debit visible yet. Last refresh: 4:33 PM. Mobile alerts may be delayed. The absence of a new entry at this instant does not prove that the processing transaction failed."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pos-swap-q1",
+          "question": "What does the first terminal's PROCESSING status mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The payment definitely failed because no alert has arrived."
+            },
+            {
+              "id": "b",
+              "text": "The transaction outcome is not yet confirmed, so it should be checked before retrying."
+            },
+            {
+              "id": "c",
+              "text": "The customer must immediately pay again on another terminal."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A processing status is not a final decline. Alerts can be delayed and the transaction may still complete. Establish its status before initiating another payment."
+        },
+        {
+          "id": "pos-swap-q2",
+          "question": "What should you do before allowing a second card transaction?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Verify the first transaction's status through the terminal receipt/status and your bank's official channel."
+            },
+            {
+              "id": "b",
+              "text": "Repeat the payment because the attendant says the first terminal froze."
+            },
+            {
+              "id": "c",
+              "text": "Give the attendant your PIN so they can check both terminals."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Check the first transaction with the merchant's payment record and your bank through an official channel. Do not share your PIN or repeat the payment while the status is unresolved."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pos-swap-1",
+      "stageKey": "do-not-repeat-unconfirmed-payment",
+      "type": "decision",
+      "title": "The attendant asks you to pay again",
+      "prompt": "The first terminal still says PROCESSING. The attendant insists that you use a second terminal immediately. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pos-swap-1a",
+          "optionKey": "pause-and-check-first-transaction",
+          "optionText": "Pause the second payment. Ask the attendant to check the first terminal's status and receipt before you consider another transaction.",
+          "feedback": "Correct. A processing transaction has no confirmed outcome yet. Repeating it immediately could create a duplicate debit.",
+          "consequence": "You avoid initiating a second payment while the first is unresolved.",
+          "nextStageId": "pos-swap-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-swap-1b",
+          "optionKey": "pay-again-immediately",
+          "optionText": "Insert your card into the second terminal and pay again because no alert has arrived.",
+          "feedback": "A missing alert does not prove the first transaction failed. The first payment may still complete, leaving you with two debits.",
+          "consequence": "You may be charged twice for the same purchase.",
+          "nextStageId": "pos-swap-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pos-swap-2",
+      "stageKey": "verify-first-terminal-record",
+      "type": "decision",
+      "title": "You need proof of the first transaction's status",
+      "prompt": "What evidence should you request and check before proceeding?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pos-swap-2a",
+          "optionKey": "obtain-status-and-check-bank-records",
+          "optionText": "Ask for the first terminal's final status or receipt, record its terminal ID and transaction reference, and check your own bank records or official support channel.",
+          "feedback": "Correct. A final terminal status and bank-side record help establish whether the first payment was approved, declined or remains pending.",
+          "consequence": "You have evidence to decide whether another payment is appropriate.",
+          "nextStageId": "pos-swap-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "pos-swap-2b",
+          "optionKey": "rely-on-attendant-assurance",
+          "optionText": "Accept the attendant's verbal assurance that the first payment failed without asking for a status or checking your bank.",
+          "feedback": "A verbal assurance is not a transaction record. Request the first terminal's result and verify it through your own bank records.",
+          "consequence": "You may make a second payment while the first transaction is still active or completed.",
+          "nextStageId": "pos-swap-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        }
+      ]
+    },
+    {
+      "id": "pos-swap-3",
+      "stageKey": "protect-card-and-retry-only-when-confirmed",
+      "type": "decision",
+      "title": "The shop still wants to complete the sale",
+      "prompt": "The first transaction is confirmed as declined by the bank. If you choose to retry, how should you proceed?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pos-swap-3a",
+          "optionKey": "retry-after-confirmed-decline",
+          "optionText": "Only after confirming the decline, review the amount and merchant details on the second terminal, keep your card in sight and enter your PIN privately yourself.",
+          "feedback": "Correct. Once the first payment is confirmed declined, a retry may be appropriate. Still verify the second terminal's amount and protect your PIN.",
+          "consequence": "You complete any retry with the first transaction's status established and your card security maintained.",
+          "nextStageId": "pos-swap-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-swap-3b",
+          "optionKey": "hand-card-and-pin-to-attendant",
+          "optionText": "Hand your card to the attendant and tell them your PIN so they can finish the second payment quickly.",
+          "feedback": "Never disclose your PIN or surrender control of your card. A legitimate payment requires you to enter your PIN privately on the terminal.",
+          "consequence": "Your card and account credentials may be compromised.",
+          "nextStageId": "pos-swap-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 34
+        }
+      ]
+    },
+    {
+      "id": "pos-swap-safe",
+      "stageKey": "duplicate-payment-risk-avoided",
+      "type": "outcome",
+      "title": "You verified the first transaction before retrying",
+      "riskOutcomeScore": 10,
+      "prompt": "You did not repeat the payment while the first terminal was processing. You checked the first transaction's status through reliable records and retried only after the bank confirmed a decline, while keeping control of your card and PIN. Keep the receipt and transaction reference for the completed payment and review your account for any unexpected duplicate debit.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pos-swap-risk",
+      "stageKey": "duplicate-or-unauthorised-payment-risk",
+      "type": "outcome",
+      "title": "You may have created a duplicate payment or exposed your card",
+      "riskOutcomeScore": 92,
+      "prompt": "Repeating an unresolved payment or sharing your PIN can lead to duplicate debits or unauthorised activity. Stop further transactions. Check your own bank records and contact the bank through an independently verified official channel. Report both terminal details and any possible duplicate debit, preserve receipts and references, and ask the bank to secure the card if its details or PIN may have been exposed.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
