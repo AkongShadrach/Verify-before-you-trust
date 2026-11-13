@@ -9313,5 +9313,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-vendor-bank-detail-change-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "vendor-bank-account-change-invoice-interception",
+    title: "The Supplier Email That Quietly Changes the Bank Account",
+    summary: "A business receives a convincing supplier email requesting an urgent change to invoice payment details, but the message may come from a compromised or lookalike account.",
+    scenarioBrief: "You handle payments for a Nigerian business. An email arrives in an existing supplier conversation with a revised invoice and new bank details. The sender says the supplier has changed banks and asks you to pay before close of business. The email appears familiar and references a real outstanding invoice, but the account name differs slightly. You must assess the change, coordinate verification and respond if a transfer has already been made.",
+    learnerContext: "Supplier impersonation and business email compromise • Nigeria",
+    difficulty: "advanced",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Identify indicators of supplier impersonation, email compromise and invoice-payment redirection.",
+      "Validate bank-detail changes using a previously established trusted contact channel and dual approval.",
+      "Avoid relying on reply-to addresses, familiar email threads or caller-supplied contact details as sole verification.",
+      "Coordinate prompt bank notification, internal containment and evidence preservation after a suspected fraudulent transfer."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-vendor-bank-change-001",
+        promptTitle: "Analyse the supplier's revised payment instruction",
+        instructions: "Review the fictional email and invoice comparison. These are simulated training materials and do not identify a real supplier, bank, company or account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional supplier email",
+            filename: "SIMULATED_supplier_bank_change.eml.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nFrom: accounts@northstar-suppllers.example\nSubject: URGENT: Updated bank details for Invoice NS-2048\n\nGood afternoon,\nPlease note that our bank has changed. Kindly disregard the account on the previous invoice and remit today's payment to the new account below before 4:00 PM to avoid delivery suspension. Please keep this update within the accounts team while our transition is completed.\n\nThe message is part of an existing email thread. The sender address contains a subtle spelling difference from the supplier's previously verified domain.\n\nTraining clue: an existing thread can be compromised or spoofed. Urgency, secrecy and changed payment details require out-of-band verification.",
+            simulated: true
+          },
+          {
+            label: "Fictional invoice comparison",
+            filename: "SIMULATED_invoice_comparison.txt",
+            content: "[SIMULATED DOCUMENT — FICTIONAL]\nOriginal invoice: NS-2048\nSupplier: Northstar Supplies Ltd\nBeneficiary name: NORTHSTAR SUPPLIES LTD\nPreviously verified account: ending 4412\n\nRevised invoice: NS-2048-R1\nBeneficiary name: NORTHSTAR SUPPLY SERVICES\nNew account: ending 9087\n\nAmount and invoice number are unchanged. No signed amendment or independently confirmed bank-change notice is attached.\n\nTraining clue: a matching invoice number and amount do not validate a changed beneficiary or account.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "vendor-change-q1",
+            question: "What is the strongest verification step before paying an invoice with changed bank details?",
+            options: [
+              { id: "a", text: "Reply to the email and ask the sender to confirm the new account" },
+              { id: "b", text: "Call a previously verified supplier contact using a number already held in company records, then follow the organisation's independent approval process" },
+              { id: "c", text: "Pay a small test amount to the new account and ask the sender to confirm receipt" }
+            ],
+            correctOptionId: "b",
+            explanation: "A reply may reach an attacker controlling the email thread. Verify the change using a previously established trusted contact channel and require the normal independent approval controls before changing beneficiary details."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "vendor-change-1",
+        stageKey: "unexpected-bank-change",
+        type: "decision",
+        title: "A familiar supplier sends new bank details",
+        prompt: "An email in an existing supplier thread requests an urgent bank-account change for a genuine outstanding invoice. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "vendor-change-1a",
+            optionKey: "freeze-payment-and-verify",
+            optionText: "Pause payment and verify the change with a previously trusted supplier contact using contact details already held in company records.",
+            feedback: "Correct. Treat every beneficiary change as a high-risk request and verify it through a separate, established channel.",
+            consequence: "You prevent the email conversation itself from becoming the only source of authority for a payment change.",
+            nextStageId: "vendor-change-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "vendor-change-1b",
+            optionKey: "pay-before-cutoff",
+            optionText: "Update the beneficiary and pay before the stated deadline because the invoice and conversation are familiar.",
+            feedback: "A real invoice can be intercepted or altered. Familiarity with the thread does not authenticate new payment instructions.",
+            consequence: "You may redirect a legitimate supplier payment to an attacker-controlled account.",
+            nextStageId: "vendor-change-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "vendor-change-2a",
+        stageKey: "independent-contact-check",
+        type: "decision",
+        title: "You prepare to verify the change",
+        prompt: "The email provides a phone number for the supplier's new finance officer. How should you use it?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "vendor-change-2a1",
+            optionKey: "use-recorded-contact",
+            optionText: "Call the supplier using a previously verified number from your vendor records or an independently confirmed official source, not the number in the email.",
+            feedback: "Correct. A number supplied in the suspicious message may be controlled by the same attacker.",
+            consequence: "You move verification outside the potentially compromised communication channel.",
+            nextStageId: "vendor-change-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "vendor-change-2a2",
+            optionKey: "call-email-supplied-number",
+            optionText: "Call the new number in the email because it is described as the supplier's finance department.",
+            feedback: "The sender controls the information in the email. A call to a supplied number may simply connect you to the impersonator.",
+            consequence: "You may receive false confirmation from someone involved in the attempted redirection.",
+            nextStageId: "vendor-change-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "vendor-change-2b",
+        stageKey: "payment-already-initiated",
+        type: "decision",
+        title: "The payment process has already started",
+        prompt: "You entered the new beneficiary details, and a colleague is preparing to authorise the transfer. What is the safest immediate action?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "vendor-change-2b1",
+            optionKey: "halt-pending-approval",
+            optionText: "Stop the pending payment and beneficiary change, alert the authorised approver and begin independent supplier verification.",
+            feedback: "Correct. Use the available payment controls to pause the transaction before funds leave the business.",
+            consequence: "You create an opportunity to catch the redirection before the transfer is completed.",
+            nextStageId: "vendor-change-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "vendor-change-2b2",
+            optionKey: "approve-to-avoid-delay",
+            optionText: "Approve the payment because the colleague has checked that the invoice amount matches the purchase order.",
+            feedback: "A matching amount and purchase order do not validate a changed beneficiary. Payment details must be verified separately.",
+            consequence: "A fraudulent account may receive a legitimate supplier payment.",
+            nextStageId: "vendor-change-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "vendor-change-3a",
+        stageKey: "supplier-contact-response",
+        type: "decision",
+        title: "The known supplier contact answers",
+        prompt: "The contact from your existing vendor records says they did not request a bank change and asks you to forward the suspicious email. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "vendor-change-3a1",
+            optionKey: "report-possible-compromise",
+            optionText: "Do not use the new details. Notify the supplier through the verified channel, alert your internal finance or security team, and preserve the original email with its headers.",
+            feedback: "Correct. The supplier may need to investigate a compromised mailbox or spoofed domain, while your organisation protects its payment process.",
+            consequence: "You coordinate containment and preserve technical evidence for investigation.",
+            nextStageId: "vendor-change-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "vendor-change-3a2",
+            optionKey: "forward-and-continue-payment",
+            optionText: "Forward the message to the supplier and continue paying the revised account while they investigate.",
+            feedback: "Do not proceed with the disputed beneficiary. Forwarding the email does not make the new payment instruction safe.",
+            consequence: "Your organisation may still send funds to the fraudulent account.",
+            nextStageId: "vendor-change-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "vendor-change-3b",
+        stageKey: "attacker-controlled-confirmation",
+        type: "decision",
+        title: "The supplied number confirms the change",
+        prompt: "The person who answers the email-supplied number confidently confirms the new account and repeats details from the invoice. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "vendor-change-3b1",
+            optionKey: "seek-second-independent-control",
+            optionText: "Treat that confirmation as untrusted and contact the supplier through the previously verified contact route before making any change.",
+            feedback: "Correct. Information about the invoice may have been obtained from the email thread. Confirmation must come from a channel independent of the request.",
+            consequence: "You prevent an attacker from validating their own instructions.",
+            nextStageId: "vendor-change-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "vendor-change-3b2",
+            optionKey: "accept-confident-confirmation",
+            optionText: "Accept the confirmation because the person knows the invoice number and amount.",
+            feedback: "Invoice details may be visible to someone who has intercepted the conversation. They do not prove authority over the supplier account.",
+            consequence: "You may rely on an attacker-controlled verification loop.",
+            nextStageId: "vendor-change-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "vendor-change-3c",
+        stageKey: "dual-approval-review",
+        type: "decision",
+        title: "The payment is paused for review",
+        prompt: "The supplier confirms the change was not authorised. A senior colleague says the business should still pay the new account because the supplier is waiting. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "vendor-change-3c1",
+            optionKey: "enforce-beneficiary-change-controls",
+            optionText: "Keep the payment blocked, document the attempted change and require the supplier to complete the organisation's independently verified beneficiary-change process before any payment.",
+            feedback: "Correct. A verbal instruction or seniority does not replace payment controls. Require documented verification and the normal dual-approval process.",
+            consequence: "You preserve separation of duties and prevent an unauthorised account change.",
+            nextStageId: "vendor-change-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "vendor-change-3c2",
+            optionKey: "override-control-for-urgency",
+            optionText: "Allow the senior colleague to override the process to avoid delaying the supplier.",
+            feedback: "Urgency should not bypass a control designed to prevent payment diversion. Escalate the issue through the organisation's approved process.",
+            consequence: "A rushed override may expose the business to a significant fraudulent transfer.",
+            nextStageId: "vendor-change-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "vendor-change-3d",
+        stageKey: "transfer-sent-to-new-account",
+        type: "decision",
+        title: "The transfer has been sent",
+        prompt: "The supplier says no payment arrived, and your bank confirms that the transfer went to the new beneficiary. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "vendor-change-3d1",
+            optionKey: "urgent-bank-recall-and-incident-response",
+            optionText: "Contact your bank immediately through an official channel to report suspected payment diversion and request urgent recall or tracing; alert internal finance and security teams and preserve the email evidence.",
+            feedback: "Correct. Time matters. Ask the bank what recall, trace or beneficiary-bank notification steps are possible, while preserving the full incident record.",
+            consequence: "You initiate an urgent response, although recovery is not guaranteed.",
+            nextStageId: "vendor-change-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "vendor-change-3d2",
+            optionKey: "pay-supplier-again-and-investigate-later",
+            optionText: "Pay the supplier again using the original account and investigate the first transfer later.",
+            feedback: "Do not make another payment before coordinating with your bank and internal incident team. First establish exposure and prevent additional loss.",
+            consequence: "The business may suffer a second loss while the first transfer remains unresolved.",
+            nextStageId: "vendor-change-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "vendor-change-safe",
+        stageKey: "payment-protected-outcome",
+        type: "outcome",
+        title: "You prevented the payment diversion",
+        prompt: "You paused the transaction and verified the supplier's instructions using a previously established trusted contact route. You preserved the email and notified the supplier and internal teams. Keep beneficiary changes subject to documented independent verification and dual approval. Treat future changes as high risk even when they arrive in an existing email thread.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "vendor-change-caution",
+        stageKey: "incident-response-outcome",
+        type: "outcome",
+        title: "You have initiated an incident response",
+        prompt: "The transfer may have reached an unauthorised beneficiary. Contact your bank immediately through an official channel and request tracing, recall or other available action. Notify internal finance and security leadership and the genuine supplier using trusted contact details. Preserve the original email with headers, revised invoice, approval records, beneficiary details, bank references and relevant communications. Recovery is not guaranteed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "vendor-change-risk",
+        stageKey: "financial-exposure-outcome",
+        type: "outcome",
+        title: "The business may have suffered payment diversion",
+        prompt: "Stop further payments to the changed beneficiary. Contact your bank promptly through an official channel, alert internal finance and security teams, and notify the genuine supplier using a previously verified contact route. Preserve the email headers, invoice versions, account details, approvals, messages and transaction references. Do not pay a second invoice until the incident is understood and the legitimate beneficiary is confirmed.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
