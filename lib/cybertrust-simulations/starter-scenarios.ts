@@ -9969,6 +9969,176 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-adware-wallpaper-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-wallpaper-app-that-fills-your-phone-with-ads",
+    title: "The Wallpaper App That Fills Your Phone With Ads",
+    summary: "After installing a free wallpaper app, the learner sees intrusive pop-ups even outside the app and notices unusual battery and data use. They must identify possible adware and remove it safely.",
+    scenarioBrief: "You install a free wallpaper app after seeing an attractive advert in a social media group. At first it works normally. Later, full-screen adverts begin appearing while you are using WhatsApp and browsing other apps. Your phone's battery drains faster and mobile data usage rises. A pop-up claims your phone is infected and offers a 'cleaner' download. You are unsure whether the adverts are ordinary app advertising or a sign that something unwanted is running in the background. You need to investigate without installing another suspicious app or tapping the pop-ups.",
+    learnerContext: "Beginner Android security • Adware, intrusive pop-ups and safe app removal",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise signs of intrusive adware, including adverts appearing outside the app that introduced them.",
+      "Use Android settings to review recently installed apps and identify unusual battery or data use.",
+      "Remove suspicious apps safely and avoid fake infection warnings and cleaner-download traps."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-adware-001",
+        promptTitle: "Review the unusual phone behaviour",
+        instructions: "Consider the timing of the pop-ups and the phone's battery and data usage. A single advert inside a free app may be normal, but persistent full-screen adverts outside the app and sudden resource use deserve investigation.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Android usage observations",
+            filename: "SIMULATED_wallpaper_app_activity.txt",
+            content: "[SIMULATED DEVICE OBSERVATIONS]\nRecently installed: 'HD Wallpaper Paradise' from a social media download link.\nBehaviour: Full-screen adverts appear while WhatsApp and the browser are open.\nBattery: The wallpaper app shows unusually high background battery use.\nMobile data: The app has used significantly more background data than expected.\nPop-up message: 'Your phone has 7 viruses. Install Super Cleaner now.'\n\nAssessment: The pattern may indicate intrusive advertising software or an untrusted app. Do not tap the warning or install its recommended cleaner. Review the app through Android Settings and remove it if untrusted.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "adware-q1",
+            question: "Which observation most strongly suggests the app may be behaving like adware?",
+            options: [
+              { id: "a", text: "Full-screen adverts appear over unrelated apps after the wallpaper app was installed, alongside unusual background battery and data use" },
+              { id: "b", text: "A wallpaper preview displays an advert while you are browsing wallpapers inside the app" },
+              { id: "c", text: "The phone asks whether you want to change the wallpaper" }
+            ],
+            correctOptionId: "a",
+            explanation: "Advertising inside a free app can be expected, but intrusive adverts appearing over unrelated apps and unusual background activity are warning signs. Investigate the recently installed app rather than trusting the pop-up's cleaner offer."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "adware-1",
+        stageKey: "intrusive-advertisements",
+        type: "decision",
+        title: "Adverts appear even when the wallpaper app is closed",
+        prompt: "You notice full-screen adverts appearing while you are using other apps. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "adware-1a",
+            optionKey: "investigate-recent-install",
+            optionText: "Avoid tapping the adverts, open Android Settings and review recently installed apps and their battery or data usage to identify what changed.",
+            feedback: "Correct. Check the device itself rather than following links in the pop-ups. The timing and background usage can help identify the app responsible.",
+            consequence: "You begin investigating the likely source without exposing yourself to another download or scam.",
+            nextStageId: "adware-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "adware-1b",
+            optionKey: "install-pop-up-cleaner",
+            optionText: "Tap the warning and install the cleaner it recommends because it says your phone has viruses.",
+            feedback: "Incorrect. Fake infection warnings commonly use fear to persuade people to install more unwanted software or disclose information.",
+            consequence: "You may install another untrusted app and make the problem worse.",
+            nextStageId: "adware-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 24
+          }
+        ]
+      },
+      {
+        id: "adware-2a",
+        stageKey: "identify-suspicious-app",
+        type: "decision",
+        title: "The wallpaper app is using unusual resources",
+        prompt: "Android Settings shows that HD Wallpaper Paradise was installed shortly before the pop-ups began and is using substantial background data. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "adware-2a1",
+            optionKey: "uninstall-suspicious-wallpaper-app",
+            optionText: "Uninstall the wallpaper app through Android Settings or the official app manager, then check whether the pop-ups stop.",
+            feedback: "Correct. Remove the likely source using the phone's trusted settings. Do not use links or uninstall instructions supplied by the pop-up itself.",
+            consequence: "You remove the suspicious app and can observe whether normal phone behaviour returns.",
+            nextStageId: "adware-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -16
+          },
+          {
+            id: "adware-2a2",
+            optionKey: "ignore-background-activity",
+            optionText: "Keep the app because it is only a wallpaper app and adverts cannot affect other parts of the phone.",
+            feedback: "Incorrect. An app that displays intrusive adverts outside its own interface may be abusing permissions or using unwanted background behaviour.",
+            consequence: "The intrusive activity and unexpected data or battery use may continue.",
+            nextStageId: "adware-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "adware-3a",
+        stageKey: "check-device-and-prevent-reinstallation",
+        type: "decision",
+        title: "The pop-ups have stopped",
+        prompt: "After uninstalling the wallpaper app, the adverts disappear. What should you do to reduce the chance of the problem returning?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "adware-3a1",
+            optionKey: "run-built-in-check-and-review-source",
+            optionText: "Run the phone's built-in security scan, review other recently installed apps, update Android and install future apps only from trusted official stores after checking the developer and reviews.",
+            feedback: "Correct. A built-in security check and a review of recent installs help identify other unwanted apps. Official stores reduce risk but do not guarantee every app is safe, so still check the developer and requested access.",
+            consequence: "You complete a basic device check and improve your app-installation habits.",
+            nextStageId: "adware-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "adware-3a2",
+            optionKey: "install-another-cleaner",
+            optionText: "Install a different cleaner from an advert to make sure the phone is protected.",
+            feedback: "Incorrect. Do not respond to scare messages by downloading another unknown app. Use built-in security features or a reputable security provider obtained through its official channel.",
+            consequence: "You may introduce another unwanted application instead of resolving the cause.",
+            nextStageId: "adware-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 16
+          }
+        ]
+      },
+      {
+        id: "adware-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 10,
+        title: "You removed the source of the intrusive adverts",
+        prompt: "You checked recent app activity, identified the suspicious wallpaper app, removed it through Android Settings and ran a built-in security check. Be cautious with free apps promoted through unknown links. Review developer details, recent reviews, requested permissions and unusual battery or data use when an app behaves unexpectedly.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "adware-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 90,
+        title: "Unwanted software may still be affecting your phone",
+        prompt: "You may have installed additional unwanted software or allowed intrusive activity to continue. Stop tapping the pop-ups. Use Android Settings to review recently installed apps, battery and data usage, remove unfamiliar apps, and check for unusual permissions or display-over-other-apps access. Run the device's built-in security scan and update the phone. If the pop-ups continue or an app cannot be removed, seek trusted technical assistance before resetting the device.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
