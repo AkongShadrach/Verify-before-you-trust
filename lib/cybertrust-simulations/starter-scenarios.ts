@@ -25309,4 +25309,256 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-cash-deposit-short-credit-020",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-cash-deposit-machine-credits-less-than-you-inserted",
+  "title": "The Cash Deposit Machine Credits Less Than You Inserted",
+  "summary": "A cash deposit machine accepts a bundle of notes but credits less than the amount inserted. A bystander offers an unofficial way to correct the difference, testing the learner's ability to preserve evidence and report a cash discrepancy safely.",
+  "scenarioBrief": "You visit a bank branch in Ilorin, Kwara State, to deposit ₦250,000 into your business account using the cash deposit machine. You count the notes before inserting them. The machine accepts the cash, displays a counting summary of ₦220,000 and then credits ₦220,000 to your account. You are certain the bundle contained ₦250,000. A person waiting nearby says the machine sometimes rejects notes internally and offers to help you open another deposit session to 'recover' the missing ₦30,000. A branch attendant at a nearby desk tells you to leave the machine and report the discrepancy, but you are worried the bank will not believe you without a receipt. You must protect your account, preserve the available evidence and raise a formal cash-deposit dispute.",
+  "learnerContext": "A cash deposit machine discrepancy should be handled through the bank's formal investigation process. Do not let strangers inspect the machine, retrieve notes, or guide you through another deposit. Preserve the deposit receipt, transaction reference, machine ID, date, time, amount inserted and amount credited. If no receipt printed, record the details immediately and report the missing receipt as part of the complaint. Use a bank employee whose identity you can verify inside the branch or an official bank channel, and obtain a complaint reference. Do not assume the machine will automatically credit the difference.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Respond safely when a cash deposit machine credits less than the amount inserted.",
+    "Recognise the risks of allowing strangers to access or manipulate a deposit machine.",
+    "Preserve transaction, machine and cash-count evidence for a formal investigation.",
+    "Escalate a cash deposit discrepancy through verified bank channels and track the complaint."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "cash-deposit-short-credit-evidence",
+      "promptTitle": "Investigate the cash deposit discrepancy",
+      "instructions": "Review the simulated deposit record and the bystander's offer. Identify the mismatch and decide what evidence to preserve before reporting the incident.",
+      "simulatedEvidence": [
+        {
+          "label": "Cash deposit machine summary",
+          "simulated": true,
+          "filename": "cdm-deposit-summary.txt",
+          "content": "[SIMULATED MACHINE RECORD] Cash inserted: customer-reported ₦250,000.00. Notes counted and accepted by machine: ₦220,000.00. Amount credited: ₦220,000.00. Difference reported by customer: ₦30,000.00. Machine ID: CDM-ILR-0084. Location: Bank branch, Ilorin, Kwara State. Date: 13 November 2026. Time: 11:26 AM. Transaction reference: CDM1311261126. Receipt printed: YES."
+        },
+        {
+          "label": "Account credit alert",
+          "simulated": true,
+          "filename": "cash-deposit-credit-alert.txt",
+          "content": "[SIMULATED BANK ALERT] Credit: ₦220,000.00. Channel: Cash Deposit Machine. Date: 13 November 2026. Time: 11:26 AM. Reference: CDM1311261126. The alert confirms the credited amount, not the total amount originally inserted."
+        },
+        {
+          "label": "Bystander's offer",
+          "simulated": true,
+          "filename": "cdm-bystander-offer.txt",
+          "content": "[SIMULATED OBSERVATION] A person nearby says: 'The machine keeps some notes inside. Start another deposit and let me check the cash slot. I know how to make it release the balance.'"
+        },
+        {
+          "label": "Branch reporting instruction",
+          "simulated": true,
+          "filename": "bank-branch-reporting-note.txt",
+          "content": "[SIMULATED BRANCH NOTICE] For cash deposit discrepancies, do not permit unauthorised persons to access the machine. Report the issue to identified branch staff or through official bank support. Retain the receipt and transaction reference."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "cdm-short-credit-q1",
+          "question": "Which record best confirms the amount credited to your account?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The bystander's estimate of how much cash the machine retained."
+            },
+            {
+              "id": "b",
+              "text": "Your bank credit alert and deposit transaction reference, compared with the amount you counted before deposit."
+            },
+            {
+              "id": "c",
+              "text": "A verbal promise that the machine will correct the difference later."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The bank alert and transaction reference establish the amount credited. Compare them with your recorded cash count and deposit receipt to document the discrepancy."
+        },
+        {
+          "id": "cdm-short-credit-q2",
+          "question": "What should you do if the machine does not print a receipt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave and rely on memory in case the bank asks later."
+            },
+            {
+              "id": "b",
+              "text": "Allow a bystander to open the machine and look for the missing notes."
+            },
+            {
+              "id": "c",
+              "text": "Record the machine ID, time, amount inserted and credited, preserve the alert, and report the missing receipt through official bank staff or support."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Even without a receipt, the machine ID, time, amount and account alert provide useful information for the bank's investigation. Do not let an unauthorised person access the machine."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "cdm-short-1",
+      "stageKey": "reject-bystander-machine-access",
+      "type": "decision",
+      "title": "A stranger offers to recover the missing cash",
+      "prompt": "The bystander asks you to start another deposit and offers to inspect the cash slot. What is the safest response?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "cdm-short-1a",
+          "optionKey": "refuse-and-secure-area",
+          "optionText": "Decline the offer. Do not let the person touch the machine or your cash. Step away and seek help from identifiable bank staff.",
+          "feedback": "Correct. An unknown person should not access a deposit machine or handle a cash discrepancy. Their offer could be an attempt to tamper with the machine or distract you.",
+          "consequence": "You prevent unauthorised access to the machine and keep the incident within the bank's control.",
+          "nextStageId": "cdm-short-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "cdm-short-1b",
+          "optionKey": "allow-stranger-to-inspect-machine",
+          "optionText": "Let the bystander inspect the cash slot because they claim to know how the machine works.",
+          "feedback": "This gives an unknown person an opportunity to tamper with the machine, interfere with evidence or distract you while targeting your cash or account.",
+          "consequence": "The missing cash and your deposit evidence may be further compromised.",
+          "nextStageId": "cdm-short-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 34
+        }
+      ]
+    },
+    {
+      "id": "cdm-short-2",
+      "stageKey": "preserve-deposit-evidence",
+      "type": "decision",
+      "title": "You need to document the difference",
+      "prompt": "The machine credited ₦220,000, but you counted ₦250,000 before inserting the notes. What should you preserve?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "cdm-short-2a",
+          "optionKey": "record-amounts-and-machine-details",
+          "optionText": "Keep the receipt and bank alert. Record the amount inserted, amount credited, ₦30,000 difference, machine ID, date, time and transaction reference.",
+          "feedback": "Correct. The receipt and alert document the transaction, while the machine identifier and exact time help the bank investigate the cash-count discrepancy.",
+          "consequence": "You have a clear evidence trail for the formal complaint.",
+          "nextStageId": "cdm-short-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "cdm-short-2b",
+          "optionKey": "rely-on-memory-only",
+          "optionText": "Leave without recording the machine details because the bank should already have the transaction.",
+          "feedback": "The bank's system may contain transaction data, but recording the machine ID, time, receipt and discrepancy helps identify the specific event and supports your report.",
+          "consequence": "Important details may be harder to recall or provide later.",
+          "nextStageId": "cdm-short-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 18
+        }
+      ]
+    },
+    {
+      "id": "cdm-short-3",
+      "stageKey": "report-through-verified-bank-channel",
+      "type": "decision",
+      "title": "You are ready to report the short credit",
+      "prompt": "How should you raise the discrepancy with the bank?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "cdm-short-3a",
+          "optionKey": "report-to-identified-bank-staff",
+          "optionText": "Report the issue to identifiable branch staff or contact the bank through an independently verified official channel. Provide the evidence and request a complaint reference.",
+          "feedback": "Correct. A formal complaint allows the bank to investigate the machine's cash records and reconcile the deposit. Keep the reference for follow-up.",
+          "consequence": "The discrepancy is recorded through an authenticated bank process.",
+          "nextStageId": "cdm-short-4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "cdm-short-3b",
+          "optionKey": "use-bystander-contact",
+          "optionText": "Give your transaction details to the bystander, who says they know a technician that can arrange the missing credit.",
+          "feedback": "An unknown intermediary is not an authenticated bank representative. Sharing transaction information with them could expose you to further manipulation.",
+          "consequence": "Your deposit details may be disclosed to an unauthorised person and the formal complaint delayed.",
+          "nextStageId": "cdm-short-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "cdm-short-4",
+      "stageKey": "track-formal-deposit-investigation",
+      "type": "decision",
+      "title": "The bank has opened a case",
+      "prompt": "A bank representative gives you a complaint reference and says the machine will be investigated. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "cdm-short-4a",
+          "optionKey": "retain-reference-and-follow-up",
+          "optionText": "Keep the complaint reference, receipt and alert. Ask for the expected follow-up process and monitor your account until the bank confirms the outcome.",
+          "feedback": "Correct. A reference number helps track the case. Keep all evidence and do not treat the missing amount as recovered until your bank records confirm the credit.",
+          "consequence": "You maintain a traceable record and can follow the investigation through official channels.",
+          "nextStageId": "cdm-short-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "cdm-short-4b",
+          "optionKey": "assume-automatic-credit",
+          "optionText": "Assume the machine will automatically credit the difference and discard the receipt.",
+          "feedback": "Do not assume an automatic correction. Keep the evidence and follow the bank's formal case process until the outcome is confirmed.",
+          "consequence": "You may lose useful evidence and fail to follow up on an unresolved short credit.",
+          "nextStageId": "cdm-short-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "cdm-short-safe",
+      "stageKey": "cash-deposit-discrepancy-formally-reported",
+      "type": "outcome",
+      "title": "You documented and reported the short credit safely",
+      "riskOutcomeScore": 10,
+      "prompt": "You refused unauthorised assistance, preserved the receipt and transaction details, and raised a formal complaint through the bank. Keep the case reference and monitor your account. The bank must investigate the discrepancy; do not assume the missing ₦30,000 has been credited until you verify it in your own account or receive confirmation through an official channel.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "cdm-short-risk",
+      "stageKey": "cash-deposit-discrepancy-handled-unsafely",
+      "type": "outcome",
+      "title": "Your cash or evidence may be at greater risk",
+      "riskOutcomeScore": 94,
+      "prompt": "Allowing a stranger to access the machine, failing to preserve evidence or relying on an unofficial intermediary can make the incident harder to investigate and may expose you to further loss. Stop the interaction, report the incident immediately to identifiable bank staff or through an independently verified bank channel, preserve all available transaction details and request a formal complaint reference.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
