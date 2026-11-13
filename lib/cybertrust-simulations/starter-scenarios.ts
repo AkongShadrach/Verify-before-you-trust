@@ -17407,4 +17407,218 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-profile-004",
+    "categoryId": "social-media-and-privacy",
+    "slug": "your-public-profile-reveals-too-much",
+    "title": "Your Public Profile Reveals Too Much",
+    "summary": "A learner's public profile contains personal details that can help strangers build a profile of their identity, routines and account recovery clues.",
+    "scenarioBrief": "You receive a message from someone you do not know who says they have been following your public posts. They mention your birthday, the school you attended and the name of your first pet. You realise that these details appear across your profile, old posts and comments. You must decide what to make private, what information to remove and how to respond to the stranger.",
+    "learnerContext": "You use social media to share photos, birthday updates and memories with friends. Your profile is public, and some old posts contain personal details you no longer think about. You also use memorable personal facts when setting up some online accounts.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 7,
+    "learningObjectives": [
+      "Identify personal information that can be pieced together from public profiles and older posts.",
+      "Understand how personal facts can support impersonation or password-reset attacks.",
+      "Review profile visibility, remove unnecessary personal details and avoid engaging with suspicious contacts."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "public-profile-review-evidence",
+        "promptTitle": "Review what a stranger can learn",
+        "instructions": "Inspect the simulated profile and identify details that could expose the learner to privacy or account-security risks.",
+        "simulatedEvidence": [
+          {
+            "label": "Public profile snapshot",
+            "simulated": true,
+            "content": "Profile visibility: Public.\nBio: Birthday: 12 August. Former student of Ugep Community Secondary School.\nPinned post: Throwback to my first pet, named Lucky.\nRecent public post: Celebrating my birthday with family at home.\nOld public comment: My first school was Ugep Community Primary School."
+          },
+          {
+            "label": "Unexpected direct message",
+            "simulated": true,
+            "content": "Message from an unfamiliar account: Happy birthday in advance! I know you went to Ugep Community Secondary School and your first pet was Lucky. We have a mutual friend. Can you confirm a few more details so I can add you to our alumni group?"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "public-profile-review-q1",
+            "question": "Why can the combination of these public details be risky?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A stranger can combine details from different posts to impersonate you or guess answers to account-recovery questions."
+              },
+              {
+                "id": "b",
+                "text": "A public profile automatically gives strangers access to your private messages."
+              },
+              {
+                "id": "c",
+                "text": "Birthday posts always reveal your account password."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Individual details may seem harmless, but together they can help someone impersonate you, craft convincing messages or guess weak security-question answers. They do not automatically reveal your password or private messages."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "profile-privacy-1",
+        "stageKey": "recognise-public-information",
+        "type": "decision",
+        "title": "A stranger knows details from your profile",
+        "prompt": "An unfamiliar person mentions your birthday, former school and first pet. You find all three details in public posts. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "profile-privacy-1a",
+            "optionKey": "review-public-profile",
+            "optionText": "Review your profile and older posts, identify unnecessary personal details and change the audience or remove information that should not be public.",
+            "feedback": "Correct. Start by understanding what is exposed and reducing information that strangers do not need to see.",
+            "consequence": "You reduce the amount of personal information available for strangers to collect.",
+            "nextStageId": "profile-privacy-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "profile-privacy-1b",
+            "optionKey": "share-more-details",
+            "optionText": "Reply with more personal details to prove that you are friendly and help the person recognise you.",
+            "feedback": "Do not provide additional personal information to an unknown contact simply because they already know some details.",
+            "consequence": "You may give the stranger more material for impersonation or targeted questions.",
+            "nextStageId": "profile-privacy-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "profile-privacy-2a",
+        "stageKey": "limit-profile-visibility",
+        "type": "decision",
+        "title": "You review your audience settings",
+        "prompt": "Your profile and several older posts are public. You mainly intend to share personal updates with people you know. What is the best adjustment?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "profile-privacy-2a1",
+            "optionKey": "restrict-audience-and-review-old-posts",
+            "optionText": "Set personal posts to an appropriate limited audience and use the platform's review tools to check older public posts, tags and profile details.",
+            "feedback": "Correct. Privacy settings should cover both future posts and information that was shared in the past.",
+            "consequence": "You reduce ongoing exposure, although people may already have copied information that was previously public.",
+            "nextStageId": "profile-privacy-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "profile-privacy-2a2",
+            "optionKey": "hide-only-new-posts",
+            "optionText": "Make only future posts private and assume the old public posts are no longer visible.",
+            "feedback": "Older posts may remain public even after you change the default audience for new content.",
+            "consequence": "Previously shared personal details may remain available to strangers.",
+            "nextStageId": "profile-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "profile-privacy-2b",
+        "stageKey": "respond-to-unknown-contact",
+        "type": "decision",
+        "title": "The stranger asks for more details",
+        "prompt": "The unfamiliar account asks you to confirm your date of birth and the name of another family member before adding you to a group. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "profile-privacy-2b1",
+            "optionKey": "do-not-confirm-personal-details",
+            "optionText": "Do not confirm the details. Verify the group through a known school or alumni contact and block or report the account if it behaves suspiciously.",
+            "feedback": "Correct. Verify the invitation through a contact you already trust and avoid confirming information that could be used to profile or impersonate you.",
+            "consequence": "You avoid giving an unknown person more information and reduce the chance of being drawn into a targeted scam.",
+            "nextStageId": "profile-privacy-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "profile-privacy-2b2",
+            "optionKey": "confirm-to-join-group",
+            "optionText": "Confirm the details because the person says the group is for former students.",
+            "feedback": "A claimed shared background is not proof of identity or a legitimate group invitation.",
+            "consequence": "You disclose additional personal facts that could be reused in impersonation attempts.",
+            "nextStageId": "profile-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "profile-privacy-3",
+        "stageKey": "protect-account-recovery",
+        "type": "decision",
+        "title": "You consider your account-recovery details",
+        "prompt": "You remember that one of your older accounts uses the name of your first pet as a security-question answer. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "profile-privacy-3a",
+            "optionKey": "replace-guessable-recovery-answer",
+            "optionText": "Change the recovery answer if the service allows it, use a unique hard-to-guess response where supported, and enable multi-factor authentication.",
+            "feedback": "Correct. Publicly discoverable facts should not be relied on as secret recovery answers. Use stronger recovery protections wherever available.",
+            "consequence": "You make it harder for someone to use information gathered from your profile to access the account.",
+            "nextStageId": "profile-privacy-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "profile-privacy-3b",
+            "optionKey": "keep-memorable-answer",
+            "optionText": "Keep the answer because it is easy to remember and the account has not been attacked before.",
+            "feedback": "A memorable answer is not secure if the information is already public or easy to discover.",
+            "consequence": "Someone who has collected your public details may be able to guess the recovery response.",
+            "nextStageId": "profile-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "profile-privacy-safe",
+        "stageKey": "profile-information-reduced",
+        "type": "outcome",
+        "riskOutcomeScore": 12,
+        "title": "You reduce the information strangers can collect",
+        "prompt": "You reviewed your public profile and older posts, limited the audience for personal updates, avoided confirming details to an unknown contact and strengthened an account-recovery answer that was based on public information. Continue reviewing tags, audience settings and recovery options periodically. Remember that changing privacy settings cannot retrieve information someone has already copied.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "profile-privacy-risk",
+        "stageKey": "personal-information-remains-exposed",
+        "type": "outcome",
+        "riskOutcomeScore": 78,
+        "title": "Personal details remain available for misuse",
+        "prompt": "You left personal details exposed or confirmed additional information to an unknown contact. Review your public profile and older posts, restrict unnecessary visibility, change guessable recovery answers and enable multi-factor authentication. Be alert for messages that use your personal details to appear trustworthy. If you suspect an account has been accessed, use the service's official recovery process.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
+  }
 ];
