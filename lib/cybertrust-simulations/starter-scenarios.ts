@@ -23820,4 +23820,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+{
+  "id": "ct-banking-pos-amount-mismatch-013",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-pos-terminal-displays-a-higher-amount",
+  "title": "The POS Terminal Displays a Higher Amount",
+  "summary": "A POS attendant enters more than the agreed purchase amount and pressures the customer to approve the transaction before checking the screen.",
+  "scenarioBrief": "You buy household supplies from a shop in Ugep for ₦18,500. The attendant enters the amount on the POS terminal and turns it towards you. You notice the screen displays ₦81,500 instead. The attendant says the terminal sometimes adds an extra digit and asks you to enter your PIN quickly so they can correct it with a reversal. There is a queue behind you, and the attendant insists that the printed receipt will show the right amount. You must decide how to handle the mismatch before authorising any payment.",
+  "learnerContext": "Always check the amount displayed on the POS terminal before entering your PIN or approving a transaction. Never authorise a payment based on a verbal promise that the amount will be corrected later. Ask the attendant to cancel and restart the transaction with the correct amount. Keep your receipt and independently check your bank alert or transaction history after payment.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Compare the amount on a POS terminal with the agreed purchase price before authorising payment.",
+    "Recognise pressure tactics that encourage customers to approve an incorrect transaction.",
+    "Require an incorrect POS transaction to be cancelled and restarted before entering a PIN.",
+    "Verify the final debit and preserve the receipt if a payment dispute occurs."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pos-amount-mismatch-evidence",
+      "promptTitle": "Inspect the amount before authorising payment",
+      "instructions": "Compare the shop's price note with the amount displayed on the POS terminal. Review the attendant's explanation and decide what must happen before you enter your PIN.",
+      "simulatedEvidence": [
+        {
+          "label": "Shop purchase note",
+          "simulated": true,
+          "filename": "shop-purchase-note.txt",
+          "content": "[SIMULATED SHOP NOTE] Items purchased: household supplies. Agreed total: ₦18,500.00. No additional service charge was discussed."
+        },
+        {
+          "label": "POS terminal display",
+          "simulated": true,
+          "filename": "pos-terminal-display.txt",
+          "content": "[SIMULATED POS SCREEN] Transaction type: Purchase. Amount: ₦81,500.00. Status: Awaiting customer PIN. Merchant: Ugep Family Stores."
+        },
+        {
+          "label": "Attendant's explanation",
+          "simulated": true,
+          "filename": "attendant-explanation.txt",
+          "content": "[SIMULATED STATEMENT] 'The machine added one extra digit. Just enter your PIN; the receipt will be correct and I will reverse the difference immediately.'"
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pos-amount-mismatch-q1",
+          "question": "What should you do when the POS terminal displays ₦81,500 instead of the agreed ₦18,500?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Refuse to authorise it and ask the attendant to cancel the transaction and enter the correct amount."
+            },
+            {
+              "id": "b",
+              "text": "Enter your PIN because the attendant promised to reverse the difference."
+            },
+            {
+              "id": "c",
+              "text": "Approve it and rely on the printed receipt to correct the amount later."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The amount shown before authorisation is the amount you are being asked to approve. Do not enter your PIN until the correct amount is displayed."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pos-amount-1",
+      "stageKey": "check-pos-amount",
+      "type": "decision",
+      "title": "The amount does not match",
+      "prompt": "The POS screen shows ₦81,500, but your purchase total is ₦18,500. What is the safest response?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pos-amount-1a",
+          "optionKey": "stop-and-cancel",
+          "optionText": "Do not enter your PIN. Ask the attendant to cancel the transaction and restart it with the agreed ₦18,500 amount.",
+          "feedback": "Correct. You should never authorise a transaction whose displayed amount is higher than the price you agreed to pay.",
+          "consequence": "The incorrect transaction is stopped before your account is charged.",
+          "nextStageId": "pos-amount-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-amount-1b",
+          "optionKey": "approve-and-trust-promise",
+          "optionText": "Enter your PIN because the attendant says the extra amount will be reversed immediately.",
+          "feedback": "A verbal promise does not protect you from an incorrect debit. Once authorised, the transaction may be difficult to reverse.",
+          "consequence": "You risk authorising a debit that is far above the purchase price.",
+          "nextStageId": "pos-amount-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pos-amount-2",
+      "stageKey": "verify-corrected-amount",
+      "type": "decision",
+      "title": "The attendant tries again",
+      "prompt": "The attendant cancels the first attempt and enters a new amount. What should you check before proceeding?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pos-amount-2a",
+          "optionKey": "confirm-displayed-total",
+          "optionText": "Read the new amount on the terminal yourself and confirm it is exactly ₦18,500 before entering your PIN.",
+          "feedback": "Correct. Independently checking the terminal ensures the new transaction matches the agreed price.",
+          "consequence": "You confirm the amount before authorising payment.",
+          "nextStageId": "pos-amount-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "pos-amount-2b",
+          "optionKey": "let-attendant-confirm",
+          "optionText": "Ask the attendant whether the amount is correct and proceed without checking the screen.",
+          "feedback": "You should verify the amount yourself. Do not rely only on the attendant's assurance.",
+          "consequence": "An incorrect amount could still be authorised.",
+          "nextStageId": "pos-amount-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 22
+        }
+      ]
+    },
+    {
+      "id": "pos-amount-3",
+      "stageKey": "verify-payment-record",
+      "type": "decision",
+      "title": "The payment is completed",
+      "prompt": "The terminal now shows ₦18,500 and you approve the payment. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pos-amount-3a",
+          "optionKey": "check-alert-and-receipt",
+          "optionText": "Collect the receipt and check your own bank app or transaction history to confirm that only ₦18,500 was debited.",
+          "feedback": "Correct. Checking both records helps you identify an unexpected debit promptly and gives you evidence if you need to raise a dispute.",
+          "consequence": "You retain proof of the purchase and confirm the amount charged.",
+          "nextStageId": "pos-amount-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -12
+        },
+        {
+          "id": "pos-amount-3b",
+          "optionKey": "leave-without-checking",
+          "optionText": "Leave immediately because the attendant said the payment was successful; there is no need to check your account.",
+          "feedback": "Always check the receipt and your own account record. A terminal message alone does not confirm that the correct amount was debited.",
+          "consequence": "An incorrect or duplicate debit may go unnoticed.",
+          "nextStageId": "pos-amount-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 16
+        }
+      ]
+    },
+    {
+      "id": "pos-amount-safe",
+      "stageKey": "payment-verified",
+      "type": "outcome",
+      "title": "You authorised only the correct amount",
+      "riskOutcomeScore": 8,
+      "prompt": "You stopped the incorrect transaction, checked the corrected amount yourself and verified the final debit in your own bank records. Keep the receipt. If you ever notice a mismatch or duplicate debit, contact your bank through an official channel and retain the complaint reference.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pos-amount-risk",
+      "stageKey": "incorrect-pos-payment-exposure",
+      "type": "outcome",
+      "title": "The incorrect amount created a payment risk",
+      "riskOutcomeScore": 86,
+      "prompt": "Authorising an incorrect amount or failing to verify the final debit can expose you to an avoidable financial loss. Do not share your PIN or approve another transaction to obtain a promised reversal. Keep the receipt and alert, check your account history, and report any incorrect or unauthorised debit promptly through your bank's official channel.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
