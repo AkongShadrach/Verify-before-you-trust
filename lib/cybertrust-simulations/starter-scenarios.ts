@@ -19023,4 +19023,159 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-tagged-photo-010",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-photo-tag-that-shares-someone-elses-moment",
+    "title": "The Photo Tag That Shares Someone Else's Moment",
+    "summary": "A friend posts a group photograph and tags everyone, but one person in the picture has a personal reason for not wanting their identity or attendance made public.",
+    "scenarioBrief": "After a volunteer clean-up event, a friend uploads a cheerful group photograph to social media and tags everyone who attended. One person in the photograph privately tells you they do not want their face, name or attendance shared publicly because they are dealing with a sensitive family situation. The post is already receiving likes and comments. You want to respect your friend's excitement while protecting the other person's privacy.",
+    "learnerContext": "You are tagged in the photograph and know the person who raised the concern. You do not control the uploader's account, but you can remove your own tag, contact the uploader, and help the affected person use the platform's privacy and reporting controls.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Understand that appearing in a photograph does not automatically mean someone agrees to public tagging.",
+      "Recognise that tags can connect a person's identity, social network and attendance at a location or event.",
+      "Use respectful communication and platform controls to reduce unwanted exposure.",
+      "Avoid resharing or publicly discussing another person's private circumstances."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "tagged-photo-privacy-evidence",
+        "promptTitle": "Review the photograph and tag settings",
+        "instructions": "Examine the simulated post and identify how the photograph and its tags may reveal information about people in it.",
+        "simulatedEvidence": [
+          {
+            "label": "Public event photograph",
+            "simulated": true,
+            "filename": "volunteer-event-photo.txt",
+            "content": "A group photograph shows several volunteers outside a community centre. The post includes the centre's name, the event date and tagged personal profiles."
+          },
+          {
+            "label": "Privacy request",
+            "simulated": true,
+            "content": "One person in the photograph privately says: 'Please don't make my attendance public. I have a personal reason and I don't want my name or face connected to this event online.'"
+          },
+          {
+            "label": "Social platform tag controls",
+            "simulated": true,
+            "content": "The platform allows a tagged person to remove their own tag and review settings for future tags. Removing a tag does not necessarily remove the photograph from the uploader's profile."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "tagged-photo-q1",
+            "question": "Why can a tag create a privacy risk even if the photograph was taken at a public event?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It can connect a person's identity to an event, place, date and network of other people."
+              },
+              {
+                "id": "b",
+                "text": "Tags are only visible to the person who uploads the photograph."
+              },
+              {
+                "id": "c",
+                "text": "A public event means every attendee has agreed to be identified online."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A tag can make it easier to identify someone and associate them with a particular location, activity or group. Public attendance does not automatically equal consent to public identification."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "tagged-photo-1",
+        "stageKey": "respond-to-privacy-request",
+        "type": "decision",
+        "title": "A person asks not to be identified",
+        "prompt": "The person privately asks you not to make their attendance public. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "tagged-photo-1a",
+            "optionKey": "respect-request-and-contact-uploader",
+            "optionText": "Respect the request and privately ask the uploader to remove the person's tag and, if requested, edit or remove the photograph.",
+            "feedback": "Correct. Take the privacy request seriously and communicate privately. The person should not have to explain sensitive circumstances publicly to have their request considered.",
+            "consequence": "The uploader is given a clear opportunity to reduce the unwanted exposure.",
+            "nextStageId": "tagged-photo-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "tagged-photo-1b",
+            "optionKey": "dismiss-request-because-event-was-public",
+            "optionText": "Tell the person that the event was public, so they have no reason to object to being tagged.",
+            "feedback": "A public event does not remove someone's interest in controlling how their identity and attendance are shared online.",
+            "consequence": "The person's concern is dismissed and the unwanted identification remains unaddressed.",
+            "nextStageId": "tagged-photo-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "tagged-photo-2",
+        "stageKey": "use-personal-tag-controls",
+        "type": "decision",
+        "title": "You are also tagged in the post",
+        "prompt": "You notice that your own profile is tagged too. What can you do while the uploader handles the other person's request?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "tagged-photo-2a",
+            "optionKey": "remove-own-tag-and-review-controls",
+            "optionText": "Remove your own tag if you do not want the association, and review settings that let you approve tags before they appear on your profile.",
+            "feedback": "Correct. You can manage your own tag and future tag visibility without pretending that this automatically removes the original photograph.",
+            "consequence": "Your profile is less directly connected to the post, and future tags can be subject to review.",
+            "nextStageId": "tagged-photo-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "tagged-photo-2b",
+            "optionKey": "repost-to-control-own-copy",
+            "optionText": "Download the photograph and repost it yourself so you can control the caption and tags.",
+            "feedback": "Reposting creates another copy and may increase the reach of the very information the person wants kept private.",
+            "consequence": "The image can spread to another audience and become harder to remove.",
+            "nextStageId": "tagged-photo-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "tagged-photo-safe",
+        "stageKey": "identity-sharing-reduced",
+        "type": "outcome",
+        "title": "You respect the person's privacy",
+        "riskOutcomeScore": 12,
+        "prompt": "You respected the request, contacted the uploader privately and used your own tag controls without resharing the image. Follow up to confirm whether the uploader removed or edited the post as requested. If the person needs further help, show them how to use the platform's own tag, audience and reporting controls. Remember that removing a tag from your profile does not necessarily delete the original photograph or copies already shared by others.",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": []
+      },
+      {
+        "id": "tagged-photo-risk",
+        "stageKey": "unwanted-identity-exposure",
+        "type": "outcome",
+        "title": "The unwanted identification continues",
+        "riskOutcomeScore": 78,
+        "prompt": "The person's privacy request was dismissed or the photograph was copied and redistributed. Stop resharing it, contact the uploader privately and ask them to remove the tag or image in line with the person's request. Help the affected person use platform controls to report unwanted identification or harassment if needed. Do not publish their private reason for wanting privacy or repeat it in comments.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      }
+    ]
+  }
 ];
