@@ -9053,6 +9053,177 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-notification-access-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-loan-app-that-wants-to-read-your-notifications",
+    title: "The Loan App Wants to Read All Your Notifications",
+    summary: "A quick-loan app asks for notification access and claims it needs to read every alert to approve your application.",
+    scenarioBrief: "You need a short-term loan and install a lending app after seeing an advert on social media. The app requests your name and phone number, then asks you to enable Notification Access in Android settings. It claims this is required to verify your identity and repayment ability. You notice that the permission could allow the app to read notifications from other apps, including messages and some one-time verification codes. The loan advert promises approval within minutes.",
+    learnerContext: "Android app safety • Notification access and financial privacy",
+    difficulty: "intermediate",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Understand the sensitivity of Android Notification Access and the information it may expose.",
+      "Assess whether an app permission is proportionate to the service being offered.",
+      "Revoke unnecessary notification access and respond safely if sensitive notifications may have been exposed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-notification-access-001",
+        promptTitle: "Inspect the simulated permission request",
+        instructions: "Review this fictional lending-app prompt. Consider what notification content could reveal and whether the requested access is necessary for the advertised service.",
+        simulatedEvidence: [
+          {
+            label: "Fictional loan app permission notice",
+            filename: "SIMULATED_loan_app_notification_access.txt",
+            content: "[SIMULATED APP NOTICE]\nQuickCash Express — Complete your loan profile\nRequired step: Enable Notification Access to continue.\nReason shown: 'We need to read notifications to verify your identity and confirm your repayment activity.'\nPermission description in Android settings: This app may read all notifications, including contact names, message content and alerts from other applications.\n\nTraining assessment: Notification Access is highly sensitive. The app's explanation does not establish that broad access is necessary or that the provider is trustworthy.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "notification-access-q1",
+            question: "What is the safest response to this permission request?",
+            options: [
+              { id: "a", text: "Do not grant Notification Access. Verify the lender and its privacy practices independently, and use a service that does not demand disproportionate access to private notifications" },
+              { id: "b", text: "Grant the permission because every legitimate lending app needs to read all phone notifications" },
+              { id: "c", text: "Grant it temporarily and assume the app cannot read notifications after the loan application closes" }
+            ],
+            correctOptionId: "a",
+            explanation: "Notification Access can expose sensitive information from multiple apps. Do not grant broad access just because a service claims it is required. Independently verify the provider and whether the permission is necessary and proportionate."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "notifyaccess-1",
+        stageKey: "sensitive-permission-request",
+        type: "decision",
+        title: "The loan app requests Notification Access",
+        prompt: "The lending app will not continue unless you enable Notification Access. Android warns that the app may read notifications from other apps. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "notifyaccess-1a",
+            optionKey: "refuse-broad-access",
+            optionText: "Do not grant the permission. Check the lender's identity and privacy policy independently, and avoid using the app if it requires access that is not clearly necessary.",
+            feedback: "Correct. Notification Access can expose private messages and security alerts. A fast loan offer does not justify granting broad access without a clear, proportionate need.",
+            consequence: "You avoid exposing notifications from other apps to an unverified lending service.",
+            nextStageId: "notifyaccess-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "notifyaccess-1b",
+            optionKey: "grant-to-continue",
+            optionText: "Enable Notification Access because the app says it cannot approve the loan without it.",
+            feedback: "Incorrect. A permission request is not proof of legitimacy or necessity. Broad notification access may expose private conversations and authentication alerts.",
+            consequence: "The app may be able to read sensitive notifications from other services.",
+            nextStageId: "notifyaccess-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 24
+          }
+        ]
+      },
+      {
+        id: "notifyaccess-2a",
+        stageKey: "verify-lender",
+        type: "decision",
+        title: "The lender insists the permission is mandatory",
+        prompt: "You refuse the permission, and the app says your application will be cancelled unless you enable it. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "notifyaccess-2a1",
+            optionKey: "exit-and-verify-provider",
+            optionText: "Exit the app, research the lender through independent sources and relevant official channels, and consider a reputable alternative that requests only necessary information.",
+            feedback: "Correct. Pressure to grant a sensitive permission is a reason to stop and verify, not a reason to comply. Do not rely only on adverts or claims inside the app.",
+            consequence: "You avoid a pressured decision and can assess the provider before sharing personal information.",
+            nextStageId: "notifyaccess-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "notifyaccess-2a2",
+            optionKey: "trust-advert-and-proceed",
+            optionText: "Continue because the app was advertised by a popular social media account and has a professional-looking logo.",
+            feedback: "Incorrect. Adverts, logos and polished screens do not establish that an app is trustworthy or that its permissions are appropriate.",
+            consequence: "You may share sensitive data with a provider whose identity and practices have not been verified.",
+            nextStageId: "notifyaccess-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "notifyaccess-2b",
+        stageKey: "permission-already-granted",
+        type: "decision",
+        title: "You already enabled Notification Access",
+        prompt: "You granted the permission and then became concerned about what the app can read. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "notifyaccess-2b1",
+            optionKey: "revoke-and-review",
+            optionText: "Open Android Settings, find Notification Access or Special App Access, revoke the app's access, and review account activity if sensitive codes or messages may have been exposed.",
+            feedback: "Correct. Revoke the unnecessary permission promptly. If authentication alerts may have been exposed, review important accounts from a trusted device and change credentials where there is evidence or a credible risk of exposure.",
+            consequence: "You stop future notification access and begin checking for possible account exposure.",
+            nextStageId: "notifyaccess-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -16
+          },
+          {
+            id: "notifyaccess-2b2",
+            optionKey: "assume-temporary",
+            optionText: "Leave the permission enabled because the app will automatically stop reading notifications after the loan application.",
+            feedback: "Incorrect. Do not assume access expires automatically. Review and revoke permissions yourself when they are no longer justified.",
+            consequence: "The app may retain notification access beyond the application process.",
+            nextStageId: "notifyaccess-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "notifyaccess-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "You keep private notifications private",
+        prompt: "You refused disproportionate access and chose to verify the lender independently. Continue reviewing sensitive app permissions, avoid sharing one-time codes and private messages, and remove apps you cannot establish as trustworthy.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "notifyaccess-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 82,
+        title: "Your notification privacy may be exposed",
+        prompt: "The app may have had access to private notifications, including security alerts. Revoke Notification Access in Android settings. From a separate trusted device, review important account sessions and recovery activity, secure accounts if you find suspicious access, and contact relevant providers through official channels. Uninstall the app if it remains untrusted, and remember that revoking access does not erase information it may already have collected.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
