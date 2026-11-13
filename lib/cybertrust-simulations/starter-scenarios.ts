@@ -144,6 +144,149 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   },
   {
+    id: "ct-phone-permission-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-app-that-asks-for-too-much",
+    title: "The App That Wants Access to Everything",
+    summary: "A simple utility app asks for access to your contacts, microphone, location and messages even though those features are not needed.",
+    scenarioBrief: "You want to free up storage on your Android phone, so you search for a phone-cleaner app. You find one with a polished icon and several positive-looking reviews. As soon as you open it, the app requests access to your contacts, microphone, location and SMS messages. You are not sure whether these permissions are normal.",
+    learnerContext: "Everyday Android safety • App permissions",
+    difficulty: "beginner",
+    estimatedMinutes: 5,
+    learningObjectives: [
+      "Understand that app permissions should match the app's actual purpose.",
+      "Recognise excessive or unrelated permission requests.",
+      "Review, deny or revoke permissions and remove apps that cannot be trusted."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [],
+    stages: [
+      {
+        id: "perm-1",
+        stageKey: "unexpected-permissions",
+        type: "decision",
+        title: "A cleaner app asks for sensitive access",
+        prompt: "The app says it needs your contacts, microphone, location and SMS messages before it can clean temporary files. What is the safest response?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "perm-1a",
+            optionKey: "deny-unrelated-access",
+            optionText: "Deny the unrelated permissions and check whether the app can work without them. If it cannot, do not use it.",
+            feedback: "Correct. A storage-cleaning function does not normally need access to your SMS messages, microphone or contacts. Permissions should be limited to what is necessary.",
+            consequence: "You avoid giving the app access to personal information it does not need.",
+            nextStageId: "perm-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "perm-1b",
+            optionKey: "allow-all-permissions",
+            optionText: "Allow everything because the app says the permissions are required for the best performance.",
+            feedback: "An app's own explanation is not proof that every permission is necessary. Granting broad access can expose private data.",
+            consequence: "The app receives access to information and phone features unrelated to its advertised purpose.",
+            nextStageId: "perm-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "perm-2a",
+        stageKey: "permission-review",
+        type: "decision",
+        title: "You check before trusting the app",
+        prompt: "You deny the permissions, but the app refuses to continue. You still need to free up storage. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "perm-2a1",
+            optionKey: "use-built-in-storage-tools",
+            optionText: "Close the app, uninstall it if you do not trust it, and use Android's built-in storage settings or a well-established alternative.",
+            feedback: "Good decision. Built-in storage tools can usually handle routine cleanup without handing unnecessary access to an unknown app.",
+            consequence: "You avoid the questionable app and use a safer way to manage storage.",
+            nextStageId: "perm-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "perm-2a2",
+            optionKey: "grant-just-to-continue",
+            optionText: "Grant the permissions temporarily and plan to remove them later.",
+            feedback: "Temporary access can still be misused while it is active. Do not grant permissions merely to get past an app's warning.",
+            consequence: "Your information remains exposed for as long as the permissions are active.",
+            nextStageId: "perm-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "perm-2b",
+        stageKey: "revoke-granted-permissions",
+        type: "decision",
+        title: "You have already allowed access",
+        prompt: "You granted the permissions and now feel uncomfortable. What is the best next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "perm-2b1",
+            optionKey: "revoke-and-uninstall",
+            optionText: "Open Android Settings, review the app's permissions, revoke unnecessary access and uninstall the app if you cannot establish that it is trustworthy.",
+            feedback: "Correct. You can review app permissions in Android settings. Removing an app you do not trust helps prevent further access, although it cannot undo information already collected.",
+            consequence: "You limit the app's future access and can check other apps for excessive permissions.",
+            nextStageId: "perm-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "perm-2b2",
+            optionKey: "ignore-permissions",
+            optionText: "Leave the permissions as they are because the phone has not shown any warning.",
+            feedback: "A lack of visible warnings does not prove that an app is safe. Review and limit permissions rather than waiting for something to go wrong.",
+            consequence: "The app keeps access to private information and phone features it may not need.",
+            nextStageId: "perm-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "perm-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "You keep app access under control",
+        prompt: "You refused unrelated permissions and chose a safer storage-management method. Continue reviewing permissions periodically. Install apps from trusted sources, check the developer and avoid granting access simply because an app insists on it.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "perm-risk",
+        stageKey: "permission-exposure-outcome",
+        type: "outcome",
+        riskOutcomeScore: 68,
+        title: "Your personal information may have been exposed",
+        prompt: "The app received permissions beyond its apparent purpose. Revoke unnecessary access, uninstall it if it cannot be trusted, review other apps with sensitive permissions and watch for suspicious activity. Removing the app cannot guarantee that data already accessed has been erased.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+  {
     id: "ct-malicious-apk-001",
     categoryId: "phone-device-and-application-security",
     slug: "unknown-apk-delivery-scam",
@@ -7490,6 +7633,309 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-accessibility-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-phone-that-starts-acting-on-its-own",
+    title: "Your Phone Starts Acting on Its Own",
+    summary: "After installing a supposed battery optimiser, your phone displays unexpected overlays and requests Accessibility access.",
+    scenarioBrief: "You install a battery optimiser from a link shared in a phone-users group. It asks you to enable Accessibility access so it can improve performance. Soon, your phone begins opening screens unexpectedly, and a banking app briefly displays an unfamiliar overlay. You have not confirmed whether the optimiser is responsible, but you suspect the device may be compromised.",
+    learnerContext: "Android threat response • Advanced device security",
+    difficulty: "advanced",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise how abusive Accessibility access and overlays can expose sensitive activity.",
+      "Contain a potentially compromised Android device without entering more secrets on it.",
+      "Secure financial and primary accounts from a separate trusted device and preserve useful evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-accessibility-001",
+        promptTitle: "Review the simulated device warning",
+        instructions: "The following fictional diagnostic notes are training material, not a real device report. Identify why the permissions and behaviour are concerning.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Android security notes",
+            filename: "SIMULATED_device_observations.txt",
+            content: "[SIMULATED DEVICE OBSERVATIONS]\nRecently installed: QuickCharge Optimiser (installed from an external link)\n\nRequested access: Accessibility service; notification access; display over other apps\n\nObserved behaviour: unexpected screen navigation; unfamiliar overlay displayed over a banking app; repeated prompts to keep the optimiser running\n\nTraining note: these observations do not prove malware, but they warrant treating the device as potentially compromised until checked.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "accessibility-q1",
+            question: "Which combination most strongly justifies treating the phone as potentially compromised?",
+            options: [
+              { id: "a", text: "The phone battery drains faster after normal use" },
+              { id: "b", text: "An externally installed app has powerful Accessibility and overlay access, alongside unexpected screen behaviour" },
+              { id: "c", text: "The app has a colourful icon and a short name" }
+            ],
+            correctOptionId: "b",
+            explanation: "Accessibility and overlay permissions can provide powerful control or visibility over device interactions. Combined with unexpected behaviour and an untrusted installation source, they warrant immediate caution and investigation."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "acc-1",
+        stageKey: "suspected-device-compromise",
+        type: "decision",
+        title: "An unfamiliar overlay appears",
+        prompt: "Your banking app displays an unfamiliar screen after the optimiser was installed. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "acc-1a",
+            optionKey: "stop-sensitive-use",
+            optionText: "Stop using the phone for banking or sensitive logins. Do not enter passwords, PINs or OTPs while you assess the device.",
+            feedback: "Correct. Avoid entering secrets on a device that may be under another app's control.",
+            consequence: "You stop exposing additional credentials and transaction information.",
+            nextStageId: "acc-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "acc-1b",
+            optionKey: "test-banking-login",
+            optionText: "Open the banking app again and perform a small transfer to test whether it is still safe.",
+            feedback: "Do not test a suspected compromise with a real account or transaction. The overlay may be designed to capture sensitive input.",
+            consequence: "You risk exposing credentials or authorising an unwanted transaction.",
+            nextStageId: "acc-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "acc-2a",
+        stageKey: "containment-choice",
+        type: "decision",
+        title: "Limit further device activity",
+        prompt: "You have stopped using sensitive apps. The phone continues opening screens unexpectedly. What is the safest containment step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "acc-2a1",
+            optionKey: "disconnect-and-seek-help",
+            optionText: "Disconnect the phone from Wi-Fi and mobile data if compromise is suspected, keep it powered off if safe to do so, and arrange trusted technical inspection.",
+            feedback: "Good. Isolating a suspected device can reduce further communication while you arrange a controlled response. Do not experiment with suspicious prompts.",
+            consequence: "You reduce the opportunity for the suspicious app to communicate while the device is assessed.",
+            nextStageId: "acc-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "acc-2a2",
+            optionKey: "follow-app-cleanup-prompt",
+            optionText: "Tap the optimiser's own security-cleanup prompt and follow its instructions to restore the phone.",
+            feedback: "Do not trust the same unverified app to diagnose or repair the problem it may have caused.",
+            consequence: "You may grant more access or follow attacker-controlled instructions.",
+            nextStageId: "acc-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "acc-2b",
+        stageKey: "financial-exposure",
+        type: "decision",
+        title: "You nearly used the banking app",
+        prompt: "You have not completed a transfer, but you may have exposed a password or banking details. What should you do next?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "acc-2b1",
+            optionKey: "secure-from-clean-device",
+            optionText: "Use a separate trusted device to contact your bank through its official channel, explain the suspected compromise and follow its advice on securing access.",
+            feedback: "Correct. A separate trusted device is safer for account recovery and contacting the bank.",
+            consequence: "You address possible financial exposure without relying on the suspect phone.",
+            nextStageId: "acc-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "acc-2b2",
+            optionKey: "change-password-on-suspect-phone",
+            optionText: "Change your banking password on the same phone because changing it quickly is the most important step.",
+            feedback: "If the device is compromised, new credentials entered on it may also be exposed. Use a separate trusted device.",
+            consequence: "Your replacement password may be captured as well.",
+            nextStageId: "acc-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "acc-3a",
+        stageKey: "trusted-device-recovery",
+        type: "decision",
+        title: "Secure accounts away from the suspect phone",
+        prompt: "You have access to a separate trusted device. Which response best protects your accounts while the phone is investigated?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "acc-3a1",
+            optionKey: "review-sessions-and-alert-bank",
+            optionText: "Contact your bank through its official channel, secure your primary email and important accounts, review active sessions and revoke unfamiliar access.",
+            feedback: "Correct. Prioritise accounts that can reset other accounts, especially your primary email, and notify the bank if financial details may have been exposed.",
+            consequence: "You reduce the chance that access to one account can be used to compromise others.",
+            nextStageId: "acc-4a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "acc-3a2",
+            optionKey: "reuse-old-password",
+            optionText: "Use the same password you already know across your important accounts so you can secure them quickly.",
+            feedback: "Reusing a password creates a single point of failure. Use unique passwords and enable strong multi-factor authentication where available.",
+            consequence: "A compromised or reused password could expose several accounts.",
+            nextStageId: "acc-4b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "acc-3b",
+        stageKey: "continued-exposure",
+        type: "decision",
+        title: "The phone remains untrusted",
+        prompt: "You are still unsure what the optimiser has accessed. What should you do before using the phone again?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "acc-3b1",
+            optionKey: "professional-inspection",
+            optionText: "Keep sensitive activity off the phone and have it checked by a trusted technician or the device manufacturer's authorised support.",
+            feedback: "Correct. A controlled inspection is safer than trusting an unknown cleanup app or making assumptions about what it accessed.",
+            consequence: "You avoid returning a potentially compromised device to sensitive use prematurely.",
+            nextStageId: "acc-4a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "acc-3b2",
+            optionKey: "ignore-warning",
+            optionText: "Keep using the phone normally because the screen behaviour may be a harmless software bug.",
+            feedback: "It may be a software issue, but the combination of untrusted installation, powerful permissions and overlays needs checking before normal use resumes.",
+            consequence: "Potentially malicious activity may continue without investigation.",
+            nextStageId: "acc-4b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "acc-4a",
+        stageKey: "evidence-and-remediation",
+        type: "decision",
+        title: "Preserve useful information",
+        prompt: "A trusted technician is ready to inspect the phone. What should you do with the suspicious app details and messages?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "acc-4a1",
+            optionKey: "preserve-observations",
+            optionText: "Record the app name, installation source, permission prompts, approximate times and unusual behaviour. Share them privately with the trusted technician and follow a safe remediation plan.",
+            feedback: "Correct. Useful observations help investigation. Avoid interacting with the app to collect more evidence.",
+            consequence: "You support a safer investigation and remediation process.",
+            nextStageId: "acc-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "acc-4a2",
+            optionKey: "publicly-upload-private-details",
+            optionText: "Post screenshots of your banking screens and personal notifications in a public group to ask for help.",
+            feedback: "Public screenshots can expose account details, names, balances or private messages. Share only necessary information through trusted private channels.",
+            consequence: "You may create a second privacy incident while seeking help.",
+            nextStageId: "acc-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "acc-4b",
+        stageKey: "credential-and-privacy-risk",
+        type: "decision",
+        title: "Reduce the remaining exposure",
+        prompt: "You realise the phone may have been used for sensitive activity. What is the safest next move?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "acc-4b1",
+            optionKey: "notify-providers",
+            optionText: "Use a separate trusted device to contact affected providers, secure accounts and review recent activity before returning the phone to use.",
+            feedback: "Correct. Notify providers promptly and use a clean device for account protection.",
+            consequence: "You begin limiting further account and financial exposure.",
+            nextStageId: "acc-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "acc-4b2",
+            optionKey: "continue-sensitive-use",
+            optionText: "Continue using banking and email on the phone while watching for more unusual behaviour.",
+            feedback: "Waiting for another warning can expose more information. Keep sensitive activity off the suspect device until it is checked.",
+            consequence: "Further credentials or personal information may be exposed.",
+            nextStageId: "acc-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "acc-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 18,
+        title: "You contain the suspected compromise",
+        prompt: "You stopped sensitive use, limited the device's connectivity, contacted providers from a separate trusted device and preserved useful observations for a controlled inspection. Keep the phone out of sensitive use until it has been checked and safely remediated. If a reset is recommended, first confirm what evidence and data must be preserved and how to restore the device safely.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "acc-risk",
+        stageKey: "exposure-outcome",
+        type: "outcome",
+        riskOutcomeScore: 88,
+        title: "Treat the phone and affected accounts as exposed",
+        prompt: "The device may have exposed credentials, notifications or financial activity. Stop sensitive use, contact your bank and affected providers through official channels using a separate trusted device, review transactions and account sessions, preserve relevant details and arrange trusted technical inspection. Do not assume uninstalling the app alone removes every risk.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      }
+    ]
+  },
+
   {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
