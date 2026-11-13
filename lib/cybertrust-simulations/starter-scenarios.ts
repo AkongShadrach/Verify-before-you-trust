@@ -12623,5 +12623,357 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-fake-exam-registration-portal-001",
+    "categoryId": "scam-detection-and-fraud-prevention",
+    "slug": "fake-examination-registration-portal-scam",
+    "title": "The Discounted Examination Registration Portal",
+    "summary": "A fake registration agent uses a sponsored advert, discounted fees and a cloned form to collect candidates' money and identity information.",
+    "scenarioBrief": "You are preparing for a national examination in Nigeria. A social media advert promises discounted registration and a reserved slot if you act before a deadline. The linked form is not listed by the examination body, requests identity documents and directs payment to a personal account. The agent later sends a registration slip screenshot that cannot be verified. You must identify the authorised process, protect your data and respond safely.",
+    "learnerContext": "Examination registration impersonation and fake registration portals • Nigeria",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Identify the examination body's official registration portal and approved centres.",
+      "Recognise fake discounts, urgency, unlisted agents and personal-account payment requests.",
+      "Protect identity documents and examination details from fraudulent forms.",
+      "Preserve evidence and report suspicious registration adverts through trusted channels."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-exam-registration-001",
+        "promptTitle": "Check the discounted registration offer",
+        "instructions": "All names, URLs, registration references, fees and documents are fictional training artefacts. They do not represent a real examination board, school or approved registration centre.",
+        "simulatedEvidence": [
+          {
+            "label": "Social media registration advert",
+            "filename": "SIMULATED_exam_registration_ad.txt",
+            "content": "[SIMULATED ADVERTISEMENT — FICTIONAL]\nSPECIAL EXAM REGISTRATION — 40% DISCOUNT\n\nRegister today through our fast-track portal and secure your examination slot. Limited spaces close at midnight. Send your details and payment to our registration agent for immediate processing.\n\nTraining clues: unusually discounted fee, urgent deadline and a registration route not independently confirmed by the examination body.",
+            "simulated": true
+          },
+          {
+            "label": "Unverified registration form",
+            "filename": "SIMULATED_exam_form_fields.txt",
+            "content": "[SIMULATED FORM — FICTIONAL]\nRequested details: full name, date of birth, phone number, examination details and photograph of an identity document.\n\nPayment instruction: transfer the registration fee to an individual's personal bank account. No approved-centre listing or official payment reference is provided.\n\nTraining clues: sensitive data collection and personal-account payment outside the published process.",
+            "simulated": true
+          },
+          {
+            "label": "Purported registration slip",
+            "filename": "SIMULATED_exam_registration_slip.txt",
+            "content": "[SIMULATED DOCUMENT — FICTIONAL]\nCandidate: [FICTIONAL CANDIDATE]\nRegistration Ref: EXM/26/90831\nStatus: CONFIRMED\n\nThe examination body's official verification process cannot find this reference. The slip was provided only as a screenshot by the social media agent.\n\nTraining clues: a screenshot is not proof of registration. Verify the reference directly with the examination body or approved centre.",
+            "simulated": true
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "exam-reg-q1",
+            "question": "How should you confirm that the registration service is authorised?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Use the link in the advert because it has many positive comments"
+              },
+              {
+                "id": "b",
+                "text": "Check the examination body's official website and use its listed portal or approved centres"
+              },
+              {
+                "id": "c",
+                "text": "Pay the agent and wait for a registration slip"
+              }
+            ],
+            "correctOptionId": "b",
+            "explanation": "The examination body identifies the valid registration process and approved channels. Social media comments and screenshots do not establish authorisation."
+          },
+          {
+            "id": "exam-reg-q2",
+            "question": "What is the safest response to a registration slip screenshot that cannot be verified?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Accept it because it contains your name"
+              },
+              {
+                "id": "b",
+                "text": "Send more identity documents so the agent can correct it"
+              },
+              {
+                "id": "c",
+                "text": "Check the reference through the official verification process and preserve the agent's messages"
+              }
+            ],
+            "correctOptionId": "c",
+            "explanation": "A screenshot can be fabricated. Confirm the registration record at its source and do not send more data to an unverified contact."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "exam-1",
+        "stageKey": "registration-message",
+        "type": "decision",
+        "title": "A discounted registration advert appears",
+        "prompt": "You see a social media advert claiming to offer discounted registration for a national examination. It directs applicants to a form and says spaces close tonight. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "exam-1-1",
+            "optionKey": "find-official-exam-board-site",
+            "optionText": "Find the examination body's official website independently and check its registration announcement and approved process.",
+            "feedback": "Correct. Confirm the registration window and process with the examination body itself.",
+            "consequence": "You avoid relying on an advert's link or claims.",
+            "nextStageId": "exam-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "exam-1-2",
+            "optionKey": "use-advert-link",
+            "optionText": "Open the advert link and start entering your details because the discount may expire.",
+            "feedback": "A sponsored advert is not proof that the registration service is authorised.",
+            "consequence": "You may submit personal information to an impostor.",
+            "nextStageId": "exam-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "exam-2a",
+        "stageKey": "approved-registration-channel",
+        "type": "decision",
+        "title": "You check approved registration channels",
+        "prompt": "The advert's website is not listed among the approved channels. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "exam-2a-1",
+            "optionKey": "use-listed-channel",
+            "optionText": "Register only through the official portal or an approved centre listed by the examination body.",
+            "feedback": "Correct. Use only channels the examination body identifies as authorised.",
+            "consequence": "You keep your registration within a verifiable process.",
+            "nextStageId": "exam-3a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "exam-2a-2",
+            "optionKey": "trust-discounted-agent",
+            "optionText": "Continue with the advert because the agent says they have a special bulk-registration arrangement.",
+            "feedback": "An unlisted agent's claim of special access needs independent confirmation.",
+            "consequence": "You risk paying for a registration that never occurs.",
+            "nextStageId": "exam-3b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "exam-2b",
+        "stageKey": "personal-data-form",
+        "type": "decision",
+        "title": "The linked form requests personal data",
+        "prompt": "The page requests your full name, date of birth, examination number and a photograph of your identity document. What is safest?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "exam-2b-1",
+            "optionKey": "stop-and-check-domain",
+            "optionText": "Stop before submitting. Compare the site with the official domain and confirm the form with the examination body or approved centre.",
+            "feedback": "Correct. Verify the destination and necessity of data before disclosing identity information.",
+            "consequence": "You avoid unnecessary exposure of personal records.",
+            "nextStageId": "exam-3c",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "exam-2b-2",
+            "optionKey": "submit-to-reserve-slot",
+            "optionText": "Submit everything because the form says your examination slot will be reserved.",
+            "feedback": "A deadline and form do not establish legitimacy or protect your identity information.",
+            "consequence": "You may give sensitive data to an unknown operator.",
+            "nextStageId": "exam-3d",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "exam-3a",
+        "stageKey": "payment-instructions",
+        "type": "decision",
+        "title": "The agent gives a different payment account",
+        "prompt": "The approved centre's published instructions specify payment through its official process, but the social media agent asks you to transfer money to an individual's account. What do you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "exam-3a-1",
+            "optionKey": "follow-published-payment-process",
+            "optionText": "Ignore the personal account request and follow only the payment instructions confirmed by the official portal or approved centre.",
+            "feedback": "Correct. The payment destination must match the independently verified process.",
+            "consequence": "You avoid sending money to an unverified individual.",
+            "nextStageId": "exam-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "exam-3a-2",
+            "optionKey": "pay-agent-directly",
+            "optionText": "Pay the agent because they promise to upload your details after receiving the money.",
+            "feedback": "A personal transfer to an unverified agent may not result in valid registration.",
+            "consequence": "You risk losing the fee and missing the registration deadline.",
+            "nextStageId": "exam-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "exam-3b",
+        "stageKey": "proof-of-registration",
+        "type": "decision",
+        "title": "A registration slip screenshot arrives",
+        "prompt": "The agent sends a screenshot with your name and a reference number but cannot show it on the official portal. What should you do?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "exam-3b-1",
+            "optionKey": "verify-reference-officially",
+            "optionText": "Check the reference through the examination body's official verification method or contact an approved centre.",
+            "feedback": "Correct. A screenshot can be fabricated; verify the record at its source.",
+            "consequence": "You establish whether a real registration exists.",
+            "nextStageId": "exam-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "exam-3b-2",
+            "optionKey": "accept-screenshot",
+            "optionText": "Accept the screenshot as proof because your name and examination details appear on it.",
+            "feedback": "Personal details can be copied into a fabricated slip.",
+            "consequence": "You may believe you are registered when no valid record exists.",
+            "nextStageId": "exam-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "exam-3c",
+        "stageKey": "report-fake-registration-site",
+        "type": "decision",
+        "title": "You suspect the advert is fraudulent",
+        "prompt": "You suspect the advert is fraudulent. What should you do?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "exam-3c-1",
+            "optionKey": "report-to-platform-and-exam-body",
+            "optionText": "Save the advert and URL, report it to the social platform and notify the examination body through its official contact channel.",
+            "feedback": "Correct. Preserve useful evidence and alert the responsible organisations.",
+            "consequence": "You help prevent other candidates from being misled.",
+            "nextStageId": "exam-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "exam-3c-2",
+            "optionKey": "share-link-for-opinions",
+            "optionText": "Post the live link in several groups asking people to test whether it works.",
+            "feedback": "Spreading the link may expose other applicants to the same fake form.",
+            "consequence": "You may unintentionally amplify the scam.",
+            "nextStageId": "exam-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "exam-3d",
+        "stageKey": "data-already-submitted",
+        "type": "decision",
+        "title": "You already submitted identity details",
+        "prompt": "You entered your details and uploaded an ID image, then became suspicious. What should you do now?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "exam-3d-1",
+            "optionKey": "notify-exam-body-and-monitor",
+            "optionText": "Contact the examination body through its official channel, explain what you submitted, preserve the messages and monitor for misuse of your information.",
+            "feedback": "Correct. Report the exposure and follow guidance from the responsible organisation.",
+            "consequence": "You create a record and take steps to reduce further misuse.",
+            "nextStageId": "exam-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "exam-3d-2",
+            "optionKey": "send-more-to-correct-record",
+            "optionText": "Send additional documents and a selfie because the agent says they need them to correct your registration.",
+            "feedback": "Sending more documents to an unverified contact increases exposure.",
+            "consequence": "You give the impostor additional identity material.",
+            "nextStageId": "exam-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "exam-safe",
+        "stageKey": "fake-registration-avoided",
+        "type": "outcome",
+        "title": "You use an authorised registration channel",
+        "prompt": "You confirmed the approved registration process and avoided the unverified advert. You preserved the evidence and alerted the examination body or platform as appropriate.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "exam-risk",
+        "stageKey": "registration-fraud-exposure",
+        "type": "outcome",
+        "title": "The fake registration creates financial or identity exposure",
+        "prompt": "You followed an unverified route and may have lost money or disclosed personal information. Stop further contact, preserve evidence and report through the examination body's official channel and your bank if a payment was made. Recovery is not guaranteed.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      },
+      {
+        "id": "exam-contain",
+        "stageKey": "identity-exposure-response",
+        "type": "outcome",
+        "title": "You begin responding to exposed identity information",
+        "prompt": "You have reported the disclosure through a trusted channel and preserved the evidence. Follow the examination body's advice, remain alert for follow-up impersonation and avoid sending additional documents to the unknown contact.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      }
+    ]
   }
 ];
