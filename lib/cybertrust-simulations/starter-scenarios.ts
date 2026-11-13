@@ -19178,4 +19178,232 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-event-group-011",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-group-chat-that-became-a-public-directory",
+    "title": "The Group Chat That Became a Public Directory",
+    "summary": "A community group shares an invite link publicly to attract new members, but the group description and member list reveal personal details and create opportunities for targeted scams.",
+    "scenarioBrief": "You help administer a residents' WhatsApp-style community group used to share local announcements and safety updates. A member posts the group invite link on a public social media page, saying that anyone in the neighbourhood can join. Soon, unfamiliar accounts enter the group. The group information includes a recognisable community name, an administrator's phone number and a description that mentions regular meeting times. New members begin sending private messages to residents, claiming to be event organisers and asking for payments or personal details. You need to protect the community while keeping a useful channel open for legitimate residents.",
+    "learnerContext": "You are one of the group administrators. You can revoke or reset the invite link, adjust group privacy and approval settings where available, remove suspicious accounts, warn members and verify genuine organisers through known contacts. You should not publish members' phone numbers or attempt to investigate suspicious accounts by engaging with them.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 13,
+    "learningObjectives": [
+      "Recognise how public group invite links and visible membership information can expose people to unwanted contact.",
+      "Understand that group names, descriptions, phone numbers and meeting patterns can reveal sensitive community information.",
+      "Contain an exposed invitation link and strengthen group admission controls.",
+      "Warn members about impersonation and payment requests without spreading personal data.",
+      "Establish safer processes for verifying new members and legitimate community announcements."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "public-group-invite-evidence",
+        "promptTitle": "Review the exposed group information",
+        "instructions": "Inspect the simulated group details and identify what an unfamiliar visitor could learn before or after joining.",
+        "simulatedEvidence": [
+          {
+            "label": "Public invite post",
+            "simulated": true,
+            "filename": "community-group-invite.txt",
+            "content": "A public social media post contains a permanent group invite link and the caption: 'Join our residents' group. We meet every Tuesday evening at the community hall.'"
+          },
+          {
+            "label": "Group information panel",
+            "simulated": true,
+            "filename": "group-information.txt",
+            "content": "The group title identifies a specific neighbourhood. The description includes an administrator's phone number, the weekly meeting time and a note that residents can contact admins directly for urgent issues."
+          },
+          {
+            "label": "Member report",
+            "simulated": true,
+            "content": "Two residents report receiving private messages from newly joined accounts claiming to coordinate community contributions. The accounts request transfers to personal bank accounts and ask residents to send their phone numbers for a registration list."
+          },
+          {
+            "label": "Admin settings summary",
+            "simulated": true,
+            "content": "The platform supports resetting the invite link, limiting who can add members and restricting some group information or posting permissions. Available controls may differ by platform and version."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "public-group-q1",
+            "question": "Which action most directly stops the publicly shared invite link from continuing to admit new visitors?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reset or revoke the exposed invite link and distribute a replacement only through trusted channels."
+              },
+              {
+                "id": "b",
+                "text": "Ask existing members to ignore the link while leaving it active."
+              },
+              {
+                "id": "c",
+                "text": "Post the administrator's personal number publicly so visitors can confirm the group is genuine."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Resetting the exposed link invalidates that invitation route. A replacement should be shared only with people and channels the administrators trust."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "public-group-1",
+        "stageKey": "contain-public-invite-link",
+        "type": "decision",
+        "title": "The invitation link is circulating publicly",
+        "prompt": "Unfamiliar accounts are joining through a link posted on a public page. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "public-group-1a",
+            "optionKey": "reset-link-and-control-admission",
+            "optionText": "Reset or revoke the exposed invite link, then use available approval controls and share any replacement link only through trusted channels.",
+            "feedback": "Correct. Contain the open invitation route first. Admission controls help prevent the same public link from continuing to bring in unknown accounts.",
+            "consequence": "The exposed link can no longer be used to join, and new access can be managed more carefully.",
+            "nextStageId": "public-group-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "public-group-1b",
+            "optionKey": "leave-link-active-for-community-growth",
+            "optionText": "Leave the link active because the group needs more members and the new accounts may be genuine residents.",
+            "feedback": "Community growth should not take priority over containing a link that is already attracting suspicious accounts.",
+            "consequence": "More unknown accounts may join and contact residents before their identities are checked.",
+            "nextStageId": "public-group-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "public-group-2",
+        "stageKey": "reduce-group-information-exposure",
+        "type": "decision",
+        "title": "The group information reveals routines and contact details",
+        "prompt": "The group description shows an administrator's number and a regular meeting time. What should you change?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "public-group-2a",
+            "optionKey": "remove-unnecessary-contact-and-routine-details",
+            "optionText": "Remove personal contact details and unnecessary routine information from the public-facing description. Share essential contact instructions privately with verified members.",
+            "feedback": "Correct. Group information should contain only what is necessary. Personal numbers and predictable routines can be misused for impersonation or unwanted contact.",
+            "consequence": "Visitors and newly admitted accounts see less information that could be used to target administrators or residents.",
+            "nextStageId": "public-group-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "public-group-2b",
+            "optionKey": "publish-full-member-directory",
+            "optionText": "Publish a spreadsheet of all residents' names and phone numbers so newcomers can identify who belongs in the group.",
+            "feedback": "A public directory would expose even more personal information and is not a safe way to verify membership.",
+            "consequence": "Residents' contact details become easier to collect, copy and misuse.",
+            "nextStageId": "public-group-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "public-group-3",
+        "stageKey": "respond-to-impersonation-reports",
+        "type": "decision",
+        "title": "Residents report suspicious payment requests",
+        "prompt": "New accounts are privately asking residents to transfer money to personal accounts in the name of community contributions. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "public-group-3a",
+            "optionKey": "warn-members-and-verify-payment-claims",
+            "optionText": "Warn members not to pay or share personal details based on unsolicited messages. Verify any genuine contribution request with the known community leadership through an established contact method.",
+            "feedback": "Correct. A group membership claim is not proof that someone is authorised to collect money. Verify payment requests independently and warn members promptly.",
+            "consequence": "Residents have clear guidance and are less likely to trust an impersonator's private message.",
+            "nextStageId": "public-group-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "public-group-3b",
+            "optionKey": "forward-suspicious-payment-request-as-example",
+            "optionText": "Forward the suspicious messages, including account numbers and phone details, to every social media page so the whole neighbourhood can investigate.",
+            "feedback": "Do not spread the suspicious account's details or residents' private messages more widely. Share necessary evidence with platform moderators or relevant authorities through appropriate channels.",
+            "consequence": "The messages and personal details are amplified, potentially exposing affected residents to more unwanted contact.",
+            "nextStageId": "public-group-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "public-group-4",
+        "stageKey": "verify-new-members-and-announcements",
+        "type": "decision",
+        "title": "The group needs a safer way to admit residents",
+        "prompt": "You want the group to remain useful to genuine residents without reopening the same risk. What process should you introduce?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "public-group-4a",
+            "optionKey": "use-minimal-membership-verification",
+            "optionText": "Use a trusted referral or a minimal verification process managed by admins, collect only information genuinely needed and confirm official announcements through known community contacts.",
+            "feedback": "Correct. A proportionate process helps admins assess membership without creating an unnecessary database of residents' personal information.",
+            "consequence": "New members and important announcements have a clearer verification route while data collection stays limited.",
+            "nextStageId": "public-group-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "public-group-4b",
+            "optionKey": "demand-identity-documents-in-public-chat",
+            "optionText": "Require every new member to post identity documents, home addresses and phone numbers in the group chat before being admitted.",
+            "feedback": "Collecting excessive identity information in a group chat creates a serious privacy risk and may expose documents to every member.",
+            "consequence": "Sensitive identity records become visible to a broad audience and may be copied or misused.",
+            "nextStageId": "public-group-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "public-group-safe",
+        "stageKey": "community-group-access-secured",
+        "type": "outcome",
+        "title": "You restore safer community group access",
+        "riskOutcomeScore": 14,
+        "prompt": "You invalidated the public invitation link, tightened admission controls, removed unnecessary contact and routine details, warned residents about suspicious payment requests and introduced a minimal verification process. Continue to review membership and admin permissions. Keep reports and evidence private, and never ask residents to publish identity documents or authentication codes in the group.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "public-group-risk",
+        "stageKey": "community-group-exposure-escalates",
+        "type": "outcome",
+        "title": "The group becomes a target for impersonation",
+        "riskOutcomeScore": 86,
+        "prompt": "The public invite or excessive group information allowed suspicious accounts to reach residents, or the response exposed even more personal data. Reset the invitation link, remove suspicious accounts, restrict group information and admin permissions, and warn members through a trusted channel. Ask anyone who sent money to contact their financial institution promptly using a verified number or app. Preserve relevant evidence securely and report suspicious accounts through the platform's official process.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
+  }
 ];
