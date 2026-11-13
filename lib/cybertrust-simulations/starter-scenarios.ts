@@ -28057,4 +28057,294 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-staking-reward-pool-031",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-staking-reward-pool",
+  "title": "A Fake Pi Staking Pool Promises Guaranteed Daily Rewards",
+  "summary": "A social-media promoter advertises guaranteed Pi staking returns and directs users to deposit Pi into an unauthorised reward pool.",
+  "scenarioBrief": "A person in a Pi community group posts an offer for a new Pi staking and reward programme. The post claims members can earn guaranteed daily returns by depositing Pi into a special pool before the next reward cycle. The promoter shares screenshots of supposed payouts and a countdown showing that registration will close soon. When you ask how it works, the promoter sends a link to a dashboard displaying estimated daily earnings and a wallet address for deposits. The website says deposits are locked for 30 days and promises that both the original Pi and the rewards will be returned automatically. You cannot independently verify who operates the pool, how rewards are generated or whether the programme is officially recognised. The promoter warns that asking too many questions may cause you to miss the opportunity.",
+  "learnerContext": "Crypto reward and staking scams often use guaranteed returns, fabricated dashboards, referral pressure and countdowns to encourage deposits. A website showing projected earnings does not prove that funds are invested or that rewards exist. A transfer to an unknown wallet may be irreversible, and a promoter may disappear after receiving deposits. Do not transfer Pi to a pool or contract you cannot independently verify. Check official announcements and the exact product details through trusted sources, understand lock-up and withdrawal conditions, and never disclose your wallet passphrase or private keys. Preserve promotional messages, wallet addresses, transaction hashes and website details if you suspect fraud. Be alert for follow-up demands for tax, unlock or withdrawal fees.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Recognise guaranteed-return claims and fabricated reward dashboards in crypto investment scams.",
+    "Identify urgency, referral pressure and unverifiable staking operators as warning signs.",
+    "Verify a reward or staking programme before transferring Pi or interacting with a contract.",
+    "Respond safely to suspected deposit and withdrawal-fee fraud."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-staking-031",
+      "promptTitle": "Review the promised Pi reward pool",
+      "instructions": "Inspect the simulated promotional post, earnings dashboard and deposit instruction. Identify what cannot be verified and what risks are hidden behind the guaranteed-return claim.",
+      "simulatedEvidence": [
+        {
+          "label": "Community promotion",
+          "simulated": true,
+          "filename": "pi-staking-pool-promotion.txt",
+          "content": "PI DAILY REWARD POOL — Deposit Pi today and earn guaranteed daily returns. 30-day lock. Limited early-member slots. Refer two friends to increase your daily reward rate. Registration closes when the countdown reaches zero."
+        },
+        {
+          "label": "Reward dashboard",
+          "simulated": true,
+          "filename": "staking-reward-dashboard.txt",
+          "content": "Your projected reward: 3.5% daily. Principal: protected. Automatic payout after 30 days. Operator details: not provided. Independent audit: not linked. Withdrawal terms: contact the pool manager."
+        },
+        {
+          "label": "Deposit instruction",
+          "simulated": true,
+          "filename": "pool-deposit-instructions.txt",
+          "content": "Send your Pi to the deposit address shown by the promoter. Your dashboard will update after network confirmation. Do not send a test amount; deposits are processed in batches. For account support, message the pool manager privately."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-staking-evidence-q1",
+          "question": "Which feature is the strongest warning sign?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The dashboard shows an estimated reward."
+            },
+            {
+              "id": "b",
+              "text": "The offer guarantees unusually high daily returns without verifiable operator or programme details."
+            },
+            {
+              "id": "c",
+              "text": "The programme mentions a 30-day period."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Guaranteed high returns, missing operator details and no verifiable explanation of how rewards are generated are major warning signs. A dashboard is not proof of real assets or returns."
+        },
+        {
+          "id": "pi-staking-evidence-q2",
+          "question": "What should you do before depositing Pi?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Transfer a small amount to test the pool."
+            },
+            {
+              "id": "b",
+              "text": "Join quickly because the countdown is almost over."
+            },
+            {
+              "id": "c",
+              "text": "Independently verify the operator, programme, contract and withdrawal terms through trusted sources before considering any transfer."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Do not send funds to an unknown wallet or contract based on a social-media promotion. Verify the service and understand its risks and withdrawal conditions independently."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-staking-031-d1",
+      "stageKey": "guaranteed-daily-pi-reward-offer",
+      "type": "decision",
+      "title": "A community member promises daily Pi rewards",
+      "prompt": "A promoter claims you can earn guaranteed daily returns by depositing Pi into a new reward pool. They show payout screenshots and a registration countdown. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 0,
+      "options": [
+        {
+          "id": "pi-staking-031-d1a",
+          "optionKey": "verify-programme-independently",
+          "optionText": "Pause and independently verify the programme, its operator and how the rewards are generated before considering any deposit.",
+          "feedback": "Correct. A promised return and screenshots do not prove that a pool is legitimate. Verify the operator and programme through trusted independent sources.",
+          "consequence": "You avoid being rushed into an unverified investment.",
+          "nextStageId": "pi-staking-031-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-staking-031-d1b",
+          "optionKey": "trust-payout-screenshots",
+          "optionText": "Join because the promoter has posted screenshots of successful payouts.",
+          "feedback": "Screenshots can be fabricated or selectively presented. They do not establish that the pool is genuine or sustainable.",
+          "consequence": "You rely on unverified social proof.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        },
+        {
+          "id": "pi-staking-031-d1c",
+          "optionKey": "join-before-countdown",
+          "optionText": "Register immediately so you do not miss the limited reward cycle.",
+          "feedback": "A countdown is a pressure tactic, not evidence of legitimacy. Do not let urgency replace due diligence.",
+          "consequence": "You may enter a scam before verifying its operator or terms.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "pi-staking-031-d2",
+      "stageKey": "unknown-pool-operator-and-deposit-address",
+      "type": "decision",
+      "title": "The promoter sends a deposit address",
+      "prompt": "The website displays projected earnings but does not identify the operator or provide verifiable programme details. The promoter tells you to send Pi to a wallet address. What should you do?",
+      "isEntry": false,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-staking-031-d2a",
+          "optionKey": "refuse-unverified-deposit",
+          "optionText": "Do not transfer Pi. Verify the operator, programme and exact destination independently before considering any interaction.",
+          "feedback": "Correct. An unknown wallet address and an anonymous operator create serious risk. A deposit may be irreversible.",
+          "consequence": "You keep control of your Pi while checking the claim.",
+          "nextStageId": "pi-staking-031-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-staking-031-d2b",
+          "optionKey": "send-test-deposit",
+          "optionText": "Send a small test amount to see whether the dashboard updates.",
+          "feedback": "A test transfer can still be lost and may be used to persuade you to send more. Do not transfer to an unverified address.",
+          "consequence": "You expose funds to the unknown pool operator.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-staking-031-d2c",
+          "optionKey": "trust-dashboard-principal-protected",
+          "optionText": "Deposit because the dashboard says your principal is protected.",
+          "feedback": "The website operator controls that statement. Without independently verifiable terms and a trustworthy operator, the protection claim means little.",
+          "consequence": "You may lose the deposited Pi without a reliable recovery route.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 38
+        }
+      ]
+    },
+    {
+      "id": "pi-staking-031-d3",
+      "stageKey": "referral-pressure-and-lockup-claims",
+      "type": "decision",
+      "title": "The promoter adds referral pressure",
+      "prompt": "The promoter says you can increase your reward rate by referring two friends and that withdrawals are locked for 30 days. They refuse to provide clear withdrawal terms. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-staking-031-d3a",
+          "optionKey": "decline-and-warn-friends",
+          "optionText": "Decline the offer, do not recruit friends, and warn them not to transfer Pi until the programme can be independently verified.",
+          "feedback": "Correct. Referral incentives can spread a scam to more people. Unclear withdrawal terms and pressure to recruit are additional warning signs.",
+          "consequence": "You prevent further exposure and avoid drawing friends into the scheme.",
+          "nextStageId": "pi-staking-031-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -12
+        },
+        {
+          "id": "pi-staking-031-d3b",
+          "optionKey": "refer-friends-for-higher-rate",
+          "optionText": "Invite friends because the higher reward rate may make the risk worthwhile.",
+          "feedback": "Referring others can increase the number of victims and does not make the pool safer or more legitimate.",
+          "consequence": "You may expose friends and family to the same fraudulent offer.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 32
+        },
+        {
+          "id": "pi-staking-031-d3c",
+          "optionKey": "accept-lockup-without-terms",
+          "optionText": "Accept the 30-day lock because the promoter says withdrawals will be automatic.",
+          "feedback": "Do not accept lock-up conditions without clear, verifiable terms and an understanding of how withdrawals work.",
+          "consequence": "Your funds may remain inaccessible while the operator demands more payments.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "pi-staking-031-d4",
+      "stageKey": "fake-pool-withdrawal-fee-response",
+      "type": "decision",
+      "title": "A withdrawal fee appears after the deposit",
+      "prompt": "Imagine you already deposited Pi. When you try to withdraw, the pool manager demands a separate tax or unlock fee and says no payout can happen until you pay. What should you do?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-staking-031-d4a",
+          "optionKey": "refuse-fee-preserve-evidence",
+          "optionText": "Do not send more Pi. Preserve the transaction hash, wallet address, website and messages, and report the suspected fraud through appropriate official channels.",
+          "feedback": "Correct. A new payment demanded to release your own funds may be another stage of the scam. Preserve evidence and stop sending money.",
+          "consequence": "You prevent further fee payments and retain evidence for reporting.",
+          "nextStageId": "pi-staking-031-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-staking-031-d4b",
+          "optionKey": "pay-unlock-tax",
+          "optionText": "Pay the fee because the manager says it is required before your rewards can be released.",
+          "feedback": "The fee claim comes from the same unverified operator. Paying may simply lead to another demand.",
+          "consequence": "You may lose additional Pi without receiving a withdrawal.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        },
+        {
+          "id": "pi-staking-031-d4c",
+          "optionKey": "share-passphrase-to-release-funds",
+          "optionText": "Give the manager your wallet passphrase so they can process the withdrawal manually.",
+          "feedback": "Never share your wallet passphrase. It can give another person control of your wallet and is not a legitimate withdrawal requirement.",
+          "consequence": "Your wallet and remaining assets may be exposed to theft.",
+          "nextStageId": "pi-staking-031-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 50
+        }
+      ]
+    },
+    {
+      "id": "pi-staking-031-safe",
+      "stageKey": "fake-pi-reward-pool-avoided-or-contained",
+      "type": "outcome",
+      "title": "You avoided the fake Pi reward pool",
+      "riskOutcomeScore": 8,
+      "prompt": "You recognised the guaranteed-return claim, verified the programme independently, refused to send Pi to an unknown address and rejected referral pressure. If you had already deposited funds, you refused additional unlock or tax fees and preserved the transaction hash, wallet address, website and messages for reporting. Never disclose your wallet passphrase to a pool manager or recovery agent. Verify the operator, contract and withdrawal terms before any crypto transfer.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-staking-031-risk",
+      "stageKey": "fake-pi-reward-pool-loss-risk",
+      "type": "outcome",
+      "title": "Your Pi may be trapped in a fraudulent reward pool",
+      "riskOutcomeScore": 98,
+      "prompt": "The pool may be operated by a scammer who controls the receiving wallet and fabricated reward dashboard. Stop sending funds and do not pay additional tax, unlock or recovery fees. Preserve transaction hashes, wallet addresses, promotional messages, website details and screenshots. Report the suspected fraud through appropriate official channels. Never share your wallet passphrase. A completed blockchain transfer may not be reversible.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
