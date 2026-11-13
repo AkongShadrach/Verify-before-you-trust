@@ -16985,4 +16985,426 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-creator-003",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-brand-deal-that-takes-over-your-account",
+    "title": "The Brand Deal That Takes Over Your Account",
+    "summary": "A creator receives a convincing sponsorship offer that leads through a fake creator portal, excessive account permissions and an urgent request for a one-time code. The learner must investigate the offer, protect private information and respond to an account compromise.",
+    "scenarioBrief": "You run a growing social media page that shares community news and educational content. An account using the name and logo of a well-known brand contacts you with a paid partnership offer. The message includes a professional-looking campaign brief and a link to a creator portal. The portal asks you to sign in, approve account permissions and provide a one-time security code to activate the partnership. Shortly afterwards, you receive a new-login alert and followers report suspicious messages from your page. Work through the decisions to verify the offer, protect your account and limit harm to your audience.",
+    "learnerContext": "Your account has a sizeable audience and contains private messages, contact details and unpublished content. You use the same account for personal and professional communication. You have multi-factor authentication enabled, but you have not recently reviewed recovery details, active sessions or connected applications.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 14,
+    "learningObjectives": [
+      "Investigate sponsorship and partnership offers using independently verified brand channels.",
+      "Recognise credential harvesting, malicious authorisation requests and one-time-code theft.",
+      "Contain a social media account compromise using official recovery and session controls.",
+      "Preserve evidence, warn affected followers and reduce further privacy exposure.",
+      "Review recovery methods, connected apps and account separation after an incident."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "creator-partnership-evidence",
+        "promptTitle": "Examine the partnership offer and login alert",
+        "instructions": "Compare the message, portal permissions and account notifications. Identify which details require independent verification and which actions could expose your account.",
+        "simulatedEvidence": [
+          {
+            "label": "Sponsorship direct message",
+            "simulated": true,
+            "content": "Message from @BrandPartnerships_Global: Congratulations! Your page has been selected for our creator campaign. Confirm your participation today to reserve your payment slot. Our campaign manager has attached the brief. Open the creator portal: brand-campaign-creator.example. Do not miss the deadline."
+          },
+          {
+            "label": "Creator portal authorisation screen",
+            "simulated": true,
+            "content": "The page uses the brand's colours and logo. It asks you to sign in with your social media account and approve: read profile information; manage and publish posts; read direct messages; view connected contacts. A second message says: Enter the six-digit security code sent to your phone so the campaign manager can complete verification."
+          },
+          {
+            "label": "Account security notifications",
+            "simulated": true,
+            "content": "New login detected from an unfamiliar Android device and a location you do not recognise. A connected application named Creator Campaign Suite was authorised minutes earlier. Two followers report receiving a message from your page asking them to pay a refundable verification fee."
+          },
+          {
+            "label": "Independent brand contact check",
+            "simulated": true,
+            "content": "The brand's official website lists a partnerships email address on its own domain. The social account that contacted you is not linked from the brand's verified profile. No campaign announcement or creator portal matching the message appears on the brand's official channels."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "creator-partnership-q1",
+            "question": "Which combination most strongly indicates that this is an account-takeover attempt rather than a genuine partnership process?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The unverified sender, unrelated portal, broad account permissions and request for a one-time security code."
+              },
+              {
+                "id": "b",
+                "text": "The offer includes a campaign brief and mentions payment."
+              },
+              {
+                "id": "c",
+                "text": "The message uses the brand's colours and logo."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A professional-looking brief or copied logo is easy to imitate. The unrelated portal, excessive permissions and request for a one-time code are strong warning signs. Verify the offer using contact details obtained independently from the brand's official website."
+          },
+          {
+            "id": "creator-partnership-q2",
+            "question": "Why should you never give the six-digit security code to the supposed campaign manager?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It may allow the other person to complete a login or security action as you."
+              },
+              {
+                "id": "b",
+                "text": "It only prevents the campaign manager from seeing your public posts."
+              },
+              {
+                "id": "c",
+                "text": "It is safe if the sender already knows your account name."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A one-time code is intended for the account holder's own authentication or security action. Sharing it can help an attacker access the account or change its settings."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "creator-1",
+        "stageKey": "verify-sponsorship-source",
+        "type": "decision",
+        "title": "A brand offers you a paid partnership",
+        "prompt": "The offer looks professional and uses a familiar logo, but the sender is not linked from the brand's verified profile. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "creator-1a",
+            "optionKey": "verify-through-official-brand-contact",
+            "optionText": "Find the brand's official website independently and contact its published partnerships team to verify the sender and campaign.",
+            "feedback": "Correct. Verify the offer through a separate, trusted channel rather than using contact details or links supplied in the message.",
+            "consequence": "You can establish whether the offer is genuine before exposing your account or personal information.",
+            "nextStageId": "creator-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "creator-1b",
+            "optionKey": "trust-logo-and-brief",
+            "optionText": "Trust the offer because the logo, campaign brief and payment promise look authentic.",
+            "feedback": "Brand logos and documents can be copied. They do not prove that the sender is authorised.",
+            "consequence": "You may proceed into an attacker-controlled process.",
+            "nextStageId": "creator-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "creator-2a",
+        "stageKey": "inspect-portal-domain",
+        "type": "decision",
+        "title": "You inspect the creator portal",
+        "prompt": "The domain is not listed on the brand's official website, and the portal asks for access to direct messages and publishing controls. What is the safest decision?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "creator-2a1",
+            "optionKey": "avoid-unverified-portal",
+            "optionText": "Do not sign in or authorise the portal. Send the domain to the brand's verified contact and ask whether it is an approved service.",
+            "feedback": "Correct. A domain and permission request must be verified independently, especially when they ask for private messages or publishing authority.",
+            "consequence": "You avoid exposing credentials and account capabilities to an unverified service.",
+            "nextStageId": "creator-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "creator-2a2",
+            "optionKey": "sign-in-to-view-brief",
+            "optionText": "Sign in to view the full brief, but plan to review the permissions later.",
+            "feedback": "Signing in on an unverified page can disclose your credentials before you have a chance to review anything.",
+            "consequence": "Your login details may be captured by the fake portal.",
+            "nextStageId": "creator-3",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "creator-2b",
+        "stageKey": "portal-permission-review",
+        "type": "decision",
+        "title": "The portal requests broad permissions",
+        "prompt": "You have not verified the sender. The portal requests access to direct messages, contacts and the ability to publish posts. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "creator-2b1",
+            "optionKey": "stop-and-verify-before-authorising",
+            "optionText": "Stop the process and verify the campaign and portal through the brand's independently published contact channel.",
+            "feedback": "Correct. Do not grant broad account permissions to an unverified campaign service.",
+            "consequence": "You prevent unnecessary access to private conversations, contacts and publishing functions.",
+            "nextStageId": "creator-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "creator-2b2",
+            "optionKey": "approve-to-unlock-campaign",
+            "optionText": "Approve the permissions because the portal says they are needed to activate the partnership.",
+            "feedback": "A portal's explanation does not make excessive permissions necessary or trustworthy.",
+            "consequence": "An unknown service may gain access to private account data and the ability to publish content.",
+            "nextStageId": "creator-3",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "creator-3",
+        "stageKey": "one-time-code-request",
+        "type": "decision",
+        "title": "The portal asks for your security code",
+        "prompt": "A six-digit code arrives on your phone. The campaign manager says they need it to complete your creator verification. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "creator-3a",
+            "optionKey": "never-share-authentication-code",
+            "optionText": "Do not enter or share the code on the portal or in a message. Close the page and access your account through its official app or website.",
+            "feedback": "Correct. A one-time code is for your own authentication. Never disclose it to a supposed agent or an unverified website.",
+            "consequence": "You prevent the other party from using the code to complete an authentication or security action.",
+            "nextStageId": "creator-4a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "creator-3b",
+            "optionKey": "share-code-for-verification",
+            "optionText": "Send the code to the campaign manager because they say the payment cannot be released without it.",
+            "feedback": "A request to share a one-time code is a serious warning sign. The code may allow an attacker to complete a login or change account settings.",
+            "consequence": "The attacker may gain access to your account or strengthen their control over it.",
+            "nextStageId": "creator-4b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "creator-4a",
+        "stageKey": "unexpected-login-alert",
+        "type": "decision",
+        "title": "You receive an unfamiliar login alert",
+        "prompt": "Although you did not share the code, an unfamiliar login alert appears and a new connected application is listed. What should you do immediately?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "creator-4a1",
+            "optionKey": "secure-account-from-official-app",
+            "optionText": "Open the platform's official app or type its known website address yourself, review the alert and use its security controls to secure the account.",
+            "feedback": "Correct. Respond through the genuine platform, not through links in the suspicious message or alert.",
+            "consequence": "You avoid a second phishing attempt and can use trusted account controls.",
+            "nextStageId": "creator-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "creator-4a2",
+            "optionKey": "follow-alert-link-from-message",
+            "optionText": "Use the link in the campaign message to cancel the login because it is already open on your phone.",
+            "feedback": "A link from the suspicious conversation may lead to another fake page. Navigate to the platform independently.",
+            "consequence": "You may disclose more information to the same attacker.",
+            "nextStageId": "creator-4b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "creator-4b",
+        "stageKey": "account-compromise-detected",
+        "type": "decision",
+        "title": "Your followers report suspicious messages",
+        "prompt": "Followers say your account is asking them to pay a refundable verification fee. You also see an unfamiliar device and a connected app. What is your priority?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "creator-4b1",
+            "optionKey": "start-official-account-recovery",
+            "optionText": "Use the platform's official compromised-account recovery process from a trusted device and secure the associated email account as well.",
+            "feedback": "Correct. Recover control through the platform's official process and protect the email account that may be used to reset access.",
+            "consequence": "You begin removing the attacker's ability to control the account and its recovery channel.",
+            "nextStageId": "creator-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "creator-4b2",
+            "optionKey": "pay-recovery-agent",
+            "optionText": "Contact a recovery agent who replied to your public post and promises to restore the account for a fee.",
+            "feedback": "Unsolicited recovery agents may be another scam. Use the platform's own recovery process and never share passwords or codes with helpers.",
+            "consequence": "You risk losing money and disclosing additional account credentials.",
+            "nextStageId": "creator-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "creator-5",
+        "stageKey": "revoke-sessions-and-connected-apps",
+        "type": "decision",
+        "title": "You regain access to the security controls",
+        "prompt": "The platform lets you review active sessions and connected applications. What should you do?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "creator-5a",
+            "optionKey": "revoke-unknown-sessions-and-apps",
+            "optionText": "Sign out unfamiliar sessions, revoke the suspicious connected app and review recovery email, phone number and other account settings for changes.",
+            "feedback": "Correct. Remove unrecognised access and check that recovery methods still belong to you.",
+            "consequence": "You reduce the attacker's persistence and check for changes that could let them regain access.",
+            "nextStageId": "creator-6",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "creator-5b",
+            "optionKey": "change-profile-photo-only",
+            "optionText": "Change your profile photo and bio but leave sessions and connected applications untouched.",
+            "feedback": "Changing public profile details does not remove an attacker's active session or revoke an application's permissions.",
+            "consequence": "The attacker may retain access and continue sending messages or changing account details.",
+            "nextStageId": "creator-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "creator-6",
+        "stageKey": "warn-audience-and-preserve-evidence",
+        "type": "decision",
+        "title": "Your audience may have received scam messages",
+        "prompt": "You have secured the account controls. Some followers may have received fraudulent payment requests. What should you do next?",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": [
+          {
+            "id": "creator-6a",
+            "optionKey": "preserve-evidence-and-warn-followers",
+            "optionText": "Save screenshots, message links, timestamps and security alerts; warn followers through a trusted channel not to pay or share codes; report the impersonation and scam messages to the platform.",
+            "feedback": "Correct. Preserve evidence before it disappears and communicate clearly with people who may be targeted.",
+            "consequence": "You support investigation and help limit financial or account harm to your audience.",
+            "nextStageId": "creator-7",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "creator-6b",
+            "optionKey": "delete-everything-without-record",
+            "optionText": "Delete all messages and alerts immediately without saving evidence, then say nothing to followers.",
+            "feedback": "Deleting everything can destroy useful evidence and leaves followers unaware that they may be targeted.",
+            "consequence": "The scam may continue circulating while affected people have no warning or record to report.",
+            "nextStageId": "creator-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "creator-7",
+        "stageKey": "review-privacy-and-recovery",
+        "type": "decision",
+        "title": "You review your long-term account protection",
+        "prompt": "The immediate incident is contained. You discover that the same email address is used for personal and creator accounts, and several old apps remain connected. What is the strongest follow-up?",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": [
+          {
+            "id": "creator-7a",
+            "optionKey": "harden-recovery-and-minimise-access",
+            "optionText": "Secure the recovery email with a unique password and multi-factor authentication, update account recovery options, remove unused connected apps and separate personal and creator access where practical.",
+            "feedback": "Correct. Strong recovery security and reduced third-party access make future account takeover harder and limit the impact of a single compromise.",
+            "consequence": "You reduce the chance of repeat compromise and limit how much personal information is exposed through the creator account.",
+            "nextStageId": "creator-contained",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "creator-7b",
+            "optionKey": "reuse-password-and-ignore-old-apps",
+            "optionText": "Keep the same password and leave old connected apps in place because the account is working again.",
+            "feedback": "A recovered account can remain vulnerable if recovery channels are weak or old applications still have access.",
+            "consequence": "A previously authorised app or compromised recovery account may provide another route back in.",
+            "nextStageId": "creator-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "creator-safe",
+        "stageKey": "partnership-rejected-safely",
+        "type": "outcome",
+        "riskOutcomeScore": 8,
+        "title": "You verify the offer before granting access",
+        "prompt": "You independently checked the brand's contact channels and refused to use an unverified portal. You protected your credentials and account permissions. Keep reviewing connected applications and use separate, trusted channels for future partnership offers.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      },
+      {
+        "id": "creator-contained",
+        "stageKey": "account-recovered-and-audience-warned",
+        "type": "outcome",
+        "riskOutcomeScore": 22,
+        "title": "You contain the compromise and protect your audience",
+        "prompt": "You used official recovery tools, removed unknown sessions and connected apps, secured recovery channels, preserved evidence and warned followers. Continue monitoring account activity and follow the platform's reporting process. Some messages or information may already have been copied, so remain alert for follow-up impersonation.",
+        "isEntry": false,
+        "stageOrder": 11,
+        "options": []
+      },
+      {
+        "id": "creator-risk",
+        "stageKey": "account-and-audience-exposure",
+        "type": "outcome",
+        "riskOutcomeScore": 92,
+        "title": "The attacker retains an opportunity to misuse your account",
+        "prompt": "The suspicious process exposed credentials, granted excessive permissions or left attacker access in place. Stop interacting with the sender, use the platform's official compromised-account recovery process from a trusted device, secure the associated email account, revoke unfamiliar sessions and applications, preserve evidence and warn followers through a separate trusted channel. Do not pay unsolicited recovery agents or share additional security codes.",
+        "isEntry": false,
+        "stageOrder": 12,
+        "options": []
+      }
+    ]
+  }
 ];
