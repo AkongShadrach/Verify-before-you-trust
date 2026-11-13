@@ -23627,5 +23627,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-transfer-wrong-recipient-012",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-transfer-sent-to-a-similar-account-name",
+    "title": "The Transfer Sent to a Similar Account Name",
+    "summary": "A customer notices that a bank transfer went to an unintended recipient with a name similar to the intended beneficiary. They must act quickly without falling for fake recovery offers.",
+    "scenarioBrief": "You are paying a supplier ₦28,500 using your banking app. Two saved beneficiaries have similar names, and you select the wrong one without noticing. The app confirms that the transfer was successful. A few minutes later, you check the details and realise the account number belongs to someone else. You are worried because the money was meant for an urgent payment. A person in a WhatsApp group claims they can recover mistaken transfers if you send them your transaction receipt and a small processing fee. You need to decide what to do next.",
+    "learnerContext": "A completed transfer to the wrong account is not automatically reversible. Contact your bank promptly through its official app or verified support channel and request assistance with a mistaken-transfer dispute or recall. Provide accurate transaction details and retain the complaint reference. Do not pay recovery agents or disclose your PIN, password or OTP. The bank may need to contact the receiving institution or beneficiary, and recovery is not guaranteed.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Respond promptly after sending money to an unintended bank account.",
+      "Use official bank channels to report mistaken transfers and request assistance.",
+      "Recognise fake recovery agents who demand fees or sensitive credentials.",
+      "Preserve the transfer reference and beneficiary details for investigation."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "wrong-recipient-transfer-evidence",
+        "promptTitle": "Check the transfer confirmation and recovery offer",
+        "instructions": "Review the simulated transfer details and the message from the person offering to recover your money. Identify the safe next step.",
+        "simulatedEvidence": [
+          {
+            "label": "Transfer confirmation",
+            "simulated": true,
+            "filename": "transfer-confirmation.txt",
+            "content": "[SIMULATED BANK APP RECEIPT] Amount: ₦28,500.00. Status: Successful. Date: 13 November 2026. Time: 11:18 AM. Beneficiary name displayed: Chika Okoro. Account number: 0123456789. Bank: Example Bank. Transaction reference: TRF1311261118X28."
+          },
+          {
+            "label": "Intended beneficiary details",
+            "simulated": true,
+            "filename": "intended-beneficiary.txt",
+            "content": "[SIMULATED PAYMENT NOTE] Intended supplier: Chika O. Supplies. Intended account number: 0123456798. Expected amount: ₦28,500.00. The account number differs from the one shown on the transfer confirmation."
+          },
+          {
+            "label": "Recovery agent message",
+            "simulated": true,
+            "filename": "recovery-agent-message.txt",
+            "content": "[SIMULATED WHATSAPP MESSAGE] 'I work with bank recovery people. Send me your receipt and ₦3,000 processing fee. I can reverse it today. If the bank sends you an OTP, forward it to me so I can complete the recovery.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "wrong-recipient-transfer-q1",
+            "question": "What is the safest first action after confirming that the transfer went to the wrong account?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contact your bank immediately through its official app or verified support channel and report the mistaken transfer."
+              },
+              {
+                "id": "b",
+                "text": "Pay the WhatsApp recovery agent so they can begin a private reversal."
+              },
+              {
+                "id": "c",
+                "text": "Send the recovery agent the OTP if they say the bank requires it."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Promptly reporting the transfer through your bank's official channel gives the bank an opportunity to investigate and advise on the available recall or dispute process. Never share an OTP."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "wrong-transfer-1",
+        "stageKey": "report-mistaken-transfer",
+        "type": "decision",
+        "title": "You discover the wrong beneficiary",
+        "prompt": "The transfer is marked successful, but the account number does not match your supplier's details. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "wrong-transfer-1a",
+            "optionKey": "contact-bank-officially",
+            "optionText": "Contact your bank immediately through its official app or independently verified support number. Report a mistaken transfer and provide the transaction reference and recipient details.",
+            "feedback": "Correct. Prompt reporting allows your bank to start its investigation and explain whether a recall or interbank process is available.",
+            "consequence": "Your complaint is raised through a traceable official channel.",
+            "nextStageId": "wrong-transfer-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "wrong-transfer-1b",
+            "optionKey": "wait-and-hope",
+            "optionText": "Wait a few days to see whether the recipient notices the mistake and sends the money back.",
+            "feedback": "Waiting can reduce the opportunity for prompt investigation. Contact your bank as soon as you identify the error.",
+            "consequence": "The report is delayed and the funds may become harder to recover.",
+            "nextStageId": "wrong-transfer-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "wrong-transfer-2",
+        "stageKey": "evaluate-recovery-agent",
+        "type": "decision",
+        "title": "A stranger promises to recover the money",
+        "prompt": "A WhatsApp contact asks for a ₦3,000 fee and says they need your OTP to reverse the transfer. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "wrong-transfer-2a",
+            "optionKey": "reject-agent-and-protect-otp",
+            "optionText": "Do not pay or share an OTP. Stop engaging with the contact and continue only with your bank's official complaint process.",
+            "feedback": "Correct. A recovery promise backed by an upfront fee and an OTP request is a serious warning sign. An OTP must never be disclosed to another person.",
+            "consequence": "You avoid a second scam while pursuing the genuine bank process.",
+            "nextStageId": "wrong-transfer-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "wrong-transfer-2b",
+            "optionKey": "pay-agent-and-share-code",
+            "optionText": "Pay the fee and send the OTP because the agent promises a same-day reversal.",
+            "feedback": "This may expose you to another fraud attempt. The OTP could authorise access or a transaction, not a refund.",
+            "consequence": "You risk losing more money or exposing your account.",
+            "nextStageId": "wrong-transfer-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 32
+          }
+        ]
+      },
+      {
+        "id": "wrong-transfer-3",
+        "stageKey": "preserve-transfer-evidence",
+        "type": "decision",
+        "title": "The bank asks for transaction information",
+        "prompt": "Which information should you preserve and provide through the bank's official complaint channel?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "wrong-transfer-3a",
+            "optionKey": "preserve-reference-and-recipient-details",
+            "optionText": "Keep the transaction receipt, reference, amount, date and time, recipient account details, and your complaint reference. Provide them only through the bank's official channel.",
+            "feedback": "Correct. Accurate transaction details help the bank trace the payment. Keep records of the complaint and any response.",
+            "consequence": "You have organised evidence to support the investigation.",
+            "nextStageId": "wrong-transfer-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "wrong-transfer-3b",
+            "optionKey": "delete-receipt-and-use-agent",
+            "optionText": "Delete the receipt from your phone and let the recovery agent handle the matter privately.",
+            "feedback": "Deleting evidence makes it harder to support your complaint, while relying on an unverified agent adds risk.",
+            "consequence": "You lose useful records and may be drawn into further fraud.",
+            "nextStageId": "wrong-transfer-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "wrong-transfer-safe",
+        "stageKey": "mistaken-transfer-reported",
+        "type": "outcome",
+        "title": "You have reported the error and avoided a recovery scam",
+        "riskOutcomeScore": 10,
+        "prompt": "You contacted your bank promptly, rejected the unofficial recovery offer and preserved the transaction evidence. Keep your complaint reference and follow the bank's instructions. A recall or recovery is not guaranteed; confirm any outcome directly with your bank and do not treat an agent's promise as proof that funds have been returned.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "wrong-transfer-risk",
+        "stageKey": "mistaken-transfer-escalated",
+        "type": "outcome",
+        "title": "The mistake has created additional exposure",
+        "riskOutcomeScore": 88,
+        "prompt": "Delaying the report, paying an unverified recovery agent or sharing an OTP can make the situation worse. Stop communicating with the agent. Contact your bank immediately through an official channel, report any information or money you disclosed, secure your account if advised, and preserve the original transfer details and all related messages.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      }
+    ]
   }
 ];
