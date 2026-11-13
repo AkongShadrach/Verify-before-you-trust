@@ -27187,4 +27187,294 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-p2p-verification-link-028",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-p2p-overseas-shopping-verification-link",
+  "title": "Fake Pi P2P Verification Link Promises Overseas Shopping",
+  "summary": "A Facebook or WhatsApp contact advertises a new Pi P2P shopping feature for buying goods overseas, then sends a fake activation link that asks for the learner's wallet passphrase.",
+  "scenarioBrief": "You are in a Facebook group where Pi Network users discuss ways to use Pi for everyday purchases. A person sends you a WhatsApp message claiming that a new Pi P2P shopping feature is available. They say it allows users to buy phones, clothing and other goods from overseas merchants and pay with Pi. The person shares screenshots of supposed international orders and says you must validate your wallet before the feature can be activated. They send a link to a professional-looking page with a Pi logo. The page asks you to paste your wallet passphrase to connect and verify your wallet. The sender insists that the offer is limited and that validation is required before you can shop. You have not seen this feature announced through a source you independently trust.",
+  "learnerContext": "Scammers can exploit excitement about real-world Pi utility by inventing shopping platforms, P2P marketplaces and early-access programmes. A social-media message, logo, testimonial or polished website does not prove that a service is official. Never enter or paste a Pi Wallet passphrase into a page reached through a message, and never disclose it to a seller, support agent or marketplace operator. Independently check announcements through official Pi Network channels and use only services you can verify. If you have already disclosed the passphrase, treat the wallet as compromised and follow official wallet guidance from a trusted device to protect any remaining assets. Preserve the message, link and evidence, and report the impersonation.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Recognise fake Pi P2P shopping and overseas-purchase claims promoted through Facebook or WhatsApp.",
+    "Identify wallet-passphrase harvesting disguised as marketplace activation or verification.",
+    "Verify new Pi services independently instead of trusting unsolicited links and testimonials.",
+    "Respond safely if a wallet passphrase has already been disclosed."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-p2p-028",
+      "promptTitle": "Inspect the fake P2P shopping invitation",
+      "instructions": "Review the simulated social-media message and activation-page request. Identify the claims that need independent verification and the sensitive information the page is trying to collect.",
+      "simulatedEvidence": [
+        {
+          "label": "WhatsApp invitation",
+          "simulated": true,
+          "filename": "whatsapp-p2p-shopping-invitation.txt",
+          "content": "PI P2P OVERSEAS SHOPPING IS NOW OPEN! Buy phones, laptops, clothes and other goods from international vendors using Pi. Early users can activate the shopping feature today. Message our activation desk to validate your wallet and unlock overseas merchants. Limited slots available."
+        },
+        {
+          "label": "Facebook group comment",
+          "simulated": true,
+          "filename": "facebook-p2p-testimonial.txt",
+          "content": "I have activated mine already. The agent sent me the link and I pasted my 24-word wallet passphrase. My shopping dashboard opened immediately. Don't miss the early access window."
+        },
+        {
+          "label": "Wallet activation page",
+          "simulated": true,
+          "filename": "p2p-wallet-validation-page.txt",
+          "content": "PI P2P MERCHANT ACCESS — Connect your wallet to activate overseas shopping. Enter or paste your wallet passphrase below to validate ownership and synchronise your Pi balance. Do not close this page while validation is running."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "p2p-evidence-q1",
+          "question": "Which is the strongest warning sign in this invitation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The service claims to support overseas purchases."
+            },
+            {
+              "id": "b",
+              "text": "The page asks you to paste your wallet passphrase to activate shopping."
+            },
+            {
+              "id": "c",
+              "text": "The message contains product examples."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A wallet passphrase is a secret that controls access to the wallet. A marketplace or activation page has no legitimate reason to collect it. This is a strong sign of a phishing attempt."
+        },
+        {
+          "id": "p2p-evidence-q2",
+          "question": "How should you verify whether the P2P shopping feature is genuine?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the link because several group members say it worked."
+            },
+            {
+              "id": "b",
+              "text": "Ask the sender to provide another screenshot."
+            },
+            {
+              "id": "c",
+              "text": "Independently check official Pi Network announcements and trusted official resources without using the supplied link."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Screenshots, testimonials and copied branding can be fabricated. Verify the claim independently through official channels you navigate to yourself."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-p2p-028-d1",
+      "stageKey": "unsolicited-p2p-shopping-invitation",
+      "type": "decision",
+      "title": "A new way to shop with Pi?",
+      "prompt": "A person contacts you on Facebook and follows up on WhatsApp. They claim a new Pi P2P feature lets you buy goods from overseas and pay with Pi. They send a link and say early access is limited. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 0,
+      "options": [
+        {
+          "id": "pi-p2p-028-d1a",
+          "optionKey": "independently-verify-feature",
+          "optionText": "Do not open the link. Independently check whether the feature has been announced through official Pi Network channels.",
+          "feedback": "Correct. A new payment or marketplace feature should be verified independently. An unsolicited message is not proof that the service is genuine.",
+          "consequence": "You avoid being drawn into an unverified activation process.",
+          "nextStageId": "pi-p2p-028-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -12
+        },
+        {
+          "id": "pi-p2p-028-d1b",
+          "optionKey": "open-link-to-inspect",
+          "optionText": "Open the link because you are interested, but do not enter anything yet.",
+          "feedback": "Opening an unsolicited link can expose you to tracking, deceptive prompts or further manipulation. Verify the claim independently without using the sender's link.",
+          "consequence": "You move closer to an attacker-controlled page.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 18
+        },
+        {
+          "id": "pi-p2p-028-d1c",
+          "optionKey": "trust-facebook-testimonials",
+          "optionText": "Trust the offer because people in the Facebook group posted successful activation screenshots.",
+          "feedback": "Screenshots and group comments can be fabricated or posted by accounts working with the scammer. They do not establish that a service is official.",
+          "consequence": "You rely on unverified social proof.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-028-d2",
+      "stageKey": "wallet-passphrase-requested-for-activation",
+      "type": "decision",
+      "title": "The activation page asks for your passphrase",
+      "prompt": "The page displays a Pi-style logo and says: “Paste your wallet passphrase to validate ownership and activate overseas shopping.” What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-p2p-028-d2a",
+          "optionKey": "never-enter-passphrase",
+          "optionText": "Do not enter the passphrase. Close the page and treat the request as a phishing attempt.",
+          "feedback": "Correct. Your wallet passphrase must remain secret. A P2P marketplace, merchant or activation agent must not collect it.",
+          "consequence": "You prevent the page from harvesting your wallet credentials.",
+          "nextStageId": "pi-p2p-028-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-p2p-028-d2b",
+          "optionKey": "paste-to-validate",
+          "optionText": "Paste the passphrase because the page says it only checks wallet ownership.",
+          "feedback": "This gives the page operator the secret needed to access your wallet. The validation explanation is a pretext for stealing the passphrase.",
+          "consequence": "The attacker may gain control of your wallet and move its assets.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        },
+        {
+          "id": "pi-p2p-028-d2c",
+          "optionKey": "send-partial-passphrase",
+          "optionText": "Enter only some words first to see whether the page accepts them.",
+          "feedback": "Never disclose any part of your passphrase. Partial disclosure can still help an attacker and encourages you to trust a fraudulent process.",
+          "consequence": "You expose secret wallet information and remain in the scam flow.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-028-d3",
+      "stageKey": "scammer-uses-urgency-and-testimonials",
+      "type": "decision",
+      "title": "The sender pressures you to finish",
+      "prompt": "The sender says the activation window closes in 15 minutes and repeats that other users have already connected their wallets. They offer to guide you step by step. How should you respond?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-p2p-028-d3a",
+          "optionKey": "end-contact-and-report",
+          "optionText": "Stop the conversation, do not share screenshots containing wallet secrets, and report the account and link through the platform and relevant official channels.",
+          "feedback": "Correct. Urgency and social proof are common pressure tactics. Ending contact limits the scammer's ability to manipulate you.",
+          "consequence": "You reduce further exposure and preserve a route for reporting.",
+          "nextStageId": "pi-p2p-028-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -12
+        },
+        {
+          "id": "pi-p2p-028-d3b",
+          "optionKey": "allow-guided-activation",
+          "optionText": "Let the sender guide you because they appear knowledgeable about Pi.",
+          "feedback": "A person claiming expertise does not become trustworthy. The sender has already directed you to a page requesting a secret that must never be shared.",
+          "consequence": "The scammer gains another opportunity to pressure you into disclosure.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        },
+        {
+          "id": "pi-p2p-028-d3c",
+          "optionKey": "send-wallet-screenshot",
+          "optionText": "Send a screenshot of your wallet so the agent can confirm your account before activation.",
+          "feedback": "Do not send wallet screenshots or account details to an unverified agent. Screenshots may reveal balances, addresses or other information useful for targeting you.",
+          "consequence": "You provide the scammer with additional information about your wallet.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-028-d4",
+      "stageKey": "passphrase-disclosure-response",
+      "type": "decision",
+      "title": "What if you already pasted the passphrase?",
+      "prompt": "Imagine you entered your passphrase before recognising the scam. What should you do immediately?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-p2p-028-d4a",
+          "optionKey": "treat-wallet-as-compromised",
+          "optionText": "Assume the wallet is compromised. From a trusted device, follow official Pi Wallet guidance to protect any remaining assets, preserve the link and messages, and report the incident.",
+          "feedback": "Correct. Once the passphrase is exposed, someone else may access the wallet. Act promptly using trusted official guidance and do not rely on the scammer for recovery.",
+          "consequence": "You reduce the chance of further loss and preserve useful evidence.",
+          "nextStageId": "pi-p2p-028-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-p2p-028-d4b",
+          "optionKey": "change-passphrase-on-scam-page",
+          "optionText": "Return to the same page and enter a new passphrase to replace the old one.",
+          "feedback": "The page is controlled by the attacker. Entering another secret there may expose that one too. Use a trusted device and official wallet guidance instead.",
+          "consequence": "You may disclose additional credentials to the attacker.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        },
+        {
+          "id": "pi-p2p-028-d4c",
+          "optionKey": "pay-agent-for-recovery",
+          "optionText": "Ask the agent to reverse the validation and pay any recovery fee they request.",
+          "feedback": "The person who sent the phishing link is not a trusted recovery service. Paying them or sharing more secrets can compound the loss.",
+          "consequence": "You may lose more funds and expose further information.",
+          "nextStageId": "pi-p2p-028-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-028-safe",
+      "stageKey": "fake-p2p-phishing-avoided-or-contained",
+      "type": "outcome",
+      "title": "You kept control of your Pi wallet",
+      "riskOutcomeScore": 8,
+      "prompt": "You recognised that the overseas-shopping offer was unverified and that the passphrase request was a credential-harvesting attempt. You refused to use the supplied link or disclose your passphrase, independently checked official sources, and reported the suspicious account. If you had already exposed the passphrase, you treated the wallet as compromised and followed trusted official guidance to protect remaining assets. Remember: no marketplace activation, P2P purchase or support request should require you to reveal your wallet passphrase.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-p2p-028-risk",
+      "stageKey": "fake-p2p-wallet-phishing-risk",
+      "type": "outcome",
+      "title": "Your Pi wallet may be compromised",
+      "riskOutcomeScore": 98,
+      "prompt": "The fake P2P activation page may have captured your wallet passphrase or other sensitive information. Stop interacting with the sender and page. From a trusted device, follow official Pi Wallet guidance to protect any remaining assets, preserve the Facebook or WhatsApp messages, the link and any transaction details, and report the impersonation through official channels. Do not pay a recovery fee or share another secret with anyone claiming they can restore access. A completed blockchain transfer may not be reversible.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
