@@ -18230,4 +18230,192 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-private-chat-007",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-screenshot-from-a-private-chat",
+    "title": "The Screenshot from a Private Chat",
+    "summary": "A friend asks you to share a screenshot from a private conversation in a busy group chat. The screenshot contains personal details that were never intended for a wider audience.",
+    "scenarioBrief": "You are part of a neighbourhood support group. A friend sends you a screenshot of a private conversation with another group member and asks you to forward it to the main group to prove a disagreement happened. The screenshot includes the person's phone number, profile photo and a personal detail they shared privately. Other members are already discussing the disagreement. You need to decide how to handle the screenshot without exposing someone else's information or spreading a private conversation.",
+    "learnerContext": "You can see the screenshot and know that it came from a one-to-one conversation. You have not been given permission by the person whose information appears in it to share it with the wider group.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 8,
+    "learningObjectives": [
+      "Recognise that information shared in a private conversation should not automatically be forwarded to a wider audience.",
+      "Identify personal information in screenshots before sharing them.",
+      "Seek permission and use privacy-preserving alternatives when a concern needs to be raised.",
+      "Avoid escalating online disagreements by circulating private messages."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "private-chat-screenshot-evidence",
+        "promptTitle": "Review the screenshot before sharing",
+        "instructions": "Inspect the simulated screenshot details and identify what information could expose the person or violate their privacy.",
+        "simulatedEvidence": [
+          {
+            "label": "Private conversation screenshot",
+            "simulated": true,
+            "filename": "private-chat-screenshot.png",
+            "content": "A screenshot of a one-to-one chat shows a person's full name, profile photograph, phone number and a personal family matter. The message was sent privately and contains no indication that the sender agreed to wider sharing."
+          },
+          {
+            "label": "Group chat request",
+            "simulated": true,
+            "content": "A group member writes: 'Forward the screenshot here so everyone can see what really happened.' Several members react with angry emojis, but no moderator has requested the private message."
+          },
+          {
+            "label": "Group privacy guidance",
+            "simulated": true,
+            "content": "The group guidance asks members to respect personal information, avoid sharing private messages without permission and contact moderators when a disagreement needs intervention."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "private-chat-q1",
+            "question": "Which details in the screenshot should be treated as personal information?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The person's name, photograph, phone number and personal family matter."
+              },
+              {
+                "id": "b",
+                "text": "Only the phone number; the other details are always safe to publish."
+              },
+              {
+                "id": "c",
+                "text": "None of the details, because the screenshot was sent to you."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Names, photographs, phone numbers and personal circumstances can all identify or expose someone. Receiving a private message does not grant permission to publish it."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "private-chat-1",
+        "stageKey": "decide-whether-to-forward",
+        "type": "decision",
+        "title": "A friend asks you to forward a private screenshot",
+        "prompt": "The screenshot contains another person's phone number and personal family information. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "private-chat-1a",
+            "optionKey": "do-not-forward-private-screenshot",
+            "optionText": "Do not forward it. Explain that the conversation is private and that sharing someone's personal details without permission could harm them.",
+            "feedback": "Correct. A private message should not be circulated simply because someone asks you to forward it.",
+            "consequence": "You prevent the screenshot and its personal details from reaching a wider audience.",
+            "nextStageId": "private-chat-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "private-chat-1b",
+            "optionKey": "forward-to-prove-the-dispute",
+            "optionText": "Forward it to the group because everyone deserves to know what happened.",
+            "feedback": "A disagreement does not remove the other person's privacy. The screenshot exposes details beyond what the group needs to resolve the issue.",
+            "consequence": "More people can copy, save or redistribute the private information.",
+            "nextStageId": "private-chat-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "private-chat-2",
+        "stageKey": "choose-a-privacy-preserving-response",
+        "type": "decision",
+        "title": "The group still wants to understand the disagreement",
+        "prompt": "You decide not to forward the screenshot. The group still needs a way to address the disagreement. What is the safest next step?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "private-chat-2a",
+            "optionKey": "summarise-minimally-and-contact-moderator",
+            "optionText": "Share only a neutral, minimal description of the concern if necessary, and ask the moderator to handle it privately without exposing personal details.",
+            "feedback": "Correct. A moderator can address the issue without circulating an entire private conversation.",
+            "consequence": "The group can respond to the concern while limiting unnecessary disclosure.",
+            "nextStageId": "private-chat-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "private-chat-2b",
+            "optionKey": "post-personal-details-without-image",
+            "optionText": "Copy the person's phone number and personal details into a new message instead of forwarding the image.",
+            "feedback": "Removing the screenshot does not make it safe to publish the same personal information as text.",
+            "consequence": "You still disclose private information and make it easy for others to contact or target the person.",
+            "nextStageId": "private-chat-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "private-chat-3",
+        "stageKey": "handle-request-for-proof",
+        "type": "decision",
+        "title": "Someone asks for proof",
+        "prompt": "A group member insists that the screenshot is the only proof. What should you do if sharing the original message is genuinely necessary for a fair review?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "private-chat-3a",
+            "optionKey": "seek-consent-and-minimise-disclosure",
+            "optionText": "Seek the person's permission first. If a moderator has a legitimate need to review it, share only the necessary information privately and redact unrelated personal details.",
+            "feedback": "Correct. Permission, limited access and redaction help protect privacy while allowing a legitimate concern to be reviewed.",
+            "consequence": "The matter can be assessed with less unnecessary exposure.",
+            "nextStageId": "private-chat-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "private-chat-3b",
+            "optionKey": "share-full-screenshot-to-end-argument",
+            "optionText": "Post the full screenshot publicly in the group so the argument can end quickly.",
+            "feedback": "Convenience is not a reason to disclose an entire private conversation. Public group members may save or redistribute it.",
+            "consequence": "The person's private details remain exposed and the conflict may escalate.",
+            "nextStageId": "private-chat-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "private-chat-safe",
+        "stageKey": "privacy-respected",
+        "type": "outcome",
+        "riskOutcomeScore": 10,
+        "title": "You protect the private conversation",
+        "prompt": "You did not forward the screenshot, avoided repeating the personal details and directed the concern to a moderator through a privacy-preserving process. If evidence is genuinely needed, obtain permission where appropriate, limit who can access it and redact unrelated personal information before sharing it privately.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "private-chat-risk",
+        "stageKey": "private-information-exposed",
+        "type": "outcome",
+        "riskOutcomeScore": 82,
+        "title": "Private information has been exposed",
+        "prompt": "The screenshot or its personal details were shared beyond the original conversation. Stop further forwarding, ask recipients not to redistribute it, remove the post where possible and contact the group moderator. Do not repost the screenshot to explain the mistake. If the exposed person faces threats or harassment, help them document the incident and use the platform's reporting and safety processes.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      }
+    ]
+  }
 ];
