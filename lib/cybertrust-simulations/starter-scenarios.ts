@@ -11215,5 +11215,357 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    "id": "ct-fake-cooperative-payout-001",
+    "categoryId": "scam-detection-and-fraud-prevention",
+    "slug": "fake-cooperative-special-payout-scam",
+    "title": "The Cooperative Payout That Was Never Approved",
+    "summary": "A sophisticated impersonation campaign exploits cooperative membership, forged committee records and urgency to harvest banking credentials or collect processing fees.",
+    "scenarioBrief": "You belong to a community savings cooperative in Nigeria. Members receive a polished notice announcing a special payout supposedly approved by the committee. The message uses the cooperative's name, includes a scanned document with a copied signature, and directs members to a claim form. The sender pressures members to act privately before a deadline and later asks for bank authentication details or a small processing fee. You must validate governance records, assess evidence provenance, protect members and respond appropriately if credentials have already been exposed.",
+    "learnerContext": "Cooperative governance impersonation, forged payout notices and credential harvesting • Nigeria",
+    "difficulty": "advanced",
+    "estimatedMinutes": 12,
+    "learningObjectives": [
+      "Verify cooperative financial announcements against established governance records and authorised officers.",
+      "Recognise forged documents, impersonated administrators, secrecy and urgency as combined fraud indicators.",
+      "Protect bank credentials and one-time authentication codes from fraudulent claim forms.",
+      "Coordinate safe member warnings, preserve evidence and respond promptly to possible account compromise."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-coop-payout-001",
+        "promptTitle": "Investigate the special payout notice",
+        "instructions": "Review these fictional training artefacts. All cooperative names, people, account details, dates and documents are invented. They do not refer to a real cooperative or financial institution.",
+        "simulatedEvidence": [
+          {
+            "label": "Forwarded cooperative payout notice",
+            "filename": "SIMULATED_cooperative_payout_notice.txt",
+            "content": "[SIMULATED NOTICE — FICTIONAL]\nCOMMUNITY COOPERATIVE — SPECIAL MEMBER PAYOUT\n\nAll eligible members may claim a special ₦185,000 payout today. Complete the member confirmation form before 4:00 p.m. to reserve your allocation. Do not contact the committee directly because this is a confidential pilot distribution.\n\nClaim portal: [SIMULATED-LINK-REMOVED]\n\nTraining clues: unexpected financial benefit, urgency, secrecy and an unverified claim portal.",
+            "simulated": true
+          },
+          {
+            "label": "Purported committee approval",
+            "filename": "SIMULATED_committee_resolution_extract.txt",
+            "content": "[SIMULATED DOCUMENT EXTRACT — FICTIONAL]\nResolution Ref: CC/FIN/042\nThe committee has approved a special member payout.\nSigned: Committee Chair\n\nThe forwarded image has no independently verifiable minute-book reference, meeting date, named signatories or confirmation from the cooperative secretary. The signature image is visibly reused from an older notice.\n\nTraining clues: a document image is not proof of provenance or approval. Check original records with an authorised officer.",
+            "simulated": true
+          },
+          {
+            "label": "Claim form fields and follow-up",
+            "filename": "SIMULATED_claim_form_fields.txt",
+            "content": "[SIMULATED FORM — FICTIONAL]\nRequested fields: membership number, date of birth, bank name, account number, card PIN and one-time password.\n\nFollow-up chat: 'Pay ₦2,500 activation and verification fee to reserve your payout. Do not ask the treasurer; your allocation may be cancelled.'\n\nTraining clues: PINs and OTPs must never be disclosed. An upfront fee and pressure to avoid known officers are major warning signs.",
+            "simulated": true
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "coop-payout-q1",
+            "question": "Which combination provides the strongest basis to reject the payout notice as unverified?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The cooperative logo and a scanned chairperson signature"
+              },
+              {
+                "id": "b",
+                "text": "Independent confirmation from known officers, matching original committee minutes and an approved communication record"
+              },
+              {
+                "id": "c",
+                "text": "Several members forwarding the same notice"
+              }
+            ],
+            "correctOptionId": "b",
+            "explanation": "Repeated forwards and copied branding do not establish authenticity. Verify the decision against original governance records and officers reached through previously trusted channels."
+          },
+          {
+            "id": "coop-payout-q2",
+            "question": "A member has already entered an OTP into the claim form. What is the priority action?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Wait until the payout deadline passes"
+              },
+              {
+                "id": "b",
+                "text": "Contact the bank immediately through an official trusted channel and request account protection"
+              },
+              {
+                "id": "c",
+                "text": "Post the member's details in the group to ask who owns the form"
+              }
+            ],
+            "correctOptionId": "b",
+            "explanation": "An exposed OTP may enable immediate unauthorised activity. Contact the bank promptly, avoid sharing secrets publicly and preserve evidence."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "coop-1",
+        "stageKey": "payout-message",
+        "type": "decision",
+        "title": "A cooperative announces an unexpected payout",
+        "prompt": "A message in your cooperative WhatsApp group says every member can claim a large special payout today. It includes a form link and a deadline. What do you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "coop-1-1",
+            "optionKey": "verify-through-known-lead",
+            "optionText": "Pause and contact a known cooperative officer using a number or channel you already have, not details in the message.",
+            "feedback": "Correct. An unexpected payout should be confirmed independently with the cooperative.",
+            "consequence": "You avoid treating a forwarded message as an official decision.",
+            "nextStageId": "coop-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "coop-1-2",
+            "optionKey": "open-claim-form",
+            "optionText": "Open the link and enter your membership number to see whether your name is listed.",
+            "feedback": "A form link in an unsolicited payout message may be designed to collect membership and identity details.",
+            "consequence": "You expose information before confirming that the offer is genuine.",
+            "nextStageId": "coop-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "coop-2a",
+        "stageKey": "payout-authority",
+        "type": "decision",
+        "title": "You verify the announcement with a known officer",
+        "prompt": "The officer says they have not seen the announcement and asks you to check the cooperative's formal records. What next?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "coop-2a-1",
+            "optionKey": "request-formal-resolution",
+            "optionText": "Ask for confirmation through the cooperative's established official channel and the relevant committee or approved member notice.",
+            "feedback": "Correct. A genuine payout should have a traceable decision and accountable authorisation.",
+            "consequence": "You establish whether the payout was properly approved.",
+            "nextStageId": "coop-3a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "coop-2a-2",
+            "optionKey": "trust-forwarded-voice-note",
+            "optionText": "Accept a voice note from an unfamiliar number claiming to be the treasurer.",
+            "feedback": "A voice note or familiar-sounding name does not prove the sender's authority.",
+            "consequence": "You may be relying on an impersonator.",
+            "nextStageId": "coop-3b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "coop-2b",
+        "stageKey": "form-data-request",
+        "type": "decision",
+        "title": "The form requests sensitive information",
+        "prompt": "The page asks for your bank login, card PIN and one-time password to release the payout. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "coop-2b-1",
+            "optionKey": "refuse-secrets-close-page",
+            "optionText": "Do not enter credentials, PINs or OTPs. Close the page and report the link through a known cooperative channel.",
+            "feedback": "Correct. No legitimate payout process needs your banking password, PIN or OTP.",
+            "consequence": "You prevent credential theft and can warn other members safely.",
+            "nextStageId": "coop-3c",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -25
+          },
+          {
+            "id": "coop-2b-2",
+            "optionKey": "complete-verification-fields",
+            "optionText": "Enter the requested details because the page says they are needed for identity verification.",
+            "feedback": "Banks and legitimate cooperatives do not need your secret authentication codes to send a payout.",
+            "consequence": "You risk account takeover and unauthorised transactions.",
+            "nextStageId": "coop-3d",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "coop-3a",
+        "stageKey": "governance-records",
+        "type": "decision",
+        "title": "The committee records do not match the message",
+        "prompt": "A committee member confirms no payout resolution was approved. The message contains a scanned document with a chairperson's signature. How do you assess it?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "coop-3a-1",
+            "optionKey": "verify-document-provenance",
+            "optionText": "Ask the cooperative secretary to verify the document against its original minutes, reference and approved communication record.",
+            "feedback": "Correct. A copied signature or scanned letter is not proof that a decision was made.",
+            "consequence": "You test the document against authoritative records.",
+            "nextStageId": "coop-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "coop-3a-2",
+            "optionKey": "accept-scanned-signature",
+            "optionText": "Treat the scanned signature and cooperative logo as sufficient proof.",
+            "feedback": "Logos and signatures can be copied into fabricated notices.",
+            "consequence": "You may endorse a fraudulent payout claim.",
+            "nextStageId": "coop-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "coop-3b",
+        "stageKey": "pressure-and-secrecy",
+        "type": "decision",
+        "title": "The sender pressures members to keep the payout secret",
+        "prompt": "The unfamiliar sender says only selected members can benefit and warns that checking with the committee will forfeit your place. What do you do?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "coop-3b-1",
+            "optionKey": "reject-secrecy-pressure",
+            "optionText": "Ignore the threat and independently contact the cooperative using its established governance channel.",
+            "feedback": "Correct. Secrecy and threats are pressure tactics, not evidence of legitimacy.",
+            "consequence": "You prevent urgency from replacing verification.",
+            "nextStageId": "coop-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "coop-3b-2",
+            "optionKey": "send-small-reservation-fee",
+            "optionText": "Send a small processing fee to reserve your payout slot.",
+            "feedback": "An upfront fee to unlock an unverified payout is a strong fraud indicator.",
+            "consequence": "You may trigger repeated payment demands.",
+            "nextStageId": "coop-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "coop-3c",
+        "stageKey": "member-warning",
+        "type": "decision",
+        "title": "You have safely closed the suspicious form",
+        "prompt": "Other members may have received the same link. How should you warn them?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "coop-3c-1",
+            "optionKey": "report-link-admins",
+            "optionText": "Send the link and screenshots privately to a verified cooperative administrator and ask them to issue a factual warning through the official group.",
+            "feedback": "Correct. Share evidence with responsible moderators without amplifying the link.",
+            "consequence": "You help contain the campaign while preserving useful evidence.",
+            "nextStageId": "coop-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "coop-3c-2",
+            "optionKey": "forward-link-everywhere",
+            "optionText": "Forward the link widely with a warning so everyone can inspect it.",
+            "feedback": "Forwarding the live link can spread exposure and encourage curious members to open it.",
+            "consequence": "You may unintentionally amplify the malicious link.",
+            "nextStageId": "coop-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "coop-3d",
+        "stageKey": "possible-account-exposure",
+        "type": "decision",
+        "title": "You already submitted banking secrets",
+        "prompt": "You entered an OTP and banking details before noticing the warning signs. What should you do immediately?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "coop-3d-1",
+            "optionKey": "contact-bank-secure-channel",
+            "optionText": "Contact your bank immediately using its official app, card or published contact details; ask it to secure the account, review activity and block unauthorised access.",
+            "feedback": "Correct. Rapid contact through a trusted bank channel can help limit ongoing harm.",
+            "consequence": "You initiate account protection and preserve a route to report transactions.",
+            "nextStageId": "coop-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -25
+          },
+          {
+            "id": "coop-3d-2",
+            "optionKey": "wait-for-payout",
+            "optionText": "Wait to see whether the payout arrives before contacting the bank.",
+            "feedback": "Waiting gives an attacker more time to use exposed credentials or codes.",
+            "consequence": "You leave a potentially compromised account exposed.",
+            "nextStageId": "coop-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "coop-safe",
+        "stageKey": "verified-no-payout-approved",
+        "type": "outcome",
+        "title": "You verify the records and avoid the fraud",
+        "prompt": "The cooperative confirms that no payout was approved. You have not shared secrets or sent money, and the suspicious notice has been reported through a trusted channel.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "coop-risk",
+        "stageKey": "fraud-exposure-increased",
+        "type": "outcome",
+        "title": "The fraudulent payout campaign gains access or money",
+        "prompt": "The unverified message has led to unnecessary disclosure or payment. Stop further contact, preserve messages and receipts, and report through your bank and the cooperative's verified officers as appropriate. Recovery is not guaranteed.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      },
+      {
+        "id": "coop-contain",
+        "stageKey": "account-protection-started",
+        "type": "outcome",
+        "title": "You act quickly to contain possible account compromise",
+        "prompt": "You contacted your bank through a trusted channel and requested urgent account protection. Continue monitoring, follow the bank's instructions and preserve evidence. This can limit further exposure but cannot guarantee recovery of funds.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      }
+    ]
   }
 ];
