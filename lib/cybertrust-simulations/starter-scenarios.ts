@@ -36048,5 +36048,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "voice-family-024-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but left a verification gap", prompt: "You avoided the worst outcome but still considered payment or failed to preserve and report the attempt. Confirm the person's identity through a separate trusted channel, alert family members and keep relevant evidence.", isEntry: false, stageOrder: 6, options: [] },
       { id: "voice-family-024-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money may have gone to an impersonator", prompt: "Stop all further transfers. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Contact your relative and family through trusted numbers, preserve the call and message evidence, and report the impersonation. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-visa-appointment-agent-025",
+    categoryId: "social-engineering",
+    slug: "fake-visa-appointment-agent",
+    title: "A Fake Visa Agent Promises an Embassy Appointment",
+    summary: "A fraudster impersonates a visa-support agent, promises a faster embassy appointment and pressures an applicant to pay an unofficial fee and surrender sensitive travel documents.",
+    scenarioBrief: "You are preparing a visa application and have been checking the official appointment portal. Someone contacts you on WhatsApp claiming to be a visa appointment facilitator who works with the embassy's booking team. The person says they can secure an appointment next week, while the public portal shows no available dates. They demand ₦65,000 as a priority booking fee, payable to a personal bank account, and ask you to send a photograph of your passport information page and your application login details so they can 'complete the booking'. They warn that the opportunity will be given to another applicant if you delay.",
+    learnerContext: "Visa appointment impersonation • Travel-document theft • Advance-fee fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Identify impersonation and guaranteed-appointment claims in visa and travel services.",
+      "Recognise unofficial personal-account payments and artificial scarcity as fraud warning signs.",
+      "Protect passport details, application credentials and other sensitive travel information.",
+      "Verify appointment procedures through official embassy or authorised visa-application channels."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-visa-agent-025",
+        promptTitle: "Inspect the visa appointment offer",
+        instructions: "Review the fictional WhatsApp offer and payment instructions. Separate verifiable appointment information from claims and requests that put your money or identity at risk.",
+        simulatedEvidence: [
+          {
+            label: "Fictional priority appointment message",
+            filename: "SIMULATED_visa_priority_appointment.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE — FICTIONAL]\nGood day. We have two priority embassy slots for next week. Pay ₦65,000 now to reserve yours. Transfer to the personal account below and send your passport bio page plus your visa portal email and password so our booking officer can finish the process. Do not waste time on the public portal; those slots are controlled by our office. Offer expires in 30 minutes.\nTraining clues: unverified affiliation; guaranteed access claim; urgency; personal-account payment; request for passport data and login credentials.",
+            simulated: true
+          },
+          {
+            label: "Fictional appointment verification notes",
+            filename: "SIMULATED_visa_appointment_check.txt",
+            content: "[SIMULATED TRAINING NOTES — FICTIONAL]\nThe applicant has not independently confirmed that the WhatsApp contact is listed by the embassy or its authorised visa application provider. No official invoice or appointment confirmation has been issued. The sender asks for the applicant's portal password and proposes payment to an individual's bank account.\nTraining clues: no independently verified agent listing; no official payment reference; credentials should remain private; appointment availability must be checked through the official process.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-visa-025-q1",
+            question: "Which detail is the clearest sign that this offer should not be trusted?",
+            options: [
+              { id: "fake-visa-025-q1-a", text: "The agent says an appointment may be available next week" },
+              { id: "fake-visa-025-q1-b", text: "The sender demands a personal-account transfer and your visa portal password under a 30-minute deadline" },
+              { id: "fake-visa-025-q1-c", text: "The applicant is preparing travel documents" }
+            ],
+            correctOptionId: "fake-visa-025-q1-b",
+            explanation: "A personal-account payment, pressure deadline and request for login credentials are serious warning signs. Never hand over your application password to someone claiming to book an appointment."
+          },
+          {
+            id: "fake-visa-025-q2",
+            question: "How should you check whether an appointment facilitator is authorised?",
+            options: [
+              { id: "fake-visa-025-q2-a", text: "Ask the WhatsApp agent to send a logo and staff identification card" },
+              { id: "fake-visa-025-q2-b", text: "Pay a small amount first to test whether the agent is genuine" },
+              { id: "fake-visa-025-q2-c", text: "Check the embassy's official website and the authorised visa provider's independently located instructions and contact details" }
+            ],
+            correctOptionId: "fake-visa-025-q2-c",
+            explanation: "Logos and screenshots can be copied. Use the embassy's official website to identify its authorised application provider, appointment process and approved payment methods."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "visa-scam-025-1",
+        stageKey: "priority-appointment-offer",
+        type: "decision",
+        title: "A WhatsApp agent promises a priority embassy slot",
+        prompt: "The agent demands ₦65,000 within 30 minutes and asks for your passport page and visa portal password. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "visa-scam-025-1a", optionKey: "refuse-payment-and-credentials", optionText: "Do not pay or send documents or credentials. Check the appointment process using the embassy's official website and its authorised visa provider.", feedback: "Correct. Do not let a deadline push you into an unofficial payment or sharing account credentials.", consequence: "You keep control of your application and verify the booking process independently.", nextStageId: "visa-scam-025-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "visa-scam-025-1b", optionKey: "pay-and-send-documents", optionText: "Transfer the money and send the requested information because the agent claims to have access to reserved slots.", feedback: "A claim of special access is not proof of authorisation. Sending money and credentials may expose both your funds and identity.", consequence: "The scammer may take your money and misuse your passport details or application account.", nextStageId: "visa-scam-025-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "visa-scam-025-2a",
+        stageKey: "official-provider-check",
+        type: "decision",
+        title: "The official process does not list this agent",
+        prompt: "You check the embassy's official website and cannot find the WhatsApp contact among its authorised providers. The agent replies with a staff badge image and says the public list is outdated. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "visa-scam-025-2a1", optionKey: "trust-official-authorised-list", optionText: "Do not rely on the badge image. Contact the embassy or authorised provider using contact details from its official website and report the suspicious offer.", feedback: "Good. Images and badges can be fabricated. Confirm authorisation through a channel you found independently.", consequence: "You avoid treating copied branding as proof of a legitimate relationship.", nextStageId: "visa-scam-025-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "visa-scam-025-2a2", optionKey: "accept-badge-as-proof", optionText: "Accept the badge as proof and send only your passport page to see whether the agent can find a slot.", feedback: "A badge image does not establish identity or authorisation. Do not send sensitive documents to an unverified contact.", consequence: "Your passport information may be copied or used in further impersonation attempts.", nextStageId: "visa-scam-025-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "visa-scam-025-2b",
+        stageKey: "credentials-or-payment-shared",
+        type: "decision",
+        title: "You have paid or shared application information",
+        prompt: "You transferred the fee and sent your portal login details. The agent now asks for another ₦30,000 and you receive an unfamiliar login alert. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "visa-scam-025-2b1", optionKey: "secure-account-contact-bank", optionText: "Stop further payments. Change your visa portal password using the official site, enable available account protections, contact your bank through its official channel and preserve the messages and transfer reference.", feedback: "Correct. Secure the exposed account, contact your bank promptly and preserve evidence. If the same password is used elsewhere, change it there too.", consequence: "You reduce the chance of further account misuse and give the bank information to investigate the transfer.", nextStageId: "visa-scam-025-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "visa-scam-025-2b2", optionKey: "pay-more-to-finish-booking", optionText: "Pay the extra ₦30,000 because the agent says the first payment only opened the booking file.", feedback: "Do not pay additional fees to an unverified agent. Secure your account and contact your bank immediately.", consequence: "Your financial loss may increase while your application credentials remain exposed.", nextStageId: "visa-scam-025-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "visa-scam-025-3a",
+        stageKey: "report-fake-facilitator",
+        type: "decision",
+        title: "The authorised provider cannot verify the agent",
+        prompt: "The authorised provider confirms that it cannot verify the WhatsApp agent or the promised priority booking service. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "visa-scam-025-3a1", optionKey: "preserve-report-and-use-official-process", optionText: "Save the chat, phone number and payment instructions, report the impersonation, and continue your application only through the official appointment process.", feedback: "Correct. Preserve evidence and report the attempt so the provider can warn other applicants.", consequence: "You avoid the fraudulent service and help others recognise the impersonation.", nextStageId: "visa-scam-025-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "visa-scam-025-3a2", optionKey: "delete-and-search-another-agent", optionText: "Delete the conversation and look for another WhatsApp agent offering a faster appointment.", feedback: "Do not replace one unverified intermediary with another. Use the official process and retain evidence of the attempted scam.", consequence: "You may encounter the same fraud through another contact.", nextStageId: "visa-scam-025-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "visa-scam-025-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected your application and documents", prompt: "You refused the unofficial payment and credential request, checked the authorised process independently and reported the suspicious contact. Keep your visa portal password private and pay only through channels confirmed by the official embassy or authorised provider.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "visa-scam-025-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided payment but exposed some information", prompt: "You did not complete the full payment, but you considered an unverified agent or shared sensitive information. Stop contact, secure any exposed accounts, check with the official provider and preserve the evidence.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "visa-scam-025-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or travel identity information may be exposed", prompt: "Stop all further payments and communication with the agent. Change any exposed application password through the official site, change reused passwords elsewhere, contact your bank immediately through its official channel and notify the embassy or authorised provider if your passport information may have been misused. Preserve the chat, payment details and alerts, and report the impersonation. Be wary of anyone promising guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
