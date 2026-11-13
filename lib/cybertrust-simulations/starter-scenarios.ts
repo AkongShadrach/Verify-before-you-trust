@@ -17621,4 +17621,257 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-doxxing-005",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-community-post-that-exposes-someones-address",
+    "title": "The Community Post That Exposes Someone's Address",
+    "summary": "A community administrator must respond when a heated social media argument leads to a post exposing another person's home address, phone number and family details.",
+    "scenarioBrief": "You help moderate a large community group. After a disagreement about a local issue, one member uploads screenshots of another person's private messages and adds their home address, phone number and the names of family members. The post is spreading quickly, and other members are encouraging people to visit the person's home. You must protect the exposed individual, preserve useful evidence, moderate the group and avoid amplifying the private information.",
+    "learnerContext": "You are a volunteer moderator for a community information group with several thousand members. Members often share local announcements and discuss public issues. You have permission to remove posts and report content to the platform, but you are not a law-enforcement officer and should not investigate or confront people yourself.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "learningObjectives": [
+      "Recognise doxxing and the risks created by publishing private identifying information without consent.",
+      "Respond to harmful posts without copying or amplifying exposed personal details.",
+      "Preserve relevant evidence securely while limiting access to sensitive material.",
+      "Support the affected person and report credible threats through appropriate channels."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "doxxing-community-evidence",
+        "promptTitle": "Review the harmful community post",
+        "instructions": "Examine the simulated post and moderation reports. Identify the exposed information, the immediate safety concerns and the appropriate response.",
+        "simulatedEvidence": [
+          {
+            "label": "Community group post",
+            "simulated": true,
+            "content": "A member posts screenshots of a private disagreement. The caption includes another member's full name, residential address, phone number and family details. Several comments say: 'Everyone should know where this person lives' and 'Let's go there and teach them a lesson.' The post has been shared repeatedly."
+          },
+          {
+            "label": "Moderator report",
+            "simulated": true,
+            "content": "Three members report the post as harassment and exposure of private information. One member says they recognise the address and are worried that people may go there. The affected person has not given permission for the details or messages to be published."
+          },
+          {
+            "label": "Platform moderation controls",
+            "simulated": true,
+            "content": "Available actions: hide or remove the post; restrict comments; preserve a private moderation record; report the post and account to the platform; contact the affected person through a known channel. Group rules prohibit publishing private addresses, phone numbers and threats."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "doxxing-community-q1",
+            "question": "What makes this post especially dangerous?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It exposes identifying and contact information while encouraging others to approach the person's home."
+              },
+              {
+                "id": "b",
+                "text": "It contains a disagreement about a public issue."
+              },
+              {
+                "id": "c",
+                "text": "It has received many comments."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Publishing someone's address and phone number without consent can expose them to harassment or physical danger. Calls to visit the home increase the urgency of the safety response."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "doxx-1",
+        "stageKey": "contain-harmful-post",
+        "type": "decision",
+        "title": "A post exposes a member's private information",
+        "prompt": "The post includes a home address, phone number and family details, and comments encourage people to visit the address. What should you do first as a moderator?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "doxx-1a",
+            "optionKey": "remove-restrict-and-report",
+            "optionText": "Use the group's moderation controls to remove or hide the post, restrict harmful comments and report it to the platform.",
+            "feedback": "Correct. Reduce immediate exposure and stop the post from continuing to circulate in the group.",
+            "consequence": "You limit further visibility while the situation is assessed.",
+            "nextStageId": "doxx-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "doxx-1b",
+            "optionKey": "leave-post-for-discussion",
+            "optionText": "Leave the post visible so members can debate whether the information is true.",
+            "feedback": "The truth of the private details does not justify publishing them or encouraging people to approach the person's home.",
+            "consequence": "The exposed information remains available and may spread further.",
+            "nextStageId": "doxx-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "doxx-2",
+        "stageKey": "preserve-evidence-privately",
+        "type": "decision",
+        "title": "You need to preserve a moderation record",
+        "prompt": "The post has been removed from public view. The platform may need evidence to review the report. How should you preserve it?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "doxx-2a",
+            "optionKey": "restricted-evidence-record",
+            "optionText": "Keep only the necessary screenshots, post link, account details and timestamps in a restricted moderation record, limiting access to authorised moderators.",
+            "feedback": "Correct. Preserve relevant evidence securely and avoid collecting or sharing more personal information than necessary.",
+            "consequence": "You retain information needed for reporting without making the exposed details public again.",
+            "nextStageId": "doxx-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "doxx-2b",
+            "optionKey": "repost-screenshots-as-warning",
+            "optionText": "Repost the screenshots in other groups to warn people and ask them to identify the address.",
+            "feedback": "Reposting repeats the privacy violation and spreads the person's details to a wider audience.",
+            "consequence": "You amplify the doxxing and may expose the person to more harassment.",
+            "nextStageId": "doxx-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "doxx-3",
+        "stageKey": "assess-credible-threat",
+        "type": "decision",
+        "title": "Members are discussing a visit to the home",
+        "prompt": "A comment says that several people are preparing to go to the address. You cannot confirm whether they are serious. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "doxx-3a",
+            "optionKey": "escalate-credible-immediate-threat",
+            "optionText": "Treat the threat seriously, preserve the relevant comments and report the credible or imminent safety concern to appropriate local authorities. Do not organise a confrontation yourself.",
+            "feedback": "Correct. A possible physical threat requires escalation beyond routine group moderation. Preserve evidence and use appropriate safety channels.",
+            "consequence": "You avoid taking risks yourself while ensuring the threat is brought to the attention of people able to respond.",
+            "nextStageId": "doxx-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "doxx-3b",
+            "optionKey": "confront-threateners",
+            "optionText": "Publish the commenters' personal details and tell other members to confront them.",
+            "feedback": "Retaliatory exposure can create another doxxing incident and increase the risk of violence.",
+            "consequence": "The conflict may escalate and place more people at risk.",
+            "nextStageId": "doxx-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "doxx-4",
+        "stageKey": "support-affected-person",
+        "type": "decision",
+        "title": "You contact the affected person",
+        "prompt": "You have a known contact route for the person whose information was exposed. What is the most appropriate message and action?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "doxx-4a",
+            "optionKey": "private-support-and-safety-check",
+            "optionText": "Contact them privately through the known channel, explain that the post was removed, ask whether they feel in immediate danger and share the reporting steps available to them.",
+            "feedback": "Correct. Communicate privately, avoid repeating their exposed details and give the affected person control over next steps where possible.",
+            "consequence": "You provide support without making their personal information public again.",
+            "nextStageId": "doxx-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "doxx-4b",
+            "optionKey": "tag-person-in-public-warning",
+            "optionText": "Tag the affected person in a public warning post and repeat the address so everyone understands the seriousness.",
+            "feedback": "A public warning that repeats the address exposes the person again and may draw more attention to them.",
+            "consequence": "You increase the visibility of the private information and may cause additional distress.",
+            "nextStageId": "doxx-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "doxx-5",
+        "stageKey": "prevent-recurrence",
+        "type": "decision",
+        "title": "You review the group's moderation safeguards",
+        "prompt": "The immediate post has been removed and reported. What should you change to reduce the chance of another incident?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "doxx-5a",
+            "optionKey": "apply-rules-and-moderation-controls",
+            "optionText": "Reinforce the group's privacy and anti-harassment rules, enable member reporting, train moderators to act quickly and apply restrictions consistently.",
+            "feedback": "Correct. Clear rules and a consistent reporting process help prevent private information and threats from spreading.",
+            "consequence": "The community has a clearer process for responding to doxxing and harassment.",
+            "nextStageId": "doxx-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "doxx-5b",
+            "optionKey": "allow-posts-with-warning",
+            "optionText": "Allow similar posts as long as members add a disclaimer that the information may be private.",
+            "feedback": "A disclaimer does not make it safe or acceptable to publish someone's address, phone number or family details without consent.",
+            "consequence": "The group remains vulnerable to repeated privacy violations and threats.",
+            "nextStageId": "doxx-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "doxx-safe",
+        "stageKey": "doxxing-contained",
+        "type": "outcome",
+        "riskOutcomeScore": 14,
+        "title": "You contain the doxxing and support the affected person",
+        "prompt": "You removed the harmful post, preserved only necessary evidence in a restricted record, reported credible threats through appropriate channels and contacted the affected person privately. You also reinforced the group's moderation rules. Continue monitoring for reposts and follow up with the platform or authorities as appropriate.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "doxx-risk",
+        "stageKey": "privacy-and-safety-harm-amplified",
+        "type": "outcome",
+        "riskOutcomeScore": 90,
+        "title": "The exposure and safety risk are amplified",
+        "prompt": "The post or its private details remained visible, were reposted or were used to escalate the conflict. Stop further sharing, remove additional copies within your control, preserve relevant evidence securely and report credible threats through appropriate local safety channels. Contact the affected person privately without repeating their details. Do not organise retaliation or confront people yourself.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  }
 ];
