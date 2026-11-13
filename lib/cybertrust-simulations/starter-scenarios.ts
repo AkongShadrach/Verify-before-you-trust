@@ -32454,7 +32454,6 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
-,
   {
     id: "ct-fake-bank-official-account-verification-002",
     categoryId: "social-engineering",
