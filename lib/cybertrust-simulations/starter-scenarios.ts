@@ -9596,6 +9596,176 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-hotspot-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-free-hotspot-that-asks-you-to-install-an-app",
+    title: "The Free Wi-Fi Hotspot Wants You to Install a Security App",
+    summary: "A public hotspot redirects the learner to a page demanding an unfamiliar security app and personal details before granting access. The learner must avoid malicious downloads and protect sensitive activity on public networks.",
+    scenarioBrief: "You are waiting at a bus terminal in Port Harcourt and see a free Wi-Fi network advertised as TERMINAL_FREE_WIFI. After connecting, a sign-in page appears. It says your device must install a special security certificate and a small Android app before internet access can continue. The page also asks for your phone number and email address. A nearby sign claims the network is managed by the terminal, but you cannot confirm who operates it. You need internet access to check an important message, but you do not want to expose your phone or accounts.",
+    learnerContext: "Intermediate mobile security • Public Wi-Fi, captive portals and unsafe downloads",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise suspicious public Wi-Fi sign-in pages that request app installations, certificates or excessive personal information.",
+      "Verify hotspot ownership through an independent trusted channel before entering details.",
+      "Choose safer connectivity options and protect sensitive accounts when using public networks."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-hotspot-001",
+        promptTitle: "Inspect the public Wi-Fi sign-in page",
+        instructions: "Review the fictional portal details. Public Wi-Fi may use a captive portal, but a request to sideload an app or install an unknown certificate is not a routine requirement for ordinary internet access.",
+        simulatedEvidence: [
+          {
+            label: "Fictional hotspot portal details",
+            filename: "SIMULATED_public_hotspot_portal.txt",
+            content: "[SIMULATED NETWORK OBSERVATIONS]\nWi-Fi SSID: TERMINAL_FREE_WIFI\nOperator: Not independently verified\nPortal address: terminal-free-access.example (fictional)\nRequest 1: Enter phone number and email address.\nRequest 2: Download 'WiFi Security Helper.apk' from the portal.\nRequest 3: Install a certificate described only as 'required for secure browsing'.\nNo official terminal notice or staff confirmation is available.\n\nAssessment: The network operator and portal are unverified. The APK and certificate request are significant warning signs. Do not install either item or enter sensitive information until the service is independently verified.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "hotspot-q1",
+            question: "What is the safest response to this hotspot portal?",
+            options: [
+              { id: "a", text: "Disconnect, avoid installing the APK or certificate, and verify the network with terminal staff using an independent trusted channel" },
+              { id: "b", text: "Install the app because the portal says it is required for security" },
+              { id: "c", text: "Enter your email, phone number and banking details first, then decide whether the portal is genuine" }
+            ],
+            correctOptionId: "a",
+            explanation: "A captive portal may request limited access information, but an unverified hotspot should not be trusted to install apps or certificates. Verify the operator independently and use a safer connection if uncertain."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "hotspot-1",
+        stageKey: "unverified-hotspot",
+        type: "decision",
+        title: "The public Wi-Fi asks you to install an app",
+        prompt: "The portal says you must download an Android security helper before you can browse. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "hotspot-1a",
+            optionKey: "disconnect-and-verify-network",
+            optionText: "Disconnect from the network, do not install the APK or certificate, and independently ask terminal staff whether this is their official Wi-Fi service.",
+            feedback: "Correct. An unknown app or certificate can create serious device and privacy risks. Verify the network operator independently before proceeding.",
+            consequence: "You avoid granting an unverified network software access or certificate trust on your phone.",
+            nextStageId: "hotspot-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -14
+          },
+          {
+            id: "hotspot-1b",
+            optionKey: "install-required-helper",
+            optionText: "Install the APK because the portal claims it is needed to secure the connection.",
+            feedback: "Incorrect. A public hotspot should not be trusted to make you sideload an unknown application. The app could contain spyware or other malicious functionality.",
+            consequence: "The unknown app may gain access to device data or request further permissions.",
+            nextStageId: "hotspot-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 28
+          }
+        ]
+      },
+      {
+        id: "hotspot-2a",
+        stageKey: "verify-hotspot-operator",
+        type: "decision",
+        title: "The terminal staff cannot confirm the network",
+        prompt: "A staff member says they do not know who operates TERMINAL_FREE_WIFI. You still need to check an important message. What is the safer choice?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "hotspot-2a1",
+            optionKey: "use-mobile-data-or-verified-network",
+            optionText: "Avoid the unverified hotspot and use your mobile data or another network whose operator you have independently confirmed.",
+            feedback: "Correct. If the network cannot be verified, do not rely on its portal. A trusted mobile connection is a safer option for important account activity.",
+            consequence: "You avoid sending account activity through a network with an unknown operator.",
+            nextStageId: "hotspot-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "hotspot-2a2",
+            optionKey: "trust-network-name",
+            optionText: "Reconnect because the Wi-Fi name includes the terminal's name, which proves it is official.",
+            feedback: "Incorrect. Network names can be copied easily. An SSID alone does not prove who operates a hotspot.",
+            consequence: "You may connect to a malicious or impersonated access point.",
+            nextStageId: "hotspot-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "hotspot-3a",
+        stageKey: "protect-sensitive-activity",
+        type: "decision",
+        title: "You are now using a trusted connection",
+        prompt: "You have switched to mobile data. What should you remember when checking sensitive accounts away from home?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "hotspot-3a1",
+            optionKey: "use-secure-apps-and-mfa",
+            optionText: "Use official apps or correctly verified HTTPS websites, keep the phone updated, use multifactor authentication, and never approve unexpected sign-in prompts.",
+            feedback: "Correct. A trusted connection reduces exposure to rogue hotspots, while secure apps, HTTPS and multifactor authentication provide additional protection. HTTPS does not make a malicious website trustworthy by itself.",
+            consequence: "You check the message while applying layered protection to your accounts and device.",
+            nextStageId: "hotspot-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "hotspot-3a2",
+            optionKey: "ignore-site-and-app-warnings",
+            optionText: "Ignore browser and app warnings as long as the page loads and displays a padlock icon.",
+            feedback: "Incorrect. A padlock indicates an encrypted connection to that site, not that the site or its operator is legitimate. Do not ignore warnings or trust unfamiliar links.",
+            consequence: "You may disclose information to a convincing but malicious website.",
+            nextStageId: "hotspot-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "hotspot-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You avoided an untrusted public hotspot",
+        prompt: "You refused the unknown APK and certificate, independently checked the network operator, and used a trusted connection instead. Remember that public Wi-Fi names can be imitated. Avoid sensitive activity on networks you cannot verify, keep your phone updated and never install software just to gain access to a hotspot.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "hotspot-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 93,
+        title: "Your phone or information may be exposed",
+        prompt: "You may have connected to an impersonated hotspot, installed untrusted software or disclosed information through a suspicious portal. Disconnect from the network. If you installed the APK or certificate, review installed apps, certificates and granted permissions, remove untrusted items where safe, and run the device's built-in security checks. If you entered account credentials, change them through official services from a trusted connection and review account sessions.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
