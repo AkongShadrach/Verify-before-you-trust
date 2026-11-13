@@ -10581,5 +10581,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-car-importer-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-car-importer-auction-and-shipping-scam",
+    title: "The Car Importer Who Wants a Deposit Before You See the Vehicle",
+    summary: "A supposed vehicle importer advertises a bargain car from overseas and demands a reservation deposit before providing independently verifiable auction, shipping or ownership records.",
+    scenarioBrief: "You are looking to buy a used vehicle imported from overseas. A social-media seller claims to have a clean, low-mileage car arriving at a Nigerian port and offers it below the usual market price. They send photographs, a short inspection video and a document described as an auction invoice. They insist that several buyers are interested and demand a deposit to reserve the vehicle. The payment beneficiary is an individual, the shipping agent cannot be independently identified, and the seller discourages you from contacting the auction house or inspecting the vehicle through an independent professional. Decide how to verify the seller, vehicle and import process before risking a large payment.",
+    learnerContext: "Vehicle import impersonation, fake auction documents and advance-fee fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise advance-fee and impersonation warning signs in online vehicle import offers.",
+      "Verify the seller, vehicle identity, auction or purchase records and shipping claims independently.",
+      "Avoid sending deposits to unverified personal accounts or relying on seller-provided contacts.",
+      "Preserve evidence and contact a bank or payment provider promptly if a transfer has been made."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-car-importer-001",
+        promptTitle: "Examine the imported vehicle offer",
+        instructions: "Review the fictional advert and document notes. All names, vehicle identifiers, auction references, contacts and prices are invented for training and do not identify a real seller, vehicle or shipping company.",
+        simulatedEvidence: [
+          {
+            label: "Fictional vehicle advert and chat",
+            filename: "SIMULATED_imported_car_offer.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nAVAILABLE: 2018 SUV — LOW MILEAGE — DUTY PAID\n\nThe vehicle is already purchased abroad and is on the way to Nigeria. Pay a refundable ₦750,000 reservation deposit today and clear the balance when it arrives. Many buyers are waiting, so I cannot hold it without payment. Do not contact the auction directly; our agent handles all paperwork.\n\nPayment beneficiary: Personal account in the name of an individual\n\nTraining clues: a below-market price, pressure to pay before inspection, a personal-account beneficiary and discouragement of independent checks are warning signs.",
+            simulated: true
+          },
+          {
+            label: "Fictional auction and shipping document notes",
+            filename: "SIMULATED_vehicle_import_documents.txt",
+            content: "[SIMULATED DOCUMENT REVIEW — FICTIONAL]\nAdvertised vehicle: 2018 SUV\nVehicle identification number (VIN): partly obscured in the seller's image\nAuction reference: AU-88421 — no independent lookup details supplied\nShipping reference: a screenshot with no verifiable carrier contact\nCondition report: seller-provided summary only\nBeneficiary: does not match the advertised business name\n\nThe seller has not supplied a complete VIN for independent checks, original purchase evidence, a verifiable bill of lading or a trusted inspection opportunity. The supplied phone number for the shipping agent appears only in the seller's chat.\n\nTraining clue: screenshots and document images can be altered. Verify identifiers and records with the relevant independent source, and do not rely on contacts supplied only by the seller.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "car-importer-q1",
+            question: "What is the safest step before paying a reservation deposit for the imported vehicle?",
+            options: [
+              { id: "a", text: "Pay quickly because the seller has sent vehicle photographs and an auction screenshot" },
+              { id: "b", text: "Independently verify the seller and business, obtain the complete VIN and check vehicle and shipping records through trusted sources, arrange an independent inspection where possible, and confirm the contracting party and beneficiary in a written agreement" },
+              { id: "c", text: "Send a smaller deposit to the personal account and rely on the seller's promise to refund it if the car does not arrive" }
+            ],
+            correctOptionId: "b",
+            explanation: "Photographs and screenshots do not prove ownership, vehicle condition, shipment or seller identity. Verify material records through independent channels and do not pay an unverified beneficiary."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "car-importer-1",
+        stageKey: "below-market-car-offer",
+        type: "decision",
+        title: "A surprisingly cheap imported car appears",
+        prompt: "A seller advertises a vehicle below the usual market price and says it is already on its way to Nigeria. They ask for a reservation deposit today. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "car-importer-1a",
+            optionKey: "pause-and-verify-seller",
+            optionText: "Do not pay yet. Independently verify the seller or business and request information that allows the vehicle and import claims to be checked.",
+            feedback: "Correct. A bargain and a deadline are not proof of a genuine vehicle sale.",
+            consequence: "You avoid committing money before establishing who is selling the vehicle and whether it exists as described.",
+            nextStageId: "car-importer-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "car-importer-1b",
+            optionKey: "pay-to-reserve-car",
+            optionText: "Pay the deposit immediately because the seller says other buyers are ready to take the vehicle.",
+            feedback: "Pressure to pay before verification is a common advance-fee tactic.",
+            consequence: "You may lose the deposit to an impersonator or fictitious seller.",
+            nextStageId: "car-importer-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "car-importer-2a",
+        stageKey: "seller-identity-check",
+        type: "decision",
+        title: "You check who is selling the car",
+        prompt: "The seller sends a business name and social-media page, but the payment account is in an individual's name. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "car-importer-2a1",
+            optionKey: "verify-business-and-beneficiary",
+            optionText: "Verify the business identity and contact details independently, then require a clear explanation and documented agreement for any payment beneficiary that differs from the contracting seller.",
+            feedback: "Correct. Resolve identity and beneficiary mismatches before paying. A registered business name alone does not prove that the person messaging you represents it.",
+            consequence: "You reduce the risk of sending funds to an unrelated or fraudulent account.",
+            nextStageId: "car-importer-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "car-importer-2a2",
+            optionKey: "trust-social-page",
+            optionText: "Trust the page because it has many followers, vehicle photos and positive comments.",
+            feedback: "Followers, comments and photos can be bought, copied or fabricated. They do not establish legal identity or authority to sell the vehicle.",
+            consequence: "You may mistake manufactured social proof for a genuine importer.",
+            nextStageId: "car-importer-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "car-importer-2b",
+        stageKey: "deposit-request",
+        type: "decision",
+        title: "The seller sends personal bank details",
+        prompt: "The seller says the company account is temporarily unavailable and asks you to pay the reservation deposit into a personal account. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "car-importer-2b1",
+            optionKey: "refuse-unverified-payment",
+            optionText: "Do not transfer to the personal account. Pause the deal and verify the contracting seller, beneficiary and written payment terms independently.",
+            feedback: "Correct. A seller's explanation does not authenticate the beneficiary. Resolve the mismatch before any transfer.",
+            consequence: "You avoid sending a large deposit to an account whose relationship to the vehicle sale is unverified.",
+            nextStageId: "car-importer-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "car-importer-2b2",
+            optionKey: "pay-personal-account",
+            optionText: "Pay the personal account because the seller promises to issue an official receipt later.",
+            feedback: "A promised receipt does not prove that the recipient owns or controls the vehicle or is authorised to sell it.",
+            consequence: "Your money may go to an unrelated account, and recovery is not guaranteed.",
+            nextStageId: "car-importer-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "car-importer-3a",
+        stageKey: "vehicle-identity-and-records",
+        type: "decision",
+        title: "You request the vehicle's identifying details",
+        prompt: "The seller sends another photograph but keeps the VIN partly hidden and says full details are available only after the deposit. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "car-importer-3a1",
+            optionKey: "require-vin-and-independent-check",
+            optionText: "Do not pay until you receive the complete VIN and can check the vehicle identity and available history through appropriate independent sources.",
+            feedback: "Correct. The VIN is an important identifier for checking that records refer to the same vehicle. Be alert to cloned or altered identifiers and use reliable verification channels.",
+            consequence: "You avoid relying on photographs that may show a different vehicle.",
+            nextStageId: "car-importer-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "car-importer-3a2",
+            optionKey: "accept-hidden-vin",
+            optionText: "Accept the hidden VIN because the seller says sharing it could allow someone to steal the car's identity.",
+            feedback: "A seller can take sensible precautions while still providing enough information for a serious buyer to verify the vehicle safely. Refusal to support reasonable checks is a reason to pause.",
+            consequence: "You may pay for a vehicle whose identity or ownership cannot be established.",
+            nextStageId: "car-importer-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "car-importer-3b",
+        stageKey: "auction-document-check",
+        type: "decision",
+        title: "An auction invoice screenshot arrives",
+        prompt: "The seller sends an auction invoice screenshot with a reference number but no independently verifiable auction contact or complete vehicle identifier. What is the best next step?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "car-importer-3b1",
+            optionKey: "verify-auction-record-independently",
+            optionText: "Contact the auction organisation using independently sourced official details and ask whether the reference and vehicle details can be authenticated.",
+            feedback: "Correct. Do not use a phone number or email supplied only by the seller to validate the seller's own document.",
+            consequence: "You test the purchase claim against a source independent of the person requesting payment.",
+            nextStageId: "car-importer-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "car-importer-3b2",
+            optionKey: "accept-document-screenshot",
+            optionText: "Accept the screenshot because it includes an auction logo and a reference number.",
+            feedback: "Logos and reference numbers can be copied or fabricated. The underlying record must be checked with its issuer.",
+            consequence: "You may rely on forged paperwork to justify a deposit.",
+            nextStageId: "car-importer-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "car-importer-3c",
+        stageKey: "shipping-and-inspection",
+        type: "decision",
+        title: "The seller claims the car is already shipping",
+        prompt: "The seller provides a shipping screenshot and a number for a clearing agent. You cannot find the shipping company through an independent source. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "car-importer-3c1",
+            optionKey: "verify-shipping-and-inspect",
+            optionText: "Verify the carrier and shipping reference through independently sourced channels, and arrange an independent inspection or trusted professional review before committing further funds.",
+            feedback: "Correct. A screenshot or seller-provided agent number is not independent confirmation of shipment or condition.",
+            consequence: "You reduce the chance of paying for a vehicle or shipment that cannot be verified.",
+            nextStageId: "car-importer-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "car-importer-3c2",
+            optionKey: "call-seller-agent-only",
+            optionText: "Call only the number the seller supplied and accept the agent's verbal confirmation.",
+            feedback: "The number may be controlled by the same fraudster or an accomplice. Verify the carrier through a source you find independently.",
+            consequence: "You may receive coordinated but false confirmation of a shipment.",
+            nextStageId: "car-importer-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "car-importer-3d",
+        stageKey: "deposit-already-sent",
+        type: "decision",
+        title: "You have already sent the deposit",
+        prompt: "After paying, the seller asks for an additional port-release fee and says the vehicle will be forfeited if you do not pay immediately. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "car-importer-3d1",
+            optionKey: "stop-payment-and-report",
+            optionText: "Do not send more money. Contact your bank or payment provider promptly through its official channel, report the suspected fraud and preserve the transfer receipt, messages and account details.",
+            feedback: "Correct. Further urgent fees may be part of the same fraud. Promptly notify your payment provider; recovery is not guaranteed.",
+            consequence: "You limit additional exposure and create a record that may assist investigation.",
+            nextStageId: "car-importer-contained",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "car-importer-3d2",
+            optionKey: "pay-release-fee",
+            optionText: "Pay the extra release fee because the initial deposit would be wasted if the car is not released.",
+            feedback: "This is a sunk-cost pressure tactic. Paying another unverified fee does not prove the car or shipment exists.",
+            consequence: "You may lose additional money to repeated fabricated charges.",
+            nextStageId: "car-importer-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "car-importer-safe",
+        stageKey: "safe-verification-outcome",
+        type: "outcome",
+        title: "The vehicle offer is held for verification",
+        prompt: "You paused payment until the seller, beneficiary, vehicle identity, purchase records and shipping claims could be checked independently. You also sought an independent inspection and clear written terms. Proceed only if the evidence and contract are satisfactory.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "car-importer-contained",
+        stageKey: "payment-response-outcome",
+        type: "outcome",
+        title: "Further payment exposure is contained",
+        prompt: "You stopped additional transfers, contacted your bank or payment provider and preserved the evidence. Follow the provider's instructions and report the suspected fraud through appropriate channels. A refund or recovery is not guaranteed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "car-importer-risk",
+        stageKey: "vehicle-import-fraud-outcome",
+        type: "outcome",
+        title: "The vehicle offer created significant risk",
+        prompt: "The seller's identity, vehicle records, shipping claim or payment beneficiary was not independently verified. Stop further payments, contact your bank promptly if money was sent, and preserve the advertisement, documents, messages, account details and transaction records.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
