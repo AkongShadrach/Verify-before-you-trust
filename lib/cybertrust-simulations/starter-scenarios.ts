@@ -20575,5 +20575,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-quiz-016",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-fun-quiz-that-collects-your-password-clues",
+    "title": "The Fun Quiz That Collects Your Password Clues",
+    "summary": "A popular social media quiz asks seemingly harmless personal questions that could reveal answers to common account-recovery security questions.",
+    "scenarioBrief": "A friend shares a fun social media quiz titled 'How well do your friends know you?' It asks for your first school, childhood nickname, the street where you grew up, your first pet's name and your favourite teacher. The page promises a personalised result and encourages participants to post their answers publicly and tag friends. You recognise that some questions resemble information people use in password-reset or account-recovery questions. Several friends have already posted their answers. You must decide whether to participate and how to help others avoid exposing information that could be used to guess or reset their accounts.",
+    "learnerContext": "You use social media regularly and sometimes participate in quizzes shared by friends. You do not know who operates the quiz page or how submitted answers are stored. You can avoid the quiz, warn friends and review your own account-recovery settings. Do not test the page by entering real personal information.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 8,
+    "learningObjectives": [
+      "Recognise how seemingly harmless personal questions can reveal information used in account-recovery processes.",
+      "Avoid publishing personal details that could help someone guess passwords or security-question answers.",
+      "Review account-recovery methods and use unique, strong passwords and multifactor authentication where available.",
+      "Warn friends without repeating or amplifying their exposed personal answers."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "quiz-privacy-evidence",
+        "promptTitle": "Review the social media quiz",
+        "instructions": "Examine the fictional quiz questions and identify how the answers could be misused beyond the quiz itself.",
+        "simulatedEvidence": [
+          {
+            "label": "Quiz post",
+            "simulated": true,
+            "filename": "friends-quiz-post.txt",
+            "content": "[SIMULATED POST] How well do your friends know you? Answer these five questions, share your result and tag three friends: first school, childhood nickname, first pet, street where you grew up and favourite teacher."
+          },
+          {
+            "label": "Quiz page information",
+            "simulated": true,
+            "filename": "quiz-page-details.txt",
+            "content": "The page has no clear operator details, privacy notice or explanation of how answers are stored. It encourages participants to post their answers publicly to compare results."
+          },
+          {
+            "label": "Account recovery reminder",
+            "simulated": true,
+            "filename": "account-recovery-guidance.txt",
+            "content": "Some online services may use personal-history questions as part of account recovery. Information posted publicly can also help attackers create convincing impersonation messages or guess details associated with an account."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "quiz-privacy-q1",
+            "question": "Why can these quiz questions create a security risk?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Some answers may overlap with personal details used in account-recovery questions or targeted impersonation."
+              },
+              {
+                "id": "b",
+                "text": "Every social media quiz automatically installs malware."
+              },
+              {
+                "id": "c",
+                "text": "The questions are dangerous only if the participant has a public profile picture."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Personal-history answers can be used to guess recovery responses or make social engineering more convincing. Publicly sharing them increases exposure."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "quiz-privacy-1",
+        "stageKey": "assess-personal-quiz-questions",
+        "type": "decision",
+        "title": "The quiz asks for personal-history details",
+        "prompt": "The quiz requests your first school, childhood nickname and first pet's name. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "quiz-privacy-1a",
+            "optionKey": "avoid-sharing-personal-answers",
+            "optionText": "Do not enter or publish the answers. Treat the questions as personal information that could help someone guess account-recovery details.",
+            "feedback": "Correct. Details that seem ordinary or nostalgic can still help someone impersonate you or guess recovery answers.",
+            "consequence": "Your personal-history information is not added to an unknown quiz page or public post.",
+            "nextStageId": "quiz-privacy-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "quiz-privacy-1b",
+            "optionKey": "answer-because-questions-seem-harmless",
+            "optionText": "Answer every question because the quiz is just for fun and was shared by a friend.",
+            "feedback": "A friend's share does not establish who operates the quiz or how submitted answers will be used.",
+            "consequence": "You disclose personal details to an unknown page and may expose information connected to account recovery.",
+            "nextStageId": "quiz-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "quiz-privacy-2",
+        "stageKey": "respond-to-publicly-shared-answers",
+        "type": "decision",
+        "title": "Friends have already posted their answers",
+        "prompt": "You notice friends sharing their answers publicly and tagging others. How should you respond?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "quiz-privacy-2a",
+            "optionKey": "warn-friends-without-repeating-answers",
+            "optionText": "Share a brief warning explaining that personal-history answers can be useful to attackers. Encourage friends to remove sensitive answers without quoting or reposting them.",
+            "feedback": "Correct. A calm warning helps friends reduce exposure without spreading their answers further.",
+            "consequence": "Friends receive practical guidance while their personal details are not amplified.",
+            "nextStageId": "quiz-privacy-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "quiz-privacy-2b",
+            "optionKey": "compile-answers-to-show-the-risk",
+            "optionText": "Collect screenshots of everyone's answers and publish them together as a warning.",
+            "feedback": "Reposting the answers creates another copy and increases the number of people who can see the information.",
+            "consequence": "The personal details gain a wider audience and may remain accessible even after the original posts are removed.",
+            "nextStageId": "quiz-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "quiz-privacy-3",
+        "stageKey": "strengthen-account-recovery",
+        "type": "decision",
+        "title": "You review your own account security",
+        "prompt": "You previously used your pet's name and childhood school as account-recovery answers. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "quiz-privacy-3a",
+            "optionKey": "replace-exposed-recovery-details",
+            "optionText": "Where the service allows it, replace predictable recovery answers with unique, securely stored responses, review recovery contact details and enable multifactor authentication.",
+            "feedback": "Correct. Recovery information should not be easy to infer from public profiles. Unique responses and multifactor authentication add protection.",
+            "consequence": "Your accounts become less dependent on information that acquaintances or strangers can discover online.",
+            "nextStageId": "quiz-privacy-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "quiz-privacy-3b",
+            "optionKey": "keep-recovery-answers-for-easy-memory",
+            "optionText": "Keep the answers unchanged because they are easy to remember and only friends know them.",
+            "feedback": "Personal details may be visible to more people than expected, especially when friends and old posts share them publicly.",
+            "consequence": "An attacker who gathers public information may have an easier time guessing recovery responses.",
+            "nextStageId": "quiz-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "quiz-privacy-safe",
+        "stageKey": "personal-information-protected",
+        "type": "outcome",
+        "title": "You keep personal clues out of public view",
+        "riskOutcomeScore": 12,
+        "prompt": "You avoided the quiz, warned friends without repeating their answers and reviewed your account-recovery settings. Continue to limit personal-history details on public profiles, use unique passwords and enable multifactor authentication where available. Remember that information shared for entertainment can later be reused in targeted social engineering.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "quiz-privacy-risk",
+        "stageKey": "personal-information-exposed",
+        "type": "outcome",
+        "title": "Personal clues become easier to exploit",
+        "riskOutcomeScore": 82,
+        "prompt": "Personal-history answers were shared with an unknown page or amplified publicly, potentially helping attackers guess recovery responses or impersonate people. Remove exposed posts where possible, review account-recovery settings and change any predictable answers that can be updated. If an account shows suspicious activity, use the service's official recovery process and secure the associated email account. Do not repost other people's answers while warning them.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      }
+    ]
   }
 ];
