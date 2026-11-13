@@ -35804,5 +35804,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "electricity-scam-022-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the worst outcome but left a gap", prompt: "You did not fully verify or report the suspicious demand. Contact the utility through an independently verified channel, preserve the message and do not send further money or information to the sender.", isEntry: false, stageOrder: 6, options: [] },
       { id: "electricity-scam-022-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Notify the electricity distribution company, preserve the messages and payment instructions, and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-sim-upgrade-agent-023",
+    categoryId: "social-engineering",
+    slug: "fake-telecom-sim-upgrade-agent",
+    title: "A Fake Telecom Agent Calls to Upgrade Your SIM",
+    summary: "A caller impersonates a mobile network representative and uses a supposed SIM upgrade or registration problem to obtain a one-time code and take control of the victim's phone number.",
+    scenarioBrief: "You receive a call from someone claiming to be a customer-care agent for your mobile network. The caller says your SIM registration is incomplete and that your line may be restricted unless you complete an urgent upgrade. They already know your phone number and mention your network provider by name. They ask you to read out a one-time code that has just arrived by SMS, saying it is needed to confirm that you own the line. When you hesitate, they warn that your number could be disconnected and that you may lose access to calls, mobile banking alerts and other services.",
+    learnerContext: "Telecom impersonation • OTP theft • SIM-swap social engineering • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise callers who impersonate telecom customer-care staff.",
+      "Understand that one-time passwords and verification codes must never be disclosed to callers.",
+      "Verify SIM registration, upgrade and line-restriction claims through independently confirmed provider channels.",
+      "Respond quickly to unexpected loss of mobile service and protect accounts linked to the phone number."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-sim-upgrade-023",
+        promptTitle: "Inspect the simulated SIM upgrade call and SMS",
+        instructions: "Review the fictional call notes and verification message. Identify what the caller is trying to obtain and which details must remain private.",
+        simulatedEvidence: [
+          {
+            label: "Fictional telecom upgrade call notes",
+            filename: "SIMULATED_telecom_upgrade_call.txt",
+            content: "[SIMULATED TRAINING RECORD — FICTIONAL]\nCaller display name: Network Support\nClaim: Your SIM registration must be upgraded within 15 minutes or your line may be restricted.\nRequest: Read aloud the six-digit code sent to your phone so the agent can complete verification.\nPressure tactic: The caller says you must not end the call or visit a service centre because the process will expire.\nTraining clues: unverified caller; artificial deadline; request for a one-time code; discouragement of independent verification.",
+            simulated: true
+          },
+          {
+            label: "Fictional one-time verification SMS",
+            filename: "SIMULATED_one_time_code_warning.txt",
+            content: "[SIMULATED SMS — FICTIONAL; CODE IS NOT REAL]\nYour account verification code is 482913. Do not share this code with anyone. Our staff will never ask you to read it over a call.\nTraining clues: the code is intended for the account holder; sharing it may authorise an action the caller initiated.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-sim-023-q1",
+            question: "What is the strongest warning sign in this call?",
+            options: [
+              { id: "fake-sim-023-q1-a", text: "The caller knows which mobile network you use" },
+              { id: "fake-sim-023-q1-b", text: "The caller pressures you to disclose a one-time code and discourages independent verification" },
+              { id: "fake-sim-023-q1-c", text: "The caller mentions SIM registration" }
+            ],
+            correctOptionId: "fake-sim-023-q1-b",
+            explanation: "A caller knowing your number or network does not prove their identity. A one-time code can authorise account access or a sensitive change, so never read it to a caller."
+          },
+          {
+            id: "fake-sim-023-q2",
+            question: "What should you do if your phone suddenly loses network service after this suspicious call?",
+            options: [
+              { id: "fake-sim-023-q2-a", text: "Wait several days because network outages are always temporary" },
+              { id: "fake-sim-023-q2-b", text: "Call the number that contacted you using another phone" },
+              { id: "fake-sim-023-q2-c", text: "Contact your provider promptly through an independently verified channel or visit an official service centre, and secure important accounts linked to the number" }
+            ],
+            correctOptionId: "fake-sim-023-q2-c",
+            explanation: "Unexpected loss of service can have ordinary causes, but after a suspicious request it may indicate an unauthorised SIM change. Contact the provider promptly and protect linked accounts through their official recovery channels."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "sim-scam-023-1",
+        stageKey: "unexpected-sim-upgrade-call",
+        type: "decision",
+        title: "A caller says your SIM must be upgraded immediately",
+        prompt: "The caller says your line will be restricted in 15 minutes and asks you to read out a six-digit SMS code. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "sim-scam-023-1a", optionKey: "refuse-code-end-call", optionText: "Refuse to disclose the code, end the call and verify the claim using your provider's independently confirmed customer-care channel.", feedback: "Correct. Never share a one-time code with someone who calls you. Verify the alleged issue separately.", consequence: "You prevent the caller from using the code and regain control of the verification process.", nextStageId: "sim-scam-023-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "sim-scam-023-1b", optionKey: "read-code-to-agent", optionText: "Read the code aloud because the caller says it is required to keep your line active.", feedback: "A one-time code is a secret. A genuine provider should not ask you to disclose it to a caller.", consequence: "The caller may use the code to approve an account or SIM-related action.", nextStageId: "sim-scam-023-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "sim-scam-023-2a",
+        stageKey: "independent-provider-check",
+        type: "decision",
+        title: "You contact the provider through a trusted channel",
+        prompt: "The provider's official support channel cannot find any pending SIM upgrade or restriction on your line. The caller rings again and insists that the official system has not updated. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "sim-scam-023-2a1", optionKey: "trust-official-provider-record", optionText: "Rely on the independently verified provider response, refuse further contact and report the suspicious number.", feedback: "Good. The caller's claim does not override information confirmed through the provider's official channel.", consequence: "You avoid being drawn back into the caller's pressure tactics.", nextStageId: "sim-scam-023-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "sim-scam-023-2a2", optionKey: "continue-call-for-reassurance", optionText: "Answer the caller and ask them to prove they are genuine before deciding whether to share the code.", feedback: "Do not negotiate with an unverified caller or disclose codes. End contact and use the provider's official channel.", consequence: "The caller gets another opportunity to pressure you or collect personal information.", nextStageId: "sim-scam-023-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      {
+        id: "sim-scam-023-2b",
+        stageKey: "code-disclosed",
+        type: "decision",
+        title: "You have shared the code with the caller",
+        prompt: "You read out the code. The caller thanks you and ends the call. A moment later, you receive an unexpected account-change notification. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "sim-scam-023-2b1", optionKey: "contact-provider-and-secure-accounts", optionText: "Contact the mobile provider urgently through its official channel or service centre, ask it to check and secure your SIM, and protect important accounts linked to your number.", feedback: "Correct. Treat an unexpected account-change alert after code disclosure as urgent. Contact the provider and secure linked accounts.", consequence: "A prompt response may limit unauthorised control of your number and reduce follow-on account risks.", nextStageId: "sim-scam-023-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "sim-scam-023-2b2", optionKey: "wait-for-next-message", optionText: "Wait to see whether your phone stops working before contacting anyone.", feedback: "Do not wait for further signs. The code may already have been used; contact your provider and secure linked accounts now.", consequence: "An attacker may have more time to take over your number or target accounts that rely on it.", nextStageId: "sim-scam-023-risk", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "sim-scam-023-3a",
+        stageKey: "report-and-protect",
+        type: "decision",
+        title: "The provider confirms there is no authorised upgrade",
+        prompt: "The provider confirms that no upgrade request was made by its staff. What is the best next step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "sim-scam-023-3a1", optionKey: "preserve-report-and-review-accounts", optionText: "Save the call details and SMS, report the impersonation to the provider and platform where contact began, and review important accounts for unexpected changes.", feedback: "Correct. Preserve evidence, report the impersonation and check for suspicious activity.", consequence: "You help the provider investigate and reduce the chance of related account compromise.", nextStageId: "sim-scam-023-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "sim-scam-023-3a2", optionKey: "delete-evidence-only", optionText: "Delete the SMS and call record because you did not share the code.", feedback: "Keep useful evidence and report the attempt. It may help the provider identify a wider impersonation campaign.", consequence: "Useful information about the attempted scam may be lost.", nextStageId: "sim-scam-023-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "sim-scam-023-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You kept control of your number", prompt: "You refused to disclose the one-time code, verified the claim through the provider's official channel and reported the impersonation. Keep verification codes private and use only contact details you locate independently.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "sim-scam-023-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided immediate loss but left a gap", prompt: "You did not complete the requested SIM change, but you continued engaging with an unverified caller or failed to preserve and report the attempt. End contact, verify through the provider independently and review important accounts linked to your number.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "sim-scam-023-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your phone number or linked accounts may be at risk", prompt: "Stop communicating with the caller. Contact your mobile provider immediately through an official channel or visit an authorised service centre to check for an unauthorised SIM change. Secure important accounts linked to the number using their official recovery processes, contact your bank if financial access may be affected, preserve the SMS and call details, and report the incident. Never pay anyone who promises guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
