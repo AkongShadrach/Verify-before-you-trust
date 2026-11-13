@@ -22469,5 +22469,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-card-skimming-006",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-unfamiliar-device-on-the-card-terminal",
+    "title": "The Unfamiliar Device on the Card Terminal",
+    "summary": "A customer notices an unusual attachment on a POS terminal and must decide whether to proceed with a card payment.",
+    "scenarioBrief": "You stop at a busy shop to pay for household items with your debit card. As the cashier prepares the POS terminal, you notice a small, unfamiliar plastic attachment around the card slot. The cashier says it is part of a new terminal upgrade and asks you to insert your card and enter your PIN. There is a queue behind you, and the cashier appears impatient. You are unsure whether the attachment is legitimate. You must decide how to make the payment safely without exposing your card details.",
+    "learnerContext": "Do not use a terminal that appears altered, damaged or unfamiliar. Do not force your card into a suspicious slot or disclose your PIN. Ask for another verified payment method or a different terminal, and report suspected tampering to the merchant and your bank through official channels.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Recognise unusual attachments or physical changes around a POS card slot.",
+      "Avoid entering card details or PINs into a terminal that may have been tampered with.",
+      "Choose a safer alternative payment method when a terminal appears suspicious.",
+      "Report suspected POS tampering and monitor card activity."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "pos-skimming-evidence",
+        "promptTitle": "Inspect the card terminal",
+        "instructions": "Review the simulated terminal observations and cashier's explanation. Identify the safest response before entering your card or PIN.",
+        "simulatedEvidence": [
+          {
+            "label": "Terminal inspection note",
+            "simulated": true,
+            "filename": "terminal-observation.txt",
+            "content": "[SIMULATED OBSERVATION] A loose-looking plastic cover is fitted around the card slot. Its colour and finish do not match the terminal. The cashier cannot explain who installed it or when it was checked."
+          },
+          {
+            "label": "Cashier's explanation",
+            "simulated": true,
+            "filename": "cashier-explanation.txt",
+            "content": "[SIMULATED STATEMENT] 'It is normal. Just insert your card and enter your PIN. Everyone uses this machine.'"
+          },
+          {
+            "label": "Bank card safety reminder",
+            "simulated": true,
+            "filename": "card-safety-reminder.txt",
+            "content": "[SIMULATED GUIDANCE] Never use a payment terminal that appears altered or suspicious. Keep your PIN private, cover the keypad when entering it, and contact your bank promptly if you suspect card compromise."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pos-skimming-q1",
+            "question": "What should make you pause before inserting your card?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The loose-looking attachment around the card slot does not match the terminal and its origin is unclear."
+              },
+              {
+                "id": "b",
+                "text": "There are other customers waiting to pay."
+              },
+              {
+                "id": "c",
+                "text": "The cashier asks you to pay with a bank card."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "An unfamiliar or poorly fitted attachment around a card slot can indicate tampering. Do not use the terminal until it has been checked by an authorised person."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pos-skimming-1",
+        "stageKey": "recognise-terminal-tampering",
+        "type": "decision",
+        "title": "You notice an unfamiliar attachment",
+        "prompt": "The card slot has a loose-looking attachment that does not match the terminal. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pos-skimming-1a",
+            "optionKey": "stop-and-avoid-terminal",
+            "optionText": "Do not insert your card. Pause the payment and ask for a different, verified terminal or another payment method.",
+            "feedback": "Correct. An unusual attachment is a reason to stop. You do not need to prove that it is malicious before choosing a safer payment method.",
+            "consequence": "Your card is kept away from a potentially tampered terminal.",
+            "nextStageId": "pos-skimming-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "pos-skimming-1b",
+            "optionKey": "use-terminal-anyway",
+            "optionText": "Insert your card because the cashier says the attachment is part of an upgrade.",
+            "feedback": "A verbal assurance does not establish that the terminal is safe. An unknown attachment should be checked before use.",
+            "consequence": "Your card details may be exposed to a tampered device.",
+            "nextStageId": "pos-skimming-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "pos-skimming-2",
+        "stageKey": "protect-card-pin",
+        "type": "decision",
+        "title": "The cashier asks you to enter your PIN",
+        "prompt": "The cashier offers to hold the terminal while you enter your PIN. What is the safest approach?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pos-skimming-2a",
+            "optionKey": "keep-terminal-in-view-and-pin-private",
+            "optionText": "Do not use the suspicious terminal. If you use a different verified terminal, keep it in view and shield the keypad while entering your PIN.",
+            "feedback": "Correct. Keep control of the payment process, use only a terminal you trust and shield your PIN from nearby people or cameras.",
+            "consequence": "You reduce the chance of PIN exposure during payment.",
+            "nextStageId": "pos-skimming-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "pos-skimming-2b",
+            "optionKey": "allow-cashier-to-handle-pin-entry",
+            "optionText": "Let the cashier handle the terminal and tell them your PIN so they can complete the payment quickly.",
+            "feedback": "Never tell a cashier or POS attendant your PIN. They should not need to know it to process your payment.",
+            "consequence": "Your card credentials may be exposed to misuse.",
+            "nextStageId": "pos-skimming-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 26
+          }
+        ]
+      },
+      {
+        "id": "pos-skimming-3",
+        "stageKey": "report-suspicious-terminal",
+        "type": "decision",
+        "title": "You suspect the terminal may have been altered",
+        "prompt": "The cashier cannot explain the attachment. What should you do with that observation?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pos-skimming-3a",
+            "optionKey": "notify-merchant-manager-and-report",
+            "optionText": "Ask for the manager or responsible operator, explain the physical concern and request that the terminal be taken out of service for an authorised inspection. Report suspected tampering through the appropriate official channel.",
+            "feedback": "Correct. A suspicious terminal should be checked by an authorised person before anyone else uses it. Report the concern without trying to remove or dismantle the device yourself.",
+            "consequence": "The terminal can be checked before further customers use it.",
+            "nextStageId": "pos-skimming-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "pos-skimming-3b",
+            "optionKey": "remove-attachment-yourself",
+            "optionText": "Pull the attachment off yourself to inspect what is underneath it.",
+            "feedback": "Do not handle or dismantle a suspicious device. You could damage evidence or expose yourself to further risk. Ask an authorised person to inspect it.",
+            "consequence": "The suspected tampering may be disturbed and the evidence compromised.",
+            "nextStageId": "pos-skimming-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "pos-skimming-safe",
+        "stageKey": "payment-terminal-avoided",
+        "type": "outcome",
+        "title": "You avoid a suspicious payment terminal",
+        "riskOutcomeScore": 12,
+        "prompt": "You recognised the unusual attachment, kept your card and PIN safe, chose not to use the terminal and raised the concern with the responsible operator. If you already used a suspicious terminal, contact your bank through an official channel, monitor your account and ask whether the card should be blocked or replaced.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "pos-skimming-risk",
+        "stageKey": "payment-terminal-exposure",
+        "type": "outcome",
+        "title": "Your card may have been exposed",
+        "riskOutcomeScore": 86,
+        "prompt": "Using a suspicious terminal or disclosing your PIN may expose your card details. Stop using the terminal. Contact your bank immediately through its official app or independently verified number, report the suspected compromise, ask whether the card should be blocked or replaced, and monitor transactions. Do not attempt to dismantle the device yourself.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      }
+    ]
   }
 ];
