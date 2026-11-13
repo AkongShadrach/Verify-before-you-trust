@@ -29129,4 +29129,261 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-exchange-deposit-035",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-exchange-deposit-and-withdrawal-scam",
+  "title": "A Fake Pi Exchange Shows Profits After You Deposit",
+  "summary": "A social-media advert promotes a supposed Pi-to-naira exchange with attractive rates. After the user deposits Pi, a fabricated dashboard shows a growing balance and demands further deposits before withdrawal.",
+  "scenarioBrief": "You see a post in a Nigerian Pi community advertising a new exchange that supposedly converts Pi to naira at a high rate. The website displays market charts and testimonials. An agent tells you to send Pi to a deposit address to activate your account. After the transfer, the dashboard shows a naira balance and bonus, but withdrawal is blocked until you deposit more Pi for a premium tier and liquidity clearance.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Exchange fraud • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise fake exchange websites and fabricated account balances.",
+    "Verify exchange legitimacy, custody arrangements and supported services independently before transferring assets.",
+    "Understand that a dashboard balance is not proof that funds are withdrawable or held for the user.",
+    "Respond safely to additional deposit demands and preserve transaction evidence."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-exchange-035",
+      "promptTitle": "Inspect the Pi-to-naira exchange offer",
+      "instructions": "Review the advert, deposit instructions and withdrawal screen. Identify what is and is not proof that the exchange is legitimate.",
+      "simulatedEvidence": [
+        {
+          "label": "Social media exchange advert",
+          "simulated": true,
+          "filename": "pi-naira-exchange-ad.txt",
+          "content": "[SIMULATED AD] INSTANT PI TO NAIRA! Best pioneer rate today. Deposit Pi and watch your naira balance grow. Limited founding-member bonus. Clues: unusually attractive rate; urgency; unsupported testimonials; no independently verified business or custody details."
+        },
+        {
+          "label": "Deposit instruction",
+          "simulated": true,
+          "filename": "pi-exchange-deposit-instruction.txt",
+          "content": "[SIMULATED WEBSITE] Send Pi to the deposit address shown and upload your transaction ID to activate your account. Clues: assets requested before independently confirming operator, terms or withdrawal process."
+        },
+        {
+          "label": "Withdrawal blocked notice",
+          "simulated": true,
+          "filename": "pi-exchange-withdrawal-block.txt",
+          "content": "[SIMULATED DASHBOARD] Your deposit earned a 25% bonus. Withdrawal locked. Deposit another 40 Pi for Premium Liquidity Tier and 15 Pi for naira settlement clearance. Clues: displayed bonus; repeated deposit demand; fees introduced after funds were sent."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-exchange-q1",
+          "question": "What proves that the balance displayed on the website is actually withdrawable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A dashboard number and a screenshot from another user."
+            },
+            {
+              "id": "b",
+              "text": "The website displays a growing balance and a bonus."
+            },
+            {
+              "id": "c",
+              "text": "None of these alone. The operator, custody terms, supported service and withdrawal process must be independently verified."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A scammer can create any balance or bonus on a webpage. Verify the service and its terms independently before sending assets."
+        },
+        {
+          "id": "pi-exchange-q2",
+          "question": "You already sent Pi and the site demands another deposit before withdrawal. What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deposit more because the dashboard shows that your first deposit has grown."
+            },
+            {
+              "id": "b",
+              "text": "Stop sending funds, preserve the transaction ID, destination address and communications, and report through independently verified channels."
+            },
+            {
+              "id": "c",
+              "text": "Give the agent your wallet passphrase so they can release the balance."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Additional deposits may deepen the loss. Preserve transaction details and communications, report the suspected fraud and never disclose your wallet passphrase."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-exchange-035-d1",
+      "stageKey": "verify-exchange",
+      "type": "decision",
+      "title": "Can you trust the exchange advert?",
+      "prompt": "A website advertises a high Pi-to-naira rate and shows testimonials from supposed pioneers. What should you do before creating an account or sending Pi?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-exchange-035-d1a",
+          "optionKey": "independent-verification",
+          "optionText": "Pause and independently verify the operator, reputation, supported services, custody arrangements and withdrawal terms. Do not rely on the advert or testimonials.",
+          "feedback": "Correct. A professional-looking website and testimonials can be fabricated. Verify independently before transferring assets.",
+          "consequence": "You avoid treating promotional claims as proof of legitimacy.",
+          "nextStageId": "pi-exchange-035-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-exchange-035-d1b",
+          "optionKey": "trust-testimonials",
+          "optionText": "Register immediately because several comments say people have received naira successfully.",
+          "feedback": "Comments and payment screenshots can be fabricated or coordinated.",
+          "consequence": "You may hand personal information or funds to an unverified operator.",
+          "nextStageId": "pi-exchange-035-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 25
+        },
+        {
+          "id": "pi-exchange-035-d1c",
+          "optionKey": "small-deposit-test",
+          "optionText": "Send a small Pi deposit first; if the dashboard updates, the exchange must be genuine.",
+          "feedback": "A website can display a balance after a small deposit without providing a real withdrawal service.",
+          "consequence": "You expose funds without establishing who controls the platform.",
+          "nextStageId": "pi-exchange-035-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-exchange-035-d2",
+      "stageKey": "deposit-address",
+      "type": "decision",
+      "title": "The website gives you a deposit address",
+      "prompt": "The agent says you must send Pi to the platform's address before your account can be activated. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-exchange-035-d2a",
+          "optionKey": "do-not-transfer",
+          "optionText": "Do not transfer Pi until the service, recipient, custody arrangement and withdrawal terms are independently verified and you understand the risks.",
+          "feedback": "Correct. Crypto assets may be difficult or impossible to recover after transfer. Do not rely on an unverified agent.",
+          "consequence": "You retain control of your Pi while checking the service.",
+          "nextStageId": "pi-exchange-035-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-exchange-035-d2b",
+          "optionKey": "deposit-to-activate",
+          "optionText": "Send the full amount because the website says the deposit is required to activate your account.",
+          "feedback": "An activation claim does not establish that the platform is legitimate or will return your assets.",
+          "consequence": "Your Pi may be transferred to a scammer-controlled address.",
+          "nextStageId": "pi-exchange-035-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-exchange-035-d3",
+      "stageKey": "fake-dashboard-profit",
+      "type": "decision",
+      "title": "Your dashboard shows a bonus balance",
+      "prompt": "After your transfer, the website displays a naira balance and a 25% bonus. The agent says the money is growing. What should you conclude?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-exchange-035-d3a",
+          "optionKey": "dashboard-not-proof",
+          "optionText": "Treat the displayed balance as an unverified website claim, not proof that funds are held safely or can be withdrawn. Do not send more Pi based on the number.",
+          "feedback": "Correct. A website operator can display arbitrary balances and bonuses. The display does not prove that accessible funds exist.",
+          "consequence": "You resist the false reassurance created by the dashboard.",
+          "nextStageId": "pi-exchange-035-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-exchange-035-d3b",
+          "optionKey": "trust-growing-balance",
+          "optionText": "Trust the dashboard because the bonus appeared immediately after your deposit.",
+          "feedback": "A displayed bonus can be generated by the website and does not prove that the platform has funds or intends to pay.",
+          "consequence": "You may become more willing to send additional deposits.",
+          "nextStageId": "pi-exchange-035-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-exchange-035-d4",
+      "stageKey": "withdrawal-extra-deposit",
+      "type": "decision",
+      "title": "Withdrawal requires another deposit",
+      "prompt": "When you request withdrawal, the agent demands 40 more Pi for a Premium Liquidity Tier and another 15 Pi for naira settlement clearance. What should you do?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-exchange-035-d4a",
+          "optionKey": "stop-preserve-report",
+          "optionText": "Do not pay more. Preserve the transaction ID, receiving address, website details and chats; report the suspected fraud through appropriate independently verified channels.",
+          "feedback": "Correct. New fees introduced after a deposit are a serious warning. Do not compound the loss. Preserve evidence and report.",
+          "consequence": "You prevent further deposits and keep information that may assist reporting.",
+          "nextStageId": "pi-exchange-035-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-exchange-035-d4b",
+          "optionKey": "pay-unlock-fees",
+          "optionText": "Pay the extra 55 Pi because the dashboard already shows that you have earned a bonus.",
+          "feedback": "The dashboard balance is not proof that the platform will release funds. Paying new fees may simply lead to further demands.",
+          "consequence": "You may lose additional Pi without receiving a withdrawal.",
+          "nextStageId": "pi-exchange-035-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-exchange-035-safe",
+      "stageKey": "fake-exchange-avoided",
+      "type": "outcome",
+      "title": "You avoided the fake exchange trap",
+      "riskOutcomeScore": 8,
+      "prompt": "You independently checked the exchange, refused to send assets to an unverified address and recognised that a displayed dashboard balance is not proof of withdrawable funds. If you already transferred Pi, you stopped further payments and preserved transaction evidence for reporting.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-exchange-035-risk",
+      "stageKey": "pi-deposited-to-fake-exchange",
+      "type": "outcome",
+      "title": "Your Pi may be trapped on a fake exchange",
+      "riskOutcomeScore": 98,
+      "prompt": "The website may be displaying a fabricated balance to persuade you to deposit more. Stop sending Pi, do not disclose your wallet passphrase, preserve the transaction ID and destination address, capture the website and messages, and report the suspected fraud through independently verified channels. Do not pay recovery agents promising guaranteed refunds. A completed blockchain transfer may not be reversible.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
