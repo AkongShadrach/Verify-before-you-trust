@@ -11919,5 +11919,356 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-fake-mobile-money-reversal-001",
+    "categoryId": "scam-detection-and-fraud-prevention",
+    "slug": "fake-mobile-money-reversal-agent-scam",
+    "title": "The Mobile Money Agent Who Wants You to Reverse a Transfer",
+    "summary": "An impersonator invents a mistaken wallet transfer and pressures the recipient to disclose an OTP, approve a transaction or send money outside the provider's reversal process.",
+    "scenarioBrief": "You use a mobile money wallet for everyday payments. Someone calls claiming to be a local agent and says another customer mistakenly sent money to you. The caller sends a screenshot, claims the network is delayed, asks for an OTP and threatens to report you unless you reverse the transfer immediately. You must verify the wallet record independently, protect authentication secrets and use only the provider's official dispute process.",
+    "learnerContext": "Mobile money impersonation and fake reversal requests • Nigeria",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "learningObjectives": [
+      "Verify alleged wallet transfers using the official transaction history and provider channels.",
+      "Recognise fake screenshots, OTP requests and threats as indicators of reversal fraud.",
+      "Avoid sending separate transfers or authorising unknown transactions to resolve unverified claims.",
+      "Report suspicious contacts and respond promptly to possible wallet compromise."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-mobile-money-reversal-001",
+        "promptTitle": "Examine the alleged mistaken transfer",
+        "instructions": "Review these fictional training artefacts. Names, wallet references, phone numbers and transaction details are invented and do not identify a real provider, agent or customer.",
+        "simulatedEvidence": [
+          {
+            "label": "Caller follow-up message",
+            "filename": "SIMULATED_wallet_reversal_chat.txt",
+            "content": "[SIMULATED CHAT — FICTIONAL]\nAgent: A customer mistakenly sent ₦35,000 to your wallet.\nAgent: The network is delaying the credit, but I can see it on my agent dashboard.\nAgent: Read the six-digit code you just received so I can reverse it.\nAgent: If you delay, the customer will report you for refusing to return the money.\n\nTraining clues: a transfer absent from your own wallet, a request for an OTP and an intimidation tactic.",
+            "simulated": true
+          },
+          {
+            "label": "Purported transaction screenshot",
+            "filename": "SIMULATED_transfer_screenshot.txt",
+            "content": "[SIMULATED SCREENSHOT DESCRIPTION — FICTIONAL]\nStatus: Pending\nAmount: ₦35,000\nRecipient: [FICTIONAL WALLET]\nReference: MM-TRX-884291\n\nThe image was supplied by the caller. No matching credit or transaction reference appears in the recipient's independently opened wallet history.\n\nTraining clues: a screenshot supplied by an unknown caller is not proof of a completed credit. Verify with the provider.",
+            "simulated": true
+          },
+          {
+            "label": "Provider support guidance extract",
+            "filename": "SIMULATED_provider_guidance.txt",
+            "content": "[SIMULATED TRAINING EXTRACT]\nNever disclose your wallet PIN, password or one-time authentication code to another person. For disputed or mistaken transactions, use the provider's official app or published support channel and follow its documented process. Do not send a separate payment to an unknown caller.\n\nTraining clues: authentication codes are secret; provider-side records and official dispute channels are authoritative.",
+            "simulated": true
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "mobile-money-q1",
+            "question": "What is the strongest evidence that the caller's transfer claim is unverified?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A screenshot sent by the caller"
+              },
+              {
+                "id": "b",
+                "text": "No matching incoming transaction in your own wallet, followed by confirmation through the provider's official channel"
+              },
+              {
+                "id": "c",
+                "text": "The caller knows the name of a nearby agent"
+              }
+            ],
+            "correctOptionId": "b",
+            "explanation": "A sender-provided screenshot can be fabricated. Check your own transaction history and ask the provider through a trusted channel."
+          },
+          {
+            "id": "mobile-money-q2",
+            "question": "Why should you never read an OTP to someone claiming to reverse a transfer?",
+            "options": [
+              {
+                "id": "a",
+                "text": "An OTP may authorise access or a transaction and must remain secret"
+              },
+              {
+                "id": "b",
+                "text": "The caller needs it only to identify your SIM card"
+              },
+              {
+                "id": "c",
+                "text": "Sharing it makes the refund process faster"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "An OTP is an authentication secret. Disclosing it can allow someone else to access or operate your wallet."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "mm-1",
+        "stageKey": "unexpected-reversal-call",
+        "type": "decision",
+        "title": "An agent calls about a mistaken transfer",
+        "prompt": "A person claiming to be a mobile money agent says a customer accidentally sent money to your wallet and asks you to approve a reversal. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "mm-1-1",
+            "optionKey": "check-wallet-independently",
+            "optionText": "Open your official wallet or provider app independently and check whether the claimed transaction actually appears.",
+            "feedback": "Correct. Verify the transaction in your own account rather than trusting a caller's story.",
+            "consequence": "You avoid acting on an unverified claim.",
+            "nextStageId": "mm-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "mm-1-2",
+            "optionKey": "follow-call-instructions",
+            "optionText": "Follow the caller's instructions because they sound like a genuine agent.",
+            "feedback": "Caller ID and confident explanations do not prove that someone represents your provider.",
+            "consequence": "You may be manipulated into authorising a transaction.",
+            "nextStageId": "mm-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "mm-2a",
+        "stageKey": "transaction-status",
+        "type": "decision",
+        "title": "Your wallet shows no incoming transfer",
+        "prompt": "There is no matching incoming transaction in your wallet history. The caller says the network is delayed and asks you to continue. What next?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "mm-2a-1",
+            "optionKey": "end-unverified-contact",
+            "optionText": "Do not approve anything. End the call and contact the provider through its official app or published support channel if you need to check further.",
+            "feedback": "Correct. A claimed transfer that is absent from your account is not a reason to send money or approve a reversal.",
+            "consequence": "You keep control of the verification process.",
+            "nextStageId": "mm-3a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "mm-2a-2",
+            "optionKey": "trust-pending-screenshot",
+            "optionText": "Accept a screenshot the caller sends as proof that the money is pending.",
+            "feedback": "Screenshots can be fabricated or refer to another transaction; they do not establish a credit to your wallet.",
+            "consequence": "You may act on false payment evidence.",
+            "nextStageId": "mm-3b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "mm-2b",
+        "stageKey": "reversal-code-request",
+        "type": "decision",
+        "title": "The caller asks for an OTP",
+        "prompt": "The caller says a one-time code will confirm the reversal and asks you to read it aloud. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "mm-2b-1",
+            "optionKey": "never-share-otp",
+            "optionText": "Do not disclose the code. End the call and contact your provider through its official channel.",
+            "feedback": "Correct. OTPs and PINs are authentication secrets, not information to share with callers.",
+            "consequence": "You prevent the caller from using the code to authorise access or a transaction.",
+            "nextStageId": "mm-3c",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -25
+          },
+          {
+            "id": "mm-2b-2",
+            "optionKey": "read-code-to-agent",
+            "optionText": "Read the code because the caller says it is only for reversing the mistaken transfer.",
+            "feedback": "An OTP can authorise account access or a transaction; its stated purpose cannot be trusted without verification.",
+            "consequence": "You risk unauthorised access or movement of funds.",
+            "nextStageId": "mm-3d",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "mm-3a",
+        "stageKey": "provider-confirmation",
+        "type": "decision",
+        "title": "You contact the provider directly",
+        "prompt": "The provider confirms there is no incoming transfer and no reversal request linked to your wallet. The caller now asks you to send a small amount to 'return' the funds. What do you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "mm-3a-1",
+            "optionKey": "refuse-manual-refund",
+            "optionText": "Do not send money. Follow only the provider's documented dispute or reversal process if a real transaction is later confirmed.",
+            "feedback": "Correct. Never make a separate transfer to satisfy an unverified caller.",
+            "consequence": "You avoid sending funds outside the provider's process.",
+            "nextStageId": "mm-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "mm-3a-2",
+            "optionKey": "send-return-transfer",
+            "optionText": "Send the amount to the account the caller provides to settle the issue quickly.",
+            "feedback": "A separate transfer can send your own money to a fraudster and may be difficult to reverse.",
+            "consequence": "You create a direct financial loss risk.",
+            "nextStageId": "mm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "mm-3b",
+        "stageKey": "screenshot-pressure",
+        "type": "decision",
+        "title": "The caller pressures you with a screenshot",
+        "prompt": "The caller says you will be reported for keeping another person's money unless you cooperate immediately. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "mm-3b-1",
+            "optionKey": "preserve-and-verify",
+            "optionText": "Do not act on the threat. Preserve the message and screenshot, then confirm with the provider using its official channel.",
+            "feedback": "Correct. Pressure and screenshots do not replace provider-side transaction records.",
+            "consequence": "You preserve evidence and avoid a rushed payment.",
+            "nextStageId": "mm-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "mm-3b-2",
+            "optionKey": "comply-to-avoid-report",
+            "optionText": "Approve the reversal to avoid being reported to the authorities.",
+            "feedback": "Threats are a pressure tactic; approving an unknown transaction can expose your funds.",
+            "consequence": "You may lose money while trying to avoid an unverified accusation.",
+            "nextStageId": "mm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "mm-3c",
+        "stageKey": "report-suspicious-call",
+        "type": "decision",
+        "title": "You refuse to share the OTP",
+        "prompt": "You have ended the call. What should you do with the suspicious number and messages?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "mm-3c-1",
+            "optionKey": "report-through-provider",
+            "optionText": "Report the contact through the provider's official fraud-reporting or support channel and preserve relevant messages.",
+            "feedback": "Correct. Reporting helps the provider assess and potentially warn against the attempt.",
+            "consequence": "You create a useful record without spreading the caller's claims.",
+            "nextStageId": "mm-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "mm-3c-2",
+            "optionKey": "post-private-details",
+            "optionText": "Post your wallet number, OTP message and personal details publicly to ask others what happened.",
+            "feedback": "Publicly exposing account details can create additional risks and does not replace a provider report.",
+            "consequence": "You may disclose information that can be misused.",
+            "nextStageId": "mm-risk",
+            "sortOrder": 2,
+            "isCorrect": 20
+          }
+        ]
+      },
+      {
+        "id": "mm-3d",
+        "stageKey": "code-disclosed",
+        "type": "decision",
+        "title": "You already shared the OTP",
+        "prompt": "You read the code to the caller and then receive an alert about an unfamiliar transaction. What should you do immediately?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "mm-3d-1",
+            "optionKey": "secure-wallet-and-contact-provider",
+            "optionText": "Use the provider's official app or published support channel immediately to secure or restrict the wallet, report the alert and follow its recovery steps.",
+            "feedback": "Correct. Act promptly through a trusted channel and report the unauthorised activity.",
+            "consequence": "You begin limiting ongoing exposure; recovery is not guaranteed.",
+            "nextStageId": "mm-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -25
+          },
+          {
+            "id": "mm-3d-2",
+            "optionKey": "wait-for-agent-callback",
+            "optionText": "Wait for the agent to call back and explain the alert.",
+            "feedback": "The caller may be the source of the compromise; waiting gives them more time.",
+            "consequence": "You leave a potentially compromised wallet exposed.",
+            "nextStageId": "mm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "mm-safe",
+        "stageKey": "reversal-scam-avoided",
+        "type": "outcome",
+        "title": "You avoid the fraudulent reversal",
+        "prompt": "You verified the claim through your provider, refused to share secrets or send a separate transfer, and preserved the suspicious contact details. No unverified reversal was authorised.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "mm-risk",
+        "stageKey": "wallet-exposure",
+        "type": "outcome",
+        "title": "The caller's pressure creates financial exposure",
+        "prompt": "You followed an unverified instruction and may have authorised a payment or exposed account information. Stop further contact, preserve evidence and report through the provider's official channel promptly. Recovery is not guaranteed.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      },
+      {
+        "id": "mm-contain",
+        "stageKey": "wallet-compromise-response",
+        "type": "outcome",
+        "title": "You begin containing a possible wallet compromise",
+        "prompt": "You contacted the provider through a trusted channel and reported the suspicious transaction. Follow its security and dispute instructions, preserve alerts and transaction references, and monitor the wallet. This may limit further harm but does not guarantee recovery.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      }
+    ]
   }
 ];
