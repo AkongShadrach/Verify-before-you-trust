@@ -33619,4 +33619,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-insider-hr-payroll-data-request-007",
+    categoryId: "social-engineering",
+    slug: "insider-hr-payroll-data-request",
+    title: "A Colleague Asks You to Send the Payroll Spreadsheet",
+    summary: "A person claiming to be from HR pressures you to send staff payroll information to a personal email address before a supposed salary-processing deadline.",
+    scenarioBrief: "You work in the accounts office of a medium-sized organisation in Calabar. Late on a Friday afternoon, a colleague you recognise sends you a WhatsApp message. They say the HR manager is away, salaries must be processed before close of business, and you should send the latest staff payroll spreadsheet to a Gmail address they provide. The message says not to bother your supervisor because the request has already been approved. The spreadsheet contains staff names, phone numbers, bank details and salary figures. When you ask for an approval reference, the colleague replies that there is no time for formalities.",
+    learnerContext: "Workplace security • Insider manipulation • Data protection • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise social engineering that exploits workplace familiarity, urgency and authority.",
+      "Identify the risks of sending payroll and personal data to an unverified personal email address.",
+      "Verify sensitive-data requests through established internal approval channels.",
+      "Respond appropriately when confidential information may have been disclosed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-hr-payroll-007",
+        promptTitle: "Review the payroll-data request",
+        instructions: "Inspect the fictional workplace message and the simulated data-handling policy extract. Identify the red flags before deciding whether to release the file.",
+        simulatedEvidence: [
+          {
+            label: "Fictional colleague message",
+            filename: "SIMULATED_payroll_request_chat.txt",
+            content: "[SIMULATED WORKPLACE CHAT — FICTIONAL]\\nColleague: Please send the latest payroll Excel file to hrprocessingdesk@gmail.example now. The HR manager has approved it.\\nColleague: Salaries must go out today. Don't delay by calling the supervisor; I have already explained everything.\\nColleague: Please keep this between us until the payment run is completed.\\nTraining clues: urgency; personal email destination; discouraging independent verification; secrecy; no approval reference.",
+            simulated: true
+          },
+          {
+            label: "Fictional data-handling policy extract",
+            filename: "SIMULATED_internal_data_policy.txt",
+            content: "[SIMULATED POLICY EXTRACT — TRAINING ONLY]\\nPayroll files contain confidential personal and financial information.\\nApproved sharing: only named, authorised recipients using organisation-approved systems, with a documented business purpose and required approval.\\nProhibited: sending payroll records to personal email accounts or sharing files through unapproved messaging channels.\\nIncident response: report suspected unauthorised disclosure promptly to the designated security, privacy or management contact.\\nTraining clue: the request does not meet the stated approval and secure-sharing requirements.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "hr-payroll-q1",
+            question: "Which combination of details makes this request especially suspicious?",
+            options: [
+              { id: "a", text: "The sender is familiar and the request arrives on a Friday" },
+              { id: "b", text: "The request is urgent, asks for confidential payroll data to go to a personal email, and discourages verification" },
+              { id: "c", text: "The organisation processes salaries every month" }
+            ],
+            correctOptionId: "b",
+            explanation: "The combination of urgency, an unapproved personal destination, secrecy and pressure to bypass a supervisor are strong social-engineering indicators. A familiar colleague's account or identity does not replace documented authorisation."
+          },
+          {
+            id: "hr-payroll-q2",
+            question: "What is the safest way to verify the request?",
+            options: [
+              { id: "a", text: "Reply to the same WhatsApp message asking the sender to confirm again" },
+              { id: "b", text: "Send a password-protected copy to the personal email first" },
+              { id: "c", text: "Contact the HR manager or supervisor using a known internal channel and check the request against the approved process" }
+            ],
+            correctOptionId: "c",
+            explanation: "Use a separate, established channel and confirm the recipient, purpose, authorisation and approved transfer method before releasing sensitive information."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "hr-payroll-007-1",
+        stageKey: "urgent-payroll-request",
+        type: "decision",
+        title: "An urgent request arrives",
+        prompt: "A colleague asks you to send the complete payroll spreadsheet to a personal email address before the end of the day. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "hr-payroll-007-1a",
+            optionKey: "pause-and-verify",
+            optionText: "Pause the request. Do not send the file until you verify the instruction and recipient through an established internal channel.",
+            feedback: "Correct. Payroll information is highly sensitive. Urgency and familiarity do not establish authority to disclose it.",
+            consequence: "The confidential file remains protected while the request is checked.",
+            nextStageId: "hr-payroll-007-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "hr-payroll-007-1b",
+            optionKey: "send-to-personal-email",
+            optionText: "Send the spreadsheet because the colleague says HR has already approved it.",
+            feedback: "A claim of approval is not verification. Sending payroll data to a personal email can expose employees to identity and financial fraud.",
+            consequence: "You may disclose confidential staff information to an unauthorised recipient.",
+            nextStageId: "hr-payroll-007-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "hr-payroll-007-2a",
+        stageKey: "independent-approval-check",
+        type: "decision",
+        title: "You check the request independently",
+        prompt: "You call the HR manager using the number saved in the organisation's directory. The manager says no payroll export was requested and no external recipient was approved. What next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "hr-payroll-007-2a1",
+            optionKey: "report-impersonation",
+            optionText: "Do not send the file. Preserve the message and report the suspicious request through the organisation's security or management process.",
+            feedback: "Correct. Independent verification disproved the request. Preserve evidence and report it so the organisation can investigate.",
+            consequence: "The attempted disclosure is contained and the organisation can check whether other staff were targeted.",
+            nextStageId: "hr-payroll-007-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "hr-payroll-007-2a2",
+            optionKey: "ask-colleague-again",
+            optionText: "Ask the same WhatsApp sender to explain why HR denied the request, then wait for their reply before reporting.",
+            feedback: "The sender may be impersonating your colleague or using a compromised account. Do not rely on the same channel that delivered the suspicious request.",
+            consequence: "You delay reporting and give the attacker more opportunity to pressure you or others.",
+            nextStageId: "hr-payroll-007-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 8
+          }
+        ]
+      },
+      {
+        id: "hr-payroll-007-2b",
+        stageKey: "file-sent",
+        type: "decision",
+        title: "You have already sent the file",
+        prompt: "You realise the request was not authorised after sending the payroll spreadsheet to the personal email address. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "hr-payroll-007-2b1",
+            optionKey: "report-disclosure",
+            optionText: "Immediately notify the designated security or privacy contact and your supervisor. Provide the recipient address, time, file details and original messages; follow instructions to contain the disclosure.",
+            feedback: "Correct. Prompt reporting allows the organisation to assess exposure, preserve evidence and take containment steps.",
+            consequence: "The organisation can investigate quickly and decide whether additional employee-protection measures are needed.",
+            nextStageId: "hr-payroll-007-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -5
+          },
+          {
+            id: "hr-payroll-007-2b2",
+            optionKey: "delete-and-hide",
+            optionText: "Delete the sent message and spreadsheet from your device and keep quiet to avoid getting into trouble.",
+            feedback: "Deleting local copies does not recall an email or remove the recipient's copy. Hiding the incident delays containment and investigation.",
+            consequence: "Sensitive staff information may remain exposed while the organisation is unaware of the incident.",
+            nextStageId: "hr-payroll-007-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "hr-payroll-007-3a",
+        stageKey: "protect-workplace",
+        type: "decision",
+        title: "You help prevent further targeting",
+        prompt: "Your supervisor asks how to reduce the chance that another staff member will fall for the same request. What should you recommend?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "hr-payroll-007-3a1",
+            optionKey: "reinforce-secure-process",
+            optionText: "Remind staff to verify sensitive requests out of band, use approved file-sharing systems, follow role-based access and report pressure to bypass controls.",
+            feedback: "Correct. Clear approval and secure-sharing procedures reduce the opportunity for impersonation and insider manipulation.",
+            consequence: "Staff have a consistent process for checking sensitive-data requests.",
+            nextStageId: "hr-payroll-007-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "hr-payroll-007-3a2",
+            optionKey: "share-file-with-team",
+            optionText: "Send the payroll spreadsheet to the whole accounts team so everyone can confirm whether it is genuine.",
+            feedback: "Do not widen access to confidential payroll data as a way to verify a request. Share only with authorised people who need it.",
+            consequence: "More staff may receive personal and financial information without a legitimate need.",
+            nextStageId: "hr-payroll-007-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "hr-payroll-007-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 10,
+        title: "You protected confidential staff information",
+        prompt: "You verified the request through a trusted internal channel, refused the unauthorised transfer, preserved the evidence and reported the attempt. Sensitive payroll data should only be shared with authorised recipients through approved systems and documented procedures.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "hr-payroll-007-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 52,
+        title: "You avoided the immediate disclosure but left gaps",
+        prompt: "You did not complete a safe verification and reporting process. Stop any further sharing, contact your supervisor through a known channel, preserve the original messages and follow the organisation's incident-reporting procedure.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "hr-payroll-007-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 94,
+        title: "Confidential payroll information may be exposed",
+        prompt: "Treat the disclosure as a potential data incident. Notify the designated security or privacy contact and management immediately. Preserve the original request, email headers or message details, recipient address, timestamps and file information. Follow the organisation's containment instructions and do not attempt to conceal or independently investigate the incident by contacting an unverified recipient.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
