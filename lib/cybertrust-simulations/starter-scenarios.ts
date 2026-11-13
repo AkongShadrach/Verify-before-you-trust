@@ -19726,5 +19726,250 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-screenshot-013",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-screenshot-that-exposes-a-private-conversation",
+    "title": "The Screenshot That Exposes a Private Conversation",
+    "summary": "A screenshot from a private community chat is about to be posted publicly, but it contains names, phone numbers and details people never agreed to share.",
+    "scenarioBrief": "You help manage a youth community's social media page. A volunteer sends you a screenshot from a private planning group and suggests posting it publicly to prove that an event was organised properly. The screenshot includes participants' names, visible phone numbers, private comments and a message showing where one volunteer will be later that evening. The volunteer says the group is trusted and that the post will only be online briefly. You must decide what can be shared, whose permission is needed and how to respond if the screenshot has already been published.",
+    "learnerContext": "You can edit posts on the community page and contact the people shown through the private group. You do not have permission to publish private conversations simply because you are a group member or administrator. Use the minimum information necessary and protect people's contact details and real-time whereabouts.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Recognise that private group content can still expose personal information when screenshotted and reposted.",
+      "Obtain informed permission before sharing identifiable conversations or images.",
+      "Remove or redact personal details and real-time location information before publication.",
+      "Respond promptly and respectfully when private content is shared without consent."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "screenshot-privacy-evidence",
+        "promptTitle": "Review the proposed public screenshot",
+        "instructions": "Inspect the fictional screenshot description. Identify the personal information and decide what must happen before any public post is considered.",
+        "simulatedEvidence": [
+          {
+            "label": "Private group screenshot",
+            "simulated": true,
+            "filename": "community-planning-chat.txt",
+            "content": "[SIMULATED SCREENSHOT] The image shows participants' full names, two visible phone numbers, private comments about event planning and a message stating that one volunteer will be at a named location at 7:00 p.m."
+          },
+          {
+            "label": "Volunteer proposal",
+            "simulated": true,
+            "filename": "public-post-proposal.txt",
+            "content": "A volunteer writes: 'Let's post this now to show everyone the work behind the event. It is only a screenshot from our own group, and we can delete it later.'"
+          },
+          {
+            "label": "Participant preference",
+            "simulated": true,
+            "filename": "participant-message.txt",
+            "content": "One participant messages the admin privately: 'Please don't publish my number or the messages I wrote in that group. I did not agree to have the conversation shared outside the group.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "screenshot-privacy-q1",
+            "question": "What is the main privacy risk in the proposed screenshot?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It exposes identifiable information, private conversation content and a person's real-time whereabouts."
+              },
+              {
+                "id": "b",
+                "text": "It is safe because the screenshot came from a group whose members know one another."
+              },
+              {
+                "id": "c",
+                "text": "The only risk is that the screenshot may reduce the quality of the public page."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Private-group membership does not grant permission to publish everyone's personal information or messages. Contact details and real-time location can create additional safety risks."
+          },
+          {
+            "id": "screenshot-privacy-q2",
+            "question": "What should the admin do before sharing any part of the conversation?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Obtain permission from the people whose identifiable content will be shared and remove unnecessary personal details."
+              },
+              {
+                "id": "b",
+                "text": "Post it quickly and delete it if anyone complains."
+              },
+              {
+                "id": "c",
+                "text": "Ask only the volunteer who supplied the screenshot."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "People should understand and agree to the intended public use of their identifiable content. Data minimisation and redaction reduce unnecessary exposure."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "screenshot-privacy-1",
+        "stageKey": "pause-public-screenshot",
+        "type": "decision",
+        "title": "A volunteer wants to publish the screenshot",
+        "prompt": "The screenshot contains names, phone numbers and private messages. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "screenshot-privacy-1a",
+            "optionKey": "pause-and-review-content",
+            "optionText": "Pause publication and review the screenshot for personal information, private messages and location details.",
+            "feedback": "Correct. Review the content before sharing. Information visible in a private group can become a much wider exposure when reposted publicly.",
+            "consequence": "The screenshot is held back while you assess what information it reveals.",
+            "nextStageId": "screenshot-privacy-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "screenshot-privacy-1b",
+            "optionKey": "publish-because-group-is-trusted",
+            "optionText": "Publish it because the screenshot came from a trusted private group.",
+            "feedback": "Being a group member does not mean you have permission to publish other people's messages or personal details.",
+            "consequence": "Private information is exposed to a public audience without review or consent.",
+            "nextStageId": "screenshot-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "screenshot-privacy-2",
+        "stageKey": "obtain-informed-permission",
+        "type": "decision",
+        "title": "A participant objects to being included",
+        "prompt": "One participant explicitly says they do not want their number or messages shared. How should you respond?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "screenshot-privacy-2a",
+            "optionKey": "respect-objection-and-seek-consent",
+            "optionText": "Respect the objection. Do not publish that person's identifiable content, and obtain clear permission from anyone else whose content you intend to include.",
+            "feedback": "Correct. A participant's objection must be respected. Permission should come from the people affected, not only from the person who supplied the screenshot.",
+            "consequence": "The proposed post is redesigned around consent and privacy.",
+            "nextStageId": "screenshot-privacy-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "screenshot-privacy-2b",
+            "optionKey": "ignore-objection-because-post-is-temporary",
+            "optionText": "Ignore the objection because the post will only remain online for a short time.",
+            "feedback": "A short publication period does not prevent screenshots, copying or further distribution. The person's objection still matters.",
+            "consequence": "The participant's information may be copied or retained by others after the post is removed.",
+            "nextStageId": "screenshot-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "screenshot-privacy-3",
+        "stageKey": "minimise-and-redact-information",
+        "type": "decision",
+        "title": "You prepare a safer public update",
+        "prompt": "The community still wants to show that planning took place. What is the safest way to create the post?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "screenshot-privacy-3a",
+            "optionKey": "create-minimised-redacted-update",
+            "optionText": "Create a fresh summary or carefully redacted image, removing phone numbers, names that are not authorised for publication, private comments and real-time location details.",
+            "feedback": "Correct. A fresh summary is often safer than republishing a private conversation. Share only the information needed for the public purpose.",
+            "consequence": "The community can communicate its work without exposing unnecessary personal details.",
+            "nextStageId": "screenshot-privacy-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "screenshot-privacy-3b",
+            "optionKey": "blur-only-phone-numbers",
+            "optionText": "Blur the phone numbers but leave names, private comments and the volunteer's evening location visible.",
+            "feedback": "Redacting one field is not enough when other details still identify people or reveal private plans and whereabouts.",
+            "consequence": "The edited image continues to expose personal and potentially safety-sensitive information.",
+            "nextStageId": "screenshot-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "screenshot-privacy-4",
+        "stageKey": "respond-to-accidental-publication",
+        "type": "decision",
+        "title": "You discover the original screenshot was already posted",
+        "prompt": "Another admin has published the unredacted screenshot before your review. What should you do now?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "screenshot-privacy-4a",
+            "optionKey": "remove-preserve-minimal-record-and-notify",
+            "optionText": "Remove or restrict the post promptly, preserve a minimal incident record securely, inform the affected people through an appropriate private channel and review who had access to publish it.",
+            "feedback": "Correct. Prompt removal limits further exposure. Keep only the evidence needed to understand the incident, protect it and communicate with affected people respectfully.",
+            "consequence": "The community contains the exposure and can assess whether further protective steps are needed.",
+            "nextStageId": "screenshot-privacy-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "screenshot-privacy-4b",
+            "optionKey": "leave-post-up-and-argue-publicly",
+            "optionText": "Leave the screenshot online and publicly argue with anyone who complains.",
+            "feedback": "Leaving the information exposed increases the opportunity for copying and misuse. Public arguments may also draw more attention to the private content.",
+            "consequence": "The personal information remains accessible and the incident may be amplified.",
+            "nextStageId": "screenshot-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "screenshot-privacy-safe",
+        "stageKey": "privacy-protected-outcome",
+        "type": "outcome",
+        "title": "You protect the private conversation",
+        "riskOutcomeScore": 12,
+        "prompt": "You paused publication, respected the participant's objection, minimised the information shared and responded promptly when the unredacted post appeared. The community can still communicate its work through a consent-based summary that does not expose private messages, contact details or real-time whereabouts. Review posting permissions and remind admins that access to a private group is not permission to republish its contents.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "screenshot-privacy-risk",
+        "stageKey": "privacy-exposure-outcome",
+        "type": "outcome",
+        "title": "The private conversation is exposed",
+        "riskOutcomeScore": 91,
+        "prompt": "The screenshot was published or left accessible without adequate consent and privacy review. Restrict or remove it immediately, assess what information was exposed and who may have accessed it, preserve necessary evidence securely and contact affected people through an appropriate private channel. Review admin permissions and establish a consent and redaction check before future posts. Do not repost the screenshot while explaining the incident.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
   }
 ];
