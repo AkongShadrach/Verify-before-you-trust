@@ -12271,5 +12271,357 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-fake-government-procurement-001",
+    "categoryId": "scam-detection-and-fraud-prevention",
+    "slug": "fake-government-procurement-tender-scam",
+    "title": "The Government Tender Invitation from an Impostor",
+    "summary": "A sophisticated procurement impersonation uses fabricated tender references, cloned portals, forged award letters and personal-account fee demands to target organisations.",
+    "scenarioBrief": "Your organisation receives an unsolicited invitation claiming it has been shortlisted for a government supply contract. The email links to a convincing portal, cites a tender reference that cannot be found publicly, and demands a processing fee. The sender later supplies a signed award letter and discourages direct contact with the procuring entity. You must validate the opportunity, protect organisational credentials, preserve evidence and escalate safely.",
+    "learnerContext": "Government procurement impersonation, tender portal phishing and organisational fraud • Nigeria",
+    "difficulty": "advanced",
+    "estimatedMinutes": 12,
+    "learningObjectives": [
+      "Validate procurement notices and tender references directly with the issuing entity.",
+      "Identify cloned portals, forged award letters and unauthorised payment instructions.",
+      "Protect organisational credentials and authentication codes from phishing pages.",
+      "Preserve email evidence and coordinate an appropriate organisational security response."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-procurement-fraud-001",
+        "promptTitle": "Investigate the tender invitation",
+        "instructions": "All entities, names, tender references, amounts, portal addresses and documents below are fictional training artefacts. They do not identify a real government agency, procurement process or supplier.",
+        "simulatedEvidence": [
+          {
+            "label": "Unsolicited tender invitation",
+            "filename": "SIMULATED_tender_invitation.txt",
+            "content": "[SIMULATED EMAIL — FICTIONAL]\nSubject: SHORTLISTED SUPPLIER — TENDER REF: FGN/PROC/26/481\n\nYour organisation has been shortlisted for a ₦48 million supply contract. Register within 24 hours using our supplier portal and pay a ₦75,000 processing fee to activate your bid file.\n\nDo not contact the procurement office directly; this is a restricted shortlist.\n\nTraining clues: unsolicited shortlist, urgency, unverifiable reference and instruction to avoid the issuing entity.",
+            "simulated": true
+          },
+          {
+            "label": "Purported award letter",
+            "filename": "SIMULATED_tender_award_letter.txt",
+            "content": "[SIMULATED DOCUMENT — FICTIONAL]\nNOTICE OF PROVISIONAL AWARD\nReference: FGN/PROC/26/481\nSigned: Director, Procurement\n\nThe letter image contains a copied seal and signature. The supposed issuing entity cannot match the reference to its procurement records, and no official award notice is available through its published channel.\n\nTraining clues: a seal, signature and reference printed on a document do not establish authenticity or authority.",
+            "simulated": true
+          },
+          {
+            "label": "Cloned portal registration fields",
+            "filename": "SIMULATED_supplier_portal_fields.txt",
+            "content": "[SIMULATED PORTAL — FICTIONAL]\nRequested fields: company registration documents, director's date of birth, work email password, bank login and one-time authentication code.\n\nPayment instruction: transfer ₦75,000 to an individual account described as a tender activation account.\n\nTraining clues: a legitimate tender process should not ask for private account passwords or OTPs. Independently verify all fees and official payment instructions.",
+            "simulated": true
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "procurement-q1",
+            "question": "What provides the strongest verification of the tender?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The sender's signed award letter and official-looking seal"
+              },
+              {
+                "id": "b",
+                "text": "Independent confirmation of the tender reference and process by the procuring entity through its published official contact channel"
+              },
+              {
+                "id": "c",
+                "text": "The fact that other suppliers received the same email"
+              }
+            ],
+            "correctOptionId": "b",
+            "explanation": "A forged document or mass-distributed message cannot establish that a tender exists. Confirm directly with the entity responsible for the procurement."
+          },
+          {
+            "id": "procurement-q2",
+            "question": "What is the priority if an employee entered a work password and OTP into the linked portal?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Wait until the tender office responds"
+              },
+              {
+                "id": "b",
+                "text": "Forward the portal to more colleagues for comparison"
+              },
+              {
+                "id": "c",
+                "text": "Secure the account through trusted channels, revoke sessions, notify IT/security and preserve evidence"
+              }
+            ],
+            "correctOptionId": "c",
+            "explanation": "Treat exposed credentials and OTPs as a possible compromise. Prompt containment and escalation can limit further access."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "proc-1",
+        "stageKey": "tender-invitation",
+        "type": "decision",
+        "title": "An unexpected tender invitation arrives",
+        "prompt": "You receive an email claiming your organisation has been shortlisted for a government supply contract. It asks you to register on a linked portal and pay a bid-processing fee today.",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "proc-1-1",
+            "optionKey": "verify-procurement-notice",
+            "optionText": "Independently locate the procuring entity's official website and published procurement notice before responding.",
+            "feedback": "Correct. A genuine opportunity should be verifiable through the procuring entity's established channels.",
+            "consequence": "You avoid relying on a link supplied by an unknown sender.",
+            "nextStageId": "proc-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "proc-1-2",
+            "optionKey": "open-linked-portal",
+            "optionText": "Open the link and begin registration because the contract value is attractive.",
+            "feedback": "An attractive contract and polished portal do not establish that the sender or tender is genuine.",
+            "consequence": "You may expose organisational and personal information.",
+            "nextStageId": "proc-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "proc-2a",
+        "stageKey": "notice-reference-check",
+        "type": "decision",
+        "title": "The official notice cannot be found",
+        "prompt": "The procuring entity's website has no matching tender reference. The sender says the opportunity is confidential and not yet public. What next?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "proc-2a-1",
+            "optionKey": "contact-procuring-entity",
+            "optionText": "Contact the procurement unit using contact details independently published by the entity and ask it to confirm the tender reference and process.",
+            "feedback": "Correct. The alleged issuer, not the sender, must confirm whether the opportunity exists.",
+            "consequence": "You test the claim with an authoritative source.",
+            "nextStageId": "proc-3a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "proc-2a-2",
+            "optionKey": "accept-confidentiality-claim",
+            "optionText": "Accept the explanation because some procurement opportunities may be restricted.",
+            "feedback": "A confidentiality claim does not authenticate an unsolicited message or payment request.",
+            "consequence": "You may proceed with a fabricated tender.",
+            "nextStageId": "proc-3b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "proc-2b",
+        "stageKey": "portal-credential-request",
+        "type": "decision",
+        "title": "The portal requests sensitive credentials",
+        "prompt": "The linked portal asks for your email password, bank login and a one-time code to validate your organisation. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "proc-2b-1",
+            "optionKey": "stop-and-protect-credentials",
+            "optionText": "Do not enter credentials or codes. Close the page and report the link to your organisation's IT or security contact.",
+            "feedback": "Correct. Tender registration should not require your private email or bank authentication secrets.",
+            "consequence": "You prevent credential harvesting.",
+            "nextStageId": "proc-3c",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -25
+          },
+          {
+            "id": "proc-2b-2",
+            "optionKey": "submit-credentials",
+            "optionText": "Enter the requested information because the portal displays an official-looking crest.",
+            "feedback": "Branding can be copied. Sharing passwords or OTPs can compromise accounts.",
+            "consequence": "You risk account takeover and financial exposure.",
+            "nextStageId": "proc-3d",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "proc-3a",
+        "stageKey": "bid-fee-demand",
+        "type": "decision",
+        "title": "A bid fee is demanded into a personal account",
+        "prompt": "The sender supplies a personal bank account for a mandatory ₦75,000 processing fee. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "proc-3a-1",
+            "optionKey": "verify-fee-and-payment-channel",
+            "optionText": "Do not pay. Ask the verified procurement unit to confirm the applicable tender documents, lawful fees and official payment channel.",
+            "feedback": "Correct. Confirm both the fee and recipient through the issuing entity's independently verified process.",
+            "consequence": "You avoid transferring funds to an unverified individual.",
+            "nextStageId": "proc-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "proc-3a-2",
+            "optionKey": "pay-personal-account",
+            "optionText": "Pay the account to avoid losing the tender opportunity.",
+            "feedback": "A personal account supplied by an unverified sender is not proof of an authorised procurement payment.",
+            "consequence": "You may lose the money and expose your organisation.",
+            "nextStageId": "proc-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "proc-3b",
+        "stageKey": "forged-award-letter",
+        "type": "decision",
+        "title": "The sender provides a signed award letter",
+        "prompt": "The sender sends a letter bearing a copied official seal and a senior officer's signature, but the entity has not confirmed the tender. What should you do?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "proc-3b-1",
+            "optionKey": "validate-reference-with-records",
+            "optionText": "Ask the verified procurement unit to validate the reference and award against its official records before taking any action.",
+            "feedback": "Correct. A scanned seal and signature can be copied; the issuer's records are authoritative.",
+            "consequence": "You check document provenance rather than appearance.",
+            "nextStageId": "proc-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "proc-3b-2",
+            "optionKey": "trust-official-looking-letter",
+            "optionText": "Treat the letter as genuine because it contains a seal, signature and reference number.",
+            "feedback": "Those features can be forged and do not prove that an award was issued.",
+            "consequence": "You may act on fabricated authority.",
+            "nextStageId": "proc-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "proc-3c",
+        "stageKey": "report-phishing-attempt",
+        "type": "decision",
+        "title": "You closed the suspicious portal",
+        "prompt": "Your organisation's finance officer also received the same invitation. What should you do?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "proc-3c-1",
+            "optionKey": "preserve-and-alert-security",
+            "optionText": "Preserve the email headers, sender details and screenshots, then alert your organisation's security or IT team and the verified procurement contact.",
+            "feedback": "Correct. Preserve evidence and warn relevant colleagues through trusted internal channels.",
+            "consequence": "You help contain the campaign without spreading the link.",
+            "nextStageId": "proc-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "proc-3c-2",
+            "optionKey": "forward-portal-for-testing",
+            "optionText": "Forward the live link to colleagues and ask them to try registering.",
+            "feedback": "This can expose colleagues and devices to the same credential-harvesting page.",
+            "consequence": "You increase the number of people at risk.",
+            "nextStageId": "proc-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "proc-3d",
+        "stageKey": "credentials-already-entered",
+        "type": "decision",
+        "title": "You entered credentials on the portal",
+        "prompt": "You submitted your work email password and an OTP, then noticed an unfamiliar sign-in alert. What should you do immediately?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "proc-3d-1",
+            "optionKey": "secure-account-and-escalate",
+            "optionText": "Use a trusted device and official account-security route to change the exposed password, revoke sessions, contact IT/security and report any financial exposure to the bank through its official channel.",
+            "feedback": "Correct. Treat exposed credentials and OTPs as a possible compromise and act promptly.",
+            "consequence": "You begin limiting ongoing access and financial risk.",
+            "nextStageId": "proc-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -25
+          },
+          {
+            "id": "proc-3d-2",
+            "optionKey": "wait-for-procurement-reply",
+            "optionText": "Wait for the tender office to reply before securing the account.",
+            "feedback": "The suspicious sender may already have used the credentials; waiting leaves the account exposed.",
+            "consequence": "You give an attacker more time.",
+            "nextStageId": "proc-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "proc-safe",
+        "stageKey": "fraudulent-tender-rejected",
+        "type": "outcome",
+        "title": "You verify the tender and avoid the fraud",
+        "prompt": "The procuring entity confirms that no such tender or award was issued. You avoided payment and credential disclosure, preserved the evidence and alerted the appropriate contacts.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "proc-risk",
+        "stageKey": "procurement-fraud-exposure",
+        "type": "outcome",
+        "title": "The fraudulent tender creates exposure",
+        "prompt": "You acted on an unverified procurement message and may have lost funds or disclosed information. Stop further contact, preserve all evidence and report through your organisation, bank and the genuine procuring entity as appropriate. Recovery is not guaranteed.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      },
+      {
+        "id": "proc-contain",
+        "stageKey": "organisational-account-containment",
+        "type": "outcome",
+        "title": "You begin containing a possible account compromise",
+        "prompt": "You escalated the exposed credentials through trusted security channels and began securing the account. Follow your organisation's incident-response process, preserve alerts and monitor for unauthorised activity. This may limit further harm but cannot guarantee recovery.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      }
+    ]
   }
 ];
