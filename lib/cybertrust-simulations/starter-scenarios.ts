@@ -7088,5 +7088,328 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
-
+,
+  {
+    id: "ct-fake-loan-activation-fee-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-loan-app-upfront-activation-fee",
+    title: "The Loan App That Demands an Upfront Activation Fee",
+    summary: "An instant-loan application promises quick disbursement but demands an upfront fee and excessive access to personal information.",
+    scenarioBrief: "You are a young Nigerian entrepreneur who needs ₦80,000 to restock a small provisions business. You see a social media advert for an instant loan with approval in ten minutes and no collateral. After entering basic details, the application displays an approval notice but demands a ₦4,500 activation fee paid to a personal bank account. An agent contacts you on WhatsApp, pressures you to pay immediately and asks for access to your contacts. You are unsure whether the offer is genuine.",
+    learnerContext: "Digital lending and advance-fee fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise warning signs of advance-fee loan fraud and verify a lender independently.",
+      "Assess app permissions and avoid exposing contacts, messages or financial information unnecessarily.",
+      "Respond safely to upfront payment demands, repeated fees and intimidation.",
+      "Take practical steps if money or personal information has already been disclosed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-loan-001",
+        promptTitle: "Inspect the fictional loan offer",
+        instructions: "Review the simulated loan notice, payment instruction and agent conversation. These are fictional training materials, not a real lender or payment request.",
+        simulatedEvidence: [
+          {
+            label: "Fictional loan approval notice",
+            filename: "SIMULATED_loan_approval_notice.txt",
+            content: "[SIMULATED LOAN NOTICE — FICTIONAL]\nLOAN APPROVAL: ₦80,000\nDisbursement: Within 10 minutes\nRequired action: Pay ₦4,500 activation fee before funds can be released.\nDeadline: 10 minutes.\n\nTraining clues: the notice claims guaranteed approval, creates urgency and demands an upfront payment.",
+            simulated: true
+          },
+          {
+            label: "Fictional payment instruction",
+            filename: "SIMULATED_loan_payment_instruction.txt",
+            content: "[SIMULATED PAYMENT DETAILS — FICTIONAL]\nPayment description: Loan activation fee\nAmount: ₦4,500\nBeneficiary: Individual personal bank account supplied by an agent\nNo clearly identified lending company or independently verifiable fee schedule is shown.\n\nTraining clue: independently establish who operates the service and whether the fee and payment route are legitimate before paying.",
+            simulated: true
+          },
+          {
+            label: "Fictional agent conversation",
+            filename: "SIMULATED_loan_agent_chat.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nAgent: Your ₦80,000 loan is approved. Pay ₦4,500 now so we can release it.\nAgent: Give the app access to your contacts so we can complete verification.\nAgent: If you delay, your application will be cancelled.\n\nTraining clue: urgency, an unexplained upfront fee, a personal-account payment request and excessive data access require independent scrutiny.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-loan-q1",
+            question: "Which combination is the strongest warning sign in this offer?",
+            options: [
+              { id: "a", text: "The borrower needs money for a small business" },
+              { id: "b", text: "An unexplained upfront fee to a personal account, urgent pressure and a request for excessive app permissions" },
+              { id: "c", text: "The application displays a loan amount" }
+            ],
+            correctOptionId: "b",
+            explanation: "No single detail proves fraud in every case, but the combination of an unclear lender identity, an urgent upfront payment to an individual and excessive data access is a serious warning. Verify the lender, terms and payment process independently before proceeding."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "loan-1",
+        stageKey: "instant-loan-advert",
+        type: "decision",
+        title: "An instant loan advert catches your attention",
+        prompt: "The advert promises ₦80,000 within ten minutes. What should you do before applying?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "loan-1a",
+            optionKey: "verify-lender-first",
+            optionText: "Independently identify the company operating the service and verify its regulatory status, contact details and loan terms before submitting information.",
+            feedback: "Correct. Verify who is offering the loan through independently located reliable sources. An advert, logo or app-store listing alone is not proof that a lender or offer is legitimate.",
+            consequence: "You avoid committing personal information before establishing who is behind the offer.",
+            nextStageId: "loan-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "loan-1b",
+            optionKey: "download-without-checking",
+            optionText: "Download the application immediately because the advert promises fast approval and no collateral.",
+            feedback: "A quick-approval advert does not establish that the lender is genuine or that its terms are safe.",
+            consequence: "You may expose personal information to an unverified service.",
+            nextStageId: "loan-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "loan-2a",
+        stageKey: "lender-identity-unclear",
+        type: "decision",
+        title: "You cannot verify who operates the service",
+        prompt: "The advert does not clearly identify the lending company, and the agent says registration details are unnecessary. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "loan-2a1",
+            optionKey: "stop-unverified-application",
+            optionText: "Stop the application until you can independently verify the lender, its terms and its authorised payment process.",
+            feedback: "Correct. Do not proceed when you cannot establish who is offering the loan. A genuine lender should be identifiable and its terms should be clear.",
+            consequence: "You avoid sending money or sensitive information to an unverified provider.",
+            nextStageId: "loan-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "loan-2a2",
+            optionKey: "trust-agent-assurance",
+            optionText: "Trust the agent's assurance and continue because the loan amount would help your business.",
+            feedback: "An agent's assurance does not verify the company or protect your information.",
+            consequence: "You continue dealing with a service whose identity and terms remain unclear.",
+            nextStageId: "loan-3a",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "loan-2b",
+        stageKey: "app-requests-permissions",
+        type: "decision",
+        title: "The application requests access to your phone",
+        prompt: "The app requests access to your contacts, SMS and call logs. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "loan-2b1",
+            optionKey: "review-and-refuse-excessive-access",
+            optionText: "Review the permissions, refuse access that is not necessary and do not continue if the app makes excessive access a condition of applying.",
+            feedback: "Correct. Consider whether each permission is necessary for the service. Do not grant broad access simply because an app demands it.",
+            consequence: "You limit the personal and third-party information the application can collect.",
+            nextStageId: "loan-3b",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "loan-2b2",
+            optionKey: "grant-all-permissions",
+            optionText: "Grant every permission because the application says it is compulsory for loan approval.",
+            feedback: "An app's demand does not make broad access appropriate. Contacts and message data can expose other people as well as you.",
+            consequence: "The app may collect sensitive information unrelated to a legitimate lending need.",
+            nextStageId: "loan-3c",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "loan-3a",
+        stageKey: "activation-fee-demanded",
+        type: "decision",
+        title: "The agent demands an activation fee",
+        prompt: "The agent says your ₦80,000 loan is approved but requires ₦4,500 sent to a personal bank account before disbursement. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "loan-3a1",
+            optionKey: "refuse-unverified-fee",
+            optionText: "Do not pay. Independently verify the lender, the written fee schedule and the authorised payment channel before taking any further step.",
+            feedback: "Correct. An upfront fee paid to an individual under time pressure is a serious warning. Verify the complete arrangement independently.",
+            consequence: "You avoid sending money while the lender and payment demand remain unverified.",
+            nextStageId: "loan-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "loan-3a2",
+            optionKey: "pay-personal-account",
+            optionText: "Transfer ₦4,500 to the personal bank account because the agent says the loan is already approved.",
+            feedback: "A displayed approval notice does not guarantee disbursement. The agent may keep inventing fees after receiving your money.",
+            consequence: "You risk losing the activation fee and being targeted for further payments.",
+            nextStageId: "loan-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "loan-3b",
+        stageKey: "permissions-reviewed",
+        type: "decision",
+        title: "You have refused unnecessary permissions",
+        prompt: "The app will not continue unless it can access your contacts and messages. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "loan-3b1",
+            optionKey: "leave-excessive-permission-app",
+            optionText: "Stop using the app, uninstall it if you cannot verify the provider and review any permissions or information already granted.",
+            feedback: "Correct. You do not have to accept intrusive permissions to pursue an unverified loan. Check your device settings for any access already allowed.",
+            consequence: "You limit further collection and can review whether the app retained access to your information.",
+            nextStageId: "loan-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "loan-3b2",
+            optionKey: "accept-permissions-to-proceed",
+            optionText: "Allow the permissions just this once so the loan can be processed.",
+            feedback: "Granting access may expose your contacts and messages, and you still have not established that the lender is trustworthy.",
+            consequence: "More personal and third-party information may be collected.",
+            nextStageId: "loan-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "loan-3c",
+        stageKey: "permissions-granted",
+        type: "decision",
+        title: "You have already granted access",
+        prompt: "You realise the application may be suspicious and has accessed your contacts. What should you do now?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "loan-3c1",
+            optionKey: "revoke-access-and-uninstall",
+            optionText: "Revoke unnecessary permissions in your phone settings, stop using the app, uninstall it if untrusted and review device and account security.",
+            feedback: "Correct. Remove permissions and the app's access where possible. If you entered passwords or financial details, secure the affected accounts through their genuine services.",
+            consequence: "You limit further access, although information already collected may not be recoverable.",
+            nextStageId: "loan-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "loan-3c2",
+            optionKey: "leave-app-installed",
+            optionText: "Leave the application installed and keep its permissions because you have not received the loan yet.",
+            feedback: "The app may continue accessing information even when no loan is disbursed. Review and remove unnecessary access.",
+            consequence: "Your contacts and other personal information may remain exposed.",
+            nextStageId: "loan-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "loan-3d",
+        stageKey: "repeated-fee-and-intimidation",
+        type: "decision",
+        title: "The agent demands another payment",
+        prompt: "After receiving ₦4,500, the agent demands another ₦7,000 for insurance and threatens to contact your relatives if you refuse. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "loan-3d1",
+            optionKey: "stop-payments-preserve-and-report",
+            optionText: "Stop all further payments, preserve the messages and transaction receipt, contact your bank through an official channel and report the threats.",
+            feedback: "Correct. Do not pay to stop intimidation. Act promptly, preserve evidence and ask your bank what steps may be available for the transfer.",
+            consequence: "You limit additional financial loss and preserve evidence, although the first payment may not be recoverable.",
+            nextStageId: "loan-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "loan-3d2",
+            optionKey: "pay-another-fee",
+            optionText: "Borrow money and pay the additional ₦7,000 to avoid embarrassment and secure the promised loan.",
+            feedback: "Further payment may lead to another demand. Threats and urgency are not reasons to send more money.",
+            consequence: "You risk a larger financial loss and continued harassment.",
+            nextStageId: "loan-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 40
+          }
+        ]
+      },
+      {
+        id: "loan-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You avoid the suspicious loan offer",
+        prompt: "You stopped before paying or exposing unnecessary information. You checked the lender independently, refused unexplained fees and protected your personal details. Remember that not every digital loan is fraudulent: verify the provider, written terms and authorised payment process before proceeding with any loan.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "loan-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have limited further information exposure",
+        prompt: "You stopped using the unverified app and reviewed its permissions. Revoke any unnecessary access, uninstall it if appropriate, monitor your accounts and watch for suspicious messages or contact from the agent. If you submitted passwords or financial details, secure the affected accounts through their genuine providers. Information already collected may still be exposed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "loan-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your money or personal information may be exposed",
+        prompt: "Stop further payments and do not share more information. Preserve the application name, agent profile, messages, payment details and receipts. If money was sent, contact your bank or payment provider promptly through an official channel and report the suspected fraud. Revoke unnecessary app permissions, uninstall the app if untrusted, secure any exposed accounts and seek help through appropriate official reporting channels. Recovery of money already sent is not guaranteed.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
+  }
 ];
