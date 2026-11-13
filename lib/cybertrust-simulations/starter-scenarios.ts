@@ -9766,6 +9766,209 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-remote-access-video-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-video-app-that-wants-remote-access-to-your-phone",
+    title: "The Video App Wants Remote Access to Your Phone",
+    summary: "A video-streaming app requests VPN, location, Accessibility and screen-sharing permissions that could expose activity and allow powerful interaction with the device. The learner must identify the combined risk and contain access safely.",
+    scenarioBrief: "You find a video app called StreamMax Ultra through a link shared in a social media group. It promises free access to premium films. After installation, it asks you to enable an Android VPN connection, grant continuous location access and turn on an Accessibility service described as 'Smart Viewing Assistant'. It then asks you to approve screen capture so its support team can optimise playback remotely. The app says all permissions are mandatory. You notice that the Accessibility service could read and interact with on-screen content, while the VPN and location requests appear unrelated to simply watching videos. Your phone contains banking apps, private messages and saved accounts. You need to determine what each permission could expose and prevent an untrusted app from controlling or monitoring your phone.",
+    learnerContext: "Advanced Android security • VPN profiles, location tracking, Accessibility abuse and remote screen access",
+    difficulty: "advanced",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Distinguish VPN and location permissions from Android capabilities that can expose or control the device interface.",
+      "Assess the combined risk of Accessibility services, screen capture and remote-support features requested by an untrusted app.",
+      "Revoke dangerous access, contain possible account exposure and remove suspicious software using trusted device settings."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-remote-access-001",
+        promptTitle: "Inspect the video's permission and service requests",
+        instructions: "Review the fictional permission summary. A VPN connection can route device traffic through a provider's server, but it does not by itself grant remote control of the screen. Location permission can reveal device location. Android Accessibility access and screen capture are separate, highly sensitive capabilities that can expose or interact with on-screen activity.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Android permission and service summary",
+            filename: "SIMULATED_streammax_permission_audit.txt",
+            content: "[SIMULATED APP AUDIT]\nApp: StreamMax Ultra (installed from a social media download link)\nDeclared purpose: Video streaming\nRequested VPN: Create a VPN connection and route device traffic through the app's service.\nLocation: Allow location access while using the app; app also requests background location.\nAccessibility service: 'Smart Viewing Assistant' requests permission to observe interface content and perform actions on the user's behalf.\nScreen capture: App asks the user to approve screen sharing for remote playback support.\nSupport message: 'All permissions are compulsory. Keep Accessibility enabled so our agents can fix playback problems.'\n\nAssessment: These permissions are disproportionate to ordinary video playback. VPN access may expose traffic metadata and, depending on configuration and encryption, traffic contents; location can reveal movements; Accessibility and screen capture can expose sensitive on-screen information and may enable interaction or remote assistance. Do not approve the requests merely to watch a video.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "remote-video-q1",
+            question: "Which combination of capabilities creates the clearest risk of remote observation or interaction with the phone?",
+            options: [
+              { id: "a", text: "The app's Accessibility service together with user-approved screen capture or remote-support functionality; the VPN and location permissions add separate privacy and monitoring risks" },
+              { id: "b", text: "The VPN permission alone, because every VPN automatically gives its operator full remote control of the phone" },
+              { id: "c", text: "The location permission alone, because location access automatically allows an app to read and tap every app on the screen" }
+            ],
+            correctOptionId: "a",
+            explanation: "VPN and location access are sensitive but do not automatically grant full device control. Accessibility can allow an enabled service to observe interface content and perform actions, while screen capture can expose what is displayed. Together with remote-support features, these create a serious risk."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "remotevideo-1",
+        stageKey: "excessive-permission-request",
+        type: "decision",
+        title: "A video app demands powerful permissions",
+        prompt: "StreamMax Ultra says you must enable its VPN, background location, Accessibility service and screen capture before watching a film. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "remotevideo-1a",
+            optionKey: "refuse-and-investigate-permissions",
+            optionText: "Do not grant the permissions. Close the app and verify its developer, source and privacy information independently; ordinary video playback should not require remote-control access to your phone.",
+            feedback: "Correct. The app's requests are disproportionate to its stated purpose. Do not enable powerful services simply because an app labels them mandatory.",
+            consequence: "You prevent an untrusted app from gaining access to network routing, location, screen content or device interaction.",
+            nextStageId: "remotevideo-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "remotevideo-1b",
+            optionKey: "grant-all-permissions",
+            optionText: "Approve every permission because the app promises free premium video and says the permissions are needed for smooth playback.",
+            feedback: "Incorrect. The combination of VPN, background location, Accessibility and screen capture gives the app far more access than a video player normally needs.",
+            consequence: "The app may route traffic, track location, observe sensitive screen content or interact with the device through its enabled services.",
+            nextStageId: "remotevideo-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 32
+          }
+        ]
+      },
+      {
+        id: "remotevideo-2a",
+        stageKey: "distinguish-permission-capabilities",
+        type: "decision",
+        title: "You inspect what the permissions actually do",
+        prompt: "A friend argues that the VPN permission alone means the app can remotely control every action on your phone. Which assessment is technically accurate?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "remotevideo-2a1",
+            optionKey: "separate-vpn-location-accessibility",
+            optionText: "Understand that VPN access can route device traffic and location access can reveal whereabouts, but Accessibility and screen capture are separate capabilities that can expose or interact with the screen.",
+            feedback: "Correct. Do not confuse these permissions. A VPN does not automatically provide remote control, but the app's combined requests—especially Accessibility and screen capture—are highly concerning.",
+            consequence: "You can assess the real capabilities instead of relying on misleading permission descriptions.",
+            nextStageId: "remotevideo-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "remotevideo-2a2",
+            optionKey: "assume-vpn-means-total-control",
+            optionText: "Assume the VPN permission itself gives full control, so there is no need to inspect the other permissions or services.",
+            feedback: "Incorrect. VPN access and remote interaction are different capabilities. You must inspect Accessibility, screen capture and any remote-support service separately.",
+            consequence: "You overlook the specific settings that could allow the app to observe or interact with the phone's interface.",
+            nextStageId: "remotevideo-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 14
+          }
+        ]
+      },
+      {
+        id: "remotevideo-2b",
+        stageKey: "permissions-already-granted",
+        type: "decision",
+        title: "You have already enabled the app's services",
+        prompt: "You approved the requests. The app now shows an active VPN key icon and its Accessibility service is enabled. What should you do first?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "remotevideo-2b1",
+            optionKey: "contain-active-access",
+            optionText: "Use Android Settings directly to turn off the app's Accessibility service, stop its screen sharing or casting session, disconnect its VPN profile, and revoke its location access. Do not follow instructions inside the app.",
+            feedback: "Correct. Remove the active capabilities through trusted system settings. The exact menu names vary by Android version and device manufacturer.",
+            consequence: "You interrupt the app's ability to use the enabled services while preparing to remove the untrusted app.",
+            nextStageId: "remotevideo-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -22
+          },
+          {
+            id: "remotevideo-2b2",
+            optionKey: "ask-app-agent-to-disable-access",
+            optionText: "Keep the services enabled and let the app's remote support agent connect to your phone to remove them for you.",
+            feedback: "Incorrect. Giving the same untrusted app or its agent continued remote access does not safely resolve the problem. Revoke access yourself through Android Settings.",
+            consequence: "The app or its operator may continue observing or interacting with the device.",
+            nextStageId: "remotevideo-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 26
+          }
+        ]
+      },
+      {
+        id: "remotevideo-3a",
+        stageKey: "remove-app-and-secure-accounts",
+        type: "decision",
+        title: "The app's special access has been revoked",
+        prompt: "You have disabled its Accessibility service and screen sharing, disconnected the VPN and removed location access. What is the best next step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "remotevideo-3a1",
+            optionKey: "uninstall-and-review-account-security",
+            optionText: "Uninstall the untrusted app, check for other unfamiliar apps or special access it may have enabled, run the device's built-in security scan, and review important account sessions from a trusted device. Change credentials if you suspect they were exposed.",
+            feedback: "Correct. Removing the app and checking for persistence or other access helps complete containment. Review sensitive accounts because screen content may have been exposed while the services were active.",
+            consequence: "You remove the suspicious app, check for remaining access and reduce the risk of continued account compromise.",
+            nextStageId: "remotevideo-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "remotevideo-3a2",
+            optionKey: "keep-app-for-video",
+            optionText: "Leave the app installed because disabling one or two permissions should make it safe to use for streaming.",
+            feedback: "Incorrect. The app came from an unverified source and requested disproportionate privileges. Do not keep using it simply because some permissions have been revoked.",
+            consequence: "The app may request access again or retain other permissions and components you have not identified.",
+            nextStageId: "remotevideo-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "remotevideo-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 10,
+        title: "You have stopped the app's access to your phone",
+        prompt: "You refused excessive permissions or revoked them through Android Settings, removed the untrusted app and reviewed account security. Remember: a video player does not need remote-control access to your phone. Treat requests for Accessibility, screen capture, background location or a VPN profile as high-risk unless the app has a clear, independently verified reason for each one.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "remotevideo-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 96,
+        title: "Your phone activity may have been exposed",
+        prompt: "The untrusted app may have routed network traffic, collected location information, observed screen content or interacted with the device through Accessibility and remote-support features. From Android Settings, disable its Accessibility service, stop screen sharing, disconnect its VPN profile and revoke location access. Uninstall the app, check for unfamiliar apps and special access, and run the device's built-in security checks. From a separate trusted device, review important account sessions and change credentials if they may have been exposed. Seek trusted technical assistance if the app cannot be removed or access keeps returning.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
