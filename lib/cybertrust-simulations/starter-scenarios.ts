@@ -25096,4 +25096,217 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-ussd-reversal-019",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-ussd-code-that-promises-to-reverse-a-pos-debit",
+  "title": "The USSD Code That Promises to Reverse a POS Debit",
+  "summary": "After a POS debit, a caller claims a special USSD code will reverse the transaction. The learner must recognise that entering an unknown code can authorise banking actions rather than reverse a payment.",
+  "scenarioBrief": "You pay ₦27,000 at a POS terminal in a pharmacy in Enugu. The terminal prints a failed-transaction slip, but your bank sends a debit alert. A few minutes later, someone calls claiming to be from the bank's transaction resolution unit. The caller knows the amount and approximate time of the transaction and says the debit is stuck. They instruct you to dial a special USSD sequence and press the confirmation option to reverse it. They warn that waiting or reporting through the normal channel could take days. You have not independently verified the caller, and the transaction is still visible in your account. You must decide how to respond without accidentally authorising another banking action.",
+  "learnerContext": "USSD banking menus can initiate real account actions, including transfers and other services. A code or menu sequence supplied by an unsolicited caller is not proof of a reversal process. Do not dial unknown codes, enter your PIN or confirm prompts at another person's direction. End the call and contact your bank through its official app, card materials or independently verified support channel. Check your own transaction history, preserve the POS slip and debit alert, and obtain a complaint reference. Do not assume a failed POS display means a debit has automatically reversed.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Recognise that unsolicited USSD instructions may initiate unauthorised banking actions.",
+    "Avoid entering PINs or confirming USSD prompts at the direction of an unverified caller.",
+    "Verify POS debit disputes through independently authenticated bank channels.",
+    "Preserve transaction evidence and follow a formal complaint process."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pos-ussd-reversal-evidence",
+      "promptTitle": "Inspect the alleged reversal instructions",
+      "instructions": "Review the simulated POS slip, debit alert and caller's message. Decide whether the proposed USSD process is trustworthy and what evidence the bank needs.",
+      "simulatedEvidence": [
+        {
+          "label": "POS transaction slip",
+          "simulated": true,
+          "filename": "pos-failed-slip.txt",
+          "content": "[SIMULATED POS SLIP] Status: FAILED. Amount: ₦27,000.00. Merchant: GreenCare Pharmacy, Enugu. Terminal ID: EN-POS-0931. Date: 13 November 2026. Time: 3:08 PM. Retrieval reference: 741903821."
+        },
+        {
+          "label": "Bank debit alert",
+          "simulated": true,
+          "filename": "pos-debit-alert.txt",
+          "content": "[SIMULATED BANK ALERT] Debit: ₦27,000.00. Channel: POS. Date: 13 November 2026. Time: 3:08 PM. Transaction reference: BNK2711131508. Available balance reduced."
+        },
+        {
+          "label": "Caller message",
+          "simulated": true,
+          "filename": "ussd-reversal-instructions.txt",
+          "content": "[SIMULATED MESSAGE] 'Your ₦27,000 POS debit is stuck. Dial *XXX# and follow the menu. Enter your USSD PIN and confirm to reverse the money. Do not call the normal customer service line because it will delay the reversal.' The code is fictional and must not be dialled."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pos-ussd-q1",
+          "question": "Why is the caller's USSD instruction dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "USSD menus can authorise real banking actions, and the caller is not independently verified."
+            },
+            {
+              "id": "b",
+              "text": "Every USSD menu automatically reverses failed POS transactions."
+            },
+            {
+              "id": "c",
+              "text": "A POS slip always proves that no debit occurred."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "USSD is a banking interaction channel, not a special reversal guarantee. An unknown sequence could lead to a transfer or another account action."
+        },
+        {
+          "id": "pos-ussd-q2",
+          "question": "Which evidence should you preserve for the bank's investigation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the caller's verbal promise."
+            },
+            {
+              "id": "b",
+              "text": "The POS slip, debit alert, transaction references, date, time and terminal details."
+            },
+            {
+              "id": "c",
+              "text": "A screenshot of an unrelated USSD menu."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The POS slip and bank alert provide useful transaction identifiers and help the bank trace the disputed debit."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pos-ussd-1",
+      "stageKey": "reject-unsolicited-ussd-instructions",
+      "type": "decision",
+      "title": "The caller gives you a reversal code",
+      "prompt": "The caller asks you to dial an unfamiliar USSD sequence and follow the menu. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pos-ussd-1a",
+          "optionKey": "refuse-unknown-code",
+          "optionText": "Do not dial the code. End the call and avoid following banking instructions from an unsolicited caller.",
+          "feedback": "Correct. An unfamiliar USSD sequence can initiate account actions. A caller's knowledge of the transaction does not authenticate them.",
+          "consequence": "You avoid initiating a banking action under an unknown person's direction.",
+          "nextStageId": "pos-ussd-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-ussd-1b",
+          "optionKey": "dial-code-to-reverse",
+          "optionText": "Dial the code and follow the caller's instructions because they know the transaction amount.",
+          "feedback": "Transaction details can be obtained or guessed. Dialling a code and following prompts may authorise a transfer or other banking action.",
+          "consequence": "You may unintentionally authorise an unauthorised transaction.",
+          "nextStageId": "pos-ussd-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "pos-ussd-2",
+      "stageKey": "protect-ussd-pin",
+      "type": "decision",
+      "title": "The menu asks for your USSD PIN",
+      "prompt": "The caller says your USSD PIN is needed to complete the reversal. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pos-ussd-2a",
+          "optionKey": "never-share-or-enter-pin-for-caller",
+          "optionText": "Do not enter or disclose your PIN. Tell the caller you will contact the bank independently and end the conversation.",
+          "feedback": "Correct. Never reveal your banking PIN or enter it into a process controlled by an unverified caller. Use only a process you initiated through a trusted bank channel.",
+          "consequence": "Your banking authentication secret remains protected.",
+          "nextStageId": "pos-ussd-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-ussd-2b",
+          "optionKey": "enter-pin-as-requested",
+          "optionText": "Enter your USSD PIN because the caller says it is required to release the stuck debit.",
+          "feedback": "A PIN can authorise account activity. Entering it into an unfamiliar flow may allow funds to be moved or other services to be changed.",
+          "consequence": "Your account may be exposed to unauthorised activity.",
+          "nextStageId": "pos-ussd-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 34
+        }
+      ]
+    },
+    {
+      "id": "pos-ussd-3",
+      "stageKey": "report-pos-debit-officially",
+      "type": "decision",
+      "title": "You need to resolve the disputed debit",
+      "prompt": "You have ended the call. How should you proceed with the failed POS transaction and debit alert?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pos-ussd-3a",
+          "optionKey": "contact-bank-and-preserve-evidence",
+          "optionText": "Contact the bank through its official app or independently verified support channel. Provide the POS slip and debit reference, report that no cash or goods were received as applicable, and keep the complaint reference.",
+          "feedback": "Correct. An official complaint allows the bank to trace the transaction. Preserve the slip, alert and terminal details, and follow the bank's stated dispute process.",
+          "consequence": "The dispute is documented through an authenticated channel without exposing your PIN.",
+          "nextStageId": "pos-ussd-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pos-ussd-3b",
+          "optionKey": "continue-with-caller-on-messaging-app",
+          "optionText": "Continue chatting with the caller and send your debit alert and personal banking details so they can process the reversal.",
+          "feedback": "The caller has not been authenticated. Sharing private banking information or continuing through their chosen channel can expose you to further fraud.",
+          "consequence": "You may disclose information that helps an impersonator target your account.",
+          "nextStageId": "pos-ussd-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "pos-ussd-safe",
+      "stageKey": "ussd-scam-avoided-and-dispute-reported",
+      "type": "outcome",
+      "title": "You avoided the suspicious USSD process",
+      "riskOutcomeScore": 12,
+      "prompt": "You refused to dial the unfamiliar code or disclose your PIN, then reported the disputed POS debit through an official bank channel. Keep the POS slip, debit alert, transaction references and complaint number. Monitor your account and follow the bank's investigation process. Do not assume a reversal is complete until your own bank records confirm it.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pos-ussd-risk",
+      "stageKey": "ussd-instructions-created-account-risk",
+      "type": "outcome",
+      "title": "Your banking access or funds may be at risk",
+      "riskOutcomeScore": 92,
+      "prompt": "Following an unknown USSD sequence, entering a PIN or sharing banking details can expose your account to unauthorised actions. Stop interacting with the caller. Contact your bank immediately through an independently verified channel, report any PIN or details entered, ask the bank to secure the account and review recent transactions. Preserve the call details, messages, POS slip and transaction alert.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
