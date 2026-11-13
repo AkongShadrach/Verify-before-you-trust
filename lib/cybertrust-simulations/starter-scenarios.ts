@@ -35438,5 +35438,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "anti-narcotics-scam-019-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided immediate payment but need independent support", prompt: "You did not fully verify the caller or preserve all evidence. Do not resume contact through the caller's number. Locate official agency contact details independently, preserve remaining records and seek qualified legal advice if you remain concerned about the allegation.", isEntry: false, stageOrder: 6, options: [] },
       { id: "anti-narcotics-scam-019-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all payments and communication with the caller. Contact your bank immediately through its official channel if you paid or disclosed financial information. If you shared identity documents or personal details, seek advice from the relevant identity authority about protecting your records. Preserve call logs, messages, numbers, payment receipts and transaction references. Report the suspected impersonation through independently verified official channels and seek qualified legal advice where appropriate. Be cautious of anyone demanding a fee to cancel an alleged case or recover money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-election-observer-recruitment-020",
+    categoryId: "social-engineering",
+    slug: "fake-election-observer-recruitment",
+    title: "A Fake Election Observer Recruiter Requests a Training Fee",
+    summary: "A scammer impersonates an election observer recruitment coordinator, promises a paid role and demands a fee and sensitive personal details to issue an accreditation card.",
+    scenarioBrief: "A message appears in a community WhatsApp group announcing paid election observer positions for an upcoming election. The sender uses a logo resembling that of a recognised civic organisation and claims that applicants will receive ₦45,000 for each day of observation. You are told to register immediately through a form and pay ₦6,000 for mandatory training materials and an accreditation card. The form requests your NIN, date of birth, bank account details and a photograph. When you ask for the organisation's official vacancy notice, the coordinator says the recruitment is confidential and that only people who pay today will be shortlisted. You have not seen the opportunity on the organisation's independently located website or verified social media account.",
+    learnerContext: "Election-related impersonation • Fake recruitment • Advance-fee fraud • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake election observer and civic recruitment announcements.",
+      "Identify advance training or accreditation fees and urgency as potential scam indicators.",
+      "Verify civic organisations and election-related opportunities through independently located official channels.",
+      "Protect identity and banking information and avoid sharing misleading or unverified election content."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-election-observer-020",
+        promptTitle: "Inspect the election observer recruitment notice",
+        instructions: "Review the fictional recruitment notice and payment instructions. Identify the claims and payment request that require independent confirmation.",
+        simulatedEvidence: [
+          {
+            label: "Fictional observer recruitment notice",
+            filename: "SIMULATED_election_observer_recruitment.txt",
+            content: "[SIMULATED RECRUITMENT NOTICE — FICTIONAL]\nPaid election observers needed urgently. Earn ₦45,000 per day. Register through this form and pay ₦6,000 for compulsory training materials and accreditation card processing. Only paid applicants will be shortlisted today.\nSender: Unverified WhatsApp coordinator.\nTraining clues: no independently confirmed organisation or vacancy; unusually urgent deadline; upfront fee; promised payment used to attract applicants.",
+            simulated: true
+          },
+          {
+            label: "Fictional accreditation payment instructions",
+            filename: "SIMULATED_observer_accreditation_payment.txt",
+            content: "[SIMULATED PAYMENT INSTRUCTIONS — FICTIONAL]\nPayment destination: Personal bank account supplied in WhatsApp chat.\nDocuments requested: NIN, date of birth, bank account details and identity photograph.\nOfficial vacancy notice: Not supplied.\nTraining clues: personal payment destination; excessive personal data collection; no verifiable role or published recruitment procedure.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-election-observer-q1",
+            question: "Which detail most strongly suggests that the observer recruitment may be fraudulent?",
+            options: [
+              { id: "fake-election-observer-q1-a", text: "The notice describes a role connected to election observation" },
+              { id: "fake-election-observer-q1-b", text: "The coordinator demands an urgent fee into a personal account and refuses to provide an independently verifiable recruitment notice" },
+              { id: "fake-election-observer-q1-c", text: "The role involves attending a training session" }
+            ],
+            correctOptionId: "fake-election-observer-q1-b",
+            explanation: "A real civic opportunity should have a verifiable sponsoring organisation and transparent recruitment process. An urgent personal-account payment request is a major warning sign."
+          },
+          {
+            id: "fake-election-observer-q2",
+            question: "What should you do before applying or sharing identity information?",
+            options: [
+              { id: "fake-election-observer-q2-a", text: "Pay the fee because the sender uses a familiar organisation's logo" },
+              { id: "fake-election-observer-q2-b", text: "Forward the notice to more groups to ask whether anyone has been selected" },
+              { id: "fake-election-observer-q2-c", text: "Find the organisation's official website independently and confirm the vacancy and application process using its published contact details" }
+            ],
+            correctOptionId: "fake-election-observer-q2-c",
+            explanation: "Logos and forwarded messages can be copied. Verify the organisation, vacancy and any legitimate costs through a contact channel you find independently. Do not share banking passwords, OTPs or card security details."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "observer-scam-020-1",
+        stageKey: "paid-observer-opportunity",
+        type: "decision",
+        title: "A paid election observer role appears in your group",
+        prompt: "A WhatsApp coordinator promises ₦45,000 per day but asks for ₦6,000 today to secure training and accreditation. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "observer-scam-020-1a", optionKey: "verify-civic-organisation", optionText: "Do not pay or submit the form yet. Independently identify the organisation and check its official website for the observer recruitment notice.", feedback: "Correct. Confirm who is recruiting and whether the opportunity is real before paying or sharing personal information.", consequence: "You avoid allowing a promised payment and urgent deadline to override verification.", nextStageId: "observer-scam-020-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "observer-scam-020-1b", optionKey: "pay-accreditation-fee", optionText: "Pay quickly because the daily allowance sounds attractive and the coordinator says spaces are limited.", feedback: "A promised allowance and limited slots do not authenticate a recruiter. Verify the organisation and process first.", consequence: "You may send money to an impersonator.", nextStageId: "observer-scam-020-2b", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "observer-scam-020-2a",
+        stageKey: "verify-official-recruitment",
+        type: "decision",
+        title: "You cannot find an official recruitment notice",
+        prompt: "The organisation's independently located website does not mention the observer recruitment. The WhatsApp coordinator says the notice is confidential and tells you not to contact the organisation. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "observer-scam-020-2a1", optionKey: "contact-organisation-directly", optionText: "Use the organisation's published contact details to ask whether the role, coordinator and payment request are genuine.", feedback: "Good. Confirm the opportunity through the organisation rather than relying on the person who sent the message.", consequence: "You gain independent confirmation before taking any further step.", nextStageId: "observer-scam-020-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "observer-scam-020-2a2", optionKey: "accept-confidential-recruitment-claim", optionText: "Continue with the coordinator because confidential recruitment may not appear on the website.", feedback: "A confidential process still needs an independently verifiable sponsoring organisation. Do not pay or submit documents until the organisation confirms it.", consequence: "You may continue engaging with a fake coordinator.", nextStageId: "observer-scam-020-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "observer-scam-020-2b",
+        stageKey: "after-observer-fee",
+        type: "decision",
+        title: "The coordinator asks for more money and identity documents",
+        prompt: "After your payment, the coordinator asks for another ₦4,500 for a field security pass and requests your NIN and bank details. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "observer-scam-020-2b1", optionKey: "stop-and-protect-information", optionText: "Do not pay again or send more information. Contact your bank through its official channel about the payment and preserve the messages and receipt.", feedback: "Correct. Stop further payments and protect your information. A recruiter should not need your banking password, OTP or card security code.", consequence: "You limit additional financial exposure and preserve evidence.", nextStageId: "observer-scam-020-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "observer-scam-020-2b2", optionKey: "pay-second-fee-and-submit-data", optionText: "Pay the extra fee and provide the documents because they may be needed for field accreditation.", feedback: "Do not let the promise of accreditation justify repeated payments or unnecessary disclosure. Verify the process directly with the sponsoring organisation.", consequence: "Your money and identity information may be further exposed.", nextStageId: "observer-scam-020-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "observer-scam-020-3a",
+        stageKey: "report-fake-observer-recruitment",
+        type: "decision",
+        title: "The organisation denies the recruitment message",
+        prompt: "The organisation confirms that it did not publish the vacancy or authorise the WhatsApp coordinator. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "observer-scam-020-3a1", optionKey: "preserve-and-report-observer-scam", optionText: "Save the notice, phone number, payment instructions and messages. Report the impersonation to the platform and the organisation through its official channel.", feedback: "Correct. Preserve evidence and report the fake recruitment so others can be warned.", consequence: "You help reduce the spread of fraudulent election-related recruitment messages.", nextStageId: "observer-scam-020-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "observer-scam-020-3a2", optionKey: "delete-message-without-reporting", optionText: "Delete the message and move on because you have confirmed that the role is fake.", feedback: "Reporting the impersonation can help protect other applicants. Preserve the evidence before blocking the sender.", consequence: "The fake notice may continue circulating in other groups.", nextStageId: "observer-scam-020-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "observer-scam-020-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the opportunity before applying", prompt: "You confirmed the sponsoring organisation independently, refused the unverified fee and reported the impersonation. Apply only through recruitment channels confirmed by the organisation. Do not share banking passwords, OTPs or card security codes for accreditation.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "observer-scam-020-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but did not fully confirm the recruiter or report the impersonation. Contact the organisation through its independently located official channel, preserve the message and do not pay or submit further information.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "observer-scam-020-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and communication with the coordinator. Contact your bank through its official channel if you paid or disclosed financial information. If you shared identity documents, seek advice from the relevant identity authority about protecting your records. Preserve the notice, link, phone number, messages, receipt and transaction reference. Report the impersonation to the organisation and appropriate reporting channels. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
