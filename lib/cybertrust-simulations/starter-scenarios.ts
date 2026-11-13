@@ -24631,4 +24631,256 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-atm-card-retained-017",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-atm-retains-your-card-and-a-stranger-offers-help",
+  "title": "The ATM Retains Your Card and a Stranger Offers Help",
+  "summary": "An ATM keeps your debit card after repeated errors. A stranger offers to help and points you to a phone number on a nearby sticker, creating an opportunity for card theft and bank impersonation.",
+  "scenarioBrief": "After withdrawing cash at an ATM in Uyo, Akwa Ibom, the machine displays an error and does not return your debit card. You press the cancel button, but the card remains inside. A man waiting nearby says the ATM sometimes retains cards and offers to help you recover it. He points to a small sticker on the ATM surround with a phone number labelled '24-hour bank support'. He tells you to call immediately and says you may need to enter your PIN again to release the card. Your mobile banking app is still accessible, and you are unsure whether the card is trapped, captured by a faulty machine or deliberately retained. You must secure your account without exposing your PIN or trusting an unverified helper.",
+  "learnerContext": "An ATM-retained card should be treated as potentially compromised until your bank confirms its status. Do not accept help from strangers, call numbers placed on stickers or disclose your PIN, OTP or banking password. Move to a safe place, use your bank's official app or a contact number independently verified from your card or bank's official materials, and request an immediate card block or hotlisting where appropriate. Record the ATM location, terminal ID, date, time and any error message. Do not assume the card is secure simply because it remains inside the machine.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Recognise how ATM card retention can be exploited through distraction and fake support contacts.",
+    "Avoid disclosing PINs, OTPs or card details to strangers or unverified support numbers.",
+    "Secure a retained card promptly through the bank's official channels.",
+    "Preserve ATM identifiers and incident details for investigation."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "atm-retained-card-evidence",
+      "promptTitle": "Examine the retained-card incident",
+      "instructions": "Review the simulated ATM message, the support sticker and the stranger's instructions. Identify which details are trustworthy, what may be fraudulent and what should happen first to protect the account.",
+      "simulatedEvidence": [
+        {
+          "label": "ATM screen message",
+          "simulated": true,
+          "filename": "atm-card-retained-screen.txt",
+          "content": "[SIMULATED ATM MESSAGE] TRANSACTION ERROR. PLEASE CONTACT YOUR BANK. The card slot does not release the inserted debit card. ATM terminal ID: ATM-UYO-0218. Location: Commercial district, Uyo, Akwa Ibom. Date: 13 November 2026. Time: 2:16 PM."
+        },
+        {
+          "label": "Sticker on ATM surround",
+          "simulated": true,
+          "filename": "atm-support-sticker.txt",
+          "content": "[SIMULATED OBSERVATION] A sticker beside the ATM reads: 'CARD TRAPPED? CALL 0803 555 0199 — 24-HOUR BANK SUPPORT'. The number is not printed on the ATM screen or on the bank's official card materials."
+        },
+        {
+          "label": "Stranger's instructions",
+          "simulated": true,
+          "filename": "stranger-atm-help.txt",
+          "content": "[SIMULATED OBSERVATION] A stranger says: 'Don't worry, this happens often. Call the number on that sticker. They will ask you to confirm your PIN so they can release the card. I can help you explain it.'"
+        },
+        {
+          "label": "Mobile banking notification",
+          "simulated": true,
+          "filename": "atm-card-account-status.txt",
+          "content": "[SIMULATED APP NOTICE] Your mobile banking app remains accessible. No new debit alert is shown after the card was retained. Card status currently displays as ACTIVE. This is a simulated status and does not establish whether the physical card is secure."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "atm-retained-q1",
+          "question": "Which detail is the strongest warning that the support contact may be fraudulent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The number appears on an unofficial sticker and is not independently verified."
+            },
+            {
+              "id": "b",
+              "text": "The ATM has a terminal identification number."
+            },
+            {
+              "id": "c",
+              "text": "The mobile banking app remains accessible."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A sticker placed by an unknown person is not an authenticated bank contact. Verify support details independently using the bank's official app, card materials or official website."
+        },
+        {
+          "id": "atm-retained-q2",
+          "question": "What should you do about the card that remains inside the ATM?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Assume it is safe because the ATM has retained it."
+            },
+            {
+              "id": "b",
+              "text": "Ask the stranger to retrieve it or guide you through another PIN entry."
+            },
+            {
+              "id": "c",
+              "text": "Ask the bank through an official channel to block or secure the card and advise on recovery."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A retained card may be recovered by someone else or exposed through tampering. Ask the bank to secure it immediately and follow its verified recovery process."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "atm-retained-1",
+      "stageKey": "reject-unverified-assistance",
+      "type": "decision",
+      "title": "A stranger offers to help retrieve your card",
+      "prompt": "The stranger says they know how to release retained cards and offers to guide you. What do you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "atm-retained-1a",
+          "optionKey": "decline-and-step-away",
+          "optionText": "Decline the help, do not let anyone touch the ATM or your phone, and move to a safe place where you can contact your bank.",
+          "feedback": "Correct. An unknown person should not handle your card, phone or banking session. Moving away also reduces the chance of shoulder-surfing or distraction.",
+          "consequence": "You avoid giving the stranger direct access to your account or the incident.",
+          "nextStageId": "atm-retained-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "atm-retained-1b",
+          "optionKey": "accept-stranger-help",
+          "optionText": "Allow the stranger to guide you and ask them to try retrieving the card.",
+          "feedback": "This gives an unknown person an opportunity to tamper with the ATM, observe your actions or distract you while targeting your account.",
+          "consequence": "Your card and account may be exposed to further compromise.",
+          "nextStageId": "atm-retained-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "atm-retained-2",
+      "stageKey": "verify-bank-contact",
+      "type": "decision",
+      "title": "The sticker claims to be bank support",
+      "prompt": "The sticker displays a phone number labelled 24-hour bank support. Which contact method should you use?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "atm-retained-2a",
+          "optionKey": "use-independent-official-contact",
+          "optionText": "Ignore the sticker and contact the bank using the official app or a number independently verified from your bank's card materials or official website.",
+          "feedback": "Correct. A number physically placed near an ATM can be fraudulent. Use a trusted source that you locate independently.",
+          "consequence": "You keep the support conversation on a channel you can authenticate.",
+          "nextStageId": "atm-retained-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "atm-retained-2b",
+          "optionKey": "call-sticker-number",
+          "optionText": "Call the sticker number because it is beside the ATM and claims to offer 24-hour support.",
+          "feedback": "The sticker's location does not prove that the number belongs to your bank. Criminals can place fake support stickers near ATMs.",
+          "consequence": "You may be connected to an impersonator who attempts to collect sensitive information.",
+          "nextStageId": "atm-retained-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "atm-retained-3",
+      "stageKey": "protect-authentication-secrets",
+      "type": "decision",
+      "title": "The caller asks you to confirm your PIN",
+      "prompt": "A person answering the sticker number says your PIN is required to release the card. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "atm-retained-3a",
+          "optionKey": "refuse-to-share-pin",
+          "optionText": "End the call. Never disclose your PIN, OTP, password or full card security details. Continue only through the independently verified bank channel.",
+          "feedback": "Correct. A PIN or OTP must never be disclosed to someone claiming to be support. End the suspicious interaction and tell your bank about it.",
+          "consequence": "Your authentication secrets remain private and the suspected scam attempt can be reported.",
+          "nextStageId": "atm-retained-4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "atm-retained-3b",
+          "optionKey": "share-pin-to-release-card",
+          "optionText": "Provide your PIN because the caller says it is needed to unlock the ATM mechanism.",
+          "feedback": "A bank support agent does not need you to reveal your PIN. Sharing it can enable unauthorised transactions if the card or account is accessed.",
+          "consequence": "Your card credentials may be compromised.",
+          "nextStageId": "atm-retained-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 36
+        }
+      ]
+    },
+    {
+      "id": "atm-retained-4",
+      "stageKey": "secure-card-and-preserve-evidence",
+      "type": "decision",
+      "title": "You have reached your bank through an official channel",
+      "prompt": "The bank confirms that it can secure the card and asks for the incident details. What should you do?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "atm-retained-4a",
+          "optionKey": "block-card-and-record-incident",
+          "optionText": "Request that the card be blocked or hotlisted immediately, follow the bank's verified recovery instructions, and record the ATM ID, location, time, date and complaint reference.",
+          "feedback": "Correct. Securing the card limits potential misuse, while the ATM details and complaint reference support follow-up and investigation.",
+          "consequence": "The card is being secured through the bank and the incident is documented.",
+          "nextStageId": "atm-retained-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "atm-retained-4b",
+          "optionKey": "wait-for-card-to-be-released",
+          "optionText": "Leave the card active and wait until the ATM operator eventually releases it, without raising a report.",
+          "feedback": "Leaving a retained card active creates avoidable exposure. The bank should confirm the card's status and secure it without delay.",
+          "consequence": "Someone may retrieve or misuse the card before it is secured.",
+          "nextStageId": "atm-retained-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        }
+      ]
+    },
+    {
+      "id": "atm-retained-safe",
+      "stageKey": "retained-card-secured-and-reported",
+      "type": "outcome",
+      "title": "You secured the retained card and reported the incident",
+      "riskOutcomeScore": 10,
+      "prompt": "You declined the stranger's help, ignored the unverified sticker, kept your PIN private and contacted the bank through an independently verified channel. The bank has been asked to block or secure the card. Keep the complaint reference and ATM details, monitor your account and follow the bank's official recovery instructions. Do not return to retrieve the card without the bank's guidance.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "atm-retained-risk",
+      "stageKey": "retained-card-handled-unsafely",
+      "type": "outcome",
+      "title": "Your card or banking credentials may be exposed",
+      "riskOutcomeScore": 94,
+      "prompt": "The stranger's assistance, unofficial support number or request for your PIN creates a serious risk. Stop communicating with the suspicious contact. Contact your bank immediately through an independently verified channel, request that the retained card be blocked or hotlisted, report any information disclosed, review recent transactions and preserve the ATM details and suspicious number for the bank's investigation.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
