@@ -25987,4 +25987,223 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-address-replacement-023",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "the-wallet-address-changes-before-you-send",
+  "title": "The Wallet Address Changes Before You Send",
+  "summary": "A Pi community contact shares a payment QR code, but the wallet address shown after scanning does not match the address previously verified. The learner must detect address substitution before an irreversible transfer.",
+  "scenarioBrief": "You are buying a second-hand laptop from a seller you met through a local Pi Network community in Uyo, Akwa Ibom State. After agreeing on the price, the seller sends you a wallet address in a chat and asks you to pay in Pi. You carefully compare the first and last characters of the address and save it. A few minutes later, the seller sends a QR code, saying it is easier and faster to scan. When you scan it in your wallet, the destination address differs from the one you verified earlier. The seller says this is normal because the wallet uses a temporary routing address and urges you to complete the payment before another buyer takes the laptop. You must decide whether to send, how to verify the destination and what to do if you have already transferred funds.",
+  "learnerContext": "Crypto and Pi Network transfers can be difficult or impossible to reverse once confirmed. A QR code is simply a way to encode an address or payment request; it is not proof that the destination belongs to the intended recipient. Malware, altered messages, compromised accounts or deliberate substitution can change an address. Compare the full destination address using a trusted independent channel, verify the network and asset, and check the amount before signing. Never rely only on a contact name, avatar, QR image or matching first and last characters. If a transfer was already sent to the wrong address, preserve the transaction hash and details, contact the wallet or exchange provider through official channels, and beware of anyone promising guaranteed recovery for an upfront fee.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Recognise wallet address substitution and QR-code payment risks.",
+    "Verify the complete destination address and correct network before signing a transfer.",
+    "Resist urgency and social pressure during cryptocurrency transactions.",
+    "Preserve transaction evidence and respond safely after a mistaken transfer."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "wallet-address-substitution-evidence",
+      "promptTitle": "Compare the wallet payment details",
+      "instructions": "Review the simulated seller message and wallet preview. Identify the mismatch and determine what must be verified before any transfer is signed.",
+      "simulatedEvidence": [
+        {
+          "label": "Previously shared wallet address",
+          "simulated": true,
+          "filename": "seller-wallet-address.txt",
+          "content": "[SIMULATED CHAT MESSAGE] Seller: 'Please send the agreed Pi payment to this address: GABC...7K2M. Confirm the full address with me before sending.' Training note: the shortened address is illustrative and is not a usable wallet address."
+        },
+        {
+          "label": "QR code wallet preview",
+          "simulated": true,
+          "filename": "scanned-payment-preview.txt",
+          "content": "[SIMULATED WALLET PREVIEW] Payment asset: Pi (PI). Destination shown after QR scan: GXYZ...4P9Q. Network: not independently confirmed. Amount: 120 PI. The destination does not match the address previously supplied in chat. This is a fictional training record."
+        },
+        {
+          "label": "Seller's follow-up message",
+          "simulated": true,
+          "filename": "seller-urgency-message.txt",
+          "content": "[SIMULATED CHAT MESSAGE] Seller: 'The QR address is my temporary routing wallet. Just send now or I will sell the laptop to someone else. You can trust my community profile.'"
+        },
+        {
+          "label": "Wallet signing screen",
+          "simulated": true,
+          "filename": "wallet-signing-preview.txt",
+          "content": "[SIMULATED SIGNING PREVIEW] Asset: PI. Amount: 120 PI. Destination: GXYZ...4P9Q. Network: verify before proceeding. Estimated network fee: displayed by wallet. Action: Confirm transfer. Warning: confirmed blockchain transfers may not be reversible."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "address-sub-q1",
+          "question": "What is the most important warning sign in the wallet preview?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The QR code is faster than manually entering an address."
+            },
+            {
+              "id": "b",
+              "text": "The destination address differs from the one previously supplied and verified."
+            },
+            {
+              "id": "c",
+              "text": "The seller has a profile in a Pi community."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The destination mismatch is a critical warning. A QR code can encode an address controlled by someone else; do not sign until the complete destination is independently verified."
+        },
+        {
+          "id": "address-sub-q2",
+          "question": "Which details should you verify before signing a crypto transfer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the recipient's display name and profile photo."
+            },
+            {
+              "id": "b",
+              "text": "The full destination address, correct network, asset and amount using trusted independent information."
+            },
+            {
+              "id": "c",
+              "text": "Only the first and last four characters of the address."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Verify the full address and transaction details. Partial address checks, profile names and avatars are not sufficient to establish that the destination is correct."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "address-sub-1",
+      "stageKey": "stop-on-address-mismatch",
+      "type": "decision",
+      "title": "The QR code shows a different address",
+      "prompt": "Your wallet preview shows a destination that differs from the address you saved earlier. The seller says it is a temporary routing address. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "address-sub-1a",
+          "optionKey": "stop-and-do-not-sign",
+          "optionText": "Do not sign or send. Treat the mismatch as a serious warning and pause the transaction.",
+          "feedback": "Correct. A changed destination can redirect funds to an unintended wallet. A QR code does not authenticate its recipient.",
+          "consequence": "Your Pi remains in your wallet while you investigate the discrepancy.",
+          "nextStageId": "address-sub-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "address-sub-1b",
+          "optionKey": "trust-temporary-address",
+          "optionText": "Use the QR address because the seller says it is a temporary routing wallet.",
+          "feedback": "A seller's explanation does not verify control of a different address. Crypto transfers may be irreversible, so never accept an unexplained destination change.",
+          "consequence": "You risk sending the payment to a wallet you did not intend to pay.",
+          "nextStageId": "address-sub-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "address-sub-2",
+      "stageKey": "independently-verify-full-address",
+      "type": "decision",
+      "title": "The seller insists the address is correct",
+      "prompt": "How should you verify the payment destination before considering the purchase?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "address-sub-2a",
+          "optionKey": "verify-through-separate-trusted-channel",
+          "optionText": "Contact the seller through a separately verified channel and ask them to confirm the complete wallet address and network. Compare every character in your wallet preview.",
+          "feedback": "Correct. Verify the full destination through a channel independent of the suspicious QR code or message, and check that the asset and network match.",
+          "consequence": "You establish whether the seller genuinely controls the intended destination before any payment.",
+          "nextStageId": "address-sub-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "address-sub-2b",
+          "optionKey": "check-community-profile-only",
+          "optionText": "Proceed because the seller's community profile and display name look genuine.",
+          "feedback": "A genuine-looking profile can be impersonated or compromised. It does not prove that a wallet address belongs to the seller.",
+          "consequence": "The destination remains unverified despite the seller's apparent identity.",
+          "nextStageId": "address-sub-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "address-sub-3",
+      "stageKey": "respond-after-transfer-or-recovery-offer",
+      "type": "decision",
+      "title": "You discover a transfer may have gone to the wrong wallet",
+      "prompt": "Imagine you accidentally confirmed the mismatched transfer. Someone then messages you, promising to recover the Pi if you pay a recovery fee and share your wallet passphrase. What should you do?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "address-sub-3a",
+          "optionKey": "preserve-hash-report-and-protect-wallet",
+          "optionText": "Do not pay the recovery fee or share your passphrase. Save the transaction hash, destination, amount and messages, then contact the wallet or exchange provider through official channels.",
+          "feedback": "Correct. Transaction details may help a provider assess what happened, but recovery is not guaranteed. Anyone asking for your passphrase or an upfront recovery fee is another serious risk.",
+          "consequence": "You preserve evidence and avoid exposing the rest of your wallet to a second scam.",
+          "nextStageId": "address-sub-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "address-sub-3b",
+          "optionKey": "pay-recovery-agent",
+          "optionText": "Pay the recovery agent and send your passphrase so they can return the funds.",
+          "feedback": "Never disclose a wallet passphrase. It can give someone control of the wallet, and a recovery-fee demand may be a second scam.",
+          "consequence": "You may lose additional funds and expose any remaining wallet assets.",
+          "nextStageId": "address-sub-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "address-sub-safe",
+      "stageKey": "wallet-transfer-risk-contained",
+      "type": "outcome",
+      "title": "You protected the wallet and preserved the evidence",
+      "riskOutcomeScore": 10,
+      "prompt": "You stopped when the destination changed, verified payment details independently and understood how to respond if a mistaken transfer occurred. Always confirm the full address, network, asset and amount before signing. If funds have already been sent, preserve the transaction hash and report through official provider channels; do not trust guaranteed recovery offers.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "address-sub-risk",
+      "stageKey": "wallet-address-substitution-risk",
+      "type": "outcome",
+      "title": "Your crypto funds may be at risk",
+      "riskOutcomeScore": 94,
+      "prompt": "Signing a transfer to an unverified address can result in permanent loss. Stop further payments, never share your wallet passphrase, preserve the transaction hash and all relevant messages, and contact your wallet or exchange provider through independently verified official channels. Be cautious of recovery scammers demanding upfront fees.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
