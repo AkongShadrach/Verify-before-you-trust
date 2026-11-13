@@ -31608,4 +31608,286 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    "id": "ct-crypto-pi-counterfeit-browser-apk-044",
+    "categoryId": "crypto-wallet-and-pi-network-safety",
+    "slug": "counterfeit-pi-browser-android-apk",
+    "title": "A Counterfeit Pi Browser APK Puts Your Wallet at Risk",
+    "summary": "A WhatsApp group distributes an unofficial Android APK claiming to be an updated Pi Browser, but the app requests excessive permissions and may steal credentials.",
+    "scenarioBrief": "A message appears in a Pi community WhatsApp group claiming that the Pi Browser has a new version that is not yet visible on the Play Store. The sender shares an APK file and says members must install it to avoid losing access to wallet features. After installation, the app asks for Accessibility access, permission to read notifications and permission to install other apps. It displays a familiar Pi-style icon and asks you to sign in. You must decide whether to trust the file, how to verify the genuine app and what to do if you have already installed the suspicious version.",
+    "learnerContext": "Cryptocurrency safety • Pi Network • Android app security • Fake APKs • Nigeria",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 7,
+    "learningObjectives": [
+      "Recognise unofficial APK distribution and urgency claims as warning signs.",
+      "Understand how excessive Android permissions can expose notifications, credentials and device activity.",
+      "Verify app publishers and updates through trusted official distribution channels.",
+      "Respond safely after installing a suspicious app, including revoking access, removing it and checking for account exposure."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-pi-apk-044",
+        "promptTitle": "Examine the Android app installation evidence",
+        "instructions": "Review the group message, installation permission requests and app details. Decide whether the APK is authentic and what risks its requested permissions create.",
+        "simulatedEvidence": [
+          {
+            "label": "WhatsApp APK announcement",
+            "simulated": true,
+            "filename": "pi-browser-update-message.txt",
+            "content": "[SIMULATED WHATSAPP MESSAGE]\nADMIN NOTICE: New Pi Browser security version released. Play Store update is delayed in Nigeria. Download PiBrowser_New_Update.apk from this link and install today or your wallet may stop working. Do not wait for the official store.\nTraining clue: urgency, threats of losing access and instructions to bypass trusted app distribution are common malware delivery tactics."
+          },
+          {
+            "label": "Android permission requests",
+            "simulated": true,
+            "filename": "apk-permissions.txt",
+            "content": "[SIMULATED ANDROID INSTALLATION PROMPT]\nApp name: Pi Browser Update\nRequested access: Accessibility Service, notification access, permission to install unknown apps and broad file access.\nPublisher information: Not verified.\nTraining clue: these permissions are not automatically proof of malware, but an unverified wallet-related app requesting broad control and access should be treated as high risk."
+          },
+          {
+            "label": "App information screen",
+            "simulated": true,
+            "filename": "app-details.txt",
+            "content": "[SIMULATED APP DETAILS]\nApp icon: Pi-style purple logo\nPackage name: com.pi.browser.update.fast\nInstall source: WhatsApp download\nDeveloper: Unknown publisher\nTraining clue: an icon and display name can be copied. Check the publisher and exact app identity through trusted official channels rather than relying on appearance."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pi-apk-044-q1",
+            "question": "Which combination most strongly indicates that this APK should not be installed?",
+            "options": [
+              { "id": "pi-apk-044-q1a", "text": "It came from a WhatsApp link, uses an unverified publisher and demands broad device permissions while pressuring users to bypass the official store." },
+              { "id": "pi-apk-044-q1b", "text": "It has a purple icon and uses the words Pi Browser." },
+              { "id": "pi-apk-044-q1c", "text": "The file name contains the word Update." }
+            ],
+            "correctOptionId": "pi-apk-044-q1a",
+            "explanation": "The unofficial source, unverified publisher, excessive permissions and urgency together are strong indicators of a potentially malicious app. Names and icons are easy to imitate."
+          },
+          {
+            "id": "pi-apk-044-q2",
+            "question": "If you already installed the suspicious APK and granted its permissions, what should you do?",
+            "options": [
+              { "id": "pi-apk-044-q2a", "text": "Keep using it but avoid opening the wallet until the group admin confirms it is safe." },
+              { "id": "pi-apk-044-q2b", "text": "Stop using it, revoke its special access where possible, uninstall it, run trusted device security checks and secure potentially exposed accounts from a clean trusted device." },
+              { "id": "pi-apk-044-q2c", "text": "Send the app administrator your wallet passphrase so they can check whether it was affected." }
+            ],
+            "correctOptionId": "pi-apk-044-q2b",
+            "explanation": "Remove the untrusted app and revoke its special access. If credentials may have been entered, secure affected accounts from a device you trust and follow official wallet compromise guidance."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pi-apk-044-d1",
+        "stageKey": "unofficial-apk-link",
+        "type": "decision",
+        "title": "A WhatsApp group shares an urgent browser update",
+        "prompt": "A group admin says the new Pi Browser version is only available through an APK file and warns that your wallet may stop working if you do not install it today. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pi-apk-044-d1a",
+            "optionKey": "verify-official-release",
+            "optionText": "Do not download or install the file. Check for app updates and release announcements through trusted official Pi Network channels and the verified app-store listing.",
+            "feedback": "Correct. A group message cannot authenticate an APK. Verify app updates independently through official sources.",
+            "consequence": "You avoid installing software from an unverified WhatsApp link.",
+            "nextStageId": "pi-apk-044-d2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-apk-044-d1b",
+            "optionKey": "install-to-avoid-lockout",
+            "optionText": "Download and install immediately because the admin says your wallet access may be blocked.",
+            "feedback": "Threats of account loss are designed to make you act without checking. An APK shared in a group is not an authenticated update.",
+            "consequence": "You may install a counterfeit app that can monitor or interfere with your device.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          },
+          {
+            "id": "pi-apk-044-d1c",
+            "optionKey": "ask-group-members",
+            "optionText": "Install it because several group members say they have already downloaded it successfully.",
+            "feedback": "Other members may also be deceived, or their accounts may be compromised. Popularity in a group does not verify an app publisher.",
+            "consequence": "You rely on unverified social proof instead of authenticating the software.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "pi-apk-044-d2",
+        "stageKey": "permission-review",
+        "type": "decision",
+        "title": "The app requests powerful Android permissions",
+        "prompt": "The APK asks for Accessibility access, notification access and permission to install other apps. The publisher is not verified. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pi-apk-044-d2a",
+            "optionKey": "deny-and-stop",
+            "optionText": "Deny the requests and stop the installation. Do not grant special access to an unverified app; remove the downloaded file.",
+            "feedback": "Correct. These permissions can expose sensitive device activity or enable further unwanted actions. An unverified app should not receive them.",
+            "consequence": "You prevent the suspicious app from gaining powerful access to your phone.",
+            "nextStageId": "pi-apk-044-d3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-apk-044-d2b",
+            "optionKey": "grant-all-permissions",
+            "optionText": "Grant every permission because a browser needs full access to work correctly.",
+            "feedback": "A browser does not automatically need unrestricted Accessibility and app-installation privileges. Do not grant broad access to software from an unverified source.",
+            "consequence": "The app may be able to monitor notifications, interact with the screen or install additional software.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 45
+          },
+          {
+            "id": "pi-apk-044-d2c",
+            "optionKey": "grant-temporarily",
+            "optionText": "Grant the permissions temporarily and remove them after the first wallet login.",
+            "feedback": "Temporary permission is still permission. The app could collect data or perform malicious actions immediately after access is granted.",
+            "consequence": "You expose the device while the unverified app is active.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "pi-apk-044-d3",
+        "stageKey": "app-authenticity-check",
+        "type": "decision",
+        "title": "You want to confirm which app is genuine",
+        "prompt": "The group admin insists that the logo proves the APK is genuine. How should you verify the app you intend to use?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pi-apk-044-d3a",
+            "optionKey": "trusted-publisher-source",
+            "optionText": "Use the app listing or download route linked from trusted official Pi Network resources. Check the publisher identity and avoid APK mirrors or forwarded files.",
+            "feedback": "Correct. The publisher and distribution route must be independently verified. A copied logo or app name is not proof of authenticity.",
+            "consequence": "You rely on a source that can be checked independently rather than the group's attachment.",
+            "nextStageId": "pi-apk-044-d4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-apk-044-d3b",
+            "optionKey": "trust-app-icon",
+            "optionText": "Trust the app because its icon, colours and name match the Pi Browser you recognise.",
+            "feedback": "Icons, names and screens can be copied. Verify the publisher and official distribution source instead.",
+            "consequence": "You may mistake a counterfeit app for the genuine application.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          },
+          {
+            "id": "pi-apk-044-d3c",
+            "optionKey": "trust-admin-endorsement",
+            "optionText": "Trust the admin's recommendation because the account has been in the Pi group for years.",
+            "feedback": "A long-standing account can be compromised, impersonated or mistaken. Verify software through official channels regardless of who shares it.",
+            "consequence": "You treat reputation as a substitute for technical verification.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pi-apk-044-d4",
+        "stageKey": "already-installed-response",
+        "type": "decision",
+        "title": "A friend says they already installed the APK",
+        "prompt": "A friend tells you they installed the file and granted its permissions before becoming suspicious. What is the safest advice?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pi-apk-044-d4a",
+            "optionKey": "contain-device-and-secure-accounts",
+            "optionText": "Tell them to stop using the app, revoke its Accessibility, notification and unknown-app installation access where possible, uninstall it, run trusted security checks and secure any accounts whose credentials may have been entered from a clean trusted device.",
+            "feedback": "Correct. Removing the app and revoking special access are important containment steps. If credentials were entered, secure those accounts from a device you trust.",
+            "consequence": "Your friend begins containing the device risk and checking for possible credential exposure.",
+            "nextStageId": "pi-apk-044-contained",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-apk-044-d4b",
+            "optionKey": "keep-app-disable-notifications",
+            "optionText": "Keep the app installed but turn off its notifications so it cannot collect information.",
+            "feedback": "Turning off notifications does not remove Accessibility, file or app-installation privileges and does not make the app trustworthy.",
+            "consequence": "The suspicious software may retain access to the device.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 35
+          },
+          {
+            "id": "pi-apk-044-d4c",
+            "optionKey": "send-passphrase-for-check",
+            "optionText": "Ask the group admin to inspect the wallet by sending them the 24-word passphrase.",
+            "feedback": "Never send a wallet passphrase to an admin or anyone else. That would create a direct wallet compromise.",
+            "consequence": "Your friend could lose control of the wallet through a separate credential-sharing scam.",
+            "nextStageId": "pi-apk-044-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 55
+          }
+        ]
+      },
+      {
+        "id": "pi-apk-044-safe",
+        "stageKey": "counterfeit-app-avoided",
+        "type": "outcome",
+        "title": "You Avoided the Counterfeit App",
+        "riskOutcomeScore": 5,
+        "prompt": "You refused the WhatsApp APK, rejected excessive permissions and checked the app through trusted official distribution channels. Warn the group without forwarding the installation file. Remember that a familiar icon and a trusted-looking admin do not authenticate an Android app.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pi-apk-044-contained",
+        "stageKey": "suspicious-app-contained",
+        "type": "outcome",
+        "title": "You Began Containing the Suspicious App",
+        "riskOutcomeScore": 40,
+        "prompt": "The app has been removed and its special access revoked where possible. Continue checking the device with trusted security tools. If the passphrase or other credentials were entered while the app was installed, treat those secrets as potentially exposed and follow official account or wallet recovery guidance from a clean trusted device. Preserve the APK name, download link and relevant messages as evidence.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "pi-apk-044-risk",
+        "stageKey": "device-or-wallet-exposure",
+        "type": "outcome",
+        "title": "Your Device or Wallet Credentials May Be Exposed",
+        "riskOutcomeScore": 98,
+        "prompt": "An unverified app with powerful permissions may have monitored device activity or captured information entered into it. Stop using the app, disconnect the device from sensitive activity while you contain the incident, revoke its special access and uninstall it. From a clean trusted device, secure affected accounts. If the Pi wallet passphrase was entered or exposed, treat the wallet as compromised and follow current official Pi wallet guidance for moving remaining assets to a newly secured wallet. Preserve evidence and report the malicious APK through trusted channels. Do not pay anyone promising guaranteed recovery.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  },
 ];
