@@ -23435,5 +23435,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-atm-dispute-011",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-atm-debited-you-but-no-cash-came-out",
+    "title": "The ATM Debited You but No Cash Came Out",
+    "summary": "An ATM transaction debits your account, but the machine does not dispense cash. A stranger offers to help while you decide how to report and document the failed withdrawal.",
+    "scenarioBrief": "You need ₦40,000, so you use an ATM outside a busy shopping area. The machine processes your card and displays a message that the transaction is being completed. You hear the machine make a noise, but no cash comes out. A debit alert arrives on your phone. Before you can inspect the ATM, a stranger standing nearby says this happens often and offers to help you reverse the transaction. They ask you to insert your card again and say they can guide you through the process. The ATM screen returns to its welcome page. You must decide how to protect your account, preserve useful evidence and report the failed withdrawal.",
+    "learnerContext": "A failed cash withdrawal can still result in a debit that needs to be investigated. Do not let strangers handle your card, watch you enter your PIN or guide you through a second transaction. Record the ATM location or terminal ID, date, time and amount, keep any receipt and alert, and report the issue promptly through your bank's official channels. A reversal is not guaranteed immediately; follow the bank's case process and retain the reference number.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 12,
+    "learningObjectives": [
+      "Respond safely when an ATM debits an account without dispensing cash.",
+      "Recognise the risk of accepting assistance from strangers at an ATM.",
+      "Preserve transaction details and ATM identifiers for a bank dispute.",
+      "Report a failed withdrawal promptly and track the complaint through official channels."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "atm-no-cash-evidence",
+        "promptTitle": "Review the failed ATM withdrawal evidence",
+        "instructions": "Examine the simulated debit alert, ATM details and stranger's offer. Decide what information to preserve and how to report the failed withdrawal safely.",
+        "simulatedEvidence": [
+          {
+            "label": "Bank debit alert",
+            "simulated": true,
+            "filename": "atm-debit-alert.txt",
+            "content": "[SIMULATED SMS ALERT] Debit: ₦40,000.00. Channel: ATM withdrawal. Date: 13 November 2026. Time: 10:42 AM. Available balance reduced. Transaction reference: ATM61113084219."
+          },
+          {
+            "label": "ATM terminal details",
+            "simulated": true,
+            "filename": "atm-terminal-details.txt",
+            "content": "[SIMULATED TERMINAL RECORD] ATM ID: ATM-LAG-0471. Location: Shopping area, Ikeja, Lagos. Transaction time: 10:42 AM. Amount requested: ₦40,000.00. Screen returned to welcome page. Cash not dispensed. No printed receipt collected."
+          },
+          {
+            "label": "Stranger's offer",
+            "simulated": true,
+            "filename": "stranger-offer.txt",
+            "content": "[SIMULATED OBSERVATION] A person nearby says: 'This machine does this all the time. Insert your card again and I will show you how to reverse it. Give me the card; I know the process.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "atm-no-cash-q1",
+            "question": "Which evidence is most useful when reporting the failed withdrawal?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The ATM ID and location, transaction time, amount and bank transaction reference."
+              },
+              {
+                "id": "b",
+                "text": "The stranger's assurance that the machine often fails."
+              },
+              {
+                "id": "c",
+                "text": "Only the current balance displayed in the banking app."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "The ATM identifier and location help the bank investigate the terminal, while the time, amount and transaction reference help locate the specific debit."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "atm-dispute-1",
+        "stageKey": "reject-stranger-assistance",
+        "type": "decision",
+        "title": "A stranger offers to reverse the debit",
+        "prompt": "The stranger asks you to insert your card again and offers to guide you. What is the safest response?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "atm-dispute-1a",
+            "optionKey": "decline-and-secure-card",
+            "optionText": "Decline the offer, keep your card and PIN private, and step away from the stranger. Do not retry the transaction just because they suggest it.",
+            "feedback": "Correct. A stranger should not handle your card or observe your PIN. A second transaction could expose you to further risk.",
+            "consequence": "You avoid giving an unknown person access to your card or banking session.",
+            "nextStageId": "atm-dispute-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "atm-dispute-1b",
+            "optionKey": "accept-stranger-help",
+            "optionText": "Allow the stranger to handle your card and guide you through another transaction because they claim to know the ATM.",
+            "feedback": "This exposes your card and account to an unknown person. They could observe your PIN, swap your card or manipulate you into authorising another transaction.",
+            "consequence": "Your card or banking credentials may be compromised.",
+            "nextStageId": "atm-dispute-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 32
+          }
+        ]
+      },
+      {
+        "id": "atm-dispute-2",
+        "stageKey": "preserve-atm-transaction-evidence",
+        "type": "decision",
+        "title": "You need to document what happened",
+        "prompt": "The ATM has returned to its welcome screen and you have no printed receipt. Which action best preserves the information needed for an investigation?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "atm-dispute-2a",
+            "optionKey": "record-atm-and-transaction-details",
+            "optionText": "Keep the debit alert and record the ATM ID, location, date, time, amount and transaction reference. Note that no cash was dispensed.",
+            "feedback": "Correct. These details help the bank identify the terminal and trace the specific withdrawal. Keep the original alert and any other evidence.",
+            "consequence": "You have a clear record to support your complaint.",
+            "nextStageId": "atm-dispute-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "atm-dispute-2b",
+            "optionKey": "leave-without-recording-details",
+            "optionText": "Leave immediately and rely on your memory when you eventually contact the bank.",
+            "feedback": "You may forget the ATM identifier, exact time or transaction reference. Preserve available details while they are still accessible.",
+            "consequence": "The bank may have less information to identify and investigate the transaction.",
+            "nextStageId": "atm-dispute-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "atm-dispute-3",
+        "stageKey": "report-failed-withdrawal-officially",
+        "type": "decision",
+        "title": "You are ready to report the debit",
+        "prompt": "How should you raise the complaint and follow up?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "atm-dispute-3a",
+            "optionKey": "contact-bank-officially-and-track-case",
+            "optionText": "Contact your bank promptly through its official app, card number or independently verified channel. Report that no cash was dispensed, provide the evidence and keep the complaint reference number.",
+            "feedback": "Correct. An official complaint creates a traceable record. Follow the bank's instructions and retain the case reference and any updates.",
+            "consequence": "Your dispute is formally raised through a channel you can verify.",
+            "nextStageId": "atm-dispute-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "atm-dispute-3b",
+            "optionKey": "use-number-given-by-stranger",
+            "optionText": "Call the support number the stranger gives you and provide your card details so they can arrange a reversal.",
+            "feedback": "A number supplied by an unknown person is not a trusted support channel. It could connect you to the same fraud attempt. Never disclose your PIN or OTP.",
+            "consequence": "You may disclose sensitive information to an impersonator and delay a genuine complaint.",
+            "nextStageId": "atm-dispute-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "atm-dispute-safe",
+        "stageKey": "failed-withdrawal-reported-safely",
+        "type": "outcome",
+        "title": "You have protected your account and documented the dispute",
+        "riskOutcomeScore": 12,
+        "prompt": "You declined the stranger's help, preserved the ATM and transaction details, and contacted your bank through an official channel. Keep the complaint reference, monitor your account and follow up using the bank's stated process. The bank must investigate; do not assume a reversal has happened until you confirm it in your account or through the bank.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "atm-dispute-risk",
+        "stageKey": "failed-withdrawal-handled-unsafely",
+        "type": "outcome",
+        "title": "Your account or dispute may be at greater risk",
+        "riskOutcomeScore": 92,
+        "prompt": "Accepting help from an unknown person, repeating a transaction under their direction or using an unverified support number can expose your card and credentials. Stop interacting with the stranger. Contact your bank immediately through an independently verified channel, report any information you disclosed, ask whether your card or account needs to be secured, and preserve all available transaction details.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      }
+    ]
   }
 ];
