@@ -29386,4 +29386,261 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-clipboard-address-hijack-036",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-wallet-clipboard-address-hijack",
+  "title": "Malware Replaces the Pi Wallet Address You Copied",
+  "summary": "Clipboard-monitoring malware silently replaces a copied Pi wallet address with an attacker's address before a payment is confirmed.",
+  "scenarioBrief": "You are buying a used laptop from someone in a local Pi community. The seller sends their Pi wallet address. You copy it on your Android phone and paste it into the Pi wallet payment screen. Before confirming, you notice that the first and last characters do not match the address the seller sent. A suspicious app installed recently may be monitoring your clipboard and replacing copied wallet addresses.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Mobile device security • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise signs of clipboard hijacking and address substitution malware.",
+    "Verify the full recipient address on the trusted source and final transaction screen before signing.",
+    "Avoid installing unofficial apps and granting unnecessary accessibility permissions.",
+    "Respond safely if a transfer was sent to an unintended address."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-clipboard-036",
+      "promptTitle": "Compare the copied and pasted wallet addresses",
+      "instructions": "Inspect the simulated seller message, clipboard history and payment confirmation screen. Identify the mismatch and decide how to respond.",
+      "simulatedEvidence": [
+        {
+          "label": "Seller's original message",
+          "simulated": true,
+          "filename": "seller-wallet-address.txt",
+          "content": "[SIMULATED MESSAGE] Seller: This is my Pi wallet address for the laptop payment: GAB7...Q4LM. Verify the complete address carefully before sending. Training note: compare the full address, not only a short prefix or suffix."
+        },
+        {
+          "label": "Pasted recipient on payment screen",
+          "simulated": true,
+          "filename": "pasted-wallet-recipient.txt",
+          "content": "[SIMULATED PAYMENT SCREEN] Recipient pasted from clipboard: GAB7...X9KP. The displayed suffix differs from the seller's message. Training clues: clipboard content may have been changed; recipient does not match."
+        },
+        {
+          "label": "Recently installed app permissions",
+          "simulated": true,
+          "filename": "suspicious-app-permissions.txt",
+          "content": "[SIMULATED ANDROID APP DETAILS] App: Pi Bonus Keyboard. Installed from an unknown download page. Requested permissions include Accessibility access and display over other apps. Training clues: unofficial app; broad permissions unrelated to a normal keyboard; possible device compromise."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-clipboard-q1",
+          "question": "What is the safest action when the pasted address differs from the seller's original address?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Send the Pi because the first few characters match."
+            },
+            {
+              "id": "b",
+              "text": "Cancel the transaction and independently verify the complete recipient address through a trusted channel before attempting payment again."
+            },
+            {
+              "id": "c",
+              "text": "Ask the app that changed the address to confirm which one is correct."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A small address difference can mean the funds will go to another wallet. Cancel and verify the complete address using a trusted channel before signing."
+        },
+        {
+          "id": "pi-clipboard-q2",
+          "question": "You already sent Pi to the substituted address. What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Preserve the transaction ID and address, contact the intended recipient through a separate trusted channel, report the suspected malware and secure the device."
+            },
+            {
+              "id": "b",
+              "text": "Pay a recovery agent who guarantees an immediate reversal."
+            },
+            {
+              "id": "c",
+              "text": "Share your wallet passphrase with the app developer so they can return the Pi."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Preserve transaction details and report promptly. A completed blockchain transfer may not be reversible, and recovery-fee or passphrase requests can cause further loss."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-clipboard-036-d1",
+      "stageKey": "notice-address-mismatch",
+      "type": "decision",
+      "title": "The pasted address looks different",
+      "prompt": "You paste the seller's wallet address into your Pi wallet, but the final screen shows a different ending. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-clipboard-036-d1a",
+          "optionKey": "cancel-compare-full",
+          "optionText": "Cancel the payment. Compare the complete address with the seller's original message and verify it again through a separate trusted channel.",
+          "feedback": "Correct. Never rely on a partial match. The final recipient address must match the complete address you independently verified.",
+          "consequence": "You stop the transfer before funds can be sent to the substituted address.",
+          "nextStageId": "pi-clipboard-036-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-clipboard-036-d1b",
+          "optionKey": "trust-prefix",
+          "optionText": "Proceed because the first few characters match and the difference may be a display issue.",
+          "feedback": "A matching prefix does not prove the recipient is correct. Attackers often use addresses that look similar.",
+          "consequence": "Your Pi may be sent to an address controlled by an attacker.",
+          "nextStageId": "pi-clipboard-036-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        },
+        {
+          "id": "pi-clipboard-036-d1c",
+          "optionKey": "ask-suspicious-app",
+          "optionText": "Ask the recently installed bonus app to confirm which address is correct.",
+          "feedback": "Do not trust the app suspected of altering the clipboard. It is not an independent source.",
+          "consequence": "You may rely on the same compromised device or app that caused the mismatch.",
+          "nextStageId": "pi-clipboard-036-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-clipboard-036-d2",
+      "stageKey": "verify-recipient",
+      "type": "decision",
+      "title": "Verify the recipient independently",
+      "prompt": "The seller confirms that the original address is correct. What should you do before trying the payment again?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-clipboard-036-d2a",
+          "optionKey": "fresh-independent-address",
+          "optionText": "Obtain the full address again through a separate trusted channel, compare every character on the final payment screen and only proceed if it matches exactly.",
+          "feedback": "Correct. Independent confirmation and full-address comparison reduce the risk of clipboard substitution and lookalike addresses.",
+          "consequence": "You establish the intended recipient before authorising a transfer.",
+          "nextStageId": "pi-clipboard-036-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-clipboard-036-d2b",
+          "optionKey": "reuse-clipboard",
+          "optionText": "Copy the address again from the same message and immediately confirm without checking the final screen.",
+          "feedback": "If clipboard contents are being replaced, copying again may repeat the problem. Always inspect the final recipient address.",
+          "consequence": "The substituted address may be used again.",
+          "nextStageId": "pi-clipboard-036-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-clipboard-036-d3",
+      "stageKey": "suspect-malicious-app",
+      "type": "decision",
+      "title": "Investigate the suspicious app",
+      "prompt": "You discover that an unofficial app was recently installed and has broad accessibility permissions. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-clipboard-036-d3a",
+          "optionKey": "isolate-remove-secure",
+          "optionText": "Stop using the app, disconnect the device from networks if compromise is suspected, seek trusted technical help to remove it safely, and review other account activity from a separate trusted device.",
+          "feedback": "Correct. Treat the device as potentially compromised. Do not enter wallet secrets or passwords on it while investigating.",
+          "consequence": "You reduce further exposure and begin securing the device and accounts.",
+          "nextStageId": "pi-clipboard-036-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-clipboard-036-d3b",
+          "optionKey": "keep-app-for-bonus",
+          "optionText": "Keep the app installed because it promises Pi bonuses and only remove it if another payment fails.",
+          "feedback": "An unofficial app with broad permissions may continue monitoring or altering data. Do not keep using it for a promised reward.",
+          "consequence": "The device may remain exposed to further address substitution or data theft.",
+          "nextStageId": "pi-clipboard-036-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-clipboard-036-d4",
+      "stageKey": "already-transferred-response",
+      "type": "decision",
+      "title": "You already sent Pi to the wrong address",
+      "prompt": "Suppose you confirmed the substituted address and the transaction has completed. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-clipboard-036-d4a",
+          "optionKey": "preserve-report",
+          "optionText": "Save the transaction ID, destination address, screenshots and app details. Contact the intended recipient separately, report the suspected malware and secure your accounts using a trusted device.",
+          "feedback": "Correct. Preserve evidence and report promptly. Do not assume a completed blockchain transfer can be reversed, and do not pay anyone promising guaranteed recovery.",
+          "consequence": "You limit further exposure and retain evidence for investigation and reporting.",
+          "nextStageId": "pi-clipboard-036-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-clipboard-036-d4b",
+          "optionKey": "pay-recovery-share-secret",
+          "optionText": "Pay an online recovery agent and share your wallet passphrase so they can reverse the transfer.",
+          "feedback": "Never share your passphrase. Recovery agents who guarantee reversals in exchange for fees or secrets may be running another scam.",
+          "consequence": "You risk losing additional funds or remaining wallet assets.",
+          "nextStageId": "pi-clipboard-036-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-clipboard-036-safe",
+      "stageKey": "clipboard-hijack-detected-or-contained",
+      "type": "outcome",
+      "title": "You detected or contained the address substitution",
+      "riskOutcomeScore": 8,
+      "prompt": "You cancelled the mismatched transaction, verified the complete address independently and investigated the suspicious app. Always check the final recipient address before signing a crypto transfer. If a transfer already occurred, preserve evidence and report it without trusting guaranteed recovery offers.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-clipboard-036-risk",
+      "stageKey": "pi-sent-to-substituted-address",
+      "type": "outcome",
+      "title": "Your Pi may have gone to an attacker's wallet",
+      "riskOutcomeScore": 98,
+      "prompt": "The substituted address may belong to an attacker, and a completed blockchain transfer may not be reversible. Stop further payments, preserve the transaction ID and destination address, stop using the suspicious app, and secure exposed accounts from a separate trusted device. Seek qualified technical assistance and report the incident. Never disclose your wallet passphrase or pay a recovery agent promising guaranteed results.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
