@@ -21569,5 +21569,230 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-cloned-profile-020",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-cloned-profile-that-messages-your-friends",
+    "title": "The Cloned Profile That Messages Your Friends",
+    "summary": "A copied social media profile impersonates someone you know and uses familiarity to solicit private information and urgent help.",
+    "scenarioBrief": "A colleague tells you that a new account using your profile photo, name and recent public posts has sent friend requests to several mutual contacts. One friend forwards a message from the account: it claims you changed your phone number and asks for their phone number, workplace details and an urgent transfer. The account has copied your public biography and profile picture, but its username contains an extra character. You need to respond without exposing more personal information or helping the impersonator reach additional people.",
+    "learnerContext": "You can compare the account with your genuine profile, contact friends through existing trusted channels, report impersonation and review what information your public profile exposes. Do not engage with the copied account or publish private screenshots and contact details while warning others.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "learningObjectives": [
+      "Recognise cloned social media profiles that exploit familiarity and public profile information.",
+      "Verify unexpected requests through a separate, previously trusted communication channel.",
+      "Report impersonation and warn mutual contacts without amplifying the fake account.",
+      "Review public profile information that could make impersonation more convincing."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "cloned-profile-evidence",
+        "promptTitle": "Compare the profile and forwarded message",
+        "instructions": "Review the simulated account details and message. Identify the inconsistencies and the safest way to verify the request.",
+        "simulatedEvidence": [
+          {
+            "label": "Profile comparison",
+            "simulated": true,
+            "filename": "profile-comparison.txt",
+            "content": "[SIMULATED] Genuine profile: @ada.okoro. Newly created profile: @ada.okor0 (zero instead of letter o). Both use the same public profile photo and copied biography. The new account has very few posts and is not linked from any established account."
+          },
+          {
+            "label": "Message forwarded by a friend",
+            "simulated": true,
+            "filename": "forwarded-message.txt",
+            "content": "[SIMULATED DM] Hi, I lost access to my old number. Please send me your current number and the name of our office administrator. I also need a quick transfer before a meeting. Keep this between us for now."
+          },
+          {
+            "label": "Platform reporting guidance",
+            "simulated": true,
+            "filename": "platform-reporting-guidance.txt",
+            "content": "[SIMULATED GUIDANCE] Report accounts that impersonate you. Ask affected contacts to report the profile as well. Do not share passwords, verification codes or money in response to an unexpected social media message."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "cloned-profile-q1",
+            "question": "What is the safest way for the friend to confirm whether the request is genuine?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Call or message you using the phone number or contact channel they already had before receiving the request."
+              },
+              {
+                "id": "b",
+                "text": "Reply to the new account and ask it to prove its identity by sharing more personal details."
+              },
+              {
+                "id": "c",
+                "text": "Accept the request because the profile photo and biography look familiar."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A separate, previously trusted channel avoids relying on the potentially compromised social media account. Copied photos and biographies are not proof of identity."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "cloned-profile-1",
+        "stageKey": "identify-cloned-account",
+        "type": "decision",
+        "title": "A second account uses your identity",
+        "prompt": "You compare the profiles and notice a slightly altered username, copied photo and a recently created account. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "cloned-profile-1a",
+            "optionKey": "treat-as-impersonation",
+            "optionText": "Treat the account as an impersonation attempt. Do not accept or engage with it; preserve the profile URL and relevant evidence for reporting.",
+            "feedback": "Correct. A near-identical username and copied public details are warning signs. Preserve enough evidence to report the account without interacting with it.",
+            "consequence": "You avoid giving the impersonator more information or engagement.",
+            "nextStageId": "cloned-profile-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "cloned-profile-1b",
+            "optionKey": "accept-and-investigate",
+            "optionText": "Accept the request and chat with the account to see whether it knows personal details about you.",
+            "feedback": "Personal details may be copied from public posts or guessed. Engaging can expose more information and encourage the impersonator.",
+            "consequence": "The fake account gets another opportunity to manipulate you.",
+            "nextStageId": "cloned-profile-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "cloned-profile-2",
+        "stageKey": "verify-urgent-request",
+        "type": "decision",
+        "title": "A friend receives an urgent request",
+        "prompt": "Your friend receives a message asking for their number, workplace details and an urgent transfer. How should they verify it?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "cloned-profile-2a",
+            "optionKey": "verify-through-known-channel",
+            "optionText": "Ask your friend to contact you using the number or channel they already had, not any contact details supplied by the new account.",
+            "feedback": "Correct. Independent verification through an established channel breaks the impersonator's attempt to control the conversation.",
+            "consequence": "Your friend can confirm that the request did not come from you.",
+            "nextStageId": "cloned-profile-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "cloned-profile-2b",
+            "optionKey": "trust-familiar-details",
+            "optionText": "Tell your friend to trust the request because the account knows your name, workplace and colleagues.",
+            "feedback": "Public posts can reveal names, workplaces and relationships. Familiar details do not authenticate the sender.",
+            "consequence": "Your friend may disclose information or send money to the impersonator.",
+            "nextStageId": "cloned-profile-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "cloned-profile-3",
+        "stageKey": "report-and-alert-contacts",
+        "type": "decision",
+        "title": "Several mutual contacts have received requests",
+        "prompt": "You confirm the account is fake. What is the most responsible way to reduce further harm?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "cloned-profile-3a",
+            "optionKey": "report-and-warn-contacts",
+            "optionText": "Report the profile through the platform and privately alert affected contacts using trusted channels. Ask them not to accept requests or send money.",
+            "feedback": "Correct. Platform reporting and direct, trusted warnings help limit the impersonator's reach without spreading the fake profile.",
+            "consequence": "Mutual contacts receive a clear warning and the platform can review the account.",
+            "nextStageId": "cloned-profile-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "cloned-profile-3b",
+            "optionKey": "reshare-fake-profile-publicly",
+            "optionText": "Repost the fake account's profile link publicly and ask everyone to visit it to identify the impersonator.",
+            "feedback": "Publicly circulating the account can increase its reach and expose more people to the scam. Share warnings without directing people to the profile.",
+            "consequence": "The impersonator may gain more attention and new targets.",
+            "nextStageId": "cloned-profile-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "cloned-profile-4",
+        "stageKey": "reduce-public-profile-exposure",
+        "type": "decision",
+        "title": "Your public profile supplied material for the clone",
+        "prompt": "The impersonator copied your biography, profile photo and workplace information from public posts. What should you do next?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "cloned-profile-4a",
+            "optionKey": "review-public-information",
+            "optionText": "Review profile visibility, remove unnecessary personal or workplace details, limit who can see future posts and check whether old public posts reveal contact or routine information.",
+            "feedback": "Correct. You cannot prevent every copy, but reducing unnecessary public details makes convincing impersonation and targeted social engineering harder.",
+            "consequence": "You reduce the information available for future impersonation attempts.",
+            "nextStageId": "cloned-profile-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "cloned-profile-4b",
+            "optionKey": "publish-more-identifiers",
+            "optionText": "Post your phone number, home area and more personal details publicly so friends can distinguish the real account.",
+            "feedback": "Publishing more identifying information increases your exposure and may give attackers additional material to misuse.",
+            "consequence": "Your public information footprint grows, creating further privacy risks.",
+            "nextStageId": "cloned-profile-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "cloned-profile-safe",
+        "stageKey": "cloned-profile-contained",
+        "type": "outcome",
+        "title": "The impersonation attempt is contained",
+        "riskOutcomeScore": 12,
+        "prompt": "You treated the copied profile as suspicious, verified the request through an established channel, reported the impersonator and warned affected contacts safely. You also reviewed public profile information that could be reused. If anyone has already transferred money or shared sensitive information, they should contact their bank or relevant service provider promptly through official channels and preserve evidence.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "cloned-profile-risk",
+        "stageKey": "cloned-profile-exposure",
+        "type": "outcome",
+        "title": "The impersonator gains more opportunities",
+        "riskOutcomeScore": 86,
+        "prompt": "Engaging with the cloned account, trusting copied personal details, spreading its profile link or publishing additional identifiers can increase exposure. Stop interacting with the account. Warn affected contacts through trusted channels, report the impersonation, and review your public profile. If money or sensitive information has already been shared, contact the relevant bank or service provider immediately through official channels and preserve evidence.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
   }
 ];
