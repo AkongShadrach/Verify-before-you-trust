@@ -22244,5 +22244,230 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-agent-diversion-005",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-pos-agent-who-asks-for-your-otp",
+    "title": "The POS Agent Who Asks for Your OTP",
+    "summary": "A POS agent claims a cash-out failed and asks the customer to disclose an OTP to reverse or complete the transaction.",
+    "scenarioBrief": "You visit a neighbourhood POS outlet to withdraw ₦30,000. The agent processes the transaction and the terminal prints a receipt, but you do not receive the cash. Your phone receives a bank debit alert. The agent says the transaction is stuck and that a reversal can only be completed if you read out the OTP that has just arrived on your phone. The agent also asks you to show the SMS so they can copy the transaction reference. You are worried about losing the money and want the issue resolved quickly. You must decide how to respond and protect your account.",
+    "learnerContext": "An OTP or transaction authentication code is confidential and should never be disclosed to a POS agent or caller. A cash withdrawal dispute should be raised through your bank's official channels. Preserve the receipt, terminal details, time, amount and alert. Do not let anyone use your phone or banking app to complete an unfamiliar process.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 11,
+    "learningObjectives": [
+      "Recognise social engineering that disguises credential theft as a POS reversal process.",
+      "Protect OTPs, PINs and transaction authentication codes during disputed transactions.",
+      "Distinguish a POS agent's explanation from an official bank reversal process.",
+      "Preserve transaction evidence and report disputed cash withdrawals promptly."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "pos-otp-diversion-evidence",
+        "promptTitle": "Investigate the failed cash withdrawal",
+        "instructions": "Review the simulated POS receipt, bank alert and agent's instructions. Determine which information must remain confidential and how the dispute should be raised.",
+        "simulatedEvidence": [
+          {
+            "label": "POS transaction receipt",
+            "simulated": true,
+            "filename": "pos-withdrawal-receipt.txt",
+            "content": "[SIMULATED RECEIPT] Transaction type: Cash withdrawal. Amount: ₦30,000.00. Status printed: Processing/Please contact bank. Terminal ID: POS-771204. Date/time: 10:42."
+          },
+          {
+            "label": "Bank debit alert",
+            "simulated": true,
+            "filename": "bank-debit-alert.txt",
+            "content": "[SIMULATED SMS] Debit: ₦30,000.00. POS withdrawal. Available balance reduced. If you did not receive the cash, contact your bank through official channels. Never disclose your PIN or OTP."
+          },
+          {
+            "label": "POS agent's instruction",
+            "simulated": true,
+            "filename": "agent-reversal-instruction.txt",
+            "content": "[SIMULATED MESSAGE] 'The reversal is pending. Read the six-digit code that just came to your phone so I can complete the reversal. I also need to see the full SMS.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pos-otp-diversion-q1",
+            "question": "What is the most dangerous part of the agent's instruction?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The agent asks you to disclose a one-time code and show a private bank message."
+              },
+              {
+                "id": "b",
+                "text": "The receipt contains a terminal ID and transaction time."
+              },
+              {
+                "id": "c",
+                "text": "The agent says the transaction is pending."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "An OTP may authorise access, a transaction or an account change. A POS agent does not need you to disclose it to report a failed cash withdrawal."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pos-otp-1",
+        "stageKey": "protect-one-time-code",
+        "type": "decision",
+        "title": "The agent asks you to read out the OTP",
+        "prompt": "A six-digit code arrives on your phone. The agent says it is required to reverse the failed withdrawal. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pos-otp-1a",
+            "optionKey": "refuse-otp-disclosure",
+            "optionText": "Do not read out, forward or display the OTP. Tell the agent you will handle the dispute directly with your bank through an official channel.",
+            "feedback": "Correct. OTPs and authentication codes are private. A request to disclose one during a supposed reversal is a serious social-engineering warning.",
+            "consequence": "Your authentication code remains under your control.",
+            "nextStageId": "pos-otp-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "pos-otp-1b",
+            "optionKey": "share-code-for-reversal",
+            "optionText": "Read the code to the agent because they claim it is needed to complete the reversal.",
+            "feedback": "An OTP can authorise an action on your account. Sharing it may allow the agent or an accomplice to approve an unauthorised transaction or access.",
+            "consequence": "Your account may be exposed to unauthorised activity.",
+            "nextStageId": "pos-otp-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 32
+          }
+        ]
+      },
+      {
+        "id": "pos-otp-2",
+        "stageKey": "secure-phone-and-bank-session",
+        "type": "decision",
+        "title": "The agent asks to inspect your phone",
+        "prompt": "The agent asks you to hand over your phone and open your bank SMS so they can copy the transaction details. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pos-otp-2a",
+            "optionKey": "keep-device-private",
+            "optionText": "Keep your phone with you. Do not reveal private messages or allow the agent to operate your banking app. Share only the transaction details needed through your bank's official dispute channel.",
+            "feedback": "Correct. Your phone and bank messages can contain authentication information. Keep control of your device and submit relevant evidence directly to your bank.",
+            "consequence": "The agent cannot inspect private messages or interact with your banking session.",
+            "nextStageId": "pos-otp-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "pos-otp-2b",
+            "optionKey": "hand-over-phone",
+            "optionText": "Hand over the unlocked phone so the agent can follow the reversal steps for you.",
+            "feedback": "An unlocked phone may expose banking messages, personal data and active sessions. Do not let an unverified person operate your device.",
+            "consequence": "Your private banking information may be exposed.",
+            "nextStageId": "pos-otp-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 26
+          }
+        ]
+      },
+      {
+        "id": "pos-otp-3",
+        "stageKey": "verify-reversal-process",
+        "type": "decision",
+        "title": "The agent insists the bank requires their assistance",
+        "prompt": "The agent says they are an authorised banking partner and that the reversal cannot proceed unless you follow their instructions. How should you verify this claim?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pos-otp-3a",
+            "optionKey": "contact-bank-independent-channel",
+            "optionText": "End the discussion about OTPs and contact your bank using its official app, card details or independently located customer-care contact. Ask the bank to trace the disputed withdrawal.",
+            "feedback": "Correct. The bank can explain the dispute and reversal process through its official channels. Do not rely on the agent's claim or contact details.",
+            "consequence": "The dispute is handled through a channel independent of the POS agent.",
+            "nextStageId": "pos-otp-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "pos-otp-3b",
+            "optionKey": "trust-agent-authority-claim",
+            "optionText": "Follow the agent's steps because POS operators work with banks and should know the reversal procedure.",
+            "feedback": "A business relationship does not authorise an agent to collect your OTP or access your phone. Verify the process directly with your bank.",
+            "consequence": "You may be manipulated into approving an action you did not intend.",
+            "nextStageId": "pos-otp-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "pos-otp-4",
+        "stageKey": "preserve-dispute-evidence",
+        "type": "decision",
+        "title": "You are ready to report the missing cash",
+        "prompt": "Which evidence should you preserve and provide to your bank through its official dispute process?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pos-otp-4a",
+            "optionKey": "preserve-receipt-alert-terminal-details",
+            "optionText": "Keep the POS receipt, debit alert, amount, date and time, terminal ID and outlet details. Record that no cash was dispensed and request a dispute reference from the bank.",
+            "feedback": "Correct. These details help the bank identify and investigate the transaction. Preserve the evidence securely and follow the bank's instructions.",
+            "consequence": "Your dispute is documented with useful transaction evidence.",
+            "nextStageId": "pos-otp-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "pos-otp-4b",
+            "optionKey": "discard-receipt-no-formal-report",
+            "optionText": "Discard the receipt and rely on the POS agent to resolve the issue informally.",
+            "feedback": "Without the receipt and a formal bank report, it may be harder to trace the terminal transaction and follow up on the missing cash.",
+            "consequence": "The dispute may be delayed or become harder to investigate.",
+            "nextStageId": "pos-otp-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "pos-otp-safe",
+        "stageKey": "pos-dispute-reported-safely",
+        "type": "outcome",
+        "title": "You protect your credentials and report the missing cash",
+        "riskOutcomeScore": 10,
+        "prompt": "You kept your OTP private, maintained control of your phone, verified the dispute process directly with your bank and preserved the receipt and transaction details. Keep the bank's dispute reference and monitor your account. If you disclosed an OTP or suspect an unauthorised action, contact the bank immediately through its official channel and secure the affected account.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pos-otp-risk",
+        "stageKey": "pos-dispute-credential-exposure",
+        "type": "outcome",
+        "title": "The reversal request becomes a credential risk",
+        "riskOutcomeScore": 92,
+        "prompt": "Disclosing an OTP or handing an unlocked phone to an unverified agent may expose your account to unauthorised activity. Stop the interaction. Contact your bank immediately through its official app or independently verified number, report the suspected credential exposure and disputed withdrawal, block or secure affected services as advised, and preserve all transaction evidence.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
   }
 ];
