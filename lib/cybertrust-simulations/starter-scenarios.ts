@@ -10800,8 +10800,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageKey: "safe-contactless-payment-outcome",
         type: "outcome",
         title: "Payment settings and transaction status verified",
-        prompt: "You refused the unofficial APK, checked the supported payment method through trusted settings and verified the transaction privately before deciding whether to retry or use another payment method.",
-        consequence: "Your device and payment information remain under your control, and you avoid an unverified installation or accidental duplicate payment.",
+        prompt: "You refused the unofficial APK, checked the supported payment method through trusted settings and verified the transaction privately before deciding whether to retry or use another payment method. Your device and payment information remain under your control, and you avoid an unverified installation or accidental duplicate payment.",
         isEntry: false,
         stageOrder: 4,
         options: []
@@ -10811,8 +10810,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageKey: "unsafe-contactless-payment-outcome",
         type: "outcome",
         title: "The payment process introduced avoidable risk",
-        prompt: "You followed unverified instructions, installed an unofficial payment helper, shared private banking information or repeated a payment without confirming its status.",
-        consequence: "Untrusted software, exposed financial information or duplicate payment attempts may create additional security and financial problems.",
+        prompt: "You followed unverified instructions, installed an unofficial payment helper, shared private banking information or repeated a payment without confirming its status. Untrusted software, exposed financial information or duplicate payment attempts may create additional security and financial problems.",
         isEntry: false,
         stageOrder: 5,
         options: []
@@ -10970,8 +10968,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageKey: "verified-personal-device-management",
         type: "outcome",
         title: "Your work profile is enrolled through the verified route",
-        prompt: "You independently confirmed the rollout, checked the provider and enrolment mode, reviewed the privacy information and used the official company portal rather than the unverified message link.",
-        consequence: "You reduce the risk of unauthorised device management and make an informed decision about separating work and personal activity.",
+        prompt: "You independently confirmed the rollout, checked the provider and enrolment mode, reviewed the privacy information and used the official company portal rather than the unverified message link. You reduce the risk of unauthorised device management and make an informed decision about separating work and personal activity.",
         isEntry: false,
         stageOrder: 4,
         options: []
@@ -10981,8 +10978,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageKey: "unsafe-device-management-outcome",
         type: "outcome",
         title: "Your personal phone may be under unauthorised management",
-        prompt: "You trusted an unverified link, approved management without understanding its scope or proceeded without confirming the approved enrolment route.",
-        consequence: "An unauthorised management profile or application may expose information or enable device restrictions and remote actions, depending on the privileges granted.",
+        prompt: "You trusted an unverified link, approved management without understanding its scope or proceeded without confirming the approved enrolment route. An unauthorised management profile or application may expose information or enable device restrictions and remote actions, depending on the privileges granted.",
         isEntry: false,
         stageOrder: 5,
         options: []
