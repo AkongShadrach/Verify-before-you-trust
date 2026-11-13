@@ -8679,5 +8679,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-bank-transfer-alert-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-bank-transfer-alert-payment-proof-scam",
+    title: "The Customer Who Shows a Fake Bank Transfer Alert",
+    summary: "A customer claims to have paid for goods and shows an SMS alert or transfer receipt, but the merchant's own bank account has not been credited.",
+    scenarioBrief: "You are helping at a small shop in Nigeria. A customer buys several items and shows a bank transfer receipt and an SMS notification as proof of payment. They insist that the transfer is complete and ask you to release the goods quickly. Your own banking app does not show the credit. The customer says the network is delaying the update. Decide how to verify the payment and what to do if goods have already been released.",
+    learnerContext: "Fake payment alert and merchant fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise that screenshots and SMS notifications are not conclusive proof that a payment has settled.",
+      "Verify incoming transfers using the merchant's own bank or payment-provider account and official channels.",
+      "Respond safely to pressure, network-delay explanations and claims of overpayment or reversal.",
+      "Preserve transaction evidence and report suspected payment fraud promptly."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-bank-alert-001",
+        promptTitle: "Review the customer's payment proof",
+        instructions: "Examine these fictional payment messages and receipt details. They are simulated training evidence and do not refer to a real bank, account, customer or transaction.",
+        simulatedEvidence: [
+          {
+            label: "Fictional transfer receipt",
+            filename: "SIMULATED_transfer_receipt.txt",
+            content: "[SIMULATED RECEIPT — FICTIONAL]\nAmount: ₦185,000\nBeneficiary: SAMPLE MERCHANT\nStatus shown on image: SUCCESSFUL\nReference: DEMO-TRX-000123\n\nThe customer presents this image on a phone. The merchant's own bank or payment-provider account does not show the expected credit.\n\nTraining clue: a receipt image can be edited or may relate to a different transaction. Confirm the credit independently in your own account.",
+            simulated: true
+          },
+          {
+            label: "Fictional SMS notification",
+            filename: "SIMULATED_bank_sms.txt",
+            content: "[SIMULATED SMS — FICTIONAL]\nCREDIT ALERT: Your account has been credited with NGN 185,000.00. Ref: DEMO-TRX-000123.\n\nThe sender name appears similar to a bank notification, but the message is displayed on the customer's device and is not independently verified.\n\nTraining clue: sender names and displayed messages can be spoofed. Do not rely on a customer's phone as proof that your account received funds.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "bank-alert-q1",
+            question: "What should a merchant do when a customer shows a transfer receipt but the merchant's account has not been credited?",
+            options: [
+              { id: "a", text: "Release the goods because the receipt image says successful" },
+              { id: "b", text: "Wait and verify the credit in the merchant's own bank or payment-provider account through an official channel" },
+              { id: "c", text: "Accept the customer's SMS as proof and resolve any difference later" }
+            ],
+            correctOptionId: "b",
+            explanation: "A screenshot or SMS displayed by the payer does not prove that the merchant received the money. Confirm the credit in your own account or with your provider through an official channel before releasing goods."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "bank-alert-1",
+        stageKey: "customer-shows-payment-proof",
+        type: "decision",
+        title: "A customer says the transfer is complete",
+        prompt: "The customer shows a successful transfer receipt and asks you to hand over the goods. Your own account does not show the payment. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "bank-alert-1a",
+            optionKey: "verify-in-own-account",
+            optionText: "Check your own bank or payment-provider account and confirm the credit through an official channel before releasing the goods.",
+            feedback: "Correct. The beneficiary must confirm receipt in their own account. The payer's screenshot is not proof of settlement.",
+            consequence: "You keep control of the goods until the payment is independently confirmed.",
+            nextStageId: "bank-alert-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "bank-alert-1b",
+            optionKey: "release-on-screenshot",
+            optionText: "Release the goods because the receipt contains your business name and says successful.",
+            feedback: "A receipt can be altered or refer to a transaction that did not reach your account. Verify the credit yourself.",
+            consequence: "You may lose goods without receiving payment.",
+            nextStageId: "bank-alert-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "bank-alert-2a",
+        stageKey: "no-credit-visible",
+        type: "decision",
+        title: "The credit is not visible",
+        prompt: "The customer says the bank network is slow and asks you to trust the receipt. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "bank-alert-2a1",
+            optionKey: "wait-for-confirmed-credit",
+            optionText: "Explain that you can release the goods once the credit appears in your account or your provider confirms it through an official channel.",
+            feedback: "Correct. A claimed network delay does not change the need to confirm receipt before handing over goods.",
+            consequence: "You avoid turning an unconfirmed payment into a business loss.",
+            nextStageId: "bank-alert-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "bank-alert-2a2",
+            optionKey: "trust-customer-network-explanation",
+            optionText: "Accept the customer's explanation and release the goods while waiting for the alert to arrive.",
+            feedback: "Do not release goods based on a promise that payment will appear later. Confirm receipt first.",
+            consequence: "You expose the business to a loss if no payment was made.",
+            nextStageId: "bank-alert-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "bank-alert-2b",
+        stageKey: "goods-released-unconfirmed",
+        type: "decision",
+        title: "You released the goods before confirming payment",
+        prompt: "The customer has left with the goods. Your account still shows no credit. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "bank-alert-2b1",
+            optionKey: "preserve-details-and-contact-provider",
+            optionText: "Preserve the receipt, messages, CCTV or sales records and customer details lawfully available, then contact your bank or payment provider through an official channel.",
+            feedback: "Correct. Preserve the records and ask your provider to check whether any transfer was received. Report suspected fraud through appropriate channels.",
+            consequence: "You preserve evidence and begin a formal enquiry without relying on the customer's claims.",
+            nextStageId: "bank-alert-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "bank-alert-2b2",
+            optionKey: "send-more-goods-to-resolve",
+            optionText: "Send the customer additional goods or a refund to settle the disagreement quickly.",
+            feedback: "Do not send more value when the original payment is unconfirmed. First establish what happened through your provider.",
+            consequence: "You may increase the loss from an unverified transaction.",
+            nextStageId: "bank-alert-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "bank-alert-3a",
+        stageKey: "customer-offers-alternate-proof",
+        type: "decision",
+        title: "The customer offers another screenshot",
+        prompt: "The customer sends a second screenshot and says it proves the transaction was successful. Your account still shows no credit. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "bank-alert-3a1",
+            optionKey: "rely-on-provider-confirmation",
+            optionText: "Ignore screenshots as settlement proof and ask your bank or payment provider to confirm the transaction using your own account details.",
+            feedback: "Correct. Use your provider's official app, statement or verified support channel. Do not use a phone number supplied by the customer.",
+            consequence: "You rely on the financial institution's records rather than customer-provided images.",
+            nextStageId: "bank-alert-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "bank-alert-3a2",
+            optionKey: "accept-second-screenshot",
+            optionText: "Accept the second screenshot because two images make the payment more convincing.",
+            feedback: "Multiple screenshots can still be fabricated or refer to the same unconfirmed transfer.",
+            consequence: "You may mistake repeated claims for independent payment confirmation.",
+            nextStageId: "bank-alert-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "bank-alert-3b",
+        stageKey: "customer-pressures-release",
+        type: "decision",
+        title: "The customer becomes impatient",
+        prompt: "The customer raises their voice and says you are accusing them of dishonesty. What is the safest response?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "bank-alert-3b1",
+            optionKey: "calm-payment-policy",
+            optionText: "Stay calm and explain that the same payment-confirmation rule applies to every customer: goods are released only after the credit is confirmed.",
+            feedback: "Correct. Apply a consistent business process without making personal accusations or escalating the confrontation.",
+            consequence: "You maintain a professional boundary and protect the transaction.",
+            nextStageId: "bank-alert-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "bank-alert-3b2",
+            optionKey: "give-in-to-pressure",
+            optionText: "Release the goods to avoid an argument and trust that the transfer will eventually arrive.",
+            feedback: "Pressure does not confirm payment. Keep the goods until your account or provider confirms receipt.",
+            consequence: "You accept a financial risk to end an uncomfortable conversation.",
+            nextStageId: "bank-alert-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "bank-alert-3c",
+        stageKey: "customer-claims-overpayment",
+        type: "decision",
+        title: "A new message claims an overpayment",
+        prompt: "The customer later sends an edited-looking alert claiming they accidentally transferred too much and asks you to refund the difference. Your account still shows no credit. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "bank-alert-3c1",
+            optionKey: "never-refund-unreceived-funds",
+            optionText: "Do not refund anything. Check your own account and contact your provider through an official channel to establish whether any funds were actually received.",
+            feedback: "Correct. Never return an alleged overpayment that does not appear as cleared funds in your own account.",
+            consequence: "You avoid sending your own money in response to a fabricated overpayment claim.",
+            nextStageId: "bank-alert-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "bank-alert-3c2",
+            optionKey: "refund-claimed-overpayment",
+            optionText: "Refund the difference to the account number the customer sends so the matter can be closed.",
+            feedback: "A claimed overpayment is not proof that money arrived. You could send your own funds to a fraudster.",
+            consequence: "You may lose additional money through a fake refund request.",
+            nextStageId: "bank-alert-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "bank-alert-3d",
+        stageKey: "merchant-reports-suspected-fraud",
+        type: "decision",
+        title: "You suspect the payment alert was fabricated",
+        prompt: "You have evidence that the customer may have used a fake alert and the goods are gone. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "bank-alert-3d1",
+            optionKey: "make-formal-report",
+            optionText: "Keep the original records, report the incident to your bank or payment provider and the appropriate authorities, and avoid publicly posting sensitive customer or account data.",
+            feedback: "Correct. Preserve evidence and use official reporting channels. Protect personal information while the matter is investigated.",
+            consequence: "You support a proper investigation and avoid creating additional privacy or safety risks.",
+            nextStageId: "bank-alert-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "bank-alert-3d2",
+            optionKey: "publicly-post-customer-details",
+            optionText: "Post the customer's phone number, face and bank details publicly to force a response.",
+            feedback: "Publicly exposing personal or financial details can harm the wrong person and create legal and privacy risks. Use official reporting channels.",
+            consequence: "You may create further harm and compromise a proper investigation.",
+            nextStageId: "bank-alert-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "bank-alert-safe",
+        stageKey: "payment-confirmed-outcome",
+        type: "outcome",
+        title: "You verified the payment before release",
+        prompt: "You used your own bank or payment-provider account to confirm that funds were received before handing over goods. A payer's screenshot, SMS or verbal assurance is not enough. Maintain a consistent payment-confirmation process for every customer, and keep transaction records securely.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "bank-alert-caution",
+        stageKey: "exposure-limited-outcome",
+        type: "outcome",
+        title: "You have limited further exposure",
+        prompt: "You stopped further transfers or refunds and began checking the transaction through official channels. Preserve the customer's payment proof, messages, transaction references, sales records and any relevant CCTV according to your retention and privacy practices. Contact your bank or payment provider promptly and report suspected fraud through appropriate channels.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "bank-alert-risk",
+        stageKey: "financial-loss-outcome",
+        type: "outcome",
+        title: "Your goods or money may be at risk",
+        prompt: "Do not release more goods or send a refund for funds that are not confirmed in your account. Preserve the original messages, receipt images, phone number, sales records and transaction details. Contact your bank or payment provider promptly through an official channel and report the suspected fraud. Avoid publicly sharing sensitive personal or financial information.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
