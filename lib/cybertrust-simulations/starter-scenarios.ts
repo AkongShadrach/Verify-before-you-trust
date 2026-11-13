@@ -34828,4 +34828,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "school-fee-014-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your payment may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Preserve the messages, phone number, profile and payment instructions. Notify the real school and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-fake-estate-security-levy-015",
+    categoryId: "social-engineering",
+    slug: "fake-estate-security-levy-collector",
+    title: "A Fake Estate Chairman Demands an Urgent Security Levy",
+    summary: "A scammer impersonates an estate association official and pressures residents to pay an urgent security levy into a personal account.",
+    scenarioBrief: "Residents of an estate in Calabar receive a WhatsApp broadcast from a number using the estate chairman's name and photograph. The sender claims that armed-robbery incidents have increased and that every household must pay ₦18,000 for emergency security equipment before 6:00 p.m. The message says the estate's usual account is under review and supplies a personal bank account. It warns that households that fail to pay will not receive the new security patrol service. The sender tells residents not to contact the estate office because the committee is handling a sensitive matter.",
+    learnerContext: "Estate association impersonation • Community payment fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise impersonation of estate association leaders in resident messaging groups.",
+      "Identify fear, urgent deadlines and threats to community safety as social engineering tactics.",
+      "Verify levies and community projects through established estate governance channels.",
+      "Preserve suspicious payment requests and report impersonation without spreading unverified claims."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-estate-levy-015",
+        promptTitle: "Inspect the emergency security levy notice",
+        instructions: "Review the fictional estate WhatsApp broadcast and payment details. Identify the signs of impersonation and determine how residents can verify the levy and the approved beneficiary.",
+        simulatedEvidence: [
+          {
+            label: "Fictional estate security levy broadcast",
+            filename: "SIMULATED_estate_emergency_security_levy.txt",
+            content: "[SIMULATED WHATSAPP BROADCAST — FICTIONAL]\nURGENT NOTICE TO ALL RESIDENTS: Due to recent security concerns, every household must pay ₦18,000 for emergency patrol equipment before 6:00 p.m. today. The estate account is temporarily unavailable. Transfer to the personal account below and send your receipt here. Households that fail to pay may be excluded from the new patrol service. Do not call the estate office; the committee is handling a sensitive matter.\nTraining clues: unverified sender; fear and exclusion threats; same-day deadline; personal beneficiary; instruction to avoid the established estate office.",
+            simulated: true
+          },
+          {
+            label: "Fictional estate payment and approval record",
+            filename: "SIMULATED_estate_levy_approval_check.txt",
+            content: "[SIMULATED ESTATE RECORD — NOT A REAL ESTATE DOCUMENT]\nApproved levy circular: Not found in the official resident notice archive\nCommittee approval/minutes: Not supplied\nEstablished estate payment channel: Association account managed by the treasurer\nBeneficiary in WhatsApp message: Individual personal account\nTraining clues: no verifiable committee approval; payment route differs from the established process; no official receipt or levy reference.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-estate-levy-q1",
+            question: "What makes the emergency levy message suspicious?",
+            options: [
+              { id: "a", text: "It discusses estate security, which is a normal concern for residents" },
+              { id: "b", text: "It combines a frightening security claim, an urgent deadline, a personal account and pressure not to contact the estate office" },
+              { id: "c", text: "It asks residents to keep a record of any payment they make" }
+            ],
+            correctOptionId: "b",
+            explanation: "A genuine security concern does not remove the need for transparent approval and payment procedures. Fear, urgency, secrecy and a personal beneficiary are warning signs that require independent checks."
+          },
+          {
+            id: "fake-estate-levy-q2",
+            question: "What is the safest way for a resident to verify the levy?",
+            options: [
+              { id: "a", text: "Contact the estate office or treasurer using previously verified details and confirm the committee approval and official payment account" },
+              { id: "b", text: "Pay immediately because security is more important than checking the account" },
+              { id: "c", text: "Ask the sender to forward another resident's bank statement as proof" }
+            ],
+            correctOptionId: "a",
+            explanation: "Confirm the levy with an authorised estate representative through a known channel. Check the approval, amount, purpose, beneficiary and receipt process before transferring funds."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "estate-levy-015-1",
+        stageKey: "urgent-security-levy",
+        type: "decision",
+        title: "An urgent security payment request appears",
+        prompt: "A WhatsApp account using the estate chairman's photograph demands ₦18,000 from every household today and provides a personal bank account. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "estate-levy-015-1a", optionKey: "verify-with-estate-office", optionText: "Do not transfer money yet. Contact the estate office or treasurer using a number you already know and confirm the levy and approved account.", feedback: "Correct. A familiar name or photograph does not prove the sender is an authorised estate officer. Verify the decision and payment route independently.", consequence: "You avoid sending a community payment to an unverified personal account.", nextStageId: "estate-levy-015-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "estate-levy-015-1b", optionKey: "pay-to-protect-estate", optionText: "Pay immediately because the message says the estate may exclude your household from security patrols.", feedback: "Threats involving personal safety can create panic. They do not justify bypassing the estate's established approval and payment process.", consequence: "Your payment may go to an impersonator and the estate may not receive it.", nextStageId: "estate-levy-015-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "estate-levy-015-2a",
+        stageKey: "independent-committee-check",
+        type: "decision",
+        title: "The sender discourages residents from checking",
+        prompt: "The sender says the matter is sensitive and that contacting the treasurer will delay the security project. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "estate-levy-015-2a1", optionKey: "confirm-committee-approval", optionText: "Continue with the independent check. Ask an authorised representative to confirm the committee approval, levy amount, beneficiary and official receipt process.", feedback: "Good. A legitimate project should have an accountable approval and payment process that residents can verify.", consequence: "You establish whether the levy is genuine before paying.", nextStageId: "estate-levy-015-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "estate-levy-015-2a2", optionKey: "obey-no-contact-instruction", optionText: "Avoid contacting the estate office and pay because the sender says the project is sensitive.", feedback: "A demand to avoid the normal authority is a warning sign. Verify through an established channel even when a project is urgent.", consequence: "The sender keeps you away from the people who can confirm the request.", nextStageId: "estate-levy-015-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "estate-levy-015-2b",
+        stageKey: "after-suspicious-levy-payment",
+        type: "decision",
+        title: "The sender demands an additional equipment fee",
+        prompt: "After you pay ₦18,000, the sender claims the patrol equipment costs more than expected and asks for another ₦9,500. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "estate-levy-015-2b1", optionKey: "stop-payment-report-transfer", optionText: "Do not send more money. Contact your bank through its official channel, preserve the transaction reference and messages, and notify the real estate association.", feedback: "Correct. Stop further payments and report the transfer promptly. The estate association can confirm whether any approved levy exists.", consequence: "You limit further loss and preserve evidence for a report.", nextStageId: "estate-levy-015-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "estate-levy-015-2b2", optionKey: "pay-extra-equipment-fee", optionText: "Pay the extra amount because the estate may need more equipment to protect residents.", feedback: "A follow-up demand does not validate the original payment. Stop and confirm with the authorised association through a trusted channel.", consequence: "The impersonator may collect additional money.", nextStageId: "estate-levy-015-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "estate-levy-015-3a",
+        stageKey: "report-fake-estate-notice",
+        type: "decision",
+        title: "The treasurer confirms there was no levy",
+        prompt: "The treasurer confirms that the committee did not approve the ₦18,000 levy and that the WhatsApp number is not the chairman's. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "estate-levy-015-3a1", optionKey: "preserve-and-alert-residents", optionText: "Preserve the number, profile, messages and payment details. Report the account to WhatsApp and alert residents through the estate's official communication channel.", feedback: "Correct. Preserve evidence and warn residents through a trusted channel so the fraudulent notice is not mistaken for an official levy.", consequence: "The association can document the impersonation and help residents avoid payment.", nextStageId: "estate-levy-015-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "estate-levy-015-3a2", optionKey: "delete-without-reporting", optionText: "Delete the message and say nothing because the treasurer has already confirmed it is fake.", feedback: "Keeping evidence and alerting residents can prevent further losses. Do not delete the only record of the impersonation attempt.", consequence: "Other residents may still pay the fraudulent account.", nextStageId: "estate-levy-015-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "estate-levy-015-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected the estate community", prompt: "You confirmed the levy through an authorised estate representative, refused the unverified personal-account transfer and reported the impersonation. Genuine estate levies should be supported by an approved notice, transparent committee process and confirmed association payment channel.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "estate-levy-015-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the worst outcome but left a gap", prompt: "You did not complete independent verification or reporting. Contact the estate office or treasurer through known details, preserve the suspicious message and alert residents through an established channel. Do not allow fear about security to bypass normal financial controls.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "estate-levy-015-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your levy payment may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Preserve the messages, number, profile and payment instructions. Notify the real estate association and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
