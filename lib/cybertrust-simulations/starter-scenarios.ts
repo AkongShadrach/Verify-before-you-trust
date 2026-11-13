@@ -29643,4 +29643,272 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-cloud-backup-passphrase-exposure-037",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-wallet-cloud-backup-passphrase-exposure",
+  "title": "Your Pi Wallet Passphrase Is Exposed in a Cloud Backup",
+  "summary": "A phone backup or synced cloud note exposes a saved Pi wallet passphrase after the linked cloud account is accessed by an attacker.",
+  "scenarioBrief": "You once saved your Pi wallet passphrase in a phone note and allowed it to sync to your cloud account so you would not lose it. You receive an unfamiliar sign-in alert for that account. Soon after, you notice an attempt to access your wallet. The attacker may have found the recovery phrase in the synced note or backup. You must respond without sharing the phrase, trusting unsolicited recovery agents or assuming that changing your email password changes the wallet passphrase.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Passphrase protection • Cloud account security • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise that a wallet passphrase stored in synced notes, email, screenshots or cloud backups can be exposed if the storage account is compromised.",
+    "Understand that anyone with the wallet passphrase may be able to control the wallet and that the phrase must never be shared.",
+    "Secure compromised cloud and email accounts from a trusted device without entering the exposed phrase into suspicious pages or apps.",
+    "Respond to suspected wallet compromise by preserving evidence, checking activity and avoiding fake recovery services."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-cloud-backup-037",
+      "promptTitle": "Review the cloud account alert and saved note",
+      "instructions": "Inspect the simulated cloud sign-in alert, synced note and wallet activity notice. Determine how the recovery phrase may have been exposed and choose the safest containment steps.",
+      "simulatedEvidence": [
+        {
+          "label": "Cloud account sign-in alert",
+          "simulated": true,
+          "filename": "cloud-login-alert.txt",
+          "content": "[SIMULATED SECURITY ALERT] A new sign-in was detected from an unfamiliar Android device and an unrecognised location. The account is also configured to sync Notes and device backups. You did not initiate this sign-in. Training clue: treat the cloud account as potentially compromised."
+        },
+        {
+          "label": "Synced note discovered in cloud storage",
+          "simulated": true,
+          "filename": "synced-wallet-note.txt",
+          "content": "[SIMULATED CLOUD NOTE] Title: Pi wallet backup. Body: A 24-word wallet passphrase has been typed into this note. The note is synchronised across devices and included in the account's cloud backup. Training clue: a cloud-synced copy can be exposed if the storage account or a connected device is compromised. Do not reproduce or enter any real passphrase."
+        },
+        {
+          "label": "Wallet security notification",
+          "simulated": true,
+          "filename": "wallet-activity-notice.txt",
+          "content": "[SIMULATED WALLET NOTICE] You receive an unexpected message claiming that someone has attempted to access your wallet. The message includes a link to 'secure your wallet' and asks you to enter the passphrase. Training clue: do not use links in unsolicited messages; verify through the official wallet app or trusted official channels."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-cloud-backup-q1",
+          "question": "Why is saving a wallet passphrase in a cloud-synced note dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cloud syncing automatically encrypts every note so no one else can access it."
+            },
+            {
+              "id": "b",
+              "text": "If the cloud account or a connected device is compromised, the synced copy may expose the passphrase to an attacker."
+            },
+            {
+              "id": "c",
+              "text": "It is safe as long as the note title does not mention Pi."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A cloud account compromise can expose synced files, notes or backups. Keep wallet recovery phrases offline and never store them in email, screenshots, cloud notes or shared files."
+        },
+        {
+          "id": "pi-cloud-backup-q2",
+          "question": "What should you do if you believe someone has obtained your wallet passphrase?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Enter the phrase into the security link to see whether it is still valid."
+            },
+            {
+              "id": "b",
+              "text": "Send the phrase to a support agent who promises to lock the wallet."
+            },
+            {
+              "id": "c",
+              "text": "Use official wallet guidance from a trusted device, treat the wallet as compromised, preserve evidence and never disclose the phrase to anyone."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Anyone who obtains the passphrase may be able to control the wallet. Do not type it into unsolicited links or share it with support or recovery agents. Follow official wallet guidance and understand that assets already transferred may not be recoverable."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-cloud-backup-037-d1",
+      "stageKey": "cloud-alert-and-note",
+      "type": "decision",
+      "title": "An unfamiliar sign-in appears",
+      "prompt": "You receive an alert about an unfamiliar sign-in to the cloud account where you once saved your Pi wallet passphrase. What is your first response?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-cloud-backup-037-d1a",
+          "optionKey": "treat-as-compromised",
+          "optionText": "Do not open the alert link. From a trusted device, go directly to the cloud provider's official app or website and review the sign-in activity.",
+          "feedback": "Correct. Navigate independently to the provider instead of trusting links in unexpected alerts.",
+          "consequence": "You avoid a possible phishing link and begin checking the account through a trusted route.",
+          "nextStageId": "pi-cloud-backup-037-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-cloud-backup-037-d1b",
+          "optionKey": "click-alert-link",
+          "optionText": "Tap the link in the alert and enter your cloud password and wallet passphrase to confirm ownership.",
+          "feedback": "The link may lead to a phishing page. A cloud provider does not need your wallet passphrase to secure the cloud account.",
+          "consequence": "You may disclose both cloud credentials and the wallet recovery phrase to an attacker.",
+          "nextStageId": "pi-cloud-backup-037-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        },
+        {
+          "id": "pi-cloud-backup-037-d1c",
+          "optionKey": "ignore-alert",
+          "optionText": "Ignore the alert because you have not noticed any missing Pi.",
+          "feedback": "An unfamiliar sign-in can expose saved notes and backups even before a transfer is visible.",
+          "consequence": "An attacker may continue accessing synced data and the saved passphrase.",
+          "nextStageId": "pi-cloud-backup-037-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "pi-cloud-backup-037-d2",
+      "stageKey": "secure-cloud-account",
+      "type": "decision",
+      "title": "Secure the cloud account",
+      "prompt": "You confirm an unfamiliar device accessed the cloud account. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-cloud-backup-037-d2a",
+          "optionKey": "secure-from-trusted-device",
+          "optionText": "From a trusted, clean device, change the cloud account password, revoke unfamiliar sessions and review recovery methods and connected devices. Enable strong multi-factor protection where available.",
+          "feedback": "Correct. Secure the storage account and remove unauthorised access using the provider's official security controls.",
+          "consequence": "You reduce the chance that the attacker can continue reading synced files and backups.",
+          "nextStageId": "pi-cloud-backup-037-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-cloud-backup-037-d2b",
+          "optionKey": "reply-to-attacker",
+          "optionText": "Reply to the sign-in notification and ask the unknown device owner to log out.",
+          "feedback": "Do not negotiate with an unknown person who may be the attacker. Use the provider's account-security controls.",
+          "consequence": "The attacker may remain signed in and retain access to your data.",
+          "nextStageId": "pi-cloud-backup-037-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-cloud-backup-037-d3",
+      "stageKey": "handle-exposed-passphrase",
+      "type": "decision",
+      "title": "Treat the passphrase as exposed",
+      "prompt": "You find the old note containing your wallet passphrase in cloud storage. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-cloud-backup-037-d3a",
+          "optionKey": "official-wallet-guidance",
+          "optionText": "Assume the passphrase is compromised. Stop using the exposed copy, do not enter it into any link or message, and follow the wallet provider's official guidance from a trusted device for protecting any remaining assets. Preserve relevant evidence.",
+          "feedback": "Correct. A passphrase exposed to an attacker must be treated as compromised. Follow official wallet guidance; do not improvise or trust third-party recovery instructions.",
+          "consequence": "You avoid disclosing the phrase again and take steps based on trusted wallet-security guidance.",
+          "nextStageId": "pi-cloud-backup-037-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-cloud-backup-037-d3b",
+          "optionKey": "keep-using-old-phrase",
+          "optionText": "Delete the note and continue using the same wallet because the attacker may not have read it.",
+          "feedback": "Deleting your copy does not erase copies an attacker may already have accessed. The passphrase should be treated as exposed.",
+          "consequence": "The attacker may still have the information needed to control the wallet.",
+          "nextStageId": "pi-cloud-backup-037-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        },
+        {
+          "id": "pi-cloud-backup-037-d3c",
+          "optionKey": "send-phrase-to-support",
+          "optionText": "Send the phrase to a person claiming to be Pi support so they can check whether it was copied.",
+          "feedback": "Never send a wallet passphrase to support or anyone else. There is no safe reason to disclose it to a person claiming to inspect it.",
+          "consequence": "You give another party direct access to the wallet credentials.",
+          "nextStageId": "pi-cloud-backup-037-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-cloud-backup-037-d4",
+      "stageKey": "respond-to-wallet-activity",
+      "type": "decision",
+      "title": "An unexpected wallet activity alert arrives",
+      "prompt": "You now receive an unexpected message claiming that a wallet transfer is pending and offering a recovery link. What should you do?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-cloud-backup-037-d4a",
+          "optionKey": "preserve-and-report",
+          "optionText": "Do not open the link. Check wallet activity only through the official wallet app or trusted official route, preserve transaction IDs and screenshots, and report suspected compromise through appropriate official channels.",
+          "feedback": "Correct. Verify independently and preserve evidence. Be cautious: a completed blockchain transfer may not be reversible, and no one should promise guaranteed recovery in exchange for your passphrase or a fee.",
+          "consequence": "You avoid a second phishing attempt and retain evidence for reporting and investigation.",
+          "nextStageId": "pi-cloud-backup-037-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-cloud-backup-037-d4b",
+          "optionKey": "pay-recovery-agent",
+          "optionText": "Pay the recovery agent's upfront fee and provide the passphrase so they can freeze the transaction.",
+          "feedback": "This is a dangerous recovery scam. Never disclose the phrase or pay someone promising guaranteed wallet recovery.",
+          "consequence": "You may lose additional money and expose any remaining wallet assets.",
+          "nextStageId": "pi-cloud-backup-037-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-cloud-backup-037-safe",
+      "stageKey": "cloud-exposure-contained",
+      "type": "outcome",
+      "title": "You Contained the Cloud Account Exposure",
+      "riskOutcomeScore": 8,
+      "prompt": "You avoided the phishing link, secured the cloud account from a trusted device, treated the saved passphrase as compromised and preserved evidence. Keep wallet recovery phrases offline, never share them, and use official wallet guidance if exposure is suspected.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-cloud-backup-037-risk",
+      "stageKey": "passphrase-disclosed-or-wallet-at-risk",
+      "type": "outcome",
+      "title": "Your Wallet Credentials May Be in an Attacker's Hands",
+      "riskOutcomeScore": 98,
+      "prompt": "The cloud account or wallet passphrase may remain exposed. Stop interacting with suspicious links and recovery agents. Secure affected accounts from a trusted device, preserve transaction and sign-in evidence, consult official wallet guidance and report the incident. Never disclose the passphrase or pay for guaranteed recovery.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
