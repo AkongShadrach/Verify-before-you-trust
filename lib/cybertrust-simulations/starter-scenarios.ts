@@ -26206,4 +26206,223 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-p2p-fake-payment-proof-024",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "the-pi-p2p-buyer-sends-a-fake-payment-receipt",
+  "title": "The Pi P2P Buyer Sends a Fake Payment Receipt",
+  "summary": "A buyer in a peer-to-peer Pi trade sends a bank transfer screenshot and pressures the seller to release Pi before the money appears in the seller's own account.",
+  "scenarioBrief": "You agree to sell 150 Pi to a buyer you met in a Nigerian crypto community. You both agree that the buyer will pay ₦180,000 by bank transfer, and you will release the Pi after confirming payment. The buyer sends a screenshot showing a successful transfer and a bank notification with your name. However, the funds are not visible in your own banking app. The buyer says the transfer is complete and asks you to release the Pi immediately because they are in a hurry. They also send a link to a supposed payment-verification page and offer to help you check it. You must decide how to verify the payment and protect your wallet and funds.",
+  "learnerContext": "In a peer-to-peer crypto trade, a payment screenshot, SMS notification or buyer's claim is not proof that money has arrived. Screenshots can be edited and messages can be spoofed. Check your own bank account through the official app or another independently verified bank channel, and follow the agreed escrow or platform process if one is being used. Do not release crypto until the fiat payment is actually credited and confirmed according to the trade terms. Never enter a wallet passphrase into a payment-verification page or share it with a buyer. Keep chat records, payment details and transaction references. If a dispute arises, use the platform's official dispute process rather than links supplied by the counterparty.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Recognise fake or altered bank transfer evidence in peer-to-peer crypto trades.",
+    "Verify fiat payment using the recipient's own bank records rather than screenshots or SMS claims.",
+    "Avoid releasing Pi or other crypto before payment is confirmed under the agreed trade process.",
+    "Protect wallet recovery phrases and preserve evidence when a P2P trade becomes suspicious."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pi-p2p-fake-payment-evidence",
+      "promptTitle": "Inspect the buyer's payment proof",
+      "instructions": "Compare the buyer's screenshot and message with the account status visible in your own bank app. Identify what has and has not been verified before releasing the Pi.",
+      "simulatedEvidence": [
+        {
+          "label": "Buyer's transfer screenshot",
+          "simulated": true,
+          "filename": "buyer-transfer-screenshot.txt",
+          "content": "[SIMULATED SCREENSHOT DESCRIPTION] Sender: Buyer A. Beneficiary: Seller. Amount: ₦180,000.00. Status displayed: SUCCESSFUL. Reference: TRF-884210. The image was sent by the buyer and has not been independently authenticated."
+        },
+        {
+          "label": "Seller's banking app",
+          "simulated": true,
+          "filename": "seller-bank-account-status.txt",
+          "content": "[SIMULATED BANK APP VIEW] Recent transactions: No incoming credit of ₦180,000.00 visible. Last refresh: 2:41 PM. Available balance unchanged. This is the seller's own account view; refresh and verify through official bank channels if needed."
+        },
+        {
+          "label": "Buyer's urgent message",
+          "simulated": true,
+          "filename": "buyer-release-pressure.txt",
+          "content": "[SIMULATED CHAT MESSAGE] 'The transfer has gone through. Release the 150 Pi now. My screenshot is proof. If you want to confirm it, use this payment verification link and sign in.' The link is fictional and must not be opened."
+        },
+        {
+          "label": "Payment verification page request",
+          "simulated": true,
+          "filename": "fake-payment-verification-page.txt",
+          "content": "[SIMULATED PAGE DESCRIPTION] The page claims to verify the bank transfer and asks the seller to enter online banking login details and a Pi Wallet passphrase. This is not an official bank or Pi Network verification channel."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-p2p-proof-q1",
+          "question": "What is the strongest evidence that the buyer's payment has not yet been confirmed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The buyer says the transfer was successful."
+            },
+            {
+              "id": "b",
+              "text": "The screenshot displays the seller's name."
+            },
+            {
+              "id": "c",
+              "text": "The seller's own bank account does not show the expected credit."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A screenshot sent by the buyer is not independently verified. Check your own account through the official bank app or verified support channel before treating payment as received."
+        },
+        {
+          "id": "pi-p2p-proof-q2",
+          "question": "Why should you avoid the buyer's payment-verification link?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It asks for banking login details and a wallet passphrase, which could expose both accounts."
+            },
+            {
+              "id": "b",
+              "text": "Every payment link is safe if it includes the amount."
+            },
+            {
+              "id": "c",
+              "text": "It is the only way to confirm a bank transfer."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A legitimate payment verification does not require you to disclose your wallet recovery phrase. Use your own bank's official channel and the platform's official dispute process."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-p2p-1",
+      "stageKey": "do-not-release-before-payment-confirmed",
+      "type": "decision",
+      "title": "The buyer sends a successful payment screenshot",
+      "prompt": "The buyer asks you to release 150 Pi, but the ₦180,000 is not visible in your own bank account. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-p2p-1a",
+          "optionKey": "hold-pi-until-credit-confirmed",
+          "optionText": "Do not release the Pi yet. Check your own bank account through its official app or independently verified channel and wait until the agreed payment is actually credited.",
+          "feedback": "Correct. A screenshot supplied by the buyer does not prove that funds reached your account. Confirm the credit independently before releasing crypto.",
+          "consequence": "Your Pi remains under your control while the fiat payment is unresolved.",
+          "nextStageId": "pi-p2p-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-p2p-1b",
+          "optionKey": "release-on-screenshot",
+          "optionText": "Release the Pi because the screenshot says SUCCESSFUL and displays your name.",
+          "feedback": "A screenshot can be edited or refer to a transfer that is pending, failed or sent elsewhere. It is not proof of cleared funds in your account.",
+          "consequence": "You may transfer the Pi without receiving the agreed payment.",
+          "nextStageId": "pi-p2p-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-2",
+      "stageKey": "reject-fake-payment-verification-link",
+      "type": "decision",
+      "title": "The buyer sends a verification link",
+      "prompt": "The buyer says the link will show the transfer status and asks you to enter your bank login and Pi Wallet passphrase. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-p2p-2a",
+          "optionKey": "reject-link-protect-secrets",
+          "optionText": "Do not open the link or enter any credentials. Never disclose your wallet passphrase. Verify the fiat payment only through your own bank's official channel.",
+          "feedback": "Correct. The link is controlled by the counterparty and asks for highly sensitive information. Your wallet passphrase must remain secret.",
+          "consequence": "You avoid exposing your bank account and Pi wallet to a phishing page.",
+          "nextStageId": "pi-p2p-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-p2p-2b",
+          "optionKey": "enter-details-to-verify",
+          "optionText": "Enter the requested details because the page may be connected to the bank's payment system.",
+          "feedback": "An unfamiliar page supplied by the buyer is not an authenticated bank channel. Entering your banking credentials or wallet passphrase can lead to account or wallet theft.",
+          "consequence": "An attacker may gain access to your banking information or wallet.",
+          "nextStageId": "pi-p2p-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 38
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-3",
+      "stageKey": "use-official-p2p-dispute-process",
+      "type": "decision",
+      "title": "The buyer disputes your decision to wait",
+      "prompt": "The buyer becomes aggressive and says you are delaying the trade. The payment is still not visible. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-p2p-3a",
+          "optionKey": "preserve-evidence-and-use-platform-process",
+          "optionText": "Keep the Pi unreleased, preserve the chat and payment screenshot, and use the platform's official escrow or dispute process if the trade was arranged through one. Do not rely on links supplied by the buyer.",
+          "feedback": "Correct. A documented dispute process protects both parties better than an informal agreement under pressure. Preserve evidence and follow the platform's independently accessed instructions.",
+          "consequence": "The dispute can be reviewed without surrendering your crypto or exposing your credentials.",
+          "nextStageId": "pi-p2p-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-p2p-3b",
+          "optionKey": "release-to-end-dispute",
+          "optionText": "Release the Pi to stop the argument and trust the buyer to complete the transfer later.",
+          "feedback": "Pressure does not establish payment. Once the Pi is transferred, recovering it may be difficult or impossible.",
+          "consequence": "You may lose the Pi and have no confirmed fiat payment or reliable dispute path.",
+          "nextStageId": "pi-p2p-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "pi-p2p-safe",
+      "stageKey": "p2p-trade-held-until-payment-confirmed",
+      "type": "outcome",
+      "title": "You protected your Pi during the disputed trade",
+      "riskOutcomeScore": 10,
+      "prompt": "You did not release Pi based on a screenshot, refused the credential-harvesting link and kept evidence for an official dispute process. In any P2P trade, confirm the fiat credit in your own bank account and follow the agreed escrow rules before releasing crypto. Never disclose your wallet passphrase to a buyer, platform agent or payment-verification page.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-p2p-risk",
+      "stageKey": "p2p-payment-fraud-risk",
+      "type": "outcome",
+      "title": "Your Pi or banking credentials may be at risk",
+      "riskOutcomeScore": 94,
+      "prompt": "Releasing crypto before payment is confirmed can cause irreversible loss. Entering bank credentials or a wallet passphrase into an unverified page can expose both accounts. Stop interacting with the buyer's link, preserve messages and transaction details, contact your bank through an independently verified channel if credentials were disclosed, and secure your wallet using trusted official guidance. Use the platform's official dispute process and beware of recovery-fee scams.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
