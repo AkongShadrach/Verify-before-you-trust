@@ -34085,4 +34085,128 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+
+  {
+    id: "ct-fake-it-support-remote-access-009",
+    categoryId: "social-engineering",
+    slug: "fake-it-support-remote-access-installation",
+    title: "A Fake IT Support Officer Wants Remote Access to Your Device",
+    summary: "A caller impersonating workplace IT support claims your account is compromised and pressures you to install remote-access software and share a connection code.",
+    scenarioBrief: "You work for a small organisation in Abuja. Someone calls claiming to be from IT support. He says unusual activity has been detected on your work account and your access may be suspended unless the issue is fixed immediately. He sends a link to download a remote-support application and asks you to read out the session code. He knows your name, department and supervisor's name, making the call sound convincing. Your actual IT team has not announced any support exercise.",
+    learnerContext: "Helpdesk impersonation • Remote-access abuse • Workplace security • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake IT support and helpdesk impersonation tactics.",
+      "Understand how remote-access tools and session codes can expose devices and accounts.",
+      "Verify support requests through independently known organisational channels.",
+      "Contain a suspected remote-access compromise and preserve evidence for reporting."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-it-support-009",
+        promptTitle: "Inspect the unexpected IT support request",
+        instructions: "Review the fictional call summary and remote-support message. Identify the warning signs and determine whether the caller and request have been independently verified.",
+        simulatedEvidence: [
+          {
+            label: "Fictional helpdesk call summary",
+            filename: "SIMULATED_unexpected_it_support_call.txt",
+            content: "[SIMULATED CALL SUMMARY — FICTIONAL]\nCaller: Claims to be an IT support technician\nClaim: Unusual activity detected on your work account\nPressure: Says access will be suspended in ten minutes\nRequested action: Install a remote-support application and read out the session code\nTraining clues: unsolicited contact; urgency; no ticket number; identity not verified through the organisation's known helpdesk channel.",
+            simulated: true
+          },
+          {
+            label: "Fictional remote-support instruction",
+            filename: "SIMULATED_remote_access_instruction.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nInstall the support tool using this link. Open it, select Allow Control and send me the session code so I can secure your account. Do not contact the main IT desk because this is urgent.\nTraining clues: unknown download link; request for remote control; session-code disclosure; instruction to bypass normal support procedures.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-it-support-q1",
+            question: "Which combination of details makes this request especially suspicious?",
+            options: [
+              { id: "a", text: "The caller knows your department and supervisor's name" },
+              { id: "b", text: "An unsolicited caller creates an urgent deadline, sends an unverified download link and asks for a remote-access code while telling you to avoid the official IT desk" },
+              { id: "c", text: "The caller says the organisation has a security team" }
+            ],
+            correctOptionId: "b",
+            explanation: "Personal or workplace details can be gathered from public sources or previous leaks. They do not authenticate the caller. Unsolicited remote-access requests, urgency and instructions to bypass normal support channels are strong warning signs."
+          },
+          {
+            id: "fake-it-support-q2",
+            question: "What is the safest way to confirm whether the support request is genuine?",
+            options: [
+              { id: "a", text: "End the call and contact IT using the helpdesk number, portal or contact details already provided by your organisation" },
+              { id: "b", text: "Install the application but do not share your password" },
+              { id: "c", text: "Ask the caller to repeat your supervisor's name before proceeding" }
+            ],
+            correctOptionId: "a",
+            explanation: "Use a known organisational channel to confirm the ticket and technician. Do not use links or contact details supplied by the unsolicited caller."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "it-support-009-1",
+        stageKey: "unexpected-support-call",
+        type: "decision",
+        title: "An unexpected security call",
+        prompt: "The caller says your work account is under attack and will be suspended in ten minutes. He wants to fix it remotely. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "it-support-009-1a", optionKey: "end-and-verify", optionText: "End the call and contact your organisation's IT desk through a known official channel to check whether a support ticket exists.", feedback: "Correct. You have not authenticated the caller, so verify independently before taking action.", consequence: "The caller cannot use pressure to control your next step.", nextStageId: "it-support-009-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "it-support-009-1b", optionKey: "follow-callers-instructions", optionText: "Continue the call because the caller knows your department and says the issue is urgent.", feedback: "Knowing workplace details does not prove someone works for IT. Scammers can obtain such information from public profiles or data exposure.", consequence: "You allow an unverified caller to direct a security-sensitive process.", nextStageId: "it-support-009-2b", sortOrder: 2, isCorrect: false, riskDelta: 15 }
+        ]
+      },
+      {
+        id: "it-support-009-2a",
+        stageKey: "official-channel-check",
+        type: "decision",
+        title: "You check with the real IT desk",
+        prompt: "The official IT desk says there is no ticket linked to your account. The caller phones again and insists only he can prevent suspension. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "it-support-009-2a1", optionKey: "refuse-and-report", optionText: "Do not install anything or share a code. Tell the official IT desk about the caller and preserve the call details and message.", feedback: "Good. The independent check contradicts the caller's claim. Report the attempt through your organisation's process.", consequence: "The organisation can warn staff and investigate.", nextStageId: "it-support-009-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "it-support-009-2a2", optionKey: "accept-install-link", optionText: "Install the application but wait before sharing the code, just in case the caller is genuine.", feedback: "Installing unverified software can itself create risk. Do not use a download link supplied by an unsolicited caller.", consequence: "You introduce untrusted software onto a work device.", nextStageId: "it-support-009-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "it-support-009-2b",
+        stageKey: "remote-tool-installed",
+        type: "decision",
+        title: "The caller sends a remote-support link",
+        prompt: "You install the application. It displays a session code and asks whether to allow screen sharing and remote control. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "it-support-009-2b1", optionKey: "stop-before-connection", optionText: "Do not share the code or approve control. Close the tool, disconnect from the internet if you suspect access has begun, and contact official IT support through a separate trusted channel.", feedback: "Correct. A session code can give another person access to your screen or device. Stop the connection and get help through a verified channel.", consequence: "You prevent or limit the caller's opportunity to control the device.", nextStageId: "it-support-009-3a", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "it-support-009-2b2", optionKey: "share-session-code", optionText: "Read out the code and approve remote control because the caller says this is required to remove the threat.", feedback: "This gives an unverified person a path to view or control your device.", consequence: "The caller may view confidential information or misuse the device.", nextStageId: "it-support-009-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "it-support-009-3a",
+        stageKey: "secure-and-escalate",
+        type: "decision",
+        title: "You report the attempted impersonation",
+        prompt: "Your IT team confirms the call was not authorised. You installed the tool but did not share the code or approve control. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "it-support-009-3a1", optionKey: "remove-and-document", optionText: "Follow IT's instructions to remove the unauthorised tool, check the device and accounts, change affected credentials if advised, and preserve the message, download details and call log.", feedback: "Correct. Let authorised IT staff assess the device and accounts, and retain evidence for investigation.", consequence: "The incident is contained and documented.", nextStageId: "it-support-009-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "it-support-009-3a2", optionKey: "delete-everything", optionText: "Delete the message and call history immediately and say nothing because you did not share the code.", feedback: "Deleting evidence can make it harder for IT to investigate whether the device was exposed. Report even an interrupted attempt.", consequence: "Useful indicators may be lost.", nextStageId: "it-support-009-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "it-support-009-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped an impersonation attempt", prompt: "You verified the request through the real IT desk, refused remote access and reported the caller. Never install remote-support software or disclose a session code because an unsolicited caller asks you to. Use your organisation's known helpdesk process and preserve evidence.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "it-support-009-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 55, title: "You reduced the risk but left a gap", prompt: "You did not knowingly grant remote control, but installing unverified software or deleting evidence can complicate the response. Contact official IT promptly, follow its device-check instructions and preserve remaining messages, links and call details.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "it-support-009-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "An unauthorised person may have controlled your device", prompt: "Contact your organisation's IT or security team immediately through a trusted channel. Follow instructions to isolate the device, revoke remote sessions, review accounts and reset affected credentials from a known-clean device. Preserve the application name, download URL, session details, timestamps, caller number and messages. Contact affected service providers through official channels if personal or financial accounts may be exposed.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
