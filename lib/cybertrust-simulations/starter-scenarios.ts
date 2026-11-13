@@ -20767,5 +20767,290 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-collab-017",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-brand-collaboration-that-wants-your-audience-data",
+    "title": "The Brand Collaboration That Wants Your Audience Data",
+    "summary": "A new brand offers a paid collaboration but asks for exported follower details, private messages and broad account access before confirming the partnership.",
+    "scenarioBrief": "You manage a community organisation's social media page. An account claiming to represent a popular brand offers payment for a sponsored post. The representative asks you to export followers' names, email addresses, phone numbers and engagement history so the brand can select its audience. They also send a link to a partnership dashboard and ask you to sign in with your social media credentials. The profile uses the brand's logo, but its username differs slightly from the official account. You must verify the offer, protect audience information and handle the access request safely.",
+    "learnerContext": "You administer the organisation's page and can review official platform analytics and account settings. Do not export or disclose followers' personal information without a lawful, transparent and authorised basis. A genuine collaboration should not require sharing your password or giving an unknown third party unrestricted access.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 14,
+    "learningObjectives": [
+      "Recognise excessive requests for follower information and private communications in brand partnership proposals.",
+      "Verify a prospective partner through contact details independently obtained from official brand channels.",
+      "Distinguish aggregated platform analytics from identifiable audience data.",
+      "Protect administrator credentials and use platform-approved, least-privilege access controls.",
+      "Preserve suspicious messages and report impersonation without exposing audience information."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "collab-privacy-evidence",
+        "promptTitle": "Examine the proposed brand partnership",
+        "instructions": "Review the fictional direct message and dashboard request. Identify what information the sender wants, whether the request is proportionate and how the organisation should verify the partnership.",
+        "simulatedEvidence": [
+          {
+            "label": "Partnership direct message",
+            "simulated": true,
+            "filename": "brand-partnership-message.txt",
+            "content": "[SIMULATED MESSAGE] We want to pay for a sponsored post. Export your followers' names, emails, phone numbers and engagement history so our team can select the best people. We need the list today."
+          },
+          {
+            "label": "Dashboard sign-in request",
+            "simulated": true,
+            "filename": "partnership-dashboard-request.txt",
+            "content": "An unfamiliar dashboard link asks the admin to enter their social media username and password and approve access to messages, followers and page management."
+          },
+          {
+            "label": "Brand identity observation",
+            "simulated": true,
+            "filename": "brand-verification-observation.txt",
+            "content": "The sender uses the brand's logo and product images but has a slightly different username from the brand's independently located verified account. No representative is listed on the official website."
+          },
+          {
+            "label": "Platform analytics options",
+            "simulated": true,
+            "filename": "platform-analytics-options.txt",
+            "content": "The platform provides aggregated insights such as reach, broad audience categories and engagement totals without exporting individual followers' contact details."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "collab-privacy-q1",
+            "question": "Which information could normally be shared first to discuss audience fit without exposing individual followers?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Aggregated platform insights such as reach, broad audience categories and engagement totals, where appropriate."
+              },
+              {
+                "id": "b",
+                "text": "A complete export of followers' names, phone numbers and email addresses."
+              },
+              {
+                "id": "c",
+                "text": "Screenshots of private messages from followers."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Aggregated insights can help explain audience fit while reducing exposure of identifiable follower information."
+          },
+          {
+            "id": "collab-privacy-q2",
+            "question": "What is the safest way to verify the proposed partnership?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contact the brand through its independently located official website or verified account."
+              },
+              {
+                "id": "b",
+                "text": "Trust the sender because the profile uses the brand's logo."
+              },
+              {
+                "id": "c",
+                "text": "Enter credentials in the dashboard to see whether it looks professional."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A logo or polished dashboard can be copied. Verify the offer through a contact route found independently of the message."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "collab-privacy-1",
+        "stageKey": "assess-audience-data-request",
+        "type": "decision",
+        "title": "The brand requests an export of your followers",
+        "prompt": "The representative asks for followers' names, email addresses, phone numbers and engagement history. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "collab-privacy-1a",
+            "optionKey": "decline-identifiable-audience-export",
+            "optionText": "Do not export or share identifiable follower data. Ask what information is genuinely needed and consider whether aggregated, non-identifying platform insights would meet the purpose.",
+            "feedback": "Correct. A partnership proposal does not automatically authorise disclosure of followers' personal information. Start with the least revealing information that can serve the purpose.",
+            "consequence": "The audience's contact details remain protected while the proposal is assessed.",
+            "nextStageId": "collab-privacy-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "collab-privacy-1b",
+            "optionKey": "send-full-follower-export",
+            "optionText": "Export the complete follower list because the brand says it needs the information to approve payment.",
+            "feedback": "Payment promises and urgency do not establish a valid reason or authority to disclose your audience's personal information.",
+            "consequence": "Followers' details may be transferred to an unknown party.",
+            "nextStageId": "collab-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 26
+          }
+        ]
+      },
+      {
+        "id": "collab-privacy-2",
+        "stageKey": "verify-brand-representative",
+        "type": "decision",
+        "title": "The sender's profile looks like the real brand",
+        "prompt": "The account uses the brand's logo and product images, but its username differs slightly from the official account. How should you verify the offer?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "collab-privacy-2a",
+            "optionKey": "verify-through-official-brand-channel",
+            "optionText": "Contact the brand using an independently found official website or verified account and ask it to confirm the representative and campaign.",
+            "feedback": "Correct. Independent confirmation avoids relying on the account making the offer.",
+            "consequence": "The organisation can assess the partnership using a trusted source.",
+            "nextStageId": "collab-privacy-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "collab-privacy-2b",
+            "optionKey": "trust-copied-brand-assets",
+            "optionText": "Accept the profile as genuine because its logo, product photographs and follower count look convincing.",
+            "feedback": "Brand assets and follower counts can be copied or manipulated.",
+            "consequence": "The organisation may continue negotiations with an impersonator.",
+            "nextStageId": "collab-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "collab-privacy-3",
+        "stageKey": "protect-admin-credentials",
+        "type": "decision",
+        "title": "The partnership dashboard asks you to sign in",
+        "prompt": "The dashboard requests your username and password and broad access to messages and page management. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "collab-privacy-3a",
+            "optionKey": "reject-credential-sharing-and-untrusted-dashboard",
+            "optionText": "Do not enter credentials or approve the request. Use only the platform's official app or website and its recognised access-management process if a verified partner genuinely needs limited access.",
+            "feedback": "Correct. Never hand over your password through a third-party link. Grant only the minimum access needed through official controls.",
+            "consequence": "The administrator's credentials and private messages remain protected.",
+            "nextStageId": "collab-privacy-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "collab-privacy-3b",
+            "optionKey": "sign-in-to-unlock-partnership",
+            "optionText": "Sign in and approve all requested permissions so the partnership can proceed quickly.",
+            "feedback": "The unfamiliar dashboard may be a credential-harvesting page. Broad permissions could expose messages and control of the account.",
+            "consequence": "The organisation risks account takeover and unauthorised access.",
+            "nextStageId": "collab-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "collab-privacy-4",
+        "stageKey": "respond-to-unverified-offer",
+        "type": "decision",
+        "title": "The brand cannot confirm the representative",
+        "prompt": "The brand's official channel says it cannot verify the account or campaign. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "collab-privacy-4a",
+            "optionKey": "stop-engagement-and-report-impersonation",
+            "optionText": "Stop the negotiation, report the suspicious account and dashboard through the platform, and preserve relevant messages and sender details securely.",
+            "feedback": "Correct. An unverified representative should not receive data or access. Reporting and preserving evidence support containment.",
+            "consequence": "The organisation avoids further engagement and retains a useful incident record.",
+            "nextStageId": "collab-privacy-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "collab-privacy-4b",
+            "optionKey": "continue-negotiation-for-better-proof",
+            "optionText": "Continue negotiating and send a small sample of follower details to see whether the representative responds professionally.",
+            "feedback": "Even a small sample contains real people's information. Do not use audience data as a test of an unverified contact.",
+            "consequence": "Personal information is disclosed despite the brand's inability to confirm the proposal.",
+            "nextStageId": "collab-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "collab-privacy-5",
+        "stageKey": "review-account-and-audience-protection",
+        "type": "decision",
+        "title": "You want to prevent similar requests",
+        "prompt": "The organisation has stopped the proposal. What improvement should you make to its partnership process?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "collab-privacy-5a",
+            "optionKey": "adopt-partnership-data-and-access-checklist",
+            "optionText": "Introduce a verification checklist, share only approved aggregated insights where appropriate, require authorisation for personal-data use and review administrator permissions regularly.",
+            "feedback": "Correct. A consistent process protects followers and the organisation while allowing legitimate partnerships to be assessed safely.",
+            "consequence": "Future collaboration requests are checked for authenticity, data necessity and appropriate access.",
+            "nextStageId": "collab-privacy-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "collab-privacy-5b",
+            "optionKey": "allow-admins-to-decide-informally",
+            "optionText": "Let each admin decide independently whether to export follower data or approve dashboard access based on how attractive an offer appears.",
+            "feedback": "Informal decisions create inconsistent safeguards and make it easier for impersonators to exploit urgency.",
+            "consequence": "The organisation remains vulnerable to unauthorised data sharing and account access.",
+            "nextStageId": "collab-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "collab-privacy-safe",
+        "stageKey": "audience-data-and-account-protected",
+        "type": "outcome",
+        "title": "You protect the audience and the organisation's account",
+        "riskOutcomeScore": 12,
+        "prompt": "You declined the unnecessary follower-data export, verified the offer independently, refused the untrusted sign-in request, reported the suspicious account and improved partnership checks. Continue to use aggregated insights where suitable, keep administrator credentials private and grant third parties only narrowly scoped access through official platform controls.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "collab-privacy-risk",
+        "stageKey": "audience-data-or-account-exposed",
+        "type": "outcome",
+        "title": "Audience information or account access is exposed",
+        "riskOutcomeScore": 95,
+        "prompt": "The organisation may have disclosed identifiable follower information or granted an unverified party access. Stop further sharing and revoke suspicious access through official settings. Change affected credentials, secure the associated email account, review active sessions and administrator roles, notify the responsible privacy or security lead, and assess what information was exposed. Preserve evidence securely without reposting followers' details.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
   }
 ];
