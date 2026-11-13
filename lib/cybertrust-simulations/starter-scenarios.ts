@@ -24245,4 +24245,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-debit-pending-015",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-pos-says-failed-but-your-account-was-debited",
+  "title": "The POS Says Failed, but Your Account Was Debited",
+  "summary": "A POS terminal displays a failed transaction even though the customer receives a debit alert. The attendant urges them to pay again immediately.",
+  "scenarioBrief": "You stop at a POS outlet in Ugep to pay ₦12,000 for household items. The attendant enters the amount and asks you to insert your card and enter your PIN. The terminal then displays 'Transaction failed'. Seconds later, your phone receives a bank debit alert for ₦12,000. The attendant says the money will return automatically and asks you to try again because the shop is busy. You are not sure whether the first transaction has failed, is still pending or has actually gone through. You must decide how to avoid paying twice and how to verify what happened.",
+  "learnerContext": "A failed message on a POS terminal and a debit alert can leave a transaction status unclear. Do not repeat the payment immediately just because the attendant asks you to. Check your own bank app or transaction history, keep the alert and any terminal receipt, and ask the bank through an official channel to confirm the transaction status. If the payment is confirmed as debited but the merchant did not receive it, report a POS dispute and retain the complaint reference. Do not share your PIN or OTP.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "learningObjectives": [
+    "Recognise that a POS failure message and a bank debit alert can indicate a disputed or pending transaction.",
+    "Avoid making a second payment before checking the first transaction's status.",
+    "Use the bank's own transaction history and official support channel to verify a disputed debit.",
+    "Preserve the POS receipt, alert, transaction reference and complaint details."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pos-failed-but-debited-evidence",
+      "promptTitle": "Check the failed POS transaction",
+      "instructions": "Compare the POS terminal message with the bank alert and the attendant's request. Decide what should be verified before you attempt another payment.",
+      "simulatedEvidence": [
+        {
+          "label": "POS terminal message",
+          "simulated": true,
+          "filename": "pos-failure-message.txt",
+          "content": "[SIMULATED POS SCREEN] Merchant: Ugep Household Mart. Amount: ₦12,000.00. Status: TRANSACTION FAILED. Terminal message: Please contact your bank if account was debited."
+        },
+        {
+          "label": "Bank debit alert",
+          "simulated": true,
+          "filename": "pos-debit-alert.txt",
+          "content": "[SIMULATED BANK SMS] Debit: NGN 12,000.00. Merchant: UGEP HOUSEHOLD MART. Time: 10:46 AM. Reference: POS121126-UH42. Available balance reduced by NGN 12,000.00."
+        },
+        {
+          "label": "Attendant's request",
+          "simulated": true,
+          "filename": "attendant-repeat-payment.txt",
+          "content": "[SIMULATED STATEMENT] 'The machine says failed, so the money will come back. Just insert your card again and pay once more. We are busy and cannot wait for the bank alert to update.'"
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pos-failed-debit-q1",
+          "question": "The terminal says failed, but your bank has sent a debit alert. What should you do before paying again?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check your own bank transaction history and verify the first transaction's status through an official bank channel."
+            },
+            {
+              "id": "b",
+              "text": "Pay again immediately because the POS terminal displayed failed."
+            },
+            {
+              "id": "c",
+              "text": "Give the attendant your phone and ask them to check the bank alert for you."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The first transaction's status is not clear yet. Verify it using your own bank records and official bank support before considering another payment."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pos-pending-1",
+      "stageKey": "verify-first-pos-transaction",
+      "type": "decision",
+      "title": "The terminal says failed, but you received a debit alert",
+      "prompt": "The attendant asks you to pay again. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pos-pending-1a",
+          "optionKey": "check-first-transaction",
+          "optionText": "Do not repeat the payment yet. Check your own bank app or transaction history and verify the first transaction's status.",
+          "feedback": "Correct. A terminal failure message does not by itself establish whether the debit is pending, completed or reversed. Check your bank's records first.",
+          "consequence": "You avoid making a second payment before establishing what happened to the first one.",
+          "nextStageId": "pos-pending-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "pos-pending-1b",
+          "optionKey": "pay-again-immediately",
+          "optionText": "Insert your card again and pay another ₦12,000 because the terminal displayed failed.",
+          "feedback": "Paying again before checking the first debit could leave you charged twice. Verify the original transaction first.",
+          "consequence": "You risk making a duplicate payment while the first transaction is unresolved.",
+          "nextStageId": "pos-pending-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        }
+      ]
+    },
+    {
+      "id": "pos-pending-2",
+      "stageKey": "protect-private-banking-information",
+      "type": "decision",
+      "title": "The attendant offers to check your phone",
+      "prompt": "The attendant asks you to hand over your phone and says they can check the bank alert and confirm the transaction for you. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pos-pending-2a",
+          "optionKey": "keep-phone-and-check-yourself",
+          "optionText": "Keep your phone and banking app under your control. Check the transaction yourself and contact your bank through its official channel if the status is unclear.",
+          "feedback": "Correct. Your banking app, messages and authentication details should remain under your control. The merchant does not need to handle your phone to investigate a debit.",
+          "consequence": "Your private banking information stays protected while you verify the transaction.",
+          "nextStageId": "pos-pending-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -14
+        },
+        {
+          "id": "pos-pending-2b",
+          "optionKey": "hand-phone-to-attendant",
+          "optionText": "Give the attendant your unlocked phone so they can inspect the alert and banking app.",
+          "feedback": "Do not hand an unlocked phone or banking app to another person. Check the records yourself and use official bank support.",
+          "consequence": "Your private messages or banking information could be exposed.",
+          "nextStageId": "pos-pending-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 22
+        }
+      ]
+    },
+    {
+      "id": "pos-pending-3",
+      "stageKey": "report-and-preserve-pos-evidence",
+      "type": "decision",
+      "title": "The bank confirms the debit is still being investigated",
+      "prompt": "Your bank has not yet confirmed a reversal. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pos-pending-3a",
+          "optionKey": "raise-dispute-and-keep-reference",
+          "optionText": "Raise a POS transaction dispute through the bank's official channel, keep the complaint reference, and retain the alert and terminal details.",
+          "feedback": "Correct. A traceable complaint and the original transaction evidence help the bank investigate. Do not assume the funds have returned until your account record confirms it.",
+          "consequence": "You have documented the disputed debit and can track the bank's response.",
+          "nextStageId": "pos-pending-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "pos-pending-3b",
+          "optionKey": "rely-only-on-verbal-promise",
+          "optionText": "Leave without recording anything because the attendant promised the money will return automatically.",
+          "feedback": "A verbal promise is not a substitute for checking your account and recording a complaint. Keep your evidence and follow up through your bank.",
+          "consequence": "The disputed transaction may be harder to track or resolve.",
+          "nextStageId": "pos-pending-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pos-pending-safe",
+      "stageKey": "disputed-pos-payment-documented",
+      "type": "outcome",
+      "title": "You avoided a duplicate payment and documented the dispute",
+      "riskOutcomeScore": 8,
+      "prompt": "You checked the first transaction before paying again, kept your phone and banking details private, and raised the issue through your bank's official channel. Retain the POS receipt or terminal details, debit alert and complaint reference. Confirm any reversal in your own account before treating the matter as resolved.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pos-pending-risk",
+      "stageKey": "duplicate-payment-or-information-exposure",
+      "type": "outcome",
+      "title": "The unresolved POS transaction created additional risk",
+      "riskOutcomeScore": 84,
+      "prompt": "Repeating a payment before verifying the first debit, handing over an unlocked phone or relying only on a verbal promise can create further financial or information exposure. Stop and secure your device and account if needed. Contact your bank through an official channel, report the disputed transaction and any additional payment, and preserve all remaining alerts, receipts and references.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
