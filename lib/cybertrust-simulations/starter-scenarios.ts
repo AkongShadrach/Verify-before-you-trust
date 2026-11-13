@@ -35316,5 +35316,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "grant-scam-018-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but still need to confirm the programme and report the impersonation. Preserve the messages and link, contact the agency through an independently found official channel and do not pay or submit more information.", isEntry: false, stageOrder: 6, options: [] },
       { id: "grant-scam-018-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and communication. Contact your bank through its official channel if you paid or exposed account details. If you submitted identity documents or your NIN, contact the relevant issuing or identity authority for advice on protecting your records and watch for suspicious account or SIM activity. Change any exposed passwords, preserve the link, messages, phone number and transaction reference, and report the impersonation to the agency and appropriate reporting channels. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-ndlea-delivery-arrest-call-019",
+    categoryId: "social-engineering",
+    slug: "fake-anti-narcotics-arrest-delivery-call",
+    title: "A Caller Claims Your Parcel Contains Illegal Drugs",
+    summary: "A caller impersonates an anti-narcotics officer, claims a parcel is linked to your identity and demands money or personal details to prevent arrest.",
+    scenarioBrief: "You receive a call from someone claiming to be an officer with a Nigerian anti-narcotics agency. The caller says a parcel containing illegal substances has been intercepted and that your phone number or NIN was found on the waybill. They mention a delivery address in Abuja and insist that you must cooperate immediately. The caller threatens arrest unless you pay ₦95,000 for an investigation file and clearance, or join a video call to provide your NIN, bank details and a photograph of yourself holding your identity document. They tell you not to contact the police, a lawyer or your family because doing so will make the situation worse. You were not expecting a parcel and have received no independently verifiable official notice.",
+    learnerContext: "Law-enforcement impersonation • Threat-based extortion • Identity theft • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise callers who impersonate law-enforcement or anti-narcotics agencies.",
+      "Identify threats of immediate arrest, secret clearance payments and demands for identity documents as coercive tactics.",
+      "Respond safely to alleged criminal allegations without paying or surrendering sensitive information to an unverified caller.",
+      "Preserve call and message evidence and seek help through independently verified official channels."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-anti-narcotics-019",
+        promptTitle: "Assess the alleged parcel investigation call",
+        instructions: "Review the fictional call summary and follow-up message. Identify the pressure tactics and decide how to verify the claim safely.",
+        simulatedEvidence: [
+          {
+            label: "Fictional caller summary",
+            filename: "SIMULATED_anti_narcotics_impersonation_call.txt",
+            content: "[SIMULATED CALL SUMMARY — FICTIONAL]\nCaller claim: An illegal parcel was intercepted and your NIN or phone number appears on the waybill.\nThreat: You will be arrested unless you cooperate immediately.\nDemand: Pay ₦95,000 for an investigation file and clearance, or provide identity and banking details on a video call.\nInstruction: Do not contact family, a lawyer or the police.\nTraining clues: unverified caller; threat of arrest; payment to avoid alleged legal action; isolation from trusted advice; request for sensitive data.",
+            simulated: true
+          },
+          {
+            label: "Fictional follow-up message",
+            filename: "SIMULATED_investigation_clearance_message.txt",
+            content: "[SIMULATED TEXT MESSAGE — FICTIONAL]\nYour case file is ready. Send your NIN, bank name, account number and a clear photo of your identity card now. Transfer the clearance amount to the account provided. Do not discuss this investigation with anyone.\nTraining clues: sensitive identity and financial data collection; unofficial payment request; secrecy; no independently confirmed case reference or official contact details.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-anti-narcotics-q1",
+            question: "Which behaviour is the clearest sign that the caller may be impersonating an authority to extort you?",
+            options: [
+              { id: "fake-anti-narcotics-q1-a", text: "The caller says an investigation is taking place" },
+              { id: "fake-anti-narcotics-q1-b", text: "The caller threatens immediate arrest, demands money to stop it and tells you not to seek independent advice" },
+              { id: "fake-anti-narcotics-q1-c", text: "The caller mentions a parcel delivery address" }
+            ],
+            correctOptionId: "fake-anti-narcotics-q1-b",
+            explanation: "Threats, secrecy and payment demands are coercive tactics. A caller's claimed title or knowledge of personal details does not prove that the caller is an officer or that the allegation is genuine."
+          },
+          {
+            id: "fake-anti-narcotics-q2",
+            question: "What is the safest response to the alleged parcel and arrest threat?",
+            options: [
+              { id: "fake-anti-narcotics-q2-a", text: "Pay the clearance fee quickly so the caller will close the case" },
+              { id: "fake-anti-narcotics-q2-b", text: "Send your NIN and identity photo to show that you have nothing to hide" },
+              { id: "fake-anti-narcotics-q2-c", text: "Do not pay or share information; end the call and independently contact the relevant agency through a verified public channel, seeking legal advice if needed" }
+            ],
+            correctOptionId: "fake-anti-narcotics-q2-c",
+            explanation: "Do not use phone numbers, links or payment details supplied by the caller. Independently locate official contact information and, if you are concerned about a legal allegation, seek advice from a qualified lawyer or trusted legal-aid service."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "anti-narcotics-scam-019-1",
+        stageKey: "threatening-investigation-call",
+        type: "decision",
+        title: "A caller threatens arrest over an alleged parcel",
+        prompt: "A caller claims a parcel containing illegal drugs is linked to your NIN and says you will be arrested unless you cooperate immediately. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "anti-narcotics-scam-019-1a", optionKey: "end-call-and-verify", optionText: "Stay calm, do not admit or confirm personal details, do not pay, and end the call so you can verify the claim independently.", feedback: "Correct. A threatening caller should not control your decisions or obtain more information from you.", consequence: "You interrupt the pressure tactic and avoid an immediate payment or disclosure.", nextStageId: "anti-narcotics-scam-019-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "anti-narcotics-scam-019-1b", optionKey: "cooperate-under-threat", optionText: "Stay on the call and answer every question because the caller says an arrest warrant is being prepared.", feedback: "Do not let threats force you to disclose information. A caller's claim of authority must be verified independently.", consequence: "The caller can collect more personal information and intensify the extortion.", nextStageId: "anti-narcotics-scam-019-2b", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "anti-narcotics-scam-019-2a",
+        stageKey: "independent-agency-verification",
+        type: "decision",
+        title: "The caller says you must not contact anyone",
+        prompt: "After you end the call, the caller sends a message warning you not to contact family, a lawyer or the agency's public office. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "anti-narcotics-scam-019-2a1", optionKey: "verify-through-public-channel", optionText: "Ignore the caller's secrecy instruction. Independently locate the relevant agency's published contact details and ask how to verify the alleged case safely.", feedback: "Good. Genuine verification must not depend on a threatening caller's private number or instructions.", consequence: "You seek confirmation through a separate and verifiable channel.", nextStageId: "anti-narcotics-scam-019-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "anti-narcotics-scam-019-2a2", optionKey: "obey-secrecy-demand", optionText: "Keep the matter secret and continue using the caller's number because they say outside contact will make you look guilty.", feedback: "Isolation is a common coercion tactic. You are entitled to seek independent legal advice and verify an official claim.", consequence: "The caller gains greater control over your decisions.", nextStageId: "anti-narcotics-scam-019-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "anti-narcotics-scam-019-2b",
+        stageKey: "payment-and-document-demand",
+        type: "decision",
+        title: "The caller demands money and an identity video",
+        prompt: "The caller now demands ₦95,000 and asks you to join a video call holding your NIN card and stating your bank details. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "anti-narcotics-scam-019-2b1", optionKey: "refuse-payment-and-data", optionText: "Do not pay or send documents. End contact, preserve the demand and contact your bank if you have disclosed financial information.", feedback: "Correct. Do not send money, identity documents, banking details or OTPs to an unverified caller.", consequence: "You reduce the risk of financial loss and identity misuse.", nextStageId: "anti-narcotics-scam-019-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "anti-narcotics-scam-019-2b2", optionKey: "pay-and-send-identity-video", optionText: "Pay the fee and send the video to prove that you are cooperating with the investigation.", feedback: "A payment or video cannot establish the caller's authority. These demands may enable extortion and identity fraud.", consequence: "You may lose money and expose identity information that can be misused.", nextStageId: "anti-narcotics-scam-019-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "anti-narcotics-scam-019-3a",
+        stageKey: "report-and-preserve-evidence",
+        type: "decision",
+        title: "You cannot verify the caller's claim",
+        prompt: "The agency's public contact channel cannot confirm the caller's identity or case reference. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "anti-narcotics-scam-019-3a1", optionKey: "preserve-call-evidence-and-seek-advice", optionText: "Preserve call logs, numbers, messages, payment details and any case reference. Seek independent legal advice and report the suspected impersonation through appropriate official channels.", feedback: "Correct. Keep the evidence and seek independent guidance rather than returning to the threatening caller.", consequence: "You preserve useful evidence and reduce the chance of further coercion.", nextStageId: "anti-narcotics-scam-019-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "anti-narcotics-scam-019-3a2", optionKey: "delete-and-ignore", optionText: "Delete all messages and call records immediately because the caller could contact you again.", feedback: "Preserving evidence can support a report and help identify the impersonator. You can block the number after recording the relevant details.", consequence: "Useful evidence may be lost and the impersonation may continue unchecked.", nextStageId: "anti-narcotics-scam-019-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "anti-narcotics-scam-019-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You resisted the threat and verified independently", prompt: "You refused to pay or disclose information, independently checked the claim and preserved the evidence. If an official legal matter is genuinely raised, respond through lawful, verifiable procedures and seek qualified legal advice. Never pay an unofficial caller to make an alleged investigation disappear.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "anti-narcotics-scam-019-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided immediate payment but need independent support", prompt: "You did not fully verify the caller or preserve all evidence. Do not resume contact through the caller's number. Locate official agency contact details independently, preserve remaining records and seek qualified legal advice if you remain concerned about the allegation.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "anti-narcotics-scam-019-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all payments and communication with the caller. Contact your bank immediately through its official channel if you paid or disclosed financial information. If you shared identity documents or personal details, seek advice from the relevant identity authority about protecting your records. Preserve call logs, messages, numbers, payment receipts and transaction references. Report the suspected impersonation through independently verified official channels and seek qualified legal advice where appropriate. Be cautious of anyone demanding a fee to cancel an alleged case or recover money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
