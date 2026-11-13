@@ -22661,5 +22661,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-merchant-qr-007",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-qr-code-at-the-counter",
+    "title": "The QR Code at the Counter",
+    "summary": "A customer is asked to scan a QR code displayed at a shop counter, but the code may redirect payment to an unrelated account.",
+    "scenarioBrief": "You are buying a phone accessory from a small electronics shop. At checkout, the attendant says the POS terminal is unavailable and asks you to scan a QR code taped beside the counter to make an instant transfer. The printed shop name on the paper looks correct, but the account name shown in your banking app after scanning is different from the shop's registered business name. The attendant says the account belongs to the owner's relative and urges you to proceed because the shop is busy. You need to decide how to verify the recipient and complete the payment safely.",
+    "learnerContext": "A QR code is only a way to open information or a payment destination; it does not prove who receives the money. Before authorising a transfer, inspect the beneficiary name and account details in your own banking app and confirm them with the business through a trusted channel. Never approve a payment when the recipient cannot be verified.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "learningObjectives": [
+      "Recognise payment redirection risks involving QR codes displayed at merchant counters.",
+      "Verify the beneficiary name and account details before authorising a transfer.",
+      "Resist pressure to pay an unrelated account based on verbal assurances.",
+      "Preserve payment evidence and report suspected redirection through official bank channels."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "merchant-qr-evidence",
+        "promptTitle": "Inspect the QR payment destination",
+        "instructions": "Review the counter notice and the beneficiary details displayed by the banking app. Decide whether the payment destination is trustworthy.",
+        "simulatedEvidence": [
+          {
+            "label": "QR payment notice",
+            "simulated": true,
+            "filename": "counter-qr-notice.txt",
+            "content": "[SIMULATED NOTICE] ADE TECH ACCESSORIES. Scan to pay. Fast transfer. Please confirm payment with attendant. The paper is taped over an older printed notice."
+          },
+          {
+            "label": "Banking app beneficiary preview",
+            "simulated": true,
+            "filename": "beneficiary-preview.txt",
+            "content": "[SIMULATED BANK APP] Account name: CHUKWU OKAFOR. Bank: Example Bank. Account number ending: 4821. Amount entered: ₦26,500. The displayed beneficiary name does not match the shop name shown on the counter notice."
+          },
+          {
+            "label": "Attendant's explanation",
+            "simulated": true,
+            "filename": "attendant-qr-explanation.txt",
+            "content": "[SIMULATED STATEMENT] 'That is the owner's brother's account. The QR code is correct. Just transfer now and show me the alert so I can release the item.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "merchant-qr-q1",
+            "question": "What should you do when the beneficiary name does not match the merchant?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Stop before authorising payment and independently confirm the correct beneficiary with the business."
+              },
+              {
+                "id": "b",
+                "text": "Proceed because the QR code is displayed at the shop counter."
+              },
+              {
+                "id": "c",
+                "text": "Transfer the money and rely on the attendant's promise to resolve any issue."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A QR code can be replaced or redirect funds to another account. Always verify the beneficiary shown by your bank before approving a transfer."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "merchant-qr-1",
+        "stageKey": "inspect-beneficiary-details",
+        "type": "decision",
+        "title": "The QR code opens an unfamiliar account",
+        "prompt": "Your banking app displays a beneficiary name that does not match the shop. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "merchant-qr-1a",
+            "optionKey": "stop-and-verify-beneficiary",
+            "optionText": "Do not authorise the transfer. Ask the business to confirm its official payment details and verify them independently before proceeding.",
+            "feedback": "Correct. The beneficiary preview is a critical safety check. Stop when the name is unexpected and verify the destination before sending money.",
+            "consequence": "Your funds are not sent to an unverified account.",
+            "nextStageId": "merchant-qr-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "merchant-qr-1b",
+            "optionKey": "pay-qr-without-check",
+            "optionText": "Proceed because the QR code is physically displayed inside the shop.",
+            "feedback": "A code displayed at a counter can be replaced, covered or altered. Its location does not prove that the destination account belongs to the merchant.",
+            "consequence": "Your transfer may go to an unrelated person.",
+            "nextStageId": "merchant-qr-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 26
+          }
+        ]
+      },
+      {
+        "id": "merchant-qr-2",
+        "stageKey": "resist-payment-pressure",
+        "type": "decision",
+        "title": "The attendant says the account belongs to a relative",
+        "prompt": "The attendant insists that the unfamiliar account belongs to the owner's relative and asks you to hurry. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "merchant-qr-2a",
+            "optionKey": "confirm-through-business-owner",
+            "optionText": "Ask the owner or manager to confirm the exact beneficiary details through a trusted business contact or documented payment instructions. If they cannot verify it, use another payment method or do not proceed.",
+            "feedback": "Correct. A verbal explanation from the person requesting payment is not independent verification. Confirm the destination with an authorised business representative.",
+            "consequence": "You avoid relying on an unverified account explanation.",
+            "nextStageId": "merchant-qr-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "merchant-qr-2b",
+            "optionKey": "trust-attendant-explanation",
+            "optionText": "Accept the explanation and transfer because the attendant says the account belongs to the owner's relative.",
+            "feedback": "The account holder may be unrelated to the business. Do not send funds until the merchant independently confirms the exact beneficiary.",
+            "consequence": "The money may be difficult to recover if sent to the wrong account.",
+            "nextStageId": "merchant-qr-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "merchant-qr-3",
+        "stageKey": "handle-payment-evidence",
+        "type": "decision",
+        "title": "The attendant asks to see your bank alert",
+        "prompt": "After you make a verified payment using an agreed method, the attendant asks to hold your phone and inspect your banking messages. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "merchant-qr-3a",
+            "optionKey": "keep-phone-private-show-safe-proof",
+            "optionText": "Keep your phone with you. If needed, show a transaction confirmation with sensitive details hidden, but never disclose your PIN, password or OTP.",
+            "feedback": "Correct. You can provide appropriate proof without surrendering control of your device or exposing authentication information.",
+            "consequence": "Your private banking information remains protected.",
+            "nextStageId": "merchant-qr-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "merchant-qr-3b",
+            "optionKey": "hand-over-phone-and-show-sms",
+            "optionText": "Hand over your unlocked phone so the attendant can inspect your banking messages and account details.",
+            "feedback": "Your phone may contain sensitive financial and authentication information. Do not hand an unlocked device to an unverified person.",
+            "consequence": "Your account details or authentication messages may be exposed.",
+            "nextStageId": "merchant-qr-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "merchant-qr-safe",
+        "stageKey": "qr-payment-destination-verified",
+        "type": "outcome",
+        "title": "You verify the payment destination before paying",
+        "riskOutcomeScore": 12,
+        "prompt": "You stopped when the beneficiary name did not match, sought independent confirmation and kept control of your phone. Before every transfer, check the recipient name, account number and amount in your banking app. Keep the receipt and report suspected payment redirection to your bank promptly through official channels.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "merchant-qr-risk",
+        "stageKey": "qr-payment-redirection-risk",
+        "type": "outcome",
+        "title": "Your payment may be redirected",
+        "riskOutcomeScore": 88,
+        "prompt": "Paying an unverified beneficiary or exposing your banking messages can put your money and account at risk. If you have not authorised the transfer, stop. If you have sent money to the wrong account, contact your bank immediately through its official channel, report the transaction and preserve the receipt, beneficiary details, time and merchant information. Do not assume a transfer can be reversed automatically.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      }
+    ]
   }
 ];
