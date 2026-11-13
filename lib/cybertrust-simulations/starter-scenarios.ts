@@ -7897,7 +7897,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             optionText: "Enter the reference on the airline's official booking-management page or contact the airline using independently obtained details.",
             feedback: "Correct. Confirm the passenger, route, date and booking status directly with the airline.",
             consequence: "You rely on the airline's own records rather than an image supplied by the seller.",
-            nextStageId: "flight-4a",
+            nextStageId: "flight-safe",
             sortOrder: 1,
             isCorrect: true,
             riskDelta: -20
@@ -7908,7 +7908,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             optionText: "Accept the screenshot as proof because it contains your name and a booking code.",
             feedback: "A screenshot can be edited, and a reference may be invalid, cancelled or only a temporary reservation.",
             consequence: "You may arrive at the airport without a valid ticket.",
-            nextStageId: "flight-4b",
+            nextStageId: "flight-risk",
             sortOrder: 2,
             isCorrect: false,
             riskDelta: 25
@@ -7930,7 +7930,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             optionText: "Treat the comments as unverified and seek independent information about the agency and its authorisation.",
             feedback: "Correct. Repeated or suspicious comments should not substitute for independent verification.",
             consequence: "You avoid making a payment decision based on potentially manipulated social proof.",
-            nextStageId: "flight-4a",
+            nextStageId: "flight-safe",
             sortOrder: 1,
             isCorrect: true,
             riskDelta: -15
@@ -7941,7 +7941,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             optionText: "Ignore the unusual comments and proceed because the offer is still attractive.",
             feedback: "An attractive fare does not remove the need to verify the seller and booking.",
             consequence: "You continue toward a transaction despite unresolved warning signs.",
-            nextStageId: "flight-4b",
+            nextStageId: "flight-risk",
             sortOrder: 2,
             isCorrect: false,
             riskDelta: 20
@@ -7963,7 +7963,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             optionText: "Do not pay through the agent. Contact the airline independently and proceed only if the booking and seller can be verified.",
             feedback: "Correct. A seller should not prevent you from confirming a booking with the airline.",
             consequence: "You retain control of the verification process and avoid an unverified transfer.",
-            nextStageId: "flight-4a",
+            nextStageId: "flight-safe",
             sortOrder: 1,
             isCorrect: true,
             riskDelta: -20
@@ -7974,7 +7974,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             optionText: "Follow the agent's private process and send payment without contacting the airline.",
             feedback: "Refusing independent verification is a serious warning sign. Do not rely solely on the seller's explanation.",
             consequence: "You may pay for a booking that does not exist or is not valid.",
-            nextStageId: "flight-4b",
+            nextStageId: "flight-risk",
             sortOrder: 2,
             isCorrect: false,
             riskDelta: 25
