@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock3, ShieldCheck, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
@@ -22,6 +22,7 @@ const categories = [
 export default function CyberTrustSimulationCentrePage() {
   const [category, setCategory] = useState("all");
   const [activeId, setActiveId] = useState<string | null>(null);
+  const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => category === "all" || scenario.categoryId === category),
     [category],
@@ -31,6 +32,9 @@ export default function CyberTrustSimulationCentrePage() {
   function chooseCategory(value: string) {
     setCategory(value);
     setActiveId(null);
+    requestAnimationFrame(() => {
+      scenarioLibraryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   return (
@@ -66,7 +70,7 @@ export default function CyberTrustSimulationCentrePage() {
               <div className="ct-sim-category-row" role="group" aria-label="Filter simulations">
                 {categories.map((item) => <button key={item.id} type="button" className={category === item.id ? "active" : ""} onClick={() => chooseCategory(item.id)}>{item.label}</button>)}
               </div>
-              <div className="ct-sim-library-heading">
+              <div ref={scenarioLibraryRef} className="ct-sim-library-heading" style={{ scrollMarginTop: "104px" }}>
                 <div><span className="ct-eyebrow">SCENARIO LIBRARY</span><h2>Choose a situation to practise</h2></div>
                 <span>{visible.length} available</span>
               </div>
