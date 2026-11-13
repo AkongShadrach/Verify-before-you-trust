@@ -9224,6 +9224,210 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-cloud-backup-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-backup-account-that-someone-else-can-access",
+    title: "Your Phone Backup Is Syncing to an Account You Don't Control",
+    summary: "A suspicious app and unfamiliar sign-in activity raise concerns that private phone backups and synced data may be exposed through a compromised cloud account.",
+    scenarioBrief: "After installing an unofficial phone-transfer utility, you notice that your Android device is backing up photos, contacts and app data to a cloud account you do not recognise. You also receive a security alert showing a sign-in from an unfamiliar device. The utility's support contact says the account is part of its backup service and asks you to provide your Google password to disconnect it. Your phone contains personal photos, work documents and recovery information for other accounts. You need to determine whether the backup is legitimate and contain possible account exposure without accidentally deleting your only copy of important data.",
+    learnerContext: "Advanced Android security • Cloud backup, account compromise and data recovery",
+    difficulty: "advanced",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Investigate unfamiliar backup destinations and suspicious cloud-account sign-in activity.",
+      "Secure a potentially compromised primary account and review active sessions, recovery methods and connected apps.",
+      "Preserve important data and avoid destructive backup changes before verifying ownership and recovery options."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-cloud-backup-001",
+        promptTitle: "Review the simulated backup and sign-in evidence",
+        instructions: "Review the fictional observations. An unfamiliar destination or location can have benign explanations, but the combination of an unrecognised account, an unexpected sign-in and a password request requires careful verification.",
+        simulatedEvidence: [
+          {
+            label: "Fictional backup and security activity",
+            filename: "SIMULATED_cloud_backup_alerts.txt",
+            content: "[SIMULATED DEVICE AND ACCOUNT OBSERVATIONS]\nPhone utility installed: 'Quick Transfer Pro' from an unofficial download page.\nBackup destination shown: Cloud account not recognised by the device owner.\nSync status: Photos and contacts appear to be included.\nSecurity alert: New sign-in to the primary cloud account from an unfamiliar device.\nMessage from utility support: Requests the user's cloud password to 'disconnect and migrate' the backup.\n\nAssessment: Possible unauthorised account access or misleading backup configuration. Verify account ownership and sign-in activity through the provider's official security page. Never give a password to the utility or its support contact.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "cloud-backup-q1",
+            question: "Which response best protects the account while preserving the user's data?",
+            options: [
+              { id: "a", text: "Use a separate trusted device to access the cloud provider directly, secure the account and review sessions and connected apps, preserve a safe copy of important data, and verify the backup destination before changing or deleting backups" },
+              { id: "b", text: "Send the cloud password to the utility's support contact so they can disconnect the backup" },
+              { id: "c", text: "Immediately delete every cloud backup and reset the phone without checking whether another safe copy exists" }
+            ],
+            correctOptionId: "a",
+            explanation: "Secure the primary account through the provider's official channel, review unauthorised sessions and connected apps, and preserve important data before making destructive changes. Never disclose passwords to an app or support contact."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "cloudbackup-1",
+        stageKey: "unfamiliar-backup-account",
+        type: "decision",
+        title: "Your phone is syncing to an unfamiliar account",
+        prompt: "You discover that photos and contacts may be backing up to an account you do not recognise. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "cloudbackup-1a",
+            optionKey: "verify-and-secure-cloud-account",
+            optionText: "Stop interacting with the utility, use a separate trusted device to visit the cloud provider's official security page, verify the account and review sign-ins, connected devices and third-party app access.",
+            feedback: "Correct. Verify the backup and account activity directly with the provider. Do not rely on the utility's explanation or links when the account destination is unfamiliar.",
+            consequence: "You begin investigating the backup destination and possible account access through a trusted channel.",
+            nextStageId: "cloudbackup-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "cloudbackup-1b",
+            optionKey: "share-cloud-password",
+            optionText: "Give the utility's support contact your cloud password so they can identify and disconnect the backup account.",
+            feedback: "Incorrect. Never disclose your cloud password to an app operator or support contact. This could hand over access to your photos, contacts, backups and other linked services.",
+            consequence: "Your primary cloud account and synced data may be exposed to an unverified person.",
+            nextStageId: "cloudbackup-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "cloudbackup-2a",
+        stageKey: "secure-primary-account",
+        type: "decision",
+        title: "The provider shows an unfamiliar active session",
+        prompt: "The official account security page confirms a sign-in you do not recognise. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "cloudbackup-2a1",
+            optionKey: "revoke-session-and-strengthen-account",
+            optionText: "Follow the provider's account-compromise process, change the password from the trusted device, revoke unfamiliar sessions and connected app access, verify recovery details, and enable a strong second factor.",
+            feedback: "Correct. Secure the primary account and remove access you cannot verify. Review recovery methods because an attacker may try to regain access through them.",
+            consequence: "You reduce the attacker's ability to access the cloud account and its synced data.",
+            nextStageId: "cloudbackup-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "cloudbackup-2a2",
+            optionKey: "delete-all-backups-first",
+            optionText: "Delete every backup immediately before checking which files are safely stored elsewhere.",
+            feedback: "Incorrect. Deleting backups can permanently remove your only copy of important information. Secure the account and establish a safe copy before making destructive changes.",
+            consequence: "You may lose important photos, contacts or documents while the account incident remains unresolved.",
+            nextStageId: "cloudbackup-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "cloudbackup-2b",
+        stageKey: "password-disclosure-risk",
+        type: "decision",
+        title: "You have already shared the cloud password",
+        prompt: "You realise you sent the password to the utility's support contact. What is the most important next action?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "cloudbackup-2b1",
+            optionKey: "change-password-through-provider",
+            optionText: "From a separate trusted device, access the provider directly, change the exposed password, revoke unfamiliar sessions and connected apps, and review recovery settings and account activity.",
+            feedback: "Correct. Treat the password as compromised. Secure the account through the provider's official channel and check for changes that could allow continued access.",
+            consequence: "You begin removing the access that may have been granted by the disclosed password.",
+            nextStageId: "cloudbackup-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "cloudbackup-2b2",
+            optionKey: "wait-for-support",
+            optionText: "Wait for the support contact to confirm that the backup has been disconnected before changing anything.",
+            feedback: "Incorrect. An unverified contact who requested your password should not control the recovery process. Act directly through the provider.",
+            consequence: "The person may retain access while you wait.",
+            nextStageId: "cloudbackup-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "cloudbackup-3a",
+        stageKey: "preserve-and-verify-data",
+        type: "decision",
+        title: "Protect the data before changing backup settings",
+        prompt: "You have secured the cloud account. You still need to establish whether your photos and documents have a safe copy. What should you do before removing the unfamiliar backup configuration?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "cloudbackup-3a1",
+            optionKey: "verify-safe-copy-first",
+            optionText: "Identify the data you need, verify that a separate trusted copy is complete and accessible, preserve relevant security alerts, and only then remove unrecognised backup destinations or uninstall the utility.",
+            feedback: "Correct. Verify that important data is safely preserved before changing sync or backup settings. Keep incident evidence while removing untrusted access.",
+            consequence: "You protect important files while completing the account and device cleanup.",
+            nextStageId: "cloudbackup-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "cloudbackup-3a2",
+            optionKey: "wipe-without-check",
+            optionText: "Factory-reset the phone immediately and assume the cloud provider will retain every file you need.",
+            feedback: "Incorrect. A reset does not guarantee that cloud data is complete or recoverable. Verify a separate copy before destructive actions.",
+            consequence: "You risk losing data while leaving the cloud-account incident insufficiently documented.",
+            nextStageId: "cloudbackup-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "cloudbackup-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "Your cloud account and backups are under review",
+        prompt: "You secured the account through the provider, removed unfamiliar sessions and app access, verified a safe copy of important files and preserved the incident alerts. Review backup destinations regularly, use strong multifactor authentication and install transfer utilities only from trusted sources.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "cloudbackup-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 94,
+        title: "Cloud data and account access may be compromised",
+        prompt: "An unverified app or person may have access to your cloud account or synced data, and important files may be at risk. Secure the account from a separate trusted device through the provider's official recovery process, revoke unknown sessions and app access, verify recovery methods, and contact the provider if you cannot regain control. Preserve security alerts and confirm safe copies before deleting backups or resetting the phone.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
