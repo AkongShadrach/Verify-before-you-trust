@@ -10821,6 +10821,178 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-mdm-enrollment-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-work-security-app-wants-to-manage-your-phone",
+    title: "The Work Security App Wants to Manage Your Phone",
+    summary: "A message claiming to come from an employer asks the learner to enrol a personal phone in mobile device management through an unfamiliar link. The learner must verify the organisation, understand the scope of device management and avoid granting control to an unauthorised administrator.",
+    scenarioBrief: "You receive a message that appears to come from your company's IT department. It says access to your work email will be suspended unless you install a security app and enrol your personal Android phone in the company's mobile device management (MDM) system before the end of the day. The link opens a page with a company logo, but the domain is unfamiliar. The enrolment process requests that you install a device policy app and approve management permissions. You use the same phone for personal banking, family photos and work email. You need to determine whether the request is genuine, what management may allow an organisation to control and how to protect both work and personal information.",
+    learnerContext: "Advanced Android security • Mobile device management, work profiles and administrator trust",
+    difficulty: "advanced",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise that MDM enrolment can grant an organisation significant management capabilities depending on the platform and enrolment mode.",
+      "Verify device-enrolment instructions through an independently known organisational IT channel before installing a management agent or approving policies.",
+      "Distinguish a managed work profile from full-device management and make an informed decision about personal-device privacy and organisational requirements."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-mdm-enrollment-001",
+        promptTitle: "Examine the device-enrolment request",
+        instructions: "Review the simulated message, URL and enrolment permissions. Do not assume that a company logo or the word security makes the request legitimate. Consider who controls the management service, how the device is enrolled and which data or settings may be visible or manageable under that mode.",
+        simulatedEvidence: [
+          {
+            label: "Unverified IT enrolment message",
+            filename: "SIMULATED_mdm_enrolment_request.txt",
+            content: "[SIMULATED MESSAGE]\nFrom: IT Helpdesk - Company Support\nSubject: Immediate mobile compliance required\nYour work email will be disabled today unless you enrol your personal phone in our new security management platform. Open the link below, install SecureWork Policy and approve all administrator requests.\nEnrolment link: https://company-device-check.example/enrol\n\n[SIMULATED ENROLMENT PAGE]\nOrganisation name: Your employer\nManagement provider: Not independently verified\nRequested action: Install device policy application and grant management privileges\nEnrolment mode: Not clearly stated\nPrivacy notice: No clear explanation of personal-data access, remote actions or unenrolment process\n\n[SIMULATED PHONE CONTEXT]\nDevice: Personally owned Android phone\nWork email: Currently accessible\nExisting work profile: Not present",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "mdm-enrollment-q1",
+            question: "What should you do before approving the enrolment?",
+            options: [
+              { id: "a", text: "Contact the IT department using a known company channel, verify the enrolment domain and provider, and ask what enrolment mode, data access and device controls will apply" },
+              { id: "b", text: "Approve all permissions because the message includes the company name and says access is urgent" },
+              { id: "c", text: "Install the policy app first and investigate its permissions after management has been activated" }
+            ],
+            correctOptionId: "a",
+            explanation: "MDM can enable substantial control depending on the enrolment type and platform. Verify the request and understand the privacy and control implications before granting management access."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "mdm-1",
+        stageKey: "verify-management-request",
+        type: "decision",
+        title: "An urgent message demands device enrolment",
+        prompt: "The message threatens to suspend your work email unless you enrol your personal phone today. What is your first move?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "mdm-1a",
+            optionKey: "verify-with-known-it-channel",
+            optionText: "Contact your organisation's IT team through a previously known phone number, official employee portal or existing support channel. Ask them to confirm the request and enrolment domain.",
+            feedback: "Correct. An independently known channel helps establish whether the request genuinely came from your organisation rather than from an impersonator.",
+            consequence: "You verify the request without trusting the link or contact details supplied in the message.",
+            nextStageId: "mdm-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "mdm-1b",
+            optionKey: "trust-company-branding",
+            optionText: "Open the link and proceed because the page displays your employer's logo and uses urgent security language.",
+            feedback: "Incorrect. Logos and urgent language can be copied. The unfamiliar domain has not been verified.",
+            consequence: "You may be giving an unauthorised operator a route to manage your personal phone.",
+            nextStageId: "mdm-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 24
+          }
+        ]
+      },
+      {
+        id: "mdm-2",
+        stageKey: "understand-enrolment-scope",
+        type: "decision",
+        title: "IT confirms a device-management rollout",
+        prompt: "Your known IT contact confirms that the company is introducing mobile management but cannot confirm that this specific link is approved. What information should you request before proceeding?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "mdm-2a",
+            optionKey: "confirm-provider-mode-and-privacy",
+            optionText: "Request the official enrolment instructions, approved provider and domain, the exact enrolment mode, what personal data may be visible, which remote actions are possible and how to unenrol the device.",
+            feedback: "Correct. Work-profile and fully managed enrolments can have different privacy and control implications. The organisation should explain the actual configuration before you consent.",
+            consequence: "You can assess the scope of management and make an informed choice about using a personal device.",
+            nextStageId: "mdm-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -14
+          },
+          {
+            id: "mdm-2b",
+            optionKey: "accept-default-management",
+            optionText: "Accept the default management mode because all MDM systems only manage work email and cannot affect personal data or device settings.",
+            feedback: "Incorrect. Management capabilities vary by operating system, enrolment mode and policy. It is unsafe to assume every configuration is limited to work email.",
+            consequence: "You may consent without understanding the controls that will apply to your personally owned phone.",
+            nextStageId: "mdm-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "mdm-3",
+        stageKey: "choose-verified-enrolment-path",
+        type: "decision",
+        title: "You receive the official enrolment route",
+        prompt: "IT provides an official company portal and confirms that personal phones should use a separate work profile. The original message still points to an unfamiliar domain. What do you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "mdm-3a",
+            optionKey: "use-official-work-profile-route",
+            optionText: "Ignore the original link. Navigate independently to the verified company portal, review the work-profile setup and privacy notice, and enrol only if the stated controls are acceptable to you.",
+            feedback: "Correct. You use the independently verified route and review the actual work-profile policies before consenting. A work profile is designed to separate work apps and data, although the precise protections depend on the device and configuration.",
+            consequence: "Work access is configured through the authorised route while you retain a clearer boundary between personal and organisational data.",
+            nextStageId: "mdm-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -16
+          },
+          {
+            id: "mdm-3b",
+            optionKey: "continue-original-link",
+            optionText: "Return to the original message and complete enrolment there because the IT team confirmed that MDM is being introduced.",
+            feedback: "Incorrect. Confirmation that a rollout exists does not authenticate the particular link or management provider in the original message.",
+            consequence: "You could enrol through an impersonation page despite the legitimate company rollout.",
+            nextStageId: "mdm-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "mdm-safe",
+        stageKey: "verified-personal-device-management",
+        type: "outcome",
+        title: "Your work profile is enrolled through the verified route",
+        prompt: "You independently confirmed the rollout, checked the provider and enrolment mode, reviewed the privacy information and used the official company portal rather than the unverified message link.",
+        feedback: "You handled a sensitive device-management request responsibly. MDM is a legitimate enterprise security tool, but its authority depends on the enrolment method and policies. Understanding the scope before consent is essential when using a personal phone.",
+        consequence: "You reduce the risk of unauthorised device management and make an informed decision about separating work and personal activity.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "mdm-risk",
+        stageKey: "unsafe-device-management-outcome",
+        type: "outcome",
+        title: "Your personal phone may be under unauthorised management",
+        prompt: "You trusted an unverified link, approved management without understanding its scope or proceeded without confirming the approved enrolment route.",
+        feedback: "Stop before entering more credentials or approving further policies. Contact your organisation through a known IT channel. If you already installed an unknown management app or profile, do not make rushed changes that could affect work data; ask verified IT support how to inspect and safely remove the enrolment. Review account activity and seek assistance if personal information may have been exposed.",
+        consequence: "An unauthorised management profile or application may expose information or enable device restrictions and remote actions, depending on the privileges granted.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
