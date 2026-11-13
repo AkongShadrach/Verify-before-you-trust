@@ -10139,6 +10139,176 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-keyboard-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-free-keyboard-that-wants-full-access",
+    title: "The Free Keyboard Wants to Read What You Type",
+    summary: "A flashy third-party keyboard requests broad access and network connectivity. The learner must assess the privacy implications of typing passwords, messages and payment details through an untrusted keyboard.",
+    scenarioBrief: "You see an advert for a free Android keyboard called FancyKeys Pro. It promises colourful themes, emojis and faster typing. After installing it, the app asks you to select it as your default keyboard and approve a warning that the keyboard may collect text you type, including personal data. Its setup page also asks you to enable full network access so it can download themes and sync your preferences. You regularly type email passwords, private WhatsApp messages and banking information on your phone. The app's developer is unfamiliar, and you cannot find a clear privacy policy. You need to decide whether the convenience is worth the access and how to protect information if you have already enabled it.",
+    learnerContext: "Intermediate Android security • Third-party keyboards, input privacy and sensitive data",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Understand why third-party keyboards can potentially process sensitive text entered through them.",
+      "Assess developer trustworthiness, privacy disclosures and access requests before selecting a keyboard as the default input method.",
+      "Replace an untrusted keyboard, review potential account exposure and use a trusted input method for sensitive activity."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-keyboard-001",
+        promptTitle: "Review the keyboard's access and privacy warning",
+        instructions: "Read the fictional Android warning carefully. A keyboard necessarily processes the text you type so it can provide input. The privacy risk depends on the keyboard's design, permissions, network behaviour and trustworthiness. Do not assume every third-party keyboard is malicious, but do not ignore a warning about sensitive input.",
+        simulatedEvidence: [
+          {
+            label: "Fictional keyboard setup notice",
+            filename: "SIMULATED_fancykeys_access_notice.txt",
+            content: "[SIMULATED APP DETAILS]\nApp: FancyKeys Pro\nSource: Link in an unfamiliar social media advert\nDeveloper: Not independently verified\nRequested role: Set as default keyboard / input method\nSystem warning: This input method may be able to collect all text you type, including personal data such as passwords and credit card numbers.\nNetwork request: Allow the app to communicate with its servers to download themes and sync preferences.\nPrivacy information: No clear explanation of what typed data is collected, stored or transmitted.\n\nAssessment: A keyboard can process text entered through it. An unverified developer and unclear data-handling practices make this a high privacy risk. Do not enable it until its source, developer and privacy practices are independently verified.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "keyboard-q1",
+            question: "Why is selecting an untrusted keyboard as the default input method especially risky?",
+            options: [
+              { id: "a", text: "Because the keyboard handles text entered into apps and could expose sensitive information depending on its design and data practices" },
+              { id: "b", text: "Because every keyboard automatically has permission to control the phone's camera and microphone" },
+              { id: "c", text: "Because changing a keyboard always deletes the phone's saved passwords" }
+            ],
+            correctOptionId: "a",
+            explanation: "A keyboard processes the characters you enter. A malicious or poorly designed keyboard could collect or transmit sensitive text. This does not mean every third-party keyboard is malicious; trust, source and privacy practices matter."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "keyboard-1",
+        stageKey: "default-keyboard-request",
+        type: "decision",
+        title: "The new keyboard asks to become your default",
+        prompt: "Android warns that the keyboard may collect text you type, including personal data. The developer is unfamiliar and the privacy policy is unclear. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "keyboard-1a",
+            optionKey: "decline-and-verify-keyboard",
+            optionText: "Do not select it as your default. Verify the developer and privacy practices independently, and use a trusted keyboard already available on your phone unless the new one can be properly assessed.",
+            feedback: "Correct. A keyboard handles text across apps, so its developer and data practices deserve careful scrutiny before you grant it the default input role.",
+            consequence: "You avoid routing private messages, passwords and other sensitive text through an unverified input method.",
+            nextStageId: "keyboard-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -14
+          },
+          {
+            id: "keyboard-1b",
+            optionKey: "enable-without-checking",
+            optionText: "Make it the default immediately because the warning is standard for all keyboards and the themes look attractive.",
+            feedback: "Incorrect. A system warning may be standard, but it describes a real capability. You should assess the keyboard's trustworthiness before allowing it to process everything you type.",
+            consequence: "The unverified keyboard may process sensitive text entered in messaging, email and financial apps.",
+            nextStageId: "keyboard-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "keyboard-2a",
+        stageKey: "network-access-and-privacy",
+        type: "decision",
+        title: "The keyboard also wants network access",
+        prompt: "The app says it needs internet access to download themes and sync preferences, but it does not explain whether typed data leaves your phone. What is the best decision?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "keyboard-2a1",
+            optionKey: "require-clear-data-practices",
+            optionText: "Do not enable the unverified keyboard. Choose an established keyboard from a trusted source with clear privacy information, and review its settings and data practices before use.",
+            feedback: "Correct. Network access can be legitimate for some keyboard features, but unclear handling of typed data is not a risk you should accept from an unknown developer.",
+            consequence: "You choose an input method whose source and privacy practices can be assessed.",
+            nextStageId: "keyboard-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "keyboard-2a2",
+            optionKey: "assume-network-is-only-for-themes",
+            optionText: "Allow network access because the developer says it is only for themes, without checking what data the keyboard sends.",
+            feedback: "Incorrect. The developer's claim is not enough when its identity and privacy practices cannot be verified. Network connectivity creates a potential path for data transmission.",
+            consequence: "Sensitive text processed by the keyboard could potentially be sent to an untrusted service.",
+            nextStageId: "keyboard-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "keyboard-3a",
+        stageKey: "already-enabled-keyboard",
+        type: "decision",
+        title: "You discover you already enabled the keyboard",
+        prompt: "You remember selecting FancyKeys Pro as your default yesterday and using it to type messages and sign in to accounts. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "keyboard-3a1",
+            optionKey: "switch-keyboard-and-review-accounts",
+            optionText: "Use Android Settings to switch back to a trusted keyboard, then disable and uninstall FancyKeys Pro. From a trusted device or trusted input method, review important account activity and change credentials if you suspect they were exposed.",
+            feedback: "Correct. Stop using the untrusted input method first, remove it through system settings and consider the accounts where sensitive information was typed while it was active.",
+            consequence: "You stop routing new text through the suspicious keyboard and begin checking for possible account exposure.",
+            nextStageId: "keyboard-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "keyboard-3a2",
+            optionKey: "keep-keyboard-for-convenience",
+            optionText: "Keep using it but avoid typing your bank password for a few days, because messages and email are not sensitive.",
+            feedback: "Incorrect. Private messages, email content, recovery details and personal information are also sensitive. Continuing to use an untrusted keyboard leaves the exposure unresolved.",
+            consequence: "The app may continue processing private text entered across different applications.",
+            nextStageId: "keyboard-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "keyboard-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "Your typing is back under a trusted input method",
+        prompt: "You declined or removed the unverified keyboard, selected a trusted input method and reviewed important account activity. Use caution with keyboard apps promoted through unknown links. Check the developer, source, privacy disclosures and requested access before making any keyboard your default.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "keyboard-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 93,
+        title: "Sensitive text may have been exposed",
+        prompt: "An untrusted keyboard may have processed private messages, passwords or other sensitive text. Stop using it. Switch to a trusted keyboard through Android Settings, disable and uninstall the suspicious app, and review important accounts for unusual activity. Change passwords from a trusted device or input method if they may have been exposed, prioritising your primary email and financial accounts. Enable multifactor authentication and never share verification codes with anyone.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
