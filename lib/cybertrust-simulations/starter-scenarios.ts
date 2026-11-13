@@ -31044,4 +31044,286 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+  {
+    "id": "ct-crypto-pi-lookalike-wallet-search-ad-042",
+    "categoryId": "crypto-wallet-and-pi-network-safety",
+    "slug": "lookalike-pi-wallet-search-ad-phishing",
+    "title": "A Search Ad Leads You to a Lookalike Pi Wallet Login Page",
+    "summary": "A sponsored search result and a convincing wallet-login clone attempt to steal a Pi wallet passphrase by imitating a trusted wallet page.",
+    "scenarioBrief": "You want to open your Pi wallet, so you search the web for the wallet login page. The first result is marked Sponsored and uses a domain that looks almost identical to the address you remember. The page copies familiar colours and layout and says your session has expired. It asks you to enter your 24-word passphrase to continue. A friend says the page looks genuine because it appeared at the top of the search results. You must decide how to verify the destination without exposing your wallet secret.",
+    "learnerContext": "Cryptocurrency safety • Pi Network • Search-ad phishing • Lookalike domains • Nigeria",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 7,
+    "learningObjectives": [
+      "Recognise sponsored search placement and familiar page design as insufficient proof of legitimacy.",
+      "Inspect the exact domain and navigate through a trusted, independently verified route.",
+      "Understand that a non-custodial wallet passphrase must never be entered into an unverified page or shared with support agents.",
+      "Respond safely if a wallet passphrase may have been exposed and preserve useful evidence."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-pi-searchad-042",
+        "promptTitle": "Inspect the search result and wallet page",
+        "instructions": "Compare the sponsored result, destination domain and page request. Identify which details can be trusted and which require independent verification.",
+        "simulatedEvidence": [
+          {
+            "label": "Search result preview",
+            "simulated": true,
+            "filename": "wallet-search-results.txt",
+            "content": "[SIMULATED SEARCH RESULT]\nSponsored — Pi Wallet | Secure Wallet Access\nDisplay address: wallet-pi.example-login.com\nDescription: Official wallet access. Restore your session instantly.\nTraining clue: sponsored placement is advertising, not proof that a result is operated by the service it names."
+          },
+          {
+            "label": "Lookalike wallet page",
+            "simulated": true,
+            "filename": "lookalike-wallet-page.txt",
+            "content": "[SIMULATED WEB PAGE]\nPage heading: Pi Wallet — Secure Access\nNotice: Your session has expired. Enter your 24-word wallet passphrase to continue.\nAddress bar: wallet-pi.example-login.com\nTraining clue: a copied logo and familiar layout do not authenticate a website. The exact domain is not independently confirmed as an official wallet destination."
+          },
+          {
+            "label": "Message from a friend",
+            "simulated": true,
+            "filename": "friend-search-ad-message.txt",
+            "content": "[SIMULATED CHAT]\nFriend: It is the first result on Google and it has the Pi logo, so it should be safe. I have not checked the address.\nTraining clue: popularity, ranking, branding and another person's assumption are not reliable verification."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pi-searchad-042-q1",
+            "question": "Which detail is the strongest warning sign in this evidence?",
+            "options": [
+              { "id": "pi-searchad-042-q1a", "text": "The page requests the wallet's 24-word passphrase on a domain that has not been independently verified." },
+              { "id": "pi-searchad-042-q1b", "text": "The search result appears near the top of the page." },
+              { "id": "pi-searchad-042-q1c", "text": "The page uses familiar colours and a wallet logo." }
+            ],
+            "correctOptionId": "pi-searchad-042-q1a",
+            "explanation": "The request for a wallet passphrase on an unverified domain is the critical danger. Search placement and copied branding do not establish authenticity."
+          },
+          {
+            "id": "pi-searchad-042-q2",
+            "question": "What is the safest way to reach the wallet?",
+            "options": [
+              { "id": "pi-searchad-042-q2a", "text": "Use the sponsored result because the search engine displayed it first." },
+              { "id": "pi-searchad-042-q2b", "text": "Close the page and use a wallet destination independently confirmed through trusted official Pi Network resources or a previously verified bookmark." },
+              { "id": "pi-searchad-042-q2c", "text": "Ask the page's live-chat agent to confirm that the domain is official." }
+            ],
+            "correctOptionId": "pi-searchad-042-q2b",
+            "explanation": "Navigate through an independently verified official route. Do not use contact details or assurances supplied by the suspicious page itself."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pi-searchad-042-d1",
+        "stageKey": "sponsored-search-result",
+        "type": "decision",
+        "title": "The first search result looks official",
+        "prompt": "You search for your Pi wallet and see a sponsored result with the familiar logo. Its displayed address contains extra words and hyphens. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pi-searchad-042-d1a",
+            "optionKey": "inspect-domain-independently",
+            "optionText": "Do not open it as trusted. Check the exact domain against a destination independently confirmed through official Pi Network resources or a bookmark you verified earlier.",
+            "feedback": "Correct. Sponsored placement and familiar branding do not prove that a result is official. Verify the exact domain using a separate trusted source.",
+            "consequence": "You avoid treating an advertisement as an authenticated wallet link.",
+            "nextStageId": "pi-searchad-042-d2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-searchad-042-d1b",
+            "optionKey": "trust-sponsored-result",
+            "optionText": "Open it because search engines usually place the most trustworthy result first.",
+            "feedback": "Search engines can display paid advertisements. A high position is not a security endorsement.",
+            "consequence": "You enter a website whose operator and domain have not been verified.",
+            "nextStageId": "pi-searchad-042-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          },
+          {
+            "id": "pi-searchad-042-d1c",
+            "optionKey": "trust-logo",
+            "optionText": "Trust it because the Pi logo and page colours look familiar.",
+            "feedback": "Logos, colours and page layouts can be copied. They do not establish who controls a domain.",
+            "consequence": "You rely on easily copied visual details instead of verifying the destination.",
+            "nextStageId": "pi-searchad-042-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pi-searchad-042-d2",
+        "stageKey": "passphrase-request",
+        "type": "decision",
+        "title": "The page asks for your 24-word passphrase",
+        "prompt": "The page says your session expired and asks you to enter all 24 words to restore access. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pi-searchad-042-d2a",
+            "optionKey": "refuse-passphrase-close-page",
+            "optionText": "Do not enter or paste the passphrase. Close the page and do not interact with its forms, downloads or support chat.",
+            "feedback": "Correct. A wallet passphrase is a secret that gives control over the wallet. Never disclose it to an unverified page or person.",
+            "consequence": "You prevent the suspicious page from collecting your wallet credentials.",
+            "nextStageId": "pi-searchad-042-d3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-searchad-042-d2b",
+            "optionKey": "enter-passphrase",
+            "optionText": "Enter the 24 words because the page says it needs them to restore the session.",
+            "feedback": "A page cannot be trusted merely because it claims a session has expired. Entering the passphrase can give the operator control of the wallet.",
+            "consequence": "Your wallet secret may be captured by the phishing site.",
+            "nextStageId": "pi-searchad-042-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 55
+          },
+          {
+            "id": "pi-searchad-042-d2c",
+            "optionKey": "send-to-chat-agent",
+            "optionText": "Ask the page's live-chat agent to verify the site, then send the passphrase if they confirm it.",
+            "feedback": "A support chat hosted by the suspicious page is controlled by the same unverified operator. No legitimate support agent needs your wallet passphrase.",
+            "consequence": "You risk handing the secret directly to the person operating the clone.",
+            "nextStageId": "pi-searchad-042-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 50
+          }
+        ]
+      },
+      {
+        "id": "pi-searchad-042-d3",
+        "stageKey": "trusted-wallet-route",
+        "type": "decision",
+        "title": "You need to open the real wallet",
+        "prompt": "You have closed the suspicious page. A community member sends you another wallet link in a group chat and says it is the correct one. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pi-searchad-042-d3a",
+            "optionKey": "verify-through-official-source",
+            "optionText": "Navigate through a trusted official Pi Network resource or a previously verified bookmark. Check the exact address before entering any wallet information.",
+            "feedback": "Correct. Verify the destination independently rather than relying on a link supplied in the same conversation or an unknown group member.",
+            "consequence": "You reach the wallet through a route that does not depend on the suspicious advertisement or forwarded link.",
+            "nextStageId": "pi-searchad-042-d4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-searchad-042-d3b",
+            "optionKey": "use-forwarded-link",
+            "optionText": "Use the forwarded link because the sender is a member of a large Pi community.",
+            "feedback": "Membership in a large group does not verify a URL. Accounts can be mistaken, compromised or impersonated.",
+            "consequence": "You may move from one unverified destination to another.",
+            "nextStageId": "pi-searchad-042-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          },
+          {
+            "id": "pi-searchad-042-d3c",
+            "optionKey": "search-again-click-first",
+            "optionText": "Search again and click whichever wallet result appears first, without checking whether it is an advertisement.",
+            "feedback": "Repeating the same search behaviour can expose you to another paid or lookalike result. Verify the destination before using it.",
+            "consequence": "You remain vulnerable to search-result impersonation.",
+            "nextStageId": "pi-searchad-042-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pi-searchad-042-d4",
+        "stageKey": "report-and-check",
+        "type": "decision",
+        "title": "You have avoided entering your passphrase",
+        "prompt": "You did not submit your passphrase, but you have the suspicious URL and a screenshot of the page. What should you do next?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pi-searchad-042-d4a",
+            "optionKey": "preserve-report-and-monitor",
+            "optionText": "Preserve the URL, screenshot and time of the encounter; report the advertisement or phishing page through the relevant platform and trusted official reporting channels; then use only the verified wallet route.",
+            "feedback": "Correct. Reporting and preserving evidence can help others avoid the same trap. Since you did not enter the passphrase, continue to watch for any unusual activity without assuming the wallet is compromised.",
+            "consequence": "You document the attempted phishing and reduce the chance of other users encountering the same deceptive link.",
+            "nextStageId": "pi-searchad-042-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-searchad-042-d4b",
+            "optionKey": "share-link-to-warn",
+            "optionText": "Forward the live link to every Pi group so members can test whether it works.",
+            "feedback": "Do not circulate a live phishing link as a test. It can expose other people to the same credential-harvesting page. Share a warning with the domain clearly defanged or described safely.",
+            "consequence": "You may unintentionally direct other users to the malicious page.",
+            "nextStageId": "pi-searchad-042-contained",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 10
+          },
+          {
+            "id": "pi-searchad-042-d4c",
+            "optionKey": "ignore-and-forget",
+            "optionText": "Delete the screenshot and forget about it because you did not enter your passphrase.",
+            "feedback": "Avoiding credential entry is good, but preserving evidence and reporting the attempt can help protect the wider community.",
+            "consequence": "The suspicious advertisement remains undocumented and may continue targeting others.",
+            "nextStageId": "pi-searchad-042-contained",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 10
+          }
+        ]
+      },
+      {
+        "id": "pi-searchad-042-safe",
+        "stageKey": "phishing-avoided",
+        "type": "outcome",
+        "title": "You Avoided the Lookalike Wallet Trap",
+        "riskOutcomeScore": 5,
+        "prompt": "You refused to enter your passphrase, verified the wallet destination independently and preserved evidence of the deceptive advertisement. Keep using a verified route and remember that sponsored placement, copied branding and group recommendations are not proof of authenticity.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pi-searchad-042-contained",
+        "stageKey": "phishing-link-not-reported",
+        "type": "outcome",
+        "title": "You Avoided Credential Theft but Missed a Reporting Step",
+        "riskOutcomeScore": 25,
+        "prompt": "You did not disclose your passphrase, so the evidence does not show that the wallet secret was captured. However, the suspicious page was not properly documented or reported. Preserve the URL and screenshot, report it through trusted channels and warn others without reposting a clickable phishing link.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "pi-searchad-042-risk",
+        "stageKey": "wallet-credential-exposure",
+        "type": "outcome",
+        "title": "Your Wallet Passphrase May Be Compromised",
+        "riskOutcomeScore": 98,
+        "prompt": "If you entered or sent your 24-word passphrase, treat the wallet as compromised. Do not enter it again on the suspicious page or share it with a recovery agent. From a clean, trusted device, follow current official Pi wallet guidance for creating a new wallet and moving any remaining assets to a wallet whose passphrase has never been exposed. Preserve the phishing URL, messages and transaction evidence, and report the incident through trusted channels. If you only opened the page and did not submit the passphrase, do not assume that the wallet is automatically compromised; close the page, verify your route and monitor for unusual activity.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  },
 ];
