@@ -18673,4 +18673,354 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-data-broker-009",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-personalised-ad-that-knows-too-much",
+    "title": "The Personalised Ad That Knows Too Much",
+    "summary": "A creator discovers that a data-broker profile combines public posts, location clues and information from a third-party app. A suspicious advertiser uses the profile to target followers with a convincing scam.",
+    "scenarioBrief": "You manage a popular community information page. Several followers report receiving direct messages from an advertiser who knows their neighbourhood, interests and recent event attendance. The advertiser claims to offer a discounted opportunity connected to your page and uses details that appeared across public posts and a third-party quiz. You discover a data-broker listing that appears to combine public profile information, inferred interests and location-related data. You must investigate carefully, protect followers and avoid making the exposure worse.",
+    "learnerContext": "You are an administrator of the community page, not the owner of every follower's account or device. You can review your own page's privacy settings, check connected applications, preserve relevant evidence securely, warn followers and report suspicious accounts. You cannot directly delete data held by an unrelated broker or guarantee that every copy of public information can be removed.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 18,
+    "learningObjectives": [
+      "Understand how data brokers and advertising profiles can combine information from multiple sources.",
+      "Distinguish observed facts from assumptions when investigating targeted messages.",
+      "Review platform privacy settings, connected applications and third-party permissions.",
+      "Protect followers from targeted impersonation and phishing without repeating exposed personal details.",
+      "Use appropriate reporting and data-rights channels while setting realistic expectations about data removal.",
+      "Preserve evidence securely and communicate proportionately during a privacy incident."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "data-broker-profile-evidence",
+        "promptTitle": "Compare the information sources",
+        "instructions": "Review the simulated evidence. Identify which details are directly visible, which appear inferred and which claims still need independent verification.",
+        "simulatedEvidence": [
+          {
+            "label": "Public page content",
+            "simulated": true,
+            "filename": "community-page-public-posts.txt",
+            "content": "Recent public posts identify the community page, show event photographs with visible venue signage and mention interests such as small business training, student opportunities and local technology events."
+          },
+          {
+            "label": "Third-party quiz permissions",
+            "simulated": true,
+            "filename": "quiz-permissions-summary.txt",
+            "content": "A quiz application previously connected to an administrator's social account requested profile information, public profile access and permission to view the list of connected pages. The administrator no longer remembers whether access was revoked."
+          },
+          {
+            "label": "Data-broker listing",
+            "simulated": true,
+            "filename": "broker-profile-observation.txt",
+            "content": "A simulated listing displays a name associated with the page administrator, broad interest categories, an approximate city-level location and links to public social profiles. The listing does not explain the source or accuracy of every field."
+          },
+          {
+            "label": "Targeted direct message",
+            "simulated": true,
+            "filename": "targeted-advertiser-message.txt",
+            "content": "An unfamiliar account messages followers about an exclusive community-page discount. It references a recent event and asks recipients to submit their phone number and a one-time verification code through an external form."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "data-broker-q1",
+            "question": "What is the strongest conclusion supported by the evidence?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The listing appears to aggregate personal or inferred information, but its sources and accuracy must be checked before drawing stronger conclusions."
+              },
+              {
+                "id": "b",
+                "text": "The data broker definitely hacked the administrator's phone."
+              },
+              {
+                "id": "c",
+                "text": "Every detail in the listing must be accurate because it appears in a profile."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "The listing suggests aggregation, but it does not prove a device compromise or establish that every field is correct. Separate observed facts from assumptions."
+          },
+          {
+            "id": "data-broker-q2",
+            "question": "Which part of the advertiser's message is the clearest immediate fraud indicator?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The request for a one-time verification code through an external form."
+              },
+              {
+                "id": "b",
+                "text": "The message mentions a public community event."
+              },
+              {
+                "id": "c",
+                "text": "The account uses a logo and promotional language."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A one-time code can authorise account access or sensitive actions. A legitimate discount should not require a recipient to disclose an authentication code."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "broker-1",
+        "stageKey": "assess-targeted-message",
+        "type": "decision",
+        "title": "Followers report a suspicious personalised offer",
+        "prompt": "The advertiser references a recent event and asks followers for phone numbers and one-time codes. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "broker-1a",
+            "optionKey": "warn-followers-and-verify-offer-independently",
+            "optionText": "Warn followers not to submit codes or personal information, preserve the message details securely and verify the offer through a known official contact channel.",
+            "feedback": "Correct. The one-time-code request is a serious warning sign. Protect potential victims immediately while checking the claim through a channel the advertiser did not provide.",
+            "consequence": "Followers receive a timely warning and the suspicious offer is not treated as genuine merely because it references public information.",
+            "nextStageId": "broker-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "broker-1b",
+            "optionKey": "test-form-with-personal-details",
+            "optionText": "Submit your own phone number and a real verification code to see whether the offer works.",
+            "feedback": "Never disclose a one-time code to test an unfamiliar offer. It may authorise an account login or another sensitive action.",
+            "consequence": "You risk compromising an account and provide the suspicious operator with additional personal information.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "broker-2",
+        "stageKey": "investigate-information-sources",
+        "type": "decision",
+        "title": "The profile appears to combine several sources",
+        "prompt": "You have public posts, an old quiz permission record and a data-broker listing. How should you investigate the possible connection?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "broker-2a",
+            "optionKey": "build-evidence-timeline-with-confidence",
+            "optionText": "Create a secure timeline of what was observed, when it appeared and where it came from. Label confirmed facts separately from inferred or unverified details.",
+            "feedback": "Correct. A source-based timeline helps investigators assess the issue without treating an unverified profile field as proof of a breach.",
+            "consequence": "The investigation has a clearer evidence trail and avoids unsupported claims about how the information was obtained.",
+            "nextStageId": "broker-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "broker-2b",
+            "optionKey": "accuse-broker-of-device-hack",
+            "optionText": "Publicly announce that the broker hacked your phone and stole every follower's data.",
+            "feedback": "The available evidence does not establish a phone compromise or prove that every follower's information was collected. Avoid making claims you cannot substantiate.",
+            "consequence": "An inaccurate public accusation can cause panic, undermine trust and distract from the actionable warning.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "broker-3",
+        "stageKey": "review-third-party-access",
+        "type": "decision",
+        "title": "An old quiz may still have account access",
+        "prompt": "The administrator's account may still be connected to the quiz application. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "broker-3a",
+            "optionKey": "review-and-revoke-unneeded-permissions",
+            "optionText": "Open the platform's official security or app-permissions settings, review the quiz's access and revoke permissions that are no longer needed.",
+            "feedback": "Correct. Review access from the platform's own settings rather than following links in the suspicious message. Revoking unnecessary permissions limits future access but cannot guarantee that previously collected data is erased.",
+            "consequence": "The quiz loses any permissions you revoke, and the administrator can document what access was listed.",
+            "nextStageId": "broker-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "broker-3b",
+            "optionKey": "trust-old-quiz-because-it-was-popular",
+            "optionText": "Leave the permissions in place because the quiz was popular and looked harmless when it was first used.",
+            "feedback": "Popularity does not establish that an application still needs access or handles data responsibly.",
+            "consequence": "Unnecessary third-party access may remain active without review.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "broker-4",
+        "stageKey": "harden-account-and-page-privacy",
+        "type": "decision",
+        "title": "Review what the page reveals",
+        "prompt": "Your public posts reveal event locations and recurring activities. What should you change without making the page unusable?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "broker-4a",
+            "optionKey": "minimise-location-and-audience-exposure",
+            "optionText": "Review audience and tagging settings, remove unnecessary personal details, avoid posting identifiable location information in real time and limit access to page administration.",
+            "feedback": "Correct. Privacy controls should reduce unnecessary exposure while preserving the page's legitimate public purpose.",
+            "consequence": "The page reveals less operational and personal detail, and administrative access is more tightly controlled.",
+            "nextStageId": "broker-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "broker-4b",
+            "optionKey": "publish-more-personal-details-to-confuse-broker",
+            "optionText": "Post additional personal details and location clues to confuse the data broker.",
+            "feedback": "Publishing more information increases the material that can be collected and combined. It is not a reliable privacy defence.",
+            "consequence": "You expand the public information available for profiling and targeted approaches.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "broker-5",
+        "stageKey": "report-impersonation-and-broker-listing",
+        "type": "decision",
+        "title": "The suspicious advertiser continues messaging followers",
+        "prompt": "You have documented the account, the messages and the broker listing. What is the most appropriate reporting approach?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "broker-5a",
+            "optionKey": "report-through-official-channels",
+            "optionText": "Report the impersonating or fraudulent account through the platform's official process. Where available, use the broker's published privacy or opt-out process and applicable data-protection complaint channels. Keep copies of submissions and responses.",
+            "feedback": "Correct. Use official reporting and data-rights channels, retain reference details and avoid assuming that one request will remove every copy of the information.",
+            "consequence": "The reports can be reviewed by the relevant services, and the organisation retains a record of its actions.",
+            "nextStageId": "broker-6",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "broker-5b",
+            "optionKey": "pay-unofficial-removal-agent",
+            "optionText": "Pay an unknown account that promises to erase the broker listing and all copies of your information immediately.",
+            "feedback": "An unsolicited removal service may be another scam. Do not pay or provide additional identity documents without independently verifying the provider.",
+            "consequence": "You may lose money or expose even more personal information to an unverified party.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "broker-6",
+        "stageKey": "communicate-without-amplifying",
+        "type": "decision",
+        "title": "Followers want to know what happened",
+        "prompt": "People are asking whether the page sold their data. You have no evidence that the page sold follower information. How should you communicate?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "broker-6a",
+            "optionKey": "publish-factual-protective-notice",
+            "optionText": "Publish a concise notice explaining the suspicious messages, warning people never to share one-time codes and clarifying what is known and not yet confirmed. Do not include the broker listing or exposed personal details.",
+            "feedback": "Correct. Clear, proportionate communication helps people protect themselves without spreading the data or presenting an unproven allegation as fact.",
+            "consequence": "Followers receive actionable guidance and the page avoids amplifying the profile information.",
+            "nextStageId": "broker-7",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "broker-6b",
+            "optionKey": "publish-broker-profile-for-awareness",
+            "optionText": "Post the complete broker profile and screenshots of affected followers so everyone can inspect the information.",
+            "feedback": "Do not expose affected people again in the name of awareness. Publicly reproducing the listing can increase its reach.",
+            "consequence": "The page creates another public copy of the personal information and may intensify targeting.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "broker-7",
+        "stageKey": "support-affected-followers",
+        "type": "decision",
+        "title": "A follower has already submitted a verification code",
+        "prompt": "A follower privately reports entering a one-time code into the advertiser's form. What should you advise them to do?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "broker-7a",
+            "optionKey": "urgent-account-recovery-through-official-channel",
+            "optionText": "Tell them to use the affected service's official app or website to secure the account immediately, change credentials if appropriate, revoke unfamiliar sessions, enable or reset strong multi-factor protection and contact the provider's support. If money or financial accounts may be affected, contact the financial institution through its verified channel.",
+            "feedback": "Correct. A disclosed code may have enabled account access or another sensitive action. The affected person should act through official channels and prioritise the account or service named in the code request.",
+            "consequence": "The follower receives practical containment guidance without being asked to share their password or code with you.",
+            "nextStageId": "broker-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "broker-7b",
+            "optionKey": "ask-follower-to-send-code-to-admin",
+            "optionText": "Ask the follower to send you the code and password so you can investigate on their behalf.",
+            "feedback": "Never collect another person's authentication codes or passwords. You can guide them, but they must secure their account through the provider's official process.",
+            "consequence": "You create another credential exposure and may gain access you are not authorised to use.",
+            "nextStageId": "broker-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "broker-safe",
+        "stageKey": "profiling-risk-contained",
+        "type": "outcome",
+        "title": "You reduce the profiling and fraud risks",
+        "riskOutcomeScore": 15,
+        "prompt": "You warned followers, independently checked the offer, built a source-based evidence timeline, reviewed and revoked unnecessary app permissions, reduced avoidable public exposure, submitted appropriate reports and helped an affected follower secure their account. You also communicated only confirmed facts. Remember that revoking an app's access does not erase data it may already have collected, and a broker opt-out request may not remove information held by every other source. Continue to review responses and support affected people through verified channels.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "broker-risk",
+        "stageKey": "targeted-data-and-account-risk-escalates",
+        "type": "outcome",
+        "title": "The profiling and account risks escalate",
+        "riskOutcomeScore": 94,
+        "prompt": "The response increased exposure or left followers vulnerable to credential theft. Stop sharing personal information, remove public copies of exposed material where possible, warn followers not to submit codes, and report the suspicious account. If anyone disclosed a code, direct them to the affected provider's official account-recovery and security process immediately. Secure the page's administrator accounts, review third-party permissions and preserve relevant evidence privately. Do not promise that a data-broker listing can be erased everywhere or make claims about a breach that the evidence does not support.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      }
+    ]
+  }
 ];
