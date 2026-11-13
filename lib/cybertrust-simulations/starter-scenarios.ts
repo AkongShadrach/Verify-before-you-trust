@@ -19971,5 +19971,290 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-giveaway-014",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-giveaway-that-asks-for-your-identity",
+    "title": "The Giveaway That Asks for Your Identity",
+    "summary": "A popular social media page announces a prize draw, but its entry form requests identity documents, bank details and more personal information than the promotion needs.",
+    "scenarioBrief": "You help run a community youth page. A widely followed account announces a smartphone giveaway and invites people to enter through a link in its bio. The form asks for a full name, date of birth, home address, phone number, a photograph of a government identity card and bank details for 'winner verification'. Several followers have already submitted the form. The account has a familiar logo and reposts content from a known brand, but the promotion has not been confirmed by the brand through its official channels. You must help followers assess the request, limit unnecessary data exposure and respond responsibly if information has already been submitted.",
+    "learnerContext": "You can contact the brand through contact details independently obtained from its official website and publish a correction on the community page. You cannot determine that a promotion is genuine from its follower count, logo or reposted images. Do not ask people to send identity documents or bank details to you while investigating.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 13,
+    "learningObjectives": [
+      "Identify excessive personal-data collection in social media promotions and giveaway forms.",
+      "Verify a promotion through independently located official brand channels.",
+      "Apply data minimisation and avoid sending identity or financial details through unverified forms.",
+      "Respond safely when personal information may already have been submitted.",
+      "Communicate a privacy warning without collecting or republishing affected people's sensitive information."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "giveaway-privacy-evidence",
+        "promptTitle": "Examine the giveaway entry request",
+        "instructions": "Review the fictional promotion details and identify which requested information is unnecessary or unsafe to provide before the promotion is verified.",
+        "simulatedEvidence": [
+          {
+            "label": "Social media giveaway post",
+            "simulated": true,
+            "filename": "giveaway-post.txt",
+            "content": "[SIMULATED POST] WIN A NEW SMARTPHONE! Follow this page, share the post and complete the form in our bio. Winners must submit their identity card and bank details for confirmation. Limited entries — act now!"
+          },
+          {
+            "label": "Entry form fields",
+            "simulated": true,
+            "filename": "giveaway-form-fields.txt",
+            "content": "The form requests full name, date of birth, home address, phone number, government identity card photograph, bank name, account number and a selfie holding the identity card. No privacy notice or data-retention explanation is provided."
+          },
+          {
+            "label": "Brand verification observation",
+            "simulated": true,
+            "filename": "brand-channel-check.txt",
+            "content": "The promotion does not appear on the brand's independently located official website or verified social account. The giveaway account uses a similar logo and has reposted several genuine product photographs."
+          },
+          {
+            "label": "Follower report",
+            "simulated": true,
+            "filename": "follower-report.txt",
+            "content": "A follower says they already submitted the form and received a direct message asking them to pay a small 'delivery confirmation fee' before the prize can be released."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "giveaway-privacy-q1",
+            "question": "Which part of the form is the clearest warning sign?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The request for identity-card images, a selfie and bank details before the promotion is independently verified."
+              },
+              {
+                "id": "b",
+                "text": "The form asks for a preferred colour for the prize."
+              },
+              {
+                "id": "c",
+                "text": "The account has posted photographs of the product."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "The form collects highly identifying and financial information that is not reasonably necessary to enter a typical prize draw. The missing privacy explanation and unverified promoter increase the risk."
+          },
+          {
+            "id": "giveaway-privacy-q2",
+            "question": "How should the community page verify the promotion?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contact the brand through its independently found official website or verified channel."
+              },
+              {
+                "id": "b",
+                "text": "Trust the promotion because the account has many followers and uses the brand's logo."
+              },
+              {
+                "id": "c",
+                "text": "Ask the giveaway account to confirm its own legitimacy in a direct message."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Verification should use a contact route obtained independently of the suspicious post. Logos, follower counts and self-assertions can be copied or manipulated."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "giveaway-privacy-1",
+        "stageKey": "assess-excessive-data-request",
+        "type": "decision",
+        "title": "The entry form requests identity and bank details",
+        "prompt": "Followers ask whether they should complete the form. It requests an identity-card photo, a selfie and bank details. What is your first response?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "giveaway-privacy-1a",
+            "optionKey": "pause-submission-pending-review",
+            "optionText": "Advise followers not to submit anything yet and assess why the form is requesting each category of personal information.",
+            "feedback": "Correct. Pause data submission while the promoter and purpose are checked. Identity documents and bank details create serious exposure if collected by an unauthorised party.",
+            "consequence": "Followers are less likely to disclose sensitive information before the promotion is verified.",
+            "nextStageId": "giveaway-privacy-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "giveaway-privacy-1b",
+            "optionKey": "submit-details-to-secure-entry",
+            "optionText": "Tell followers to complete every field because the promotion may reject incomplete entries.",
+            "feedback": "A prize opportunity does not justify providing excessive personal or financial information to an unverified account.",
+            "consequence": "More people may disclose identity and banking information to an unknown recipient.",
+            "nextStageId": "giveaway-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "giveaway-privacy-2",
+        "stageKey": "verify-promoter-independently",
+        "type": "decision",
+        "title": "The account looks familiar",
+        "prompt": "The giveaway page has a recognisable logo, many followers and genuine product photographs. How should you establish whether the brand authorised the promotion?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "giveaway-privacy-2a",
+            "optionKey": "contact-brand-through-independent-channel",
+            "optionText": "Use contact details from the brand's independently located official website or verified account to ask whether the promotion and entry form are authorised.",
+            "feedback": "Correct. Independent verification avoids relying on the account or link being investigated.",
+            "consequence": "You can distinguish an authorised promotion from an imitation using a trusted source.",
+            "nextStageId": "giveaway-privacy-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "giveaway-privacy-2b",
+            "optionKey": "trust-followers-and-branding",
+            "optionText": "Treat the account as genuine because its branding and follower count look convincing.",
+            "feedback": "Brand images and follower counts can be copied, purchased or manipulated. They do not prove that the brand authorised the form.",
+            "consequence": "The community may endorse an unauthorised data-collection operation.",
+            "nextStageId": "giveaway-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "giveaway-privacy-3",
+        "stageKey": "publish-specific-privacy-warning",
+        "type": "decision",
+        "title": "The brand cannot confirm the promotion",
+        "prompt": "The brand's official support channel says it has not authorised this giveaway. What should you tell your followers?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "giveaway-privacy-3a",
+            "optionKey": "warn-without-amplifying-form",
+            "optionText": "Publish a clear warning naming the unverified account, advise followers not to use its form or pay fees, and direct them to the brand's independently verified channels. Do not repost the suspicious link.",
+            "feedback": "Correct. A specific warning helps people act while avoiding unnecessary amplification of the harmful form.",
+            "consequence": "Followers receive a practical warning and a safe route to check future promotions.",
+            "nextStageId": "giveaway-privacy-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "giveaway-privacy-3b",
+            "optionKey": "repost-form-for-public-voting",
+            "optionText": "Repost the full form link and ask followers to vote on whether it looks genuine.",
+            "feedback": "This spreads the data-collection link further and asks people to judge legitimacy from appearance rather than evidence.",
+            "consequence": "More people may visit the form and submit their information.",
+            "nextStageId": "giveaway-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "giveaway-privacy-4",
+        "stageKey": "support-people-who-submitted-data",
+        "type": "decision",
+        "title": "Some followers have already submitted the form",
+        "prompt": "A follower reports sending an identity-card image and bank details. The account now requests a delivery fee. What is the safest guidance?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "giveaway-privacy-4a",
+            "optionKey": "give-private-practical-protective-guidance",
+            "optionText": "Tell the follower not to pay or send more information, to contact their bank through its official channel if financial details were exposed, and to follow the relevant identity-issuer or authority guidance. Encourage them to preserve the messages securely.",
+            "feedback": "Correct. Stop further disclosure or payment, use official channels for account or identity protection advice, and retain relevant evidence without circulating the documents.",
+            "consequence": "The affected person can take proportionate protective steps without exposing their documents to more people.",
+            "nextStageId": "giveaway-privacy-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "giveaway-privacy-4b",
+            "optionKey": "collect-documents-for-community-investigation",
+            "optionText": "Ask affected followers to send you copies of their identity cards and bank details so you can investigate centrally.",
+            "feedback": "Do not create another collection of sensitive documents. You do not need copies of their identity or banking information to issue a warning or direct them to official support.",
+            "consequence": "Sensitive information is disclosed to an additional person and may be stored without a legitimate need.",
+            "nextStageId": "giveaway-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "giveaway-privacy-5",
+        "stageKey": "report-and-review-community-response",
+        "type": "decision",
+        "title": "The suspicious account continues contacting followers",
+        "prompt": "The account keeps sending payment requests and asking for more identity details. What should your community page do next?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "giveaway-privacy-5a",
+            "optionKey": "report-account-and-review-warning",
+            "optionText": "Report the account and form through the platform's reporting process, preserve relevant public evidence securely, update the warning if needed and avoid publishing affected people's personal details.",
+            "feedback": "Correct. Reporting and careful evidence preservation support platform review, while privacy-conscious updates avoid creating further exposure.",
+            "consequence": "The community has a documented response and reduces the chance of spreading victims' information.",
+            "nextStageId": "giveaway-privacy-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "giveaway-privacy-5b",
+            "optionKey": "publish-victim-identities-to-prove-fraud",
+            "optionText": "Post the names and identity documents of people who submitted the form to prove that the giveaway is fraudulent.",
+            "feedback": "Never expose victims' identity documents or personal details as proof. That compounds the privacy harm and may create further opportunities for misuse.",
+            "consequence": "People who already disclosed information suffer an additional and unnecessary exposure.",
+            "nextStageId": "giveaway-privacy-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "giveaway-privacy-safe",
+        "stageKey": "data-collection-risk-contained",
+        "type": "outcome",
+        "title": "You prevent further personal-data exposure",
+        "riskOutcomeScore": 13,
+        "prompt": "You paused submissions, verified the promotion independently, warned followers without spreading the suspicious link, guided affected people towards official protective channels and reported the account. Keep the warning factual, do not collect copies of victims' documents and remind followers that legitimate promotions should explain what information is needed, why it is needed and how it will be handled. A prize is never worth surrendering unnecessary identity or financial information.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "giveaway-privacy-risk",
+        "stageKey": "personal-data-disclosure-outcome",
+        "type": "outcome",
+        "title": "Personal information is exposed to an unverified promoter",
+        "riskOutcomeScore": 94,
+        "prompt": "Sensitive identity or financial information may have been disclosed, or the community amplified an unauthorised data-collection form. Stop further submissions and payments, publish a correction through trusted channels, report the account and direct affected people to their bank or relevant identity issuer through independently verified contact routes. Preserve necessary evidence securely and do not request or republish victims' identity documents.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
   }
 ];
