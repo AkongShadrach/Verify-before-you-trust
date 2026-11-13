@@ -10649,6 +10649,178 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-nfc-payment-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-payment-terminal-prompts-your-phone-to-enable-nfc",
+    title: "The Payment Terminal Prompts Your Phone to Enable NFC",
+    summary: "A merchant says a contactless payment will not work unless the learner changes phone settings and installs a helper app. The learner must distinguish legitimate NFC payment steps from unsafe requests and verify the payment independently.",
+    scenarioBrief: "You are buying groceries at a busy supermarket in Lagos. The cashier says the contactless payment terminal cannot read your phone and asks you to enable NFC, change your default payment app and install a small payment helper sent through WhatsApp. You normally use your bank's official app and are unsure whether these instructions are genuine. Other customers are waiting, so you feel pressured to complete the payment quickly. You must decide what is safe to change, what needs independent verification and how to confirm whether money was actually deducted.",
+    learnerContext: "Intermediate Android security • NFC, contactless payments and mobile payment verification",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Understand that NFC being enabled does not by itself authorise a payment or mean that nearby strangers can freely debit a locked phone.",
+      "Verify the supported payment method and default payment app through official device, bank or payment-provider settings.",
+      "Reject unofficial payment helper APKs and independently confirm payment status before retrying or sharing sensitive information."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-nfc-payment-001",
+        promptTitle: "Inspect the contactless payment instructions",
+        instructions: "Review the cashier's message and the phone settings described in the evidence. Separate normal NFC configuration from requests that introduce untrusted software or expose payment credentials. Remember that payment support and menu names vary by phone, bank and country.",
+        simulatedEvidence: [
+          {
+            label: "Cashier's WhatsApp instructions",
+            filename: "SIMULATED_contactless_payment_instructions.txt",
+            content: "[SIMULATED MESSAGE FROM AN UNVERIFIED NUMBER]\nYour phone must enable NFC and change the default payment service before the terminal can read it. Download our Payment Assist APK from this link and grant all requested permissions. If the first tap fails, repeat the payment until it goes through. Send us the bank debit alert so we can confirm.\n\n[SIMULATED PHONE SETTINGS]\nNFC: Off\nDefault contactless payment service: Bank wallet (official app installed)\nScreen lock: Enabled\n\n[SIMULATED BANK APP]\nNo completed transaction is currently displayed. A pending card or account notification has not yet been confirmed.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "nfc-payment-q1",
+            question: "Which response best protects the learner?",
+            options: [
+              { id: "a", text: "Enable NFC only if the official payment method supports it, verify the default service in trusted settings, refuse the unofficial APK and check the transaction in the bank's official channel" },
+              { id: "b", text: "Install Payment Assist and grant every permission because the cashier is physically present" },
+              { id: "c", text: "Tap repeatedly until the terminal accepts the payment, even if the bank app has not confirmed the first attempt" }
+            ],
+            correctOptionId: "a",
+            explanation: "NFC may be a normal requirement for a supported contactless payment, but an unofficial APK and broad permission request are not. Check the supported payment route and verify transaction status independently before retrying."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "nfc-1",
+        stageKey: "assess-contactless-payment-request",
+        type: "decision",
+        title: "The cashier asks you to change phone settings",
+        prompt: "The cashier says NFC must be enabled for contactless payment. What is the safest first step?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "nfc-1a",
+            optionKey: "verify-supported-payment-method",
+            optionText: "Check whether your phone, bank and payment app support this contactless method, then review NFC and default payment settings directly on your phone.",
+            feedback: "Correct. NFC can be a legitimate part of a supported contactless payment, but the correct setup should be confirmed through your own device and trusted payment provider.",
+            consequence: "You distinguish a normal device setting from instructions supplied by an unverified person.",
+            nextStageId: "nfc-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "nfc-1b",
+            optionKey: "follow-all-cashier-instructions",
+            optionText: "Accept every instruction immediately because the cashier is operating the payment terminal.",
+            feedback: "Incorrect. A merchant's physical presence does not verify a WhatsApp download link or authorise broad access to your phone.",
+            consequence: "You risk installing untrusted software and changing sensitive settings without verification.",
+            nextStageId: "nfc-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "nfc-2",
+        stageKey: "reject-unofficial-payment-helper",
+        type: "decision",
+        title: "A payment helper APK is offered",
+        prompt: "The cashier insists that the terminal will only work after you install a Payment Assist APK sent through WhatsApp and grant all requested permissions. What do you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "nfc-2a",
+            optionKey: "refuse-apk-and-use-official-channel",
+            optionText: "Do not install the APK. Ask to use a supported alternative payment method and contact your bank or payment provider through its official app or published support channel if needed.",
+            feedback: "Correct. A contactless payment should not require you to install an unverified APK or grant unrelated permissions. Use an independently verified payment route.",
+            consequence: "Your phone remains free of the untrusted helper and you retain control over payment setup.",
+            nextStageId: "nfc-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -14
+          },
+          {
+            id: "nfc-2b",
+            optionKey: "install-helper-apk",
+            optionText: "Install the APK and grant all permissions because it is described as a payment requirement.",
+            feedback: "Incorrect. The source and permissions are unverified. An APK delivered through a messaging app can introduce malicious software or expose data.",
+            consequence: "You may give an untrusted application access to information or functions on your device.",
+            nextStageId: "nfc-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "nfc-3",
+        stageKey: "verify-payment-result",
+        type: "decision",
+        title: "The first tap has no confirmed result",
+        prompt: "The terminal displays an error, and the cashier asks you to tap again. Your bank app does not show a completed transaction yet. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "nfc-3a",
+            optionKey: "check-official-transaction-status",
+            optionText: "Pause and check the transaction status in your bank's official app or through the bank's verified support channel. Retry only after establishing whether the first attempt succeeded or failed.",
+            feedback: "Correct. A terminal message or an unverified notification is not enough to establish the final payment status. Confirm through the payment provider before making another attempt.",
+            consequence: "You reduce the risk of duplicate payment and avoid sharing private banking alerts with the cashier.",
+            nextStageId: "nfc-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "nfc-3b",
+            optionKey: "tap-repeatedly-and-share-alert",
+            optionText: "Tap repeatedly and send the cashier a screenshot of any bank alert, including account details, to prove what happened.",
+            feedback: "Incorrect. Repeated attempts can create duplicate charges, and bank alerts may contain private financial information. Verify the status privately through your bank.",
+            consequence: "You may incur duplicate transactions or disclose sensitive financial information.",
+            nextStageId: "nfc-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "nfc-safe",
+        stageKey: "safe-contactless-payment-outcome",
+        type: "outcome",
+        title: "Payment settings and transaction status verified",
+        prompt: "You refused the unofficial APK, checked the supported payment method through trusted settings and verified the transaction privately before deciding whether to retry or use another payment method.",
+        feedback: "You handled the payment request safely. NFC can be a legitimate technology, but payment setup must come from trusted sources and every transaction should be confirmed independently.",
+        consequence: "Your device and payment information remain under your control, and you avoid an unverified installation or accidental duplicate payment.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "nfc-risk",
+        stageKey: "unsafe-contactless-payment-outcome",
+        type: "outcome",
+        title: "The payment process introduced avoidable risk",
+        prompt: "You followed unverified instructions, installed an unofficial payment helper, shared private banking information or repeated a payment without confirming its status.",
+        feedback: "This decision increased your exposure. Stop using the unverified helper, do not enter payment credentials into it, and seek guidance from your bank through an official channel. If you installed the APK, review and remove it safely, check app permissions and monitor your accounts.",
+        consequence: "Untrusted software, exposed financial information or duplicate payment attempts may create additional security and financial problems.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
