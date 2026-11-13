@@ -34457,4 +34457,128 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "utility-scam-011-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 94, title: "Your payment may have gone to an impersonator", prompt: "Do not send further money. Contact your bank immediately through its official channel and provide the transfer reference, amount, recipient details and time. Notify the electricity provider using independently verified contact details. Preserve the caller number, messages and payment instructions, and report the suspected fraud through appropriate channels. Be wary of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+
+  {
+    id: "ct-fake-landlord-rent-deposit-012",
+    categoryId: "social-engineering",
+    slug: "fake-landlord-agent-urgent-rent-deposit",
+    title: "A Property Agent Demands a Deposit Before You View the House",
+    summary: "A person impersonating a landlord or property agent uses attractive photos, scarcity and a false deadline to pressure a prospective tenant into paying a viewing or reservation deposit.",
+    scenarioBrief: "You are searching for a self-contained apartment in Ugep. A person on Facebook Marketplace says he represents the landlord of a newly renovated apartment near the town centre. The photos look attractive, and he claims several people are competing for the property. He says you must transfer ₦120,000 immediately as a refundable inspection and reservation deposit before he will send the exact address or allow you to view the house. He sends a photograph of an identity card and a document bearing a landlord's name, but refuses to arrange a physical viewing or let you speak directly with the property owner. He warns that the offer will expire in thirty minutes.",
+    learnerContext: "Property rental fraud • Agent impersonation • Advance-fee pressure • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake landlord and property-agent impersonation tactics.",
+      "Identify advance-fee demands, artificial scarcity and refusal to arrange a viewing as warning signs.",
+      "Verify property ownership or agency authority through independent checks before paying.",
+      "Preserve listing, contact and payment evidence and respond appropriately to suspected rental fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-landlord-012",
+        promptTitle: "Inspect the rental listing and deposit request",
+        instructions: "Review the fictional property message and payment instruction. Identify what has been claimed, what evidence is missing and what should be independently verified before any payment.",
+        simulatedEvidence: [
+          {
+            label: "Fictional rental listing conversation",
+            filename: "SIMULATED_property_reservation_chat.txt",
+            content: "[SIMULATED PROPERTY CHAT — FICTIONAL]\nAgent: Newly renovated apartment available near the town centre. Many people are interested.\nDemand: Transfer ₦120,000 now as a refundable inspection and reservation deposit.\nCondition: Exact address and viewing appointment will only be provided after payment.\nPressure: Offer expires in 30 minutes.\nTraining clues: no physical viewing; no verified property address; urgency; payment demanded before confirming the agent's authority or the property.",
+            simulated: true
+          },
+          {
+            label: "Fictional agent payment details",
+            filename: "SIMULATED_unverified_rental_deposit.txt",
+            content: "[SIMULATED PAYMENT INSTRUCTION — NOT A REAL ACCOUNT]\nAccount name: Individual personal account\nPurpose: Refundable inspection / reservation deposit\nAgency agreement: Not independently verified\nLandlord confirmation: Not provided\nTraining clues: personal account; no verified mandate; no written terms; no property inspection or independent ownership confirmation.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-landlord-q1",
+            question: "What is the strongest warning sign in this rental offer?",
+            options: [
+              { id: "a", text: "The apartment photographs look modern" },
+              { id: "b", text: "The agent demands money before providing the address or allowing a viewing, while using a short deadline to pressure you" },
+              { id: "c", text: "The property is described as being near the town centre" }
+            ],
+            correctOptionId: "b",
+            explanation: "A genuine property may attract several interested tenants, but pressure to pay before viewing or independently confirming the agent's authority is a serious warning sign. Photos and identity documents can be copied or fabricated."
+          },
+          {
+            id: "fake-landlord-q2",
+            question: "What should you do before paying any rent, viewing or reservation fee?",
+            options: [
+              { id: "a", text: "Independently confirm the property and the agent's authority, arrange a physical viewing and obtain clear written payment terms from a verified landlord or authorised agent" },
+              { id: "b", text: "Pay a smaller amount first to prove that you are serious" },
+              { id: "c", text: "Send your identity card to the agent so they will trust you and release the address" }
+            ],
+            correctOptionId: "a",
+            explanation: "Verify the property, the person authorised to let it and the payment terms independently. Do not rely only on photos, copied documents or contact details supplied by the person demanding money."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "rental-scam-012-1",
+        stageKey: "attractive-property-listing",
+        type: "decision",
+        title: "An attractive apartment appears online",
+        prompt: "The agent says many people want the apartment and demands ₦120,000 before sharing the address or arranging a viewing. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "rental-scam-012-1a", optionKey: "request-viewing-and-verification", optionText: "Do not pay yet. Ask for the property address and a physical viewing, then independently verify who owns or is authorised to let the property.", feedback: "Correct. A property should be checked and the agent's authority confirmed before you commit money.", consequence: "You keep control of the decision and avoid paying for an unverified listing.", nextStageId: "rental-scam-012-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "rental-scam-012-1b", optionKey: "pay-reservation-deposit", optionText: "Transfer the deposit immediately because the agent says other tenants are ready to take the apartment.", feedback: "Artificial scarcity is a common pressure tactic. Do not let a deadline replace property and agent verification.", consequence: "You may lose money to someone who has no authority over the property.", nextStageId: "rental-scam-012-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "rental-scam-012-2a",
+        stageKey: "independent-property-check",
+        type: "decision",
+        title: "You ask to inspect the property",
+        prompt: "The agent refuses a viewing and sends a photograph of an identity card and a document with the landlord's name. He says the documents prove everything. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "rental-scam-012-2a1", optionKey: "verify-outside-agent", optionText: "Do not treat the photographs as proof. Independently contact the property owner or a verifiable agency, confirm the agent's mandate and insist on a viewing before paying.", feedback: "Good. Identity images and documents can be copied or altered. Confirm the authority and property through sources independent of the person requesting money.", consequence: "You avoid relying on documents supplied by an unverified agent.", nextStageId: "rental-scam-012-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "rental-scam-012-2a2", optionKey: "trust-id-photo", optionText: "Accept the identity-card photograph and landlord document as sufficient proof and prepare to pay.", feedback: "A document image does not prove that the sender owns the property or is authorised to collect money. Verify independently.", consequence: "You may trust fabricated or misused documents.", nextStageId: "rental-scam-012-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "rental-scam-012-2b",
+        stageKey: "after-deposit-demand",
+        type: "decision",
+        title: "The agent asks for another fee",
+        prompt: "After you transfer the deposit, the agent says the landlord requires an additional ₦45,000 to release the keys and refuses to provide a receipt. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "rental-scam-012-2b1", optionKey: "stop-and-report-payment", optionText: "Do not send more money. Contact your bank through its official channel, preserve the transaction reference and messages, and report the suspected fraud.", feedback: "Correct. Stop further payments and promptly report the transaction. Do not allow repeated fees to deepen the loss.", consequence: "You limit further exposure and preserve evidence for a possible investigation.", nextStageId: "rental-scam-012-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "rental-scam-012-2b2", optionKey: "pay-key-release-fee", optionText: "Pay the extra fee because you have already paid the first deposit and do not want to lose the apartment.", feedback: "A demand for additional money without a verified agreement or receipt increases the warning signs. Stop and verify instead.", consequence: "Your loss may increase while the promised property remains unavailable.", nextStageId: "rental-scam-012-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "rental-scam-012-3a",
+        stageKey: "report-fake-listing",
+        type: "decision",
+        title: "The listing cannot be verified",
+        prompt: "You contact an independently located agency in the area. They say they do not recognise the agent and cannot confirm the listing. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "rental-scam-012-3a1", optionKey: "preserve-and-warn", optionText: "Do not pay or share sensitive identity documents. Preserve the listing, profile, phone number and messages, report the account to the platform and warn others factually.", feedback: "Correct. Preserve the evidence and report the suspicious listing without making claims you cannot substantiate.", consequence: "Others can be alerted while the platform and relevant parties review the listing.", nextStageId: "rental-scam-012-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "rental-scam-012-3a2", optionKey: "send-id-to-secure-house", optionText: "Send your national identity details to the agent so he can prove your seriousness and reserve the apartment.", feedback: "Do not expose sensitive identity information to an unverified person. It can be misused for impersonation or other fraud.", consequence: "You risk identity misuse in addition to the suspected rental scam.", nextStageId: "rental-scam-012-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      { id: "rental-scam-012-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the property before paying", prompt: "You refused to pay before viewing, independently checked the agent's authority and preserved the suspicious listing. For rentals, confirm the property, the person authorised to let it and the payment terms. Do not let a countdown or attractive photographs replace verification.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "rental-scam-012-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 55, title: "You avoided a direct payment but exposed yourself to risk", prompt: "You did not fully verify the listing or protect your information. Stop communication until the property and agent can be confirmed independently. Do not send identity documents or further money, and preserve the available evidence for reporting.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "rental-scam-012-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your deposit may have gone to a fake agent", prompt: "Do not send additional fees. Contact your bank immediately through an official channel and provide the recipient details, amount, transaction reference and time. Preserve the listing, profile, phone number, messages and any documents received. Report the suspected fraud to the platform and appropriate authorities. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
