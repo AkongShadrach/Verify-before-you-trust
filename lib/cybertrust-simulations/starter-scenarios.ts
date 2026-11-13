@@ -31043,7 +31043,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       "options": []
     }
   ]
-}
+},
   {
     "id": "ct-crypto-pi-lookalike-wallet-search-ad-042",
     "categoryId": "crypto-wallet-and-pi-network-safety",
