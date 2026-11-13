@@ -30761,5 +30761,287 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       "options": []
     }
   ]
+},
+{
+  "id": "ct-crypto-pi-sim-swap-041",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-linked-number-sim-swap-attack",
+  "title": "A SIM-Swap Attacker Targets Your Pi-Linked Phone Number",
+  "summary": "A criminal takes control of your mobile number through a fraudulent SIM replacement and uses the number to target accounts and recovery channels connected to your Pi activity.",
+  "scenarioBrief": "Your phone suddenly loses mobile network service. A few minutes later, friends tell you that someone has been contacting them from your number. You receive an email notification about an account recovery attempt, and a person claiming to be your mobile network provider calls to ask for a code. You recently used the same number for several online accounts and community services related to Pi. You must recognise a possible SIM-swap incident, contact your network provider through a trusted route and protect accounts that rely on that number. Remember: control of your phone number does not by itself reveal your Pi wallet passphrase, but it can expose SMS-based recovery or verification channels for other accounts.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • SIM-swap fraud • Mobile identity • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise sudden loss of mobile service and unexpected account recovery alerts as possible SIM-swap indicators.",
+    "Understand the difference between control of a phone number and control of a non-custodial wallet passphrase.",
+    "Contact a mobile network provider through independently verified channels and secure affected accounts.",
+    "Preserve evidence and strengthen account recovery methods after a suspected SIM-swap incident."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-simswap-041",
+      "promptTitle": "Investigate the sudden loss of mobile service",
+      "instructions": "Review the simulated network alert, account recovery notice and caller request. Decide whether the phone-number change is authorised and which accounts may be exposed.",
+      "simulatedEvidence": [
+        {
+          "label": "Mobile network service status",
+          "simulated": true,
+          "filename": "mobile-network-status.txt",
+          "content": "[SIMULATED PHONE STATUS] Your SIM displays No Service. Restarting the phone does not restore the network. Your network provider has not announced an outage in your area. Training clue: sudden unexplained loss of service can be a sign that a SIM replacement or number transfer has occurred."
+        },
+        {
+          "label": "Unexpected account recovery alert",
+          "simulated": true,
+          "filename": "account-recovery-alert.txt",
+          "content": "[SIMULATED EMAIL ALERT] A recovery attempt was started for an account that uses your mobile number. If you did not request this, secure the account through its official website or app. Training clue: an unexpected recovery alert alongside lost mobile service needs urgent investigation."
+        },
+        {
+          "label": "Caller requesting a verification code",
+          "simulated": true,
+          "filename": "network-support-call.txt",
+          "content": "[SIMULATED CALL TRANSCRIPT] Caller: I am from your mobile network. We are reversing a SIM problem. Read the code that just arrived so I can restore your line. Training clue: do not disclose one-time codes to an unsolicited caller. Contact the provider yourself using a verified number or service centre."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-simswap-q1",
+          "question": "Which combination most strongly suggests a possible SIM-swap incident?",
+          "options": [
+            { "id": "pi-simswap-q1a", "text": "Sudden unexplained loss of mobile service together with account recovery alerts you did not request." },
+            { "id": "pi-simswap-q1b", "text": "A low phone battery and an ordinary promotional SMS." },
+            { "id": "pi-simswap-q1c", "text": "A friend asks whether you are available." }
+          ],
+          "correctOptionId": "pi-simswap-q1a",
+          "explanation": "A sudden loss of service can indicate that a number has been moved to another SIM. Unexpected recovery activity at the same time increases the concern and warrants immediate contact with the provider."
+        },
+        {
+          "id": "pi-simswap-q2",
+          "question": "If a criminal controls your phone number, what does that mean for your Pi wallet?",
+          "options": [
+            { "id": "pi-simswap-q2a", "text": "The criminal automatically receives the Pi wallet passphrase and owns the wallet." },
+            { "id": "pi-simswap-q2b", "text": "The criminal may intercept SMS-based codes or recovery messages for services using that number, but the Pi wallet passphrase remains a separate secret." },
+            { "id": "pi-simswap-q2c", "text": "There is no risk to any other account linked to the number." }
+          ],
+          "correctOptionId": "pi-simswap-q2b",
+          "explanation": "A SIM swap compromises control of the phone number, not automatically a non-custodial wallet passphrase. It can still expose SMS-based verification and recovery channels for other services."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-simswap-041-d1",
+      "stageKey": "sudden-network-loss",
+      "type": "decision",
+      "title": "Your phone suddenly loses network service",
+      "prompt": "Your phone shows No Service even after restarting it. A friend says someone is sending messages from your number. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-simswap-041-d1a",
+          "optionKey": "verify-sim-status",
+          "optionText": "Treat it as a possible SIM-swap incident. Contact your mobile provider through its independently verified support channel or visit an official service centre immediately.",
+          "feedback": "Correct. Sudden unexplained loss of service combined with reports of activity from your number requires urgent provider verification.",
+          "consequence": "You begin checking whether an unauthorised SIM replacement or number transfer has occurred.",
+          "nextStageId": "pi-simswap-041-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-simswap-041-d1b",
+          "optionKey": "wait-for-network",
+          "optionText": "Wait until tomorrow because mobile networks sometimes have temporary problems.",
+          "feedback": "A network outage is possible, but reports of messages sent from your number and unexpected recovery activity make waiting unsafe.",
+          "consequence": "An attacker may continue using the number while you delay investigating.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 25
+        },
+        {
+          "id": "pi-simswap-041-d1c",
+          "optionKey": "call-suspicious-number",
+          "optionText": "Call the person who messaged your friends and ask them to restore your line.",
+          "feedback": "Do not rely on an unknown person who may be involved in the incident. Contact your provider using a channel you independently verify.",
+          "consequence": "You give a possible attacker another opportunity to manipulate you.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pi-simswap-041-d2",
+      "stageKey": "provider-verification",
+      "type": "decision",
+      "title": "Someone claiming to be network support calls",
+      "prompt": "A caller says your line was moved by mistake and asks you to read out a one-time code to reverse the change. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-simswap-041-d2a",
+          "optionKey": "refuse-code-contact-provider",
+          "optionText": "Do not share the code. End the call and continue with the provider through its verified support number or an official service centre.",
+          "feedback": "Correct. A code can authorise account or SIM changes. You should not disclose it to an inbound caller.",
+          "consequence": "You avoid giving the caller another credential that could be used against your accounts.",
+          "nextStageId": "pi-simswap-041-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-simswap-041-d2b",
+          "optionKey": "read-code",
+          "optionText": "Read the code because the caller knows your phone number and says they are reversing the SIM swap.",
+          "feedback": "Knowing your number does not prove the caller works for your provider. Never disclose a one-time code to an unsolicited caller.",
+          "consequence": "The caller may use the code to approve a login, recovery or account change.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        },
+        {
+          "id": "pi-simswap-041-d2c",
+          "optionKey": "send-code-screenshot",
+          "optionText": "Send a screenshot of the code instead of reading it aloud.",
+          "feedback": "A screenshot exposes the same secret. Do not send codes or security notifications to the caller.",
+          "consequence": "The caller receives the code and may use it to authorise an action.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-simswap-041-d3",
+      "stageKey": "protect-linked-accounts",
+      "type": "decision",
+      "title": "You confirm an unauthorised SIM replacement",
+      "prompt": "Your provider confirms that a SIM replacement was processed without your permission. You also use the number for email recovery and other online accounts. What should you prioritise?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-simswap-041-d3a",
+          "optionKey": "restore-number-secure-accounts",
+          "optionText": "Ask the provider to block the unauthorised SIM and restore your number. From a trusted device, secure your primary email and other affected accounts, review sessions and recovery settings, and replace SMS-only verification where stronger options are available.",
+          "feedback": "Correct. Recover the number with the provider, then secure the accounts that depend on it. Prioritise your primary email and any account recovery channels.",
+          "consequence": "You reduce the attacker's ability to use the number to reset or access other accounts.",
+          "nextStageId": "pi-simswap-041-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-simswap-041-d3b",
+          "optionKey": "only-restart-phone",
+          "optionText": "Keep restarting your phone and assume the provider will eventually return the number.",
+          "feedback": "The provider has confirmed an unauthorised SIM replacement. Device restarts will not revoke the replacement or secure accounts using the number.",
+          "consequence": "The attacker may retain access to SMS-based recovery while your other accounts remain exposed.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-simswap-041-d3c",
+          "optionKey": "share-wallet-passphrase",
+          "optionText": "Send your Pi wallet passphrase to the provider's caller so they can protect your cryptocurrency too.",
+          "feedback": "A mobile provider does not need your Pi wallet passphrase. Never disclose it to a network employee, caller or anyone else.",
+          "consequence": "You expose a wallet secret that is separate from the phone-number compromise.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 55
+        }
+      ]
+    },
+    {
+      "id": "pi-simswap-041-d4",
+      "stageKey": "evidence-and-hardening",
+      "type": "decision",
+      "title": "The phone number is restored",
+      "prompt": "Your provider has restored your number. You still have the suspicious messages and account alerts. What should you do before considering the incident resolved?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-simswap-041-d4a",
+          "optionKey": "preserve-review-harden",
+          "optionText": "Preserve provider case details, messages and account alerts; review account sign-in history and recovery settings; revoke unfamiliar sessions; update credentials from a trusted device; and enable stronger authentication where available.",
+          "feedback": "Correct. Restoring the number is only one part of recovery. Review accounts for changes and retain evidence in case further investigation is needed.",
+          "consequence": "You document the incident and reduce the chance of continued account misuse.",
+          "nextStageId": "pi-simswap-041-contained",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-simswap-041-d4b",
+          "optionKey": "delete-all-alerts",
+          "optionText": "Delete the messages and alerts because your phone number is working again.",
+          "feedback": "Do not discard useful evidence. Restoring service does not prove that no account was accessed or changed.",
+          "consequence": "You lose records that could help the provider or affected services investigate the incident.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 20
+        },
+        {
+          "id": "pi-simswap-041-d4c",
+          "optionKey": "assume-wallet-stolen",
+          "optionText": "Assume the SIM swap automatically revealed your Pi wallet passphrase and send your passphrase to a recovery agent for safekeeping.",
+          "feedback": "A SIM swap does not automatically reveal a non-custodial wallet passphrase. Sending it to a recovery agent would create a separate and serious compromise.",
+          "consequence": "You may expose your wallet to a second scam while trying to respond to the first incident.",
+          "nextStageId": "pi-simswap-041-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 50
+        }
+      ]
+    },
+    {
+      "id": "pi-simswap-041-safe",
+      "stageKey": "sim-swap-prevented",
+      "type": "outcome",
+      "title": "You Prevented the SIM-Swap Attack",
+      "riskOutcomeScore": 8,
+      "prompt": "You recognised the warning signs, refused to disclose the one-time code and contacted your provider through a verified channel. Continue protecting accounts that use your number and keep your Pi wallet passphrase private. Phone-number control and wallet-passphrase control are not the same thing.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-simswap-041-contained",
+      "stageKey": "sim-swap-contained",
+      "type": "outcome",
+      "title": "You Contained the SIM-Swap Incident",
+      "riskOutcomeScore": 40,
+      "prompt": "Your number has been restored and you have reviewed related accounts, preserved evidence and strengthened recovery settings. Continue monitoring for unauthorised changes. If a wallet passphrase was separately disclosed, treat that as a separate wallet-security incident and follow trusted official wallet guidance.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    },
+    {
+      "id": "pi-simswap-041-risk",
+      "stageKey": "number-and-account-compromise",
+      "type": "outcome",
+      "title": "Your Phone Number or Linked Accounts May Be Compromised",
+      "riskOutcomeScore": 98,
+      "prompt": "An attacker may control your mobile number or have obtained a one-time code. Contact your provider through a verified channel to block the unauthorised SIM and recover your number. From a trusted device, secure your primary email and affected accounts, revoke unfamiliar sessions, preserve evidence and report the incident. Never disclose your Pi wallet passphrase to anyone.",
+      "isEntry": false,
+      "stageOrder": 7,
+      "options": []
+    }
+  ]
 }
 ];
