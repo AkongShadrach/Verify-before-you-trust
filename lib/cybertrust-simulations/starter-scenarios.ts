@@ -36292,5 +36292,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "survey-prize-026-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided the main loss but left a gap", prompt: "You paused but still considered the unverified claim or spread the suspicious link. Do not enter personal or payment information, report the message and warn anyone who may have received it.", isEntry: false, stageOrder: 6, options: [] },
       { id: "survey-prize-026-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or payment information may be exposed", prompt: "Stop interacting with the page. Contact your bank immediately through its official channel, explain what you paid or disclosed, and ask it to secure affected payment methods. If you reused a password, change it on the genuine service. Preserve the message, link, screenshots and transaction reference, report the page to the retailer and platform, and watch for follow-up recovery scams.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-ngo-volunteer-registration-027",
+    categoryId: "social-engineering",
+    slug: "fake-ngo-volunteer-registration",
+    title: "A Fake NGO Recruiter Offers Paid Community Volunteer Work",
+    summary: "A fraudster impersonates a humanitarian organisation and promises paid field work, then demands a registration fee and collects identity and bank information from applicants.",
+    scenarioBrief: "You see a Facebook post advertising a paid community outreach opportunity with an international humanitarian organisation. It says successful applicants will receive ₦35,000 per day to support a public health and youth education campaign in Cross River State. After you submit a short interest form, a person claiming to be the recruitment coordinator contacts you on WhatsApp. They say you have been shortlisted but must pay ₦8,500 for an ID card, field kit and compulsory orientation before your name can be added to the deployment list. They request your NIN slip, a passport photograph, bank account details and the contact information of two relatives as guarantors. The coordinator warns that only a few slots remain and asks you not to contact the organisation's main office because the local team is handling recruitment.",
+    learnerContext: "Fake NGO recruitment • Volunteer fee scam • Identity harvesting • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise recruitment impersonation targeting people seeking paid community and humanitarian work.",
+      "Identify upfront registration fees, artificial scarcity and secrecy as social engineering warning signs.",
+      "Protect NIN information, photographs, banking details and relatives' personal information.",
+      "Verify organisations and recruitment campaigns through independently located official channels."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-ngo-recruitment-027",
+        promptTitle: "Inspect the community volunteer recruitment offer",
+        instructions: "Review the fictional recruitment post and coordinator's follow-up message. Identify the claims and information requests that should be independently verified.",
+        simulatedEvidence: [
+          {
+            label: "Fictional paid volunteer recruitment post",
+            filename: "SIMULATED_ngo_volunteer_recruitment.txt",
+            content: "[SIMULATED FACEBOOK POST — FICTIONAL]\nURGENT RECRUITMENT: Community outreach volunteers needed across Cross River State. Earn ₦35,000 daily. No experience required. Apply today; limited deployment slots available. Shortlisted candidates will be contacted privately on WhatsApp.\nTraining clues: unusually attractive pay; vague job description; no independently verified organisation contact; pressure to apply quickly.",
+            simulated: true
+          },
+          {
+            label: "Fictional shortlisted applicant message",
+            filename: "SIMULATED_ngo_shortlist_fee_request.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE — FICTIONAL]\nCongratulations, you have been shortlisted. Pay ₦8,500 for your ID card, field kit and orientation so we can confirm your deployment. Send your NIN slip, passport photograph, bank details and two guarantors' contacts. Do not call the main office; our local recruitment desk is handling everything.\nTraining clues: upfront fee; sensitive identity and financial data collection; third-party personal data request; discouragement of independent verification.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-ngo-027-q1",
+            question: "Which detail is the strongest warning sign in the coordinator's message?",
+            options: [
+              { id: "fake-ngo-027-q1-a", text: "The role involves community outreach" },
+              { id: "fake-ngo-027-q1-b", text: "The coordinator demands an upfront fee and sensitive documents while telling you not to contact the main office" },
+              { id: "fake-ngo-027-q1-c", text: "The organisation says applicants will receive training" }
+            ],
+            correctOptionId: "fake-ngo-027-q1-b",
+            explanation: "An upfront fee combined with requests for NIN, bank details and secrecy is highly suspicious. A convincing job post or humanitarian logo does not authenticate the recruiter."
+          },
+          {
+            id: "fake-ngo-027-q2",
+            question: "What is the safest way to confirm whether the recruitment is genuine?",
+            options: [
+              { id: "fake-ngo-027-q2-a", text: "Pay the fee and wait for the ID card before asking questions" },
+              { id: "fake-ngo-027-q2-b", text: "Trust the coordinator because they know your application details" },
+              { id: "fake-ngo-027-q2-c", text: "Find the organisation's official website and contact it using independently published details to confirm the vacancy, recruiter and recruitment process" }
+            ],
+            correctOptionId: "fake-ngo-027-q2-c",
+            explanation: "Contact the organisation through details you find independently, not numbers or links supplied by the recruiter. Confirm the exact vacancy, location, selection process and whether any fee is officially required."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ngo-scam-027-1",
+        stageKey: "paid-volunteer-advert",
+        type: "decision",
+        title: "A Facebook post offers paid humanitarian field work",
+        prompt: "The post promises ₦35,000 daily for community outreach work. A WhatsApp coordinator says you are shortlisted and must pay ₦8,500 to secure your place. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ngo-scam-027-1a", optionKey: "verify-organisation-and-vacancy", optionText: "Do not pay or send identity documents. Find the organisation's official website and contact it independently to verify the vacancy and recruitment process.", feedback: "Correct. Verify the organisation and the specific opportunity through a separate trusted channel.", consequence: "You avoid letting a fake coordinator control the recruitment process.", nextStageId: "ngo-scam-027-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ngo-scam-027-1b", optionKey: "pay-registration-fee", optionText: "Transfer the ₦8,500 because the daily pay sounds attractive and the coordinator says slots are almost full.", feedback: "A promised salary and a deadline do not prove that a vacancy exists. Verify before paying or sharing information.", consequence: "You may lose money to a fake recruiter and be asked for additional fees.", nextStageId: "ngo-scam-027-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ngo-scam-027-2a",
+        stageKey: "official-ngo-verification",
+        type: "decision",
+        title: "The organisation cannot confirm the recruitment campaign",
+        prompt: "You contact the organisation using its official website details. Its staff cannot find the vacancy or the local recruitment coordinator. The WhatsApp contact says the main office is not informed yet. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ngo-scam-027-2a1", optionKey: "stop-and-report-fake-recruiter", optionText: "Stop communicating, preserve the post and messages, and report the impersonation to the organisation and social platform.", feedback: "Good. An unconfirmed vacancy and an instruction to avoid the main office are serious warning signs.", consequence: "You avoid the fake recruitment process and help the organisation investigate impersonation.", nextStageId: "ngo-scam-027-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ngo-scam-027-2a2", optionKey: "trust-local-recruitment-claim", optionText: "Continue with the local coordinator because local teams may recruit before the main office is informed.", feedback: "Do not accept an explanation that cannot be independently confirmed. Wait for official confirmation before proceeding.", consequence: "You remain exposed to the coordinator's payment and data requests.", nextStageId: "ngo-scam-027-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "ngo-scam-027-2b",
+        stageKey: "after-recruitment-fee",
+        type: "decision",
+        title: "The coordinator asks for more money and identity documents",
+        prompt: "After you pay ₦8,500, the coordinator requests another ₦12,000 for insurance and asks you to send your NIN slip and bank details. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ngo-scam-027-2b1", optionKey: "stop-payment-contact-bank-preserve", optionText: "Do not pay again or send documents. Contact your bank through its official channel about the transfer, preserve the receipt and messages, and check whether any identity information has already been exposed.", feedback: "Correct. Stop further payments, notify your bank and preserve evidence. If you have shared sensitive information, take steps to protect affected accounts.", consequence: "You reduce further financial exposure and retain evidence for reporting.", nextStageId: "ngo-scam-027-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ngo-scam-027-2b2", optionKey: "pay-insurance-fee-and-send-nin", optionText: "Pay the additional fee and send the NIN slip because the coordinator says these are compulsory deployment requirements.", feedback: "Do not keep paying or disclose sensitive identity information to an unverified recruiter. Confirm requirements with the organisation independently.", consequence: "Your money and identity information may be misused.", nextStageId: "ngo-scam-027-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ngo-scam-027-3a",
+        stageKey: "warn-community-and-protect-data",
+        type: "decision",
+        title: "The organisation confirms that the recruiter is unauthorised",
+        prompt: "The organisation confirms it is not running this recruitment campaign. What is the best next step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ngo-scam-027-3a1", optionKey: "warn-applicants-and-report", optionText: "Report the post and account, alert people who may have applied, and advise them not to pay or send identity documents. Preserve evidence for the organisation.", feedback: "Correct. A timely warning can prevent other job seekers from losing money or exposing personal information.", consequence: "You help limit the scam's reach and support an investigation.", nextStageId: "ngo-scam-027-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ngo-scam-027-3a2", optionKey: "ignore-and-delete-evidence", optionText: "Delete the conversation and ignore it because you have confirmed the vacancy is fake.", feedback: "Preserve the evidence and report the account. Others may still be responding to the same advertisement.", consequence: "The impersonator may continue targeting applicants without being reported.", nextStageId: "ngo-scam-027-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "ngo-scam-027-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the opportunity before sharing information", prompt: "You confirmed the recruitment campaign through the organisation's official channel, refused the unofficial fee and protected your documents. Genuine vacancies should be verifiable through the organisation's established recruitment process.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ngo-scam-027-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but left a verification gap", prompt: "You avoided the full loss but continued engaging with an unverified recruiter or failed to report the attempt. Stop contact, preserve the evidence and warn other applicants not to send money or sensitive information.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ngo-scam-027-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and contact with the recruiter. Notify your bank through its official channel about any transfer. If you shared NIN, passport photographs or other sensitive information, be alert for identity misuse and attempts to target you or your relatives. Preserve messages, phone numbers, payment records and the original advert, and report the impersonation to the organisation and platform. Do not pay anyone who promises guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
