@@ -8567,6 +8567,177 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-fake-update-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-app-update-that-arrived-as-an-apk",
+    title: "The App Update That Arrived as an APK",
+    summary: "A message claims an important app update is overdue and directs you to download an APK outside the official app store.",
+    scenarioBrief: "You receive a WhatsApp message displaying the logo of a popular mobile banking app. It warns that your current version will stop working tonight unless you install an urgent security update. A download button opens a website and downloads an APK file. The message says the update is not yet available in the Play Store and asks you to enable installation from unknown sources. You use the banking app regularly and are concerned about losing access.",
+    learnerContext: "Android app safety • Fake updates and malicious APKs",
+    difficulty: "intermediate",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise fake app-update prompts that distribute APK files outside trusted update channels.",
+      "Verify app updates independently through the official app store or the provider's known website and support channels.",
+      "Respond safely if an untrusted APK has been downloaded or installed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-update-001",
+        promptTitle: "Inspect the simulated update message",
+        instructions: "Review the fictional message and identify the indicators that require independent verification before installing anything.",
+        simulatedEvidence: [
+          {
+            label: "Fictional app update alert",
+            filename: "SIMULATED_urgent_app_update_message.txt",
+            content: "[SIMULATED MESSAGE — NOT A REAL BANK NOTICE]\nYour Mobile Banking App will be disabled at 11:59 PM. Install the mandatory security update now: https://mobile-secure-update.example/download\nThe update is not available in Play Store yet. Download the APK and enable Install unknown apps when prompted. Do not contact customer support because this is an automated security upgrade.\n\nTraining indicators: urgency, an external download link, an APK sideload request, a claim that the official store is unavailable, and discouragement from independently contacting support.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-update-q1",
+            question: "What is the most reliable way to verify whether this update is genuine?",
+            options: [
+              { id: "a", text: "Ignore the message link and check for updates through the official app store or contact the bank using a known official channel" },
+              { id: "b", text: "Install the APK because the message uses the bank's logo and says the update is urgent" },
+              { id: "c", text: "Ask the sender to confirm the link by replying to the same WhatsApp message" }
+            ],
+            correctOptionId: "a",
+            explanation: "Logos and urgent wording can be copied. Verify updates independently through the official app store or a contact channel you already know is genuine. Do not use contact details or links supplied in the suspicious message."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "fakeupdate-1",
+        stageKey: "urgent-update-prompt",
+        type: "decision",
+        title: "A message demands an immediate app update",
+        prompt: "The message says your banking app will stop working tonight and provides an APK download because the update is supposedly unavailable in the Play Store. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "fakeupdate-1a",
+            optionKey: "verify-official-update",
+            optionText: "Do not open the link or install the APK. Open the Play Store independently to check for an update, and contact the bank through a known official channel if the warning remains unclear.",
+            feedback: "Correct. An app update should be verified independently. A message cannot make an APK trustworthy by calling it an urgent security update.",
+            consequence: "You avoid sideloading an unverified app and verify the update through trusted channels.",
+            nextStageId: "fakeupdate-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "fakeupdate-1b",
+            optionKey: "install-urgent-apk",
+            optionText: "Download the APK, enable installation from unknown sources and install it before the stated deadline.",
+            feedback: "Incorrect. The urgency and request to sideload an APK are warning signs. A malicious package could imitate the banking app or introduce harmful code.",
+            consequence: "You may install a counterfeit or malicious application that can expose credentials and personal information.",
+            nextStageId: "fakeupdate-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 28
+          }
+        ]
+      },
+      {
+        id: "fakeupdate-2a",
+        stageKey: "official-store-check",
+        type: "decision",
+        title: "The official store shows no update",
+        prompt: "You check the Play Store directly and find no update. The message sender then insists that you must use its APK because the store is delayed. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "fakeupdate-2a1",
+            optionKey: "contact-provider-independently",
+            optionText: "Do not install the APK. Contact the bank using the number on your card or its independently located official website, and report the suspicious message.",
+            feedback: "Correct. The provider can confirm whether an update is required. Use contact details obtained independently, not those in the message.",
+            consequence: "You confirm the update status without trusting the sender or the download site.",
+            nextStageId: "fakeupdate-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "fakeupdate-2a2",
+            optionKey: "trust-sender-reassurance",
+            optionText: "Install the APK because the sender says the Play Store has not received the update yet.",
+            feedback: "A sender's reassurance is not independent verification. The claim that an update is unavailable through the official store should increase caution, not reduce it.",
+            consequence: "You may install software that has not been verified by the app provider.",
+            nextStageId: "fakeupdate-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "fakeupdate-2b",
+        stageKey: "apk-already-installed",
+        type: "decision",
+        title: "You have already installed the downloaded APK",
+        prompt: "After installing the APK, you realise the message may have been fake. What should you do first?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "fakeupdate-2b1",
+            optionKey: "isolate-remove-and-secure",
+            optionText: "Stop using the suspicious app, disconnect the device from networks if you suspect active malicious activity, uninstall the app if possible, run a reputable security check, and contact the bank through its official channel from another trusted device to secure your account.",
+            feedback: "Correct. Treat the installation as a potential compromise. Protect financial accounts from a separate trusted device and seek reputable technical help if the app cannot be removed or suspicious behaviour continues.",
+            consequence: "You limit further interaction with the suspicious app and begin securing accounts that may have been exposed.",
+            nextStageId: "fakeupdate-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "fakeupdate-2b2",
+            optionKey: "enter-banking-details",
+            optionText: "Open the newly installed app and enter your banking username, password and transaction PIN to test whether it works.",
+            feedback: "Never test an unverified banking app with real credentials or PINs. Doing so could hand account access directly to an attacker.",
+            consequence: "Your banking credentials and financial account may be exposed.",
+            nextStageId: "fakeupdate-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "fakeupdate-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "You verify the update before installing",
+        prompt: "You ignored the external APK link and checked with the provider through an independently verified channel. Continue installing apps and updates through trusted sources, keep Android security protections enabled, and never grant installation permission simply because a message creates urgency.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "fakeupdate-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 90,
+        title: "A malicious app may have gained access",
+        prompt: "An unverified APK may expose personal information, credentials or financial activity. Do not enter more information into it. Secure financial and email accounts from a separate trusted device, contact the bank through official channels, review transactions and account sessions, and seek reputable technical assistance if the app persists or the device behaves unusually. Change exposed credentials and report unauthorised transactions promptly.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
