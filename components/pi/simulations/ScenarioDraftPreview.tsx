@@ -137,7 +137,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                     </div>
                     {submitted && (
                       <div className={"ct-sim-evidence-feedback " + (correct ? "correct" : "incorrect")} role="status">
-                        <strong>{correct ? "Correct identification" : "Not quite — review the evidence"}</strong>
+                        <strong>{correct ? "Correct identification" : "Not quite. Review the evidence"}</strong>
                         <p>{question.explanation}</p>
                       </div>
                     )}
