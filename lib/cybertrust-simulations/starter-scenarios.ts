@@ -8081,6 +8081,177 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-sim-swap-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "your-phone-suddenly-loses-mobile-service",
+    title: "Your Phone Suddenly Loses Mobile Service",
+    summary: "Your SIM stops connecting unexpectedly while account-reset messages and unusual activity begin appearing.",
+    scenarioBrief: "You are in Ugep when your phone suddenly shows No Service even though people around you have network coverage. You restart the phone and try the SIM in another handset, but it still cannot connect. A friend tells you that someone claiming to be you has contacted them. Soon, you receive an email alert about an attempted password reset on an account linked to your phone number. You did not request it.",
+    learnerContext: "Mobile phone security • SIM-swap and number takeover",
+    difficulty: "intermediate",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise warning signs of a possible SIM-swap or unauthorised number transfer.",
+      "Contact a mobile network operator through independently verified official channels.",
+      "Protect accounts that rely on SMS recovery and preserve relevant incident evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-simswap-001",
+        promptTitle: "Review the simulated warning signs",
+        instructions: "Review this fictional incident note. A loss of signal can have ordinary causes, so assess the combined indicators rather than assuming a SIM swap from one symptom alone.",
+        simulatedEvidence: [
+          {
+            label: "Fictional network and account alerts",
+            filename: "SIMULATED_mobile_service_alerts.txt",
+            content: "[SIMULATED INCIDENT NOTES]\n10:05 — Phone displays No Service in an area where coverage is normally available.\n10:18 — Restarting the phone does not restore service.\n10:26 — A friend reports receiving a message from someone pretending to be you.\n10:34 — Email provider sends a password-reset attempt notification.\n10:40 — You did not request a number transfer, SIM replacement or password reset.\n\nAssessment: possible SIM or number takeover, but network faults and other causes must also be considered. Verify with the mobile operator using an independently located official contact channel.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "simswap-q1",
+            question: "Which action should take priority when the loss of service is accompanied by suspicious account activity?",
+            options: [
+              { id: "a", text: "Contact the mobile operator through its official channel from another phone or trusted connection, ask it to check for an unauthorised SIM replacement or number transfer, and secure affected accounts" },
+              { id: "b", text: "Wait several days because all loss of signal is caused by temporary network problems" },
+              { id: "c", text: "Share account passwords and verification codes with anyone claiming to be network support" }
+            ],
+            correctOptionId: "a",
+            explanation: "A sudden loss of service combined with unexpected account activity warrants urgent independent verification. Never disclose passwords or one-time codes to callers or messages claiming to be support."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "simswap-1",
+        stageKey: "sudden-service-loss",
+        type: "decision",
+        title: "Your SIM suddenly stops working",
+        prompt: "Your phone displays No Service, restarting does not help, and you are in an area where coverage is normally available. What is the safest first response?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "simswap-1a",
+            optionKey: "verify-with-network",
+            optionText: "Use another phone or trusted connection to contact your mobile operator through an independently verified official channel and ask it to check for an unauthorised SIM replacement or number transfer.",
+            feedback: "Correct. A sudden unexplained loss of service can have several causes. The operator can help establish whether a SIM change or number transfer occurred.",
+            consequence: "You begin verifying the mobile-number status without trusting an unexpected caller or message.",
+            nextStageId: "simswap-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "simswap-1b",
+            optionKey: "trust-incoming-support",
+            optionText: "Reply to a message offering to restore your network if you send your phone number, account password and SMS verification code.",
+            feedback: "Incorrect. Passwords and one-time codes should never be shared. An unsolicited recovery offer may be part of the attack.",
+            consequence: "An impostor may gain information or codes needed to access your accounts.",
+            nextStageId: "simswap-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "simswap-2a",
+        stageKey: "possible-number-takeover",
+        type: "decision",
+        title: "The operator confirms an unexpected SIM change",
+        prompt: "The operator says a SIM replacement request was processed recently, but you did not make it. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "simswap-2a1",
+            optionKey: "secure-number-and-accounts",
+            optionText: "Ask the operator to secure or restore your number using its identity-verification process, request a review of the unauthorised change, and contact your email and financial providers through official channels to secure affected accounts.",
+            feedback: "Correct. Recover control of the number through the operator and protect accounts that may use the number for recovery or verification.",
+            consequence: "The number takeover is investigated while you reduce the risk to linked accounts.",
+            nextStageId: "simswap-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "simswap-2a2",
+            optionKey: "wait-for-sms",
+            optionText: "Wait for a password-reset SMS to arrive on the disconnected SIM before doing anything.",
+            feedback: "Unsafe. If someone else controls the number, waiting for SMS messages may give an attacker more time.",
+            consequence: "Accounts that rely on the number may remain exposed while you delay action.",
+            nextStageId: "simswap-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "simswap-2b",
+        stageKey: "protect-credentials",
+        type: "decision",
+        title: "A stranger asks for your verification code",
+        prompt: "You have not verified the sender, and your phone still has no service. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "simswap-2b1",
+            optionKey: "stop-and-contact-official",
+            optionText: "Stop responding, do not share any code or password, preserve the message, and contact your operator and affected account providers using official contact details you find independently.",
+            feedback: "Correct. Independent contact and evidence preservation help you respond without giving an unverified person control of your accounts.",
+            consequence: "You avoid disclosing credentials and begin a verifiable recovery process.",
+            nextStageId: "simswap-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "simswap-2b2",
+            optionKey: "send-code-to-restore",
+            optionText: "Send the code because the person says it is needed to reconnect your SIM.",
+            feedback: "Incorrect. A one-time code can authorise access or account changes. A legitimate support process should not require you to disclose your private authentication code to an agent.",
+            consequence: "The code may allow an attacker to access or change an account.",
+            nextStageId: "simswap-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "simswap-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You respond before the number can be misused further",
+        prompt: "You verified the situation independently, avoided sharing authentication codes, contacted the mobile operator and began securing linked accounts. Preserve operator reference numbers, alerts and suspicious messages. Review account recovery settings and consider an authenticator app or passkey where supported instead of relying only on SMS.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "simswap-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 88,
+        title: "Your number or linked accounts may be exposed",
+        prompt: "Sharing codes or delaying action can allow an attacker to exploit control of a phone number. Stop communicating with unverified contacts. Contact your operator and affected financial or online providers through official channels, secure your email and accounts from a trusted device, and preserve relevant alerts and transaction records. Report suspicious financial activity promptly. Recovery of money already lost is not guaranteed.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
