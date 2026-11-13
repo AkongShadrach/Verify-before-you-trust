@@ -8909,6 +8909,150 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-bluetooth-pairing-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-bluetooth-pairing-request-you-did-not-start",
+    title: "A Stranger's Phone Wants to Pair With Yours",
+    summary: "An unexpected Bluetooth pairing request appears while you are in a public place, asking you to confirm a connection you did not initiate.",
+    scenarioBrief: "You are sitting in a crowded waiting area when your Android phone displays a Bluetooth pairing request from an unfamiliar device named 'Android Phone'. You are not connecting headphones, a car system or any other accessory. A person nearby says they are trying to share a picture and asks you to accept the request. You do not know the person or the device.",
+    learnerContext: "Everyday phone safety • Bluetooth pairing",
+    difficulty: "beginner",
+    estimatedMinutes: 5,
+    learningObjectives: [
+      "Recognise unexpected Bluetooth pairing requests as a reason to pause and verify.",
+      "Avoid accepting connections or file transfers from unknown devices.",
+      "Review paired devices and turn off Bluetooth when it is not needed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [],
+    stages: [
+      {
+        id: "btpair-1",
+        stageKey: "unexpected-pairing-request",
+        type: "decision",
+        title: "An unfamiliar device requests pairing",
+        prompt: "Your phone displays a Bluetooth pairing request that you did not initiate. Someone nearby asks you to accept it so they can share a picture. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "btpair-1a",
+            optionKey: "decline-unknown-pairing",
+            optionText: "Decline the request. Only pair with a device you recognise and are intentionally connecting to.",
+            feedback: "Correct. An unexpected pairing request should not be accepted just because someone nearby asks. Pair only with devices you can identify and trust.",
+            consequence: "You avoid establishing an unrequested connection with an unknown device.",
+            nextStageId: "btpair-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "btpair-1b",
+            optionKey: "accept-unknown-pairing",
+            optionText: "Accept the request because the person says they only want to send a picture.",
+            feedback: "Incorrect. You have not verified who controls the device or what connection is being established. Do not accept unexpected pairing requests.",
+            consequence: "Your phone may become paired with a device you do not recognise.",
+            nextStageId: "btpair-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "btpair-2a",
+        stageKey: "review-bluetooth-settings",
+        type: "decision",
+        title: "Keep your Bluetooth connections tidy",
+        prompt: "You declined the request. What is a sensible everyday Bluetooth safety habit?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "btpair-2a1",
+            optionKey: "review-and-disable-unused",
+            optionText: "Review the list of paired devices, remove ones you no longer recognise or use, and turn Bluetooth off when you do not need it.",
+            feedback: "Good decision. Reviewing paired devices helps you spot connections you no longer need. Turning Bluetooth off when unused reduces unnecessary exposure.",
+            consequence: "You keep the list of trusted connections under control.",
+            nextStageId: "btpair-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "btpair-2a2",
+            optionKey: "leave-everything-paired",
+            optionText: "Leave every device paired permanently because Bluetooth connections are always safe once accepted.",
+            feedback: "Incorrect. A previous pairing is not a reason to keep every connection indefinitely. Remove devices you no longer use or recognise.",
+            consequence: "Unneeded trusted connections remain on your phone.",
+            nextStageId: "btpair-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "btpair-2b",
+        stageKey: "remove-unwanted-pairing",
+        type: "decision",
+        title: "You already accepted the pairing request",
+        prompt: "You accepted the request, but now realise you do not know the device. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "btpair-2b1",
+            optionKey: "unpair-unknown-device",
+            optionText: "Open Bluetooth settings, disconnect and forget the unfamiliar device, then review whether any file-transfer prompt or unexpected activity occurred.",
+            feedback: "Correct. Remove the unrecognised pairing and check whether you also approved a separate file-transfer or access request.",
+            consequence: "You remove the unwanted pairing and review for any additional action.",
+            nextStageId: "btpair-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "btpair-2b2",
+            optionKey: "keep-unknown-pairing",
+            optionText: "Keep the device paired because accepting the request means it is now trusted.",
+            feedback: "Incorrect. Pairing does not prove that the device or its owner is trustworthy. Remove connections you cannot identify.",
+            consequence: "An unknown device remains on your paired-device list.",
+            nextStageId: "btpair-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 16
+          }
+        ]
+      },
+      {
+        id: "btpair-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "You control which devices can connect",
+        prompt: "You declined an unexpected pairing request and reviewed your existing Bluetooth connections. Pair only with devices you recognise, confirm the device name on both sides when possible, and remove pairings you no longer need.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "btpair-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 68,
+        title: "An unfamiliar Bluetooth connection needs review",
+        prompt: "You accepted or retained a pairing with a device you cannot identify. Disconnect and forget it in Bluetooth settings. Review any file-transfer prompts or files received, and do not open unexpected attachments. If you notice suspicious activity, update your device and seek trusted technical assistance.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
