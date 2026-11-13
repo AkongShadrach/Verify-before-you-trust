@@ -32172,4 +32172,286 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    "id": "ct-crypto-pi-fake-community-verification-bot-046",
+    "categoryId": "crypto-wallet-and-pi-network-safety",
+    "slug": "fake-pi-community-telegram-verification-bot",
+    "title": "A Fake Pi Community Verification Bot Steals Your Messaging Account",
+    "summary": "A fraudulent Telegram bot imitates a Pi community verification process and tricks members into disclosing a one-time login code, allowing an attacker to take over their messaging account.",
+    "scenarioBrief": "You belong to a large Pi community on Telegram. A message announces a new verification process and tells members to use a bot to keep their membership badge. The bot displays the group's logo, asks for your phone number and then tells you to enter the Telegram login code that arrives in your private messages. It claims the code is needed to confirm that you are a real community member. Shortly afterwards, your Telegram session is logged out. Friends begin receiving messages from your account asking them to join an exclusive Pi investment group. You must recognise the account-takeover attempt, protect your login credentials and warn people who may be targeted.",
+    "learnerContext": "Cryptocurrency safety • Pi Network communities • Telegram account security • Verification-bot phishing • Nigeria",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 7,
+    "learningObjectives": [
+      "Recognise fake community verification bots that imitate trusted groups or administrators.",
+      "Understand that Telegram login codes and two-step verification passwords must never be shared with bots or people.",
+      "Distinguish messaging-account takeover from direct compromise of a non-custodial Pi wallet.",
+      "Respond to a suspected messaging-account takeover by terminating unknown sessions, securing the account and warning contacts through a separate channel."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-pi-telegrambot-046",
+        "promptTitle": "Investigate the community verification request",
+        "instructions": "Review the administrator announcement, bot conversation and login notification. Identify what the bot is trying to obtain and which account is at risk.",
+        "simulatedEvidence": [
+          {
+            "label": "Community verification announcement",
+            "simulated": true,
+            "filename": "community-verification-post.txt",
+            "content": "[SIMULATED TELEGRAM GROUP POST]\nIMPORTANT: All Pi community members must verify their membership badge today. Open @PiCommunity_VerifyBot, enter your phone number and follow the instructions. Members who do not verify may lose access to the group.\nTraining clue: an urgent instruction in a group is not proof that a bot is official. Verify the announcement with an administrator through a separate trusted route."
+          },
+          {
+            "label": "Bot conversation",
+            "simulated": true,
+            "filename": "verification-bot-chat.txt",
+            "content": "[SIMULATED BOT CHAT]\nBot: Enter your Telegram phone number to continue.\nBot: We have sent a login code to your Telegram account. Enter the code here to confirm your identity.\nBot: If you use a two-step verification password, enter it to complete verification.\nTraining clue: a login code or two-step verification password authenticates access to your Telegram account. A community badge bot has no legitimate reason to collect these secrets."
+          },
+          {
+            "label": "Unexpected Telegram login alert",
+            "simulated": true,
+            "filename": "telegram-login-alert.txt",
+            "content": "[SIMULATED TELEGRAM SECURITY NOTICE]\nA new login was detected from an unfamiliar device and location. If this was not you, review active sessions and terminate the unknown session using an existing trusted Telegram session.\nTraining clue: an unfamiliar login alert after entering a code into a bot is a strong indicator that the account may have been taken over."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pi-telegrambot-046-q1",
+            "question": "What is the fake verification bot actually trying to obtain?",
+            "options": [
+              { "id": "pi-telegrambot-046-q1a", "text": "The Telegram login code and possibly the two-step verification password needed to access the member's messaging account." },
+              { "id": "pi-telegrambot-046-q1b", "text": "Only the member's public Pi username." },
+              { "id": "pi-telegrambot-046-q1c", "text": "A harmless confirmation that the member can read group messages." }
+            ],
+            "correctOptionId": "pi-telegrambot-046-q1a",
+            "explanation": "A login code and two-step verification password are authentication secrets. Giving them to a bot can let an attacker log in as the member and impersonate them."
+          },
+          {
+            "id": "pi-telegrambot-046-q2",
+            "question": "If the Telegram account is taken over, what does that automatically mean for the Pi wallet?",
+            "options": [
+              { "id": "pi-telegrambot-046-q2a", "text": "The attacker automatically obtains the wallet's 24-word passphrase." },
+              { "id": "pi-telegrambot-046-q2b", "text": "The Telegram account may be controlled and used to scam contacts, but the non-custodial Pi wallet passphrase is a separate secret unless it was also exposed." },
+              { "id": "pi-telegrambot-046-q2c", "text": "There is no risk because Telegram accounts cannot be used to impersonate Pi community members." }
+            ],
+            "correctOptionId": "pi-telegrambot-046-q2b",
+            "explanation": "Messaging-account takeover does not automatically reveal a non-custodial wallet passphrase. It can still enable convincing impersonation, targeted scams and attempts to trick contacts into disclosing wallet secrets."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pi-telegrambot-046-d1",
+        "stageKey": "fake-community-verification",
+        "type": "decision",
+        "title": "A Telegram group announces mandatory verification",
+        "prompt": "A post says you must use a new bot today or lose your Pi community membership badge. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pi-telegrambot-046-d1a",
+            "optionKey": "verify-announcement-separately",
+            "optionText": "Do not open the bot yet. Confirm the announcement with a known group administrator through an established channel, and check whether the bot is referenced by trusted official community information.",
+            "feedback": "Correct. A logo, group post or urgent deadline does not authenticate a bot. Verify the process independently before interacting.",
+            "consequence": "You avoid giving an unverified bot access to your account information.",
+            "nextStageId": "pi-telegrambot-046-d2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-telegrambot-046-d1b",
+            "optionKey": "open-bot-immediately",
+            "optionText": "Open the bot immediately because the announcement says your membership badge will be removed.",
+            "feedback": "Threats of losing access are designed to rush users. Verify the sender and bot before following instructions.",
+            "consequence": "You enter a conversation controlled by an unverified account.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          },
+          {
+            "id": "pi-telegrambot-046-d1c",
+            "optionKey": "trust-group-logo",
+            "optionText": "Trust the bot because its profile photo and name match the Pi community logo.",
+            "feedback": "Names, profile photos and descriptions can be copied. They do not prove that the bot is operated by the group.",
+            "consequence": "You rely on copied branding instead of verifying the bot's identity.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pi-telegrambot-046-d2",
+        "stageKey": "login-code-request",
+        "type": "decision",
+        "title": "The bot asks for your Telegram login code",
+        "prompt": "After entering your phone number, the bot asks you to type the login code Telegram sent to your account. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pi-telegrambot-046-d2a",
+            "optionKey": "refuse-login-code",
+            "optionText": "Do not share the code. Stop the interaction and remember that Telegram login codes are for signing in to your own account, not for community verification.",
+            "feedback": "Correct. Anyone who obtains your login code may be able to access your Telegram account. Never disclose it to a bot, administrator or stranger.",
+            "consequence": "You prevent the bot from receiving the authentication code needed to attempt account access.",
+            "nextStageId": "pi-telegrambot-046-d3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-telegrambot-046-d2b",
+            "optionKey": "enter-login-code",
+            "optionText": "Enter the code because the bot says it must confirm that you control the phone number.",
+            "feedback": "A code sent by Telegram is an account authentication secret. Entering it into a third-party bot can authorise an attacker to log in.",
+            "consequence": "The attacker may gain access to your Telegram account and impersonate you.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 50
+          },
+          {
+            "id": "pi-telegrambot-046-d2c",
+            "optionKey": "send-code-screenshot",
+            "optionText": "Send a screenshot of the code instead of typing it into the bot.",
+            "feedback": "A screenshot exposes the same login code. Do not send or forward authentication codes.",
+            "consequence": "The bot operator receives the secret needed to attempt account access.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 45
+          }
+        ]
+      },
+      {
+        "id": "pi-telegrambot-046-d3",
+        "stageKey": "two-step-verification",
+        "type": "decision",
+        "title": "The bot asks for your two-step verification password",
+        "prompt": "The bot says verification is incomplete and asks for your Telegram two-step verification password. What is the correct response?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pi-telegrambot-046-d3a",
+            "optionKey": "never-share-2fa-password",
+            "optionText": "Do not provide it. Close the bot and review your Telegram security settings using a trusted session. A community verification process does not need your account password.",
+            "feedback": "Correct. Two-step verification is an additional account protection, not information to give to a group bot or administrator.",
+            "consequence": "You keep the additional authentication secret away from the suspected attacker.",
+            "nextStageId": "pi-telegrambot-046-d4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-telegrambot-046-d3b",
+            "optionKey": "enter-2fa-password",
+            "optionText": "Enter the password because the bot already knows your phone number and login code.",
+            "feedback": "Knowing your phone number or obtaining a login code does not make the bot trustworthy. Sharing the two-step password can complete the account takeover.",
+            "consequence": "The attacker may gain a more persistent level of access to your messaging account.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 55
+          },
+          {
+            "id": "pi-telegrambot-046-d3c",
+            "optionKey": "send-password-to-admin",
+            "optionText": "Send the password privately to the group admin so the admin can complete verification for you.",
+            "feedback": "A legitimate administrator does not need your account password. A private message does not make sharing it safe.",
+            "consequence": "You disclose the same authentication secret to an unverified person.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 50
+          }
+        ]
+      },
+      {
+        "id": "pi-telegrambot-046-d4",
+        "stageKey": "account-takeover-response",
+        "type": "decision",
+        "title": "A friend reports messages from your account",
+        "prompt": "Your friend says your Telegram account is sending investment invitations you did not write. You still have access on another device. What should you do first?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pi-telegrambot-046-d4a",
+            "optionKey": "terminate-unknown-sessions",
+            "optionText": "Use your trusted active Telegram session to review Devices or Active Sessions, terminate unfamiliar sessions, strengthen two-step verification and warn contacts through a separate trusted channel. Report the bot and impersonation to the group administrators.",
+            "feedback": "Correct. Remove the attacker's session, strengthen account protection and warn contacts so they do not trust fraudulent messages sent from your compromised account.",
+            "consequence": "You contain the messaging-account takeover and reduce the chance that contacts will be targeted.",
+            "nextStageId": "pi-telegrambot-046-contained",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "pi-telegrambot-046-d4b",
+            "optionKey": "delete-chat-only",
+            "optionText": "Delete the conversation with the bot and assume the attacker will lose access.",
+            "feedback": "Deleting a chat does not terminate an active account session. You must review and remove unfamiliar sessions using trusted account settings.",
+            "consequence": "The attacker may continue sending messages from your account.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          },
+          {
+            "id": "pi-telegrambot-046-d4c",
+            "optionKey": "ask-bot-to-logout",
+            "optionText": "Reply to the bot and ask its operator to log out of your account.",
+            "feedback": "Do not negotiate with the suspected attacker. Use your own trusted account controls to terminate unknown sessions and secure the account.",
+            "consequence": "You leave the attacker in control while relying on their cooperation.",
+            "nextStageId": "pi-telegrambot-046-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "pi-telegrambot-046-safe",
+        "stageKey": "account-takeover-prevented",
+        "type": "outcome",
+        "title": "You Prevented the Messaging Account Takeover",
+        "riskOutcomeScore": 5,
+        "prompt": "You verified the announcement independently and refused to disclose your Telegram login code or two-step verification password. Keep two-step verification enabled, review active sessions periodically and remember that a messaging account is not a wallet recovery service.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pi-telegrambot-046-contained",
+        "stageKey": "account-takeover-contained",
+        "type": "outcome",
+        "title": "You Contained the Telegram Account Takeover",
+        "riskOutcomeScore": 40,
+        "prompt": "You terminated unfamiliar sessions, strengthened account security and warned contacts through a separate channel. Continue checking recent messages and account settings for changes, and report the fake bot. If the Pi wallet passphrase was never disclosed, do not assume that Telegram access alone gives the attacker control of the non-custodial wallet. However, be alert for impersonation messages that may attempt to steal it.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "pi-telegrambot-046-risk",
+        "stageKey": "messaging-account-compromised",
+        "type": "outcome",
+        "title": "Your Messaging Account May Be Compromised",
+        "riskOutcomeScore": 98,
+        "prompt": "An attacker may be using your Telegram identity to contact friends and Pi community members. If you still have a trusted active session, terminate unfamiliar sessions, strengthen two-step verification and warn contacts through another channel. If you are locked out, use Telegram's official account recovery and support routes. Preserve the bot username, messages and login alerts. Tell contacts not to send Pi, click links or share wallet passphrases in response to messages from your account. A Telegram takeover does not automatically reveal your Pi wallet passphrase unless that secret was separately exposed.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  },
 ];
