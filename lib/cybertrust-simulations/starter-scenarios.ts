@@ -9630,5 +9630,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-insurance-claim-agent-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-insurance-claim-recovery-agent",
+    title: "The Insurance Agent Who Promises a Claim Payout for a Fee",
+    summary: "A caller claims to represent an insurer and says an old or pending claim can be released immediately if you pay a processing charge and share sensitive details.",
+    scenarioBrief: "You receive a call and follow-up message from someone claiming to be an insurance claims officer. They know a few general details about an insurance policy and say a compensation payment is waiting. They demand a small release fee, request your bank details and a one-time password, and warn that the claim will expire today. Decide how to verify the claim and protect yourself.",
+    learnerContext: "Insurance claim impersonation and advance-fee fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise advance-fee tactics in fake insurance claim and compensation messages.",
+      "Verify an insurer and claim status using contact details obtained independently.",
+      "Protect account credentials, card details and one-time passwords from callers.",
+      "Respond promptly and preserve evidence when money or sensitive information may have been exposed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-insurance-claim-agent-001",
+        promptTitle: "Review the alleged claim-release message",
+        instructions: "Examine the fictional message and payment request. All names, policy details, phone numbers and references are simulated and do not identify a real insurer or customer.",
+        simulatedEvidence: [
+          {
+            label: "Fictional claims notification",
+            filename: "SIMULATED_claim_release_message.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nINSURANCE CLAIMS DESK\nReference: CLM-2048-NG\n\nYour compensation claim has been approved for immediate release. To activate the payment, transfer a refundable processing fee of ₦18,500 to the agent's personal account before 5:00 PM today. Send your bank name, account details and the OTP you receive so we can complete the credit. Failure to act today will result in forfeiture.\n\nReply to this number for payment instructions.\n\nTraining clues: a personal-account fee, urgency, an OTP request and contact through an unverified number are serious warning signs.",
+            simulated: true
+          },
+          {
+            label: "Fictional caller notes",
+            filename: "SIMULATED_claim_agent_call_notes.txt",
+            content: "[SIMULATED CALL NOTES — FICTIONAL]\nCaller says they are a claims officer. They know the first name on the policy and mention that the customer once contacted an insurance company. They will not provide a verifiable office extension and insist that the customer must not call the general customer-service line because it will delay payment.\n\nTraining clue: limited personal knowledge does not prove identity. A legitimate claim must be checked through the insurer's independently sourced official channel.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "insurance-claim-q1",
+            question: "Which action is the safest way to check whether the claim and payment request are genuine?",
+            options: [
+              { id: "a", text: "Pay the refundable fee because the caller knows the policyholder's first name" },
+              { id: "b", text: "Contact the insurer using the official number or channel independently obtained from trusted policy documents or its verified website" },
+              { id: "c", text: "Send the OTP but ask the caller to prove the claim afterwards" }
+            ],
+            correctOptionId: "b",
+            explanation: "Personal details can be obtained or guessed. Verify the claim through an independently sourced official insurer channel, and never disclose an OTP or pay an unverified personal account."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "insurance-claim-1",
+        stageKey: "unexpected-claim-payout",
+        type: "decision",
+        title: "A surprise claim payout is announced",
+        prompt: "A caller says an insurance compensation payment is ready but must be released today. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "insurance-claim-1a",
+            optionKey: "pause-and-verify-insurer",
+            optionText: "Pause the conversation and independently contact the insurer through an official channel to check whether the claim exists.",
+            feedback: "Correct. An unexpected payout should be verified with the insurer, not with the person who contacted you.",
+            consequence: "You avoid treating an unsolicited call as proof that money is owed.",
+            nextStageId: "insurance-claim-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "insurance-claim-1b",
+            optionKey: "pay-small-release-fee",
+            optionText: "Pay the small refundable processing fee because the promised payout is much larger.",
+            feedback: "An advance fee is a common fraud tactic. A promise of a larger payout does not make the request genuine.",
+            consequence: "You may lose money to an impersonator and invite further payment demands.",
+            nextStageId: "insurance-claim-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-2a",
+        stageKey: "independent-insurer-contact",
+        type: "decision",
+        title: "You are ready to contact the insurer",
+        prompt: "The caller sends a phone number and says it is the direct claims desk. How should you proceed?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "insurance-claim-2a1",
+            optionKey: "use-official-contact-source",
+            optionText: "Use the customer-service details on your original policy documents or independently locate the insurer's verified official contact channel.",
+            feedback: "Correct. Do not let the suspicious caller choose the channel used to verify their own claim.",
+            consequence: "You reduce the chance of speaking to another person involved in the impersonation.",
+            nextStageId: "insurance-claim-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "insurance-claim-2a2",
+            optionKey: "call-number-from-message",
+            optionText: "Call the number in the message because it is labelled as the claims department.",
+            feedback: "A label in a message does not authenticate a phone number. The number may belong to the impersonator.",
+            consequence: "You may receive fabricated confirmation from the same fraudulent source.",
+            nextStageId: "insurance-claim-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-2b",
+        stageKey: "fee-payment-pressure",
+        type: "decision",
+        title: "The caller presses for payment",
+        prompt: "You hesitate to pay. The caller says the fee is refundable and the claim will expire in a few hours. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "insurance-claim-2b1",
+            optionKey: "refuse-and-verify",
+            optionText: "Do not transfer money. End the call and check the claim with the insurer through a contact channel you obtain independently.",
+            feedback: "Correct. Urgency and a refund promise are not evidence of legitimacy.",
+            consequence: "You stop the immediate payment pressure and move to independent verification.",
+            nextStageId: "insurance-claim-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "insurance-claim-2b2",
+            optionKey: "send-fee-to-personal-account",
+            optionText: "Transfer the fee to the personal account provided so the claim is not cancelled.",
+            feedback: "A payment to an unverified personal account can be difficult to recover. Verify the claim and any official charges directly first.",
+            consequence: "Your money may be transferred to a fraudster, with no guarantee of a payout.",
+            nextStageId: "insurance-claim-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-3a",
+        stageKey: "official-insurer-check",
+        type: "decision",
+        title: "The official insurer channel responds",
+        prompt: "Customer service cannot find the claim reference and says no agent should request an OTP. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "insurance-claim-3a1",
+            optionKey: "report-impersonation-and-preserve",
+            optionText: "Treat the contact as suspected impersonation, report it to the insurer, and preserve the messages, caller number and timestamps.",
+            feedback: "Correct. Reporting helps the insurer investigate, while preserved records may support a complaint.",
+            consequence: "You retain useful evidence and avoid further engagement with the suspected scammer.",
+            nextStageId: "insurance-claim-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "insurance-claim-3a2",
+            optionKey: "negotiate-with-caller",
+            optionText: "Return to the caller and ask them to reduce the fee or provide another reference.",
+            feedback: "Do not negotiate with a suspected impersonator. More conversation can expose additional information and create new pressure.",
+            consequence: "The caller gets another opportunity to manipulate you or collect personal details.",
+            nextStageId: "insurance-claim-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-3b",
+        stageKey: "unverified-number-confirmation",
+        type: "decision",
+        title: "The supplied number confirms the payout",
+        prompt: "The person answering the message-supplied number confirms the claim and asks you to continue. What is the safest response?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "insurance-claim-3b1",
+            optionKey: "disregard-unverified-confirmation",
+            optionText: "Do not rely on that confirmation. End the call and verify using the insurer's independently sourced official contact details.",
+            feedback: "Correct. A second voice reached through the same untrusted route is not independent verification.",
+            consequence: "You prevent an unverified contact from authorising a payment or disclosure.",
+            nextStageId: "insurance-claim-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "insurance-claim-3b2",
+            optionKey: "accept-second-person-confirmation",
+            optionText: "Accept the confirmation because two people have now said the payout is genuine.",
+            feedback: "Both contacts may be controlled by the same fraud operation. Verification must come from a trusted, independent source.",
+            consequence: "You may be persuaded by coordinated impersonators.",
+            nextStageId: "insurance-claim-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-3c",
+        stageKey: "sensitive-information-request",
+        type: "decision",
+        title: "The caller asks for an OTP",
+        prompt: "The caller says an OTP is needed to confirm your identity and credit the compensation. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "insurance-claim-3c1",
+            optionKey: "never-share-otp",
+            optionText: "Refuse to share the OTP, end the call, and contact your insurer through its official channel.",
+            feedback: "Correct. An OTP can authorise access or a transaction. Never disclose it to a caller.",
+            consequence: "You protect the account or transaction the OTP may be intended to approve.",
+            nextStageId: "insurance-claim-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "insurance-claim-3c2",
+            optionKey: "share-otp-for-credit",
+            optionText: "Read the OTP to the caller because they say it is only for receiving money.",
+            feedback: "Never share an OTP. The code may authorise a login, password reset or transaction rather than a payout.",
+            consequence: "An attacker may gain access or approve an action using your one-time code.",
+            nextStageId: "insurance-claim-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-3d",
+        stageKey: "payment-or-information-exposed",
+        type: "decision",
+        title: "You may already have exposed information",
+        prompt: "You have transferred the fee and shared some bank details, but you have not shared an OTP. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "insurance-claim-3d1",
+            optionKey: "contact-bank-and-report",
+            optionText: "Contact your bank using its official channel, explain what was shared and request guidance on securing the account; also preserve evidence and report the impersonation.",
+            feedback: "Correct. Promptly tell the bank exactly what happened so it can assess the exposure and advise on protective steps.",
+            consequence: "You limit further exposure where possible and create a record for follow-up. Recovery of the transferred fee is not guaranteed.",
+            nextStageId: "insurance-claim-contained",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "insurance-claim-3d2",
+            optionKey: "wait-for-payout",
+            optionText: "Wait until the promised payout time before contacting the bank or reporting the caller.",
+            feedback: "Delay can give a fraudster more time to act. Contact the bank promptly when financial information or money may be exposed.",
+            consequence: "Potential misuse may continue while you wait for a payout that may never arrive.",
+            nextStageId: "insurance-claim-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "insurance-claim-safe",
+        stageKey: "safe-verification-outcome",
+        type: "outcome",
+        title: "Claim verified safely",
+        prompt: "You refused the unverified fee and sensitive-information request, used an independently sourced insurer contact, and preserved the suspicious communication. The insurer can investigate the impersonation.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "insurance-claim-contained",
+        stageKey: "exposure-response-outcome",
+        type: "outcome",
+        title: "Further exposure contained",
+        prompt: "You acted promptly after a possible payment or information exposure. Your bank and insurer have been notified, and the evidence is preserved. A refund or recovery is not guaranteed, but prompt reporting can support the response.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "insurance-claim-risk",
+        stageKey: "fraud-exposure-outcome",
+        type: "outcome",
+        title: "The scam risk increased",
+        prompt: "The caller's claims were not independently verified. Stop further contact, do not send more money or codes, contact your bank immediately if payment or financial information was exposed, and preserve the messages and transaction records.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
