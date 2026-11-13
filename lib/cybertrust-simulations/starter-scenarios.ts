@@ -33852,4 +33852,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-fake-emergency-charity-appeal-008",
+    categoryId: "social-engineering",
+    slug: "fake-emergency-charity-fundraising-appeal",
+    title: "A Viral Hospital Appeal Pressures You to Donate Immediately",
+    summary: "A widely forwarded emotional fundraising message claims a child needs urgent surgery and pressures people to send donations to an unverified personal account.",
+    scenarioBrief: "A WhatsApp message appears in several community groups. It contains a distressing photograph and claims that a child in a local hospital needs ₦2.8 million for emergency surgery before midnight. The message says the family will lose the chance to save the child if people delay. It provides a personal bank account and asks recipients to forward the appeal to every group they belong to. When you ask for a hospital contact or verifiable fundraiser, the sender says questions waste time and accuse you of having no compassion.",
+    learnerContext: "Emotional manipulation • Charity fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise emotional urgency and guilt as manipulation tactics in fraudulent fundraising appeals.",
+      "Verify a fundraiser, beneficiary and receiving account independently before donating.",
+      "Avoid forwarding unverified appeals or exposing private information about vulnerable people.",
+      "Report suspicious fundraising content while responding compassionately to genuine emergencies."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-charity-008",
+        promptTitle: "Examine the emergency donation appeal",
+        instructions: "Review the fictional WhatsApp appeal and payment instruction. Identify which claims can be verified and how the message pressures recipients to act without checking.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp fundraising message",
+            filename: "SIMULATED_hospital_emergency_appeal.txt",
+            content: "[SIMULATED WHATSAPP APPEAL — FICTIONAL]\\nURGENT: A child needs ₦2,800,000 for surgery tonight. Every minute counts. Please send any amount to the account below and forward this message to all your groups. Anyone asking questions is delaying help.\\nTraining clues: extreme urgency; guilt and shame; no named accountable fundraiser; no independently verifiable hospital contact; pressure to forward widely.",
+            simulated: true
+          },
+          {
+            label: "Fictional donation details",
+            filename: "SIMULATED_unverified_donation_account.txt",
+            content: "[SIMULATED PAYMENT DETAILS — NOT A REAL ACCOUNT]\\nAccount name: Personal individual name\\nPurpose: Emergency surgery donation\\nSupporting documents: None supplied\\nVerification: No hospital confirmation, authorised fundraising page or independently verifiable family contact included.\\nTraining clues: personal receiving account without transparent accountability; missing supporting evidence; urgency used in place of verification.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-charity-q1",
+            question: "Which feature most strongly indicates that you should pause and verify before donating?",
+            options: [
+              { id: "a", text: "The message describes a serious medical emergency" },
+              { id: "b", text: "The message uses guilt and a midnight deadline while providing no independently verifiable fundraiser or hospital details" },
+              { id: "c", text: "The message was forwarded by someone in a community group" }
+            ],
+            correctOptionId: "b",
+            explanation: "A genuine emergency can be urgent, but urgency and emotional images are not proof. A credible appeal should allow independent confirmation of the beneficiary, fundraiser and payment route without shaming people who ask reasonable questions."
+          },
+          {
+            id: "fake-charity-q2",
+            question: "What is the safest way to support a genuine emergency appeal?",
+            options: [
+              { id: "a", text: "Verify the case with the hospital or an independently confirmed family or charity contact, then use a transparent payment channel" },
+              { id: "b", text: "Send a small amount first because any donation is better than checking" },
+              { id: "c", text: "Forward the appeal widely so other people can investigate it" }
+            ],
+            correctOptionId: "a",
+            explanation: "Check the claim through contact details you locate independently and confirm who controls the funds. If verified, donate through a transparent channel. Do not amplify an unverified appeal."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "charity-appeal-008-1",
+        stageKey: "emergency-appeal-arrives",
+        type: "decision",
+        title: "A distressing appeal appears",
+        prompt: "A WhatsApp message says a child needs ₦2.8 million for surgery before midnight. It asks you to send money immediately and forward the message. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "charity-appeal-008-1a",
+            optionKey: "pause-and-verify",
+            optionText: "Pause before donating or forwarding. Look for independently verifiable details about the child, fundraiser and hospital.",
+            feedback: "Correct. You can respond with compassion while still verifying where the money will go.",
+            consequence: "You avoid amplifying an appeal whose claims and payment destination have not been checked.",
+            nextStageId: "charity-appeal-008-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "charity-appeal-008-1b",
+            optionKey: "donate-and-forward",
+            optionText: "Send money immediately and forward the appeal to every group because the deadline is close.",
+            feedback: "Urgency and distressing images can influence decisions. They do not establish that the appeal or account is genuine.",
+            consequence: "You may lose money and spread a fraudulent appeal to more people.",
+            nextStageId: "charity-appeal-008-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "charity-appeal-008-2a",
+        stageKey: "verification-attempt",
+        type: "decision",
+        title: "You ask for verifiable details",
+        prompt: "The sender replies that there is no time for questions and says only heartless people delay donations. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "charity-appeal-008-2a1",
+            optionKey: "seek-independent-confirmation",
+            optionText: "Do not pay yet. Independently locate the hospital's official contact details or a verified charity or family contact and confirm the appeal.",
+            feedback: "Good. The sender's reaction does not replace independent evidence. Verify through a source outside the forwarded message.",
+            consequence: "You keep control of your decision and seek confirmation from an independent source.",
+            nextStageId: "charity-appeal-008-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "charity-appeal-008-2a2",
+            optionKey: "trust-forwarder",
+            optionText: "Donate because the message came from a group member you recognise.",
+            feedback: "A familiar group member may have forwarded the message without checking it. Their identity does not verify the fundraiser.",
+            consequence: "You may rely on social trust instead of evidence.",
+            nextStageId: "charity-appeal-008-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 10
+          }
+        ]
+      },
+      {
+        id: "charity-appeal-008-2b",
+        stageKey: "after-donation-pressure",
+        type: "decision",
+        title: "The sender asks you to recruit more donors",
+        prompt: "After you donate, the sender says the account is almost full and asks you to collect contributions from friends and send them together. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "charity-appeal-008-2b1",
+            optionKey: "stop-and-check",
+            optionText: "Do not collect or forward other people's money. Stop sharing the appeal and independently check the fundraiser and your transaction with your bank.",
+            feedback: "Correct. Do not become a payment intermediary for an unverified appeal. Preserve the details and check what happened.",
+            consequence: "You avoid exposing friends to the same unverified payment request.",
+            nextStageId: "charity-appeal-008-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -5
+          },
+          {
+            id: "charity-appeal-008-2b2",
+            optionKey: "collect-donations",
+            optionText: "Collect money from friends and send it to the same account because the cause is urgent.",
+            feedback: "Passing the request to others can multiply the harm. Verify the beneficiary and payment route before involving anyone else.",
+            consequence: "More people may lose money through an unverified appeal.",
+            nextStageId: "charity-appeal-008-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "charity-appeal-008-3a",
+        stageKey: "community-protection",
+        type: "decision",
+        title: "You cannot confirm the appeal",
+        prompt: "The hospital's independently listed contact cannot confirm the fundraiser, and the sender still refuses to provide verifiable details. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "charity-appeal-008-3a1",
+            optionKey: "report-without-amplifying",
+            optionText: "Do not donate or forward it. Preserve the message, report the suspicious account or post to the platform and warn your groups without reposting the payment details.",
+            feedback: "Correct. You protect others while avoiding public accusations that go beyond what you can verify.",
+            consequence: "The appeal is not amplified and relevant evidence is retained for review.",
+            nextStageId: "charity-appeal-008-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "charity-appeal-008-3a2",
+            optionKey: "forward-for-investigation",
+            optionText: "Forward the complete appeal and account details to more groups and ask members to decide whether it is genuine.",
+            feedback: "Forwarding unverified payment instructions spreads the risk. Share a warning without reproducing the donation link or account details.",
+            consequence: "The appeal may reach more people before it is verified.",
+            nextStageId: "charity-appeal-008-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 8
+          }
+        ]
+      },
+      {
+        id: "charity-appeal-008-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You combined compassion with verification",
+        prompt: "You paused, sought independent confirmation, refused to amplify an unverified payment request and preserved the message for reporting. Genuine emergencies deserve help, but donors should be able to confirm who is collecting funds, who benefits and how donations are handled.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "charity-appeal-008-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 48,
+        title: "You avoided a direct loss but may have spread the appeal",
+        prompt: "You did not fully verify the fundraiser, and sharing the appeal can expose others to the same pressure. Stop forwarding it, preserve the original message and use independently located contacts to check the claim. Report suspicious content through the platform.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "charity-appeal-008-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "Your donation or other people's money may be at risk",
+        prompt: "Do not send further funds or collect money from others. Contact your bank through an official channel, explain the circumstances and ask what options are available. Preserve receipts, transaction references, messages, profile details and timestamps. Report the suspected fraudulent appeal through the platform and appropriate channels. Avoid anyone who asks for an advance fee to recover a donation.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
