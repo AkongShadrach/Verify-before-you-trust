@@ -25561,4 +25561,217 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-fake-bank-update-app-021",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-bank-agent-sends-an-app-update-link",
+  "title": "The Bank Agent Sends an App Update Link",
+  "summary": "A caller claiming to be bank support says the customer's mobile banking app needs an urgent security update and sends an installation link. The learner must recognise the risk of installing an unverified banking app.",
+  "scenarioBrief": "You are trying to check your account balance after making a purchase in a market in Makurdi, Benue State. A caller introduces himself as a bank security officer and says your mobile banking app has an outdated security certificate. He claims that unless you update it immediately, transfers may be blocked. A text message arrives with a link to download a new banking application file. The caller says the update is not yet available in the normal app store and asks you to install the file, grant the requested permissions and sign in. You are unsure whether the message is genuine. You must decide how to protect your account and verify the update request.",
+  "learnerContext": "Criminals may impersonate bank staff and distribute malicious application files or fake login pages. Do not install banking apps from links sent by unsolicited callers or messages, and do not grant unexpected permissions or enter banking credentials into an unverified app. End the interaction and check for updates only through the official app store or the bank's independently verified website or support channel. If you already installed an unknown app or entered credentials, contact your bank through an official channel immediately, secure your account and remove the suspicious app with appropriate device-security guidance.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "learningObjectives": [
+    "Recognise unsolicited banking app update links as a potential malware and credential-theft tactic.",
+    "Avoid installing application files from unverified messages or callers.",
+    "Verify banking app updates through official distribution channels.",
+    "Respond promptly if suspicious software has been installed or banking details disclosed."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "fake-bank-update-evidence",
+      "promptTitle": "Inspect the alleged banking app update",
+      "instructions": "Review the simulated caller's message and installation request. Identify which parts are unverified and how to check whether an update is genuine.",
+      "simulatedEvidence": [
+        {
+          "label": "Caller identity claim",
+          "simulated": true,
+          "filename": "bank-security-caller.txt",
+          "content": "[SIMULATED CALL TRANSCRIPT] Caller: 'I am calling from the bank's security department. Your mobile banking certificate has expired. You must update now or your account may stop receiving transfers.' Caller ID is not independently verified."
+        },
+        {
+          "label": "Update link message",
+          "simulated": true,
+          "filename": "bank-app-update-message.txt",
+          "content": "[SIMULATED SMS] 'URGENT BANK APP UPDATE: Download the new security version here: bank-secure-update.example/app-release.apk. This update is not yet available in the app store. Install and sign in immediately.' The domain and file are fictional examples and must not be opened or installed."
+        },
+        {
+          "label": "Installation permission request",
+          "simulated": true,
+          "filename": "app-permission-prompt.txt",
+          "content": "[SIMULATED DEVICE PROMPT] The downloaded application requests permission to install unknown apps, read SMS notifications and access accessibility services. These permissions could expose sensitive information or allow malicious activity."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "fake-bank-update-q1",
+          "question": "What is the strongest warning sign in this update request?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The caller creates urgency and sends an app installation file outside the official app store."
+            },
+            {
+              "id": "b",
+              "text": "Your banking app has a version number."
+            },
+            {
+              "id": "c",
+              "text": "Your phone displays a normal notification."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Urgency combined with an unsolicited APK link and a claim that the update is unavailable through the official store is a serious warning sign."
+        },
+        {
+          "id": "fake-bank-update-q2",
+          "question": "Where should you check for a genuine banking app update?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Through the link sent by the caller."
+            },
+            {
+              "id": "b",
+              "text": "Through the official app store or the bank's independently verified website or support channel."
+            },
+            {
+              "id": "c",
+              "text": "By asking the caller to send the file again."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use official distribution channels that you access independently. Do not rely on links or files provided by unsolicited callers."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "bank-update-1",
+      "stageKey": "reject-unverified-installation-link",
+      "type": "decision",
+      "title": "The caller sends an urgent app update",
+      "prompt": "The caller says the update is unavailable in the app store and asks you to install the file from the text message. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "bank-update-1a",
+          "optionKey": "do-not-install-message-file",
+          "optionText": "Do not open or install the file. End the call and treat the message as suspicious until independently verified.",
+          "feedback": "Correct. An unsolicited installation file can be a fake banking app or malware designed to steal credentials or intercept messages.",
+          "consequence": "You avoid installing untrusted software on the device used for banking.",
+          "nextStageId": "bank-update-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "bank-update-1b",
+          "optionKey": "install-file-to-avoid-block",
+          "optionText": "Install the file immediately because the caller says your banking access may be blocked.",
+          "feedback": "Urgency is a common pressure tactic. Installing an unverified APK can expose your banking credentials, SMS messages and device controls.",
+          "consequence": "Your phone and banking information may be compromised.",
+          "nextStageId": "bank-update-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "bank-update-2",
+      "stageKey": "verify-update-through-official-source",
+      "type": "decision",
+      "title": "You want to confirm whether an update exists",
+      "prompt": "How should you check whether your bank has released a genuine app update?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "bank-update-2a",
+          "optionKey": "check-official-app-store-or-bank",
+          "optionText": "Open the app store yourself and check the publisher, or contact the bank through an independently verified official channel.",
+          "feedback": "Correct. Accessing the app store or bank independently avoids relying on the caller's link. Check that the publisher is the genuine bank.",
+          "consequence": "You can verify the update without using the suspicious file or contact details.",
+          "nextStageId": "bank-update-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "bank-update-2b",
+          "optionKey": "ask-caller-to-confirm-link",
+          "optionText": "Ask the caller to confirm the link and send a second copy of the file.",
+          "feedback": "The caller's own assurance does not authenticate the link. A fraudster can repeat the same false claim or send another malicious file.",
+          "consequence": "You remain dependent on an unverified source.",
+          "nextStageId": "bank-update-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        }
+      ]
+    },
+    {
+      "id": "bank-update-3",
+      "stageKey": "respond-if-app-was-installed",
+      "type": "decision",
+      "title": "You discover that someone may have installed the file",
+      "prompt": "A family member says they already installed the file and entered their banking password. What is the safest next step?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "bank-update-3a",
+          "optionKey": "contact-bank-and-secure-account",
+          "optionText": "Use a trusted device or official bank channel to contact the bank immediately, report the installation and credential exposure, secure the account and follow trusted device-security guidance to remove the suspicious app.",
+          "feedback": "Correct. Treat the credentials and device as potentially compromised. Contact the bank promptly, secure account access and do not continue using the suspicious app.",
+          "consequence": "The bank can help protect the account while the device is checked and cleaned safely.",
+          "nextStageId": "bank-update-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "bank-update-3b",
+          "optionKey": "continue-using-app",
+          "optionText": "Keep using the installed app but change the password inside it, because the update may still be genuine.",
+          "feedback": "If the app is malicious, entering a new password into it may expose that password too. Use a trusted device and official bank channel to secure the account.",
+          "consequence": "Your new credentials may also be captured by the suspicious application.",
+          "nextStageId": "bank-update-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "bank-update-safe",
+      "stageKey": "fake-update-avoided-or-contained",
+      "type": "outcome",
+      "title": "You protected your banking app and account",
+      "riskOutcomeScore": 10,
+      "prompt": "You refused the unsolicited installation file, checked for updates through independently accessed official channels and understood how to respond if the file had already been installed. Keep banking apps updated only through trusted distribution channels. If credentials were entered into a suspicious app, contact the bank immediately using a trusted device or official channel and monitor account activity.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "bank-update-risk",
+      "stageKey": "unverified-banking-app-created-risk",
+      "type": "outcome",
+      "title": "Your device or banking credentials may be compromised",
+      "riskOutcomeScore": 92,
+      "prompt": "Installing an unverified app or entering credentials into it may expose your banking account, messages and device controls. Stop using the suspicious app. From a trusted device, contact your bank through an independently verified channel, report any credentials entered, ask the bank to secure your account and review recent activity. Follow trusted device-security guidance to remove the app and check the device before using it for banking again.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
