@@ -33153,4 +33153,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-romance-money-mule-005",
+    categoryId: "social-engineering",
+    slug: "online-romance-money-mule-request",
+    title: "Your Online Partner Wants to Use Your Bank Account",
+    summary: "A person who has built an online romantic relationship asks you to receive money and forward it to another account, claiming it is a harmless favour.",
+    scenarioBrief: "You have been chatting with someone you met on a social platform for about two months. They are affectionate, remember details about your life and talk about visiting Nigeria soon. One evening, they say their overseas account is temporarily restricted and ask if ₦350,000 can be sent to your bank account by a business associate. They want you to withdraw the money or transfer it to two other accounts, keep ₦15,000 as a thank-you and not ask questions because they trust you. They say refusing would show that you do not trust the relationship.",
+    learnerContext: "Romance manipulation • Money mule recruitment • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise emotional manipulation used to recruit people as money mules.",
+      "Understand that receiving and forwarding unknown funds can expose an account holder to fraud investigations and financial loss.",
+      "Refuse to move money for an online contact without a legitimate, independently verified reason.",
+      "Respond safely if suspicious funds have already entered a bank account."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-romance-money-mule-005",
+        promptTitle: "Review the request to move money",
+        instructions: "Examine the fictional chat and transfer instruction. Identify the emotional pressure, unexplained source of funds and request to move money through your personal account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional romantic chat",
+            filename: "SIMULATED_online_partner_money_request.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\\nOnline partner: I trust you more than anyone. My business associate will send ₦350,000 to your account. Please forward it to the two accounts I send you. Keep ₦15,000 for helping me.\\nOnline partner: Please don't involve your family or bank. If you love me, you will help me this once.\\nTraining clues: emotional leverage; unexplained third-party funds; request to forward money; secrecy; personal reward.",
+            simulated: true
+          },
+          {
+            label: "Fictional transfer instruction",
+            filename: "SIMULATED_third_party_transfer_note.txt",
+            content: "[SIMULATED PAYMENT INSTRUCTION — NOT A REAL TRANSACTION]\\nExpected incoming payment: ₦350,000\\nSender: Unfamiliar third-party name\\nInstruction: Withdraw or split the funds and transfer to two unrelated accounts. Keep ₦15,000 as commission. No invoice, contract or independently verifiable business purpose is provided.\\nTraining clues: unknown source; pass-through transfers; commission for moving money; no documented purpose.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "romance-mule-q1",
+            question: "What is the biggest risk in accepting this favour?",
+            options: [
+              { id: "a", text: "The online partner may be disappointed if you refuse" },
+              { id: "b", text: "Your account could be used to move proceeds of fraud, exposing you to frozen funds, losses or investigation" },
+              { id: "c", text: "The transfer may take longer than expected" }
+            ],
+            correctOptionId: "b",
+            explanation: "A person who receives and forwards money for an unknown source can become a money mule, even if they did not organise the original fraud. Do not move funds whose source and purpose you cannot independently verify."
+          },
+          {
+            id: "romance-mule-q2",
+            question: "If the money has already arrived in your account, what should you do?",
+            options: [
+              { id: "a", text: "Forward it quickly so the sender cannot complain" },
+              { id: "b", text: "Withdraw the cash and keep the agreed commission" },
+              { id: "c", text: "Do not move or spend it; contact your bank through an official channel and follow its instructions" }
+            ],
+            correctOptionId: "c",
+            explanation: "Do not transfer, withdraw or spend suspicious funds. Contact your bank using an independently verified channel, explain what happened and preserve the messages and transaction details."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "romance-mule-005-1",
+        stageKey: "emotional-money-request",
+        type: "decision",
+        title: "A favour from someone you trust",
+        prompt: "Your online partner says a business associate will send ₦350,000 to your account. They want you to forward it and keep ₦15,000. They say refusing means you do not trust them. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "romance-mule-005-1a",
+            optionKey: "refuse-money-transfer",
+            optionText: "Refuse to receive or forward unexplained funds, and explain that your personal bank account cannot be used as a pass-through.",
+            feedback: "Correct. Emotional closeness does not make an unexplained financial transaction safe or legitimate.",
+            consequence: "You avoid allowing your account to be used to move unknown funds.",
+            nextStageId: "romance-mule-005-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "romance-mule-005-1b",
+            optionKey: "accept-for-partner",
+            optionText: "Agree because you trust the person and will keep only the small commission they offered.",
+            feedback: "A commission does not make the transaction legitimate. Your account may become part of a money-laundering or fraud chain.",
+            consequence: "You may receive and move money connected to an offence.",
+            nextStageId: "romance-mule-005-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "romance-mule-005-2a",
+        stageKey: "pressure-after-refusal",
+        type: "decision",
+        title: "The emotional pressure increases",
+        prompt: "Your partner replies that you are being suspicious and says the relationship cannot continue if you refuse one simple favour. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "romance-mule-005-2a1",
+            optionKey: "maintain-boundary",
+            optionText: "Maintain your refusal, do not share account details and discuss the pressure with someone you trust.",
+            feedback: "Good. A trustworthy person should not require you to put your finances or legal position at risk to prove affection.",
+            consequence: "You maintain a clear boundary and reduce the chance of manipulation.",
+            nextStageId: "romance-mule-005-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "romance-mule-005-2a2",
+            optionKey: "share-account-details",
+            optionText: "Send your account details but promise not to forward anything until you understand it.",
+            feedback: "Sharing your account details may enable further pressure or unwanted transfers. Do not provide them for an unexplained transaction.",
+            consequence: "Your account may be exposed to unsolicited or suspicious deposits.",
+            nextStageId: "romance-mule-005-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "romance-mule-005-2b",
+        stageKey: "funds-arrive",
+        type: "decision",
+        title: "An unfamiliar payment arrives",
+        prompt: "A ₦350,000 credit alert appears from a name you do not recognise. Your partner sends two account numbers and tells you to transfer the money immediately. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "romance-mule-005-2b1",
+            optionKey: "hold-and-contact-bank",
+            optionText: "Do not withdraw or transfer the funds. Contact your bank through its official channel and explain that the deposit is unexpected and linked to a suspicious request.",
+            feedback: "Correct. Keep the funds untouched and let the bank advise on the appropriate process.",
+            consequence: "You avoid forwarding potentially fraudulent funds and create a record with your bank.",
+            nextStageId: "romance-mule-005-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -5
+          },
+          {
+            id: "romance-mule-005-2b2",
+            optionKey: "forward-third-party-funds",
+            optionText: "Transfer the money to the two accounts as requested, keeping the commission.",
+            feedback: "Forwarding the funds can make it harder to recover them and may implicate your account in the movement of suspected proceeds.",
+            consequence: "You may suffer financial loss or face questions about the transactions.",
+            nextStageId: "romance-mule-005-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "romance-mule-005-3a",
+        stageKey: "continued-contact",
+        type: "decision",
+        title: "Your partner tries another approach",
+        prompt: "The person now says you can prove your trust by helping with a smaller transfer and promises to provide documents later. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "romance-mule-005-3a1",
+            optionKey: "end-financial-request",
+            optionText: "Do not handle any funds. Stop discussing the transaction, preserve the messages and report the suspicious account to the platform if appropriate.",
+            feedback: "Correct. Do not negotiate a smaller version of an unsafe request. Keep evidence and disengage from the financial pressure.",
+            consequence: "You avoid being drawn into repeated requests or escalating transfers.",
+            nextStageId: "romance-mule-005-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "romance-mule-005-3a2",
+            optionKey: "accept-smaller-transfer",
+            optionText: "Accept a smaller amount because the person promises to send proof afterwards.",
+            feedback: "A smaller unexplained transfer carries the same basic risk. Documents supplied later may also be fabricated.",
+            consequence: "You remain exposed to money-mule recruitment.",
+            nextStageId: "romance-mule-005-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 8
+          }
+        ]
+      },
+      {
+        id: "romance-mule-005-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You kept your account out of the transfer chain",
+        prompt: "You refused to receive or forward unexplained funds, protected your account details and resisted emotional pressure. Keep financial boundaries in online relationships. Never allow another person to use your account to receive, withdraw or transfer money without a legitimate, independently verified reason.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "romance-mule-005-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 48,
+        title: "Your account details may be exposed",
+        prompt: "You have not completed the transfer, but sharing account details or continuing to negotiate may expose you to suspicious deposits and further pressure. Stop the arrangement, preserve the messages and contact your bank through an official channel if unexpected funds arrive.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "romance-mule-005-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "Your account may have been used as a money mule",
+        prompt: "Do not move, withdraw or spend any remaining suspicious funds. Contact your bank immediately through an independently verified channel, explain the circumstances and follow its instructions. Preserve the incoming transaction details, receipts, profile information and messages. Do not delete evidence, lie about the source of the funds or pay anyone claiming they can quietly clear your account.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
