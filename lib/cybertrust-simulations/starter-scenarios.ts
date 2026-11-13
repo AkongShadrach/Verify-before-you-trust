@@ -28347,4 +28347,261 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-airdrop-claim-032",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-airdrop-claim-link",
+  "title": "The Free Pi Airdrop Requires Wallet Verification",
+  "summary": "A social-media post promises free Pi tokens to active users but directs them to a claim page that harvests wallet secrets and requests a suspicious transaction approval.",
+  "scenarioBrief": "A Facebook post shared in a Pi community group announces a limited free Pi airdrop. It claims that active pioneers can receive bonus Pi by connecting their wallets before the countdown ends. The post includes a list of supposed winners and a link to a claim portal. When you open the page, it asks you to enter your wallet passphrase to check eligibility. A second screen says you must approve a transaction to complete the claim. The page looks professional and the comments are full of people saying they have received their rewards. You have not found the airdrop announcement through an official Pi Network source.",
+  "learnerContext": "Fake airdrops and giveaway claims are common ways to attract wallet holders to phishing pages. Scammers may copy logos, fabricate winner lists, use countdowns and ask users to connect wallets, disclose recovery phrases or approve transactions. Never enter a wallet passphrase into an airdrop page or disclose it to an organiser. Do not sign an unexplained transaction to claim a reward. Independently verify whether an offer has been announced by official sources you navigate to yourself. If you exposed a passphrase or approved a suspicious transaction, stop interacting with the page, preserve the link and transaction details, and follow trusted official wallet guidance to protect remaining assets.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "learningObjectives": [
+    "Recognise fake Pi airdrops and giveaway impersonation.",
+    "Identify wallet passphrase harvesting disguised as eligibility verification.",
+    "Reject unexplained wallet signatures or transaction approvals.",
+    "Respond safely after exposing wallet credentials or approving a suspicious request."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-airdrop-032",
+      "promptTitle": "Inspect the free Pi reward claim",
+      "instructions": "Review the simulated giveaway post and claim page. Identify the verification requests that put the wallet at risk.",
+      "simulatedEvidence": [
+        {
+          "label": "Facebook airdrop post",
+          "simulated": true,
+          "filename": "pi-airdrop-post.txt",
+          "content": "FREE PI REWARD DROP! Active pioneers can claim bonus Pi today. Connect your wallet before the countdown ends. Limited allocation. Winners are being announced in the comments."
+        },
+        {
+          "label": "Airdrop claim page",
+          "simulated": true,
+          "filename": "pi-airdrop-claim-page.txt",
+          "content": "CLAIM YOUR PI BONUS — Enter your wallet passphrase to verify eligibility and synchronise your balance. Continue to approve the wallet request to receive your reward. Training simulation only; no real wallet connection."
+        },
+        {
+          "label": "Community comments",
+          "simulated": true,
+          "filename": "pi-airdrop-testimonials.txt",
+          "content": "[SIMULATED COMMENTS] 'I claimed mine already.' 'Hurry, only a few minutes left.' 'The agent helped me verify my wallet.' These comments are unverified and may be fabricated or coordinated."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-airdrop-q1",
+          "question": "What is the clearest sign that the claim page is unsafe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It offers a reward to active users."
+            },
+            {
+              "id": "b",
+              "text": "It asks for the wallet passphrase and an unexplained approval."
+            },
+            {
+              "id": "c",
+              "text": "It displays a countdown."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A wallet passphrase must never be disclosed to claim an airdrop. An unexplained transaction approval can also put assets at risk."
+        },
+        {
+          "id": "pi-airdrop-q2",
+          "question": "How should you verify the airdrop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trust the comments if many users say they received Pi."
+            },
+            {
+              "id": "b",
+              "text": "Ask the page administrator to send another claim link."
+            },
+            {
+              "id": "c",
+              "text": "Independently check official Pi Network announcements and do not use the supplied link."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Comments, winner lists and branding can be fabricated. Verify the offer through official channels you navigate to independently."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-airdrop-032-d1",
+      "stageKey": "social-media-airdrop-promotion",
+      "type": "decision",
+      "title": "A free Pi reward appears in your feed",
+      "prompt": "A Facebook post promises free Pi if you connect your wallet before a countdown ends. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 0,
+      "options": [
+        {
+          "id": "pi-airdrop-032-d1a",
+          "optionKey": "verify-official-announcement",
+          "optionText": "Do not use the link. Independently check official Pi Network announcements to see whether the airdrop is genuine.",
+          "feedback": "Correct. A giveaway post and its comments are not proof of an official reward. Verify independently before interacting with your wallet.",
+          "consequence": "You avoid entering an unverified claim process.",
+          "nextStageId": "pi-airdrop-032-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-airdrop-032-d1b",
+          "optionKey": "open-claim-link-quickly",
+          "optionText": "Open the link immediately because the countdown may mean the offer will expire.",
+          "feedback": "Countdowns are often used to pressure people into acting before they verify a claim. Do not follow an unsolicited wallet link.",
+          "consequence": "You enter a page controlled by an unknown party.",
+          "nextStageId": "pi-airdrop-032-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        },
+        {
+          "id": "pi-airdrop-032-d1c",
+          "optionKey": "trust-comment-testimonials",
+          "optionText": "Trust the offer because several commenters claim they received rewards.",
+          "feedback": "Comments and testimonials can be fabricated or coordinated. They do not prove that the offer is official.",
+          "consequence": "You rely on unverified social proof.",
+          "nextStageId": "pi-airdrop-032-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pi-airdrop-032-d2",
+      "stageKey": "airdrop-passphrase-harvesting",
+      "type": "decision",
+      "title": "The claim page asks for your passphrase",
+      "prompt": "The page says your passphrase is required to check eligibility and synchronise your wallet. What should you do?",
+      "isEntry": false,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-airdrop-032-d2a",
+          "optionKey": "refuse-passphrase-request",
+          "optionText": "Do not enter it. Close the page and treat the request as a phishing attempt.",
+          "feedback": "Correct. A wallet passphrase is a secret that can grant access to your wallet. It is never required to prove a giveaway claim.",
+          "consequence": "Your wallet secret remains private.",
+          "nextStageId": "pi-airdrop-032-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-airdrop-032-d2b",
+          "optionKey": "enter-passphrase-for-reward",
+          "optionText": "Enter the passphrase because the page says it only checks eligibility.",
+          "feedback": "The page operator may use the passphrase to access your wallet. The eligibility explanation is a pretext for credential theft.",
+          "consequence": "Your wallet may be compromised.",
+          "nextStageId": "pi-airdrop-032-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-airdrop-032-d3",
+      "stageKey": "unexplained-airdrop-transaction-approval",
+      "type": "decision",
+      "title": "The page requests a wallet approval",
+      "prompt": "The page now asks you to approve a transaction to complete the reward claim, but it does not explain the transaction's purpose or effect. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-airdrop-032-d3a",
+          "optionKey": "reject-unclear-approval",
+          "optionText": "Reject the request. Never sign or approve a transaction you cannot understand and independently verify.",
+          "feedback": "Correct. A reward claim is not a reason to approve an unexplained transaction. Inspect and understand every wallet request before authorising it.",
+          "consequence": "You avoid authorising an unknown wallet action.",
+          "nextStageId": "pi-airdrop-032-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-airdrop-032-d3b",
+          "optionKey": "approve-to-receive-reward",
+          "optionText": "Approve it because the page says the transaction is needed to receive free Pi.",
+          "feedback": "A page's explanation does not establish what a transaction will do. An unsafe approval may have consequences for your assets.",
+          "consequence": "Your wallet may have authorised an unintended action.",
+          "nextStageId": "pi-airdrop-032-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 38
+        }
+      ]
+    },
+    {
+      "id": "pi-airdrop-032-d4",
+      "stageKey": "response-after-airdrop-compromise",
+      "type": "decision",
+      "title": "You already entered details or approved the request",
+      "prompt": "Imagine you entered your passphrase or approved the suspicious request before recognising the scam. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-airdrop-032-d4a",
+          "optionKey": "contain-wallet-and-preserve-evidence",
+          "optionText": "Stop interacting with the page. From a trusted device, follow official wallet guidance to assess the exposure and protect remaining assets. Preserve the link, messages and transaction details.",
+          "feedback": "Correct. Do not approve further requests. Treat an exposed passphrase as a serious compromise and use trusted official guidance to secure what remains.",
+          "consequence": "You reduce further exposure and preserve evidence for reporting.",
+          "nextStageId": "pi-airdrop-032-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-airdrop-032-d4b",
+          "optionKey": "pay-airdrop-agent-for-reversal",
+          "optionText": "Contact the organiser and pay a reversal fee so they can undo the claim.",
+          "feedback": "The organiser may be the scammer. A fee or promise to reverse a transaction is not trustworthy, and you should never disclose another secret.",
+          "consequence": "You may lose additional funds to a follow-up scam.",
+          "nextStageId": "pi-airdrop-032-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-airdrop-032-safe",
+      "stageKey": "fake-airdrop-avoided-or-contained",
+      "type": "outcome",
+      "title": "You protected your Pi wallet",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused to disclose your passphrase, rejected the unexplained approval and independently checked the offer. If you had already exposed credentials or authorised a suspicious transaction, you stopped interacting with the page, preserved evidence and followed trusted official wallet guidance to protect remaining assets. Never sign a transaction or reveal a wallet secret to claim a giveaway.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-airdrop-032-risk",
+      "stageKey": "fake-airdrop-wallet-risk",
+      "type": "outcome",
+      "title": "Your wallet may be compromised",
+      "riskOutcomeScore": 98,
+      "prompt": "The fake airdrop page may have captured your passphrase or obtained an unsafe transaction approval. Stop interacting with the page, preserve the link and transaction details, and follow trusted official wallet guidance from a secure device to assess and protect remaining assets. Report the impersonation through appropriate official channels. Do not pay a recovery fee or share more secrets. A completed blockchain transfer may not be reversible.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
