@@ -31890,4 +31890,286 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    "id": "ct-crypto-pi-malicious-wallet-browser-extension-045",
+    "categoryId": "crypto-wallet-and-pi-network-safety",
+    "slug": "malicious-pi-wallet-browser-extension",
+    "title": "A Pi Wallet Browser Extension Wants Access to Every Website",
+    "summary": "A fake Pi portfolio extension requests broad browser permissions and may monitor wallet activity, read page data or alter what the user sees.",
+    "scenarioBrief": "You use a laptop to follow Pi community updates. A community post recommends a new browser extension called Pi Portfolio Monitor, claiming it displays live wallet value and alerts you when transactions occur. The extension has a Pi-style logo and a few positive reviews. During installation, your browser warns that it can read and change all your data on every website you visit. The extension's publisher is unfamiliar, and its privacy policy is missing. A pop-up then asks you to connect your wallet and enter your 24-word passphrase to activate portfolio tracking. You must decide whether to install it, what its permissions could expose and how to respond if you already granted access.",
+    "learnerContext": "Cryptocurrency safety • Pi Network • Browser extensions • Permission abuse • Nigeria",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 7,
+    "learningObjectives": [
+      "Recognise broad browser-extension permissions as a significant security risk when the publisher and purpose are unverified.",
+      "Understand that extensions with access to website content may observe or modify pages and interact with sensitive browsing sessions.",
+      "Reject any extension or portfolio service that requests a wallet passphrase.",
+      "Contain a suspicious extension by disabling and removing it, reviewing browser settings and securing potentially exposed accounts."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-pi-extension-045",
+        "promptTitle": "Review the browser extension's permissions",
+        "instructions": "Inspect the extension listing, permission warning and wallet activation pop-up. Decide whether the extension is trustworthy and what information it could access.",
+        "simulatedEvidence": [
+          {
+            "label": "Community recommendation",
+            "simulated": true,
+            "filename": "extension-recommendation.txt",
+            "content": "[SIMULATED COMMUNITY POST]\nNew Pi Portfolio Monitor extension! See your Pi value, wallet activity and transaction alerts in one place. Install from this link and connect your wallet today. Our team is not affiliated with any official Pi service.\nTraining clue: a disclaimer of non-affiliation does not make a tool malicious by itself, but the tool must not be mistaken for an official wallet service."
+          },
+          {
+            "label": "Browser permission warning",
+            "simulated": true,
+            "filename": "extension-permissions.txt",
+            "content": "[SIMULATED BROWSER WARNING]\nPi Portfolio Monitor wants permission to: Read and change all your data on all websites; access browsing activity on supported pages; and communicate with external services.\nPublisher: Pi Tools Studio (unverified)\nPrivacy policy: Not available\nTraining clue: broad permissions may allow an extension to inspect or modify website content. Grant them only when the publisher, purpose and necessity have been independently verified."
+          },
+          {
+            "label": "Wallet activation pop-up",
+            "simulated": true,
+            "filename": "extension-wallet-prompt.txt",
+            "content": "[SIMULATED EXTENSION POP-UP]\nConnect your Pi wallet to activate automatic portfolio tracking. Enter your 24-word wallet passphrase below.\nTraining clue: a portfolio tracker does not need your wallet passphrase. Never enter it into an extension, website or support chat."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pi-extension-045-q1",
+            "question": "What is the main security concern with this extension?",
+            "options": [
+              { "id": "pi-extension-045-q1a", "text": "It requests broad access to website data despite an unverified publisher and then asks for the wallet passphrase." },
+              { "id": "pi-extension-045-q1b", "text": "It displays a Pi-themed icon." },
+              { "id": "pi-extension-045-q1c", "text": "It offers transaction notifications." }
+            ],
+            "correctOptionId": "pi-extension-045-q1a",
+            "explanation": "Broad permissions can expose browsing data and page content, while the request for a 24-word passphrase is an immediate credential-theft warning. The publisher is also unverified."
+          },
+          {
+            "id": "pi-extension-045-q2",
+            "question": "If you already installed the extension and granted its permissions, what should you do first?",
+            "options": [
+              { "id": "pi-extension-045-q2a", "text": "Keep it enabled but close the Pi wallet tab." },
+              { "id": "pi-extension-045-q2b", "text": "Disable and remove the extension, review browser settings and sessions, and secure any accounts whose credentials may have been exposed from a trusted device." },
+              { "id": "pi-extension-045-q2c", "text": "Send the extension developer your passphrase so they can confirm whether it was stored." }
+            ],
+            "correctOptionId": "pi-extension-045-q2b",
+            "explanation": "Remove the untrusted extension and review what it may have accessed. If you entered a wallet passphrase, treat it as exposed and follow trusted official wallet-compromise guidance."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pi-extension-045-d1",
+        "stageKey": "extension-discovery",
+        "type": "decision",
+        "title": "A community member recommends a Pi portfolio extension",
+        "prompt": "The extension promises wallet activity alerts and shows a familiar Pi-style logo. Its publisher is unfamiliar. What should you do before installing it?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pi-extension-045-d1a",
+            "optionKey": "verify-publisher-purpose",
+            "optionText": "Do not install it yet. Independently verify the publisher, purpose, privacy policy and whether the extension is recommended through trusted official resources. Consider whether the feature is worth the permissions requested.",
+            "feedback": "Correct. Verify who developed the extension and why it needs each permission. Community recommendations and copied branding are not proof of trustworthiness.",
+            "consequence": "You pause before giving an unknown developer access to your browsing activity.",
+            "nextStageId": "pi-extension-045-d2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-extension-045-d1b",
+            "optionKey": "install-for-alerts",
+            "optionText": "Install it immediately because transaction alerts are useful for protecting your wallet.",
+            "feedback": "A useful feature does not prove that an extension is safe. Verify the publisher and permissions before installation.",
+            "consequence": "You may give an unknown extension access to sensitive browsing activity.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          },
+          {
+            "id": "pi-extension-045-d1c",
+            "optionKey": "trust-positive-reviews",
+            "optionText": "Trust it because several users have posted positive reviews in the community group.",
+            "feedback": "Reviews can be fake, manipulated or based on incomplete testing. They do not replace publisher and permission checks.",
+            "consequence": "You rely on social proof instead of verifying the extension's access and behaviour.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pi-extension-045-d2",
+        "stageKey": "permission-assessment",
+        "type": "decision",
+        "title": "The browser warns that the extension can read and change website data",
+        "prompt": "The extension requests permission to read and change all data on every website you visit. Its privacy policy is unavailable. What is the safest decision?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pi-extension-045-d2a",
+            "optionKey": "decline-broad-access",
+            "optionText": "Decline the permission and do not install the extension unless its legitimacy and the necessity of its access can be independently established.",
+            "feedback": "Correct. Broad website access can expose sensitive page content and may allow page modification. An unknown publisher with no clear privacy policy does not justify that access.",
+            "consequence": "You prevent the extension from gaining broad access to your browsing sessions.",
+            "nextStageId": "pi-extension-045-d3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-extension-045-d2b",
+            "optionKey": "grant-all-site-access",
+            "optionText": "Grant access because the browser would not display the extension if it were unsafe.",
+            "feedback": "Browser availability does not mean an extension has been independently endorsed or is safe. Users must assess the publisher and requested permissions.",
+            "consequence": "The extension may be able to inspect or alter content on sensitive websites you visit.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 40
+          },
+          {
+            "id": "pi-extension-045-d2c",
+            "optionKey": "grant-temporarily",
+            "optionText": "Grant access temporarily and assume that removing it later will erase anything it collected.",
+            "feedback": "Temporary access can still expose data while the extension is enabled. Removing an extension does not guarantee that previously collected information has been deleted.",
+            "consequence": "Sensitive browsing information may already have been accessed or transmitted.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 35
+          }
+        ]
+      },
+      {
+        "id": "pi-extension-045-d3",
+        "stageKey": "passphrase-request",
+        "type": "decision",
+        "title": "The extension asks for your 24-word wallet passphrase",
+        "prompt": "A pop-up says that automatic tracking cannot start until you enter your complete wallet passphrase. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pi-extension-045-d3a",
+            "optionKey": "refuse-secret",
+            "optionText": "Do not enter the passphrase. Close the pop-up and abandon the extension. A portfolio tracker has no legitimate need for your wallet's secret recovery phrase.",
+            "feedback": "Correct. Anyone who obtains the wallet passphrase may gain control of the wallet. Never disclose it to an extension or third party.",
+            "consequence": "You avoid handing your wallet secret to an unverified developer.",
+            "nextStageId": "pi-extension-045-d4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "pi-extension-045-d3b",
+            "optionKey": "enter-to-track",
+            "optionText": "Enter the passphrase because the extension needs it to read your wallet balance.",
+            "feedback": "A request for the complete wallet passphrase is a critical red flag. Do not provide it to a portfolio tracker.",
+            "consequence": "The extension operator may obtain the secret needed to control your wallet.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 55
+          },
+          {
+            "id": "pi-extension-045-d3c",
+            "optionKey": "send-to-developer",
+            "optionText": "Send the passphrase to the developer privately instead of entering it into the pop-up.",
+            "feedback": "A private message is still disclosure. No developer or support agent should receive your wallet passphrase.",
+            "consequence": "You expose the same secret through another channel.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 50
+          }
+        ]
+      },
+      {
+        "id": "pi-extension-045-d4",
+        "stageKey": "extension-installed-response",
+        "type": "decision",
+        "title": "You discover that a friend already installed it",
+        "prompt": "Your friend installed the extension and granted broad website access but says they did not enter their passphrase. What should you advise?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pi-extension-045-d4a",
+            "optionKey": "remove-review-and-secure",
+            "optionText": "Disable and remove the extension, review browser permissions and signed-in sessions, check for unfamiliar changes to accounts used in that browser, and change affected passwords from a trusted device if exposure is suspected.",
+            "feedback": "Correct. Removing the extension stops its future access, while reviewing sessions and account activity helps identify possible misuse. Not entering the passphrase means wallet-secret exposure is not established by this evidence.",
+            "consequence": "Your friend contains the extension risk and checks for suspicious activity without assuming the wallet passphrase was stolen.",
+            "nextStageId": "pi-extension-045-contained",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-extension-045-d4b",
+            "optionKey": "close-wallet-only",
+            "optionText": "Leave the extension installed but avoid opening the Pi wallet website.",
+            "feedback": "The extension may have access to other sensitive websites and browsing data. Closing one tab does not remove the granted permissions.",
+            "consequence": "The extension remains active in the browser and may continue accessing other sites.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          },
+          {
+            "id": "pi-extension-045-d4c",
+            "optionKey": "share-passphrase-to-check",
+            "optionText": "Ask the developer to confirm whether the wallet is safe by sending them the passphrase.",
+            "feedback": "Never share the passphrase for an inspection. That would create a direct wallet compromise.",
+            "consequence": "Your friend could expose the wallet secret while trying to investigate the extension.",
+            "nextStageId": "pi-extension-045-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 55
+          }
+        ]
+      },
+      {
+        "id": "pi-extension-045-safe",
+        "stageKey": "extension-rejected",
+        "type": "outcome",
+        "title": "You Rejected the Suspicious Extension",
+        "riskOutcomeScore": 5,
+        "prompt": "You checked the publisher and permissions, refused broad unverified access and rejected the passphrase request. Use browser extensions sparingly and install them only when their publisher, purpose and permissions are clear. Never enter a wallet passphrase into a portfolio tool.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pi-extension-045-contained",
+        "stageKey": "extension-access-removed",
+        "type": "outcome",
+        "title": "You Removed the Extension and Began Checking Exposure",
+        "riskOutcomeScore": 40,
+        "prompt": "The extension has been removed and you are reviewing browser sessions and affected accounts. Continue monitoring for unfamiliar activity and preserve the extension name, publisher details, permissions and installation source. Since the passphrase was not entered, do not assume the wallet secret was automatically exposed; if you find evidence that it was entered or captured elsewhere, follow trusted official wallet-compromise guidance.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "pi-extension-045-risk",
+        "stageKey": "browser-data-or-wallet-exposure",
+        "type": "outcome",
+        "title": "Your Browser Data or Wallet Secret May Be Exposed",
+        "riskOutcomeScore": 98,
+        "prompt": "A malicious extension with broad website access may have observed or altered sensitive page content. Disable and remove it, review browser settings and active sessions, and secure affected accounts from a trusted device. If you entered the 24-word wallet passphrase, treat the wallet as compromised and follow current official Pi wallet guidance to secure any remaining assets in a new wallet whose passphrase has never been exposed. Preserve evidence and report the extension through trusted channels. Do not pay anyone promising guaranteed recovery.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  },
 ];
