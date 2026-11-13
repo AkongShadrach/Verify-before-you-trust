@@ -10309,6 +10309,176 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-wireless-debugging-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-unknown-computer-paired-through-wireless-debugging",
+    title: "An Unknown Computer Is Still Paired With Your Phone",
+    summary: "A developer previously enabled Android Wireless debugging and paired with an unfamiliar computer. The learner must investigate persistent ADB trust, revoke unknown pairings and close the exposure safely.",
+    scenarioBrief: "You took your Android phone to a repair kiosk to have an app problem fixed. The technician asked you to enable Developer options and Wireless debugging, then paired the phone with a computer using a pairing code. You did not recognise the computer's name, but the technician said it was required. Days later, you notice Wireless debugging is still enabled and Android shows a previously paired workstation you do not own. You also see an unfamiliar prompt asking whether to allow a debugging connection. Your phone contains private messages, banking apps and work information. You need to determine what the pairing means, remove untrusted debugging access and check whether the device may have been exposed.",
+    learnerContext: "Advanced Android security • Wireless ADB, debugging trust and device access containment",
+    difficulty: "advanced",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Explain how Android Wireless debugging and ADB pairing can authorise a trusted computer to communicate with a device.",
+      "Identify unfamiliar paired debugging devices and distinguish them from ordinary Bluetooth pairings.",
+      "Revoke unknown debugging authorisations, disable unnecessary developer access and investigate possible device compromise."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-wireless-debugging-001",
+        promptTitle: "Inspect the Wireless debugging status",
+        instructions: "Review the fictional Android settings and connection record. A paired ADB workstation is not the same as a Bluetooth device. Wireless debugging can allow an authorised computer to communicate with the phone over a network while the feature is enabled. Pairing should only be approved for a computer you control and trust.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Android debugging status",
+            filename: "SIMULATED_wireless_adb_status.txt",
+            content: "[SIMULATED DEVICE SETTINGS]\nDeveloper options: Enabled\nWireless debugging: ON\nPreviously paired device: WORKSTATION-7F2A (not recognised by owner)\nPairing history: Added during visit to third-party repair kiosk\nCurrent network: Public workshop Wi-Fi\nNew prompt: 'Allow debugging connection from 192.0.2.45?'\nTechnician message: 'Leave wireless debugging on; we may need to connect again.'\n\nAssessment: The owner does not recognise the paired workstation and has no reason to leave wireless debugging enabled. Do not approve the new connection. Revoke unknown pairings and disable Wireless debugging through Android Developer options. Review the device for unexpected changes or apps.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "wireless-debug-q1",
+            question: "What does the unfamiliar ADB pairing indicate?",
+            options: [
+              { id: "a", text: "A computer was authorised to communicate with the phone through Android Debug Bridge while the relevant debugging service is available" },
+              { id: "b", text: "A nearby Bluetooth device has merely discovered the phone and cannot interact with it" },
+              { id: "c", text: "The phone has automatically installed an operating-system update from the repair kiosk" }
+            ],
+            correctOptionId: "a",
+            explanation: "ADB pairing establishes trust between the phone and a computer for debugging communication. It is distinct from Bluetooth pairing and should only be granted to a trusted computer under the owner's control."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "wirelessdebug-1",
+        stageKey: "unknown-adb-pairing",
+        type: "decision",
+        title: "You find an unfamiliar paired workstation",
+        prompt: "Wireless debugging is still enabled, and Android lists a workstation you do not own. A new debugging connection request appears. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "wirelessdebug-1a",
+            optionKey: "deny-and-revoke-unknown-pairing",
+            optionText: "Deny the new connection. In Developer options, review paired devices, revoke the unfamiliar workstation and turn off Wireless debugging.",
+            feedback: "Correct. Never approve an unknown debugging connection. Revoke the pairing and disable the feature when you do not actively need it.",
+            consequence: "You stop the unknown workstation from receiving a new authorised debugging session and remove its stored trust.",
+            nextStageId: "wirelessdebug-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "wirelessdebug-1b",
+            optionKey: "approve-unknown-debugger",
+            optionText: "Approve the connection because the technician may still need to access the phone remotely.",
+            feedback: "Incorrect. You do not recognise or control the workstation, and there is no verified reason to grant it continued access.",
+            consequence: "The unfamiliar computer may gain an authorised ADB communication channel to your phone.",
+            nextStageId: "wirelessdebug-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "wirelessdebug-2a",
+        stageKey: "review-debugging-and-developer-settings",
+        type: "decision",
+        title: "The unfamiliar pairing has been revoked",
+        prompt: "You have removed the unknown workstation. You do not develop Android apps and have no current need for debugging. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "wirelessdebug-2a1",
+            optionKey: "disable-developer-debugging",
+            optionText: "Keep Wireless debugging off and disable Developer options if you do not need them. Review any USB debugging authorisations as well, and only re-enable debugging temporarily for a trusted computer you control.",
+            feedback: "Correct. Remove unnecessary debugging exposure and check related authorisations. If debugging is genuinely needed later, use it only with a trusted computer and disable it afterward.",
+            consequence: "You reduce the chance of an old or unknown debugging authorisation being reused.",
+            nextStageId: "wirelessdebug-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "wirelessdebug-2a2",
+            optionKey: "leave-developer-options-on",
+            optionText: "Leave Wireless debugging enabled because the unknown pairing has been removed and the feature is harmless when idle.",
+            feedback: "Incorrect. Leaving a powerful debugging feature enabled unnecessarily increases the attack surface, especially on networks you do not control.",
+            consequence: "The phone remains more exposed to accidental or unauthorised debugging authorisation attempts.",
+            nextStageId: "wirelessdebug-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "wirelessdebug-3a",
+        stageKey: "check-for-unexpected-changes",
+        type: "decision",
+        title: "You need to assess what happened at the repair kiosk",
+        prompt: "You do not know what the workstation did while it was paired. What is the most responsible next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "wirelessdebug-3a1",
+            optionKey: "review-device-and-account-security",
+            optionText: "Review recently installed apps, sensitive permissions and device security alerts; run a built-in security scan; preserve relevant messages or repair records; and review important account sessions from a trusted device if suspicious access is found.",
+            feedback: "Correct. Pairing alone does not prove that data was stolen, but it warrants a proportionate review of device changes and account activity. Preserve evidence and escalate if you find signs of compromise.",
+            consequence: "You investigate possible misuse without assuming that every paired session resulted in an attack.",
+            nextStageId: "wirelessdebug-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "wirelessdebug-3a2",
+            optionKey: "ignore-all-activity",
+            optionText: "Assume nothing happened because the phone still works normally, and delete the repair messages.",
+            feedback: "Incorrect. Normal operation does not establish that no sensitive actions occurred. Keep relevant records and review the device and account activity.",
+            consequence: "Potential evidence of unauthorised access may be lost, and suspicious changes may remain undetected.",
+            nextStageId: "wirelessdebug-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "wirelessdebug-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "Untrusted debugging access has been removed",
+        prompt: "You denied the unknown connection, revoked the unfamiliar ADB pairing, disabled Wireless debugging and reviewed the device for unexpected changes. Debugging tools are powerful maintenance features, not ordinary phone-sharing features. Only pair with a computer you control, and turn debugging off when the task is complete.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "wirelessdebug-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 96,
+        title: "Your phone may have been exposed to an untrusted computer",
+        prompt: "An unknown workstation may have been authorised to communicate with your phone. Deny pending requests, revoke unfamiliar ADB pairings and disable Wireless debugging and unnecessary Developer options. Review USB debugging authorisations, installed apps, permissions and security alerts. From a separate trusted device, review important account sessions and secure accounts if you find signs of exposure. Preserve repair records and seek trusted technical assistance if you discover unfamiliar apps, persistent access or unexplained device changes.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
