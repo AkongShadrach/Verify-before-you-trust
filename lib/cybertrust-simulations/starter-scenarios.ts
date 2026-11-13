@@ -19406,4 +19406,325 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-synthetic-identity-012",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-voice-note-that-sounds-like-the-director",
+    "title": "The Voice Note That Sounds Like the Director",
+    "summary": "A convincing AI-generated voice note appears in a private staff group, asking members to publish a confidential announcement and send personal records to an unfamiliar account.",
+    "scenarioBrief": "You are a communications and privacy lead for a non-profit organisation. A voice note arrives in a staff social media group from an account displaying the director's name and photograph. The voice sounds remarkably like the director and says an urgent announcement must be published immediately. It also instructs staff to send a spreadsheet of volunteers' names, phone numbers and attendance records to a new email address. A second message claims the director is unavailable and warns staff not to call. One staff member says the voice sounds genuine because it uses the director's familiar phrases. You must assess the request, prevent disclosure and coordinate a safe verification and incident response.",
+    "learnerContext": "You can contact the director through a previously verified phone number or established internal channel, administer the organisation's social media group and preserve message metadata. You cannot establish authenticity from a voice recording, profile photograph or familiar speaking style alone. The volunteer spreadsheet contains personal information and should only be accessed or transferred through approved organisational processes.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 20,
+    "learningObjectives": [
+      "Recognise AI-generated voice impersonation and synthetic identity as social engineering risks.",
+      "Verify urgent requests through a separate, previously trusted communication channel.",
+      "Protect personal records from unauthorised disclosure and apply data minimisation.",
+      "Preserve digital evidence without forwarding suspicious media or exposing private records.",
+      "Coordinate account reporting, access review and proportionate incident communication.",
+      "Support staff who may have acted on a fraudulent instruction without blame or public shaming."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "synthetic-voice-incident-evidence",
+        "promptTitle": "Assess the voice note and data request",
+        "instructions": "Review the simulated evidence. Identify the social engineering indicators and determine which facts require independent verification.",
+        "simulatedEvidence": [
+          {
+            "label": "Voice note transcript",
+            "simulated": true,
+            "filename": "urgent-director-voice-note.txt",
+            "content": "The speaker says: 'I need this handled now. Publish the announcement and send the volunteer contact spreadsheet to the new address. Do not call me because I am in a confidential meeting.' The audio is unusually compressed and contains no independently verifiable instruction reference."
+          },
+          {
+            "label": "Sender account details",
+            "simulated": true,
+            "filename": "sender-account-observation.txt",
+            "content": "The account displays the director's name and profile photograph but is not the director's known staff account. The account was added to the group recently."
+          },
+          {
+            "label": "Internal contact procedure",
+            "simulated": true,
+            "content": "The organisation's existing procedure requires staff to verify unusual financial, publication or personal-data requests through a known internal contact channel. Staff are not to use new contact details supplied in the request itself."
+          },
+          {
+            "label": "Volunteer spreadsheet description",
+            "simulated": true,
+            "filename": "volunteer-records-description.txt",
+            "content": "The requested spreadsheet contains volunteer names, phone numbers, event attendance and emergency contact details. It is stored in an access-controlled organisational workspace."
+          },
+          {
+            "label": "Staff group reaction",
+            "simulated": true,
+            "content": "One staff member says the voice sounds exactly like the director. Another points out that the sender asked everyone not to call and supplied a new destination for the records."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "synthetic-voice-q1",
+            "question": "What is the most reliable way to verify the urgent instruction?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contact the director through a previously verified phone number or established internal channel, not through details in the suspicious message."
+              },
+              {
+                "id": "b",
+                "text": "Trust the voice because it sounds familiar and uses the director's usual phrases."
+              },
+              {
+                "id": "c",
+                "text": "Ask the suspicious account to send a second voice note."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A familiar voice, profile photograph or writing style can be copied or generated. Verification must use a separate channel already known to belong to the person."
+          },
+          {
+            "id": "synthetic-voice-q2",
+            "question": "Why should the volunteer spreadsheet not be sent to the new address?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It contains personal and emergency contact information, and the request has not been authenticated or authorised."
+              },
+              {
+                "id": "b",
+                "text": "Spreadsheets should never be shared with anyone under any circumstances."
+              },
+              {
+                "id": "c",
+                "text": "The request is safe as long as the voice sounds like the director."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "The data is sensitive and the destination is unverified. Access and transfer must follow the organisation's approved authorisation and secure-sharing process."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "synthetic-voice-1",
+        "stageKey": "verify-voice-instruction",
+        "type": "decision",
+        "title": "A familiar voice makes an urgent request",
+        "prompt": "The account claims to be the director and asks staff not to call. What should you do before taking action?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "synthetic-voice-1a",
+            "optionKey": "verify-through-known-independent-channel",
+            "optionText": "Pause the requested actions and contact the director using a previously verified number or established internal channel.",
+            "feedback": "Correct. A separate trusted channel helps establish whether the instruction is genuine without relying on the potentially compromised account or voice note.",
+            "consequence": "No announcement or personal records are released until the request is authenticated.",
+            "nextStageId": "synthetic-voice-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "synthetic-voice-1b",
+            "optionKey": "trust-familiar-voice-and-act",
+            "optionText": "Treat the voice as proof and publish the announcement immediately.",
+            "feedback": "A familiar-sounding voice is not proof of identity. Synthetic audio can imitate a real person's speech.",
+            "consequence": "You may publish false information and carry out an unauthorised instruction.",
+            "nextStageId": "synthetic-voice-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "synthetic-voice-2",
+        "stageKey": "protect-volunteer-records",
+        "type": "decision",
+        "title": "The sender requests the volunteer spreadsheet",
+        "prompt": "The director has not yet confirmed the request. The spreadsheet includes names, phone numbers and emergency contacts. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "synthetic-voice-2a",
+            "optionKey": "withhold-records-pending-authorisation",
+            "optionText": "Do not send the spreadsheet. Keep it in the approved access-controlled workspace and verify any legitimate need and recipient through the organisation's established process.",
+            "feedback": "Correct. Personal records should not be transferred to a new destination on the basis of an unverified voice note.",
+            "consequence": "Volunteer information remains protected while the organisation checks the request.",
+            "nextStageId": "synthetic-voice-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "synthetic-voice-2b",
+            "optionKey": "send-records-to-new-address",
+            "optionText": "Send the complete spreadsheet because the director said the request was urgent.",
+            "feedback": "Urgency does not replace authentication or authorisation. The destination has not been verified and the file contains sensitive personal information.",
+            "consequence": "Volunteer records may be disclosed to an unauthorised person.",
+            "nextStageId": "synthetic-voice-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "synthetic-voice-3",
+        "stageKey": "preserve-suspicious-evidence",
+        "type": "decision",
+        "title": "The suspicious account deletes a message",
+        "prompt": "The sender removes one message after staff begin asking questions. What is the safest way to preserve evidence?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "synthetic-voice-3a",
+            "optionKey": "preserve-original-context-securely",
+            "optionText": "Preserve available message details, timestamps, account identifiers and the original audio through the organisation's approved secure process. Limit access to people handling the incident.",
+            "feedback": "Correct. Preserve relevant original material and context securely. Avoid editing the audio or circulating it through additional groups.",
+            "consequence": "The organisation retains a useful evidence trail without widening access to the suspicious content.",
+            "nextStageId": "synthetic-voice-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "synthetic-voice-3b",
+            "optionKey": "forward-audio-for-public-opinions",
+            "optionText": "Forward the voice note to every staff and community group and ask people to vote on whether it sounds real.",
+            "feedback": "Crowdsourcing voice authenticity is unreliable and spreads the suspicious media beyond those who need to investigate it.",
+            "consequence": "The audio is amplified and may cause confusion or further impersonation attempts.",
+            "nextStageId": "synthetic-voice-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "synthetic-voice-4",
+        "stageKey": "respond-to-impersonation-account",
+        "type": "decision",
+        "title": "The director confirms the request was not theirs",
+        "prompt": "Using a verified contact channel, the director confirms they did not send the voice note or authorise the data transfer. What should you do next?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "synthetic-voice-4a",
+            "optionKey": "report-impersonation-and-secure-admin-access",
+            "optionText": "Report the impersonating account through the platform, notify the organisation's responsible security or privacy lead, review group administrator access and warn staff through a trusted internal channel.",
+            "feedback": "Correct. The request is confirmed as fraudulent. Reporting, access review and a trusted staff warning help contain further attempts.",
+            "consequence": "The organisation can address the impersonation and reduce the chance that staff continue to follow the fraudulent instructions.",
+            "nextStageId": "synthetic-voice-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "synthetic-voice-4b",
+            "optionKey": "confront-impersonator-with-internal-details",
+            "optionText": "Reply to the suspicious account with internal staff information and ask it to prove who it is.",
+            "feedback": "Do not give an impersonator more internal information or continue a conversation that may help them refine their attack.",
+            "consequence": "The attacker receives additional context that could support more convincing impersonation.",
+            "nextStageId": "synthetic-voice-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "synthetic-voice-5",
+        "stageKey": "check-for-actions-already-taken",
+        "type": "decision",
+        "title": "One staff member may have followed the instruction",
+        "prompt": "A colleague privately says they already sent a partial volunteer list before the request was verified. How should you respond?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "synthetic-voice-5a",
+            "optionKey": "contain-and-assess-disclosure",
+            "optionText": "Thank the colleague for reporting it, ask them not to send anything further and notify the privacy or security lead promptly. Identify what was shared, with whom and when, using the approved incident process.",
+            "feedback": "Correct. A calm, non-punitive response encourages prompt reporting and helps the organisation understand the scope of any disclosure.",
+            "consequence": "The organisation can assess the information exposed, take proportionate protective steps and support affected volunteers.",
+            "nextStageId": "synthetic-voice-6",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "synthetic-voice-5b",
+            "optionKey": "shame-colleague-in-public-group",
+            "optionText": "Publicly name and blame the colleague in the staff group so nobody else makes the same mistake.",
+            "feedback": "Public shaming can discourage people from reporting mistakes quickly. Handle the disclosure through the incident process and focus on containment.",
+            "consequence": "The colleague may withhold details, delaying the organisation's response to the exposed records.",
+            "nextStageId": "synthetic-voice-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "synthetic-voice-6",
+        "stageKey": "communicate-and-prevent-repeat",
+        "type": "decision",
+        "title": "Staff need guidance before another attempt",
+        "prompt": "The immediate request has been stopped. What should the organisation communicate and improve?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "synthetic-voice-6a",
+            "optionKey": "issue-clear-verification-guidance",
+            "optionText": "Send a factual internal alert explaining that voice notes and familiar profile details are not sufficient proof, restate the independent verification process and review how staff can securely share personal records.",
+            "feedback": "Correct. Practical guidance reduces the chance of a repeat attack and reinforces verification without spreading the suspicious audio.",
+            "consequence": "Staff have a clear process for unusual requests and understand how to protect volunteer information.",
+            "nextStageId": "synthetic-voice-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "synthetic-voice-6b",
+            "optionKey": "publish-audio-and-volunteer-list-as-warning",
+            "optionText": "Publish the voice note and the volunteer list publicly as examples of what the attacker tried to obtain.",
+            "feedback": "An awareness warning must not disclose the very personal information the organisation is responsible for protecting.",
+            "consequence": "The organisation amplifies the suspicious audio and exposes volunteer records to a wider audience.",
+            "nextStageId": "synthetic-voice-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "synthetic-voice-safe",
+        "stageKey": "synthetic-impersonation-contained",
+        "type": "outcome",
+        "title": "You contain the synthetic identity attack",
+        "riskOutcomeScore": 14,
+        "prompt": "You independently verified the instruction, withheld the volunteer records, preserved relevant evidence securely, reported the impersonating account, reviewed administrator access and handled the partial disclosure through the privacy process. Staff received clear guidance for future requests. Continue to assess whether affected volunteers need notification or additional support, following the organisation's policy and applicable requirements. A familiar voice is never a substitute for independent verification.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      },
+      {
+        "id": "synthetic-voice-risk",
+        "stageKey": "synthetic-impersonation-data-exposure",
+        "type": "outcome",
+        "title": "The impersonation leads to data exposure",
+        "riskOutcomeScore": 96,
+        "prompt": "The organisation acted on an unverified synthetic voice request, exposed or amplified personal information, or failed to contain the impersonating account. Stop further transfers, notify the responsible privacy or security lead, identify what information was disclosed and take proportionate containment steps. Report the account through the platform and communicate with affected people through trusted channels where appropriate. Preserve evidence securely, avoid public blame and do not repeat the exposed volunteer records in incident updates.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      }
+    ]
+  }
 ];
