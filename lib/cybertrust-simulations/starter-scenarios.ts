@@ -21052,5 +21052,330 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-doxxing-018",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-coordinated-posts-that-expose-a-community-organiser",
+    "title": "The Coordinated Posts That Expose a Community Organiser",
+    "summary": "After a disagreement online, multiple accounts combine publicly available posts to identify a community organiser's home, routine and family connections, then encourage others to confront them.",
+    "scenarioBrief": "You lead a community organisation that recently published a post correcting misinformation about a local issue. Soon afterward, several accounts begin quoting old photographs, public event posts and comments from different platforms. Together, the posts reveal the organiser's likely home street, regular travel times, a family member's profile and the location of a recurring meeting. One account urges followers to visit the organiser and 'demand answers'. A volunteer suggests replying publicly with the accounts' personal details to discourage them. Another wants to delete every post immediately, including evidence of the threats. You must coordinate a response that protects the person and their family, preserves evidence and avoids escalating the exposure.",
+    "learnerContext": "You are the organisation's digital safety lead. You can contact the targeted organiser privately, help review public-facing content and account settings, preserve relevant posts and report threats to platforms or appropriate authorities. You must not attempt to identify, expose or retaliate against the accounts behind the posts. If there is an immediate or credible physical threat, prioritise personal safety and contact appropriate local emergency or law-enforcement support.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 20,
+    "learningObjectives": [
+      "Recognise doxxing and coordinated aggregation of public information as serious privacy and personal-safety threats.",
+      "Assess threats based on specificity, immediacy, targeting and calls for in-person confrontation.",
+      "Coordinate a victim-centred safety response without blaming the targeted person.",
+      "Preserve original digital evidence and relevant context before content disappears, while limiting further distribution.",
+      "Reduce unnecessary exposure across public profiles, historical posts, location tags and family connections.",
+      "Report threats through platform channels and appropriate local support without engaging in retaliation or vigilante identification."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "doxxing-coordination-evidence",
+        "promptTitle": "Assess the coordinated exposure and threat",
+        "instructions": "Review the fictional posts and response proposals. Identify what makes the situation a personal-safety incident rather than an ordinary disagreement.",
+        "simulatedEvidence": [
+          {
+            "label": "Public post compilation",
+            "simulated": true,
+            "filename": "public-post-patterns.txt",
+            "content": "[SIMULATED EVIDENCE] Three accounts repost old event photographs, comments and public check-ins. Each post appears ordinary alone, but together they narrow the organiser's home area, recurring travel window and meeting location."
+          },
+          {
+            "label": "Call to confront organiser",
+            "simulated": true,
+            "filename": "confrontation-post.txt",
+            "content": "[SIMULATED POST] 'We know where this person spends the evenings. People nearby should go there and demand answers.' The post includes a recognisable local landmark and a time window."
+          },
+          {
+            "label": "Family connection exposure",
+            "simulated": true,
+            "filename": "family-profile-link.txt",
+            "content": "A public reply links to a family member's profile and repeats their first name. The family member has not participated in the original discussion."
+          },
+          {
+            "label": "Volunteer response proposal",
+            "simulated": true,
+            "filename": "retaliation-proposal.txt",
+            "content": "A volunteer suggests publishing the suspected accounts' names, phone numbers and workplace details, while another proposes deleting all evidence immediately."
+          },
+          {
+            "label": "Platform safety controls",
+            "simulated": true,
+            "filename": "platform-response-options.txt",
+            "content": "Platforms provide options to report targeted harassment, threats, private-information exposure and accounts encouraging in-person confrontation. Account owners can review location tags, audience settings, old posts and connected applications."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "doxxing-q1",
+            "question": "What makes the situation especially urgent?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The posts combine identifying clues with a call for people to visit the organiser at a predictable time and place."
+              },
+              {
+                "id": "b",
+                "text": "The organisation has received negative comments about its public statement."
+              },
+              {
+                "id": "c",
+                "text": "Several accounts have shared the same public photograph."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Combining identifying information with a specific call for in-person confrontation creates a credible personal-safety concern that requires prompt assessment and protective action."
+          },
+          {
+            "id": "doxxing-q2",
+            "question": "What is the safest approach to preserving the posts?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Securely record original URLs, account identifiers, timestamps, screenshots and relevant context, restricting access to those handling the incident."
+              },
+              {
+                "id": "b",
+                "text": "Repost every threat publicly so more people can archive it."
+              },
+              {
+                "id": "c",
+                "text": "Delete all posts and messages immediately without recording any details."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A restricted evidence record preserves context for reporting while avoiding further amplification. Public reposting can spread the exposed information."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "doxxing-1",
+        "stageKey": "prioritise-immediate-personal-safety",
+        "type": "decision",
+        "title": "A post encourages people to visit the organiser",
+        "prompt": "The posts reveal a likely location and recurring time, and one account urges people to confront the organiser there. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "doxxing-1a",
+            "optionKey": "contact-target-and-assess-immediate-threat",
+            "optionText": "Contact the organiser privately through a trusted channel, assess whether anyone may be approaching or waiting at the location, and prioritise moving to a safer place and contacting appropriate local support if the threat is immediate.",
+            "feedback": "Correct. A specific call for in-person confrontation requires a safety-first response. Do not wait for a platform review before addressing an immediate physical risk.",
+            "consequence": "The targeted person receives direct support and can take proportionate steps to reduce immediate danger.",
+            "nextStageId": "doxxing-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "doxxing-1b",
+            "optionKey": "treat-as-ordinary-online-argument",
+            "optionText": "Treat the posts as ordinary online criticism and wait to see whether anyone actually turns up.",
+            "feedback": "A call to visit a person at a predictable location is more than routine criticism. Waiting may leave the person exposed to an avoidable physical risk.",
+            "consequence": "The targeted organiser may remain unaware of a specific threat and location exposure.",
+            "nextStageId": "doxxing-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "doxxing-2",
+        "stageKey": "preserve-restricted-digital-evidence",
+        "type": "decision",
+        "title": "The accounts may delete or edit their posts",
+        "prompt": "You need to preserve the evidence without spreading the organiser's location further. What is the best approach?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "doxxing-2a",
+            "optionKey": "preserve-original-context-securely",
+            "optionText": "Record the original URLs, account identifiers, timestamps, screenshots and surrounding context in a restricted evidence record, avoiding unnecessary copies of exposed location details.",
+            "feedback": "Correct. Preserve enough original context to support reporting and assessment, but limit access and avoid reposting the sensitive material.",
+            "consequence": "The organisation retains useful evidence without widening the audience for the exposed information.",
+            "nextStageId": "doxxing-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "doxxing-2b",
+            "optionKey": "amplify-threats-for-community-archiving",
+            "optionText": "Repost all the threats and location clues across the organisation's public channels so followers can archive them.",
+            "feedback": "Public reposting amplifies the doxxing material and may help more people locate the targeted person.",
+            "consequence": "The organiser's private details reach a larger audience and may be copied again.",
+            "nextStageId": "doxxing-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "doxxing-3",
+        "stageKey": "contain-personal-information-exposure",
+        "type": "decision",
+        "title": "Old posts reveal a pattern of movement",
+        "prompt": "The clues come from old public photographs, location tags and recurring event announcements. How should the organiser reduce further exposure?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "doxxing-3a",
+            "optionKey": "review-and-restrict-location-footprint",
+            "optionText": "With the organiser, review public location tags, old posts, audience settings, routine announcements and connected apps; remove or restrict unnecessary details and avoid sharing real-time whereabouts.",
+            "feedback": "Correct. A coordinated privacy review can break the pattern that allowed separate posts to reveal a routine. Make changes with the person's agreement and avoid blaming them for earlier sharing.",
+            "consequence": "Less information is available to combine into a current location or movement pattern.",
+            "nextStageId": "doxxing-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "doxxing-3b",
+            "optionKey": "delete-every-account-without-review",
+            "optionText": "Delete every social media account immediately without preserving recovery options or considering the organiser's needs.",
+            "feedback": "A blanket deletion may remove useful communication and recovery options. Prioritise immediate safety, targeted privacy controls and informed decisions with the affected person.",
+            "consequence": "The organiser may lose access to important support channels without addressing the underlying exposure systematically.",
+            "nextStageId": "doxxing-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 18
+          }
+        ]
+      },
+      {
+        "id": "doxxing-4",
+        "stageKey": "protect-family-and-connected-people",
+        "type": "decision",
+        "title": "A family member is pulled into the posts",
+        "prompt": "The posts now link to a family member who was not involved in the original dispute. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "doxxing-4a",
+            "optionKey": "privately-support-family-member-and-limit-exposure",
+            "optionText": "Privately alert the family member through a trusted contact, explain the exposure without forwarding unnecessary harmful material, and help them review privacy, tagging and contact settings.",
+            "feedback": "Correct. People connected to the target can also be exposed. Give them practical, private support without turning their profile into another public discussion.",
+            "consequence": "The family member can reduce exposure and recognise suspicious contact or attempts at intimidation.",
+            "nextStageId": "doxxing-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "doxxing-4b",
+            "optionKey": "tag-family-member-in-public-warning",
+            "optionText": "Tag the family member publicly and explain the threat so everyone knows to protect them.",
+            "feedback": "A public tag may increase attention on the family member and connect them more visibly to the incident.",
+            "consequence": "The family member's identity and relationship to the organiser are amplified.",
+            "nextStageId": "doxxing-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "doxxing-5",
+        "stageKey": "report-threats-without-retaliation",
+        "type": "decision",
+        "title": "Volunteers want to expose the suspected accounts",
+        "prompt": "A volunteer proposes publishing the suspected accounts' personal details to make them stop. How should you respond?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "doxxing-5a",
+            "optionKey": "reject-retaliation-and-report-through-proper-channels",
+            "optionText": "Stop the proposed retaliation. Report the posts and accounts through the platform's targeted-harassment, threat and private-information channels, and seek appropriate local support for credible threats.",
+            "feedback": "Correct. Retaliatory doxxing can harm uninvolved people, escalate the threat and undermine the organisation's response. Use platform and appropriate official reporting routes.",
+            "consequence": "The response remains focused on safety, evidence and accountable reporting rather than escalation.",
+            "nextStageId": "doxxing-6",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "doxxing-5b",
+            "optionKey": "publish-suspected-accounts-personal-details",
+            "optionText": "Publish the suspected accounts' names, phone numbers and workplaces to pressure them into deleting the posts.",
+            "feedback": "Do not expose personal details or encourage confrontation. The suspected identity may be wrong, and retaliation can escalate harm.",
+            "consequence": "The organisation risks harming others and intensifying the conflict.",
+            "nextStageId": "doxxing-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 28
+          }
+        ]
+      },
+      {
+        "id": "doxxing-6",
+        "stageKey": "coordinate-ongoing-safety-and-communications",
+        "type": "decision",
+        "title": "The organisation must communicate responsibly",
+        "prompt": "The posts are reported and the organiser has taken immediate precautions. What should the organisation tell its community?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "doxxing-6a",
+            "optionKey": "issue-limited-safety-guidance",
+            "optionText": "Share a brief factual notice discouraging harassment and in-person confrontation, direct people to official reporting channels and avoid naming private locations or repeating exposed details.",
+            "feedback": "Correct. A measured notice can discourage escalation while protecting the organiser's privacy and avoiding further circulation of the threat material.",
+            "consequence": "The community receives clear guidance without being given additional location clues or private information.",
+            "nextStageId": "doxxing-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "doxxing-6b",
+            "optionKey": "publish-full-incident-details-for-transparency",
+            "optionText": "Publish the full timeline, family connections, location clues and screenshots to prove exactly what happened.",
+            "feedback": "Transparency does not require republishing sensitive details. A detailed public timeline could make the organiser easier to locate and expose family members further.",
+            "consequence": "The organisation amplifies the doxxing information while trying to explain it.",
+            "nextStageId": "doxxing-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "doxxing-safe",
+        "stageKey": "coordinated-doxxing-response",
+        "type": "outcome",
+        "title": "You contain the coordinated exposure",
+        "riskOutcomeScore": 13,
+        "prompt": "You prioritised the organiser's immediate safety, preserved evidence in a restricted record, reviewed location and profile exposure with the affected person, supported the family member privately, rejected retaliation, reported the threats and communicated carefully. Continue checking for new threats, follow platform and appropriate official guidance, and ensure the organiser controls what personal information is shared with the wider community. If an immediate physical threat develops, prioritise safety and contact appropriate local emergency support.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      },
+      {
+        "id": "doxxing-risk",
+        "stageKey": "doxxing-escalates-and-personal-safety-at-risk",
+        "type": "outcome",
+        "title": "The exposure escalates and personal safety is at risk",
+        "riskOutcomeScore": 98,
+        "prompt": "The response delayed safety action, amplified location clues, exposed family members or encouraged retaliation. Stop further publication of personal details, contact the targeted person privately, assess immediate danger and seek appropriate local emergency or law-enforcement support if necessary. Preserve remaining evidence securely, report threats through platform channels and revoke unnecessary location sharing. Do not attempt to identify or confront suspected accounts yourself.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      }
+    ]
   }
 ];
