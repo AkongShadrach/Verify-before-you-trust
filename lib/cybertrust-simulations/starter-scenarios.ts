@@ -36414,5 +36414,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ngo-scam-027-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but left a verification gap", prompt: "You avoided the full loss but continued engaging with an unverified recruiter or failed to report the attempt. Stop contact, preserve the evidence and warn other applicants not to send money or sensitive information.", isEntry: false, stageOrder: 6, options: [] },
       { id: "ngo-scam-027-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and contact with the recruiter. Notify your bank through its official channel about any transfer. If you shared NIN, passport photographs or other sensitive information, be alert for identity misuse and attempts to target you or your relatives. Preserve messages, phone numbers, payment records and the original advert, and report the impersonation to the organisation and platform. Do not pay anyone who promises guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-supplier-bank-change-028",
+    categoryId: "business-protection",
+    slug: "fake-supplier-bank-account-change",
+    title: "A Supplier Sends New Bank Details for an Urgent Invoice",
+    summary: "A fraudster impersonates a trusted supplier and sends revised bank details for an outstanding business invoice, attempting to divert the company's payment into an account they control.",
+    scenarioBrief: "You help manage payments for a small wholesale business in Calabar. Your company has an outstanding ₦1,850,000 invoice from a regular packaging supplier. On the morning payment is due, an email arrives from an address that looks almost identical to the supplier's usual address. It says the supplier has changed banks after an audit and asks you to pay the invoice into a new account before 2 p.m. The email includes the correct invoice number, company name and amount. It also says the old account is frozen and warns that dispatch will be cancelled if payment is delayed. Your manager is in a meeting, and the supplier's usual sales representative is not answering immediately.",
+    learnerContext: "Business email compromise • Supplier impersonation • Invoice redirection • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise supplier impersonation and business email compromise attempts.",
+      "Treat changes to supplier bank details as high-risk payment instructions requiring independent verification.",
+      "Use established supplier contacts and dual approval before changing payment records or releasing funds.",
+      "Preserve email headers, invoices and payment records and respond quickly to suspected invoice fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-supplier-bank-change-028",
+        promptTitle: "Inspect the supplier's revised payment instruction",
+        instructions: "Compare the simulated email with the supplier's established payment record. Identify the details that must be verified before the business changes a beneficiary or sends money.",
+        simulatedEvidence: [
+          {
+            label: "Fictional supplier bank-change email",
+            filename: "SIMULATED_supplier_bank_change_email.txt",
+            content: "[SIMULATED BUSINESS EMAIL — FICTIONAL]\nSubject: URGENT: Updated bank details for Invoice PKG-1847\nWe have changed our banking partner following an internal audit. Please disregard the account on previous invoices and remit ₦1,850,000 to the new account attached before 2 p.m. today. Our former account is frozen. Dispatch will be suspended if payment is not received. Please confirm once transferred.\nTraining clues: unexpected bank-detail change; urgency; threat to stop supply; request to bypass previously used payment details.",
+            simulated: true
+          },
+          {
+            label: "Fictional supplier master-record comparison",
+            filename: "SIMULATED_supplier_payment_record.txt",
+            content: "[SIMULATED ACCOUNTS-PAYABLE RECORD — FICTIONAL]\nSupplier: Calabar Pack Supplies Ltd.\nInvoice: PKG-1847\nAmount due: ₦1,850,000\nPreviously approved beneficiary: Calabar Pack Supplies Ltd. — business account ending 4421.\nNew email beneficiary: Individual account ending 9086.\nChange request status: Not independently confirmed; no approved supplier-master update on file.\nTraining clues: beneficiary name mismatch; different account type; no independent callback or dual approval.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "supplier-change-028-q1",
+            question: "What is the most important warning sign in the payment instruction?",
+            options: [
+              { id: "supplier-change-028-q1-a", text: "The invoice has a due date and a reference number" },
+              { id: "supplier-change-028-q1-b", text: "The email changes the beneficiary to an individual account and demands urgent payment without independent confirmation" },
+              { id: "supplier-change-028-q1-c", text: "The supplier says it has changed its banking partner" }
+            ],
+            correctOptionId: "supplier-change-028-q1-b",
+            explanation: "A supplier bank-detail change is a high-risk request. A familiar invoice number or convincing email does not prove that the instruction is genuine. The new beneficiary must be verified independently and approved under company procedure."
+          },
+          {
+            id: "supplier-change-028-q2",
+            question: "What is the safest way to verify the new supplier bank account?",
+            options: [
+              { id: "supplier-change-028-q2-a", text: "Reply to the email and ask the sender to confirm the account number" },
+              { id: "supplier-change-028-q2-b", text: "Send a small test transfer to see whether the account receives it" },
+              { id: "supplier-change-028-q2-c", text: "Call the supplier using a previously verified phone number already on company records and follow the formal change-approval process" }
+            ],
+            correctOptionId: "supplier-change-028-q2-c",
+            explanation: "Do not use contact details supplied in the change request. Verify with a known supplier contact using established records, document the confirmation and obtain the required internal approval before updating payment details."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "supplier-scam-028-1",
+        stageKey: "urgent-bank-change-request",
+        type: "decision",
+        title: "A regular supplier sends new bank details",
+        prompt: "An email requests payment of ₦1,850,000 into a new individual account before 2 p.m. and threatens to cancel dispatch. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "supplier-scam-028-1a", optionKey: "pause-payment-and-verify", optionText: "Pause the payment. Contact the supplier using a previously verified phone number and follow your company's approval process for beneficiary changes.", feedback: "Correct. Treat any change to supplier bank details as high risk and verify it through a separate trusted channel.", consequence: "The business avoids releasing funds until the new instruction is authenticated.", nextStageId: "supplier-scam-028-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "supplier-scam-028-1b", optionKey: "pay-new-account-urgently", optionText: "Transfer the money to the new account because the invoice is due and dispatch may be cancelled.", feedback: "Urgency does not authenticate a new beneficiary. Confirm bank-detail changes independently before making payment.", consequence: "The company's payment may be diverted to an account controlled by a fraudster.", nextStageId: "supplier-scam-028-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "supplier-scam-028-2a",
+        stageKey: "independent-supplier-callback",
+        type: "decision",
+        title: "The supplier's usual representative has not answered",
+        prompt: "The usual sales representative does not answer your first call. The email sender replies that the new account has already been approved and asks you to use the number in their email signature. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "supplier-scam-028-2a1", optionKey: "use-established-contact-and-escalate", optionText: "Do not use the new number. Try another previously recorded supplier contact, visit an established business contact if appropriate, and escalate internally while holding the payment.", feedback: "Good. A new phone number supplied with the bank-change request is not an independent verification route.", consequence: "You keep the payment on hold until the instruction can be confirmed safely.", nextStageId: "supplier-scam-028-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "supplier-scam-028-2a2", optionKey: "call-number-in-email", optionText: "Call the new number in the email signature and accept the person's confirmation.", feedback: "The number may be controlled by the same impersonator. Use contact details already held in trusted company records.", consequence: "The fraudster may falsely confirm their own payment instructions.", nextStageId: "supplier-scam-028-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "supplier-scam-028-2b",
+        stageKey: "payment-sent-to-new-account",
+        type: "decision",
+        title: "The invoice payment has gone to the new account",
+        prompt: "After the transfer, the real supplier calls to say it has not received payment and has not changed its bank details. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "supplier-scam-028-2b1", optionKey: "contact-bank-and-escalate-fraud", optionText: "Contact your bank immediately through its official fraud-reporting channel, request urgent assistance with the transfer, notify management and the real supplier, and preserve all records.", feedback: "Correct. Speed matters. Contact the sending bank immediately and provide the transaction reference and beneficiary details.", consequence: "The business gives its bank the earliest opportunity to investigate or attempt recovery.", nextStageId: "supplier-scam-028-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "supplier-scam-028-2b2", optionKey: "pay-real-supplier-again", optionText: "Pay the real supplier again immediately and investigate the first transfer later.", feedback: "Do not make another large payment before escalating the suspected fraud and agreeing a controlled response with management and the bank.", consequence: "The business may suffer a second loss while the diverted transfer remains unresolved.", nextStageId: "supplier-scam-028-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "supplier-scam-028-3a",
+        stageKey: "formal-change-control",
+        type: "decision",
+        title: "The supplier confirms no bank change was requested",
+        prompt: "A contact reached through the supplier's established number confirms that the bank details have not changed. What should your business do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "supplier-scam-028-3a1", optionKey: "report-and-secure-business-email", optionText: "Keep the payment on hold, report the suspicious email to your IT or security contact, preserve the original email and headers, and check whether any mailbox or supplier records were altered.", feedback: "Correct. Preserve evidence and investigate possible email compromise or unauthorised changes to business records.", consequence: "The business can investigate the attempted diversion and strengthen its payment controls.", nextStageId: "supplier-scam-028-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "supplier-scam-028-3a2", optionKey: "delete-email-and-ignore", optionText: "Delete the email because the payment has not been made and no money was lost.", feedback: "Preserve and report the attempted fraud. The email may contain evidence of mailbox spoofing or compromise.", consequence: "The business loses evidence that could help investigate or prevent another attempt.", nextStageId: "supplier-scam-028-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "supplier-scam-028-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "Your business stopped the payment diversion", prompt: "You independently verified the supplier, held the payment and reported the suspicious instruction. Maintain a documented supplier bank-change process that requires a known-contact callback, independent confirmation and a second authorised approval before changing beneficiary records.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "supplier-scam-028-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but did not complete safe verification", prompt: "You avoided immediate payment but relied on an unverified contact route or failed to preserve the evidence. Keep the payment on hold, verify using established supplier records, notify the appropriate manager and report the attempted diversion.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "supplier-scam-028-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your business funds may have been diverted", prompt: "Contact your bank immediately through its official fraud channel and provide the transfer reference, amount, time and beneficiary details. Notify management and the genuine supplier, preserve the original email with headers, attachments, chat records and approvals, and report the incident through appropriate channels. Check for unauthorised mailbox rules, compromised accounts or altered supplier records. Do not pay anyone promising guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
