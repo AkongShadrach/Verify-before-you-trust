@@ -10479,6 +10479,176 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-unknown-tracker-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "your-phone-detects-an-unknown-tracking-device",
+    title: "Your Phone Alerts You About an Unknown Tracking Device",
+    summary: "An Android phone reports that an unfamiliar Bluetooth tracker may be moving with the learner. The learner must use built-in safety tools, assess the situation carefully and protect their personal safety.",
+    scenarioBrief: "You return home after a day of travelling around Lagos and receive an Android alert saying an unknown Bluetooth tracker has been detected moving with you. You do not own a tracker and do not recognise the device shown in the alert. A friend tells you to ignore it because Bluetooth devices are common, while another person suggests confronting anyone you suspect. You are worried that someone may be using a small tracking device to monitor your movements. You need to understand the alert, use your phone's safety features and decide how to respond without putting yourself at risk.",
+    learnerContext: "Beginner Android security • Unknown Bluetooth trackers and personal location safety",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise Android unknown-tracker alerts and understand that they require investigation rather than automatic assumptions.",
+      "Use built-in tracker detection and safety guidance to identify and respond to a possible unwanted tracker.",
+      "Prioritise personal safety, preserve relevant evidence and avoid confronting a suspected person."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-phone-unknown-tracker-001",
+        promptTitle: "Review the unknown-tracker alert",
+        instructions: "Read the fictional alert carefully. An alert may indicate that a compatible Bluetooth tracker has been detected moving with you, but it does not identify who placed it or prove their intention. Use the phone's built-in guidance and consider your immediate safety.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Android tracker alert",
+            filename: "SIMULATED_unknown_tracker_alert.txt",
+            content: "[SIMULATED ANDROID SAFETY ALERT]\nAlert: Unknown tracker detected moving with you.\nFirst detected: 10:42 AM\nLast detected: 4:18 PM\nDevice: Bluetooth item tracker not recognised by owner\nMap: Several locations along today's journey are shown.\nPhone guidance: Play a sound or follow the built-in instructions to help locate the tracker.\n\nAssessment: The alert warrants a careful check. It does not reveal who owns the tracker or prove why it is nearby. Follow the phone's safety guidance, consider moving to a safe public place and seek trusted assistance if you feel unsafe.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "unknown-tracker-q1",
+            question: "What is the safest way to respond to the alert?",
+            options: [
+              { id: "a", text: "Use the phone's built-in unknown-tracker guidance to review the alert and locate the device if safe, preserve the information and seek trusted help if concerned" },
+              { id: "b", text: "Ignore the alert because Bluetooth trackers are always harmless" },
+              { id: "c", text: "Immediately confront the person you think placed the tracker" }
+            ],
+            correctOptionId: "a",
+            explanation: "Investigate using the phone's built-in safety tools, but do not assume the alert identifies a person or motive. Preserve relevant information and prioritise personal safety."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "tracker-1",
+        stageKey: "unknown-tracker-alert",
+        type: "decision",
+        title: "Your phone reports an unknown tracker",
+        prompt: "You receive an alert that an unfamiliar tracker may be moving with you. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "tracker-1a",
+            optionKey: "review-built-in-tracker-alert",
+            optionText: "Open the phone's built-in unknown-tracker alert, review the detection information and follow its safety guidance rather than dismissing it.",
+            feedback: "Correct. The alert is designed to help identify a possible unwanted tracker. Review the details and use the available safety features carefully.",
+            consequence: "You gather information about the detection without making assumptions about who placed the device.",
+            nextStageId: "tracker-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "tracker-1b",
+            optionKey: "dismiss-alert",
+            optionText: "Dismiss the alert because you have never owned a tracker and assume it must be a neighbour's device.",
+            feedback: "Incorrect. The alert indicates that an unfamiliar tracker may have been travelling with you. It should be checked rather than dismissed without review.",
+            consequence: "A possible unwanted tracking situation remains uninvestigated.",
+            nextStageId: "tracker-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "tracker-2a",
+        stageKey: "locate-tracker-safely",
+        type: "decision",
+        title: "The phone offers help locating the tracker",
+        prompt: "The built-in tool offers to play a sound and show detection information. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "tracker-2a1",
+            optionKey: "use-detection-tools-safely",
+            optionText: "Use the phone's locate or play-sound guidance when it is safe to do so, check your belongings and vehicle carefully, and move to a safe public place if you feel threatened.",
+            feedback: "Correct. The built-in tools can help you locate a compatible tracker. Consider your surroundings and do not put yourself in danger while searching.",
+            consequence: "You investigate the possible tracker while keeping personal safety central.",
+            nextStageId: "tracker-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "tracker-2a2",
+            optionKey: "confront-suspected-person",
+            optionText: "Go directly to the person you suspect and demand that they explain why they are tracking you.",
+            feedback: "Incorrect. The alert does not identify who owns the tracker. Confronting someone could put you in danger and may be based on a mistaken assumption.",
+            consequence: "You may escalate a situation without knowing who is responsible.",
+            nextStageId: "tracker-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 24
+          }
+        ]
+      },
+      {
+        id: "tracker-3a",
+        stageKey: "preserve-information-and-get-help",
+        type: "decision",
+        title: "You find a small unfamiliar tracker",
+        prompt: "You locate an unfamiliar tracker in a bag pocket. You are not sure who owns it or how it got there. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "tracker-3a1",
+            optionKey: "preserve-alert-and-seek-support",
+            optionText: "Preserve screenshots and the alert details, avoid confronting anyone, and seek help from someone you trust or appropriate local authorities if you feel unsafe. Follow the device maker's safety instructions before disabling or handling the tracker.",
+            feedback: "Correct. Preserve useful information and make decisions with your safety in mind. The safest handling steps can vary by tracker model and personal circumstances.",
+            consequence: "You retain relevant information and involve trusted support rather than handling a potentially serious situation alone.",
+            nextStageId: "tracker-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -14
+          },
+          {
+            id: "tracker-3a2",
+            optionKey: "throw-away-without-record",
+            optionText: "Immediately destroy the tracker and delete the alert because keeping it could be dangerous.",
+            feedback: "Incorrect. Destroying the device and deleting the alert may remove useful information. Follow safety guidance, preserve what you can and seek trusted help.",
+            consequence: "Potential evidence is lost and you may not have a safe plan for dealing with the device.",
+            nextStageId: "tracker-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 16
+          }
+        ]
+      },
+      {
+        id: "tracker-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You responded to the tracker alert safely",
+        prompt: "You reviewed the built-in alert, used the phone's detection guidance, preserved relevant information and sought trusted help without confronting anyone. Remember that tracker alerts are safety signals, not proof of a person's identity or intention. Keep your phone updated and know where its unknown-tracker safety features are located.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "tracker-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 91,
+        title: "A possible unwanted tracking situation remains unresolved",
+        prompt: "You may have ignored a possible unwanted tracker or escalated the situation without a safety plan. Move to a safe place if you feel threatened, use your phone's built-in unknown-tracker guidance, preserve alert details and seek help from someone you trust or appropriate local authorities. Do not confront a suspected person based only on the alert. Follow the tracker's manufacturer guidance and consider your personal safety before disabling or handling it.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
