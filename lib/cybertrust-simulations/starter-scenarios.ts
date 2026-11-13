@@ -35072,5 +35072,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "courier-scam-016-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the worst outcome but left a gap", prompt: "You did not fully verify the payment demand. Contact the courier through its official channel, preserve the message and link, and do not send additional money or identity details to the sender.", isEntry: false, stageOrder: 6, options: [] },
       { id: "courier-scam-016-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your payment details or money may be exposed", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the transaction reference, amount, recipient and time. If you entered card or login details on the suspicious page, tell your bank and follow its instructions to secure the affected payment method and accounts. Preserve the link, messages, phone number and screenshots, and report the impersonation to the courier and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-recruitment-processing-fee-017",
+    categoryId: "social-engineering",
+    slug: "fake-recruitment-processing-fee",
+    title: "A Fake Recruiter Demands a Processing Fee Before Your Interview",
+    summary: "A supposed recruitment officer offers you a promising job but demands an urgent processing or shortlisting fee and requests sensitive personal information.",
+    scenarioBrief: "You have been searching for work when a WhatsApp message arrives from someone claiming to represent a well-known company in Lagos. The sender says your CV has been shortlisted for an entry-level position and that you must pay ₦18,500 for interview documentation and candidate verification before 5 p.m. They send a personal bank account number and a form asking for your National Identification Number, date of birth and bank details. The sender warns that your slot will be given to another applicant if you delay. You have not applied through the company's official careers page, and the sender's email address uses a free email service rather than the company's domain.",
+    learnerContext: "Recruitment impersonation • Advance-fee fraud • Personal-data protection • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake recruiters who use job opportunities and deadlines to pressure applicants.",
+      "Identify advance-fee demands and personal-account payment requests as recruitment scam indicators.",
+      "Verify vacancies and recruiters through independently located company channels.",
+      "Protect identity and banking information and preserve evidence of suspected recruitment fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-recruitment-017",
+        promptTitle: "Examine the recruitment offer and application form",
+        instructions: "Review the fictional recruiter message and candidate form. Identify the claims that need independent verification and the information you should not disclose.",
+        simulatedEvidence: [
+          {
+            label: "Fictional interview invitation",
+            filename: "SIMULATED_recruitment_interview_invitation.txt",
+            content: "[SIMULATED RECRUITMENT MESSAGE — FICTIONAL]\nCongratulations. Your CV has been shortlisted for immediate employment. Pay ₦18,500 for interview documentation and candidate verification to the account below before 5 p.m. Your slot will be cancelled if payment is not received. Do not contact the company directly because this recruitment is being handled confidentially.\nTraining clues: unsolicited offer; urgent deadline; advance fee; personal account; discouragement of independent verification.",
+            simulated: true
+          },
+          {
+            label: "Fictional candidate information form",
+            filename: "SIMULATED_candidate_verification_form.txt",
+            content: "[SIMULATED TRAINING FORM — NOT A REAL APPLICATION]\nRequested details: full name; date of birth; National Identification Number; bank name; account number; debit card number; online banking password.\nRecruiter contact: free email account and unverified WhatsApp number.\nTraining clues: excessive sensitive data collection; no independently confirmed vacancy; request for passwords and card details.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-recruitment-q1",
+            question: "Which combination of details most strongly suggests that this job offer may be a scam?",
+            options: [
+              { id: "fake-recruitment-q1-a", text: "The message mentions an interview and a job title" },
+              { id: "fake-recruitment-q1-b", text: "The sender demands an urgent fee into a personal account, uses an unverified contact and tells you not to contact the company" },
+              { id: "fake-recruitment-q1-c", text: "The company is recruiting for an entry-level position" }
+            ],
+            correctOptionId: "fake-recruitment-q1-b",
+            explanation: "A job title or interview invitation does not prove that a vacancy is genuine. An urgent advance-fee demand, personal payment account and instruction to avoid the employer's official channels are serious warning signs."
+          },
+          {
+            id: "fake-recruitment-q2",
+            question: "What is the safest way to check whether the vacancy and recruiter are genuine?",
+            options: [
+              { id: "fake-recruitment-q2-a", text: "Pay the fee first so the recruiter will release the interview details" },
+              { id: "fake-recruitment-q2-b", text: "Send the requested identity and banking information to prove that you are a serious applicant" },
+              { id: "fake-recruitment-q2-c", text: "Find the company's official careers page independently and contact its published HR or recruitment channel to confirm the vacancy and process" }
+            ],
+            correctOptionId: "fake-recruitment-q2-c",
+            explanation: "Use a company website or contact channel you locate independently, not the link or phone number supplied by the sender. Never provide banking passwords, card security codes or OTPs for a job application."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "recruitment-scam-017-1",
+        stageKey: "unexpected-job-offer",
+        type: "decision",
+        title: "A recruiter says you have been shortlisted",
+        prompt: "A WhatsApp message claims you have been shortlisted and demands ₦18,500 before 5 p.m. to secure your interview slot. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "recruitment-scam-017-1a", optionKey: "pause-and-verify", optionText: "Do not pay or submit the form. Independently find the company's official careers page and check whether the vacancy exists.", feedback: "Correct. A job offer should be verified through the employer's independently located channels before you act.", consequence: "You prevent the sender's deadline from forcing an unverified payment.", nextStageId: "recruitment-scam-017-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "recruitment-scam-017-1b", optionKey: "pay-to-secure-slot", optionText: "Pay immediately because the sender says your interview slot will be cancelled.", feedback: "A deadline is not proof of a genuine vacancy. Scammers use urgency to stop applicants from checking their claims.", consequence: "You may transfer money to a fraudster.", nextStageId: "recruitment-scam-017-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "recruitment-scam-017-2a",
+        stageKey: "vacancy-verification",
+        type: "decision",
+        title: "The official careers page has no matching vacancy",
+        prompt: "You cannot find the advertised role on the company's official careers page. The sender says the vacancy is confidential and insists that you continue on WhatsApp. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "recruitment-scam-017-2a1", optionKey: "confirm-with-official-hr", optionText: "Contact the company using an HR or customer-service contact published on its official website and ask whether the recruiter and vacancy are genuine.", feedback: "Good. The employer can confirm whether the role and recruitment process are legitimate.", consequence: "You rely on a separate trusted channel rather than the sender's story.", nextStageId: "recruitment-scam-017-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "recruitment-scam-017-2a2", optionKey: "trust-confidentiality-claim", optionText: "Accept the confidentiality explanation and continue because some vacancies may not be advertised publicly.", feedback: "A confidential vacancy is still no reason to pay an unverified personal account. Confirm the recruiter through the employer before proceeding.", consequence: "You may continue engaging with an impersonator.", nextStageId: "recruitment-scam-017-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "recruitment-scam-017-2b",
+        stageKey: "after-fee-payment",
+        type: "decision",
+        title: "The sender asks for more money and sensitive details",
+        prompt: "After receiving your payment, the sender requests another ₦9,000 for medical clearance and asks for your NIN, debit card number and online banking password. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "recruitment-scam-017-2b1", optionKey: "stop-and-secure-accounts", optionText: "Stop communicating and do not send more money or information. Contact your bank through its official channel if you shared payment details, and report the transaction.", feedback: "Correct. A recruiter has no legitimate reason to ask for your online banking password or OTP. Stop further exposure and contact your bank promptly.", consequence: "You limit further loss and give your bank a chance to advise on securing your account.", nextStageId: "recruitment-scam-017-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "recruitment-scam-017-2b2", optionKey: "submit-all-details", optionText: "Send the requested details because the recruiter says they are required to complete onboarding.", feedback: "Passwords, OTPs and card security information must never be shared with a recruiter. These details can enable account or payment fraud.", consequence: "Your identity and financial accounts may be exposed.", nextStageId: "recruitment-scam-017-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "recruitment-scam-017-3a",
+        stageKey: "report-fake-recruiter",
+        type: "decision",
+        title: "The company denies the recruitment message",
+        prompt: "The company's HR team confirms that it did not authorise the WhatsApp recruiter or request any candidate fee. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "recruitment-scam-017-3a1", optionKey: "preserve-and-report", optionText: "Save the messages, phone number, email address, payment details and timestamps. Report the impersonation to the platform and the company through its official channel.", feedback: "Correct. Preserved evidence can help the employer and relevant reporting channels investigate the impersonation.", consequence: "You help protect other job seekers from the same fake recruitment campaign.", nextStageId: "recruitment-scam-017-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "recruitment-scam-017-3a2", optionKey: "delete-and-move-on", optionText: "Delete the conversation immediately and do not tell anyone because you did not get the job.", feedback: "Reporting the impersonation can help prevent further victims. Preserve the evidence before blocking the sender.", consequence: "The fake recruiter may continue targeting other applicants.", nextStageId: "recruitment-scam-017-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "recruitment-scam-017-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the vacancy and protected your information", prompt: "You refused the unverified fee, confirmed the vacancy directly with the employer and reported the impersonation. Apply only through independently verified recruitment channels. Legitimate employers should not ask for your banking password, OTP or card security code.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "recruitment-scam-017-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided payment but left a verification gap", prompt: "You did not fully confirm the recruiter or preserve the evidence. Contact the employer through its official channel, keep the suspicious messages and report the impersonation. Do not send money or sensitive information to the sender.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "recruitment-scam-017-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or personal information may be exposed", prompt: "Stop all further payments and communication. Contact your bank immediately through its official channel if you paid or shared card or account information. Change any exposed passwords from a trusted device, secure your email and banking accounts, and never share OTPs or banking credentials. Preserve the recruiter messages, phone number, email, payment receipt and transaction reference. Report the impersonation to the company and appropriate reporting channels. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
