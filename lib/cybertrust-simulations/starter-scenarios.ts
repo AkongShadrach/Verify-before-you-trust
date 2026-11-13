@@ -30479,5 +30479,287 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       "options": []
     }
   ]
+},
+{
+  "id": "ct-crypto-pi-fake-kyc-agent-040",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-fake-kyc-clearance-agent",
+  "title": "The Fake Pi KYC Agent Who Wants Your Identity Documents",
+  "summary": "A stranger promises to speed up Pi KYC approval but directs you to an unofficial form that collects identity documents, selfies and verification codes.",
+  "scenarioBrief": "You have been waiting for your Pi KYC application to be reviewed. Someone in a Pi community group claims to have a special channel for clearing pending applications. They send an external form and ask for your identity card, a fresh selfie and a code sent to your phone. They promise approval within hours and warn that refusing may delay your migration. You must distinguish legitimate in-app verification from an unsolicited identity-harvesting attempt.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • KYC impersonation • Identity theft • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise fake KYC assistance and impersonation in cryptocurrency communities.",
+    "Distinguish official in-app identity verification from unsolicited external forms.",
+    "Protect identity documents, selfies, one-time codes and account credentials.",
+    "Respond safely if identity information or verification codes have already been disclosed."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-fake-kyc-040",
+      "promptTitle": "Inspect the KYC agent's message and document-upload form",
+      "instructions": "Review the simulated message, external form and follow-up request. Identify what information the sender is collecting and which claims need independent verification.",
+      "simulatedEvidence": [
+        {
+          "label": "Social media direct message",
+          "simulated": true,
+          "filename": "pi-kyc-agent-message.txt",
+          "content": "[SIMULATED MESSAGE] Pi KYC Processing Desk: We have a special route for users whose KYC is pending. Send your ID card and a new selfie through this private form. We can clear your status today. Do not wait for the normal queue. Training clues: unsolicited contact, guaranteed fast approval and pressure to bypass the normal process."
+        },
+        {
+          "label": "Unofficial identity collection form",
+          "simulated": true,
+          "filename": "external-kyc-form.txt",
+          "content": "[SIMULATED FORM] Requested fields: full name, date of birth, identity document front and back, selfie holding the document, phone number and wallet-related details. The form is hosted on an unrelated domain and does not open from the official Pi app. Training clue: sensitive identity data is being collected outside a verified official process."
+        },
+        {
+          "label": "Follow-up verification request",
+          "simulated": true,
+          "filename": "kyc-one-time-code-request.txt",
+          "content": "[SIMULATED CHAT] Agent: A code has been sent to your phone. Send it here so I can link your KYC record and finish approval. Training clue: one-time login or verification codes must not be disclosed to another person."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-fake-kyc-q1",
+          "question": "Which detail is the strongest warning sign in this offer?",
+          "options": [
+            { "id": "pi-fake-kyc-q1a", "text": "The person promises guaranteed fast approval and asks for identity documents through an unsolicited external form." },
+            { "id": "pi-fake-kyc-q1b", "text": "The message mentions KYC." },
+            { "id": "pi-fake-kyc-q1c", "text": "The person uses a profile image with a company-style logo." }
+          ],
+          "correctOptionId": "pi-fake-kyc-q1a",
+          "explanation": "A logo and KYC terminology do not establish authority. Unsolicited document collection and guaranteed approval are strong impersonation and identity-harvesting indicators."
+        },
+        {
+          "id": "pi-fake-kyc-q2",
+          "question": "The agent asks you to forward a one-time code sent to your phone. What should you do?",
+          "options": [
+            { "id": "pi-fake-kyc-q2a", "text": "Send it because the agent already has your identity documents." },
+            { "id": "pi-fake-kyc-q2b", "text": "Refuse to share it, end the interaction and verify your KYC status through the official app or independently verified official guidance." },
+            { "id": "pi-fake-kyc-q2c", "text": "Post it in the Pi community group so other users can confirm it." }
+          ],
+          "correctOptionId": "pi-fake-kyc-q2b",
+          "explanation": "A one-time code can authorise account access or an account change. Never forward it to an agent, group member or caller."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-fake-kyc-040-d1",
+      "stageKey": "unsolicited-kyc-offer",
+      "type": "decision",
+      "title": "A stranger offers to speed up your KYC",
+      "prompt": "A person in a Pi community group says they can clear your pending KYC today if you contact them privately. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-fake-kyc-040-d1a",
+          "optionKey": "verify-through-official-route",
+          "optionText": "Do not engage with the private offer. Check your status in the official Pi app and verify any process independently through trusted official channels.",
+          "feedback": "Correct. A community member's claim does not create an authorised KYC shortcut. Use the official app and independently verified guidance.",
+          "consequence": "You avoid handing control of your verification process to an unknown intermediary.",
+          "nextStageId": "pi-fake-kyc-040-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-fake-kyc-040-d1b",
+          "optionKey": "accept-private-help",
+          "optionText": "Move to the private chat because the person says they can access a faster processing channel.",
+          "feedback": "A claim of special access is not proof of authority. Scammers often move victims into private chats where their claims are harder to challenge.",
+          "consequence": "The stranger gains a private channel to pressure you for identity information.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-fake-kyc-040-d1c",
+          "optionKey": "pay-reservation-fee",
+          "optionText": "Pay a small processing fee first to reserve your place in the fast KYC queue.",
+          "feedback": "An unsolicited fee does not prove a real queue or a legitimate processing service. Do not pay an unverified agent.",
+          "consequence": "You may lose money and become a target for further demands.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "pi-fake-kyc-040-d2",
+      "stageKey": "identity-document-request",
+      "type": "decision",
+      "title": "The agent sends an external upload form",
+      "prompt": "The person sends a form hosted on an unrelated website and asks for both sides of your identity card and a selfie. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-fake-kyc-040-d2a",
+          "optionKey": "decline-unofficial-upload",
+          "optionText": "Do not upload anything. Close the form and check KYC instructions only inside the official app or through independently verified official guidance.",
+          "feedback": "Correct. Identity documents and biometric images are sensitive. Submit them only through a verified official process.",
+          "consequence": "Your identity documents remain out of the stranger's hands.",
+          "nextStageId": "pi-fake-kyc-040-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-fake-kyc-040-d2b",
+          "optionKey": "upload-documents",
+          "optionText": "Upload the documents because the form looks professional and includes a Pi-related logo.",
+          "feedback": "A logo, layout or familiar wording can be copied. The domain and submission route must be independently verified.",
+          "consequence": "The operator may retain your identity documents and selfie for impersonation or fraud.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        },
+        {
+          "id": "pi-fake-kyc-040-d2c",
+          "optionKey": "send-documents-in-chat",
+          "optionText": "Avoid the form but send clear photographs of your documents directly to the agent's WhatsApp account.",
+          "feedback": "Sending the same documents through chat does not make the recipient trustworthy. The identity data is still being disclosed.",
+          "consequence": "The stranger receives copies that can be saved, forwarded or misused.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-fake-kyc-040-d3",
+      "stageKey": "one-time-code-request",
+      "type": "decision",
+      "title": "The agent asks for a code from your phone",
+      "prompt": "A message arrives with a one-time code. The agent says it is needed to link your identity record and complete KYC. What should you do?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-fake-kyc-040-d3a",
+          "optionKey": "never-share-code",
+          "optionText": "Do not share the code. End the conversation and check your account security through the official app using your own device.",
+          "feedback": "Correct. One-time codes are private security credentials. No outside agent needs you to forward one.",
+          "consequence": "You prevent the stranger from using the code to access or change an account.",
+          "nextStageId": "pi-fake-kyc-040-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-fake-kyc-040-d3b",
+          "optionKey": "forward-code",
+          "optionText": "Forward the code because the agent says your KYC will otherwise be cancelled.",
+          "feedback": "A code can authorise a login or sensitive action. Threats about cancellation are pressure tactics, not a reason to disclose it.",
+          "consequence": "The stranger may use the code to access an account or complete an unauthorised action.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 50
+        },
+        {
+          "id": "pi-fake-kyc-040-d3c",
+          "optionKey": "share-code-screenshot",
+          "optionText": "Send a screenshot of the SMS instead of typing the code.",
+          "feedback": "A screenshot reveals the same secret. Do not share the message, code or notification with the agent.",
+          "consequence": "The stranger still obtains the verification code.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-fake-kyc-040-d4",
+      "stageKey": "contain-identity-exposure",
+      "type": "decision",
+      "title": "You realise the offer may be fraudulent",
+      "prompt": "You did not share the code, but you already sent the agent your identity card and selfie before recognising the warning signs. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-fake-kyc-040-d4a",
+          "optionKey": "contain-and-report",
+          "optionText": "Stop contact, preserve the chat, form URL and payment records, report the impersonation through the platform and relevant official channels, and watch for identity misuse. Secure related accounts if any credentials were exposed.",
+          "feedback": "Correct. You cannot retrieve copies the stranger may have saved, but you can stop further disclosure, preserve evidence and reduce follow-on risks.",
+          "consequence": "You contain the incident and create a record that can support reporting and future protective action.",
+          "nextStageId": "pi-fake-kyc-040-contained",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-fake-kyc-040-d4b",
+          "optionKey": "send-more-proof",
+          "optionText": "Send another selfie and your phone number so the agent can delete the first documents after approval.",
+          "feedback": "Do not send more information to the suspected scammer. A promise to delete documents is unverifiable.",
+          "consequence": "You increase the amount of personal data available to the stranger.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-fake-kyc-040-d4c",
+          "optionKey": "pay-deletion-fee",
+          "optionText": "Pay the agent a document-deletion fee and trust their promise to erase your identity details.",
+          "feedback": "A scammer's promise to delete data cannot be verified, and payment may lead to more demands.",
+          "consequence": "You may lose additional money without reducing the identity exposure.",
+          "nextStageId": "pi-fake-kyc-040-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-fake-kyc-040-safe",
+      "stageKey": "identity-harvesting-attempt-avoided",
+      "type": "outcome",
+      "title": "You Avoided the Fake KYC Shortcut",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused the unofficial processing offer, kept your identity documents private and did not disclose a one-time code. Continue checking your KYC status through the official app and independently verified guidance. Never trust guaranteed approval claims from unsolicited agents.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-fake-kyc-040-contained",
+      "stageKey": "identity-data-exposure-contained",
+      "type": "outcome",
+      "title": "You Contained the Identity Exposure",
+      "riskOutcomeScore": 45,
+      "prompt": "Your identity documents may have been copied, but you stopped further contact and preserved evidence. Report the incident, monitor for impersonation or suspicious account activity, and be alert for follow-up scams claiming they can recover or delete your data.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    },
+    {
+      "id": "pi-fake-kyc-040-risk",
+      "stageKey": "identity-and-account-risk",
+      "type": "outcome",
+      "title": "Your Identity or Account May Be at Risk",
+      "riskOutcomeScore": 98,
+      "prompt": "The stranger may have obtained identity documents, a selfie or a one-time code. Stop all contact, do not send more information or money, secure affected accounts through trusted official routes, contact relevant providers if an account may have been accessed, preserve evidence and report the impersonation. Never pay an agent who promises guaranteed KYC approval or identity-data deletion.",
+      "isEntry": false,
+      "stageOrder": 7,
+      "options": []
+    }
+  ]
 }
 ];
