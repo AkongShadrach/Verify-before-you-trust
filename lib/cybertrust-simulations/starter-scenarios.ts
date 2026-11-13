@@ -32454,4 +32454,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+,
+  {
+    id: "ct-fake-bank-official-account-verification-002",
+    categoryId: "social-engineering",
+    slug: "fake-bank-official-account-verification",
+    title: "A Caller Claims to Be Your Bank's Fraud Officer",
+    summary: "A caller impersonating bank staff claims your account is at risk and pressures you to disclose confidential banking details or an OTP.",
+    scenarioBrief: "You receive a call from someone who introduces himself as a fraud-prevention officer at your bank. He mentions your bank's name and says a suspicious transfer has been attempted. He warns that your account may be blocked unless you confirm your details immediately. He asks you to read out an OTP sent to your phone and says he can cancel the transaction for you. The caller ID looks familiar, and he sounds professional.",
+    learnerContext: "Banking fraud • Impersonation • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise bank-staff impersonation and urgency tactics used to obtain banking credentials.",
+      "Verify account alerts by independently contacting the bank through an official channel.",
+      "Protect PINs, passwords, full card details and one-time passwords from unsolicited callers.",
+      "Take prompt action with the bank if confidential information or an OTP has been disclosed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-bank-official-002",
+        promptTitle: "Examine the caller's claims and follow-up message",
+        instructions: "Review the fictional call notes and SMS. Identify what the caller wants you to reveal and which details should be verified independently.",
+        simulatedEvidence: [
+          {
+            label: "Fictional call transcript",
+            filename: "SIMULATED_bank_fraud_call.txt",
+            content: "[SIMULATED CALL — FICTIONAL BANK]\\nCaller: Good afternoon. I am calling from your bank's fraud unit. We detected an unusual transfer and need to secure your account.\\nCaller: I have sent a code to your phone. Read the six digits to me so I can reverse the transaction and prevent your account from being blocked.\\nTraining clues: unsolicited call; manufactured urgency; request for an OTP; promise to reverse a transaction.",
+            simulated: true
+          },
+          {
+            label: "Fictional SMS follow-up",
+            filename: "SIMULATED_account_security_sms.txt",
+            content: "[SIMULATED SMS — NOT A REAL BANK ALERT]\\nURGENT: Your account will be restricted. Call our verification desk immediately on 0800-000-0000 and provide the code sent to your phone.\\nTraining clues: unverified callback number; threat of restriction; request to disclose a one-time code.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-bank-q1",
+            question: "Which part of the caller's request is the clearest sign of an attempted account takeover?",
+            options: [
+              { id: "a", text: "The caller mentions the name of your bank" },
+              { id: "b", text: "The caller asks you to read out the OTP sent to your phone" },
+              { id: "c", text: "The caller says there was an unusual transfer" }
+            ],
+            correctOptionId: "b",
+            explanation: "An OTP is an authentication secret. Disclosing it to an unsolicited caller can allow them to authorise access or transactions. End the call and verify through a contact channel you independently know is genuine."
+          },
+          {
+            id: "fake-bank-q2",
+            question: "How should you verify the claimed suspicious transaction?",
+            options: [
+              { id: "a", text: "Call the number in the SMS because it looks like a bank alert" },
+              { id: "b", text: "Call the number the caller gives you while still on the line" },
+              { id: "c", text: "Open your bank's official app or independently use the contact details on your card or official website" }
+            ],
+            correctOptionId: "c",
+            explanation: "Do not rely on phone numbers, links or caller ID supplied during an unsolicited contact. Start a fresh contact using a channel you locate independently, and check account activity there."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "bank-imp-002-1",
+        stageKey: "unexpected-fraud-call",
+        type: "decision",
+        title: "The fraud officer calls",
+        prompt: "The caller says a suspicious transfer is pending and asks you to confirm your account details immediately. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "bank-imp-002-1a",
+            optionKey: "end-call-verify-independently",
+            optionText: "End the call and contact your bank through its official app or a number you independently know is genuine.",
+            feedback: "Correct. You do not need to continue an unsolicited call to protect your account. Start a separate contact with the bank.",
+            consequence: "You avoid relying on the caller's identity or contact details.",
+            nextStageId: "bank-imp-002-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "bank-imp-002-1b",
+            optionKey: "stay-on-call",
+            optionText: "Stay on the call and answer the caller's questions because he knows your bank's name.",
+            feedback: "Knowing your bank's name does not prove the caller works there. Fraudsters can use public or leaked information to sound convincing.",
+            consequence: "You remain exposed to further pressure and requests for confidential details.",
+            nextStageId: "bank-imp-002-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "bank-imp-002-2a",
+        stageKey: "independent-bank-check",
+        type: "decision",
+        title: "You reach the bank independently",
+        prompt: "You open the bank's official app and contact its support from the details provided there. The bank says it cannot confirm the caller and advises you not to share any code. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "bank-imp-002-2a1",
+            optionKey: "report-suspicious-call",
+            optionText: "Ask the bank to check recent transactions, report the impersonation attempt and block the caller.",
+            feedback: "Good. You have verified through a separate channel and reported the suspicious contact.",
+            consequence: "The bank can check your account and record the attempted impersonation.",
+            nextStageId: "bank-imp-002-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "bank-imp-002-2a2",
+            optionKey: "ignore-without-checking",
+            optionText: "Ignore the call but do not check your account or tell the bank what happened.",
+            feedback: "Ending the call was good, but checking account activity and reporting the attempt can help identify unauthorised activity.",
+            consequence: "You avoid disclosing information but may miss an account issue that needs attention.",
+            nextStageId: "bank-imp-002-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 4
+          }
+        ]
+      },
+      {
+        id: "bank-imp-002-2b",
+        stageKey: "caller-requests-otp",
+        type: "decision",
+        title: "The caller asks for your OTP",
+        prompt: "The caller says a six-digit code has been sent to your phone and insists that reading it out is the only way to stop the transfer. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "bank-imp-002-2b1",
+            optionKey: "refuse-code-hang-up",
+            optionText: "Refuse to disclose the code, end the call and contact the bank independently.",
+            feedback: "Correct. Never disclose an OTP, PIN or password to someone who calls you. The claimed emergency does not change that rule.",
+            consequence: "You prevent the caller from using the code you received.",
+            nextStageId: "bank-imp-002-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "bank-imp-002-2b2",
+            optionKey: "read-out-code",
+            optionText: "Read the OTP to the caller so the bank can supposedly cancel the suspicious transfer.",
+            feedback: "This is dangerous. An OTP may authorise a login, reset or transaction. A caller who obtains it may be able to act on your account.",
+            consequence: "The caller may use the code to access or transact on your account.",
+            nextStageId: "bank-imp-002-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "bank-imp-002-3a",
+        stageKey: "post-call-account-check",
+        type: "decision",
+        title: "You have ended the suspicious call",
+        prompt: "You refused to share the OTP and reached the bank using its official app. What additional step best protects you?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "bank-imp-002-3a1",
+            optionKey: "check-secure-report",
+            optionText: "Review recent transactions and alerts with the bank, follow its security advice and preserve the caller's number and messages.",
+            feedback: "Correct. Checking activity and preserving evidence helps the bank investigate and helps you spot any unauthorised transaction.",
+            consequence: "You complete the verification and reporting process without exposing your authentication secrets.",
+            nextStageId: "bank-imp-002-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "bank-imp-002-3a2",
+            optionKey: "delete-everything",
+            optionText: "Delete the call log and SMS immediately because you have already refused the caller.",
+            feedback: "Do not discard useful evidence. Keep the number, message and relevant timestamps so the bank can investigate.",
+            consequence: "The bank may have less information to investigate the impersonation attempt.",
+            nextStageId: "bank-imp-002-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 3
+          }
+        ]
+      },
+      {
+        id: "bank-imp-002-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You verify through a trusted channel",
+        prompt: "You ended the unsolicited call, kept your OTP and PIN private, contacted the bank through an independently verified channel, checked your account and reported the impersonation attempt. Continue to use official banking channels and never share authentication codes with callers.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "bank-imp-002-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 45,
+        title: "You avoided disclosure but missed a useful check",
+        prompt: "You did not give the caller your code, which prevented one major risk. However, failing to check account activity or preserve evidence can leave suspicious activity unexplained. Contact the bank through its official app or independently verified number, review recent transactions and report the call.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "bank-imp-002-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 90,
+        title: "The caller may have gained a way into your account",
+        prompt: "If you disclosed an OTP, contact your bank immediately through its official app or independently verified number. Ask the bank to secure the account, stop or review suspicious transactions and reset affected access where advised. Change exposed credentials from a trusted device, preserve the call and messages, and report the incident. Do not respond to anyone promising to recover lost funds for an advance fee.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
