@@ -10898,5 +10898,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-visa-agent-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-visa-agent-guaranteed-approval-scam",
+    title: "The Visa Agent Who Guarantees Approval for an Extra Fee",
+    summary: "A supposed travel consultant promises a guaranteed visa and priority embassy appointment, then demands escalating fees and sensitive documents through unofficial channels.",
+    scenarioBrief: "You are planning to travel abroad and find a consultant advertising fast visa processing. The agent claims to have special access to an embassy appointment system and guarantees approval if you pay a service fee immediately. They send a polished approval letter template, ask for your passport bio-data page and bank statement through a personal messaging account, and later demand an extra payment to release an appointment slot. The agent tells you not to contact the embassy or use its official booking portal because that could cancel your application. You must distinguish legitimate assistance from impersonation, verify the process and protect your identity documents.",
+    learnerContext: "Visa consultancy impersonation, appointment fraud and identity-document harvesting • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Recognise false guarantees and fabricated priority-access claims in visa consultancy offers.",
+      "Verify visa procedures, appointment channels and authorised representatives through official embassy or government sources.",
+      "Protect passport copies, bank statements and other identity documents from unnecessary disclosure.",
+      "Respond safely to escalating fee demands and preserve evidence if money or documents have been exposed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-visa-agent-001",
+        promptTitle: "Assess the guaranteed visa service",
+        instructions: "Review the fictional advertisement and follow-up message. All names, fees, references, contact details and sample documents are invented for training and do not identify a real consultant, embassy or visa programme.",
+        simulatedEvidence: [
+          {
+            label: "Fictional visa consultancy advertisement",
+            filename: "SIMULATED_visa_agent_advert.txt",
+            content: "[SIMULATED ADVERTISEMENT — FICTIONAL]\nFAST-TRACK VISA APPROVAL — LIMITED EMBASSY SLOTS\n\nWe guarantee visa approval within seven working days through our special embassy desk. Pay ₦280,000 today to secure your slot. No need to visit the official portal or contact the embassy; our internal team handles everything. Rejections are impossible when you use our priority channel.\n\nTraining clues: no private consultant can honestly guarantee an independent government's visa decision. Claims of secret access and instructions to avoid official channels require verification.",
+            simulated: true
+          },
+          {
+            label: "Fictional agent follow-up",
+            filename: "SIMULATED_visa_agent_followup.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nAgent: Your file is pre-approved. Send your passport bio-data page, recent bank statement and date of birth here.\nAgent: The appointment slot has now attracted another applicant. Transfer an additional ₦95,000 to my personal account to lock it.\nAgent: Do not log in to the embassy portal because it may disrupt our internal booking.\n\nNo official application reference, verifiable appointment confirmation or written explanation of the service is provided.\n\nTraining clues: sensitive document collection, escalating personal-account fees, fabricated pre-approval and discouragement of official verification are serious warning signs.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "visa-agent-q1",
+            question: "What is the safest way to verify the agent's claim and protect your application?",
+            options: [
+              { id: "a", text: "Pay the extra fee because the agent says your application is already pre-approved" },
+              { id: "b", text: "Check current visa and appointment procedures through the official embassy or government website, verify any representative through an official channel, and submit documents only through the confirmed process" },
+              { id: "c", text: "Send the passport and bank statement first, then verify the agent after receiving an appointment date" }
+            ],
+            correctOptionId: "b",
+            explanation: "Visa decisions are made by the relevant government authority, not guaranteed by a private agent. Official sources establish the genuine process and help prevent unnecessary document disclosure and payment to impostors."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "visa-agent-1",
+        stageKey: "guaranteed-visa-offer",
+        type: "decision",
+        title: "A consultant promises guaranteed approval",
+        prompt: "A travel consultant promises a visa within seven working days through a special embassy desk. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "visa-agent-1a",
+            optionKey: "verify-official-visa-process",
+            optionText: "Pause payment and independently check the visa process and appointment procedure on the relevant embassy or government website.",
+            feedback: "Correct. The official authority controls visa decisions and publishes the genuine application process.",
+            consequence: "You avoid treating a private agent's guarantee as an official decision.",
+            nextStageId: "visa-agent-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "visa-agent-1b",
+            optionKey: "pay-for-guaranteed-approval",
+            optionText: "Pay immediately because the agent claims to have special access that ordinary applicants cannot obtain.",
+            feedback: "A claim of secret access does not establish authority. No private consultant can guarantee an independent government's visa decision.",
+            consequence: "You risk paying for a fabricated service or appointment.",
+            nextStageId: "visa-agent-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "visa-agent-2a",
+        stageKey: "representative-authorisation",
+        type: "decision",
+        title: "You check whether the agent is authorised",
+        prompt: "The agent sends a badge and says they work with an embassy liaison office. How should you verify this?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "visa-agent-2a1",
+            optionKey: "confirm-representative-officially",
+            optionText: "Use contact details published by the embassy or relevant government authority to check whether the named service provider is recognised or whether applicants must apply directly.",
+            feedback: "Correct. Verify the precise role and authority through the institution that would recognise it.",
+            consequence: "You establish whether the claimed relationship exists without relying on the agent's own materials.",
+            nextStageId: "visa-agent-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "visa-agent-2a2",
+            optionKey: "trust-agent-badge",
+            optionText: "Accept the badge because it contains an embassy-style logo and a staff identification number.",
+            feedback: "Logos and identification numbers can be copied. Only the relevant authority can confirm whether a representative is recognised.",
+            consequence: "You may mistake fabricated credentials for official authorisation.",
+            nextStageId: "visa-agent-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "visa-agent-2b",
+        stageKey: "escalating-appointment-fee",
+        type: "decision",
+        title: "The agent demands an extra appointment fee",
+        prompt: "After your initial payment, the agent says another applicant is about to take your slot and asks for an additional ₦95,000 into a personal account. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "visa-agent-2b1",
+            optionKey: "stop-and-check-payment-claim",
+            optionText: "Do not send more money. Verify whether an appointment exists through the official booking system and contact your bank about the earlier payment if you suspect fraud.",
+            feedback: "Correct. Escalating urgency and additional personal-account fees are reasons to stop and verify, not to pay faster.",
+            consequence: "You limit further financial exposure and begin checking the claimed appointment independently.",
+            nextStageId: "visa-agent-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "visa-agent-2b2",
+            optionKey: "pay-to-protect-first-fee",
+            optionText: "Pay the extra amount because you have already paid the first fee and do not want to lose it.",
+            feedback: "This exploits the sunk-cost effect. Another payment does not make the original claim genuine.",
+            consequence: "You may lose additional money to repeated fabricated charges.",
+            nextStageId: "visa-agent-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "visa-agent-3a",
+        stageKey: "official-appointment-check",
+        type: "decision",
+        title: "You inspect the appointment process",
+        prompt: "The official website describes an online appointment process, but the agent insists their private desk bypasses it. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "visa-agent-3a1",
+            optionKey: "follow-published-official-process",
+            optionText: "Follow the published official process or ask the authority through its verified contact channel whether any approved alternative exists.",
+            feedback: "Correct. Do not accept an unofficial bypass unless the responsible authority independently confirms it.",
+            consequence: "You keep control of the application through a verifiable process.",
+            nextStageId: "visa-agent-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "visa-agent-3a2",
+            optionKey: "accept-secret-booking-route",
+            optionText: "Use the private route because the agent says the official process is slower for ordinary applicants.",
+            feedback: "A secret route that cannot be confirmed by the authority is not reliable evidence of priority access.",
+            consequence: "You may hand money and documents to an impersonator.",
+            nextStageId: "visa-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "visa-agent-3b",
+        stageKey: "credential-refusal",
+        type: "decision",
+        title: "The agent refuses independent confirmation",
+        prompt: "The agent says their authorisation is confidential and warns that contacting the embassy will cancel your application. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "visa-agent-3b1",
+            optionKey: "ignore-intimidation-verify",
+            optionText: "Do not accept the warning as authoritative. Contact the embassy using its published official details and ask how to verify representatives and appointments.",
+            feedback: "Correct. An agent cannot establish their own legitimacy by forbidding independent checks.",
+            consequence: "You resist intimidation and return to a trusted verification channel.",
+            nextStageId: "visa-agent-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "visa-agent-3b2",
+            optionKey: "avoid-embassy-contact",
+            optionText: "Avoid contacting the embassy because the agent says doing so could cancel your application.",
+            feedback: "The threat is designed to isolate you from the institution that can verify the process.",
+            consequence: "You remain dependent on the unverified agent's claims.",
+            nextStageId: "visa-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "visa-agent-3c",
+        stageKey: "passport-document-request",
+        type: "decision",
+        title: "The agent asks for your passport and bank statement",
+        prompt: "The agent asks you to send your passport bio-data page and bank statement through a personal messaging account before providing an official application reference. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "visa-agent-3c1",
+            optionKey: "use-confirmed-document-channel",
+            optionText: "Do not send the documents through that chat. Confirm the required documents and submission channel through the official process, and share only what is necessary through the verified route.",
+            feedback: "Correct. Passport and financial documents are sensitive identity information. Confirm necessity and the recipient before disclosure.",
+            consequence: "You reduce the chance of identity-document misuse or unnecessary data collection.",
+            nextStageId: "visa-agent-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "visa-agent-3c2",
+            optionKey: "send-documents-to-agent",
+            optionText: "Send all requested documents because the agent says they are needed to generate your appointment.",
+            feedback: "Do not disclose sensitive documents to an unverified recipient. A convincing explanation does not establish the agent's authority or data-handling practices.",
+            consequence: "Your identity and financial information may be copied or misused.",
+            nextStageId: "visa-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "visa-agent-3d",
+        stageKey: "payment-already-made-response",
+        type: "decision",
+        title: "You have already paid the agent",
+        prompt: "You paid the first fee and now suspect the agent is fraudulent. They continue asking for money and have your passport scan. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "visa-agent-3d1",
+            optionKey: "notify-bank-and-protect-identity",
+            optionText: "Stop further payments, contact your bank through its official channel, preserve the conversation and receipts, and seek guidance from the relevant authority on reporting the document exposure.",
+            feedback: "Correct. Promptly notify the bank and preserve evidence. Ask the relevant authority what steps are appropriate for the exposed identity document.",
+            consequence: "You limit further payment exposure and create a record for follow-up. Recovery of funds is not guaranteed.",
+            nextStageId: "visa-agent-contained",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "visa-agent-3d2",
+            optionKey: "pay-final-release-fee",
+            optionText: "Pay the final release fee because the agent already has your passport scan and may otherwise delay your application.",
+            feedback: "Do not let possession of your document become leverage for another payment. Verify and report the situation through official channels.",
+            consequence: "You may suffer further financial loss while the identity-document exposure remains unresolved.",
+            nextStageId: "visa-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "visa-agent-safe",
+        stageKey: "safe-verification-outcome",
+        type: "outcome",
+        title: "The visa process is verified independently",
+        prompt: "You checked the visa and appointment procedure with the relevant authority, did not rely on a guaranteed-approval claim, and limited document sharing to the confirmed official process. Use a representative only when their role and handling of your documents can be independently verified.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "visa-agent-contained",
+        stageKey: "payment-and-identity-response-outcome",
+        type: "outcome",
+        title: "Payment and document exposure addressed",
+        prompt: "You stopped further transfers, contacted your bank and preserved the messages and receipts. Follow the bank's advice and ask the relevant authority about appropriate steps for the exposed passport information. A refund or prevention of identity misuse is not guaranteed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "visa-agent-risk",
+        stageKey: "visa-fraud-exposure-outcome",
+        type: "outcome",
+        title: "The visa offer created significant exposure",
+        prompt: "The agent's authority, appointment claim or document-handling process was not independently verified. Stop further payments and disclosures, contact your bank promptly if money was sent, seek official guidance about exposed identity documents, and preserve all evidence.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
