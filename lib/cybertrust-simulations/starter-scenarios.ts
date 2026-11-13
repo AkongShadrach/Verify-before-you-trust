@@ -10264,5 +10264,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-solar-energy-agent-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-solar-energy-installation-agent",
+    title: "The Solar Energy Agent Offering a Discounted Installation",
+    summary: "A purported solar installer claims to have a limited government-backed package, but uses pressure, unverifiable credentials, an unusual payment route and requests for sensitive account information.",
+    scenarioBrief: "Your household or small business is seeking a solar and inverter system because of unreliable electricity supply. A representative contacts you claiming to be an accredited installer participating in a subsidised energy programme. They offer a large discount if you pay a booking deposit today. They send a polished brochure, photos of installations and a certificate image, but the company details are inconsistent. They also ask you to pay into an individual's account and later request an OTP to confirm your subsidy registration. You must investigate the offer, verify the installer and programme independently, and respond safely if a payment or sensitive information has already been exposed.",
+    learnerContext: "Solar installation impersonation, fake subsidy offers and advance-fee fraud • Nigeria",
+    difficulty: "advanced",
+    estimatedMinutes: 12,
+    learningObjectives: [
+      "Assess layered credibility signals in a high-value solar installation offer without relying on brochures, testimonials or copied credentials.",
+      "Independently verify a business, installer qualifications, programme participation and written project terms.",
+      "Recognise payment diversion, urgency, identity harvesting and OTP theft in a staged sales process.",
+      "Coordinate payment-provider notification, evidence preservation and appropriate reporting after suspected fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-solar-agent-001",
+        promptTitle: "Investigate the solar installation offer",
+        instructions: "Review the fictional sales message, quotation and credential notes. All business names, programme names, certificate references, contacts and prices are invented for training and do not identify a real installer or government programme.",
+        simulatedEvidence: [
+          {
+            label: "Fictional solar sales message",
+            filename: "SIMULATED_solar_subsidy_offer.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nSOLAR ACCESS SUPPORT — PRIORITY INSTALLATION WINDOW\n\nCongratulations. Your area has been selected for a subsidised 5kVA solar package. Pay a refundable booking deposit of ₦185,000 today to reserve the discounted installation slot. The balance can be paid after installation. Only 12 slots remain and the allocation closes at 6:00 PM.\n\nTransfer to: Chinedu Okafor — Personal account\nReference: SOLAR-ACCESS-24\n\nSend your transfer receipt, NIN slip and the OTP you receive so our registration desk can activate the subsidy. Do not contact the programme office directly; all registrations are handled by field agents.\n\nTraining clues: a high-value purchase, urgency, personal-account payment, identity-document request, OTP request and discouragement of independent verification all require scrutiny.",
+            simulated: true
+          },
+          {
+            label: "Fictional quotation and credential notes",
+            filename: "SIMULATED_solar_quote_and_checks.txt",
+            content: "[SIMULATED DOCUMENT — FICTIONAL]\nVendor name on brochure: BrightGrid Solar Solutions\nName on payment instruction: Chinedu Okafor\nQuotation: 5kVA inverter, battery bank and panels — ₦1,850,000\nSite survey: Not yet completed\nEquipment make and model: Described only as 'premium imported'\nWarranty: 'Lifetime support' with no written terms\n\nThe brochure displays an accreditation badge and photographs of completed installations. The certificate image has no independently checkable register entry. The company name on the quotation differs slightly from the name on the social-media page. The agent has not supplied a verifiable business address or a detailed bill of quantities.\n\nTraining clues: marketing materials and photos can be copied. Confirm legal business identity, any claimed accreditation or programme participation, equipment specifications, installation scope, warranty and payment beneficiary independently before committing.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "solar-agent-q1",
+            question: "Which verification approach best addresses the combined risks in this offer before any deposit is paid?",
+            options: [
+              { id: "a", text: "Rely on the brochure, installation photos and certificate image because they look professional" },
+              { id: "b", text: "Independently verify the business and any claimed programme or accreditation, obtain a site survey and itemised written specification, confirm warranty terms, and pay only a verified business beneficiary under a documented agreement" },
+              { id: "c", text: "Pay the personal account but write 'solar installation' in the transfer narration so the payment is protected" }
+            ],
+            correctOptionId: "b",
+            explanation: "A high-value installation requires layered due diligence. Independently check the business and claimed affiliations, validate the equipment and written scope, and ensure the beneficiary matches the verified contracting entity. A transfer narration does not authenticate the recipient or guarantee recovery."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "solar-agent-1",
+        stageKey: "subsidised-solar-approach",
+        type: "decision",
+        title: "A subsidised solar package is offered",
+        prompt: "A field agent says your area has been selected for a government-backed solar package and asks for a deposit before the allocation closes today. What is your first move?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "solar-agent-1a",
+            optionKey: "pause-and-verify-programme",
+            optionText: "Make no payment yet. Independently identify the named programme and verify the offer with the responsible organisation through contact details obtained separately.",
+            feedback: "Correct. A claimed subsidy or public programme must be verified with the responsible organisation, not solely through the agent promoting it.",
+            consequence: "You prevent urgency from replacing independent verification of the programme and the seller.",
+            nextStageId: "solar-agent-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "solar-agent-1b",
+            optionKey: "reserve-before-deadline",
+            optionText: "Pay immediately to secure the limited slot, then verify the programme after receiving a booking confirmation.",
+            feedback: "A deadline and booking confirmation do not establish legitimacy. A fraudulent operator can issue convincing receipts and confirmations.",
+            consequence: "You risk losing a substantial deposit before confirming that the programme or installer exists.",
+            nextStageId: "solar-agent-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "solar-agent-2a",
+        stageKey: "programme-claim-verification",
+        type: "decision",
+        title: "The agent claims official programme backing",
+        prompt: "The agent sends a badge and says the programme office does not deal directly with applicants. How should you test this claim?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "solar-agent-2a1",
+            optionKey: "confirm-with-programme-owner",
+            optionText: "Find the programme owner through an independently verified government or institutional source and ask whether this vendor and offer are authorised.",
+            feedback: "Correct. Confirm the exact programme, vendor relationship and application process with the organisation responsible for it.",
+            consequence: "You test the central claim using a source that is independent of the salesperson.",
+            nextStageId: "solar-agent-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "solar-agent-2a2",
+            optionKey: "accept-agent-certificate",
+            optionText: "Accept the certificate image and badge as proof because they contain official-looking logos and reference numbers.",
+            feedback: "Images and reference numbers can be copied or fabricated. A credential must be checked against the issuer's own records.",
+            consequence: "You may mistake fabricated or misused branding for genuine programme approval.",
+            nextStageId: "solar-agent-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "solar-agent-2b",
+        stageKey: "deposit-payment-request",
+        type: "decision",
+        title: "The deposit instructions arrive",
+        prompt: "The agent says the company account is temporarily unavailable and provides a personal bank account for the booking deposit. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "solar-agent-2b1",
+            optionKey: "refuse-personal-beneficiary",
+            optionText: "Do not transfer to the personal account. Pause the transaction and independently verify the contracting business, beneficiary and payment terms.",
+            feedback: "Correct. A beneficiary mismatch is a material risk, especially for a high-value purchase. Resolve it through independently verified business contacts and documentation.",
+            consequence: "You avoid sending the deposit to an individual whose connection to the purported company has not been established.",
+            nextStageId: "solar-agent-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "solar-agent-2b2",
+            optionKey: "pay-personal-account",
+            optionText: "Pay the personal account because the agent says the company account is undergoing maintenance.",
+            feedback: "An explanation from the same unverified seller does not validate the beneficiary. A transfer receipt is not proof of a legitimate contract.",
+            consequence: "Your deposit may go to an unrelated or attacker-controlled account, making resolution difficult.",
+            nextStageId: "solar-agent-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "solar-agent-3a",
+        stageKey: "vendor-due-diligence",
+        type: "decision",
+        title: "You begin checking the installer",
+        prompt: "The programme owner cannot immediately confirm the agent. The seller's brochure has a different company spelling from its social-media page. What is the strongest next step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "solar-agent-3a1",
+            optionKey: "verify-legal-identity-and-installation",
+            optionText: "Check the exact legal business identity through an appropriate official registry, verify any claimed technical credentials with the issuer, and request a verifiable address and references you can independently contact.",
+            feedback: "Correct. Resolve identity inconsistencies and validate each material credential with the organisation that issued it. Do not assume registry status alone proves technical competence or programme approval.",
+            consequence: "You build a stronger evidence-based picture of who would contract with you and perform the installation.",
+            nextStageId: "solar-agent-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "solar-agent-3a2",
+            optionKey: "trust-social-proof",
+            optionText: "Accept the social-media page and installation photographs because they show completed projects and customer comments.",
+            feedback: "Photographs, testimonials and social accounts can be copied, staged or purchased. They do not resolve the inconsistent identity or verify the claimed affiliation.",
+            consequence: "You may proceed with a seller whose identity, competence and programme status remain uncertain.",
+            nextStageId: "solar-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "solar-agent-3b",
+        stageKey: "credential-image-challenge",
+        type: "decision",
+        title: "The accreditation image looks genuine",
+        prompt: "The agent refuses to provide an issuer contact and says the certificate cannot be checked because it is an internal programme document. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "solar-agent-3b1",
+            optionKey: "withhold-commitment-until-verified",
+            optionText: "Treat the credential as unverified and make no commitment until the issuer or programme owner confirms it through an independent channel.",
+            feedback: "Correct. A seller's refusal or inability to support verification is a reason to pause, not a reason to lower the standard.",
+            consequence: "You avoid relying on a credential that cannot be authenticated.",
+            nextStageId: "solar-agent-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "solar-agent-3b2",
+            optionKey: "accept-confidentiality-explanation",
+            optionText: "Accept the explanation and proceed because internal certificates are normally confidential.",
+            feedback: "Confidentiality does not prevent a legitimate issuer from confirming whether a business is authorised, where such confirmation is available.",
+            consequence: "You may allow an unverifiable credential to justify a costly commitment.",
+            nextStageId: "solar-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "solar-agent-3c",
+        stageKey: "technical-quotation-review",
+        type: "decision",
+        title: "The seller sends a revised quotation",
+        prompt: "The revised quotation still says only 'premium imported equipment' and promises lifetime support, with no exact models, battery capacity, installation scope or written warranty. What is the appropriate response?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "solar-agent-3c1",
+            optionKey: "require-itemised-specification-and-terms",
+            optionText: "Request a site assessment, itemised bill of quantities, exact equipment make and model, system capacity, installation scope, written warranty and maintenance terms before comparing suppliers.",
+            feedback: "Correct. Technical and contractual detail is essential to assess value, compatibility and the seller's obligations. Verify product claims with manufacturers or authorised channels where possible.",
+            consequence: "You reduce the risk of paying for an undefined system or relying on promises that cannot be enforced clearly.",
+            nextStageId: "solar-agent-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "solar-agent-3c2",
+            optionKey: "accept-vague-package",
+            optionText: "Accept the package because the quoted capacity and lifetime-support promise sound sufficient.",
+            feedback: "Vague specifications make it difficult to know what will be installed or what support is actually promised.",
+            consequence: "You may receive unsuitable, substituted or incomplete equipment with unclear recourse.",
+            nextStageId: "solar-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "solar-agent-3d",
+        stageKey: "payment-or-otp-exposure",
+        type: "decision",
+        title: "The agent requests an OTP after payment",
+        prompt: "After your transfer, the agent asks for the OTP sent to your phone, saying it is needed to activate the subsidy registration. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "solar-agent-3d1",
+            optionKey: "refuse-otp-and-contact-bank",
+            optionText: "Do not disclose or enter the OTP. Contact your bank immediately through its official channel, explain the transfer and request guidance on securing your account; preserve the messages and payment receipt.",
+            feedback: "Correct. An OTP can authorise account access or a transaction. Promptly tell the bank what happened and follow its protective guidance.",
+            consequence: "You limit the risk of additional account compromise and preserve evidence. Recovery of the deposit is not guaranteed.",
+            nextStageId: "solar-agent-contained",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "solar-agent-3d2",
+            optionKey: "share-otp-for-registration",
+            optionText: "Send the OTP because the agent says the deposit is already paid and the code only completes registration.",
+            feedback: "Never disclose an OTP to an agent. It may approve a login, password reset or financial transaction unrelated to receiving a subsidy.",
+            consequence: "An attacker may use the code to access an account or authorise further transactions.",
+            nextStageId: "solar-agent-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 40
+          }
+        ]
+      },
+      {
+        id: "solar-agent-safe",
+        stageKey: "safe-due-diligence-outcome",
+        type: "outcome",
+        title: "The offer is held for proper verification",
+        prompt: "You did not rely on the seller's urgency or promotional materials. You required independent confirmation of the programme and business, resolved identity inconsistencies, requested a site survey and detailed written specifications, and refused an unverified personal-account payment. Proceed only if the checks and contract terms are satisfactory.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "solar-agent-contained",
+        stageKey: "exposure-response-outcome",
+        type: "outcome",
+        title: "The immediate account risk is addressed",
+        prompt: "You refused to share the OTP and contacted your bank promptly after the transfer. Follow the bank's advice, retain transaction references and all communications, and report the suspected impersonation through appropriate channels. A bank may be able to advise on available action, but a refund or recovery is not guaranteed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "solar-agent-risk",
+        stageKey: "solar-fraud-exposure-outcome",
+        type: "outcome",
+        title: "The solar offer created significant exposure",
+        prompt: "The seller's identity, programme claim, payment beneficiary or technical promises were not adequately verified. Stop further payments and contact your bank immediately if money or account information was exposed. Preserve the advertisement, messages, quotation, account details and transaction records, and report the suspected fraud through appropriate channels.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
