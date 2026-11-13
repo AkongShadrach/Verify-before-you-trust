@@ -27477,4 +27477,294 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-p2p-escrow-release-fee-029",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-p2p-escrow-release-fee",
+  "title": "Fake Pi P2P Escrow Demands a Release Fee",
+  "summary": "A supposed Pi P2P escrow service claims it is holding a buyer's payment but demands extra Pi to release the transaction or unlock the goods.",
+  "scenarioBrief": "You find a seller in a social-media group advertising a laptop for Pi. The seller says they use a special Pi P2P escrow service to protect both sides. They send you to a separate website and provide a wallet address labelled as the escrow wallet. The site displays a convincing order page and says your Pi will be held safely until the goods are delivered. After you send Pi to the address, the page changes to “payment pending” and asks for an additional release or network-clearance fee before the order can proceed. The seller says the fee is refundable and warns that your order will be cancelled if you delay. You cannot find the escrow service independently through trusted official sources, and the wallet address is controlled by someone you do not know.",
+  "learnerContext": "A website calling itself escrow does not prove that it is a legitimate or independently operated escrow service. A crypto transfer to an address supplied by an unknown seller may be irreversible. Scammers can fabricate order dashboards, payment confirmations and refundable-fee explanations to pressure victims into sending more funds. Verify the marketplace and escrow provider independently before any transaction, check the exact receiving address and transaction details, and do not send additional funds to release a payment or goods when the arrangement cannot be verified. Preserve transaction hashes, wallet addresses, messages and screenshots. Report suspected fraud through appropriate official channels; do not trust anyone demanding another fee to recover funds.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Recognise fake escrow websites and fabricated transaction dashboards in Pi P2P trades.",
+    "Identify extra release, clearance or refundable fees as potential advance-fee fraud.",
+    "Understand the risks of sending Pi to an unverified wallet address.",
+    "Preserve transaction evidence and respond safely after a suspicious transfer."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-escrow-029",
+      "promptTitle": "Examine the P2P escrow payment evidence",
+      "instructions": "Inspect the simulated order page and seller messages. Determine whether the escrow arrangement is independently verifiable and whether the extra payment request is legitimate.",
+      "simulatedEvidence": [
+        {
+          "label": "Seller's offer",
+          "simulated": true,
+          "filename": "p2p-laptop-offer.txt",
+          "content": "Laptop available. I accept Pi. For buyer and seller protection, we use our private Pi P2P escrow partner. You send Pi to the escrow wallet and the seller releases the laptop after the platform confirms payment."
+        },
+        {
+          "label": "Escrow dashboard",
+          "simulated": true,
+          "filename": "escrow-order-status.txt",
+          "content": "ORDER #P2P-8821 — Pi payment detected. Status: HOLD. To release this transaction, pay the refundable network clearance fee to the wallet address shown below. Failure to complete within 20 minutes may result in order cancellation."
+        },
+        {
+          "label": "Seller's follow-up",
+          "simulated": true,
+          "filename": "seller-release-pressure.txt",
+          "content": "The escrow agent says your Pi is safe. Just pay the small release fee and it will be returned with the order. I cannot ship until the dashboard changes to RELEASED."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-escrow-evidence-q1",
+          "question": "What is the strongest warning sign in the dashboard?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The order has a reference number."
+            },
+            {
+              "id": "b",
+              "text": "It demands another payment to release a transaction and uses a short deadline."
+            },
+            {
+              "id": "c",
+              "text": "The seller accepts Pi."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A demand for an extra fee after the initial transfer, especially with urgency and a promise that it is refundable, is consistent with advance-fee fraud."
+        },
+        {
+          "id": "pi-escrow-evidence-q2",
+          "question": "What evidence is most useful to preserve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the seller's profile photograph."
+            },
+            {
+              "id": "b",
+              "text": "The transaction hash, receiving address, messages, website details and screenshots."
+            },
+            {
+              "id": "c",
+              "text": "A new message asking the seller to hurry."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Transaction identifiers, wallet addresses, communications and page evidence help document what happened and support a report."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-escrow-029-d1",
+      "stageKey": "seller-introduces-private-escrow",
+      "type": "decision",
+      "title": "The seller introduces an escrow partner",
+      "prompt": "A seller says their private escrow website protects Pi buyers and sellers. You have never heard of the service. What should you do before sending any Pi?",
+      "isEntry": true,
+      "stageOrder": 0,
+      "options": [
+        {
+          "id": "pi-escrow-029-d1a",
+          "optionKey": "verify-escrow-independently",
+          "optionText": "Pause the trade and independently verify the marketplace and escrow provider, including who operates it and how its protection works.",
+          "feedback": "Correct. A seller-provided link and a professional-looking website do not establish that an escrow service is genuine or independent.",
+          "consequence": "You avoid sending Pi into an arrangement you cannot verify.",
+          "nextStageId": "pi-escrow-029-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-escrow-029-d1b",
+          "optionKey": "trust-seller-recommendation",
+          "optionText": "Use the escrow site because the seller says it is their normal process.",
+          "feedback": "The seller may be operating the fake escrow site or working with its operator. Verify the service independently rather than relying on the seller's assurance.",
+          "consequence": "You enter a transaction flow controlled by an unknown party.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 22
+        },
+        {
+          "id": "pi-escrow-029-d1c",
+          "optionKey": "send-small-test-payment",
+          "optionText": "Send a small amount first to test whether the escrow service works.",
+          "feedback": "A small test transfer can still be lost and may encourage you to send the full amount. Do not use an unverified wallet address.",
+          "consequence": "You expose funds to an unverified recipient.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "pi-escrow-029-d2",
+      "stageKey": "verify-recipient-before-transfer",
+      "type": "decision",
+      "title": "The escrow wallet address is provided",
+      "prompt": "The seller sends a wallet address and says it belongs to the escrow company. You cannot independently confirm the company or its control of the address. What is the safest choice?",
+      "isEntry": false,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-escrow-029-d2a",
+          "optionKey": "do-not-send-to-unverified-address",
+          "optionText": "Do not send Pi. Continue only if the service and transaction process can be independently verified through trusted sources.",
+          "feedback": "Correct. A wallet address displayed on a seller-controlled page may belong to the scammer. Verify the recipient and the complete transaction details before considering a transfer.",
+          "consequence": "You avoid an irreversible transfer to an unknown wallet.",
+          "nextStageId": "pi-escrow-029-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-escrow-029-d2b",
+          "optionKey": "send-because-dashboard-looks-real",
+          "optionText": "Send the Pi because the website displays an order number and escrow balance.",
+          "feedback": "A dashboard can be fabricated. It does not prove that the displayed balance is real or that the wallet is controlled by an independent escrow provider.",
+          "consequence": "Your Pi may be transferred directly to the scammer.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 42
+        },
+        {
+          "id": "pi-escrow-029-d2c",
+          "optionKey": "trust-address-from-seller",
+          "optionText": "Trust the address because the seller has used it for other buyers.",
+          "feedback": "Claims about previous buyers are not independent verification. The seller may be inventing testimonials or using accomplice accounts.",
+          "consequence": "You rely on unverifiable claims when transferring crypto.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "pi-escrow-029-d3",
+      "stageKey": "additional-release-fee-request",
+      "type": "decision",
+      "title": "A new fee appears after payment",
+      "prompt": "Imagine you already sent Pi. The dashboard now says the payment is on hold and demands a refundable network-clearance fee within 20 minutes. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-escrow-029-d3a",
+          "optionKey": "refuse-additional-fee-preserve-evidence",
+          "optionText": "Do not send more Pi. Preserve the transaction hash, receiving address, messages and dashboard evidence, then report the suspected fraud.",
+          "feedback": "Correct. An extra payment demanded to release an earlier payment is a major warning sign. Sending more funds may deepen the loss.",
+          "consequence": "You stop the payment escalation and preserve evidence for reporting.",
+          "nextStageId": "pi-escrow-029-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-escrow-029-d3b",
+          "optionKey": "pay-refundable-clearance-fee",
+          "optionText": "Pay the fee because the dashboard says it will be refunded with the order.",
+          "feedback": "The refund promise is controlled by the same unverified service. There is no assurance that paying will release the order or return the fee.",
+          "consequence": "You may lose another transfer to the same scammer.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        },
+        {
+          "id": "pi-escrow-029-d3c",
+          "optionKey": "ask-seller-to-pay-half",
+          "optionText": "Agree to split the fee with the seller so the order can be released quickly.",
+          "feedback": "Splitting the demanded fee does not make the service legitimate. The seller may be part of the scheme and the additional transfer remains unverified.",
+          "consequence": "You continue funding a potentially fraudulent process.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-escrow-029-d4",
+      "stageKey": "respond-after-suspicious-transfer",
+      "type": "decision",
+      "title": "The seller offers to recover your Pi",
+      "prompt": "After you refuse the release fee, the seller says a recovery agent can reverse the transfer if you pay a separate recovery charge or share your wallet passphrase. What should you do?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-escrow-029-d4a",
+          "optionKey": "reject-recovery-scam-report-officially",
+          "optionText": "Reject the offer, never share your passphrase, keep all evidence and report the incident through appropriate official channels.",
+          "feedback": "Correct. A stranger cannot be trusted to reverse a blockchain transfer, and a recovery fee or passphrase request may be a second scam.",
+          "consequence": "You avoid further exposure and retain evidence for an official report.",
+          "nextStageId": "pi-escrow-029-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-escrow-029-d4b",
+          "optionKey": "pay-recovery-agent",
+          "optionText": "Pay the recovery charge because you need the original Pi returned.",
+          "feedback": "Scammers often target victims again with recovery promises. There is no guarantee that the agent can recover funds.",
+          "consequence": "You may lose additional funds without recovering the original transfer.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        },
+        {
+          "id": "pi-escrow-029-d4c",
+          "optionKey": "share-passphrase-for-recovery",
+          "optionText": "Give the recovery agent your wallet passphrase so they can locate the transaction.",
+          "feedback": "A wallet passphrase is not needed to inspect a public transaction and must never be disclosed. Sharing it can give someone control of your wallet.",
+          "consequence": "Your remaining wallet assets may be exposed to theft.",
+          "nextStageId": "pi-escrow-029-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 48
+        }
+      ]
+    },
+    {
+      "id": "pi-escrow-029-safe",
+      "stageKey": "fake-escrow-payment-escalation-stopped",
+      "type": "outcome",
+      "title": "You stopped the fake escrow payment",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused to trust an unverified escrow provider, did not send Pi to an unknown address, and rejected the extra release and recovery fees. If a transfer had already occurred, you preserved the transaction hash, destination address, messages and website evidence and reported the suspected fraud. Never disclose your wallet passphrase to an escrow operator or recovery agent. Verify every service and recipient independently before authorising a crypto transfer.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-escrow-029-risk",
+      "stageKey": "fake-escrow-additional-payment-loss",
+      "type": "outcome",
+      "title": "You may have lost Pi to a fake escrow service",
+      "riskOutcomeScore": 98,
+      "prompt": "The seller or fake escrow operator may control the receiving wallet and may continue demanding release or recovery fees. Stop sending funds and stop sharing information. Preserve transaction hashes, wallet addresses, messages, website details and screenshots. Report the incident through appropriate official channels. Do not trust anyone promising guaranteed recovery in exchange for another payment or your wallet passphrase. A completed blockchain transfer may not be reversible.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
