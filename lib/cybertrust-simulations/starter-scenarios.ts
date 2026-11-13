@@ -22853,5 +22853,236 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-agent-collusion-008",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-pos-agent-and-the-mysterious-refund",
+    "title": "The POS Agent and the Mysterious Refund",
+    "summary": "A POS operator claims a customer was overcharged and asks them to approve a second transaction to receive a refund.",
+    "scenarioBrief": "You withdraw ₦20,000 from a POS outlet. The agent hands you the cash and a receipt. A few minutes later, the agent calls you back and says the terminal processed the withdrawal twice, even though your bank alert shows only one debit. The agent says they can reverse the extra transaction immediately if you insert your card again and approve a prompt on the terminal. They claim the prompt is a refund confirmation. You check your banking app and see no second debit and no pending reversal. The agent becomes impatient and says the refund window will close if you delay. You must determine whether this is a genuine correction or an attempt to make you authorise another transaction.",
+    "learnerContext": "Never approve a transaction or enter a PIN merely because a merchant or agent calls it a refund. Check your own bank records and contact your bank through official channels. A refund should not require you to disclose an OTP, PIN or password. Preserve receipts and alerts, and report suspected manipulation promptly.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 12,
+    "learningObjectives": [
+      "Recognise refund and reversal claims used to induce unauthorised POS transactions.",
+      "Check transaction history before accepting claims of duplicate debits.",
+      "Refuse unexpected terminal prompts and protect PINs and OTPs.",
+      "Escalate disputed transactions through official bank channels and preserve evidence."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "pos-refund-evidence",
+        "promptTitle": "Examine the alleged duplicate transaction",
+        "instructions": "Compare your bank records with the POS agent's claim. Identify what has actually happened and what the terminal prompt may authorise.",
+        "simulatedEvidence": [
+          {
+            "label": "Original POS receipt",
+            "simulated": true,
+            "filename": "original-pos-receipt.txt",
+            "content": "[SIMULATED RECEIPT] Transaction: Cash withdrawal. Amount: ₦20,000.00. Status: Approved. Terminal ID: POS-882140. Time: 09:16."
+          },
+          {
+            "label": "Bank transaction history",
+            "simulated": true,
+            "filename": "bank-transaction-history.txt",
+            "content": "[SIMULATED BANK APP] One debit of ₦20,000.00 at 09:16. No second debit. No pending debit reversal or refund notification is visible at 09:25."
+          },
+          {
+            "label": "Agent's second terminal prompt",
+            "simulated": true,
+            "filename": "second-terminal-prompt.txt",
+            "content": "[SIMULATED TERMINAL] Transaction type: Purchase/Withdrawal. Amount: ₦20,000.00. Status: Awaiting cardholder authorisation. The screen does not identify the operation as a refund."
+          },
+          {
+            "label": "Agent's message",
+            "simulated": true,
+            "filename": "agent-refund-message.txt",
+            "content": "[SIMULATED MESSAGE] 'The machine made a mistake. Insert your card and approve this one quickly so I can refund you. The reversal period will close soon.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pos-refund-q1",
+            "question": "Which evidence most strongly contradicts the agent's claim that a duplicate debit needs to be refunded?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Your bank history shows only one debit, while the new terminal prompt is labelled as a purchase or withdrawal."
+              },
+              {
+                "id": "b",
+                "text": "The agent says the refund period is about to close."
+              },
+              {
+                "id": "c",
+                "text": "The original receipt contains a terminal ID."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "The bank history shows no duplicate debit, and the second prompt appears to request a new transaction rather than issue a refund. Do not approve it."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pos-refund-1",
+        "stageKey": "verify-claimed-duplicate-debit",
+        "type": "decision",
+        "title": "The agent claims you were debited twice",
+        "prompt": "Your bank app shows only one debit. The agent insists there was a second charge. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pos-refund-1a",
+            "optionKey": "trust-own-bank-history",
+            "optionText": "Check the transaction history and balance in your own bank app. Do not accept the duplicate-debit claim unless your bank records support it.",
+            "feedback": "Correct. Verify the claim against your own account records rather than relying on the agent's statement.",
+            "consequence": "You avoid acting on an unsupported claim of a second debit.",
+            "nextStageId": "pos-refund-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "pos-refund-1b",
+            "optionKey": "accept-agent-claim",
+            "optionText": "Assume the terminal made a mistake and follow the agent's refund instructions without checking your bank history.",
+            "feedback": "A merchant's claim is not proof of a duplicate debit. Always check your own account records before taking action.",
+            "consequence": "You may be drawn into authorising a transaction that is not a refund.",
+            "nextStageId": "pos-refund-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "pos-refund-2",
+        "stageKey": "inspect-new-terminal-operation",
+        "type": "decision",
+        "title": "The terminal asks you to approve another transaction",
+        "prompt": "The second terminal screen says Purchase/Withdrawal for ₦20,000, not Refund. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pos-refund-2a",
+            "optionKey": "cancel-unexpected-transaction",
+            "optionText": "Cancel the prompt and do not insert your card or authorise the transaction. Ask the agent to explain the discrepancy and contact your bank independently.",
+            "feedback": "Correct. The terminal is asking for a new purchase or withdrawal, not displaying a clear refund operation. Do not authorise an unfamiliar transaction.",
+            "consequence": "You avoid approving a second debit disguised as a refund.",
+            "nextStageId": "pos-refund-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -18
+          },
+          {
+            "id": "pos-refund-2b",
+            "optionKey": "approve-terminal-prompt",
+            "optionText": "Approve the prompt because the agent says it will return the money to your account.",
+            "feedback": "The prompt is labelled as a purchase or withdrawal. Approving it may authorise another debit rather than a refund.",
+            "consequence": "You may lose another ₦20,000.",
+            "nextStageId": "pos-refund-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 32
+          }
+        ]
+      },
+      {
+        "id": "pos-refund-3",
+        "stageKey": "protect-authentication-secrets",
+        "type": "decision",
+        "title": "The agent asks for your PIN to complete the refund",
+        "prompt": "The agent says the terminal needs your PIN and asks you to tell it to them so they can finish the process. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pos-refund-3a",
+            "optionKey": "never-disclose-pin-or-otp",
+            "optionText": "Refuse to disclose your PIN or OTP. Keep your card and phone with you and end the interaction if the agent continues pressuring you.",
+            "feedback": "Correct. Your PIN and OTP are confidential. No POS agent should ask you to reveal them verbally or through a message.",
+            "consequence": "Your authentication secrets remain protected.",
+            "nextStageId": "pos-refund-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "pos-refund-3b",
+            "optionKey": "tell-agent-pin",
+            "optionText": "Tell the agent your PIN because they say it is needed to process the reversal.",
+            "feedback": "A PIN can authorise transactions. Never disclose it to a POS operator, merchant or caller.",
+            "consequence": "Your card may be used for unauthorised transactions.",
+            "nextStageId": "pos-refund-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "pos-refund-4",
+        "stageKey": "escalate-through-bank",
+        "type": "decision",
+        "title": "The agent insists that the refund must happen immediately",
+        "prompt": "The agent continues to pressure you, but your bank app still shows only one debit. What is the safest next step?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pos-refund-4a",
+            "optionKey": "report-claim-to-bank",
+            "optionText": "Leave without approving another transaction. Contact your bank through its official app or independently verified contact details, provide the original receipt and explain the agent's claim.",
+            "feedback": "Correct. Your bank can verify whether any duplicate debit exists and advise on a legitimate dispute or refund process.",
+            "consequence": "The issue is handled independently, without authorising a suspicious second transaction.",
+            "nextStageId": "pos-refund-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "pos-refund-4b",
+            "optionKey": "follow-agent-under-pressure",
+            "optionText": "Continue with the agent's instructions because the refund may expire if you do not act immediately.",
+            "feedback": "Urgency is a common pressure tactic. A legitimate dispute should be verified through your bank, not rushed through an unexplained terminal prompt.",
+            "consequence": "You may authorise an additional unauthorised debit.",
+            "nextStageId": "pos-refund-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "pos-refund-safe",
+        "stageKey": "suspicious-refund-request-avoided",
+        "type": "outcome",
+        "title": "You avoid a second unauthorised transaction",
+        "riskOutcomeScore": 9,
+        "prompt": "You checked your bank history, recognised that the terminal was requesting a new transaction, kept your PIN private and contacted your bank independently. Preserve the original receipt and any messages from the agent. If a genuine duplicate debit later appears, report it through your bank's official dispute process and keep the case reference.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pos-refund-risk",
+        "stageKey": "suspicious-refund-transaction-approved",
+        "type": "outcome",
+        "title": "The supposed refund may become another debit",
+        "riskOutcomeScore": 94,
+        "prompt": "Approving an unexplained purchase or withdrawal prompt or disclosing your PIN could result in another loss. Stop interacting with the terminal. Contact your bank immediately through its official app or independently verified number, report any new debit or credential exposure, block or secure the card if advised, and preserve the receipts and transaction details.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
   }
 ];
