@@ -7937,6 +7937,150 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-lockscreen-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-lock-screen-that-shares-too-much",
+    title: "Your Lock Screen Is Sharing More Than You Think",
+    summary: "A lost phone exposes message previews and one-time codes because sensitive notifications are visible before the device is unlocked.",
+    scenarioBrief: "You are waiting in a crowded bus park when you notice someone glancing at your phone as notifications appear. A message preview displays a private conversation, and another notification shows part of a verification code. You usually keep your phone locked with a PIN, so you assumed your information was protected.",
+    learnerContext: "Everyday phone safety • Lock-screen privacy",
+    difficulty: "beginner",
+    estimatedMinutes: 5,
+    learningObjectives: [
+      "Understand that a locked phone can still reveal information through notification previews.",
+      "Configure lock-screen notifications to hide sensitive content.",
+      "Protect verification codes and review basic device-lock settings."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [],
+    stages: [
+      {
+        id: "lockscreen-1",
+        stageKey: "visible-notification",
+        type: "decision",
+        title: "A private message appears on your locked phone",
+        prompt: "Your phone is locked, but message previews and part of a one-time verification code are visible on the screen. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "lockscreen-1a",
+            optionKey: "hide-sensitive-previews",
+            optionText: "Change lock-screen notification settings to hide sensitive content until the phone is unlocked, and never share verification codes.",
+            feedback: "Correct. A screen lock does not automatically hide notification content. Restrict previews so someone nearby cannot read private messages or codes.",
+            consequence: "Sensitive notification details are no longer openly displayed on the lock screen.",
+            nextStageId: "lockscreen-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "lockscreen-1b",
+            optionKey: "leave-previews-visible",
+            optionText: "Leave the settings unchanged because only someone who unlocks the phone can see your information.",
+            feedback: "Incorrect. Depending on your settings, notifications can reveal information even while the phone remains locked.",
+            consequence: "People nearby may continue to see private message previews or verification codes.",
+            nextStageId: "lockscreen-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "lockscreen-2a",
+        stageKey: "review-notification-access",
+        type: "decision",
+        title: "Make the privacy setting consistent",
+        prompt: "You have hidden sensitive previews. What else is a sensible step to protect access to the phone?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "lockscreen-2a1",
+            optionKey: "strong-screen-lock",
+            optionText: "Use a strong PIN or password, keep biometric unlock protected by that credential, and check which apps are allowed to show sensitive notifications.",
+            feedback: "Good decision. A strong device lock and careful notification settings work together to reduce casual exposure.",
+            consequence: "Your device has stronger protection against both unauthorised access and lock-screen information leaks.",
+            nextStageId: "lockscreen-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "lockscreen-2a2",
+            optionKey: "share-code-for-convenience",
+            optionText: "Tell a trusted friend your verification codes so they can help if you are busy.",
+            feedback: "Never share one-time codes. They may authorise sign-ins, password resets or transactions.",
+            consequence: "Someone else could use a code to access or approve activity on an account.",
+            nextStageId: "lockscreen-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "lockscreen-2b",
+        stageKey: "correct-the-exposure",
+        type: "decision",
+        title: "Reconsider the exposure",
+        prompt: "You learn that notification previews can be read without unlocking the phone. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "lockscreen-2b1",
+            optionKey: "change-preview-settings",
+            optionText: "Open the phone's notification and lock-screen settings, hide sensitive content, and review the setting again after major system updates.",
+            feedback: "Correct. Review the actual lock-screen behaviour rather than assuming the default setting protects private information.",
+            consequence: "You reduce the information visible to people who can see your locked screen.",
+            nextStageId: "lockscreen-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "lockscreen-2b2",
+            optionKey: "dismiss-only",
+            optionText: "Dismiss notifications whenever you remember, without changing the settings.",
+            feedback: "Dismissing notifications is temporary. New messages and codes may appear again, so change the underlying privacy setting.",
+            consequence: "The same exposure can recur whenever a new notification arrives.",
+            nextStageId: "lockscreen-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "lockscreen-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "Your lock screen reveals less",
+        prompt: "You have hidden sensitive notification content and strengthened your device-lock habits. Keep verification codes private and periodically check what appears on your lock screen.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "lockscreen-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 78,
+        title: "Private information remains exposed",
+        prompt: "Your lock screen may continue to reveal private messages or account-verification information. Change the notification settings, never share one-time codes, and review the security of any account whose code may have been exposed.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
