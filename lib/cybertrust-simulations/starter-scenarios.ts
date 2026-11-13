@@ -34333,4 +34333,128 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "voice-clone-010-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Money may have been sent to an impersonator", prompt: "Stop all further transfers. Contact your bank immediately through its official channel and provide the transaction reference, recipient details, time and amount. Preserve the caller number, messages, voice notes and any lawful recording. Inform your family and report the suspected fraud through appropriate channels. Do not pay anyone who promises guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+
+  {
+    id: "ct-fake-utility-disconnection-agent-011",
+    categoryId: "social-engineering",
+    slug: "fake-electricity-disconnection-agent-payment",
+    title: "A Fake Electricity Official Threatens to Disconnect Your Power",
+    summary: "A caller impersonating an electricity distribution company agent demands an urgent payment to prevent disconnection and directs the customer to an unverified account or payment link.",
+    scenarioBrief: "You are at home in Calabar when a caller says he is an officer from your electricity distribution company. He claims your prepaid meter has an outstanding regulatory charge and that a disconnection team is already on the way. He knows your street and mentions the name of your electricity provider. He demands ₦38,500 within twenty minutes and sends a personal bank account number through WhatsApp. When you ask whether you can confirm the bill at the provider's office or official customer-care line, he warns that the disconnection will happen before you can get there.",
+    learnerContext: "Utility impersonation • Payment fraud • Urgency and authority pressure • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise impersonation of electricity distribution company staff and other utility officials.",
+      "Identify threats of immediate disconnection and urgent payment demands as pressure tactics.",
+      "Verify bills, meter status and payment instructions through independently located official channels.",
+      "Preserve evidence and report suspicious payment demands without confronting unknown callers."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-utility-011",
+        promptTitle: "Inspect the alleged disconnection notice",
+        instructions: "Review the fictional WhatsApp demand and payment instruction. Determine whether the caller has provided verifiable billing information and an authorised payment route.",
+        simulatedEvidence: [
+          {
+            label: "Fictional disconnection warning",
+            filename: "SIMULATED_urgent_meter_disconnection.txt",
+            content: "[SIMULATED WHATSAPP WARNING — FICTIONAL]\nYour meter has an unpaid regulatory charge. A disconnection team is on the way. Pay ₦38,500 within 20 minutes to avoid disconnection. Do not waste time going to the office.\nTraining clues: unsolicited contact; immediate threat; no verifiable bill or account reference; pressure to avoid official customer service.",
+            simulated: true
+          },
+          {
+            label: "Fictional payment instruction",
+            filename: "SIMULATED_unverified_utility_payment.txt",
+            content: "[SIMULATED PAYMENT DETAILS — NOT A REAL ACCOUNT]\nPayment destination: Personal bank account\nDescription: Meter reconnection / regulatory clearance\nOfficial invoice: Not provided\nVerification: No independently confirmed account or payment instruction from the electricity distribution company.\nTraining clues: personal beneficiary; no official invoice; urgency used instead of verification.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-utility-q1",
+            question: "Which detail most strongly suggests that you should verify the demand before paying?",
+            options: [
+              { id: "a", text: "The caller knows the name of your electricity distribution company" },
+              { id: "b", text: "The caller threatens immediate disconnection, gives no verifiable bill reference and demands payment into a personal account" },
+              { id: "c", text: "The caller contacts you through WhatsApp" }
+            ],
+            correctOptionId: "b",
+            explanation: "A provider's name or knowledge of your area does not authenticate a caller. A rushed demand with no verifiable bill and a personal payment destination should be checked through the provider's official channels."
+          },
+          {
+            id: "fake-utility-q2",
+            question: "How should you verify the alleged charge?",
+            options: [
+              { id: "a", text: "Use the customer-care number, website, office or payment channel independently obtained from your provider to check your account and any outstanding bill" },
+              { id: "b", text: "Pay the personal account and request a receipt afterwards" },
+              { id: "c", text: "Call the number that sent the demand and ask the caller to confirm it again" }
+            ],
+            correctOptionId: "a",
+            explanation: "Contact the distribution company using details you locate independently, not the number or link supplied by the caller. Confirm the bill and authorised payment options before paying."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "utility-scam-011-1",
+        stageKey: "disconnection-threat-arrives",
+        type: "decision",
+        title: "A disconnection threat arrives",
+        prompt: "A caller says a team is coming to disconnect your electricity unless you pay ₦38,500 within twenty minutes. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "utility-scam-011-1a", optionKey: "pause-and-check-bill", optionText: "Do not pay the caller. Check your account or meter status through the provider's official channel, using contact details you obtain independently.", feedback: "Correct. A threat and short deadline do not prove that a bill exists. Verify your account through the real provider.", consequence: "You avoid letting an unverified caller choose the payment route.", nextStageId: "utility-scam-011-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "utility-scam-011-1b", optionKey: "pay-to-stop-disconnection", optionText: "Transfer the money immediately because you cannot risk having your electricity disconnected.", feedback: "Urgency can make a false demand feel convincing. Check the bill and payment destination before sending money.", consequence: "You may transfer funds to a scammer's personal account.", nextStageId: "utility-scam-011-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "utility-scam-011-2a",
+        stageKey: "official-provider-verification",
+        type: "decision",
+        title: "You contact the electricity provider",
+        prompt: "The provider's official customer-care channel cannot find the alleged charge. The caller sends another message saying the team is already nearby and asks you to keep the payment secret. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "utility-scam-011-2a1", optionKey: "refuse-and-report-caller", optionText: "Do not pay. Ask the provider to record the impersonation attempt and preserve the caller's number, messages and payment details.", feedback: "Good. The provider's independent records do not support the caller's claim. Keep the evidence and report the attempt.", consequence: "The suspicious demand can be investigated without making a payment.", nextStageId: "utility-scam-011-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "utility-scam-011-2a2", optionKey: "pay-small-amount", optionText: "Send a smaller amount to the caller to buy time while you continue checking.", feedback: "A partial payment still rewards an unverified demand and may lead to further requests. Do not pay until the provider confirms the charge and authorised destination.", consequence: "You may lose money and invite more pressure.", nextStageId: "utility-scam-011-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "utility-scam-011-2b",
+        stageKey: "after-first-payment",
+        type: "decision",
+        title: "The caller demands an extra fee",
+        prompt: "After you transfer the money, the caller says the payment has not cleared and asks for another ₦12,000 as a processing fee. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "utility-scam-011-2b1", optionKey: "stop-and-contact-bank-provider", optionText: "Do not send more money. Contact your bank through its official channel and the electricity provider through its independently verified customer-care route. Preserve the transaction reference and messages.", feedback: "Correct. Stop further transfers and report the payment promptly. Your bank and provider can advise on the next steps.", consequence: "You limit further losses and create a record of the incident.", nextStageId: "utility-scam-011-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "utility-scam-011-2b2", optionKey: "pay-processing-fee", optionText: "Pay the extra fee because the first transfer may still be processing.", feedback: "Repeated unexpected fees are another warning sign. Do not continue paying an unverified person.", consequence: "Your financial loss may increase.", nextStageId: "utility-scam-011-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "utility-scam-011-3a",
+        stageKey: "warn-and-preserve",
+        type: "decision",
+        title: "You confirm the demand is unauthorised",
+        prompt: "The provider confirms that the payment request did not come from its authorised billing process. What should you do with the message?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "utility-scam-011-3a1", optionKey: "preserve-and-warn", optionText: "Keep screenshots, the caller's number, timestamps and account details as evidence. Report the number and warn neighbours through a factual message without forwarding the payment instruction as if it were genuine.", feedback: "Correct. Preserve evidence and warn others carefully so they can verify through their own provider channels.", consequence: "The community receives a useful warning without amplifying the scam payment request.", nextStageId: "utility-scam-011-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "utility-scam-011-3a2", optionKey: "delete-and-forget", optionText: "Delete the conversation immediately and ignore the incident because the provider confirmed your power is safe.", feedback: "Preserving the message can help the provider and others identify repeated impersonation attempts. Report it even if no money was lost.", consequence: "Potentially useful evidence may be lost.", nextStageId: "utility-scam-011-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "utility-scam-011-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the bill before paying", prompt: "You checked your account through the electricity provider's independently obtained official channel, refused the personal-account demand and preserved the evidence. Genuine bills should be confirmed through authorised billing and payment channels, not an unknown caller's deadline.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "utility-scam-011-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the full loss but left a gap", prompt: "You did not fully follow the provider's verification and reporting process. Stop payments, contact the provider through its official channel, preserve the available messages and warn others without repeating unverified payment instructions.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "utility-scam-011-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 94, title: "Your payment may have gone to an impersonator", prompt: "Do not send further money. Contact your bank immediately through its official channel and provide the transfer reference, amount, recipient details and time. Notify the electricity provider using independently verified contact details. Preserve the caller number, messages and payment instructions, and report the suspected fraud through appropriate channels. Be wary of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
