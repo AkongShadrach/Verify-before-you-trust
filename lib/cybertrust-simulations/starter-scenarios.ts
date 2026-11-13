@@ -36536,5 +36536,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "supplier-scam-028-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but did not complete safe verification", prompt: "You avoided immediate payment but relied on an unverified contact route or failed to preserve the evidence. Keep the payment on hold, verify using established supplier records, notify the appropriate manager and report the attempted diversion.", isEntry: false, stageOrder: 6, options: [] },
       { id: "supplier-scam-028-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your business funds may have been diverted", prompt: "Contact your bank immediately through its official fraud channel and provide the transfer reference, amount, time and beneficiary details. Notify management and the genuine supplier, preserve the original email with headers, attachments, chat records and approvals, and report the incident through appropriate channels. Check for unauthorised mailbox rules, compromised accounts or altered supplier records. Do not pay anyone promising guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-payroll-bank-change-029",
+    categoryId: "business-protection",
+    slug: "fraudulent-employee-payroll-bank-change",
+    title: "A Staff Member's Payroll Details Are Changed by an Impostor",
+    summary: "A fraudster impersonates an employee and sends HR a convincing request to redirect the employee's salary to a different bank account before payday.",
+    scenarioBrief: "You work in the HR and payroll unit of a growing business in Lagos. Two days before payday, an email arrives from an address that closely resembles a staff member's usual address. The sender says their bank account has been restricted and asks payroll to update their salary destination to a new account immediately. The message includes the employee's correct staff ID, job title and monthly salary, and attaches a completed-looking bank-detail change form. The sender says they are travelling and cannot visit the office, and asks you not to delay because rent is due. The payroll deadline is approaching, and the finance manager is asking whether the payroll file is ready.",
+    learnerContext: "Payroll diversion • Employee impersonation • HR process fraud • Nigerian businesses",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise employee impersonation and payroll diversion attempts.",
+      "Treat requests to change salary account details as high-risk transactions.",
+      "Verify employee identity using a separate, established contact method and documented approval process.",
+      "Protect payroll records, preserve evidence and respond quickly to unauthorised changes."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-payroll-bank-change-029",
+        promptTitle: "Inspect the payroll bank-detail change request",
+        instructions: "Review the fictional email and attached form summary. Identify which details may have been copied and what verification is required before payroll records are changed.",
+        simulatedEvidence: [
+          {
+            label: "Fictional employee bank-change email",
+            filename: "SIMULATED_payroll_bank_change_email.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nSubject: URGENT: Change my salary account before payroll closes.\nI am unable to access my usual bank account. Please replace my salary account with the new details in the attached form before this month's payroll is processed. I am travelling and cannot come to the office. Please do not call my old number because I may not have network. I need this resolved today.\nTraining clues: lookalike sender address; urgency; request to bypass normal contact; sensitive payroll change.",
+            simulated: true
+          },
+          {
+            label: "Fictional payroll change control note",
+            filename: "SIMULATED_payroll_change_control.txt",
+            content: "[SIMULATED INTERNAL CONTROL RECORD — FICTIONAL]\nRequest received by email only. No identity confirmation through the employee's previously registered contact method. No independently verified approval recorded. New beneficiary account name differs from the employee's recorded name.\nTraining clues: unverified request; beneficiary mismatch; missing approval; payroll deadline pressure.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "payroll-change-029-q1",
+            question: "What is the safest response to this request?",
+            options: [
+              { id: "payroll-change-029-q1-a", text: "Update the account because the email contains the correct staff ID and salary" },
+              { id: "payroll-change-029-q1-b", text: "Verify the request using the employee's previously registered contact details and follow the organisation's documented approval process before making any change" },
+              { id: "payroll-change-029-q1-c", text: "Ask the sender to email the new account number again" }
+            ],
+            correctOptionId: "payroll-change-029-q1-b",
+            explanation: "Staff IDs, salary information and email signatures can be copied or obtained from compromised records. Verify through a separate established channel and require the normal approval controls."
+          },
+          {
+            id: "payroll-change-029-q2",
+            question: "Why is the different account-holder name an important warning sign?",
+            options: [
+              { id: "payroll-change-029-q2-a", text: "It may indicate that the requested salary destination belongs to someone other than the employee and needs investigation" },
+              { id: "payroll-change-029-q2-b", text: "It proves the employee has changed banks legitimately" },
+              { id: "payroll-change-029-q2-c", text: "It means HR should send a small test payment immediately" }
+            ],
+            correctOptionId: "payroll-change-029-q2-a",
+            explanation: "A beneficiary-name mismatch is not proof of fraud by itself, but it is a material discrepancy. Do not proceed until the employee's identity, account ownership and request are verified under policy."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "payroll-029-1",
+        stageKey: "urgent-payroll-change",
+        type: "decision",
+        title: "HR receives an urgent salary-account change request",
+        prompt: "The email contains the employee's correct staff ID and asks you to redirect their salary before payroll closes. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "payroll-029-1a", optionKey: "verify-through-registered-channel", optionText: "Do not edit the payroll record yet. Contact the employee through the previously registered phone number or another established channel and follow the documented approval process.", feedback: "Correct. A separate, known contact route helps confirm that the employee actually made the request.", consequence: "The payroll record remains protected until the request is verified and approved.", nextStageId: "payroll-029-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "payroll-029-1b", optionKey: "update-payroll-from-email", optionText: "Update the bank details immediately because the email contains accurate staff information and the deadline is close.", feedback: "Accurate employee details can be copied. Payroll changes require independent identity verification and approval.", consequence: "Salary may be diverted to an account controlled by an impostor.", nextStageId: "payroll-029-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "payroll-029-2a",
+        stageKey: "employee-independent-confirmation",
+        type: "decision",
+        title: "The employee denies requesting a bank change",
+        prompt: "You reach the employee using the phone number already on file. They say they did not send the email and have not changed their bank account. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "payroll-029-2a1", optionKey: "freeze-request-and-escalate", optionText: "Reject the change, notify the payroll or finance manager, preserve the email and report the impersonation through the organisation's incident process.", feedback: "Correct. Stop the unauthorised change and escalate it so the organisation can investigate possible account compromise.", consequence: "The employee's salary destination remains unchanged and evidence is retained.", nextStageId: "payroll-029-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "payroll-029-2a2", optionKey: "ask-sender-for-more-proof", optionText: "Reply to the suspicious email and ask the sender to provide another document proving their identity.", feedback: "Do not let the unverified sender define the verification process. Use established contact information and internal controls.", consequence: "The impostor may supply fabricated documents or gather more information.", nextStageId: "payroll-029-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "payroll-029-2b",
+        stageKey: "after-payroll-diversion",
+        type: "decision",
+        title: "Payroll was changed and the salary was sent",
+        prompt: "You discover that the new account was used and the employee reports that their salary has not arrived. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "payroll-029-2b1", optionKey: "contact-bank-and-incident-team", optionText: "Contact your organisation's bank immediately through its official channel to report the transfer and request urgent assistance, notify finance leadership and the employee, and preserve the approval trail and email evidence.", feedback: "Correct. Prompt bank notification and internal escalation may help the organisation respond before further funds move.", consequence: "The organisation begins recovery and incident-response steps while preserving evidence.", nextStageId: "payroll-029-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "payroll-029-2b2", optionKey: "wait-for-bank-reconciliation", optionText: "Wait until the end-of-month reconciliation before reporting the missing salary.", feedback: "Do not wait. Report the suspected diversion immediately to the bank and the organisation's incident-response contacts.", consequence: "Delay may reduce the opportunity for timely intervention and evidence preservation.", nextStageId: "payroll-029-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "payroll-029-3a",
+        stageKey: "secure-payroll-process",
+        type: "decision",
+        title: "The attempted payroll diversion is confirmed",
+        prompt: "The employee confirms the request was fake. What additional control should the business reinforce?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "payroll-029-3a1", optionKey: "enforce-dual-control-and-audit", optionText: "Require independent verification for every bank-detail change, documented approval by a second authorised person, beneficiary-name checks and an audit trail.", feedback: "Correct. Layered controls reduce the chance that one impersonation email can redirect payroll.", consequence: "The business strengthens its process against future payroll diversion attempts.", nextStageId: "payroll-029-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "payroll-029-3a2", optionKey: "allow-hr-solo-changes", optionText: "Allow HR staff to make future changes alone as long as the email includes the employee's staff ID.", feedback: "A staff ID is not authentication. Keep independent verification, dual approval and auditable change records.", consequence: "The same weakness remains available to another impersonator.", nextStageId: "payroll-029-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "payroll-029-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You prevented payroll diversion", prompt: "You verified the request through a previously registered contact route, rejected the unauthorised change and reinforced dual approval and audit controls. Never change salary destinations based solely on an email or message.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "payroll-029-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but left a control weakness", prompt: "You avoided immediate loss but continued engaging with the suspicious sender or left the payroll process without adequate controls. Reconfirm the employee's identity independently, preserve evidence and require documented dual approval.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "payroll-029-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "An employee's salary may have been diverted", prompt: "Notify the organisation's bank immediately through its official channel and provide the transfer reference, beneficiary details, amount and time. Escalate to finance leadership and the incident-response team, inform the affected employee, secure payroll and email accounts if compromise is suspected, preserve messages and audit logs, and follow the organisation's reporting and recovery procedures.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
