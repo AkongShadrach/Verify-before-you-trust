@@ -8423,6 +8423,150 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-public-charging-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-public-charger-prompts-you-to-trust-a-device",
+    title: "The Public Charger Wants You to Trust a Device",
+    summary: "A public charging point triggers an unexpected data-access prompt while your phone battery is almost empty.",
+    scenarioBrief: "Your phone battery is nearly flat while you wait at a busy transport terminal. You connect it to a public USB charging point. Instead of simply charging, your phone displays a prompt asking whether you trust the connected device or allow data access. You do not recognise the connected equipment and only need enough battery to make a call.",
+    learnerContext: "Everyday phone safety • Public charging and USB data",
+    difficulty: "beginner",
+    estimatedMinutes: 5,
+    learningObjectives: [
+      "Recognise the difference between charging and USB data access.",
+      "Avoid approving unexpected data-transfer or device-trust prompts on public charging equipment.",
+      "Choose safer charging options when away from home."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [],
+    stages: [
+      {
+        id: "publiccharge-1",
+        stageKey: "unexpected-usb-prompt",
+        type: "decision",
+        title: "The charging point asks for data access",
+        prompt: "You only wanted to charge your phone, but an unfamiliar USB connection asks you to trust the connected device or allow data access. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "publiccharge-1a",
+            optionKey: "deny-data-and-disconnect",
+            optionText: "Do not approve the prompt. Disconnect the cable and use your own wall charger, power bank or a trusted charging source.",
+            feedback: "Correct. A public charging point should not need access to your phone's data just to provide power. Do not approve unexpected trust or file-transfer prompts.",
+            consequence: "You avoid granting an unfamiliar device access to your phone.",
+            nextStageId: "publiccharge-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "publiccharge-1b",
+            optionKey: "approve-to-charge",
+            optionText: "Approve the connection because the phone needs power and the prompt probably comes from the charger.",
+            feedback: "Incorrect. You cannot assume an unfamiliar USB device is only supplying power. Approving data access may expose information or allow unwanted interaction.",
+            consequence: "You may have granted an unknown connected device access beyond charging.",
+            nextStageId: "publiccharge-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "publiccharge-2a",
+        stageKey: "choose-safer-charging",
+        type: "decision",
+        title: "Find a safer way to recharge",
+        prompt: "You disconnect from the public USB point. Which option is the safer routine when you need to charge away from home?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "publiccharge-2a1",
+            optionKey: "use-own-power-source",
+            optionText: "Use your own power bank or wall adapter and a trusted cable connected to a power outlet.",
+            feedback: "Good choice. Using your own charging equipment reduces the need to trust an unknown USB data connection.",
+            consequence: "You can recharge without approving an unfamiliar device.",
+            nextStageId: "publiccharge-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "publiccharge-2a2",
+            optionKey: "reuse-unknown-port",
+            optionText: "Reconnect to the same public USB port and approve the prompt because you already dismissed it once.",
+            feedback: "Dismissing a prompt does not make the connected device trustworthy. Use a safer power source instead.",
+            consequence: "The unknown connection remains a potential exposure.",
+            nextStageId: "publiccharge-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "publiccharge-2b",
+        stageKey: "respond-after-approval",
+        type: "decision",
+        title: "You already approved the connection",
+        prompt: "You realise you approved data access on the public charging point. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "publiccharge-2b1",
+            optionKey: "disconnect-review",
+            optionText: "Disconnect immediately, check whether file transfer or other USB access was enabled, and review the phone for unexpected prompts or activity. If you suspect exposure, secure important accounts from a trusted device.",
+            feedback: "Correct. Disconnecting stops the current connection. Review what was authorised and respond to any signs of unusual activity.",
+            consequence: "You end the unknown connection and check for possible exposure.",
+            nextStageId: "publiccharge-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "publiccharge-2b2",
+            optionKey: "leave-connected",
+            optionText: "Leave the phone connected and continue using it because nothing unusual has happened yet.",
+            feedback: "Incorrect. Do not leave an unfamiliar device connected after granting data access. Disconnect and review the settings and activity.",
+            consequence: "The unknown connection remains active for longer than necessary.",
+            nextStageId: "publiccharge-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "publiccharge-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "You charge without trusting an unknown device",
+        prompt: "You refused unexpected data access and used your own charging equipment. When charging in public, prefer a wall outlet with your own adapter or a power bank. If a USB connection unexpectedly asks for trust, file transfer or debugging access, decline and disconnect.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "publiccharge-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 72,
+        title: "The public USB connection needs review",
+        prompt: "You connected to an unfamiliar USB device and may have approved data access. Disconnect, review the phone's USB settings and check for unexpected activity. If sensitive information or account access may have been exposed, use a separate trusted device to secure important accounts and contact relevant providers through official channels.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
