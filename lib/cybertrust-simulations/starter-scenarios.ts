@@ -28861,4 +28861,272 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-node-update-installer-034",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-node-update-installer-malware",
+  "title": "A Fake Pi Node Update Installs Malicious Software",
+  "summary": "A message claims a critical Pi Node update is overdue and directs the user to an unofficial installer that may steal information or compromise the computer.",
+  "scenarioBrief": "You run a Pi Node on your Windows laptop. A person in a community group posts an urgent notice claiming all Node operators must install a new security update before midnight or lose their status and rewards. The post links to a download page outside independently verified distribution channels. The installer asks you to disable antivirus protection and enter wallet details to synchronise your account.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Device security",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise fake software-update notices and unofficial download pages.",
+    "Verify software updates through independently accessed official project resources.",
+    "Reject requests to disable security controls or enter wallet secrets into an installer.",
+    "Contain a potentially infected device and protect accounts after running a suspicious installer."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-node-034",
+      "promptTitle": "Inspect the alleged Pi Node update",
+      "instructions": "Review the simulated update notice and installer prompts. Identify the clues that the download may be malicious.",
+      "simulatedEvidence": [
+        {
+          "label": "Community group update notice",
+          "simulated": true,
+          "filename": "pi-node-update-post.txt",
+          "content": "[SIMULATED POST] URGENT NODE OPERATORS: Mandatory security patch before midnight. Download the new Pi Node Optimiser from this mirror now or your node status and rewards will be suspended. Training clues: urgency; threat of losing status; unfamiliar mirror link; no independently verifiable release reference."
+        },
+        {
+          "label": "Unofficial installer warning",
+          "simulated": true,
+          "filename": "pi-node-installer-prompts.txt",
+          "content": "[SIMULATED INSTALLER SCREEN] Disable antivirus; run as administrator; allow remote support access; enter your Pi wallet passphrase to synchronise node rewards. Training clues: requests to weaken device protection; unnecessary elevated access; remote access; wallet secret request."
+        },
+        {
+          "label": "Follow-up support chat",
+          "simulated": true,
+          "filename": "pi-node-support-chat.txt",
+          "content": "[SIMULATED CHAT] Agent: Your antivirus may block the update because it is new. Turn it off, install our patch and send your wallet phrase if synchronisation fails. Training clues: discourages security controls; requests secret; unverified support identity."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-node-q1",
+          "question": "Which combination of clues makes this update especially suspicious?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It mentions a security update and has a project logo."
+            },
+            {
+              "id": "b",
+              "text": "It comes from an unfamiliar download mirror, asks you to disable antivirus and requests your wallet passphrase."
+            },
+            {
+              "id": "c",
+              "text": "It is posted in a community group."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "An unofficial installer combined with requests to weaken security and disclose a wallet secret is a strong warning. A logo or community post does not authenticate software."
+        },
+        {
+          "id": "pi-node-q2",
+          "question": "You already ran the suspicious installer. What is the safest next response?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep using the laptop and wait to see whether the node works."
+            },
+            {
+              "id": "b",
+              "text": "Send the installer to friends so they can confirm it."
+            },
+            {
+              "id": "c",
+              "text": "Disconnect the device from networks, stop interacting with the installer, use a separate trusted device to seek help and secure exposed accounts, and preserve evidence."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Stop possible ongoing access and avoid entering more secrets on the potentially compromised device. Use a clean device for account-protection steps and obtain trusted technical assistance."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-node-034-d1",
+      "stageKey": "verify-update-source",
+      "type": "decision",
+      "title": "Where should you get the update?",
+      "prompt": "The group post says a mandatory update must be installed before midnight and links to an unfamiliar download mirror. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-node-034-d1a",
+          "optionKey": "independent-source-check",
+          "optionText": "Do not download from the post. Open the project's official resources independently and check whether the update is announced there.",
+          "feedback": "Correct. Do not rely on links in urgent group posts. Independently navigate to trusted project resources and verify the release information.",
+          "consequence": "You avoid the suspicious download until its authenticity is established.",
+          "nextStageId": "pi-node-034-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-node-034-d1b",
+          "optionKey": "download-mirror",
+          "optionText": "Download immediately because the post has the Pi logo and several members say it is mandatory.",
+          "feedback": "Logos and comments can be copied or fabricated. They do not prove that a download is genuine.",
+          "consequence": "You may download a malicious or modified installer.",
+          "nextStageId": "pi-node-034-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-node-034-d1c",
+          "optionKey": "ask-poster-for-link",
+          "optionText": "Ask the poster to send you a second download link through a private message.",
+          "feedback": "A second link from the same unverified source does not establish authenticity.",
+          "consequence": "You remain dependent on the person promoting the suspicious installer.",
+          "nextStageId": "pi-node-034-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pi-node-034-d2",
+      "stageKey": "installer-security-demands",
+      "type": "decision",
+      "title": "The installer asks you to disable antivirus",
+      "prompt": "The downloaded installer says your antivirus may block the update and asks you to disable protection, run as administrator and enter your wallet passphrase. What is the safest action?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-node-034-d2a",
+          "optionKey": "cancel-installer",
+          "optionText": "Cancel the installation. Do not disable antivirus, grant remote access or enter your passphrase. Verify the software independently first.",
+          "feedback": "Correct. These requests are unnecessary warning signs. Your wallet passphrase must never be entered into a software installer or disclosed to support staff.",
+          "consequence": "You prevent the installer from gaining further access or capturing wallet secrets.",
+          "nextStageId": "pi-node-034-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-node-034-d2b",
+          "optionKey": "disable-protection",
+          "optionText": "Temporarily disable antivirus and continue because the installer says it is required.",
+          "feedback": "A prompt to disable security protection is a serious warning. Malicious software may use this opportunity to install or operate undetected.",
+          "consequence": "Your device may become exposed to malware or unauthorised access.",
+          "nextStageId": "pi-node-034-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        },
+        {
+          "id": "pi-node-034-d2c",
+          "optionKey": "enter-passphrase",
+          "optionText": "Enter your wallet passphrase so the installer can synchronise your rewards.",
+          "feedback": "A wallet passphrase is a secret that controls access to your wallet. Never provide it to an installer or an alleged support agent.",
+          "consequence": "Your wallet may be compromised if the secret is captured.",
+          "nextStageId": "pi-node-034-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-node-034-d3",
+      "stageKey": "already-installed-response",
+      "type": "decision",
+      "title": "You already ran the installer",
+      "prompt": "Suppose you installed the file before noticing the warning signs. The laptop is still connected to the internet. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-node-034-d3a",
+          "optionKey": "isolate-device",
+          "optionText": "Disconnect the laptop from Wi-Fi and other networks, stop using the installer and do not enter passwords or wallet secrets on that device. Seek trusted technical help.",
+          "feedback": "Correct. Isolating a potentially compromised device can limit further communication or remote access. Use a separate trusted device for account-protection steps.",
+          "consequence": "You reduce the chance of further exposure while arranging safe investigation.",
+          "nextStageId": "pi-node-034-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-node-034-d3b",
+          "optionKey": "keep-running",
+          "optionText": "Leave the installer running and wait to see whether the Node update completes.",
+          "feedback": "Continuing to run suspicious software may give it more time to access files, accounts or the network.",
+          "consequence": "The device may remain exposed to malicious activity.",
+          "nextStageId": "pi-node-034-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-node-034-d4",
+      "stageKey": "protect-accounts-and-evidence",
+      "type": "decision",
+      "title": "Protect your accounts and preserve evidence",
+      "prompt": "You may have entered a password or wallet secret before disconnecting the laptop. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-node-034-d4a",
+          "optionKey": "clean-device-response",
+          "optionText": "From a separate trusted device, change exposed account passwords, follow trusted official wallet guidance if the passphrase was exposed, enable available protections, and preserve the installer file details and messages for reporting.",
+          "feedback": "Correct. Do not use the potentially infected laptop to change credentials. If a wallet passphrase was exposed, act promptly using trusted official guidance to protect remaining assets. Preserve evidence for technical review and reporting.",
+          "consequence": "You address exposed accounts while keeping useful evidence for investigation.",
+          "nextStageId": "pi-node-034-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-node-034-d4b",
+          "optionKey": "send-installer-to-friends",
+          "optionText": "Forward the installer to other Node operators and ask them to test whether it works.",
+          "feedback": "Do not distribute a potentially malicious file. This could infect other people's devices and spread the incident.",
+          "consequence": "You may expose other users to the same threat.",
+          "nextStageId": "pi-node-034-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-node-034-safe",
+      "stageKey": "fake-update-contained",
+      "type": "outcome",
+      "title": "You avoided or contained the fake update",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused the unofficial installer, kept device protections enabled and verified updates independently. If the file was already run, you isolated the device, used a separate trusted device to secure exposed accounts and preserved evidence. Never disclose your wallet passphrase to software or support contacts.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-node-034-risk",
+      "stageKey": "device-and-wallet-exposure",
+      "type": "outcome",
+      "title": "Your device or wallet may be exposed",
+      "riskOutcomeScore": 98,
+      "prompt": "The unofficial installer may have installed malware, enabled unauthorised access or captured account information. Disconnect the affected device from networks, stop using the suspicious software, and use a separate trusted device to change exposed credentials and follow trusted official wallet guidance if the passphrase was disclosed. Preserve evidence and seek qualified technical assistance. Do not forward the installer or pay anyone promising guaranteed recovery.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
