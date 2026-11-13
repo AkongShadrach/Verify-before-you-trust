@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock3, ShieldCheck, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
@@ -22,6 +22,7 @@ const categories = [
 export default function CyberTrustSimulationCentrePage() {
   const [category, setCategory] = useState("all");
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [scrollToLibrary, setScrollToLibrary] = useState(false);
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => category === "all" || scenario.categoryId === category),
@@ -29,12 +30,19 @@ export default function CyberTrustSimulationCentrePage() {
   );
   const active = visible.find((scenario) => scenario.id === activeId) ?? null;
 
+  useEffect(() => {
+    if (!scrollToLibrary) return;
+    const frame = requestAnimationFrame(() => {
+      scenarioLibraryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setScrollToLibrary(false);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [category, scrollToLibrary]);
+
   function chooseCategory(value: string) {
     setCategory(value);
     setActiveId(null);
-    requestAnimationFrame(() => {
-      scenarioLibraryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    setScrollToLibrary(true);
   }
 
   return (
