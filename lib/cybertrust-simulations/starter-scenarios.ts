@@ -26677,4 +26677,262 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-migration-wallet-substitution-026",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "the-pi-migration-helper-replaces-your-wallet-address",
+  "title": "The Pi Migration Helper Replaces Your Wallet Address",
+  "summary": "A self-appointed Pi migration helper offers to speed up a user's Mainnet migration, then persuades them to replace their receiving wallet address with an address controlled by the helper. The learner must protect wallet control and verify the migration destination before confirmation.",
+  "scenarioBrief": "You have completed most of your Pi Network Mainnet Checklist, but your migration has not yet arrived. A person in a Pi community group contacts you and claims to be an experienced migration helper. They offer to guide you through the remaining steps and say they have helped many people receive their Pi. During a call, they ask you to share your screen and follow their instructions. They tell you that your wallet needs to be 'synchronised' with their migration wallet, and ask you to replace the receiving wallet address in the checklist with an address they send. They also offer to create or adjust a second wallet on their own device, saying both wallets must be linked for the migration to work. The address shown in the checklist no longer matches the wallet you created and control. The helper insists that you confirm the change quickly or lose your migration slot. You must decide how to protect your Pi before the migration is confirmed.",
+  "learnerContext": "Pi migration and wallet setup should be completed by the account holder through official Pi Network app flows. A receiving wallet address determines where migrated assets are sent. If a user is persuaded to enter an address controlled by another person in a migration checklist, the migrated Pi may go to that person's wallet. A helper does not need your wallet passphrase, remote access or control of your device to guide you. Never substitute an address supplied by a stranger for the address of a wallet you personally created and control. Independently verify the complete receiving address in your own Pi Wallet and the official Mainnet Checklist before confirming. If a migration has already been sent to an address you do not control, preserve the transaction hash, destination address, screenshots and messages, report through official Pi Network channels, and do not trust anyone promising guaranteed recovery for a fee. Blockchain transfers may be irreversible.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 13,
+  "learningObjectives": [
+    "Understand how changing a Mainnet receiving wallet address can redirect migrated Pi.",
+    "Recognise migration-helper impersonation, urgency and requests for remote access or wallet secrets.",
+    "Independently verify the complete wallet address before confirming migration.",
+    "Respond safely if Pi has already migrated to an address the user does not control."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pi-migration-wallet-substitution-evidence",
+      "promptTitle": "Investigate the changed migration destination",
+      "instructions": "Compare the wallet you created with the destination shown in the Mainnet Checklist and the helper's messages. Determine who controls the receiving address and what must be checked before migration is confirmed.",
+      "simulatedEvidence": [
+        {
+          "label": "Your original Pi Wallet record",
+          "simulated": true,
+          "filename": "my-pi-wallet-record.txt",
+          "content": "[SIMULATED WALLET RECORD] Wallet label: My Pi Wallet. Created and backed up by the account holder. Public receiving address recorded by the user: GUSER...8K4P. The full training address is intentionally abbreviated and is not a usable wallet address. The account holder has not shared the passphrase."
+        },
+        {
+          "label": "Mainnet Checklist destination",
+          "simulated": true,
+          "filename": "mainnet-checklist-destination.txt",
+          "content": "[SIMULATED CHECKLIST VIEW] Migration receiving wallet address currently displayed: GHELP...2M9Q. This does not match the user's independently recorded wallet address. Checklist status: wallet confirmation pending. Training address is abbreviated and fictional."
+        },
+        {
+          "label": "Migration helper's instructions",
+          "simulated": true,
+          "filename": "migration-helper-chat.txt",
+          "content": "[SIMULATED CHAT] 'I will help you migrate faster. Change the receiving wallet in your checklist to the address I sent. I will adjust my own wallet too so both wallets are synchronised. Share your screen and let me control the steps. Do not change anything back or your migration may fail.'"
+        },
+        {
+          "label": "Helper requests wallet passphrase",
+          "simulated": true,
+          "filename": "migration-helper-passphrase-request.txt",
+          "content": "[SIMULATED CHAT] 'If the checklist rejects the new address, send me your 24-word wallet passphrase and I will correct the wallet settings for you. I need it only for migration support.'"
+        },
+        {
+          "label": "Migration confirmation preview",
+          "simulated": true,
+          "filename": "pi-migration-confirmation-preview.txt",
+          "content": "[SIMULATED CHECKLIST PREVIEW] Receiving wallet: GHELP...2M9Q. Account holder's own wallet record: GUSER...8K4P. Destination mismatch warning: user should independently verify the receiving address before confirming. This is a simulated training screen."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-migration-sub-q1",
+          "question": "What is the most serious issue in the Mainnet Checklist?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The checklist shows a receiving address that differs from the wallet the user created and controls."
+            },
+            {
+              "id": "b",
+              "text": "The helper says they have helped other users."
+            },
+            {
+              "id": "c",
+              "text": "The migration has not arrived yet."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The receiving address determines where the migrated Pi is sent. A different address may belong to the helper, so the user must not confirm until the destination is independently verified."
+        },
+        {
+          "id": "pi-migration-sub-q2",
+          "question": "Why must the user never send the helper their wallet passphrase?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The passphrase is only needed when the Pi app is offline."
+            },
+            {
+              "id": "b",
+              "text": "The passphrase can give another person control of the wallet and its assets."
+            },
+            {
+              "id": "c",
+              "text": "The helper needs it to prove the wallet address is valid."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A wallet passphrase is a secret recovery credential. Anyone who obtains it may be able to access the wallet. It is not required by a migration helper."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-migration-1",
+      "stageKey": "reject-helper-device-and-secret-access",
+      "type": "decision",
+      "title": "The helper wants to control your migration session",
+      "prompt": "The helper asks you to share your screen, allow remote control and send your wallet passphrase if needed. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-migration-1a",
+          "optionKey": "keep-device-and-passphrase-private",
+          "optionText": "Refuse remote control and never disclose your passphrase. Continue only through the official Pi app on your own device, with you controlling every action.",
+          "feedback": "Correct. A migration helper does not need your passphrase or control of your device. Remote access can expose private information and allow unauthorised changes.",
+          "consequence": "You retain control of your wallet and migration session.",
+          "nextStageId": "pi-migration-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-migration-1b",
+          "optionKey": "allow-helper-remote-control",
+          "optionText": "Allow the helper to control your device and provide the passphrase so they can complete the migration.",
+          "feedback": "This gives an unverified person access to your device and a secret that can control your wallet. They may change the destination or take your assets.",
+          "consequence": "Your wallet and migration settings may be compromised.",
+          "nextStageId": "pi-migration-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 38
+        }
+      ]
+    },
+    {
+      "id": "pi-migration-2",
+      "stageKey": "compare-checklist-and-personal-wallet",
+      "type": "decision",
+      "title": "The receiving address no longer matches",
+      "prompt": "Your Mainnet Checklist now displays an address different from the wallet you created. The helper says it is their synchronised migration wallet. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-migration-2a",
+          "optionKey": "stop-and-verify-own-wallet-address",
+          "optionText": "Stop before confirming migration. Compare the complete receiving address with the wallet you personally created and control, using the official Pi app on your own device.",
+          "feedback": "Correct. The destination must be your own verified wallet address. A helper's wallet address is not a substitute, even if they claim the two wallets need to be synchronised.",
+          "consequence": "You identify the address substitution before migrated Pi is sent.",
+          "nextStageId": "pi-migration-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -22
+        },
+        {
+          "id": "pi-migration-2b",
+          "optionKey": "accept-helper-wallet-address",
+          "optionText": "Accept the helper's address because they say both wallets must be linked for migration.",
+          "feedback": "There is no reason to redirect your migration to a helper's wallet. If you confirm an address they control, your Pi may be sent to them instead of your own wallet.",
+          "consequence": "Your migration destination may be under another person's control.",
+          "nextStageId": "pi-migration-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-migration-3",
+      "stageKey": "correct-destination-before-confirmation",
+      "type": "decision",
+      "title": "The migration is still awaiting confirmation",
+      "prompt": "You have not yet confirmed migration. What is the safest way to proceed after discovering the changed address?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-migration-3a",
+          "optionKey": "restore-and-verify-own-destination",
+          "optionText": "Use the official Pi app and checklist instructions to restore or select the receiving address from your own wallet, then carefully verify the complete address before confirming. If unsure, pause and seek official support.",
+          "feedback": "Correct. Do not confirm until the destination matches the wallet you created and control. Follow official instructions and verify the full address, not just a shortened prefix or suffix.",
+          "consequence": "The migration remains directed to a wallet you control, subject to the official migration process.",
+          "nextStageId": "pi-migration-4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-migration-3b",
+          "optionKey": "confirm-to-keep-migration-slot",
+          "optionText": "Confirm the current address to avoid losing your migration slot, then ask the helper to transfer the Pi back later.",
+          "feedback": "A transfer to another person's wallet may not be reversible. Do not rely on a promise that the helper will send the Pi back.",
+          "consequence": "Your migrated Pi may be transferred to a wallet controlled by the helper.",
+          "nextStageId": "pi-migration-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 42
+        }
+      ]
+    },
+    {
+      "id": "pi-migration-4",
+      "stageKey": "respond-if-migration-already-redirected",
+      "type": "decision",
+      "title": "You discover that Pi has already migrated to the helper's address",
+      "prompt": "Imagine you confirmed the wrong address and the migration transaction is complete. The helper now demands a fee to return your Pi. What should you do?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-migration-4a",
+          "optionKey": "preserve-transaction-report-officially",
+          "optionText": "Do not pay or share more secrets. Preserve the transaction hash, destination address, checklist screenshots and messages, then report through official Pi Network channels. Be aware that recovery may not be possible.",
+          "feedback": "Correct. Evidence may help an official investigation, but blockchain transfers are generally irreversible. Upfront recovery fees and demands for passphrases can be a second scam.",
+          "consequence": "You preserve the available evidence and avoid further loss to a recovery scam.",
+          "nextStageId": "pi-migration-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-migration-4b",
+          "optionKey": "pay-helper-to-return-pi",
+          "optionText": "Pay the helper's recovery fee and send your passphrase so they can return the migrated Pi.",
+          "feedback": "Paying an unverified recovery fee or sharing your passphrase can cause further loss. The helper has no proven obligation or ability to return the funds.",
+          "consequence": "You may lose more money and expose any remaining wallet assets.",
+          "nextStageId": "pi-migration-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 38
+        }
+      ]
+    },
+    {
+      "id": "pi-migration-safe",
+      "stageKey": "migration-destination-protected-or-incident-reported",
+      "type": "outcome",
+      "title": "You protected your migration destination",
+      "riskOutcomeScore": 10,
+      "prompt": "You kept control of your device and passphrase, identified the receiving-address mismatch and refused to confirm a migration to a helper's wallet. If Pi had already been sent to the wrong address, you preserved the transaction hash and messages and reported through official channels without paying a recovery fee. Always verify the complete receiving address in your own official Pi Wallet and Mainnet Checklist before confirming migration.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-migration-risk",
+      "stageKey": "pi-migration-wallet-substitution-loss",
+      "type": "outcome",
+      "title": "Your migrated Pi may have gone to another person's wallet",
+      "riskOutcomeScore": 98,
+      "prompt": "Changing the receiving address to a wallet controlled by a migration helper can redirect your migrated Pi to that person. Stop interacting with the helper, do not pay recovery fees or share your passphrase, and preserve the transaction hash, destination address, screenshots and messages. Report the incident through official Pi Network channels. If your wallet passphrase or device access was exposed, use a trusted device and official wallet guidance to protect any remaining assets. Recovery of a completed blockchain transfer is not guaranteed.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
