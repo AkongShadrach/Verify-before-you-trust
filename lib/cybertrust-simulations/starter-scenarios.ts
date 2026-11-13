@@ -34581,4 +34581,128 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "rental-scam-012-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your deposit may have gone to a fake agent", prompt: "Do not send additional fees. Contact your bank immediately through an official channel and provide the recipient details, amount, transaction reference and time. Preserve the listing, profile, phone number, messages and any documents received. Report the suspected fraud to the platform and appropriate authorities. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+
+  {
+    id: "ct-fake-religious-leader-emergency-donation-013",
+    categoryId: "social-engineering",
+    slug: "fake-religious-leader-emergency-contribution",
+    title: "A Fake Religious Leader Requests a Secret Emergency Contribution",
+    summary: "A scammer impersonates a trusted pastor, imam or community faith leader and privately pressures members to send money for an urgent, confidential need.",
+    scenarioBrief: "On a Sunday afternoon, you receive a WhatsApp message from a number displaying your church leader's photograph and name. The sender says a member of the congregation is facing a serious emergency and that the church needs ₦75,000 immediately. The sender asks you to transfer the money to a personal account and insists that the request must remain confidential until an announcement is made at the next service. The message includes familiar phrases used by the leader and says you should not call because the leader is in a meeting. You are a regular member and do not want to appear unwilling to help.",
+    learnerContext: "Faith-community impersonation • Emotional pressure • Payment fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise impersonation of religious and community leaders through messaging accounts.",
+      "Identify secrecy, urgency and appeals to trust as social engineering tactics.",
+      "Verify unusual contribution requests through established community contacts.",
+      "Respond compassionately without transferring money to unverified accounts or spreading false appeals."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-religious-leader-013",
+        promptTitle: "Inspect the private contribution request",
+        instructions: "Review the fictional WhatsApp message and payment details. Identify the signs of impersonation and decide how to confirm the request without relying on the sender's profile.",
+        simulatedEvidence: [
+          {
+            label: "Fictional faith-leader message",
+            filename: "SIMULATED_secret_emergency_contribution.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE — FICTIONAL]\nPlease assist urgently. A member is in serious difficulty and we need ₦75,000 today. Send it to the account below. Keep this between us until the next service. I am in a meeting, so do not call. God will bless your support.\nTraining clues: familiar leader photograph; new or unverified number; secrecy; urgency; request to avoid a direct call or normal community process.",
+            simulated: true
+          },
+          {
+            label: "Fictional contribution payment details",
+            filename: "SIMULATED_personal_contribution_account.txt",
+            content: "[SIMULATED PAYMENT DETAILS — NOT A REAL ACCOUNT]\nAccount name: Individual personal name\nPurpose: Confidential emergency contribution\nOfficial announcement or approval: Not independently confirmed\nPayment receipt or organisational record: Not supplied\nTraining clues: personal beneficiary; no verified request through established community channels; confidentiality used to prevent checking.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-religious-leader-q1",
+            question: "What is the most important reason to verify this request before sending money?",
+            options: [
+              { id: "a", text: "The message uses religious language and a familiar photograph" },
+              { id: "b", text: "The sender asks for urgent payment to a personal account, demands secrecy and discourages direct confirmation through a trusted community channel" },
+              { id: "c", text: "The request arrives on a Sunday" }
+            ],
+            correctOptionId: "b",
+            explanation: "Scammers can copy profile photographs, names and familiar expressions. Secrecy and pressure are designed to isolate you from people who could confirm whether the request is genuine."
+          },
+          {
+            id: "fake-religious-leader-q2",
+            question: "What is the safest way to confirm the contribution request?",
+            options: [
+              { id: "a", text: "Contact the leader or an authorised community administrator using a number or contact method you already know, and confirm the purpose and official payment route" },
+              { id: "b", text: "Send a small amount first and wait for the leader to acknowledge it" },
+              { id: "c", text: "Ask the sender to provide another member's private details as proof" }
+            ],
+            correctOptionId: "a",
+            explanation: "Use a previously known contact or established community channel. Confirm who authorised the appeal, who will receive the funds and how the contribution will be recorded."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "faith-scam-013-1",
+        stageKey: "private-emergency-request",
+        type: "decision",
+        title: "A private message from a familiar leader",
+        prompt: "A WhatsApp account using your religious leader's photograph asks you to send ₦75,000 to a personal account and keep the request secret. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "faith-scam-013-1a", optionKey: "verify-through-known-contact", optionText: "Do not transfer money yet. Contact the leader or an authorised community administrator using a number you already know.", feedback: "Correct. A familiar profile image does not prove who controls the account. Confirm the request through an independent trusted route.", consequence: "You avoid allowing the impersonator to use community trust to rush a payment.", nextStageId: "faith-scam-013-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "faith-scam-013-1b", optionKey: "send-private-contribution", optionText: "Transfer the money immediately because the request appears to come from your religious leader and concerns an emergency.", feedback: "A copied name or photograph is not proof of identity. Verify unusual financial requests before paying.", consequence: "You may send money to an impersonator's personal account.", nextStageId: "faith-scam-013-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "faith-scam-013-2a",
+        stageKey: "independent-community-check",
+        type: "decision",
+        title: "You try to confirm the request",
+        prompt: "The sender replies that the matter is confidential and says contacting other leaders will embarrass the person in need. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "faith-scam-013-2a1", optionKey: "confirm-with-authorised-person", optionText: "Continue using a known contact route to confirm whether the leader authorised the request and whether there is an approved contribution process.", feedback: "Good. A legitimate confidential need can still be confirmed by an authorised person without relying on the suspicious account.", consequence: "You check the request while respecting the privacy of the person who may need help.", nextStageId: "faith-scam-013-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "faith-scam-013-2a2", optionKey: "obey-confidentiality-pressure", optionText: "Keep the request secret and pay because asking other leaders might embarrass the person in need.", feedback: "A demand for secrecy can be used to prevent verification. You can protect someone's privacy while still confirming the request with an authorised person.", consequence: "The sender isolates you from independent confirmation.", nextStageId: "faith-scam-013-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "faith-scam-013-2b",
+        stageKey: "after-first-transfer",
+        type: "decision",
+        title: "The sender asks for another contribution",
+        prompt: "After you transfer the money, the sender says the emergency has become worse and requests another ₦40,000. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "faith-scam-013-2b1", optionKey: "stop-and-contact-bank", optionText: "Do not send more money. Contact your bank through its official channel, preserve the transfer reference and messages, and confirm the situation with the real community leader.", feedback: "Correct. Stop further payments and report the transfer promptly. Confirm the request through a trusted route.", consequence: "You limit further exposure and begin preserving evidence.", nextStageId: "faith-scam-013-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "faith-scam-013-2b2", optionKey: "send-follow-up-contribution", optionText: "Send the extra money because you have already contributed and the emergency sounds serious.", feedback: "Repeated urgent requests are a reason to stop and verify. Do not allow the first payment to pressure you into another.", consequence: "Your financial loss may increase.", nextStageId: "faith-scam-013-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "faith-scam-013-3a",
+        stageKey: "report-and-warn-community",
+        type: "decision",
+        title: "The real leader denies sending the message",
+        prompt: "You reach the leader using a number saved in your phone. The leader confirms that the message did not come from them. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "faith-scam-013-3a1", optionKey: "preserve-and-alert-members", optionText: "Preserve the number, profile, messages and payment details. Report the account to the platform and alert community members through an established channel without reposting the payment instruction as genuine.", feedback: "Correct. Preserve evidence and warn members through a trusted channel so others can recognise the impersonation attempt.", consequence: "The community can respond without amplifying the scam account's payment request.", nextStageId: "faith-scam-013-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "faith-scam-013-3a2", optionKey: "delete-without-warning", optionText: "Delete the chat and say nothing because the real leader has already confirmed it was fake.", feedback: "Reporting and warning others can prevent additional victims. Keep the evidence rather than deleting it immediately.", consequence: "Other members may remain unaware of the impersonation attempt.", nextStageId: "faith-scam-013-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "faith-scam-013-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected the community through verification", prompt: "You confirmed the request through a known community contact, refused the unverified personal-account payment and reported the impersonation. Genuine community support can be compassionate and transparent: verify who authorised the appeal and use an approved payment route.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "faith-scam-013-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the full loss but left a gap", prompt: "You did not fully verify or report the suspicious request. Preserve the remaining evidence, contact the real leader or authorised administrators through known channels and warn members carefully. Do not share private information about anyone who may genuinely need help.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "faith-scam-013-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your contribution may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the transfer reference, amount, recipient details and time. Preserve the suspicious account, messages and payment instructions. Inform the real community leader or authorised administrators and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
