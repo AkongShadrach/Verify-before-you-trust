@@ -12202,7 +12202,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "consequence": "You may disclose information that can be misused.",
             "nextStageId": "mm-risk",
             "sortOrder": 2,
-            "isCorrect": 20
+            "isCorrect": false,
+            "riskDelta": 20
           }
         ]
       },
