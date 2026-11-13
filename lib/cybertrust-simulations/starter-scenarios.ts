@@ -37268,5 +37268,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "insider-034-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You recognised the concern but weakened the response", prompt: "The activity was not handled through a fully controlled process. Preserve available evidence, involve the authorised security, privacy and HR contacts, review access proportionately and document findings before drawing conclusions.", isEntry: false, stageOrder: 6, options: [] },
       { id: "insider-034-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer information may have left company control", prompt: "Treat the event as a potential data-security incident. Notify the designated incident, privacy and HR leads promptly. Preserve access logs, export records, relevant endpoint and removable-media evidence, and a clear timeline. Restrict further access through authorised administrators and follow the organisation's evidence-handling process. Determine what categories of customer information may have been copied, who may have received it and whether it remains accessible. Follow applicable legal, contractual and organisational notification procedures. Do not publicly accuse the employee, destroy devices or delete records before the authorised investigation determines the appropriate next steps.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-accounting-software-update-035",
+    categoryId: "business-protection",
+    slug: "fake-accounting-software-update",
+    title: "A Fake Accounting Software Update Steals Business Credentials",
+    summary: "A staff member follows an unsolicited update prompt from a fake accounting support page and is directed to install a malicious package and sign in again.",
+    scenarioBrief: "You are a finance officer at a medium-sized trading business in Enugu. Your company uses an online accounting platform to prepare invoices, reconcile bank transactions and track supplier payments. While working, a pop-up appears claiming that the accounting application has an urgent security update. It uses the platform's logo and says access will be blocked unless you install the update immediately. The pop-up opens a separate page that asks you to download a file and enter your accounting username, password and one-time verification code. The normal application is still open in another browser tab, and your IT contact has not announced any maintenance. A colleague says they saw a similar pop-up yesterday. You must decide whether to follow the prompt and how to respond if credentials have already been entered.",
+    learnerContext: "Fake software updates • Credential theft • Financial-system protection • Nigerian businesses",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Identify suspicious software-update prompts and fake support pages.",
+      "Understand how malicious downloads and credential-harvesting pages can compromise business finance systems.",
+      "Verify updates through official application channels and established IT procedures.",
+      "Respond promptly to suspected credential disclosure or malicious software installation."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-accounting-update-035",
+        promptTitle: "Inspect the suspicious accounting update prompt",
+        instructions: "Review the fictional update message and internal software-management note. Identify why the prompt is suspicious and what should be verified before installing anything or entering credentials.",
+        simulatedEvidence: [
+          {
+            label: "Fictional accounting software update prompt",
+            filename: "SIMULATED_accounting_update_prompt.txt",
+            content: "[SIMULATED POP-UP — FICTIONAL]\nHeadline: CRITICAL SECURITY UPDATE — ACTION REQUIRED NOW\nMessage: Your accounting access will be suspended unless you install this update immediately. Download the attached installer and sign in again to complete verification.\nRequested actions: Download an executable installer; enter username and password; provide the one-time verification code.\nOrigin: Browser pop-up opened a separate website.\nTraining clues: unsolicited update; urgent threat; unexpected executable; credential and OTP request; unverified destination.",
+            simulated: true
+          },
+          {
+            label: "Fictional company software update procedure",
+            filename: "SIMULATED_software_update_policy.txt",
+            content: "[SIMULATED INTERNAL PROCEDURE — FICTIONAL]\nBusiness applications must be updated through the vendor's official application, verified vendor website or centrally managed software deployment process. Staff must not install software from unsolicited pop-ups or disclose passwords and one-time codes to update pages or callers. Unexpected prompts must be reported to IT.\nTraining clues: trusted update channels; software approval; credential protection; reporting suspicious prompts.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-update-035-q1",
+            question: "What is the safest response to the unexpected update prompt?",
+            options: [
+              { id: "fake-update-035-q1-a", text: "Download and install the file because the prompt uses the accounting platform's logo" },
+              { id: "fake-update-035-q1-b", text: "Close the prompt without downloading, avoid entering credentials, and verify update status through the known application or approved IT channel" },
+              { id: "fake-update-035-q1-c", text: "Enter the one-time code first and check the website address afterwards" }
+            ],
+            correctOptionId: "fake-update-035-q1-b",
+            explanation: "Branding can be copied. Software updates should come through verified vendor or company-managed channels, and one-time codes must never be supplied to an unverified page."
+          },
+          {
+            id: "fake-update-035-q2",
+            question: "If you already entered your accounting password and one-time code on the suspicious page, what should you do?",
+            options: [
+              { id: "fake-update-035-q2-a", text: "Report it immediately, use a clean trusted device to follow the organisation's credential-reset and session-revocation process, and alert the finance and security teams" },
+              { id: "fake-update-035-q2-b", text: "Wait until the next bank reconciliation to see whether money is missing" },
+              { id: "fake-update-035-q2-c", text: "Send the same credentials to the pop-up's support contact to confirm the account" }
+            ],
+            correctOptionId: "fake-update-035-q2-a",
+            explanation: "Credentials and active sessions may already be compromised. Prompt reporting, credential changes from a trusted device and session revocation help reduce further access."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "fake-update-035-1",
+        stageKey: "urgent-update-prompt",
+        type: "decision",
+        title: "A pop-up threatens to suspend accounting access",
+        prompt: "The pop-up asks you to download an installer and sign in with your password and one-time code. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "fake-update-035-1a", optionKey: "verify-official-update-channel", optionText: "Do not download the file or enter credentials. Close the prompt and check for updates through the accounting application already in use or your approved IT contact.", feedback: "Correct. A genuine update should be verifiable through an established vendor or company-managed channel.", consequence: "You avoid installing an untrusted program or handing credentials to a fake page.", nextStageId: "fake-update-035-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "fake-update-035-1b", optionKey: "install-pop-up-update", optionText: "Download the installer and provide the requested login details because the message says the update is critical.", feedback: "Urgency and copied branding do not establish authenticity. The download and credential request are serious warning signs.", consequence: "Malicious software may run and the attacker may capture access to the accounting system.", nextStageId: "fake-update-035-2b", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "fake-update-035-2a",
+        stageKey: "update-not-verified",
+        type: "decision",
+        title: "The official IT contact confirms no update was scheduled",
+        prompt: "Your IT contact confirms that no update was scheduled and asks you to report the pop-up. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "fake-update-035-2a1", optionKey: "report-preserve-and-check-device", optionText: "Report the pop-up, preserve its details and any security alerts, and let IT check the workstation and browser before you continue using the suspicious page.", feedback: "Correct. Reporting allows IT to check for malicious redirects, browser changes or other affected employees.", consequence: "The organisation can investigate the attempt and protect other finance users.", nextStageId: "fake-update-035-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "fake-update-035-2a2", optionKey: "ignore-and-dismiss-colleagues", optionText: "Close the pop-up and tell colleagues to ignore it without notifying IT.", feedback: "A similar prompt has appeared for another employee. IT needs to know so it can investigate whether the campaign is affecting multiple devices.", consequence: "Other employees may encounter the same malicious page without warning or technical checks.", nextStageId: "fake-update-035-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      {
+        id: "fake-update-035-2b",
+        stageKey: "credentials-or-installer-exposed",
+        type: "decision",
+        title: "You installed the file and entered your login details",
+        prompt: "You now suspect the update page was fake. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "fake-update-035-2b1", optionKey: "activate-incident-and-secure-accounts", optionText: "Stop interacting with the page and notify IT/security and finance leadership immediately. From a clean trusted device, follow the incident team's instructions to reset exposed credentials, revoke active sessions and secure related accounts; let IT contain the affected workstation.", feedback: "Correct. Treat both the credentials and the device as potentially compromised. Containment and account protection should begin without delay.", consequence: "The business can limit unauthorised access and investigate possible malware execution.", nextStageId: "fake-update-035-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "fake-update-035-2b2", optionKey: "wait-for-visible-damage", optionText: "Continue using the accounting system because no unusual activity is visible yet.", feedback: "Credential theft and malware can operate without obvious symptoms. Waiting may give an attacker more time.", consequence: "An attacker may access financial records or initiate unauthorised actions before the incident is contained.", nextStageId: "fake-update-035-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "fake-update-035-3a",
+        stageKey: "improve-update-governance",
+        type: "decision",
+        title: "The suspicious prompt has been reported",
+        prompt: "Management asks how the company can prevent fake update prompts from compromising finance systems. Which approach is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "fake-update-035-3a1", optionKey: "managed-updates-and-phishing-controls", optionText: "Use centrally managed updates or verified vendor channels, restrict unapproved software installation, maintain endpoint protection and train staff to report unexpected update prompts.", feedback: "Correct. Verified update paths and technical restrictions reduce opportunities for fake installers and credential-harvesting pages.", consequence: "The business strengthens software governance and finance-system security.", nextStageId: "fake-update-035-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "fake-update-035-3a2", optionKey: "allow-staff-self-install", optionText: "Allow staff to install any update that displays the company's software logo.", feedback: "Logos and interface designs can be copied. Software installation must follow approved and verifiable channels.", consequence: "A future attacker can repeat the trick with another convincing-looking prompt.", nextStageId: "fake-update-035-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "fake-update-035-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You rejected the fake update safely", prompt: "You avoided the untrusted download, verified the update through an established channel and reported the prompt. Keep business software updates centrally managed or tied to verified vendor sources, and never disclose passwords or one-time codes to pop-ups.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "fake-update-035-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided installation but missed an important escalation", prompt: "The immediate download may have been avoided, but the suspicious prompt and reports from other staff were not fully escalated. Notify IT/security, preserve relevant details and have affected devices checked before dismissing the incident.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "fake-update-035-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The finance workstation or accounting account may be compromised", prompt: "Treat this as a potential malware and credential-compromise incident. Notify IT/security and finance leadership immediately. Stop interacting with the suspicious page and follow the incident team's instructions for isolating and examining the affected device. From a clean trusted device, reset exposed credentials, revoke active sessions and review multi-factor authentication and account recovery settings. Check accounting audit logs, privileged users, bank-payment instructions and recent financial changes for unauthorised activity. Preserve the original message, page details, installer filename, timestamps and security alerts. Do not use the suspicious support contact or run unapproved cleanup tools.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
