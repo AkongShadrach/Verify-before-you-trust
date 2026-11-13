@@ -9947,5 +9947,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-tax-refund-notice-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-tax-refund-compliance-notice",
+    title: "The Tax Refund Notice That Sends You to a Fake Portal",
+    summary: "A message claiming to come from a tax authority says you are owed a refund or face a penalty, then directs you to a lookalike portal to submit personal and banking information.",
+    scenarioBrief: "You receive an email and SMS claiming that a tax refund is waiting or that your tax record must be updated immediately. The message uses official-sounding language, a deadline and a link to a portal that resembles a government service. It asks for your tax identification details, bank information and a one-time password to release the refund. You must decide how to verify the notice, protect your information and respond if you have already interacted with the page.",
+    learnerContext: "Government impersonation, tax-themed phishing and data theft • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Identify phishing indicators in tax refund and compliance-themed messages.",
+      "Distinguish an official government service from a lookalike domain or unsolicited link.",
+      "Verify tax notices through independently sourced official channels without using contact details in the message.",
+      "Respond appropriately when credentials, identity details or financial information may have been exposed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-tax-refund-notice-001",
+        promptTitle: "Inspect the alleged tax refund notification",
+        instructions: "Review the fictional email and portal description. All names, references, addresses and identifiers are simulated. The materials do not represent an actual government notice or tax authority domain.",
+        simulatedEvidence: [
+          {
+            label: "Fictional refund email",
+            filename: "SIMULATED_tax_refund_notification.eml.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nSubject: FINAL NOTICE — Tax refund awaiting validation\nFrom: refunds@taxpayer-relief.example\n\nOur records indicate that a tax refund is available on your profile. Complete identity and bank verification within 24 hours to prevent the refund from being cancelled. Use the secure portal below and enter your taxpayer reference, bank details and the OTP sent to your phone.\n\nPortal: https://tax-refund-validation.example/claim\n\nDo not visit a tax office; online validation is mandatory.\n\nTraining clues: unsolicited refund claims, artificial urgency, a request for an OTP, and a domain that is not independently verified are warning signs.",
+            simulated: true
+          },
+          {
+            label: "Fictional portal inspection notes",
+            filename: "SIMULATED_tax_portal_observations.txt",
+            content: "[SIMULATED INSPECTION NOTES — FICTIONAL]\nThe page displays a government-style crest, a form for taxpayer information, bank account details and a field labelled One-Time Verification Code. The footer contains no independently verifiable agency address or official contact details. The domain differs from the official web address saved in the organisation's trusted reference list.\n\nTraining clue: logos, HTTPS and polished design do not prove that a portal is genuine. Never enter an OTP into an unverified page.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "tax-refund-q1",
+            question: "What is the safest way to determine whether the tax refund notice is genuine?",
+            options: [
+              { id: "a", text: "Open the link and check whether the page displays a government crest and HTTPS" },
+              { id: "b", text: "Visit the relevant tax authority's official service using an independently verified address or contact channel and check the notice there" },
+              { id: "c", text: "Reply to the email and ask the sender to confirm the refund amount" }
+            ],
+            correctOptionId: "b",
+            explanation: "Visual design, HTTPS and a reply from the sender do not establish authenticity. Navigate independently to the relevant authority's verified service or contact it through trusted official details."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "tax-refund-1",
+        stageKey: "unexpected-tax-refund",
+        type: "decision",
+        title: "A refund notice arrives unexpectedly",
+        prompt: "An email says a tax refund is waiting and must be claimed within 24 hours. It includes a link to a portal. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "tax-refund-1a",
+            optionKey: "pause-and-check-official-service",
+            optionText: "Do not use the link. Independently locate the relevant tax authority's official service or contact channel and check whether the notice exists.",
+            feedback: "Correct. Verify the claim independently before opening links or submitting information.",
+            consequence: "You avoid allowing an unsolicited message to choose the website used to validate its own claim.",
+            nextStageId: "tax-refund-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "tax-refund-1b",
+            optionKey: "open-link-before-deadline",
+            optionText: "Open the link immediately because the refund may expire if you wait.",
+            feedback: "Urgency is a common phishing tactic. A deadline in an unsolicited message is not proof that the refund is real.",
+            consequence: "You expose yourself to a lookalike portal designed to collect information.",
+            nextStageId: "tax-refund-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "tax-refund-2a",
+        stageKey: "official-domain-check",
+        type: "decision",
+        title: "You need to find the correct website",
+        prompt: "A search result and a link in the email both display similar government-related names. Which approach is safest?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "tax-refund-2a1",
+            optionKey: "use-trusted-official-reference",
+            optionText: "Use the official address from trusted government documentation or an independently verified government source, and check the domain carefully.",
+            feedback: "Correct. Similar names and search advertisements can lead to impersonation pages. Confirm the domain using a trusted source.",
+            consequence: "You reduce the risk of submitting information to a lookalike site.",
+            nextStageId: "tax-refund-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "tax-refund-2a2",
+            optionKey: "trust-top-search-result",
+            optionText: "Choose whichever result appears first because search ranking means the site is official.",
+            feedback: "Search position does not guarantee government ownership or authenticity. Sponsored and misleading results can appear prominently.",
+            consequence: "You may land on an attacker-controlled page that imitates a public service.",
+            nextStageId: "tax-refund-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "tax-refund-2b",
+        stageKey: "lookalike-portal-opened",
+        type: "decision",
+        title: "The portal looks convincing",
+        prompt: "The page displays a crest, a padlock icon and formal language. It asks for your taxpayer reference and bank details. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "tax-refund-2b1",
+            optionKey: "close-unverified-portal",
+            optionText: "Do not enter anything. Close the page and verify the notice using an independently sourced official channel.",
+            feedback: "Correct. A crest and HTTPS connection do not establish that the site belongs to a government agency.",
+            consequence: "You avoid submitting personal or financial details to an unverified portal.",
+            nextStageId: "tax-refund-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "tax-refund-2b2",
+            optionKey: "submit-details-to-view-refund",
+            optionText: "Enter your details first so the portal can show the refund amount before you decide whether to continue.",
+            feedback: "Submitting information is already a risky action. A fraudulent portal may collect it before showing any result.",
+            consequence: "Your identity and financial information may be captured by an attacker.",
+            nextStageId: "tax-refund-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "tax-refund-3a",
+        stageKey: "official-record-verification",
+        type: "decision",
+        title: "You check through the official channel",
+        prompt: "The official service does not show the refund described in the email. What is the best next step?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "tax-refund-3a1",
+            optionKey: "report-suspicious-notice",
+            optionText: "Treat the message as suspicious, report it through the authority's official reporting route if available, and preserve the original email and sender details.",
+            feedback: "Correct. Reporting and preserving the message can help the authority investigate impersonation attempts.",
+            consequence: "You retain useful evidence without engaging with the sender or the suspicious portal.",
+            nextStageId: "tax-refund-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "tax-refund-3a2",
+            optionKey: "reply-for-more-proof",
+            optionText: "Reply to the sender and ask for a different refund reference or a copy of their staff identity card.",
+            feedback: "A fraudster can invent references and send fabricated identification. Do not use the suspicious sender as the source of verification.",
+            consequence: "You confirm that your address is active and invite further social engineering.",
+            nextStageId: "tax-refund-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "tax-refund-3b",
+        stageKey: "search-result-risk",
+        type: "decision",
+        title: "The first search result asks for details",
+        prompt: "You notice the result is marked as an advertisement and its domain does not match the official address in your records. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "tax-refund-3b1",
+            optionKey: "leave-and-use-verified-address",
+            optionText: "Do not enter information. Leave the page and navigate using the independently verified official address.",
+            feedback: "Correct. A sponsored result or similar-looking domain is not sufficient evidence of authenticity.",
+            consequence: "You return to a trusted route for checking the notice.",
+            nextStageId: "tax-refund-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "tax-refund-3b2",
+            optionKey: "trust-government-style-page",
+            optionText: "Continue because the page uses official colours and displays a government-style crest.",
+            feedback: "Branding can be copied. Check ownership and the exact domain through trusted official references.",
+            consequence: "You may disclose information to an impersonation site.",
+            nextStageId: "tax-refund-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "tax-refund-3c",
+        stageKey: "otp-request",
+        type: "decision",
+        title: "The page asks for a one-time password",
+        prompt: "A follow-up message says an OTP is required to release the refund. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "tax-refund-3c1",
+            optionKey: "never-enter-or-share-otp",
+            optionText: "Do not enter or share the OTP. Close the page and contact the relevant institution through its official channel if you need to check an account alert.",
+            feedback: "Correct. An OTP may authorise access or a transaction. A refund claim is not a reason to disclose it.",
+            consequence: "You prevent the suspicious portal or caller from using the code to approve an action.",
+            nextStageId: "tax-refund-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "tax-refund-3c2",
+            optionKey: "enter-otp-to-confirm-identity",
+            optionText: "Enter the OTP because the page says it is only confirming your identity.",
+            feedback: "An OTP can authorise a sensitive action even when a page describes it as identity confirmation. Never enter it into an unverified portal.",
+            consequence: "An attacker may use the code to access an account or approve a transaction.",
+            nextStageId: "tax-refund-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "tax-refund-3d",
+        stageKey: "information-already-submitted",
+        type: "decision",
+        title: "You have already submitted information",
+        prompt: "You entered your taxpayer reference and bank details, then realised the domain may be fake. You did not enter an OTP. What should you do now?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "tax-refund-3d1",
+            optionKey: "notify-bank-and-authority",
+            optionText: "Contact your bank through its official channel, explain exactly what information was entered and ask what protective steps are appropriate; report the suspected portal to the relevant authority.",
+            feedback: "Correct. Promptly explain the exposure so your bank can assess the risk and advise on account protections.",
+            consequence: "You begin a timely response and preserve a record. This does not guarantee that misuse or loss can be prevented.",
+            nextStageId: "tax-refund-contained",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "tax-refund-3d2",
+            optionKey: "wait-for-refund-status",
+            optionText: "Wait for the refund status to change before telling your bank or reporting the page.",
+            feedback: "Waiting may give an attacker more time to misuse the information. Report the exposure promptly.",
+            consequence: "Potential misuse may continue while you wait for a refund that may not exist.",
+            nextStageId: "tax-refund-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "tax-refund-safe",
+        stageKey: "safe-verification-outcome",
+        type: "outcome",
+        title: "The notice is handled safely",
+        prompt: "You avoided the unverified link, checked through a trusted official channel and preserved the suspicious message. You can report the impersonation without giving the sender more information.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "tax-refund-contained",
+        stageKey: "exposure-response-outcome",
+        type: "outcome",
+        title: "Information exposure addressed",
+        prompt: "You contacted your bank and the relevant authority promptly after entering information on a suspected fake portal. Follow their guidance, monitor for suspicious activity and preserve the evidence. Prompt action can reduce risk but cannot guarantee that misuse or loss is prevented.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "tax-refund-risk",
+        stageKey: "phishing-exposure-outcome",
+        type: "outcome",
+        title: "The phishing risk increased",
+        prompt: "The notice and portal were not independently verified. Stop interacting with them, do not provide more information or codes, contact your bank promptly if financial details were exposed, and preserve the message and any transaction records.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
