@@ -24883,4 +24883,217 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-phone-handover-018",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-pos-agent-wants-to-use-your-unlocked-phone",
+  "title": "The POS Agent Wants to Use Your Unlocked Phone",
+  "summary": "A POS agent claims a transfer cannot be completed unless the customer hands over an unlocked phone. The learner must keep control of their device and verify the payment independently.",
+  "scenarioBrief": "You are buying groceries at a neighbourhood shop in Abeokuta, Ogun State. The POS terminal is temporarily unavailable, so the shop attendant says you can pay by bank transfer. You open your banking app and prepare to transfer ₦18,500 to the account details displayed by the shop. The attendant then says the transfer page is taking too long and asks you to hand over your unlocked phone so they can 'complete the payment quickly'. They assure you that they do this for customers every day. Your phone contains your banking app, messages and personal information. You must decide how to complete the purchase without surrendering control of your device or exposing your account.",
+  "learnerContext": "Never hand an unlocked phone containing banking apps to a merchant or stranger to complete a payment. The person could inspect private information, change the beneficiary or amount, initiate another transaction or access one-time codes. Keep the device in your possession, verify the recipient name and amount yourself, approve transactions yourself, and confirm payment independently in your own bank app or statement. A screenshot or transfer receipt shown by another person is not proof that money has arrived.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "learningObjectives": [
+    "Recognise the risk of handing an unlocked banking phone to a merchant.",
+    "Keep control of banking apps, authentication codes and transaction approvals.",
+    "Verify the beneficiary and amount before authorising a transfer.",
+    "Confirm payment from the payer's own bank records rather than relying on screenshots."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pos-phone-handover-evidence",
+      "promptTitle": "Review the proposed payment process",
+      "instructions": "Inspect the simulated payment details and the attendant's request. Identify what should remain under your control before authorising a transfer.",
+      "simulatedEvidence": [
+        {
+          "label": "Shop payment details",
+          "simulated": true,
+          "filename": "shop-transfer-details.txt",
+          "content": "[SIMULATED PAYMENT NOTICE] Merchant: Akin's Grocery. Amount due: ₦18,500. Account name displayed by shop: AKINOLA STORES. Bank: Example Bank. This is simulated payment information."
+        },
+        {
+          "label": "Attendant's request",
+          "simulated": true,
+          "filename": "pos-agent-phone-request.txt",
+          "content": "[SIMULATED OBSERVATION] The attendant says: 'Your transfer page is taking time. Unlock your phone and give it to me. I will finish it for you. I do this every day.'"
+        },
+        {
+          "label": "Phone security reminder",
+          "simulated": true,
+          "filename": "phone-security-reminder.txt",
+          "content": "[SIMULATED DEVICE NOTICE] Your banking app is signed in. Your phone may also contain private messages, saved contacts, email and authentication notifications. Keep your device and approval prompts under your control."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pos-phone-q1",
+          "question": "What is the safest response to the attendant's request?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hand over the unlocked phone because the attendant says the process is familiar."
+            },
+            {
+              "id": "b",
+              "text": "Keep the phone, enter and review the payment details yourself, and approve the transfer yourself."
+            },
+            {
+              "id": "c",
+              "text": "Tell the attendant your banking app password so they can finish without holding the phone."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "You should retain control of your device and personally review every payment detail and approval. A merchant does not need your unlocked phone or banking password."
+        },
+        {
+          "id": "pos-phone-q2",
+          "question": "After making the transfer, how should you confirm that the shop has been paid?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Show the attendant a screenshot and assume the payment is complete."
+            },
+            {
+              "id": "b",
+              "text": "Rely on the attendant's phone showing a notification."
+            },
+            {
+              "id": "c",
+              "text": "Check your own banking app or statement for the completed debit and transaction reference."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Confirm the transaction using your own bank records. Screenshots and notifications shown by someone else can be misleading or fabricated."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pos-phone-1",
+      "stageKey": "retain-control-of-phone",
+      "type": "decision",
+      "title": "The attendant asks for your unlocked phone",
+      "prompt": "The attendant says they can complete the transfer faster if you hand over your unlocked phone. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pos-phone-1a",
+          "optionKey": "keep-phone-and-control-payment",
+          "optionText": "Keep your phone with you. Tell the attendant you will enter the details and approve any payment yourself.",
+          "feedback": "Correct. Your unlocked phone can expose banking sessions, private information and authentication prompts. Keep it in your possession.",
+          "consequence": "The attendant cannot directly operate your banking app or inspect your private information.",
+          "nextStageId": "pos-phone-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-phone-1b",
+          "optionKey": "hand-over-unlocked-phone",
+          "optionText": "Hand over the unlocked phone so the attendant can complete the transfer for you.",
+          "feedback": "This gives another person access to your active banking session and other private information. They could change payment details or attempt unauthorised actions.",
+          "consequence": "Your banking account and personal data may be exposed.",
+          "nextStageId": "pos-phone-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "pos-phone-2",
+      "stageKey": "review-beneficiary-and-amount",
+      "type": "decision",
+      "title": "You are entering the transfer details",
+      "prompt": "The merchant account name and amount are displayed. What should you do before authorising payment?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pos-phone-2a",
+          "optionKey": "verify-recipient-and-amount",
+          "optionText": "Check the beneficiary name, bank and ₦18,500 amount carefully in your own app before proceeding.",
+          "feedback": "Correct. Reviewing the recipient and amount helps catch a changed account or inflated payment request before money leaves your account.",
+          "consequence": "You reduce the chance of sending money to the wrong recipient or paying an incorrect amount.",
+          "nextStageId": "pos-phone-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -14
+        },
+        {
+          "id": "pos-phone-2b",
+          "optionKey": "approve-without-review",
+          "optionText": "Approve the transfer immediately because the shop attendant supplied the details.",
+          "feedback": "You should not authorise a payment without checking the beneficiary and amount yourself. Mistakes or substituted details can be difficult to reverse.",
+          "consequence": "Money could be sent to an unintended account or in the wrong amount.",
+          "nextStageId": "pos-phone-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        }
+      ]
+    },
+    {
+      "id": "pos-phone-3",
+      "stageKey": "confirm-payment-independently",
+      "type": "decision",
+      "title": "The shop says it has not seen the payment",
+      "prompt": "You have initiated the transfer. The attendant asks you to rely on a screenshot and leave. How should you confirm the payment?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pos-phone-3a",
+          "optionKey": "check-own-bank-records",
+          "optionText": "Check your own banking app or statement for the completed debit and transaction reference. If the status is pending, do not repeat the payment until you verify its status.",
+          "feedback": "Correct. Your own bank records are the reliable place to check whether the transfer was processed. Avoid making a second payment while the first is unresolved.",
+          "consequence": "You can show the transaction reference and avoid accidental duplicate payment.",
+          "nextStageId": "pos-phone-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pos-phone-3b",
+          "optionKey": "trust-screenshot-only",
+          "optionText": "Accept the screenshot as proof and leave without checking your own account.",
+          "feedback": "A screenshot can be edited, outdated or unrelated to your transaction. Confirm the payment using your own bank records.",
+          "consequence": "You may leave without a completed payment or fail to notice an unresolved transaction.",
+          "nextStageId": "pos-phone-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 22
+        }
+      ]
+    },
+    {
+      "id": "pos-phone-safe",
+      "stageKey": "payment-completed-with-device-protected",
+      "type": "outcome",
+      "title": "You completed the payment without surrendering your device",
+      "riskOutcomeScore": 10,
+      "prompt": "You kept your phone, reviewed the beneficiary and amount yourself, and checked your own bank records before treating the payment as complete. Continue to keep your device, PIN and authentication codes private. If a payment remains pending, use your bank's official support channel rather than immediately sending it again.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pos-phone-risk",
+      "stageKey": "device-or-payment-security-compromised",
+      "type": "outcome",
+      "title": "Your device or payment may be at risk",
+      "riskOutcomeScore": 90,
+      "prompt": "Handing over an unlocked phone, approving unchecked details or relying only on a screenshot can expose your account or cause a payment error. Take back your device, end any suspicious session, contact your bank through an official channel if you suspect access or unauthorised activity, change compromised credentials, and review recent transactions. Do not share your PIN or OTP.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
