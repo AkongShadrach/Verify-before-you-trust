@@ -18418,4 +18418,259 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-livestream-008",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-livestream-that-reveals-too-much",
+    "title": "The Livestream That Reveals Too Much",
+    "summary": "A live broadcast from a community event unintentionally exposes staff access details and personal information on a desk. The stream is already attracting viewers and comments.",
+    "scenarioBrief": "You are helping a local youth organisation broadcast a community technology event. During the livestream, the camera briefly shows a staff member's access badge, a sign-in sheet containing attendees' names and phone numbers, and a computer screen with an internal meeting link. A viewer comments that the details are readable. The stream is still live, and the recording may remain available after the event. You must respond quickly while protecting the people and organisation shown.",
+    "learnerContext": "You have moderator access to the organisation's social media account. You can pause or end the livestream, remove or restrict the replay, and contact the event organiser and affected staff. You do not have authority to publish or distribute the exposed details.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "learningObjectives": [
+      "Recognise how livestreams and background details can expose personal and organisational information.",
+      "Respond quickly to accidental disclosure during a live broadcast.",
+      "Restrict access to recordings and avoid amplifying exposed information.",
+      "Notify responsible people, preserve necessary incident records securely and review privacy controls before broadcasting again.",
+      "Distinguish between useful incident documentation and unnecessary copying of sensitive information."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "livestream-exposure-evidence",
+        "promptTitle": "Inspect what the livestream revealed",
+        "instructions": "Review the simulated broadcast observations and identify which details create privacy or security risks.",
+        "simulatedEvidence": [
+          {
+            "label": "Broadcast frame observation",
+            "simulated": true,
+            "filename": "livestream-frame-observation.txt",
+            "content": "A frame shows an employee access badge with a visible QR code, an attendee sign-in sheet with names and phone numbers, and a computer display containing an internal meeting link."
+          },
+          {
+            "label": "Viewer warning",
+            "simulated": true,
+            "content": "A viewer comments: 'Your camera is showing the sign-in sheet and that badge. You may want to stop the stream.' Another viewer says they have taken a screenshot."
+          },
+          {
+            "label": "Platform replay setting",
+            "simulated": true,
+            "content": "The platform automatically saves livestreams as public replays unless the account owner changes the audience or removes the recording."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "livestream-q1",
+            "question": "Which combination of details creates the most immediate concern?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The access badge, attendee contact details and internal meeting link."
+              },
+              {
+                "id": "b",
+                "text": "Only the event banner because it identifies the organisation."
+              },
+              {
+                "id": "c",
+                "text": "None, because the camera was filming a public event."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A public event does not make every background detail public. Access credentials, attendee contact information and internal links can expose people and systems."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "livestream-1",
+        "stageKey": "stop-live-disclosure",
+        "type": "decision",
+        "title": "A viewer warns you about the camera frame",
+        "prompt": "The stream is still live and sensitive details are visible. What is your immediate response?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "livestream-1a",
+            "optionKey": "pause-or-end-stream",
+            "optionText": "Pause or end the livestream immediately, then alert the event organiser that personal and access details were exposed.",
+            "feedback": "Correct. Stop the ongoing disclosure first. You can investigate the extent of exposure after the stream is no longer broadcasting.",
+            "consequence": "You limit further live viewing of the exposed information and bring the responsible organiser into the response.",
+            "nextStageId": "livestream-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "livestream-1b",
+            "optionKey": "continue-and-adjust-camera-later",
+            "optionText": "Keep streaming while asking someone to move the papers and badge out of view.",
+            "feedback": "The sensitive information remains accessible while you coordinate a correction. A live audience may already be recording or capturing it.",
+            "consequence": "The disclosure continues and more viewers may capture the details.",
+            "nextStageId": "livestream-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "livestream-2",
+        "stageKey": "restrict-recorded-replay",
+        "type": "decision",
+        "title": "The platform has saved a replay",
+        "prompt": "You have stopped the live broadcast. The platform has automatically saved a public replay that includes the same frame. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "livestream-2a",
+            "optionKey": "restrict-or-remove-replay",
+            "optionText": "Immediately make the replay private or remove it while the organisation reviews the incident.",
+            "feedback": "Correct. Ending a livestream does not remove the saved recording. Restricting the replay prevents continued public access while the incident is assessed.",
+            "consequence": "The exposed frame is no longer available through the public replay.",
+            "nextStageId": "livestream-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "livestream-2b",
+            "optionKey": "leave-replay-for-transparency",
+            "optionText": "Leave the replay public so viewers can see what happened and decide for themselves.",
+            "feedback": "Transparency does not require leaving personal contact details and access information publicly accessible.",
+            "consequence": "The sensitive frame remains available for viewers to revisit, download or share.",
+            "nextStageId": "livestream-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "livestream-3",
+        "stageKey": "handle-viewer-screenshots",
+        "type": "decision",
+        "title": "A viewer says they captured the frame",
+        "prompt": "A viewer tells you they took a screenshot before the stream ended. How should you respond?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "livestream-3a",
+            "optionKey": "request-no-redistribution",
+            "optionText": "Ask the viewer not to share or repost the screenshot and not to send the sensitive image into public comments. Do not ask them to post it as proof.",
+            "feedback": "Correct. A calm request not to redistribute the image helps limit further exposure without encouraging the screenshot to spread.",
+            "consequence": "You reduce the risk of the captured details being amplified in comments or other groups.",
+            "nextStageId": "livestream-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "livestream-3b",
+            "optionKey": "ask-viewer-to-post-screenshot",
+            "optionText": "Ask the viewer to post the screenshot in the comments so the team can identify exactly what was exposed.",
+            "feedback": "Do not invite people to republish the sensitive material. That would make the disclosure worse.",
+            "consequence": "The screenshot may reach a much larger audience and become harder to contain.",
+            "nextStageId": "livestream-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "livestream-4",
+        "stageKey": "notify-affected-people",
+        "type": "decision",
+        "title": "The organiser asks who needs to know",
+        "prompt": "The replay is restricted. The access badge belongs to a staff member and the sign-in sheet contains attendees' phone numbers. What is the best next step?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "livestream-4a",
+            "optionKey": "notify-responsible-parties-securely",
+            "optionText": "Notify the responsible organiser and affected staff through a private channel, explain what was visible and follow the organisation's incident process.",
+            "feedback": "Correct. Those responsible need enough information to assess the exposure and protect affected people. Use a private channel rather than discussing personal details publicly.",
+            "consequence": "The organisation can assess whether the badge, meeting link or attendee information needs protective action.",
+            "nextStageId": "livestream-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "livestream-4b",
+            "optionKey": "publish-full-incident-details",
+            "optionText": "Publish a detailed public post listing the affected names and explaining exactly which access details appeared.",
+            "feedback": "A public explanation should not repeat the information the organisation is trying to protect. Notify affected people privately.",
+            "consequence": "The public post creates another copy of the exposed information.",
+            "nextStageId": "livestream-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "livestream-5",
+        "stageKey": "prepare-safer-broadcast",
+        "type": "decision",
+        "title": "The team wants to resume the broadcast",
+        "prompt": "The organiser wants to restart the event stream. What should happen before broadcasting again?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "livestream-5a",
+            "optionKey": "secure-scene-and-test-frame",
+            "optionText": "Remove or cover sign-in sheets and access badges, close internal screens and links, obtain consent from people who may be identifiable, then test the camera frame before going live.",
+            "feedback": "Correct. A pre-broadcast privacy check reduces the chance of exposing personal or operational details again.",
+            "consequence": "The team can resume only after the scene and camera view have been checked for unintended disclosures.",
+            "nextStageId": "livestream-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "livestream-5b",
+            "optionKey": "resume-with-same-setup",
+            "optionText": "Restart immediately because the replay is now private and the audience has already seen the event.",
+            "feedback": "Restricting the replay does not fix the camera setup. The same details could be exposed again in a new broadcast.",
+            "consequence": "The organisation risks repeating the same privacy incident.",
+            "nextStageId": "livestream-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "livestream-safe",
+        "stageKey": "exposure-contained-and-prevented",
+        "type": "outcome",
+        "title": "You contain the exposure and improve the process",
+        "riskOutcomeScore": 12,
+        "prompt": "You stopped the live disclosure, restricted the saved replay, discouraged redistribution, privately notified the responsible people and checked the scene before resuming. Preserve only the incident information needed for the organisation's review, store it securely and avoid copying exposed personal details into public updates. A public event is not permission to broadcast everything visible in the background.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "livestream-risk",
+        "stageKey": "sensitive-details-spread",
+        "type": "outcome",
+        "title": "The livestream exposure spreads",
+        "riskOutcomeScore": 88,
+        "prompt": "The stream or replay remained accessible, or the response caused sensitive details to be redistributed. Stop further broadcasts, restrict any remaining recordings, contact the organisation's responsible lead and affected people privately, and assess whether the exposed badge or internal link needs to be disabled or replaced. Ask viewers not to circulate captured material. Document the incident securely without creating more public copies of the information.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  }
 ];
