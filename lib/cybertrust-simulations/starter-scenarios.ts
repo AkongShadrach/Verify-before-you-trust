@@ -36170,5 +36170,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "visa-scam-025-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided payment but exposed some information", prompt: "You did not complete the full payment, but you considered an unverified agent or shared sensitive information. Stop contact, secure any exposed accounts, check with the official provider and preserve the evidence.", isEntry: false, stageOrder: 6, options: [] },
       { id: "visa-scam-025-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or travel identity information may be exposed", prompt: "Stop all further payments and communication with the agent. Change any exposed application password through the official site, change reused passwords elsewhere, contact your bank immediately through its official channel and notify the embassy or authorised provider if your passport information may have been misused. Preserve the chat, payment details and alerts, and report the impersonation. Be wary of anyone promising guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-customer-survey-prize-026",
+    categoryId: "social-engineering",
+    slug: "fake-customer-survey-prize-claim",
+    title: "A Fake Customer Survey Promises You a Cash Prize",
+    summary: "A scammer impersonates a popular retailer or service brand and claims you won a survey prize, then uses a fake claim form to collect personal information, card details or an advance fee.",
+    scenarioBrief: "You receive a WhatsApp message from an account displaying the logo of a well-known supermarket. It congratulates you for being selected as one of 20 customers to receive a ₦250,000 shopping reward after completing a short customer satisfaction survey. The message includes a link to a page that looks like the retailer's website. After you answer a few questions, the page asks for your full name, date of birth, phone number, home address and bank card details to 'confirm eligibility'. It then says you must pay a ₦2,500 delivery and activation charge within ten minutes or the prize will be reassigned. The sender encourages you to forward the link to five WhatsApp groups to unlock the reward.",
+    learnerContext: "Fake prize notification • Survey phishing • Personal-data harvesting • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake survey and prize messages that impersonate trusted brands.",
+      "Identify suspicious claim links, excessive personal-data requests and advance-fee demands.",
+      "Verify promotions through a retailer's independently located official website or customer-care channel.",
+      "Protect exposed payment details and report suspicious links before others are targeted."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-survey-prize-026",
+        promptTitle: "Inspect the fictional prize survey and claim page",
+        instructions: "Review the simulated promotion and claim-page details. Identify the signs that the offer may be designed to harvest personal and payment information.",
+        simulatedEvidence: [
+          {
+            label: "Fictional supermarket prize message",
+            filename: "SIMULATED_supermarket_prize_message.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE — FICTIONAL]\nCONGRATULATIONS! You have been selected for a ₦250,000 shopping reward. Complete our 60-second customer survey and claim your prize now. Only 20 rewards are available. Enter your details and pay ₦2,500 delivery and activation fee within 10 minutes. Forward this link to five groups to unlock your reward.\nTraining clues: unexpected prize; artificial scarcity; urgency; advance fee; viral forwarding request.",
+            simulated: true
+          },
+          {
+            label: "Fictional survey claim-page inspection",
+            filename: "SIMULATED_prize_claim_page_review.txt",
+            content: "[SIMULATED TRAINING INSPECTION — FICTIONAL]\nPage branding: copied supermarket logo and colours.\nWebsite address: misspelled brand name on an unrelated domain.\nInformation requested: full name, date of birth, phone number, home address and bank card details.\nPayment request: ₦2,500 to activate delivery; no official promotion terms or independently verifiable campaign announcement supplied.\nTraining clues: lookalike domain; excessive data collection; card-detail request; upfront fee; missing official promotion terms.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-survey-026-q1",
+            question: "Which combination most strongly suggests this prize survey is fraudulent?",
+            options: [
+              { id: "fake-survey-026-q1-a", text: "The survey asks whether customers like the supermarket" },
+              { id: "fake-survey-026-q1-b", text: "The page uses a misspelled domain, requests bank card details and demands an urgent activation fee" },
+              { id: "fake-survey-026-q1-c", text: "The message contains the supermarket's logo" }
+            ],
+            correctOptionId: "fake-survey-026-q1-b",
+            explanation: "A copied logo is easy to obtain. A lookalike domain, unnecessary sensitive-data requests and an advance fee are much stronger warning signs."
+          },
+          {
+            id: "fake-survey-026-q2",
+            question: "How should you verify whether the supermarket is running the promotion?",
+            options: [
+              { id: "fake-survey-026-q2-a", text: "Open the link and pay the fee if the page looks professional" },
+              { id: "fake-survey-026-q2-b", text: "Forward the link to friends and see whether anyone receives a prize" },
+              { id: "fake-survey-026-q2-c", text: "Visit the retailer's official website by typing its known address yourself or contact its customer-care team using independently confirmed details" }
+            ],
+            correctOptionId: "fake-survey-026-q2-c",
+            explanation: "Do not rely on the message link. Check the promotion through the retailer's independently located official website, verified social account or published customer-care channel."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "survey-prize-026-1",
+        stageKey: "unexpected-prize-message",
+        type: "decision",
+        title: "A supermarket says you have won ₦250,000",
+        prompt: "The WhatsApp message says you must complete a survey and pay a ₦2,500 fee within ten minutes. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "survey-prize-026-1a", optionKey: "verify-promotion-independently", optionText: "Do not pay or enter personal details. Check the promotion through the retailer's official website or customer-care channel, reached independently.", feedback: "Correct. Verify the promotion outside the message before interacting with its link or claim form.", consequence: "You avoid giving the sender your personal and payment information.", nextStageId: "survey-prize-026-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "survey-prize-026-1b", optionKey: "pay-small-activation-fee", optionText: "Pay the ₦2,500 because it is a small amount compared with the promised prize.", feedback: "A small advance fee is still a warning sign. A prize claim should be confirmed through official promotion terms and channels.", consequence: "You may lose money and be asked for further payments or sensitive details.", nextStageId: "survey-prize-026-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "survey-prize-026-2a",
+        stageKey: "official-promotion-check",
+        type: "decision",
+        title: "The retailer's official channels show no such promotion",
+        prompt: "You visit the retailer's official website independently and find no announcement of the ₦250,000 survey reward. The WhatsApp sender says the campaign is private and not listed publicly. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "survey-prize-026-2a1", optionKey: "reject-unlisted-promotion", optionText: "Do not continue. Contact the retailer through its published customer-care channel if you want confirmation, and report the suspicious message.", feedback: "Good. A sender's claim that a promotion is private does not establish that it is genuine.", consequence: "You avoid being drawn into the fake claim process.", nextStageId: "survey-prize-026-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "survey-prize-026-2a2", optionKey: "trust-private-campaign-claim", optionText: "Continue with the survey because private promotions may not appear on the public website.", feedback: "Do not accept an unsupported explanation. Confirm the campaign directly with the retailer before sharing any information.", consequence: "You may expose your personal details on an impersonation site.", nextStageId: "survey-prize-026-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "survey-prize-026-2b",
+        stageKey: "after-activation-payment",
+        type: "decision",
+        title: "The page requests another fee and card details",
+        prompt: "After paying ₦2,500, the page says your reward is ready but asks for your bank card number, expiry date and security code to release it. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "survey-prize-026-2b1", optionKey: "stop-and-secure-payment-details", optionText: "Do not enter the card details. Contact your bank immediately through its official channel about the payment and ask whether any protective action is needed; preserve the link and transaction evidence.", feedback: "Correct. Stop before exposing card credentials and report the payment promptly to your bank.", consequence: "You reduce the risk of further unauthorised card activity and preserve evidence.", nextStageId: "survey-prize-026-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "survey-prize-026-2b2", optionKey: "enter-card-to-release-prize", optionText: "Enter the card details because the page says they are needed to transfer the prize.", feedback: "A prize claim should not require you to disclose card security details on an unverified page. Stop and contact your bank if you have exposed them.", consequence: "Your card details may be used for unauthorised transactions.", nextStageId: "survey-prize-026-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "survey-prize-026-3a",
+        stageKey: "report-survey-phishing",
+        type: "decision",
+        title: "The retailer confirms the survey is fake",
+        prompt: "Customer care confirms that the supermarket is not running the promotion. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "survey-prize-026-3a1", optionKey: "preserve-and-report-fake-link", optionText: "Save the message and suspicious web address, report the account and link to the platform and retailer, and warn people you know not to enter their details.", feedback: "Correct. Reporting and warning others can help limit the spread of the fake survey.", consequence: "You help others avoid the same impersonation and data-harvesting attempt.", nextStageId: "survey-prize-026-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "survey-prize-026-3a2", optionKey: "forward-link-for-opinions", optionText: "Forward the link to several groups to ask whether anyone has received the reward.", feedback: "Do not spread a suspicious link. Preserve it as evidence and report it through the platform and retailer.", consequence: "Other people may open the fraudulent page and disclose their information.", nextStageId: "survey-prize-026-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      { id: "survey-prize-026-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You checked the promotion before sharing information", prompt: "You verified the offer through the retailer's independently located official channel, avoided the fake claim page and reported the link. Remember that a logo, survey or prize message does not prove a promotion is genuine.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "survey-prize-026-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided the main loss but left a gap", prompt: "You paused but still considered the unverified claim or spread the suspicious link. Do not enter personal or payment information, report the message and warn anyone who may have received it.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "survey-prize-026-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or payment information may be exposed", prompt: "Stop interacting with the page. Contact your bank immediately through its official channel, explain what you paid or disclosed, and ask it to secure affected payment methods. If you reused a password, change it on the genuine service. Preserve the message, link, screenshots and transaction reference, report the page to the retailer and platform, and watch for follow-up recovery scams.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
