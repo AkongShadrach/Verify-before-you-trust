@@ -36658,5 +36658,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "payroll-029-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You paused but left a control weakness", prompt: "You avoided immediate loss but continued engaging with the suspicious sender or left the payroll process without adequate controls. Reconfirm the employee's identity independently, preserve evidence and require documented dual approval.", isEntry: false, stageOrder: 6, options: [] },
       { id: "payroll-029-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "An employee's salary may have been diverted", prompt: "Notify the organisation's bank immediately through its official channel and provide the transfer reference, beneficiary details, amount and time. Escalate to finance leadership and the incident-response team, inform the affected employee, secure payroll and email accounts if compromise is suspected, preserve messages and audit logs, and follow the organisation's reporting and recovery procedures.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-it-support-remote-access-030",
+    categoryId: "business-protection",
+    slug: "fake-it-support-remote-access-scam",
+    title: "A Fake IT Support Agent Wants Remote Access to Your Business Computer",
+    summary: "A caller impersonating the company's IT support team pressures an employee to install remote-access software and reveal a login code, creating a route into business systems.",
+    scenarioBrief: "You work as an accounts officer at a small distribution company in Lagos. Shortly before closing, someone calls your desk and introduces himself as a member of the company's IT support team. He says the finance computer has been flagged for a security problem and that he must fix it before the next day's transactions. He knows the name of your manager and mentions a recent printer problem, which makes the call sound credible. He asks you to install a remote-support application, read out the one-time connection code and sign in to the finance system while he watches. Your manager is away from the office, and the caller warns that refusing could leave the company unable to process payments tomorrow. You have not received a support ticket or confirmation from your normal IT contact.",
+    learnerContext: "Business IT impersonation • Remote-access abuse • Account compromise • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake IT support calls that use internal details and urgency to gain trust.",
+      "Understand how remote-access tools and one-time connection codes can give outsiders control of a business device.",
+      "Verify support requests through an independently known IT contact or approved ticketing process.",
+      "Respond safely to suspected unauthorised access by disconnecting, reporting and preserving evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-it-support-030",
+        promptTitle: "Inspect the unexpected remote-support request",
+        instructions: "Review the fictional call notes and internal support procedure. Identify the signs that the caller has not been authenticated and decide what must happen before anyone grants remote access.",
+        simulatedEvidence: [
+          {
+            label: "Fictional IT support call notes",
+            filename: "SIMULATED_unexpected_it_support_call.txt",
+            content: "[SIMULATED CALL NOTES — FICTIONAL]\nCaller claims to be from the IT team and says an urgent security fault was detected on the finance computer. Caller knows the manager's name and refers to a printer problem from earlier in the week. Caller asks the employee to install a remote-access application, read out the connection code and sign in to the finance platform. No ticket number or prior appointment is provided. Caller says the issue must be fixed immediately.\nTraining clues: unsolicited contact; borrowed internal details; urgency; request for remote control and authentication codes.",
+            simulated: true
+          },
+          {
+            label: "Fictional internal IT support procedure",
+            filename: "SIMULATED_business_it_support_policy.txt",
+            content: "[SIMULATED INTERNAL POLICY EXTRACT — FICTIONAL]\nIT support sessions must be linked to an approved ticket and confirmed through the company's published IT contact channel. Staff must not disclose passwords, one-time passcodes or remote-access approval codes to callers. Remote sessions require an authorised technician, a documented business purpose and user awareness. Suspected unauthorised access must be reported immediately.\nTraining clues: no approved ticket; no independent confirmation; request conflicts with policy.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-it-030-q1",
+            question: "What is the safest response to the caller's request?",
+            options: [
+              { id: "fake-it-030-q1-a", text: "Install the software because the caller knows the manager's name and a recent office issue" },
+              { id: "fake-it-030-q1-b", text: "End the call and verify the request through the company's independently known IT contact or approved support process" },
+              { id: "fake-it-030-q1-c", text: "Install the software but do not tell the caller your password" }
+            ],
+            correctOptionId: "fake-it-030-q1-b",
+            explanation: "Internal details can be gathered from conversations, social media or compromised accounts. Verify the person's identity and the support request using a trusted channel before granting access."
+          },
+          {
+            id: "fake-it-030-q2",
+            question: "Why should you never read out a remote-access code or one-time passcode to an unverified caller?",
+            options: [
+              { id: "fake-it-030-q2-a", text: "It may authorise the caller to view or control the computer or access a protected account" },
+              { id: "fake-it-030-q2-b", text: "It only helps the caller improve the computer's internet speed" },
+              { id: "fake-it-030-q2-c", text: "It is safe if the caller promises to disconnect after five minutes" }
+            ],
+            correctOptionId: "fake-it-030-q2-a",
+            explanation: "Remote-access codes and one-time passcodes are security credentials. Sharing them can enable an attacker to control a device, observe sensitive information or complete an account sign-in."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "fake-it-030-1",
+        stageKey: "unexpected-support-call",
+        type: "decision",
+        title: "An urgent call from supposed IT support",
+        prompt: "The caller says your finance computer has a security fault and asks you to install remote-access software and read out the connection code. What do you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "fake-it-030-1a", optionKey: "verify-through-known-it-channel", optionText: "Do not install anything or share a code. End the call and contact IT through the number or channel already recorded in company procedures.", feedback: "Correct. You have stopped the caller from gaining access and are verifying the request independently.", consequence: "The computer remains under your control while the genuine IT team checks whether a support task exists.", nextStageId: "fake-it-030-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "fake-it-030-1b", optionKey: "grant-remote-access", optionText: "Install the application and provide the connection code because the caller sounds knowledgeable and the issue is urgent.", feedback: "This gives an unverified person a possible route to control your work computer. Familiar names and technical language do not prove identity.", consequence: "The caller may view business records, capture credentials or make unauthorised changes.", nextStageId: "fake-it-030-2b", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "fake-it-030-2a",
+        stageKey: "support-request-not-confirmed",
+        type: "decision",
+        title: "The real IT desk has no matching support ticket",
+        prompt: "You call the official IT contact saved in the company directory. The technician says no remote session was scheduled and no one from IT made the call. What should you do next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "fake-it-030-2a1", optionKey: "report-and-preserve-call-details", optionText: "Report the impersonation to your manager and IT security contact. Record the caller's number, time, claims and any links or software names without engaging further.", feedback: "Correct. Prompt reporting helps the company warn other staff and investigate whether the caller targeted additional employees.", consequence: "The organisation can investigate the attempted intrusion and preserve useful evidence.", nextStageId: "fake-it-030-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "fake-it-030-2a2", optionKey: "ignore-without-reporting", optionText: "Ignore the call and tell nobody because you did not install the software.", feedback: "Even an unsuccessful attempt is valuable security intelligence. Reporting it allows the organisation to alert other staff and check for related activity.", consequence: "Another employee may receive the same call and grant access.", nextStageId: "fake-it-030-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      {
+        id: "fake-it-030-2b",
+        stageKey: "remote-access-may-be-active",
+        type: "decision",
+        title: "You have already allowed the caller to connect",
+        prompt: "You installed the tool and shared its connection code. The caller is now moving the mouse on your screen and asking you to open the finance system. What is the safest immediate action?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "fake-it-030-2b1", optionKey: "terminate-session-and-alert-it", optionText: "Terminate the remote session or disconnect the device from the network if safe to do so, then contact the genuine IT/security team using a trusted device or phone.", feedback: "Correct. Stop the unauthorised session and alert the people responsible for containing a possible compromise. Follow their instructions before reconnecting.", consequence: "The organisation can begin containment and assess what the caller accessed or changed.", nextStageId: "fake-it-030-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "fake-it-030-2b2", optionKey: "continue-session-under-observation", optionText: "Allow the caller to finish the repair while you watch the screen closely.", feedback: "Watching the screen does not make an unauthorised remote session safe. The caller may copy files, capture credentials or change settings quickly.", consequence: "Sensitive business information or accounts may be exposed.", nextStageId: "fake-it-030-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "fake-it-030-3a",
+        stageKey: "strengthen-it-support-controls",
+        type: "decision",
+        title: "The attempted impersonation has been reported",
+        prompt: "Your manager asks how the business can reduce the chance of another employee being tricked by a fake support caller. Which control is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "fake-it-030-3a1", optionKey: "standardise-ticket-and-verification", optionText: "Require a ticket or approved request, verify technicians through published company channels, restrict remote-access tools and train staff never to share passwords or one-time codes.", feedback: "Correct. A documented process, independent verification, restricted tools and staff awareness create multiple layers of protection.", consequence: "The business makes it harder for an impersonator to obtain trusted access.", nextStageId: "fake-it-030-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "fake-it-030-3a2", optionKey: "trust-technical-sounding-callers", optionText: "Tell staff to trust callers who know employee names and office details, but ask them to be careful.", feedback: "Those details can be researched or stolen. Staff need a consistent verification process, not a judgement based on how convincing a caller sounds.", consequence: "The same impersonation technique remains likely to succeed.", nextStageId: "fake-it-030-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "fake-it-030-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You kept the business computer secure", prompt: "You refused unsolicited remote access, verified the request through the known IT channel, reported the impersonation and reinforced a ticket-based support process. Never share remote-access codes, passwords or one-time passcodes with an unverified caller.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "fake-it-030-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided access but left a reporting gap", prompt: "You did not complete the unsafe request, but the attempt was not fully reported or the organisation still relies on informal trust. Notify the appropriate manager and IT contact, preserve call details and reinforce independent verification for every support session.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "fake-it-030-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "An unauthorised person may have accessed business systems", prompt: "Treat the event as a potential security incident. End the remote session and isolate the affected device from the network if safe and consistent with the incident plan. Contact the genuine IT/security team and management immediately using a trusted channel. From a clean device, follow their instructions to secure affected accounts, revoke remote sessions, reset exposed credentials and check financial or business systems for unauthorised activity. Preserve call details, application names, connection records, system logs and a timeline. Do not delete evidence or reconnect the device until IT has assessed it.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
