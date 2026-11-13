@@ -31326,4 +31326,286 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    "id": "ct-crypto-pi-merchant-qr-tampering-043",
+    "categoryId": "crypto-wallet-and-pi-network-safety",
+    "slug": "tampered-pi-merchant-payment-qr-code",
+    "title": "A Tampered QR Code Diverts Your Pi Merchant Payment",
+    "summary": "A fraudster places a replacement QR sticker over a merchant's genuine payment code, redirecting a customer to an attacker-controlled destination.",
+    "scenarioBrief": "You visit a small shop that accepts Pi payments. At the counter, a printed QR code is displayed with the shop's name. You scan it and your phone opens a payment page showing a wallet destination and an amount. The cashier is busy and tells you to complete the payment quickly. A closer look shows that the QR sticker is slightly raised at one corner, as if it has been placed over another code. You must decide how to verify the payment destination and amount before authorising an irreversible transaction.",
+    "learnerContext": "Cryptocurrency safety • Pi Network • Merchant payments • QR-code tampering • Nigeria",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 7,
+    "learningObjectives": [
+      "Recognise physical QR-code replacement as a payment redirection technique.",
+      "Understand that scanning a QR code does not prove that its destination belongs to the intended merchant.",
+      "Verify the recipient address and amount with the merchant through a separate trusted channel before sending.",
+      "Respond appropriately if cryptocurrency is sent to an unauthorised address."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-pi-merchantqr-043",
+        "promptTitle": "Examine the merchant payment evidence",
+        "instructions": "Review the QR-code display, the payment details opened on your phone and the merchant's confirmation. Identify whether the destination has been independently verified.",
+        "simulatedEvidence": [
+          {
+            "label": "Merchant counter QR display",
+            "simulated": true,
+            "filename": "merchant-qr-display.txt",
+            "content": "[SIMULATED PHYSICAL OBSERVATION]\nA QR sticker is displayed beside the shop's Pi payment sign. One corner is peeling and a second layer of paper appears to sit beneath it. The cashier says the code has been on the counter for several weeks. Training clue: a QR code can be physically covered or replaced without the merchant noticing."
+          },
+          {
+            "label": "Payment details after scanning",
+            "simulated": true,
+            "filename": "scanned-payment-details.txt",
+            "content": "[SIMULATED PAYMENT PREVIEW]\nMerchant label: Ugep Digital Mart\nRequested amount: 85 Pi\nDestination: GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\nThe destination is not printed on the shop's invoice and has not been confirmed by the cashier. Training clue: a familiar merchant label in a QR payload is not proof that the destination address belongs to the merchant."
+          },
+          {
+            "label": "Merchant's invoice and confirmation",
+            "simulated": true,
+            "filename": "merchant-invoice.txt",
+            "content": "[SIMULATED INVOICE]\nShop: Ugep Digital Mart\nInvoice total: 8.5 Pi\nCashier: I have not checked the destination address on that sticker. Please wait while I confirm our current payment details.\nTraining clue: the requested amount differs by a factor of ten, and the merchant has not authenticated the destination."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pi-merchantqr-043-q1",
+            "question": "Which clues indicate that this payment QR code may have been tampered with?",
+            "options": [
+              { "id": "pi-merchantqr-043-q1a", "text": "The sticker appears layered or lifted, the destination is unconfirmed, and the requested amount differs from the invoice." },
+              { "id": "pi-merchantqr-043-q1b", "text": "The code is printed on paper rather than displayed on a screen." },
+              { "id": "pi-merchantqr-043-q1c", "text": "The shop accepts cryptocurrency payments." }
+            ],
+            "correctOptionId": "pi-merchantqr-043-q1a",
+            "explanation": "The physical tampering clue, unverified recipient and tenfold amount mismatch together make this payment unsafe. Do not authorise it."
+          },
+          {
+            "id": "pi-merchantqr-043-q2",
+            "question": "What should you verify before sending a Pi payment?",
+            "options": [
+              { "id": "pi-merchantqr-043-q2a", "text": "Only the merchant name shown after scanning the QR code." },
+              { "id": "pi-merchantqr-043-q2b", "text": "The exact recipient address and amount with the merchant through a separate trusted method, then check the final transaction details in your wallet." },
+              { "id": "pi-merchantqr-043-q2c", "text": "Whether other customers have scanned the same code." }
+            ],
+            "correctOptionId": "pi-merchantqr-043-q2b",
+            "explanation": "A QR code can contain an attacker-controlled destination or amount. Confirm both independently and inspect the wallet's final transaction summary before authorising."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pi-merchantqr-043-d1",
+        "stageKey": "inspect-physical-qr",
+        "type": "decision",
+        "title": "You notice something unusual about the QR sticker",
+        "prompt": "At the merchant counter, the QR sticker has a raised corner and appears to cover another printed code. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pi-merchantqr-043-d1a",
+            "optionKey": "pause-and-alert-merchant",
+            "optionText": "Pause the payment and alert the cashier that the QR sticker may have been replaced. Ask the merchant to verify the official payment method.",
+            "feedback": "Correct. A damaged or layered sticker can indicate physical QR tampering. Do not proceed until the merchant checks it.",
+            "consequence": "You stop before sending funds through a potentially substituted payment code.",
+            "nextStageId": "pi-merchantqr-043-d2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-merchantqr-043-d1b",
+            "optionKey": "scan-anyway",
+            "optionText": "Scan it anyway because the shop's name is printed beside the code.",
+            "feedback": "A label beside a QR code can be left in place while the code itself is replaced. The printed name does not authenticate the destination.",
+            "consequence": "You expose yourself to a potentially attacker-controlled payment link or address.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          },
+          {
+            "id": "pi-merchantqr-043-d1c",
+            "optionKey": "trust-cashier-speed",
+            "optionText": "Complete the payment quickly because the cashier says many customers use the code.",
+            "feedback": "Other customers' use and pressure to hurry do not prove that a payment destination is genuine.",
+            "consequence": "You may authorise a payment before checking whether the QR code has been altered.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pi-merchantqr-043-d2",
+        "stageKey": "compare-payment-details",
+        "type": "decision",
+        "title": "The scanned amount does not match the invoice",
+        "prompt": "The QR payment preview requests 85 Pi, but the invoice total is 8.5 Pi. The cashier has not confirmed the destination address. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pi-merchantqr-043-d2a",
+            "optionKey": "reject-mismatch-confirm-separately",
+            "optionText": "Do not approve it. Show the mismatch to the cashier and ask them to confirm the correct amount and recipient address using their independently verified merchant records.",
+            "feedback": "Correct. The amount is ten times the invoice total and the recipient is unconfirmed. Both must be resolved before payment.",
+            "consequence": "You avoid authorising an incorrect or diverted transaction.",
+            "nextStageId": "pi-merchantqr-043-d3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-merchantqr-043-d2b",
+            "optionKey": "pay-then-request-refund",
+            "optionText": "Send the 85 Pi and ask the shop to refund the difference afterwards.",
+            "feedback": "Cryptocurrency transfers may be difficult or impossible to reverse. Do not rely on a later refund to correct an unverified payment.",
+            "consequence": "You risk sending far more Pi than the invoice requires, possibly to an attacker.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 45
+          },
+          {
+            "id": "pi-merchantqr-043-d2c",
+            "optionKey": "edit-amount-ignore-address",
+            "optionText": "Change the amount to 8.5 Pi but keep the destination because the merchant name looks correct.",
+            "feedback": "Correcting the amount does not verify the recipient. A tampered QR code can redirect even a correctly sized payment to an attacker.",
+            "consequence": "You may still send the payment to an unauthorised wallet.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 40
+          }
+        ]
+      },
+      {
+        "id": "pi-merchantqr-043-d3",
+        "stageKey": "merchant-confirms-payment-route",
+        "type": "decision",
+        "title": "The cashier checks the official payment details",
+        "prompt": "The cashier says the shop has a separate verified payment record and can confirm the recipient address. What is the safest next step?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pi-merchantqr-043-d3a",
+            "optionKey": "compare-exact-address-and-amount",
+            "optionText": "Compare the full recipient address and exact 8.5 Pi amount against the merchant's independently verified details. If anything differs or cannot be confirmed, do not send.",
+            "feedback": "Correct. Verify the recipient and amount using a separate trusted source, not details supplied only by the suspect QR code.",
+            "consequence": "You establish whether the payment details match the merchant's verified instructions.",
+            "nextStageId": "pi-merchantqr-043-d4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "pi-merchantqr-043-d3b",
+            "optionKey": "check-first-and-last-characters",
+            "optionText": "Compare only the first and last few characters of the address and assume the middle is correct.",
+            "feedback": "Partial matching can miss a substituted address. Use the wallet's available full-address comparison or a trusted method that confirms the exact destination.",
+            "consequence": "You may overlook a recipient address that differs in the middle.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          },
+          {
+            "id": "pi-merchantqr-043-d3c",
+            "optionKey": "trust-merchant-name",
+            "optionText": "Accept the destination because the payment preview displays the shop's name.",
+            "feedback": "A displayed label can be copied or inserted into a QR payload. Confirm the actual recipient address with the merchant.",
+            "consequence": "You rely on an unverified label instead of the payment destination.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "pi-merchantqr-043-d4",
+        "stageKey": "final-wallet-review",
+        "type": "decision",
+        "title": "You are ready to review the wallet transaction",
+        "prompt": "The merchant has confirmed the recipient and amount. Your wallet now displays the transaction summary. What should you do immediately before authorising?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pi-merchantqr-043-d4a",
+            "optionKey": "final-check-before-authorise",
+            "optionText": "Check the final recipient address and 8.5 Pi amount in the wallet summary one more time. Authorise only if both exactly match the merchant's verified details; keep the receipt.",
+            "feedback": "Correct. The final wallet confirmation is your last opportunity to catch a changed recipient or amount before the transaction is submitted.",
+            "consequence": "You complete the payment only after checking the details that will actually be sent.",
+            "nextStageId": "pi-merchantqr-043-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "pi-merchantqr-043-d4b",
+            "optionKey": "approve-without-review",
+            "optionText": "Approve immediately because the cashier already confirmed the details verbally.",
+            "feedback": "You must still inspect the final transaction summary. A wrong or changed address in the wallet should stop the payment.",
+            "consequence": "You may authorise a transaction that does not match the verified merchant details.",
+            "nextStageId": "pi-merchantqr-043-contained",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          },
+          {
+            "id": "pi-merchantqr-043-d4c",
+            "optionKey": "send-passphrase-for-help",
+            "optionText": "Send the cashier your wallet passphrase so they can check whether the payment is configured correctly.",
+            "feedback": "A merchant never needs your wallet passphrase. It grants control of your wallet and must remain private.",
+            "consequence": "You expose your wallet to theft unrelated to the QR-code issue.",
+            "nextStageId": "pi-merchantqr-043-risk",
+            "sortOrder": 3,
+            "isCorrect": false,
+            "riskDelta": 55
+          }
+        ]
+      },
+      {
+        "id": "pi-merchantqr-043-safe",
+        "stageKey": "payment-verified",
+        "type": "outcome",
+        "title": "You Verified the Merchant Payment",
+        "riskOutcomeScore": 5,
+        "prompt": "You noticed the suspicious sticker, rejected the amount mismatch, confirmed the exact recipient and amount independently, and reviewed the final wallet summary before authorising. Alert the merchant to remove and investigate the tampered QR display. Keep your transaction receipt.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pi-merchantqr-043-contained",
+        "stageKey": "payment-review-incomplete",
+        "type": "outcome",
+        "title": "You Paused but Skipped the Final Check",
+        "riskOutcomeScore": 35,
+        "prompt": "You questioned the QR code and obtained verbal confirmation, but you did not fully compare the final wallet transaction details before approval. Review the transaction record immediately. If the recipient or amount is wrong, preserve the evidence and contact the merchant and relevant wallet support or reporting channels. Do not assume a cryptocurrency transfer can be reversed.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      },
+      {
+        "id": "pi-merchantqr-043-risk",
+        "stageKey": "payment-diverted-or-wallet-exposed",
+        "type": "outcome",
+        "title": "Your Payment May Have Been Diverted",
+        "riskOutcomeScore": 98,
+        "prompt": "If you authorised a transaction to an unverified address, preserve the transaction ID, destination address, QR image, invoice and merchant communications. Contact the merchant and use trusted official reporting channels promptly. Do not send additional funds to anyone promising a guaranteed recovery or reversal, and never disclose your wallet passphrase. If you only scanned the code but did not approve a transaction or enter a secret, scanning alone does not mean your wallet has been drained.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      }
+    ]
+  },
 ];
