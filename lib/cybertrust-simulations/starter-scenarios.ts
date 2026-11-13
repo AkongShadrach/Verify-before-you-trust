@@ -20256,5 +20256,324 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-osint-015",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-posting-pattern-that-reveals-a-routine",
+    "title": "The Posting Pattern That Reveals a Routine",
+    "summary": "A community page's separate posts appear harmless, but together they reveal a volunteer's regular route, schedule and likely location.",
+    "scenarioBrief": "You coordinate communications for a community support organisation. The page regularly posts event photographs, volunteer appreciation messages and outreach updates. None includes a home address. A volunteer reports that an unfamiliar account has correctly predicted where they would be on two different evenings. The account appears to have combined visible landmarks, recurring event times, clothing, transport details and the delay between an activity and publication. The volunteer fears someone can infer their routine from public content. You must assess the exposure, protect the volunteer, review publishing practices and communicate without revealing more clues.",
+    "learnerContext": "You administer the organisation's social media page and can restrict posts, review scheduled content and contact the volunteer privately through an established channel. Public posts may already have been copied, so deletion cannot guarantee all copies disappear. Do not ask the volunteer to disclose their home address or exact routine publicly. Follow safeguarding procedures if there is a credible threat.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 18,
+    "learningObjectives": [
+      "Recognise how ordinary posts can be combined to infer movements and routines.",
+      "Assess cumulative exposure across captions, background details and publication timing.",
+      "Apply delayed publishing, location minimisation and consent-based review.",
+      "Respond to credible stalking or safety concerns through trusted safeguarding channels.",
+      "Preserve relevant evidence securely without amplifying exposed information.",
+      "Review historical content and establish repeatable privacy controls."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "routine-inference-evidence",
+        "promptTitle": "Investigate the pattern across public posts",
+        "instructions": "Review the fictional evidence. Consider what an outsider could infer by combining details across multiple posts rather than assessing each post in isolation.",
+        "simulatedEvidence": [
+          {
+            "label": "Post sequence summary",
+            "simulated": true,
+            "filename": "public-post-sequence.txt",
+            "content": "[SIMULATED RECORD] Monday, 6:12 p.m.: volunteer photo outside a recognisable pharmacy. Wednesday, 6:18 p.m.: group photo near the same junction. Friday, 6:09 p.m.: appreciation post beside a distinctive bus stop. Captions say the outreach team has 'finished for the day'."
+          },
+          {
+            "label": "Background details",
+            "simulated": true,
+            "filename": "image-background-observations.txt",
+            "content": "Images show a repeated vehicle colour, a partly visible street sign and a reflection containing a nearby shop name. No single image states the volunteer's home address."
+          },
+          {
+            "label": "Unfamiliar account message",
+            "simulated": true,
+            "filename": "unfamiliar-account-message.txt",
+            "content": "The account messages the volunteer: 'You are usually near that junction around this time. I saw you there again.' It includes a cropped copy of a public photograph."
+          },
+          {
+            "label": "Publishing workflow note",
+            "simulated": true,
+            "filename": "page-publishing-workflow.txt",
+            "content": "The page publishes photographs immediately after activities. Volunteers are not consistently asked whether they agree to appear, and there is no checklist for location clues, metadata or repeated schedule information."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "routine-inference-q1",
+            "question": "Why can the sequence be more revealing than any one post?",
+            "options": [
+              {
+                "id": "a",
+                "text": "An observer can combine repeated landmarks, timing and background clues to infer a person's routine and likely movements."
+              },
+              {
+                "id": "b",
+                "text": "A post is private whenever it does not display a complete street address."
+              },
+              {
+                "id": "c",
+                "text": "Only GPS metadata can reveal a person's location."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Location and routine can be inferred from patterns across multiple posts. Visible landmarks, repeated timings, captions, reflections and transport details can collectively reveal more than each item appears to show alone."
+          },
+          {
+            "id": "routine-inference-q2",
+            "question": "What should the organisation do if the volunteer reports a credible safety concern?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contact the volunteer privately through a trusted channel, follow safeguarding procedures and assess immediate safety without publishing their location or routine."
+              },
+              {
+                "id": "b",
+                "text": "Ask the volunteer to post their full route publicly so followers can watch out for them."
+              },
+              {
+                "id": "c",
+                "text": "Dismiss the concern because the posts did not show a home address."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Take the concern seriously and use established private safeguarding channels. Do not create another public record of the person's movements or dismiss cumulative location inference."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "routine-inference-1",
+        "stageKey": "recognise-cumulative-location-exposure",
+        "type": "decision",
+        "title": "An unfamiliar account predicts a volunteer's movements",
+        "prompt": "A volunteer reports that an unfamiliar account has correctly predicted where they would be. The public posts contain no home address. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "routine-inference-1a",
+            "optionKey": "treat-pattern-as-safety-incident",
+            "optionText": "Treat this as a potential safety incident. Contact the volunteer privately through a trusted channel and pause scheduled posts that could reveal further movement patterns.",
+            "feedback": "Correct. Repeated public clues can expose a routine even when no address is shown. Protect the person first and prevent further disclosure.",
+            "consequence": "The volunteer receives a private response and the page stops adding fresh clues during the initial review.",
+            "nextStageId": "routine-inference-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "routine-inference-1b",
+            "optionKey": "dismiss-no-address-visible",
+            "optionText": "Dismiss the concern because none of the individual posts contains a home address.",
+            "feedback": "A complete address is not required to infer someone's movements. Patterns across time, landmarks and captions can expose sensitive routines.",
+            "consequence": "The organisation may continue publishing information that helps an observer predict the volunteer's movements.",
+            "nextStageId": "routine-inference-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "routine-inference-2",
+        "stageKey": "assess-combined-post-clues",
+        "type": "decision",
+        "title": "The posts reveal a repeated pattern",
+        "prompt": "You notice the same landmarks, similar publication times and recurring references to the end of outreach activities. How should you assess the exposure?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "routine-inference-2a",
+            "optionKey": "review-posts-as-a-combined-set",
+            "optionText": "Assess the posts together, including captions, visible signs, reflections, transport details, timestamps and available image metadata. Record relevant URLs and dates securely.",
+            "feedback": "Correct. A cumulative review is needed because seemingly harmless details can become identifying when combined.",
+            "consequence": "The organisation develops a clearer picture of what an outside observer could infer.",
+            "nextStageId": "routine-inference-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "routine-inference-2b",
+            "optionKey": "check-only-gps-metadata",
+            "optionText": "Check only whether photographs contain GPS metadata and ignore visible background and timing clues.",
+            "feedback": "GPS metadata is only one source. Visible landmarks, repeated schedules and captions can reveal patterns even when metadata is absent.",
+            "consequence": "The review overlooks clues that may still expose the volunteer's routine.",
+            "nextStageId": "routine-inference-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "routine-inference-3",
+        "stageKey": "protect-volunteer-and-escalate",
+        "type": "decision",
+        "title": "The volunteer fears they are being watched",
+        "prompt": "The volunteer says the unfamiliar account's message feels threatening. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "routine-inference-3a",
+            "optionKey": "private-safeguarding-response",
+            "optionText": "Speak privately with the volunteer, assess any immediate threat, follow safeguarding procedures and support contacting appropriate authorities if warranted.",
+            "feedback": "Correct. Take the concern seriously and use trusted safeguarding channels to assess and escalate credible threats.",
+            "consequence": "The volunteer receives a proportionate response without their movements being exposed further.",
+            "nextStageId": "routine-inference-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "routine-inference-3b",
+            "optionKey": "publicly-ask-followers-to-identify-volunteer",
+            "optionText": "Publish the volunteer's name and ask followers where they have seen them recently.",
+            "feedback": "This crowdsources and amplifies the person's movements, potentially giving an observer more information.",
+            "consequence": "The organisation increases the volunteer's visibility and may worsen the safety concern.",
+            "nextStageId": "routine-inference-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "routine-inference-4",
+        "stageKey": "contain-existing-public-clues",
+        "type": "decision",
+        "title": "The page contains several revealing posts",
+        "prompt": "You identify posts showing repeated landmarks and timings. Some may already have been copied. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "routine-inference-4a",
+            "optionKey": "restrict-exposure-and-preserve-records",
+            "optionText": "Restrict or remove posts that create an ongoing safety risk, preserve necessary URLs, timestamps and copies securely, and remember that removal cannot guarantee existing copies disappear.",
+            "feedback": "Correct. Reduce continuing exposure while retaining a proportionate evidence record.",
+            "consequence": "The public page exposes fewer ongoing clues and the organisation retains relevant incident information.",
+            "nextStageId": "routine-inference-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "routine-inference-4b",
+            "optionKey": "delete-everything-without-record",
+            "optionText": "Delete every related post immediately without recording what was exposed or considering whether evidence is needed.",
+            "feedback": "Reducing exposure matters, but deleting everything without a proportionate evidence record can make the incident harder to understand or report.",
+            "consequence": "The organisation may lose useful context while remaining unaware of copies or further exposure.",
+            "nextStageId": "routine-inference-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "routine-inference-5",
+        "stageKey": "redesign-publishing-controls",
+        "type": "decision",
+        "title": "The organisation needs a safer publishing process",
+        "prompt": "The immediate posts have been restricted. How should the organisation prevent the same pattern from recurring?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "routine-inference-5a",
+            "optionKey": "introduce-delayed-location-minimised-publishing",
+            "optionText": "Introduce a pre-publication review for consent, landmarks, reflections, metadata and cumulative schedule clues; publish with a delay where appropriate and remove unnecessary location details.",
+            "feedback": "Correct. A consistent review should assess the combined information being disclosed, not just whether an address or GPS tag appears.",
+            "consequence": "Future content is less likely to reveal real-time movements or predictable routines.",
+            "nextStageId": "routine-inference-6",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "routine-inference-5b",
+            "optionKey": "change-captions-only",
+            "optionText": "Change captions but keep publishing the same photographs immediately with landmarks and event timings visible.",
+            "feedback": "Changing captions alone does not address visual clues, publication timing, metadata or repeated patterns.",
+            "consequence": "The same routine may remain inferable from the images and their timing.",
+            "nextStageId": "routine-inference-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "routine-inference-6",
+        "stageKey": "review-consent-and-historical-content",
+        "type": "decision",
+        "title": "Older posts may reveal the same routine",
+        "prompt": "The organisation has introduced safer publishing rules. What final review should administrators complete?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "routine-inference-6a",
+            "optionKey": "audit-history-and-confirm-consent",
+            "optionText": "Review older public posts for repeated location and schedule clues, confirm consent for identifiable volunteers, limit page access and document responsibility for future checks.",
+            "feedback": "Correct. Historical content can continue to reveal patterns. A periodic audit and clear responsibility help maintain privacy protections.",
+            "consequence": "The organisation addresses past exposure and the process that allowed it to happen.",
+            "nextStageId": "routine-inference-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "routine-inference-6b",
+            "optionKey": "assume-new-policy-solves-old-exposure",
+            "optionText": "Leave older posts untouched and assume the new publishing policy automatically removes existing risk.",
+            "feedback": "A new policy does not change what historical posts already reveal or remove copies that may have been made.",
+            "consequence": "Older content may continue to expose the volunteer's routine.",
+            "nextStageId": "routine-inference-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "routine-inference-safe",
+        "stageKey": "routine-exposure-contained",
+        "type": "outcome",
+        "title": "You reduce the risk of routine-based targeting",
+        "riskOutcomeScore": 12,
+        "prompt": "You assessed combined clues across posts, supported the volunteer privately, restricted ongoing exposure, preserved relevant evidence and introduced delayed, consent-based publishing controls. The organisation reviewed historical content and assigned responsibility for future checks. Continue to follow safeguarding procedures through trusted channels. A series of ordinary posts can reveal a sensitive pattern even when no single post contains an address.",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": []
+      },
+      {
+        "id": "routine-inference-risk",
+        "stageKey": "routine-exposure-continues",
+        "type": "outcome",
+        "title": "The posting pattern continues to expose the volunteer",
+        "riskOutcomeScore": 96,
+        "prompt": "The organisation dismissed the warning, overlooked combined location clues or failed to address historical and ongoing exposure. Pause revealing posts, contact the volunteer privately, assess credible threats through safeguarding procedures, restrict risky content and preserve necessary evidence securely. Do not publish the person's name, route or schedule while explaining the incident.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      }
+    ]
   }
 ];
