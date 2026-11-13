@@ -23243,5 +23243,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-bank-impersonation-010",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-bank-officer-who-calls-after-a-pos-debit",
+    "title": "The Bank Officer Who Calls After a POS Debit",
+    "summary": "A caller impersonating bank staff uses knowledge of a recent POS debit to persuade a customer to reveal security details.",
+    "scenarioBrief": "You make a ₦15,000 payment at a POS terminal. A few minutes later, someone calls from a mobile number and introduces themselves as a fraud-monitoring officer from your bank. The caller correctly mentions the amount and approximate time of your transaction, then says the POS terminal may have duplicated your card details. They ask you to confirm your full card number, PIN and the OTP that will arrive shortly so they can secure your account. The caller warns that your account may be blocked if you refuse. You need to decide how to respond and verify whether the call is genuine.",
+    "learnerContext": "Caller ID and knowledge of a recent transaction do not prove that a caller represents your bank. Never disclose your PIN, password, full card security details or OTP to someone who calls you. End the call and contact the bank through the number on your card, its official app or a website address you locate independently.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "learningObjectives": [
+      "Recognise bank impersonation calls that use recent transaction details to build trust.",
+      "Understand that caller ID and transaction knowledge do not authenticate a caller.",
+      "Protect PINs, OTPs and card security information from unsolicited callers.",
+      "Verify suspected fraud alerts through independently located official bank channels."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "bank-call-impersonation-evidence",
+        "promptTitle": "Assess the unexpected fraud-monitoring call",
+        "instructions": "Review the caller's claims and requested information. Identify the warning signs and the safest way to confirm whether your bank needs to contact you.",
+        "simulatedEvidence": [
+          {
+            "label": "Incoming call details",
+            "simulated": true,
+            "filename": "incoming-call-details.txt",
+            "content": "[SIMULATED CALL] Displayed number: +234 809 444 2180. Caller name is not verified. Caller claims to be from the bank's fraud-monitoring unit and references a recent ₦15,000 POS payment."
+          },
+          {
+            "label": "Caller script",
+            "simulated": true,
+            "filename": "caller-script.txt",
+            "content": "[SIMULATED STATEMENT] 'We detected a possible duplicate POS transaction. Confirm your full card number, PIN and the six-digit code we are sending now. If you delay, we may have to restrict your account.'"
+          },
+          {
+            "label": "Bank security guidance",
+            "simulated": true,
+            "filename": "bank-security-guidance.txt",
+            "content": "[SIMULATED NOTICE] Bank staff will never ask you to disclose your PIN, password or one-time password. End suspicious calls and contact the bank using official contact details independently obtained."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "bank-call-impersonation-q1",
+            "question": "What is the clearest sign that the caller may be attempting to take over your account?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The caller asks you to disclose your PIN and a one-time password."
+              },
+              {
+                "id": "b",
+                "text": "The caller knows the amount of your recent POS payment."
+              },
+              {
+                "id": "c",
+                "text": "The caller says the bank monitors suspicious transactions."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A bank employee should not ask you to disclose your PIN or OTP. These credentials can authorise access or transactions and must remain private."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "bank-call-1",
+        "stageKey": "refuse-credential-disclosure",
+        "type": "decision",
+        "title": "The caller asks for your PIN and OTP",
+        "prompt": "The caller says the details are needed to secure your account. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "bank-call-1a",
+            "optionKey": "refuse-secrets-end-call",
+            "optionText": "Do not disclose any PIN, password, OTP or full card security details. End the call without following further instructions.",
+            "feedback": "Correct. No legitimate fraud investigation requires you to read out your PIN or OTP to an unsolicited caller.",
+            "consequence": "Your authentication credentials remain private.",
+            "nextStageId": "bank-call-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "bank-call-1b",
+            "optionKey": "share-details-for-account-protection",
+            "optionText": "Provide the requested details because the caller says your account is at risk and needs immediate protection.",
+            "feedback": "A caller can use urgency and fear to obtain credentials. Sharing a PIN or OTP may enable unauthorised access or transactions.",
+            "consequence": "Your account may be exposed to takeover or fraudulent transactions.",
+            "nextStageId": "bank-call-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "bank-call-2",
+        "stageKey": "verify-caller-independently",
+        "type": "decision",
+        "title": "The caller knows about your recent payment",
+        "prompt": "The caller correctly mentions your recent ₦15,000 payment. Does this prove they are from your bank?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "bank-call-2a",
+            "optionKey": "use-official-bank-contact",
+            "optionText": "No. Treat the call as unverified and contact your bank through the official app, the number on your card or independently located official contact details.",
+            "feedback": "Correct. Transaction details may be obtained through many routes. Independently initiating contact is safer than trusting an incoming call.",
+            "consequence": "You verify the alert through a trusted channel.",
+            "nextStageId": "bank-call-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "bank-call-2b",
+            "optionKey": "trust-transaction-knowledge",
+            "optionText": "Trust the caller because only bank staff should know the amount and timing of your transaction.",
+            "feedback": "Transaction knowledge does not authenticate the caller. Information can be observed, shared or obtained through compromised channels.",
+            "consequence": "You may continue engaging with an impersonator.",
+            "nextStageId": "bank-call-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "bank-call-3",
+        "stageKey": "respond-to-follow-up-code",
+        "type": "decision",
+        "title": "A one-time code arrives after the call",
+        "prompt": "You receive an OTP shortly after ending the call. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "bank-call-3a",
+            "optionKey": "do-not-share-unrequested-otp",
+            "optionText": "Do not share or enter the code in response to the call. Contact your bank through an official channel and report the unexpected OTP.",
+            "feedback": "Correct. An unexpected OTP may indicate that someone is attempting to log in or authorise an action. Report it and follow the bank's security guidance.",
+            "consequence": "You avoid authorising an action you did not initiate.",
+            "nextStageId": "bank-call-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "bank-call-3b",
+            "optionKey": "read-otp-to-caller",
+            "optionText": "Call the number back and read out the OTP so the bank can cancel the suspected duplicate transaction.",
+            "feedback": "Never disclose an OTP to a caller. The code may be intended to authorise the very action the caller is trying to perform.",
+            "consequence": "An attacker may complete an unauthorised login or transaction.",
+            "nextStageId": "bank-call-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "bank-call-safe",
+        "stageKey": "bank-impersonation-avoided",
+        "type": "outcome",
+        "title": "You verify the alert without exposing your credentials",
+        "riskOutcomeScore": 11,
+        "prompt": "You refused to share your credentials, treated the incoming call as unverified and contacted your bank independently. Report the unexpected OTP and ask the bank to check for suspicious activity. If you already disclosed a code or PIN, contact the bank immediately through its official channel, secure or block affected services as advised and monitor your account.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "bank-call-risk",
+        "stageKey": "bank-impersonation-credential-exposure",
+        "type": "outcome",
+        "title": "The caller may gain access to your account",
+        "riskOutcomeScore": 91,
+        "prompt": "Sharing a PIN or OTP with an unsolicited caller may allow an attacker to access your account or authorise transactions. Stop communicating with the caller. Contact your bank immediately through its official app or independently verified number, report the suspected impersonation and any code disclosure, secure affected services and preserve call details and transaction alerts.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      }
+    ]
   }
 ];
