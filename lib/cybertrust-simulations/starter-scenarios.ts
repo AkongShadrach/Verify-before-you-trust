@@ -26935,4 +26935,256 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-support-wallet-validation-027",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-support-asks-you-to-validate-your-wallet",
+  "title": "Fake Pi Support Asks You to Validate Your Wallet",
+  "summary": "A fake support account claims a user's Pi wallet needs urgent validation and directs them to a cloned wallet page that requests their passphrase.",
+  "scenarioBrief": "You notice a message in a Pi community group warning that some wallets will be disconnected during a network security upgrade. Shortly afterwards, an account using a Pi-themed logo contacts you privately. It claims to be part of Pi Network technical support and says your wallet must be validated within 30 minutes to remain eligible for future transactions. The account sends a link to a page that looks like a wallet sign-in screen. It asks you to enter your wallet passphrase to synchronise your balance. The account also asks you to send a small amount of Pi to a verification address to prove that the wallet is active. You have not independently confirmed any maintenance notice. You must decide how to verify the claim and protect your wallet.",
+  "learnerContext": "Impersonation accounts can copy logos, names and interface designs to make phishing pages look genuine. A wallet passphrase gives access to a non-custodial wallet and must never be entered into a page reached through an unsolicited support message or disclosed to an agent. A request to send crypto to prove wallet ownership is another warning sign. Verify announcements by independently opening official Pi Network channels and the official wallet app. Never use a link supplied by an unsolicited account. If a passphrase has been exposed, treat the wallet as compromised and use a trusted device and official wallet guidance to protect any remaining assets. Preserve messages and report impersonation through official channels.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Identify fake support accounts and cloned wallet sign-in pages.",
+    "Understand why a wallet passphrase must never be shared for validation or support.",
+    "Recognise requests to send crypto as a wallet-verification scam indicator.",
+    "Respond safely to possible passphrase exposure and report impersonation."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pi-fake-wallet-validation-evidence",
+      "promptTitle": "Inspect the wallet validation request",
+      "instructions": "Review the simulated support message and validation page. Identify the credential and payment requests that make the process unsafe.",
+      "simulatedEvidence": [
+        {
+          "label": "Support account message",
+          "simulated": true,
+          "filename": "pi-support-validation-message.txt",
+          "content": "[SIMULATED MESSAGE] 'Official Pi technical support notice: your wallet must be validated within 30 minutes to remain active. Use our secure wallet validation page immediately. Failure to validate may affect your transactions.' Account is not independently verified."
+        },
+        {
+          "label": "Cloned wallet page",
+          "simulated": true,
+          "filename": "wallet-validation-page.txt",
+          "content": "[SIMULATED PAGE DESCRIPTION] Page uses copied Pi-themed branding and asks for the user's wallet passphrase to synchronise balance and confirm ownership. The page is hosted on an unfamiliar third-party domain and is not verified as official."
+        },
+        {
+          "label": "Verification transfer request",
+          "simulated": true,
+          "filename": "pi-verification-transfer-request.txt",
+          "content": "[SIMULATED CHAT] 'After entering your passphrase, send 0.5 Pi to this verification wallet. The system will return it after your wallet is validated.' The destination is not an official verification address."
+        },
+        {
+          "label": "Independent security reminder",
+          "simulated": true,
+          "filename": "pi-wallet-secret-reminder.txt",
+          "content": "[SIMULATED SECURITY NOTE] Never disclose your wallet passphrase. Verify support notices by independently opening official Pi Network channels and the official wallet app. Do not send crypto to prove wallet ownership."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-wallet-val-q1",
+          "question": "What makes the validation page dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It uses Pi-themed colours and a familiar logo."
+            },
+            {
+              "id": "b",
+              "text": "It requests the wallet passphrase through an unsolicited third-party link."
+            },
+            {
+              "id": "c",
+              "text": "It mentions wallet security."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A wallet passphrase can grant control of the wallet. Never enter it into a page supplied by an unsolicited account or disclose it to support personnel."
+        },
+        {
+          "id": "pi-wallet-val-q2",
+          "question": "Why is the request to send 0.5 Pi suspicious?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sending a cryptocurrency payment is not a safe way to prove wallet ownership or validate a wallet."
+            },
+            {
+              "id": "b",
+              "text": "Every wallet must send a test payment before it can receive Pi."
+            },
+            {
+              "id": "c",
+              "text": "The amount is too small to matter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A request to transfer crypto to an address supplied by an unverified account can result in loss. Do not send funds to prove ownership."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-wallet-val-1",
+      "stageKey": "verify-support-announcement-independently",
+      "type": "decision",
+      "title": "A support account announces urgent wallet validation",
+      "prompt": "An account claims your wallet will be restricted unless you validate within 30 minutes. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-wallet-val-1a",
+          "optionKey": "check-official-pi-channels",
+          "optionText": "Ignore the supplied link and independently open official Pi Network channels and your official wallet app to check for a genuine notice.",
+          "feedback": "Correct. Logos and account names can be copied. Verify announcements independently instead of trusting unsolicited messages.",
+          "consequence": "You avoid being rushed into a fake validation process.",
+          "nextStageId": "pi-wallet-val-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-wallet-val-1b",
+          "optionKey": "open-link-under-pressure",
+          "optionText": "Open the link immediately because the account warns that your wallet may be restricted.",
+          "feedback": "Urgency is a common phishing tactic. The link may lead to a cloned wallet page designed to capture your passphrase.",
+          "consequence": "You may expose your wallet credentials to an impersonator.",
+          "nextStageId": "pi-wallet-val-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-wallet-val-2",
+      "stageKey": "refuse-passphrase-entry",
+      "type": "decision",
+      "title": "The page asks for your wallet passphrase",
+      "prompt": "The page says it needs your passphrase to synchronise your wallet balance. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-wallet-val-2a",
+          "optionKey": "never-enter-passphrase",
+          "optionText": "Do not enter the passphrase. Close the page and never disclose the wallet secret to an agent or website.",
+          "feedback": "Correct. Your passphrase is the key to your wallet. It is not a support or synchronisation code.",
+          "consequence": "Your wallet secret remains private.",
+          "nextStageId": "pi-wallet-val-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -22
+        },
+        {
+          "id": "pi-wallet-val-2b",
+          "optionKey": "enter-passphrase-for-validation",
+          "optionText": "Enter the passphrase because the page looks like the official wallet screen.",
+          "feedback": "A copied interface does not make a website genuine. Entering the passphrase can give an attacker control of your wallet.",
+          "consequence": "Your wallet may be compromised and its assets stolen.",
+          "nextStageId": "pi-wallet-val-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-wallet-val-3",
+      "stageKey": "reject-verification-payment",
+      "type": "decision",
+      "title": "The account asks for a small Pi verification transfer",
+      "prompt": "The account says you must send 0.5 Pi to prove your wallet is active. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-wallet-val-3a",
+          "optionKey": "refuse-transfer-and-report",
+          "optionText": "Do not send Pi. Preserve the message and report the impersonation through official channels.",
+          "feedback": "Correct. Sending crypto to an unverified address is not a legitimate way to prove wallet ownership. Preserve evidence and report the account.",
+          "consequence": "You avoid losing funds to a fake validation payment.",
+          "nextStageId": "pi-wallet-val-4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-wallet-val-3b",
+          "optionKey": "send-small-test-payment",
+          "optionText": "Send the small amount because the account promises to return it after validation.",
+          "feedback": "A promise to return a crypto transfer is not a guarantee. The funds may be sent to an address controlled by the scammer.",
+          "consequence": "You may lose the Pi and be pressured to send more.",
+          "nextStageId": "pi-wallet-val-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "pi-wallet-val-4",
+      "stageKey": "contain-wallet-passphrase-exposure",
+      "type": "decision",
+      "title": "You discover that you already entered your passphrase",
+      "prompt": "Imagine you entered your passphrase before realising the page was fake. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-wallet-val-4a",
+          "optionKey": "secure-remaining-assets-officially",
+          "optionText": "Treat the wallet as compromised. From a trusted device, follow official wallet guidance to create a secure replacement wallet and protect any remaining assets. Preserve the phishing link and messages, and report the incident.",
+          "feedback": "Correct. Once a passphrase is exposed, assume the wallet may be controlled by someone else. Use trusted official guidance to protect remaining assets and preserve evidence.",
+          "consequence": "You reduce the chance of further loss and retain evidence for reporting.",
+          "nextStageId": "pi-wallet-val-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-wallet-val-4b",
+          "optionKey": "change-password-on-fake-page",
+          "optionText": "Return to the same page and change the passphrase there.",
+          "feedback": "The page is controlled by the attacker. Entering another secret there may expose that one too. Use a trusted device and official wallet guidance instead.",
+          "consequence": "You may disclose additional credentials to the attacker.",
+          "nextStageId": "pi-wallet-val-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 34
+        }
+      ]
+    },
+    {
+      "id": "pi-wallet-val-safe",
+      "stageKey": "fake-wallet-validation-avoided-or-contained",
+      "type": "outcome",
+      "title": "You protected your Pi wallet",
+      "riskOutcomeScore": 10,
+      "prompt": "You verified the notice independently, refused to disclose your passphrase and rejected the verification transfer. If the passphrase was already exposed, you treated the wallet as compromised and followed trusted official guidance to protect remaining assets. Preserve evidence and report impersonation through official channels. Never pay a fee or reveal another secret to someone promising recovery.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-wallet-val-risk",
+      "stageKey": "wallet-validation-phishing-risk",
+      "type": "outcome",
+      "title": "Your Pi wallet may be compromised",
+      "riskOutcomeScore": 96,
+      "prompt": "The fake validation process may have exposed your wallet passphrase or caused an unauthorised transfer. Stop interacting with the account and page. From a trusted device, use official wallet guidance to protect any remaining assets, preserve the messages and transaction details, and report the incident through official Pi Network channels. Be alert for recovery scammers demanding more funds or secrets.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
