@@ -1179,7 +1179,7 @@
 .ct-sim-preview-notice svg{flex:0 0 auto;color:#73d7ce}
 .ct-sim-preview-stage{margin-top:24px;padding:22px;border:1px solid rgba(120,166,190,.2);border-radius:14px;background:rgba(4,18,29,.45)}
 .ct-sim-preview-stage-meta{display:flex;justify-content:space-between;gap:12px;color:#7fd8cf;font-size:.67rem;font-weight:850;letter-spacing:.12em}
-.ct-sim-preview-stage h3{margin:20px 0 8px;color:#fff;font-size:1.15rem}
+.ct-sim-preview-stage h3{margin:20px 0 8px;color:#8fe0d7;font-size:1.15rem}
 .ct-sim-preview-prompt{margin:18px 0;color:#edf5f8;font-size:1rem;line-height:1.8;white-space:pre-wrap}
 .ct-sim-preview-options{display:grid;gap:10px;margin-top:20px}
 .ct-sim-preview-options button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 14px;border:1px solid rgba(120,166,190,.25);border-radius:11px;background:#102b3b;color:#eaf2f8;text-align:left;font:inherit;line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s}
