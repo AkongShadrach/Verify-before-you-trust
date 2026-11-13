@@ -37146,5 +37146,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "business-wa-033-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided one mistake but left the account exposed", prompt: "The immediate attempt may have failed, but account access and staff practices still need attention. Review linked devices, enable additional verification, restrict administration and remind staff that registration codes and PINs must never be shared.", isEntry: false, stageOrder: 6, options: [] },
       { id: "business-wa-033-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business account may be controlled by a fraudster", prompt: "Treat this as an active account-takeover incident. Warn customers, suppliers and staff through channels the business still controls; clearly state that payment instructions from the compromised account must not be trusted until recovery is confirmed. Notify management and follow the platform's official account-recovery process. Contact the business's mobile operator through an official channel if SIM or number control is also in doubt. Preserve screenshots, message timestamps, caller details and customer reports. Check with the finance team for payments made to suspicious beneficiaries and advise affected customers to contact their banks promptly through official channels. After recovery, review linked devices, administrator access and two-step verification, and investigate whether other business accounts were exposed.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-insider-customer-data-export-034",
+    categoryId: "business-protection",
+    slug: "insider-unauthorised-customer-data-export",
+    title: "An Employee Copies the Customer Database Before Resigning",
+    summary: "A staff member with legitimate system access exports customer records to a personal device and plans to use the information after leaving the company.",
+    scenarioBrief: "You are the operations manager at a growing online retail business in Lagos. A staff member who is serving their notice period still has access to the customer relationship management system, order records and delivery database. During a routine access review, you notice an unusually large export of customer names, phone numbers, delivery addresses and purchase histories shortly after business hours. The export was downloaded to a workstation assigned to the employee. A colleague also reports seeing the employee connect a personal USB drive to the computer. The employee says the export was needed to prepare a handover, but no manager approved the download and the handover process does not require a full customer database. You must respond fairly, preserve evidence and protect customer information without making unsupported accusations.",
+    learnerContext: "Insider risk • Unauthorised data export • Customer privacy • Access management",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise unusual bulk access and data exports as potential insider-risk indicators.",
+      "Apply least privilege and role-based access during employee transfers and offboarding.",
+      "Preserve relevant audit evidence and escalate suspected data misuse through authorised channels.",
+      "Protect customer information while following fair, documented investigation procedures."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-insider-export-034",
+        promptTitle: "Review the unusual customer-data export",
+        instructions: "Inspect the fictional audit summary and offboarding checklist. Identify what makes the activity unusual and which response preserves evidence while limiting further exposure.",
+        simulatedEvidence: [
+          {
+            label: "Fictional customer database audit alert",
+            filename: "SIMULATED_customer_data_export_audit.txt",
+            content: "[SIMULATED AUDIT ALERT — FICTIONAL]\nAccount: Staff account OPS-014\nEvent: Bulk export from customer relationship management system\nTime: 21:43 on a weekday\nData categories: customer names, phone numbers, delivery addresses and purchase histories\nDestination: Download to assigned workstation; removable-media activity also recorded during the same period\nApproval record: No matching manager-approved export request found\nTraining clues: unusual volume; after-hours activity; possible removable-media transfer; no documented business need. These indicators require investigation and do not by themselves prove malicious intent.",
+            simulated: true
+          },
+          {
+            label: "Fictional employee offboarding procedure",
+            filename: "SIMULATED_employee_offboarding_controls.txt",
+            content: "[SIMULATED INTERNAL PROCEDURE — FICTIONAL]\nManagers must review access when an employee changes role or gives notice. Access should be limited to the tasks required for an approved handover. Bulk customer-data exports require documented business justification and authorised approval. Suspected unauthorised disclosure must be escalated to the designated security/privacy contact. Preserve audit records and follow HR and legal procedures before taking employment action.\nTraining clues: access review; least privilege; approval for bulk export; evidence preservation; fair escalation.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "insider-export-034-q1",
+            question: "What is the most appropriate initial response to the unusual export?",
+            options: [
+              { id: "insider-export-034-q1-a", text: "Preserve the relevant logs and export details, notify the authorised security/privacy and HR contacts, and have an administrator review and restrict access according to the incident process" },
+              { id: "insider-export-034-q1-b", text: "Publicly accuse the employee of stealing customer information" },
+              { id: "insider-export-034-q1-c", text: "Ignore the activity because the employee has legitimate system access" }
+            ],
+            correctOptionId: "insider-export-034-q1-a",
+            explanation: "Legitimate access does not automatically authorise bulk export. Preserve evidence, escalate through approved channels and apply proportionate access controls while the facts are assessed."
+          },
+          {
+            id: "insider-export-034-q2",
+            question: "Which control best reduces the chance of similar data misuse during employee offboarding?",
+            options: [
+              { id: "insider-export-034-q2-a", text: "Give every departing employee full database access until their final day" },
+              { id: "insider-export-034-q2-b", text: "Review access promptly, limit permissions to approved handover tasks and require documented approval for bulk exports" },
+              { id: "insider-export-034-q2-c", text: "Allow personal USB drives but ask staff to delete files later" }
+            ],
+            correctOptionId: "insider-export-034-q2-b",
+            explanation: "Timely access reviews, least privilege, controlled export permissions and documented approvals reduce unnecessary access and improve accountability."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "insider-034-1",
+        stageKey: "unusual-data-export",
+        type: "decision",
+        title: "A large customer-data export appears in the audit log",
+        prompt: "A staff account has exported thousands of customer records after hours without an approval record. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "insider-034-1a", optionKey: "preserve-and-escalate", optionText: "Preserve the audit records and relevant system details, notify the authorised security/privacy and HR contacts, and request a proportionate access review under the incident process.", feedback: "Correct. The activity is suspicious but not conclusive. Evidence-based escalation protects the business and supports a fair investigation.", consequence: "The organisation can investigate the export and limit further risk without destroying evidence.", nextStageId: "insider-034-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "insider-034-1b", optionKey: "confront-publicly", optionText: "Post the employee's name in the staff group and accuse them of stealing customer records.", feedback: "Avoid public accusations. The evidence needs to be assessed through authorised security, HR and legal processes.", consequence: "The organisation risks unfair treatment, escalation and loss of a controlled investigation.", nextStageId: "insider-034-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "insider-034-2a",
+        stageKey: "access-review",
+        type: "decision",
+        title: "The security team confirms the export was not approved",
+        prompt: "The audit review confirms that the bulk export had no approved business purpose. The employee still has active access to customer records. What should happen next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "insider-034-2a1", optionKey: "restrict-access-preserve-evidence", optionText: "Have an authorised administrator restrict the account's access to the minimum required for any approved handover, preserve relevant logs and device evidence, and coordinate next steps with HR and the incident lead.", feedback: "Correct. Proportionate access restriction reduces further exposure while keeping the response controlled and documented.", consequence: "The business limits additional exports and retains evidence for investigation.", nextStageId: "insider-034-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "insider-034-2a2", optionKey: "delete-files-and-wipe-device", optionText: "Delete the downloaded files and wipe the workstation immediately without consulting the incident team.", feedback: "Do not destroy potentially relevant evidence. Follow the authorised incident process for device handling and containment.", consequence: "Important forensic information may be lost, making the incident harder to understand.", nextStageId: "insider-034-risk", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "insider-034-2b",
+        stageKey: "possible-customer-data-exposure",
+        type: "decision",
+        title: "Evidence suggests customer data may have left company control",
+        prompt: "A review finds that some customer records may have been copied to removable media. What is the appropriate response?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "insider-034-2b1", optionKey: "activate-data-incident-process", optionText: "Escalate to the designated incident and privacy leads, preserve available device and access evidence, assess which records may be affected and follow the organisation's response and notification procedures.", feedback: "Correct. The organisation needs a documented assessment of the data involved and possible exposure, with decisions made by the appropriate responsible people.", consequence: "The business can assess customer impact and determine appropriate protective and notification steps.", nextStageId: "insider-034-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "insider-034-2b2", optionKey: "assume-no-harm", optionText: "Assume there is no risk because the employee has not admitted sharing the files.", feedback: "An absence of admission does not establish that data was not copied or disclosed. Assess the evidence and possible exposure objectively.", consequence: "The business may fail to protect affected customers or meet its response obligations.", nextStageId: "insider-034-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "insider-034-3a",
+        stageKey: "prevent-insider-data-misuse",
+        type: "decision",
+        title: "The business reviews its offboarding controls",
+        prompt: "Management asks how to reduce the risk of unauthorised exports when staff change roles or leave. Which control is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "insider-034-3a1", optionKey: "least-privilege-offboarding", optionText: "Review access as soon as role changes or notice occurs, limit handover permissions, log and approve bulk exports, and disable access promptly when employment ends.", feedback: "Correct. Timely access reviews and controlled data exports reduce unnecessary access throughout the employee lifecycle.", consequence: "The business improves accountability and reduces the opportunity for unauthorised data copying.", nextStageId: "insider-034-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "insider-034-3a2", optionKey: "retain-all-access-until-last-day", optionText: "Leave all permissions unchanged until the employee's final working day to avoid inconveniencing them.", feedback: "Access should match current duties and approved handover needs. Unnecessary privileges should not remain active by default.", consequence: "A departing employee retains access to data and systems they no longer need.", nextStageId: "insider-034-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "insider-034-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You contained the insider-risk concern responsibly", prompt: "You preserved evidence, escalated through authorised channels, restricted unnecessary access proportionately and improved offboarding controls. Continue using least privilege, documented export approvals and timely access reviews while treating employees fairly and avoiding unsupported accusations.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "insider-034-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You recognised the concern but weakened the response", prompt: "The activity was not handled through a fully controlled process. Preserve available evidence, involve the authorised security, privacy and HR contacts, review access proportionately and document findings before drawing conclusions.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "insider-034-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer information may have left company control", prompt: "Treat the event as a potential data-security incident. Notify the designated incident, privacy and HR leads promptly. Preserve access logs, export records, relevant endpoint and removable-media evidence, and a clear timeline. Restrict further access through authorised administrators and follow the organisation's evidence-handling process. Determine what categories of customer information may have been copied, who may have received it and whether it remains accessible. Follow applicable legal, contractual and organisational notification procedures. Do not publicly accuse the employee, destroy devices or delete records before the authorised investigation determines the appropriate next steps.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
