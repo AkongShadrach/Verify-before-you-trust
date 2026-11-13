@@ -28604,4 +28604,261 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-tax-clearance-033",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "fake-pi-migration-tax-clearance-demand",
+  "title": "Fake Pi Officials Demand a Tax to Release Your Migrated Balance",
+  "summary": "An account impersonating a Pi Network administrator claims a migrated balance is frozen until the user pays a supposed tax or clearance charge to a personal wallet.",
+  "scenarioBrief": "You completed your Pi migration and can see a balance associated with your account. A WhatsApp contact using Pi branding claims a compliance review has placed your migrated balance on hold. The sender demands ₦85,000 worth of Pi as a government tax or anti-fraud clearance charge, payable to a personal wallet address. They threaten forfeiture if you do not pay within 20 minutes.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise impersonation and fabricated tax or clearance demands.",
+    "Verify account and migration status through official channels reached independently.",
+    "Refuse payments to personal wallet addresses and preserve evidence.",
+    "Respond safely if funds or account information have already been exposed."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-tax-033",
+      "promptTitle": "Examine the alleged tax and clearance notice",
+      "instructions": "Inspect the simulated message and payment demand. Identify the authority claim, destination of funds and pressure tactics.",
+      "simulatedEvidence": [
+        {
+          "label": "WhatsApp message from alleged Pi administrator",
+          "simulated": true,
+          "filename": "pi-tax-admin-message.txt",
+          "content": "[SIMULATED MESSAGE] PI MIGRATION COMPLIANCE ALERT: Your migrated balance has been temporarily frozen. Pay the outstanding network tax within 20 minutes or your balance will be forfeited. Reply here for the official collection wallet. Clues: unsolicited private message; threat of forfeiture; artificial deadline; no independently verifiable notice."
+        },
+        {
+          "label": "Personal wallet payment instruction",
+          "simulated": true,
+          "filename": "pi-tax-payment-instruction.txt",
+          "content": "[SIMULATED PAYMENT NOTICE] Clearance amount: ₦85,000 equivalent in Pi. Send to the wallet address supplied in this chat and forward your transaction screenshot to release your balance. Beneficiary: private wallet. Clues: no verifiable official payment reference; private beneficiary; proof requested by the same contact."
+        },
+        {
+          "label": "Follow-up recovery offer",
+          "simulated": true,
+          "filename": "pi-tax-recovery-followup.txt",
+          "content": "[SIMULATED MESSAGE] Our recovery partner can reverse the hold if you pay a second processing fee and provide your wallet recovery phrase. Clues: escalating fees; recovery promise; request for wallet secret."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-tax-q1",
+          "question": "Which detail most strongly undermines the claimed tax demand?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The message uses a countdown."
+            },
+            {
+              "id": "b",
+              "text": "The sender directs payment to a personal wallet through a private chat without independently verifiable official documentation."
+            },
+            {
+              "id": "c",
+              "text": "The message mentions migration."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A private wallet address and an unverified message do not establish a legitimate tax or official collection process. Verify any legal or account notice independently."
+        },
+        {
+          "id": "pi-tax-q2",
+          "question": "What should you do after already sending Pi to the address?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pay the recovery agent and share your passphrase."
+            },
+            {
+              "id": "b",
+              "text": "Delete the chat and transaction details."
+            },
+            {
+              "id": "c",
+              "text": "Stop further payments, preserve the transaction evidence and report through independently verified channels."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Further payments and passphrase disclosure can deepen the loss. Preserve transaction identifiers and report promptly; do not rely on guaranteed recovery claims."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-tax-033-d1",
+      "stageKey": "verify-authority",
+      "type": "decision",
+      "title": "Who should you trust about the frozen balance?",
+      "prompt": "The message claims your migrated Pi is frozen and says the sender is an authorised Pi administrator. What is your safest first step?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-tax-033-d1a",
+          "optionKey": "independent-check",
+          "optionText": "Do not reply or use the supplied contact details. Open the official Pi app and independently check trusted Pi Network announcements or support guidance.",
+          "feedback": "Correct. A logo, title or private message does not establish authority. Navigate independently to official sources.",
+          "consequence": "You avoid letting the sender control the verification process.",
+          "nextStageId": "pi-tax-033-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-tax-033-d1b",
+          "optionKey": "trust-admin",
+          "optionText": "Accept the sender's claim because the account uses Pi branding and knows you migrated.",
+          "feedback": "Branding and knowledge of a migration do not prove that the sender is genuine.",
+          "consequence": "You may be drawn into a payment scam.",
+          "nextStageId": "pi-tax-033-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 25
+        },
+        {
+          "id": "pi-tax-033-d1c",
+          "optionKey": "click-appeal",
+          "optionText": "Click the appeal link in the message and sign in to see the alleged tax notice.",
+          "feedback": "A link supplied by an unverified sender may lead to a phishing page. Do not enter credentials there.",
+          "consequence": "Your wallet or account information may be exposed.",
+          "nextStageId": "pi-tax-033-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-tax-033-d2",
+      "stageKey": "payment-request",
+      "type": "decision",
+      "title": "The sender gives you a payment address",
+      "prompt": "The sender says the charge is ₦85,000 worth of Pi and provides a personal wallet address, claiming it is a temporary government collection wallet. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-tax-033-d2a",
+          "optionKey": "refuse-payment",
+          "optionText": "Do not send Pi or money. Treat the personal wallet payment demand as unverified and check official guidance independently.",
+          "feedback": "Correct. Do not pay an individual wallet address based on a private message. A claimed tax or clearance fee needs independently verifiable official authority.",
+          "consequence": "You prevent a potentially irreversible transfer to a scammer.",
+          "nextStageId": "pi-tax-033-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-tax-033-d2b",
+          "optionKey": "pay-small-test",
+          "optionText": "Send a small amount first to test whether the release process works.",
+          "feedback": "A small test payment does not validate the claim. Scammers often use an initial payment to demand more.",
+          "consequence": "You expose funds and may face repeated payment demands.",
+          "nextStageId": "pi-tax-033-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        }
+      ]
+    },
+    {
+      "id": "pi-tax-033-d3",
+      "stageKey": "urgency-threat",
+      "type": "decision",
+      "title": "A deadline and forfeiture threat appear",
+      "prompt": "The sender says the deadline expires in 20 minutes and your migrated Pi will be permanently forfeited if you do not pay. What is the best response?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-tax-033-d3a",
+          "optionKey": "pause-preserve",
+          "optionText": "Ignore the countdown, stop engaging and preserve screenshots, account details, wallet address and message timestamps for reporting.",
+          "feedback": "Correct. Urgency and threats are pressure tactics. Preserve evidence without clicking links or sending funds.",
+          "consequence": "You keep evidence while preventing the scammer from rushing your decision.",
+          "nextStageId": "pi-tax-033-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-tax-033-d3b",
+          "optionKey": "pay-before-deadline",
+          "optionText": "Pay immediately because losing the migrated balance would be worse.",
+          "feedback": "A threat does not prove the claimed authority or deadline. Sending cryptocurrency to an unverified address may be irreversible.",
+          "consequence": "You may lose the payment and still not regain access to any balance.",
+          "nextStageId": "pi-tax-033-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-tax-033-d4",
+      "stageKey": "already-paid-response",
+      "type": "decision",
+      "title": "You already sent the clearance payment",
+      "prompt": "Suppose you already sent Pi to the supplied address. The same person now asks for another payment and offers a recovery agent. What should you do?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-tax-033-d4a",
+          "optionKey": "stop-report-document",
+          "optionText": "Send nothing more. Save the transaction ID, destination address and messages; report the impersonation through independently verified official channels and seek help securing any exposed account.",
+          "feedback": "Correct. Further fees and recovery promises may be a second scam. Preserve transaction evidence and report promptly. Do not assume a completed blockchain transfer can be reversed.",
+          "consequence": "You limit further exposure and retain useful evidence.",
+          "nextStageId": "pi-tax-033-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-tax-033-d4b",
+          "optionKey": "pay-recovery",
+          "optionText": "Pay the recovery agent's fee and give them your wallet passphrase so they can reverse the transfer.",
+          "feedback": "Never share your passphrase. A person promising guaranteed recovery in exchange for another fee may be exploiting you again.",
+          "consequence": "You risk losing remaining wallet assets and additional funds.",
+          "nextStageId": "pi-tax-033-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-tax-033-safe",
+      "stageKey": "tax-impersonation-avoided",
+      "type": "outcome",
+      "title": "You avoided the false clearance demand",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused the unverified payment, checked independently and preserved the evidence. Continue to use trusted official channels and never disclose your wallet passphrase.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-tax-033-risk",
+      "stageKey": "funds-exposed-to-fake-official",
+      "type": "outcome",
+      "title": "The scammer may have taken your funds",
+      "riskOutcomeScore": 98,
+      "prompt": "A payment to an unverified wallet or disclosure of wallet secrets can expose your assets. Stop contact, do not pay further fees, preserve all evidence and use independently verified official guidance to protect any remaining assets. Report the incident. Do not trust anyone promising guaranteed recovery.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
