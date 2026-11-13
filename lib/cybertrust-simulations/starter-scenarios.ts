@@ -21794,5 +21794,230 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-card-swap-003",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-pos-card-that-was-swapped",
+    "title": "The POS Card That Was Swapped",
+    "summary": "A dishonest POS attendant uses a failed-transaction excuse to take a customer's card out of sight and return a different card.",
+    "scenarioBrief": "You visit a neighbourhood shop to pay for groceries with your bank card. The POS attendant says the first attempt failed and asks you to enter your PIN again. While you look at the terminal, the attendant briefly takes your card away from the counter. A moment later, the attendant returns a card that looks similar and says the payment has now gone through. You receive a debit alert, but the card in your hand has a different name. You must decide how to protect your account and respond to the suspicious transaction.",
+    "learnerContext": "You can inspect the card, use your bank's official app or independently verified contact channel, and report a suspicious POS transaction. Never disclose your PIN or OTP to an attendant. If you suspect your card has been swapped or compromised, block or freeze it promptly through an official bank channel.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Recognise card-swapping tactics at POS terminals.",
+      "Protect a card PIN from observation and never disclose it to an attendant.",
+      "Block a suspected compromised card through an official bank channel.",
+      "Report and document an unfamiliar debit or unauthorised transaction promptly."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "pos-card-swap-evidence",
+        "promptTitle": "Inspect the POS transaction and returned card",
+        "instructions": "Review the simulated payment receipt, bank alert and card details. Identify the evidence that the payment process may have been manipulated.",
+        "simulatedEvidence": [
+          {
+            "label": "POS attendant's explanation",
+            "simulated": true,
+            "filename": "pos-attendant-note.txt",
+            "content": "[SIMULATED] The attendant says: 'The first transaction did not work. Give me the card again and enter your PIN one more time. I will complete it for you.'"
+          },
+          {
+            "label": "Bank debit alert",
+            "simulated": true,
+            "filename": "bank-debit-alert.txt",
+            "content": "[SIMULATED SMS] Debit: ₦18,500.00. POS purchase. Merchant terminal: 482019. Available balance reduced. Contact your bank through official channels if you did not authorise this transaction."
+          },
+          {
+            "label": "Returned bank card",
+            "simulated": true,
+            "filename": "returned-card-check.txt",
+            "content": "[SIMULATED] The card returned by the attendant has a different cardholder name from the customer's identification and the card used earlier. The attendant has already moved to serve another customer."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "pos-card-swap-q1",
+            "question": "Which detail most strongly suggests that your card may have been swapped?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The card returned to you has a different cardholder name."
+              },
+              {
+                "id": "b",
+                "text": "The POS terminal is located inside a shop."
+              },
+              {
+                "id": "c",
+                "text": "The attendant says the first attempt failed."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A returned card with a different cardholder name is direct evidence that it may not be your card. Treat the situation as possible card theft or swapping and secure the account immediately."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "pos-card-swap-1",
+        "stageKey": "inspect-returned-card",
+        "type": "decision",
+        "title": "The attendant returns a different card",
+        "prompt": "You notice the name on the returned card is not yours. What should you do immediately?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "pos-card-swap-1a",
+            "optionKey": "keep-card-and-stop-transaction",
+            "optionText": "Do not leave with the card or continue the payment as if nothing happened. Secure the returned card as evidence, stop the interaction and contact your bank through its official channel.",
+            "feedback": "Correct. A card with another person's name is a serious warning sign. Stop the transaction and contact your bank without relying on the attendant's explanation.",
+            "consequence": "You avoid allowing the suspicious payment process to continue unchecked.",
+            "nextStageId": "pos-card-swap-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "pos-card-swap-1b",
+            "optionKey": "accept-card-and-leave",
+            "optionText": "Accept the card and leave because the attendant says the payment has succeeded.",
+            "feedback": "The card is not yours. Leaving without securing your account may give the person time to misuse your original card.",
+            "consequence": "Your original card may remain in the possession of someone else.",
+            "nextStageId": "pos-card-swap-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "pos-card-swap-2",
+        "stageKey": "protect-card-and-pin",
+        "type": "decision",
+        "title": "The attendant asks you to try again",
+        "prompt": "The attendant says the payment needs another attempt and asks you to enter your PIN. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "pos-card-swap-2a",
+            "optionKey": "refuse-repeat-and-protect-pin",
+            "optionText": "Do not enter your PIN again on a transaction you no longer trust. Never tell the attendant your PIN or OTP; step away and secure your account.",
+            "feedback": "Correct. Your PIN must remain private. Once you suspect interference with the card, do not repeat the transaction or disclose authentication details.",
+            "consequence": "You prevent further exposure of your card credentials.",
+            "nextStageId": "pos-card-swap-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "pos-card-swap-2b",
+            "optionKey": "share-pin-to-fix-payment",
+            "optionText": "Tell the attendant your PIN so they can complete the payment without asking you to use the terminal again.",
+            "feedback": "Never disclose your PIN to a merchant or POS attendant. It can be used to authorise transactions if your card is compromised.",
+            "consequence": "Your card credentials may be exposed to misuse.",
+            "nextStageId": "pos-card-swap-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 28
+          }
+        ]
+      },
+      {
+        "id": "pos-card-swap-3",
+        "stageKey": "block-card-through-bank",
+        "type": "decision",
+        "title": "You need to secure the original card",
+        "prompt": "You suspect the attendant kept your original card. What should you do next?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "pos-card-swap-3a",
+            "optionKey": "freeze-card-official-bank-channel",
+            "optionText": "Immediately freeze or block the card using your bank's official app, USSD service or independently verified customer-care number.",
+            "feedback": "Correct. Promptly blocking a card that may be in someone else's possession reduces the opportunity for further unauthorised use. Use only official bank channels.",
+            "consequence": "The original card is blocked or frozen while the bank investigates.",
+            "nextStageId": "pos-card-swap-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -16
+          },
+          {
+            "id": "pos-card-swap-3b",
+            "optionKey": "wait-for-next-alert",
+            "optionText": "Wait to see whether another debit alert arrives before contacting the bank.",
+            "feedback": "Waiting gives anyone holding the original card more time to attempt transactions. Report the suspected compromise immediately.",
+            "consequence": "Further unauthorised transactions may occur before you act.",
+            "nextStageId": "pos-card-swap-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "pos-card-swap-4",
+        "stageKey": "report-and-preserve-pos-evidence",
+        "type": "decision",
+        "title": "The debit alert needs investigation",
+        "prompt": "Your account shows a debit you do not recognise. How should you report it?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "pos-card-swap-4a",
+            "optionKey": "report-dispute-and-preserve-details",
+            "optionText": "Contact the bank through an official channel, report the suspected card swap and dispute the transaction. Preserve the alert, receipt, merchant location, time and terminal details.",
+            "feedback": "Correct. A prompt report with transaction and merchant details helps the bank investigate. Keep evidence and follow the bank's instructions.",
+            "consequence": "The bank receives a documented report and can investigate the disputed transaction.",
+            "nextStageId": "pos-card-swap-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "pos-card-swap-4b",
+            "optionKey": "confront-attendant-and-delete-alert",
+            "optionText": "Argue with the attendant, delete the debit alert and leave without contacting the bank.",
+            "feedback": "Deleting the alert and relying only on a confrontation may remove useful evidence and delay account protection. Report through your bank.",
+            "consequence": "The suspicious debit remains unreported and evidence may be lost.",
+            "nextStageId": "pos-card-swap-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "pos-card-swap-safe",
+        "stageKey": "pos-card-swap-contained",
+        "type": "outcome",
+        "title": "You secure your account after the POS incident",
+        "riskOutcomeScore": 12,
+        "prompt": "You recognised the card mismatch, refused to disclose your PIN, blocked the original card through an official bank channel and reported the suspicious debit with supporting details. Keep your bank's case reference and monitor the account for further activity. Verify future POS transactions before leaving the terminal and keep your card in sight throughout payment.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "pos-card-swap-risk",
+        "stageKey": "pos-card-swap-exposure",
+        "type": "outcome",
+        "title": "The card compromise remains unresolved",
+        "riskOutcomeScore": 88,
+        "prompt": "The original card may be outside your control and the suspicious debit may remain unreported. Stop using the card. Immediately freeze or block it through your bank's official app, USSD service or independently verified contact number. Report and dispute the transaction, preserve alerts and receipts, and never share your PIN or OTP with a POS attendant.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
   }
 ];
