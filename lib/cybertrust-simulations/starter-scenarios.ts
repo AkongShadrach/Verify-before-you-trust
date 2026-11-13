@@ -27767,4 +27767,294 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-malicious-dapp-wallet-connection-030",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "malicious-pi-dapp-wallet-connection",
+  "title": "A Fake Pi Marketplace Asks You to Connect Your Wallet",
+  "summary": "A supposed Pi marketplace asks the learner to connect a wallet and approve an unfamiliar transaction to claim a discount, exposing them to malicious transaction authorisation.",
+  "scenarioBrief": "You see an advertisement for a new online marketplace claiming to accept Pi for electronics and household goods. The website has a Pi-themed design and offers a large discount to users who connect their wallet during a launch promotion. When you select Connect Wallet, the page displays a request to continue to the wallet and approve a transaction. The transaction details are unfamiliar and do not clearly match the advertised discount or purchase. A chat agent says the approval is only a harmless wallet connection and that the marketplace cannot access your funds. They urge you to approve quickly before the promotion ends. You have not independently verified the marketplace or understood what the wallet request will authorise.",
+  "learnerContext": "Connecting a wallet to an unfamiliar website and approving a transaction are not the same action. A transaction approval or signature can authorise an operation that has consequences for your assets. Scammers may disguise malicious requests as login, wallet synchronisation, discount activation or marketplace access. Do not approve a request you cannot understand, do not sign messages or transactions under pressure, and never share your wallet passphrase or private keys. Independently verify the service, inspect the request details in the official wallet interface, and stop if the purpose, recipient or effect is unclear. If you approved something suspicious, stop interacting with the site, preserve the request and transaction details, and use trusted official wallet guidance to assess and protect the wallet.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Distinguish connecting a wallet from signing or approving a transaction.",
+    "Recognise malicious transaction requests disguised as marketplace access or discounts.",
+    "Inspect transaction details and reject approvals whose purpose or effect is unclear.",
+    "Respond safely after approving a suspicious wallet request."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-dapp-030",
+      "promptTitle": "Inspect the marketplace wallet request",
+      "instructions": "Review the simulated marketplace message and wallet approval prompt. Identify what is known, what is missing and why an unexplained approval should not be authorised.",
+      "simulatedEvidence": [
+        {
+          "label": "Marketplace promotion",
+          "simulated": true,
+          "filename": "pi-marketplace-promotion.txt",
+          "content": "PI MARKET LAUNCH OFFER — Connect your Pi Wallet today to unlock 40% discounts on selected electronics. Limited launch access. Wallet verification and transaction approval required to activate your member discount."
+        },
+        {
+          "label": "Wallet approval prompt",
+          "simulated": true,
+          "filename": "wallet-approval-request.txt",
+          "content": "REQUEST: Approve transaction / authorise contract interaction. Destination: unfamiliar address. Network and transaction effect: not explained by the marketplace page. The page instructs the user to approve to continue."
+        },
+        {
+          "label": "Chat agent message",
+          "simulated": true,
+          "filename": "marketplace-agent-pressure.txt",
+          "content": "This is just a normal wallet connection. Everyone has to approve it. It cannot take your Pi. Please approve now because the discount expires shortly."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-dapp-evidence-q1",
+          "question": "What is the most important distinction to understand?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A wallet connection and a transaction approval are always the same thing."
+            },
+            {
+              "id": "b",
+              "text": "A connection identifies or links a wallet, while a signature or transaction approval may authorise an action with consequences."
+            },
+            {
+              "id": "c",
+              "text": "Any request shown on a Pi-themed website is safe."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A connection alone is different from signing or approving a transaction. The learner must understand what the wallet is being asked to authorise before proceeding."
+        },
+        {
+          "id": "pi-dapp-evidence-q2",
+          "question": "What should you do when the transaction purpose and destination are unclear?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Approve it because the agent says it is harmless."
+            },
+            {
+              "id": "b",
+              "text": "Approve it with a small balance first."
+            },
+            {
+              "id": "c",
+              "text": "Reject the request and independently verify the marketplace and transaction details."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Never authorise a transaction you cannot understand. Urgency and reassurance from an unverified agent do not make an unknown approval safe."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-dapp-030-d1",
+      "stageKey": "marketplace-promises-discount-for-wallet-connection",
+      "type": "decision",
+      "title": "A marketplace offers a big discount",
+      "prompt": "A Pi-themed marketplace advertises 40% discounts if you connect your wallet. You have not independently verified the website. What should you do before connecting?",
+      "isEntry": true,
+      "stageOrder": 0,
+      "options": [
+        {
+          "id": "pi-dapp-030-d1a",
+          "optionKey": "verify-marketplace-first",
+          "optionText": "Pause and independently verify the marketplace and its reputation through trusted sources before interacting with your wallet.",
+          "feedback": "Correct. Branding and discounts do not prove that a marketplace is genuine. Verify the service independently before exposing your wallet to it.",
+          "consequence": "You avoid entering an unverified wallet-connection flow.",
+          "nextStageId": "pi-dapp-030-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-dapp-030-d1b",
+          "optionKey": "connect-because-pi-logo",
+          "optionText": "Connect because the website uses Pi branding and looks professional.",
+          "feedback": "A scam site can copy logos, colours and layouts. Appearance alone cannot establish legitimacy.",
+          "consequence": "You give an unknown website an opportunity to request wallet actions.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 22
+        },
+        {
+          "id": "pi-dapp-030-d1c",
+          "optionKey": "connect-for-discount-urgency",
+          "optionText": "Connect quickly before the limited-time discount expires.",
+          "feedback": "Urgency is a pressure tactic. Do not let a discount deadline replace independent verification.",
+          "consequence": "You allow the attacker to rush you into a risky interaction.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "pi-dapp-030-d2",
+      "stageKey": "unfamiliar-transaction-approval-request",
+      "type": "decision",
+      "title": "The wallet displays an unfamiliar approval",
+      "prompt": "After the connection step, your wallet displays a transaction or contract approval request. The destination is unfamiliar and the marketplace does not explain what it will do. What should you choose?",
+      "isEntry": false,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-dapp-030-d2a",
+          "optionKey": "reject-unexplained-approval",
+          "optionText": "Reject the request. Do not sign or approve an action whose purpose and effect you cannot verify.",
+          "feedback": "Correct. A transaction approval can authorise an action beyond simply connecting a wallet. If the details are unclear, do not approve.",
+          "consequence": "You prevent an unexplained transaction from being authorised.",
+          "nextStageId": "pi-dapp-030-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-dapp-030-d2b",
+          "optionKey": "approve-agent-reassurance",
+          "optionText": "Approve because the chat agent says it is only a harmless connection.",
+          "feedback": "The agent is not an independent source of assurance. The wallet prompt itself must be understood and verified.",
+          "consequence": "You may authorise an operation you did not intend.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 42
+        },
+        {
+          "id": "pi-dapp-030-d2c",
+          "optionKey": "approve-small-test",
+          "optionText": "Approve it as a test because you are not making a purchase yet.",
+          "feedback": "A small or test approval is still an approval. It may have consequences unrelated to the advertised purchase.",
+          "consequence": "You expose the wallet to an unknown transaction or contract interaction.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "pi-dapp-030-d3",
+      "stageKey": "agent-claims-approval-is-harmless",
+      "type": "decision",
+      "title": "The agent says approval cannot take your Pi",
+      "prompt": "The agent insists that everyone must approve the request and says it cannot affect your funds. They ask you to try again. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-dapp-030-d3a",
+          "optionKey": "end-session-and-verify-request",
+          "optionText": "End the session, preserve the request details and independently verify the transaction using trusted wallet guidance.",
+          "feedback": "Correct. Do not rely on the person who sent you to the site to explain a potentially dangerous approval. Verify through an independent trusted source.",
+          "consequence": "You retain evidence and avoid further pressure.",
+          "nextStageId": "pi-dapp-030-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -12
+        },
+        {
+          "id": "pi-dapp-030-d3b",
+          "optionKey": "retry-until-it-works",
+          "optionText": "Try approving again because the first attempt may have failed.",
+          "feedback": "Repeatedly approving or retrying an unexplained request increases exposure. Stop until the request is understood and verified.",
+          "consequence": "You may authorise an unintended action on a later attempt.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-dapp-030-d3c",
+          "optionKey": "share-passphrase-for-help",
+          "optionText": "Send the agent your wallet passphrase so they can complete the connection for you.",
+          "feedback": "Never disclose your wallet passphrase to an agent or website. It gives access to your wallet and is not needed for legitimate troubleshooting.",
+          "consequence": "Your wallet may be fully exposed to the attacker.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 50
+        }
+      ]
+    },
+    {
+      "id": "pi-dapp-030-d4",
+      "stageKey": "suspicious-approval-already-authorised",
+      "type": "decision",
+      "title": "What if you already approved it?",
+      "prompt": "Imagine you approved the unfamiliar transaction before realising the risk. What should you do now?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-dapp-030-d4a",
+          "optionKey": "stop-and-assess-through-official-guidance",
+          "optionText": "Stop using the site, preserve the transaction details and follow trusted official wallet guidance to assess the approval and protect remaining assets.",
+          "feedback": "Correct. Do not sign further requests. Record the transaction details and use trusted official guidance to determine what was authorised and what protective steps are available.",
+          "consequence": "You limit further exposure and preserve evidence for investigation.",
+          "nextStageId": "pi-dapp-030-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-dapp-030-d4b",
+          "optionKey": "approve-reversal-request-from-site",
+          "optionText": "Approve a second transaction on the same site because it claims to reverse the first one.",
+          "feedback": "A second request from the same unverified site may create another risk. Do not approve a reversal you cannot independently verify.",
+          "consequence": "You may authorise another malicious operation.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 38
+        },
+        {
+          "id": "pi-dapp-030-d4c",
+          "optionKey": "pay-agent-to-secure-wallet",
+          "optionText": "Pay the agent a security fee so they can protect your wallet.",
+          "feedback": "An unverified agent demanding money after a suspicious approval may be exploiting the incident. Use official guidance, not a paid recovery promise.",
+          "consequence": "You may lose more funds and remain exposed.",
+          "nextStageId": "pi-dapp-030-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "pi-dapp-030-safe",
+      "stageKey": "malicious-wallet-approval-avoided-or-contained",
+      "type": "outcome",
+      "title": "You avoided an unsafe wallet approval",
+      "riskOutcomeScore": 8,
+      "prompt": "You recognised that connecting a wallet is not the same as approving a transaction. You independently verified the marketplace, rejected an unexplained approval and refused to share your passphrase. If you had already approved a suspicious request, you stopped interacting with the site, preserved the transaction details and followed trusted official wallet guidance to assess and protect the wallet. Never sign a transaction simply because a website promises a discount or an agent says it is harmless.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "pi-dapp-030-risk",
+      "stageKey": "malicious-wallet-approval-risk",
+      "type": "outcome",
+      "title": "Your wallet may have authorised an unsafe action",
+      "riskOutcomeScore": 98,
+      "prompt": "The unfamiliar website may have obtained a signature or transaction approval with consequences for your wallet. Stop interacting with the site and do not approve further requests. Preserve the website address, wallet prompt, transaction hash and messages. From a trusted device, follow official wallet guidance to assess the transaction and protect any remaining assets. Never disclose your passphrase or pay an unverified recovery agent. A completed blockchain transaction may not be reversible.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
