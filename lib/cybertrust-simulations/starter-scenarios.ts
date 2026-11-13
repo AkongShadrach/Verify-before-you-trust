@@ -8045,5 +8045,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-rental-deposit-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-house-rental-deposit-before-viewing",
+    title: "The House Listing That Demands a Deposit Before Viewing",
+    summary: "A convincing online rental listing offers an attractive apartment, but the supposed landlord demands an inspection or reservation deposit before allowing a viewing or proving ownership.",
+    scenarioBrief: "You are searching for a room or apartment and find a well-presented listing in a desirable area. The person claiming to be the landlord says many people are interested and asks you to transfer a deposit before viewing. The photos look genuine, but you have not confirmed who controls the property. Decide how to verify the listing and protect yourself if you have already paid.",
+    learnerContext: "Rental listing and advance-fee fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise warning signs in rental listings that demand money before a property can be inspected.",
+      "Verify the advertiser's authority and the property's availability through independent checks.",
+      "Avoid paying deposits or sharing sensitive documents before confirming the transaction and its terms.",
+      "Preserve evidence and contact the bank or payment provider promptly after a suspected rental scam."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-rental-deposit-001",
+        promptTitle: "Inspect the rental advert and landlord messages",
+        instructions: "Review these fictional property advert and chat excerpts. They are simulated training evidence and do not identify a real property, landlord, agent or bank account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional online property listing",
+            filename: "SIMULATED_apartment_listing.txt",
+            content: "[SIMULATED LISTING — FICTIONAL]\nAVAILABLE NOW: Modern two-bedroom apartment in a popular neighbourhood. Photos show a clean interior and security gate. Rent is unusually attractive for the area. Serious tenants should pay a reservation deposit today before inspection because many people are interested.\n\nNo verifiable agency details, property address for inspection or proof of authority is supplied.\n\nTraining clue: attractive photos and a low price do not establish that the advertiser controls the property.",
+            simulated: true
+          },
+          {
+            label: "Fictional landlord chat",
+            filename: "SIMULATED_landlord_deposit_chat.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nAdvertiser: I am not in town, but my caretaker can show you after you pay a refundable inspection/reservation fee.\nAdvertiser: Send the transfer to this personal account now or I will give the apartment to the next person.\nAdvertiser: Please do not contact neighbours or the estate office; they are not involved.\n\nTraining clue: refusing independent checks, restricting inspection and pressuring an advance transfer are warning signs.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "rental-q1",
+            question: "What is the safest action when a supposed landlord demands a deposit before you can inspect or verify the property?",
+            options: [
+              { id: "a", text: "Pay quickly because the listing has attractive photographs and may be taken by someone else" },
+              { id: "b", text: "Independently verify the property and the advertiser's authority, inspect it and review clear written terms before paying" },
+              { id: "c", text: "Send your identity documents and transfer receipt to prove that you are a serious tenant" }
+            ],
+            correctOptionId: "b",
+            explanation: "Photos and urgency do not prove that a property exists or that the advertiser is authorised to rent it. Verify independently, inspect the property and understand the written terms before transferring money."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "rental-1",
+        stageKey: "attractive-rental-listing",
+        type: "decision",
+        title: "You find an attractive apartment listing",
+        prompt: "The rent appears lower than similar properties nearby. The advertiser says several people are interested. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "rental-1a",
+            optionKey: "verify-property-and-advertiser",
+            optionText: "Check the advertised location and seek independent confirmation of the property and the person or agency offering it.",
+            feedback: "Correct. Start with independent checks rather than relying on the listing, photographs or claims made by the advertiser.",
+            consequence: "You begin establishing whether the property and advertiser can be trusted.",
+            nextStageId: "rental-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "rental-1b",
+            optionKey: "rush-to-secure-property",
+            optionText: "Agree immediately because the low rent and competition mean you may lose the apartment.",
+            feedback: "Scarcity and an attractive price can be used to rush a decision. Verify before committing money.",
+            consequence: "You move toward a transaction without confirming the property or advertiser.",
+            nextStageId: "rental-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "rental-2a",
+        stageKey: "advertiser-authority",
+        type: "decision",
+        title: "Who has authority to rent the property?",
+        prompt: "The advertiser claims to be the landlord but will not provide a verifiable agency identity or arrange a direct conversation with the property owner. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "rental-2a1",
+            optionKey: "confirm-authority-independently",
+            optionText: "Verify the person's authority through independently obtained property-management or ownership contacts, and do not rely only on documents they send.",
+            feedback: "Correct. A person can copy property photos or claim to represent an owner. Confirm their authority through a separate trusted route.",
+            consequence: "You reduce the chance of dealing with someone who has no right to rent the property.",
+            nextStageId: "rental-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "rental-2a2",
+            optionKey: "accept-sent-document",
+            optionText: "Accept a photograph of an identity card or a handwritten note as sufficient proof.",
+            feedback: "Images and documents sent by an unknown advertiser can be copied, altered or unrelated to the property.",
+            consequence: "The advertiser's authority remains unconfirmed.",
+            nextStageId: "rental-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "rental-2b",
+        stageKey: "advance-payment-demand",
+        type: "decision",
+        title: "A deposit is demanded before inspection",
+        prompt: "The advertiser says you must transfer a refundable reservation or inspection fee before the caretaker will show you the apartment. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "rental-2b1",
+            optionKey: "refuse-preinspection-transfer",
+            optionText: "Do not transfer the fee. Request an inspection and independently verify the advertiser and property before considering any payment.",
+            feedback: "Correct. Do not let a claimed refundable fee bypass the basic checks. A transfer may be difficult to recover.",
+            consequence: "You avoid paying before confirming that the property and offer are genuine.",
+            nextStageId: "rental-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "rental-2b2",
+            optionKey: "pay-refundable-fee",
+            optionText: "Pay the fee because the advertiser promises to refund it after the inspection.",
+            feedback: "A promise to refund does not protect you if the advertiser disappears or the account is not connected to a genuine rental.",
+            consequence: "You may lose money before seeing the property.",
+            nextStageId: "rental-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "rental-3a",
+        stageKey: "inspection-arrangement",
+        type: "decision",
+        title: "You request a physical inspection",
+        prompt: "The advertiser offers to arrange a viewing but insists that you must first send a deposit to reserve your place. What is the safest response?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "rental-3a1",
+            optionKey: "inspect-before-commitment",
+            optionText: "Arrange a safe viewing without paying an advance reservation fee, and confirm the property details with a trusted independent contact.",
+            feedback: "Correct. Inspect the actual property and verify who is offering it before making a financial commitment.",
+            consequence: "You make the decision based on the real property and verified authority rather than pressure.",
+            nextStageId: "rental-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "rental-3a2",
+            optionKey: "pay-to-book-viewing",
+            optionText: "Send the deposit so the advertiser will agree to schedule the viewing.",
+            feedback: "A viewing should not require an unverified transfer to a stranger. Pause until the property and advertiser can be checked.",
+            consequence: "You risk losing money without gaining access to the property.",
+            nextStageId: "rental-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "rental-3b",
+        stageKey: "copied-identity-risk",
+        type: "decision",
+        title: "The advertiser sends documents",
+        prompt: "The advertiser sends an identity document and a property photograph, but you cannot independently connect the person to the property. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "rental-3b1",
+            optionKey: "verify-with-independent-property-contact",
+            optionText: "Treat the documents as unverified and confirm the person's authority through a separately sourced owner, manager or reputable agency contact.",
+            feedback: "Correct. Do not use the advertiser's own documents as the only proof of identity or authority.",
+            consequence: "You avoid relying on potentially copied identity material.",
+            nextStageId: "rental-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "rental-3b2",
+            optionKey: "send-own-id-and-trust-theirs",
+            optionText: "Send your own identity documents and accept theirs in return as proof of a fair transaction.",
+            feedback: "Exchanging identity documents does not verify ownership or authority and may expose your personal information.",
+            consequence: "You increase privacy exposure while the property remains unverified.",
+            nextStageId: "rental-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "rental-3c",
+        stageKey: "advertiser-blocks-independent-checks",
+        type: "decision",
+        title: "The advertiser discourages outside checks",
+        prompt: "The advertiser says not to speak with neighbours or estate management and claims that only they can provide information. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "rental-3c1",
+            optionKey: "walk-away-unless-checks-allowed",
+            optionText: "Pause the deal. Proceed only if you can inspect the property and confirm the advertiser's authority through independent channels.",
+            feedback: "Correct. A legitimate rental should withstand reasonable checks. You can walk away if access to verification is blocked.",
+            consequence: "You avoid allowing the advertiser to control every source of information.",
+            nextStageId: "rental-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "rental-3c2",
+            optionKey: "obey-no-contact-instruction",
+            optionText: "Follow the instruction and rely only on the advertiser because they say outside enquiries will delay the deal.",
+            feedback: "An advertiser who blocks independent verification is creating a serious warning sign.",
+            consequence: "You may proceed without knowing whether the person can legally offer the property.",
+            nextStageId: "rental-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "rental-3d",
+        stageKey: "deposit-already-sent",
+        type: "decision",
+        title: "You have already paid the deposit",
+        prompt: "After transferring the fee, the advertiser stops responding and the caretaker cannot be reached. What should you do now?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "rental-3d1",
+            optionKey: "report-transfer-and-preserve-records",
+            optionText: "Contact your bank or payment provider promptly through an official channel, preserve the advert, chats and transfer reference, and report the suspected fraud.",
+            feedback: "Correct. Ask the provider what investigation or recall options may be available. Do not assume the money can be recovered.",
+            consequence: "You preserve evidence and take prompt steps to report the suspicious transfer.",
+            nextStageId: "rental-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "rental-3d2",
+            optionKey: "pay-another-fee",
+            optionText: "Pay a second fee the advertiser requests to release the viewing or refund the first payment.",
+            feedback: "Do not send more money to unlock a viewing or refund. Contact your bank or payment provider independently.",
+            consequence: "You risk increasing your loss through repeated advance-fee demands.",
+            nextStageId: "rental-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "rental-safe",
+        stageKey: "verified-rental-outcome",
+        type: "outcome",
+        title: "You verified before paying",
+        prompt: "You refused to let a deposit demand replace verification. You independently checked the advertiser's authority, inspected the property and reviewed the rental terms before considering payment. Use a traceable payment method and keep signed agreements and receipts. If the advertiser blocks reasonable checks, walk away.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "rental-caution",
+        stageKey: "exposure-limited-outcome",
+        type: "outcome",
+        title: "You have limited further exposure",
+        prompt: "You stopped further payments and began reporting the suspicious transaction. Preserve the original listing, photographs, profile details, phone numbers, chats, account details and transfer receipt. Contact your bank or payment provider promptly through an official channel and ask what steps are available. Report the listing to the platform and appropriate authorities.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "rental-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your money or identity may be at risk",
+        prompt: "Do not send additional money or identity documents. Preserve the listing, messages, phone numbers, payment details and receipts. Contact your bank or payment provider promptly through an official channel, report the account and listing to the platform, and warn anyone you referred to the advert. Be cautious of anyone demanding a fee to recover your deposit.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
