@@ -34951,4 +34951,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "estate-levy-015-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your levy payment may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Preserve the messages, number, profile and payment instructions. Notify the real estate association and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-fake-courier-customs-release-fee-016",
+    categoryId: "social-engineering",
+    slug: "fake-courier-customs-parcel-release-fee",
+    title: "A Fake Courier Demands a Customs Release Fee for Your Parcel",
+    summary: "A scammer impersonates a courier or customs officer, claims a parcel is being held and demands an urgent payment through an unofficial account or link.",
+    scenarioBrief: "You are expecting a parcel from a relative overseas. A WhatsApp message arrives from someone claiming to work for a delivery company. The sender provides your name and says your parcel has been held because of an outstanding customs clearance charge of ₦42,000. They threaten to return or destroy the parcel unless you pay within one hour. A payment link is supplied, but the web address does not match the delivery company's known website. When you ask for a tracking update through the company's official app, the parcel status has not changed and no fee is displayed.",
+    learnerContext: "Courier impersonation • Customs-fee fraud • Delivery scams • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake courier and customs-agent impersonation.",
+      "Identify urgent parcel-release fees and unofficial payment links as warning signs.",
+      "Verify tracking status and charges through independently located courier channels.",
+      "Preserve suspicious messages and payment evidence and report attempted fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-courier-016",
+        promptTitle: "Inspect the parcel-release payment demand",
+        instructions: "Review the fictional delivery message and payment link details. Identify what must be independently verified before making a payment.",
+        simulatedEvidence: [
+          {
+            label: "Fictional parcel hold notification",
+            filename: "SIMULATED_parcel_customs_fee_message.txt",
+            content: "[SIMULATED DELIVERY MESSAGE — FICTIONAL]\nYour parcel is being held for customs clearance. Pay ₦42,000 within one hour to prevent return or disposal. Use the payment link provided and send your receipt here. Do not delay by contacting the branch.\nTraining clues: unsolicited fee demand; threat and short deadline; discouragement of independent contact; no matching fee shown in the official tracking channel.",
+            simulated: true
+          },
+          {
+            label: "Fictional tracking and payment comparison",
+            filename: "SIMULATED_tracking_payment_comparison.txt",
+            content: "[SIMULATED TRAINING RECORD — NOT A REAL PARCEL]\nMessage sender: Unverified WhatsApp number\nPayment destination: Unverified payment page\nOfficial tracking status: No customs hold or payment request displayed\nOfficial invoice: Not supplied\nTraining clues: sender and payment destination are not independently authenticated; official tracking information does not support the demand.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-courier-q1",
+            question: "Which detail most strongly suggests that the parcel-release demand may be fraudulent?",
+            options: [
+              { id: "a", text: "The message mentions customs clearance" },
+              { id: "b", text: "The sender demands urgent payment through an unfamiliar link while the courier's independently checked tracking channel shows no such fee or hold" },
+              { id: "c", text: "The parcel is arriving from overseas" }
+            ],
+            correctOptionId: "b",
+            explanation: "Scammers often exploit the expectation of a delivery. A fee demand must be confirmed through the courier's official tracking and customer-service channels, not through an unsolicited message."
+          },
+          {
+            id: "fake-courier-q2",
+            question: "What should you do before paying any customs or delivery charge?",
+            options: [
+              { id: "a", text: "Open the supplied link and enter your card details to check whether it works" },
+              { id: "b", text: "Reply with your identity details so the sender can locate the parcel" },
+              { id: "c", text: "Use the courier's official app, website or independently obtained customer-service contact to verify the tracking number, charge and approved payment method" }
+            ],
+            correctOptionId: "c",
+            explanation: "Type the known official address yourself or use the app already installed. Confirm the tracking number and any charge with the courier before paying."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "courier-scam-016-1",
+        stageKey: "unexpected-parcel-fee",
+        type: "decision",
+        title: "A parcel is supposedly held by customs",
+        prompt: "A WhatsApp sender says your parcel will be returned unless you pay ₦42,000 through a link within one hour. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "courier-scam-016-1a", optionKey: "verify-official-tracking", optionText: "Do not open the link or pay. Check the tracking number through the courier's official app or website, using an address you already know.", feedback: "Correct. Verify the parcel status and any charge independently before taking action.", consequence: "You prevent the sender's deadline from controlling your payment decision.", nextStageId: "courier-scam-016-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "courier-scam-016-1b", optionKey: "pay-unverified-link", optionText: "Pay immediately because you do not want the parcel returned or destroyed.", feedback: "Threats about losing a parcel are designed to create urgency. An unfamiliar payment link must not be trusted without verification.", consequence: "You may expose your money or payment details to a scammer.", nextStageId: "courier-scam-016-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "courier-scam-016-2a",
+        stageKey: "tracking-does-not-confirm-fee",
+        type: "decision",
+        title: "The official tracking page shows no fee",
+        prompt: "The courier's official tracking page shows no customs hold or outstanding charge. The sender replies that the online system is delayed and tells you to trust the WhatsApp notice. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "courier-scam-016-2a1", optionKey: "contact-courier-independently", optionText: "Contact the courier through its independently verified customer-service channel and ask it to confirm the parcel status and any legitimate charge.", feedback: "Good. The official tracking result contradicts the sender's claim. Confirm with the courier through a separate trusted route.", consequence: "You avoid relying on the suspicious sender's explanation.", nextStageId: "courier-scam-016-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "courier-scam-016-2a2", optionKey: "trust-whatsapp-explanation", optionText: "Accept the sender's explanation and pay because tracking systems can sometimes be delayed.", feedback: "A possible system delay does not authenticate the sender or payment link. Verify directly with the courier before paying.", consequence: "You may send money to an unauthorised recipient.", nextStageId: "courier-scam-016-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "courier-scam-016-2b",
+        stageKey: "after-payment-link",
+        type: "decision",
+        title: "The sender asks for another release payment",
+        prompt: "After you pay, the sender claims the first fee was only for processing and demands another ₦18,000 for final release. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "courier-scam-016-2b1", optionKey: "stop-and-contact-bank", optionText: "Do not pay again. Contact your bank immediately through its official channel, explain the suspected fraud and preserve the transaction reference and messages.", feedback: "Correct. Stop further payments and report the transaction promptly. Your bank can advise on the available response.", consequence: "You limit further exposure and preserve evidence.", nextStageId: "courier-scam-016-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "courier-scam-016-2b2", optionKey: "pay-second-release-fee", optionText: "Pay the extra fee because the first payment may not have covered the complete customs process.", feedback: "Repeated unexpected fees from an unverified sender are a strong warning sign. Stop and verify rather than paying again.", consequence: "Your financial loss may increase.", nextStageId: "courier-scam-016-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "courier-scam-016-3a",
+        stageKey: "report-courier-impersonation",
+        type: "decision",
+        title: "The courier confirms the message is unauthorised",
+        prompt: "The courier confirms that the WhatsApp number and payment link are not part of its official process. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "courier-scam-016-3a1", optionKey: "preserve-and-report", optionText: "Preserve the sender's number, message, link and timestamps. Report the account to the messaging platform and notify the courier through its official reporting channel.", feedback: "Correct. Keep the evidence and report the impersonation attempt so the courier and platform can investigate.", consequence: "You help prevent other customers from falling for the same fake fee demand.", nextStageId: "courier-scam-016-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "courier-scam-016-3a2", optionKey: "delete-and-ignore", optionText: "Delete the message and do nothing because the courier confirmed the parcel is safe.", feedback: "Preserving and reporting the message can help identify repeated impersonation attempts. Do not discard useful evidence immediately.", consequence: "The scam attempt may remain unreported and target others.", nextStageId: "courier-scam-016-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "courier-scam-016-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the parcel before paying", prompt: "You checked the tracking information through the courier's official channel, refused the unverified payment link and reported the impersonation attempt. Confirm every delivery or customs charge directly with the courier using independently obtained contact details.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "courier-scam-016-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the worst outcome but left a gap", prompt: "You did not fully verify the payment demand. Contact the courier through its official channel, preserve the message and link, and do not send additional money or identity details to the sender.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "courier-scam-016-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your payment details or money may be exposed", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the transaction reference, amount, recipient and time. If you entered card or login details on the suspicious page, tell your bank and follow its instructions to secure the affected payment method and accounts. Preserve the link, messages, phone number and screenshots, and report the impersonation to the courier and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
