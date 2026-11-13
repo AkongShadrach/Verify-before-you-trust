@@ -8252,6 +8252,177 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-usb-debug-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-repair-cable-that-asks-you-to-trust-a-computer",
+    title: "The Phone Repair That Wants You to Trust an Unknown Computer",
+    summary: "A repair technician asks you to unlock your phone and approve a computer connection, enable USB debugging and leave the device unattended.",
+    scenarioBrief: "Your Android phone has been restarting unexpectedly, so you take it to a repair shop. The technician connects it to a laptop and asks you to unlock the phone, approve a USB debugging authorisation and leave it on the workbench. You notice the laptop is unfamiliar and the technician says these steps are required for every repair. Your phone contains banking apps, private conversations, work files and saved account sessions. You are not sure what access the computer could receive.",
+    learnerContext: "Advanced Android security • USB debugging and device servicing",
+    difficulty: "advanced",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Understand the security implications of enabling USB debugging and authorising an unfamiliar computer.",
+      "Apply data-minimisation and device-protection steps before handing a phone over for repair.",
+      "Revoke unneeded debugging authorisations and review device security after servicing."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-usb-debug-001",
+        promptTitle: "Assess the repair request",
+        instructions: "Review this fictional repair note. USB debugging can provide powerful development access when authorised, so do not approve an unknown computer merely because a technician requests it.",
+        simulatedEvidence: [
+          {
+            label: "Fictional service-desk note",
+            filename: "SIMULATED_phone_repair_access_request.txt",
+            content: "[SIMULATED REPAIR INTAKE]\nDevice: Android smartphone\nReported fault: Random restarts\nTechnician request: Unlock device, enable Developer options, enable USB debugging, approve the connected laptop's RSA authorisation prompt and leave the phone unattended.\nComputer identity: Not provided to customer.\nRepair explanation: 'This is required for all phone repairs.'\n\nSecurity assessment: The request grants a level of access that may be unnecessary for basic diagnosis. Ask what specific diagnostic task requires it, whether a safer method is available and how access will be controlled.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "usb-debug-q1",
+            question: "Which response best protects the phone while allowing a legitimate repair to proceed?",
+            options: [
+              { id: "a", text: "Ask for the exact diagnostic reason, decline to authorise an unfamiliar computer unless the need is justified and controlled, back up essential data, and use a reputable service provider with clear handling procedures" },
+              { id: "b", text: "Approve the prompt and leave the unlocked phone because USB debugging is a normal requirement for every repair" },
+              { id: "c", text: "Share your screen-lock PIN and account passwords so the technician can test every app" }
+            ],
+            correctOptionId: "a",
+            explanation: "USB debugging can grant substantial access to an authorised computer. A repair provider should explain why it is needed and use the least access necessary. Never disclose account passwords or casually authorise an unknown computer."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "usbdebug-1",
+        stageKey: "unknown-computer-request",
+        type: "decision",
+        title: "A laptop asks for USB debugging authorisation",
+        prompt: "The technician asks you to enable USB debugging and approve an RSA fingerprint prompt on an unfamiliar laptop. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "usbdebug-1a",
+            optionKey: "question-and-limit-access",
+            optionText: "Pause the process, ask what specific diagnostic task requires debugging, verify the service provider and decline to authorise the computer unless the need and safeguards are clear.",
+            feedback: "Correct. USB debugging is a powerful developer feature, not a routine permission to grant blindly. The computer identity and purpose should be understood before authorisation.",
+            consequence: "You prevent an unknown computer from receiving debugging access without a justified need.",
+            nextStageId: "usbdebug-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "usbdebug-1b",
+            optionKey: "approve-and-leave",
+            optionText: "Approve the prompt and leave the unlocked phone with the technician because the repair shop says it is standard practice.",
+            feedback: "Incorrect. Authorising an unfamiliar computer can expose device data and functions. A generic assurance is not a substitute for understanding the access being granted.",
+            consequence: "The computer may retain debugging authorisation and the unattended phone may expose sensitive data.",
+            nextStageId: "usbdebug-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 28
+          }
+        ]
+      },
+      {
+        id: "usbdebug-2a",
+        stageKey: "prepare-device-for-service",
+        type: "decision",
+        title: "Prepare the phone before any necessary service",
+        prompt: "The provider explains that a specific diagnostic procedure may require temporary access. What is the safest preparation?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "usbdebug-2a1",
+            optionKey: "backup-and-minimise",
+            optionText: "Back up important data, remove or protect sensitive information where practical, keep the device in your possession where possible, and agree on the exact access and supervision required.",
+            feedback: "Good decision. Backups and data minimisation reduce the impact of service access. Agree on the scope and duration rather than granting open-ended access.",
+            consequence: "The repair can proceed with clearer limits and reduced exposure of personal information.",
+            nextStageId: "usbdebug-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "usbdebug-2a2",
+            optionKey: "share-unlock-credentials",
+            optionText: "Give the technician your screen-lock PIN, Google password and banking credentials to avoid delays.",
+            feedback: "Never disclose account passwords or banking credentials. If a device needs to be unlocked for a specific test, use a safer supervised method and do not expose unrelated accounts.",
+            consequence: "Credentials could be copied or used to access accounts beyond the repair task.",
+            nextStageId: "usbdebug-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "usbdebug-2b",
+        stageKey: "review-authorised-computers",
+        type: "decision",
+        title: "You already approved the unfamiliar computer",
+        prompt: "You realise you authorised the laptop and left the phone unattended. What should you do after regaining control of the device?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "usbdebug-2b1",
+            optionKey: "revoke-and-review",
+            optionText: "Disconnect the phone, turn off USB debugging and Developer options if no longer needed, revoke debugging authorisations in Developer options, then review account activity and update important credentials from a trusted device if exposure is suspected.",
+            feedback: "Correct. Revoking authorisations removes trusted debugging computers from the device's approved list. Also assess whether any data or accounts may have been accessed.",
+            consequence: "You remove the unnecessary debugging trust and begin checking for possible exposure.",
+            nextStageId: "usbdebug-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "usbdebug-2b2",
+            optionKey: "leave-authorisation",
+            optionText: "Leave USB debugging enabled and keep the computer authorised because the repair is complete.",
+            feedback: "Incorrect. Debugging access should not remain enabled or trusted when it is no longer required.",
+            consequence: "The computer remains on the authorised list and the debugging interface stays available.",
+            nextStageId: "usbdebug-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "usbdebug-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 10,
+        title: "You keep repair access under control",
+        prompt: "You questioned the request, limited access and prepared your data before service. Keep Developer options and USB debugging disabled unless you have a specific need. If you temporarily authorise a computer, revoke its authorisation when the task is complete and review account activity if anything seems unusual.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "usbdebug-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 90,
+        title: "Your device may have exposed sensitive access",
+        prompt: "An unfamiliar computer was authorised or sensitive credentials were disclosed. Disable USB debugging, revoke all debugging authorisations, and assess the device for unusual activity. From a separate trusted device, secure your primary email and important accounts, review active sessions and financial activity, and contact providers if you detect unauthorised access. If compromise is suspected, seek help from a reputable device-security professional before using the phone for sensitive activity.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
