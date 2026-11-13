@@ -8738,6 +8738,177 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
   },
 
   {
+    id: "ct-phone-device-admin-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-unknown-device-admin-app",
+    title: "An Unknown App Has Taken Control of Device Settings",
+    summary: "A suspicious app has been granted device-administrator privileges and resists normal removal while unusual security settings appear.",
+    scenarioBrief: "After installing an unofficial app recommended in a messaging group, your Android phone begins showing unfamiliar security notifications. You try to uninstall the app, but Android says it is an active device administrator and must be deactivated first. You also notice that a screen-lock setting has changed. The app's name is generic, its developer is unknown, and the person who shared it is no longer responding. Your phone contains work email, personal messages and financial apps.",
+    learnerContext: "Advanced Android security • Device administrator abuse and incident response",
+    difficulty: "advanced",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise how malicious apps can abuse Android device-administrator privileges to resist removal or control security settings.",
+      "Use Android settings and reputable support channels to investigate suspicious device-management privileges safely.",
+      "Contain suspected compromise and protect accounts without destroying useful evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-device-admin-001",
+        promptTitle: "Inspect the simulated device-security observations",
+        instructions: "Review the fictional observations. They are indicators for investigation, not proof by themselves that a specific person or app is responsible.",
+        simulatedEvidence: [
+          {
+            label: "Fictional Android security observations",
+            filename: "SIMULATED_device_admin_observations.txt",
+            content: "[SIMULATED DEVICE OBSERVATIONS]\nApp recently installed: 'System Service Helper' from an unofficial download link.\nApp source: Not listed in the phone's official app store history.\nUninstall attempt: Android reports that the app is an active device administrator.\nDevice settings: Screen-lock configuration appears different from the user's last review.\nOther observations: Repeated security notifications and unusual battery use.\n\nAssessment: The app's administrator privilege and unexpected settings changes require investigation. These observations do not independently establish the app's behaviour or identify its operator.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "device-admin-q1",
+            question: "Which response best balances containment, account protection and evidence preservation?",
+            options: [
+              { id: "a", text: "Use a separate trusted device to secure critical accounts, document the app name and alerts, seek reputable technical assistance to review and revoke the administrator privilege, and consider a safe reset if compromise cannot be resolved" },
+              { id: "b", text: "Keep using the phone for banking while repeatedly trying random settings until the app disappears" },
+              { id: "c", text: "Install another unknown cleaner app that promises to remove administrator privileges automatically" }
+            ],
+            correctOptionId: "a",
+            explanation: "An app with device-administrator privileges may resist ordinary removal or affect security settings. Protect important accounts from a separate trusted device, preserve observations and use reputable support to remove the unwanted privilege safely."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "deviceadmin-1",
+        stageKey: "administrator-privilege-warning",
+        type: "decision",
+        title: "Android will not let you uninstall the app",
+        prompt: "You discover that an unfamiliar app is an active device administrator. Android says you must deactivate its administrator privilege before uninstalling it. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "deviceadmin-1a",
+            optionKey: "investigate-and-contain",
+            optionText: "Stop using the suspicious app, document its name and the warning, avoid entering sensitive information, and use a separate trusted device to protect important accounts while arranging a safe review of the administrator privilege.",
+            feedback: "Correct. Treat unexpected administrator access as a serious warning. Preserve useful observations and protect accounts without continuing to use a potentially compromised device for sensitive activity.",
+            consequence: "You limit further exposure and begin a controlled investigation.",
+            nextStageId: "deviceadmin-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "deviceadmin-1b",
+            optionKey: "keep-using-device",
+            optionText: "Ignore the warning and continue using the phone for banking and email because Android still allows the apps to open.",
+            feedback: "Incorrect. The ability to open other apps does not establish that the device is trustworthy. An unknown administrator app may affect device security.",
+            consequence: "Sensitive accounts remain in use on a device with unresolved suspicious privileges.",
+            nextStageId: "deviceadmin-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "deviceadmin-2a",
+        stageKey: "review-device-admin",
+        type: "decision",
+        title: "Choose a safe removal approach",
+        prompt: "You have documented the app details and secured access to critical accounts from another trusted device. What is the best next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "deviceadmin-2a1",
+            optionKey: "trusted-review-revoke",
+            optionText: "Have a reputable technician or trusted security professional review the device. If safe to do so, deactivate the unknown app under Android's device-admin settings, uninstall it, and verify that security settings have been restored.",
+            feedback: "Correct. Use a controlled, trusted process to revoke the privilege and remove the app. If the device remains compromised or the privilege cannot be removed safely, seek further assistance before using it for sensitive tasks.",
+            consequence: "The suspicious administrator access is addressed through a controlled process.",
+            nextStageId: "deviceadmin-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "deviceadmin-2a2",
+            optionKey: "install-unknown-remover",
+            optionText: "Download a second unknown APK that promises to remove administrator restrictions automatically.",
+            feedback: "Incorrect. Installing another unverified app can deepen the compromise and introduce additional malicious code.",
+            consequence: "The device may gain another untrusted app with access to sensitive functions.",
+            nextStageId: "deviceadmin-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 22
+          }
+        ]
+      },
+      {
+        id: "deviceadmin-2b",
+        stageKey: "respond-to-possible-exposure",
+        type: "decision",
+        title: "You have continued using the phone",
+        prompt: "You now notice an unfamiliar sign-in alert for your primary email account. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "deviceadmin-2b1",
+            optionKey: "secure-from-trusted-device",
+            optionText: "Stop using the affected phone for account access. From a separate trusted device, change the primary email password, review active sessions and recovery details, enable strong multifactor authentication, and contact providers if financial activity is suspicious.",
+            feedback: "Correct. The primary email account can be used to reset many other accounts. Secure it from a trusted device and review for unauthorised access.",
+            consequence: "You reduce the chance that an attacker can use the email account to take over other services.",
+            nextStageId: "deviceadmin-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -18
+          },
+          {
+            id: "deviceadmin-2b2",
+            optionKey: "approve-unfamiliar-signin",
+            optionText: "Approve the sign-in notification because it may be the technician checking whether the phone is working.",
+            feedback: "Never approve an unfamiliar sign-in. Verify the activity independently and deny requests you did not initiate.",
+            consequence: "An unauthorised person may gain access to your primary email account.",
+            nextStageId: "deviceadmin-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "deviceadmin-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "The administrator privilege is safely addressed",
+        prompt: "You treated the unfamiliar administrator privilege as a serious warning, protected important accounts from another trusted device and used reputable support to remove the unwanted access. Verify that device-admin settings, screen-lock controls and installed apps are back to expected settings. If confidence in the device cannot be restored, consider a factory reset after preserving necessary evidence and ensuring important data is safely backed up.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "deviceadmin-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "Device and account compromise may be ongoing",
+        prompt: "An unknown app with administrator privileges and suspicious account activity may indicate a serious compromise. Stop using the phone for sensitive activity. Secure email, financial and other critical accounts from a separate trusted device, review active sessions and recovery methods, contact providers about suspicious activity, and obtain reputable technical assistance. Preserve relevant alerts and details before any reset. Do not install additional unknown removal tools.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
+
+  {
     id: "ct-fake-emergency-fundraiser-001",
     categoryId: "scam-detection-and-fraud-prevention",
     slug: "unverified-emergency-fundraiser-donation-scam",
