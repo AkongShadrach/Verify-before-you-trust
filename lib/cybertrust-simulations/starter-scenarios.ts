@@ -34705,4 +34705,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "faith-scam-013-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your contribution may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the transfer reference, amount, recipient details and time. Preserve the suspicious account, messages and payment instructions. Inform the real community leader or authorised administrators and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-fake-school-administrator-exam-fee-014",
+    categoryId: "social-engineering",
+    slug: "fake-school-administrator-urgent-exam-fee",
+    title: "A Fake School Administrator Demands an Urgent Examination Fee",
+    summary: "A scammer impersonates a school administrator and pressures a parent to pay an unexpected examination or registration fee into a personal account.",
+    scenarioBrief: "A parent in Ugep receives a WhatsApp message from a number displaying the name and photograph of their child's school administrator. The sender claims that the child's examination registration will be cancelled unless ₦28,500 is paid before the end of the day. The message says the school account is temporarily unavailable and provides a personal bank account instead. It warns that calling the school will delay processing. Your child is worried about missing the examination, and the deadline is only a few hours away.",
+    learnerContext: "School impersonation • Parent payment fraud • Urgency and authority pressure • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise impersonation of school administrators through messaging accounts.",
+      "Identify urgent deadlines, threats to a child's education and personal-account payment requests as social engineering warning signs.",
+      "Confirm school fees and examination requirements through independently verified school channels.",
+      "Preserve suspicious messages and payment details and report attempted or completed fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-school-admin-014",
+        promptTitle: "Inspect the urgent examination payment message",
+        instructions: "Review the fictional WhatsApp notice and payment instructions. Identify what is unusual and determine how a parent can verify the fee without using the contact details supplied by the sender.",
+        simulatedEvidence: [
+          {
+            label: "Fictional school administrator WhatsApp message",
+            filename: "SIMULATED_urgent_exam_registration_notice.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE — FICTIONAL]\nGood afternoon, Parent. Your child’s examination registration is still pending. Pay ₦28,500 today before 4:00 p.m. or the candidate may not be cleared to sit for the examination. The school account is temporarily unavailable, so use the personal account below. Please do not call the school now because it will delay the process. Send your receipt here immediately.\nTraining clues: unexpected deadline; threat involving the child's examination; personal account; discouragement of independent contact; unverified sender identity.",
+            simulated: true
+          },
+          {
+            label: "Fictional payment and school-fee record",
+            filename: "SIMULATED_school_fee_payment_check.txt",
+            content: "[SIMULATED SCHOOL RECORD — NOT A REAL STUDENT RECORD]\nSchool-approved payment channels: Official school billing portal and published school account\nAdditional examination fee notice: No matching circular supplied\nBeneficiary in message: Individual personal account\nReceipt reference: Not issued by the school\nTraining clues: payment route conflicts with established channels; no independently confirmed fee notice or official invoice.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-school-admin-q1",
+            question: "Which combination of clues makes this payment request suspicious?",
+            options: [
+              { id: "a", text: "The message arrives during the school term and mentions an examination" },
+              { id: "b", text: "It imposes a same-day threat, requests payment to a personal account and discourages the parent from contacting the school independently" },
+              { id: "c", text: "The parent is asked to keep a payment receipt" }
+            ],
+            correctOptionId: "b",
+            explanation: "Scammers exploit concern for a child's education to rush parents into paying. A personal beneficiary, unusual deadline and instruction not to contact the school are strong warning signs."
+          },
+          {
+            id: "fake-school-admin-q2",
+            question: "How should the parent verify whether the examination fee is genuine?",
+            options: [
+              { id: "a", text: "Call a number supplied in the suspicious message and follow the sender's instructions" },
+              { id: "b", text: "Pay a small amount first to see whether the sender confirms it" },
+              { id: "c", text: "Contact the school using a previously verified number or visit its office, and confirm the fee and approved payment channel" }
+            ],
+            correctOptionId: "c",
+            explanation: "Use contact details already known to belong to the school, such as a number on an earlier official document or a visit to the school office. Ask for an official circular or invoice and confirm the beneficiary before paying."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "school-fee-014-1",
+        stageKey: "urgent-exam-fee-message",
+        type: "decision",
+        title: "A message threatens your child's examination",
+        prompt: "A WhatsApp account using the school administrator's photograph says you must pay ₦28,500 to a personal account today or your child will not be allowed to sit for an examination. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "school-fee-014-1a", optionKey: "pause-and-verify-school", optionText: "Do not pay yet. Contact the school through a number you already trust or visit the office to confirm the fee and approved payment method.", feedback: "Correct. A profile photograph and school title do not establish who sent the message. Confirm the fee independently before paying.", consequence: "You prevent urgency from replacing normal school payment checks.", nextStageId: "school-fee-014-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "school-fee-014-1b", optionKey: "pay-personal-account", optionText: "Transfer the money immediately because your child's examination is at risk.", feedback: "A threat involving a child's education is designed to create panic. Never treat an unverified personal account as an approved school payment channel.", consequence: "Your money may go to an impersonator and the school may still show the fee as unpaid.", nextStageId: "school-fee-014-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "school-fee-014-2a",
+        stageKey: "independent-school-confirmation",
+        type: "decision",
+        title: "The sender insists the deadline cannot wait",
+        prompt: "The sender replies that the school office is too busy to answer questions and says you should trust the administrator's WhatsApp account. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "school-fee-014-2a1", optionKey: "use-known-school-channel", optionText: "Ignore the sender's instruction and confirm directly with the school using independently verified contact details.", feedback: "Good. The sender cannot dictate how you verify their identity. Use a separate, trusted route.", consequence: "You keep control of the verification process.", nextStageId: "school-fee-014-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "school-fee-014-2a2", optionKey: "trust-profile-and-deadline", optionText: "Accept the explanation and pay because the account displays the administrator's photograph.", feedback: "Photographs, names and logos can be copied. Pressure to avoid normal confirmation is another warning sign.", consequence: "You may pay an impersonator without confirming the fee.", nextStageId: "school-fee-014-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "school-fee-014-2b",
+        stageKey: "after-suspicious-transfer",
+        type: "decision",
+        title: "The sender asks for another payment",
+        prompt: "After you transfer ₦28,500, the sender claims the first payment was only a processing charge and asks for another ₦12,000. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "school-fee-014-2b1", optionKey: "stop-contact-bank-and-school", optionText: "Do not send more money. Contact your bank immediately through its official channel, preserve the transaction reference and messages, and notify the real school.", feedback: "Correct. Stop further transfers and report the suspicious payment promptly. The school can confirm whether any genuine fee remains outstanding.", consequence: "You limit further loss and begin creating a useful evidence trail.", nextStageId: "school-fee-014-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "school-fee-014-2b2", optionKey: "pay-second-charge", optionText: "Send the extra ₦12,000 because the first payment may not have covered the full registration process.", feedback: "Repeated charges from an unverified sender are not proof of a legitimate process. Stop and contact the bank and school independently.", consequence: "The impersonator may obtain more money.", nextStageId: "school-fee-014-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "school-fee-014-3a",
+        stageKey: "report-school-impersonation",
+        type: "decision",
+        title: "The school confirms the message is fake",
+        prompt: "The school confirms that no such fee was announced and that the WhatsApp number does not belong to its staff. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "school-fee-014-3a1", optionKey: "preserve-report-and-alert-parents", optionText: "Preserve the number, profile, messages and payment instructions. Report the account to WhatsApp and alert the school through its official parent communication channel.", feedback: "Correct. Preserve evidence and warn other parents through a trusted channel without forwarding the fraudulent payment details as if they were genuine.", consequence: "Other parents can be alerted while the school documents the impersonation attempt.", nextStageId: "school-fee-014-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "school-fee-014-3a2", optionKey: "delete-and-stay-silent", optionText: "Delete the conversation and say nothing because your child is now safe.", feedback: "Deleting the evidence can make reporting harder. A careful warning through the school's official channel may protect other families.", consequence: "The impersonator may continue targeting other parents.", nextStageId: "school-fee-014-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "school-fee-014-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected your child and other parents", prompt: "You verified the fee through a trusted school channel, refused the personal-account transfer and reported the impersonation. Genuine school payments should be supported by an official notice or invoice and a confirmed payment route. Keep the school's verified contact details available for future checks.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "school-fee-014-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the worst outcome but left a gap", prompt: "You did not complete independent verification or reporting. Contact the school using a known channel, preserve the suspicious message and alert the appropriate school administrator. Do not let an urgent message redirect school fees to an unverified personal account.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "school-fee-014-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your payment may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Preserve the messages, phone number, profile and payment instructions. Notify the real school and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
