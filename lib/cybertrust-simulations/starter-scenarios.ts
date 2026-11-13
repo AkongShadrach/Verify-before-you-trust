@@ -8362,5 +8362,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-event-ticket-resale-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-event-ticket-resale-qr-code-scam",
+    title: "The Event Ticket Seller With a Duplicate QR Code",
+    summary: "A social-media reseller offers discounted concert tickets and sends a convincing ticket image, but the QR code may be copied, invalid or already used.",
+    scenarioBrief: "You want to attend a popular concert or festival. A reseller on social media claims to have spare tickets at a discount and sends a ticket screenshot with a QR code. They want a transfer to a personal account and say the ticket will be yours once they receive the receipt. You need to establish whether the seller and ticket are genuine before paying, and know what to do if you have already transferred money.",
+    learnerContext: "Event ticket resale fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise risks in unofficial event-ticket resale offers and copied ticket images.",
+      "Verify ticket sellers and ticket validity through the event organiser or authorised ticketing platform.",
+      "Avoid paying for screenshots, duplicate QR codes or tickets that cannot be transferred securely.",
+      "Preserve evidence and report suspected ticket fraud promptly."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-event-ticket-001",
+        promptTitle: "Examine the reseller's ticket offer",
+        instructions: "Review these fictional event-ticket messages. They are simulated training evidence and do not refer to a real event, organiser, seller or ticket.",
+        simulatedEvidence: [
+          {
+            label: "Fictional resale advert",
+            filename: "SIMULATED_event_ticket_resale.txt",
+            content: "[SIMULATED ADVERT — FICTIONAL]\nTwo VIP tickets available for tonight's sold-out show. Selling below face value because plans changed. Send payment to my personal account and I will forward the ticket QR screenshots immediately. First person to pay gets them.\n\nThe advert provides no authorised resale listing or independently verifiable seller details.\n\nTraining clue: a screenshot can be copied, and a QR code image alone does not prove that a ticket is valid or unused.",
+            simulated: true
+          },
+          {
+            label: "Fictional seller follow-up",
+            filename: "SIMULATED_ticket_seller_chat.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nSeller: I cannot use the official resale platform because the event is almost starting.\nSeller: The QR code is already in my gallery. Once you pay, I will send the image.\nSeller: Do not contact the organiser; they will not help with private sales.\n\nTraining clue: refusing official verification and insisting on an irreversible private transfer are warning signs.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "event-ticket-q1",
+            question: "What is the safest way to confirm a ticket offered by an unknown reseller?",
+            options: [
+              { id: "a", text: "Pay for the QR screenshot because it looks like an official ticket" },
+              { id: "b", text: "Check the event organiser's official ticketing or authorised resale process and confirm whether secure transfer is supported" },
+              { id: "c", text: "Ask the seller to send a second screenshot from another angle" }
+            ],
+            correctOptionId: "b",
+            explanation: "A QR image can be copied, duplicated or already used. Confirm ticket validity and transferability through the organiser or authorised ticketing provider, not through screenshots supplied by the seller."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "event-ticket-1",
+        stageKey: "resale-ticket-offer",
+        type: "decision",
+        title: "A reseller offers discounted tickets",
+        prompt: "An unfamiliar social-media account offers tickets to a sold-out event at a discount. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "event-ticket-1a",
+            optionKey: "check-official-ticketing-channel",
+            optionText: "Visit the event organiser's official page and ticketing provider to check authorised sales and resale arrangements.",
+            feedback: "Correct. Establish the official ticketing route before engaging in a private sale.",
+            consequence: "You have a trusted reference for checking whether the offer can be legitimate.",
+            nextStageId: "event-ticket-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "event-ticket-1b",
+            optionKey: "rush-to-buy-discount",
+            optionText: "Pay immediately because the event is sold out and the reseller says the offer expires in minutes.",
+            feedback: "Scarcity and time pressure are commonly used to bypass checks. Do not let them rush your payment.",
+            consequence: "You may transfer money before confirming that the ticket exists or can be transferred.",
+            nextStageId: "event-ticket-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "event-ticket-2a",
+        stageKey: "seller-and-resale-verification",
+        type: "decision",
+        title: "The seller is not listed as an authorised reseller",
+        prompt: "The event's official page does not identify this social-media account as an authorised seller. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "event-ticket-2a1",
+            optionKey: "use-authorised-transfer-route",
+            optionText: "Ask the organiser or official ticketing provider whether a secure ticket transfer or authorised resale route exists, and use it if available.",
+            feedback: "Correct. Confirm the process with the organiser or provider using contact details you find independently.",
+            consequence: "You avoid relying on the reseller's own claims about the ticket.",
+            nextStageId: "event-ticket-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "event-ticket-2a2",
+            optionKey: "trust-reseller-profile",
+            optionText: "Trust the seller because their profile contains event photos and comments from apparent customers.",
+            feedback: "Photos and comments can be copied or manipulated. They do not establish ticket validity or seller authority.",
+            consequence: "The ticket remains unverified while you consider a private transaction.",
+            nextStageId: "event-ticket-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "event-ticket-2b",
+        stageKey: "payment-before-ticket-transfer",
+        type: "decision",
+        title: "The seller demands payment first",
+        prompt: "The reseller says you must transfer to a personal account before they send the ticket image. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "event-ticket-2b1",
+            optionKey: "decline-unprotected-private-payment",
+            optionText: "Do not transfer money. Proceed only through a verified ticketing or resale process that protects the transfer and confirms validity.",
+            feedback: "Correct. A private transfer to an unknown person offers little assurance that a valid ticket will follow.",
+            consequence: "You avoid sending money before the ticket can be securely transferred and checked.",
+            nextStageId: "event-ticket-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "event-ticket-2b2",
+            optionKey: "pay-for-screenshot",
+            optionText: "Transfer the money and accept a screenshot as proof that the ticket is yours.",
+            feedback: "A screenshot can be duplicated and may not represent a valid, unused or transferable ticket.",
+            consequence: "You risk paying for an image that another person can also use.",
+            nextStageId: "event-ticket-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "event-ticket-3a",
+        stageKey: "qr-code-validity",
+        type: "decision",
+        title: "The seller sends a QR code image",
+        prompt: "The reseller sends a QR code screenshot and says it proves the ticket is valid. How should you respond?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "event-ticket-3a1",
+            optionKey: "verify-ticket-in-official-account",
+            optionText: "Require the ticket to be transferred through the official ticketing account or platform, then confirm the ticket appears in your own account.",
+            feedback: "Correct. Use the provider's supported transfer process. A screenshot alone cannot prove that a QR code is unused or assigned to you.",
+            consequence: "You seek a verifiable ticket record rather than relying on a copied image.",
+            nextStageId: "event-ticket-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "event-ticket-3a2",
+            optionKey: "accept-qr-image",
+            optionText: "Accept the QR image because it contains an event logo and a seat number.",
+            feedback: "Logos and seat details can be copied into a fake or duplicated image. Confirm the ticket through the authorised provider.",
+            consequence: "You may arrive with a QR code that is invalid or has already been used.",
+            nextStageId: "event-ticket-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "event-ticket-3b",
+        stageKey: "social-proof-check",
+        type: "decision",
+        title: "The seller points to positive comments",
+        prompt: "The account shows several comments saying people received tickets. You cannot independently confirm who wrote them. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "event-ticket-3b1",
+            optionKey: "verify-with-organiser",
+            optionText: "Treat the comments as unverified and ask the event organiser or ticketing provider to confirm the seller and transfer process.",
+            feedback: "Correct. Independent confirmation is more reliable than testimonials on the seller's own page.",
+            consequence: "You avoid letting social proof replace a valid ticket-transfer check.",
+            nextStageId: "event-ticket-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "event-ticket-3b2",
+            optionKey: "trust-testimonials",
+            optionText: "Proceed because several comments and likes make the account look genuine.",
+            feedback: "Comments and likes can be fabricated or taken from unrelated transactions.",
+            consequence: "You may trust a seller whose ticket inventory and authority remain unknown.",
+            nextStageId: "event-ticket-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "event-ticket-3c",
+        stageKey: "seller-blocks-official-check",
+        type: "decision",
+        title: "The seller discourages contacting the organiser",
+        prompt: "The reseller says the organiser will cancel the ticket if you ask questions and insists that only private messages are safe. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "event-ticket-3c1",
+            optionKey: "stop-and-contact-organiser",
+            optionText: "Stop the transaction and contact the organiser or ticketing provider using independently obtained official details.",
+            feedback: "Correct. A seller should not prevent you from confirming the ticket through the official channel.",
+            consequence: "You retain control of verification and avoid a seller-controlled process.",
+            nextStageId: "event-ticket-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "event-ticket-3c2",
+            optionKey: "follow-private-instructions",
+            optionText: "Follow the seller's instructions and avoid contacting the organiser so you do not lose the offer.",
+            feedback: "Blocking independent checks is a serious warning sign. Do not let the seller control all the information.",
+            consequence: "You may pay for a ticket that cannot be validated or transferred.",
+            nextStageId: "event-ticket-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "event-ticket-3d",
+        stageKey: "payment-already-made",
+        type: "decision",
+        title: "You have already paid for the ticket",
+        prompt: "After transferring the money, the seller sends a QR image but then blocks you. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "event-ticket-3d1",
+            optionKey: "report-payment-and-preserve-evidence",
+            optionText: "Contact your bank or payment provider promptly through an official channel, preserve the advert, chat and transfer reference, and report the account to the platform and organiser.",
+            feedback: "Correct. Ask your provider what investigation or recall options may be available. Do not assume a completed transfer can be reversed.",
+            consequence: "You preserve evidence and take prompt steps to report the suspected fraud.",
+            nextStageId: "event-ticket-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "event-ticket-3d2",
+            optionKey: "pay-ticket-recovery-seller",
+            optionText: "Pay another account that claims it can validate the QR code or recover your money for a fee.",
+            feedback: "An unsolicited ticket-validation or recovery offer may be another scam. Contact the organiser and your bank directly.",
+            consequence: "You risk losing more money to a second fraudulent offer.",
+            nextStageId: "event-ticket-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "event-ticket-safe",
+        stageKey: "verified-ticket-outcome",
+        type: "outcome",
+        title: "You verified the ticket transfer",
+        prompt: "You checked the event's official ticketing arrangements and used an authorised transfer process. The ticket appeared in your own account and its details matched the event. Keep the official confirmation and avoid sharing ticket QR codes publicly, because exposed codes may be copied or misused.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "event-ticket-caution",
+        stageKey: "exposure-limited-outcome",
+        type: "outcome",
+        title: "You have limited further exposure",
+        prompt: "You stopped further payments and began reporting the suspicious seller. Preserve the original advert, account profile, phone number, chats, QR image and transfer receipt. Contact your bank or payment provider promptly through an official channel, and notify the event organiser or ticketing provider so they can assess the ticket and account.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "event-ticket-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your money or event access may be at risk",
+        prompt: "Do not send more money or share additional personal or payment information. Do not assume the QR image will admit you to the event. Contact the organiser or ticketing provider through official channels to check the ticket, contact your bank promptly if you paid, and preserve the advert, messages, seller details and receipts. Report the account to the platform and beware of anyone demanding a fee to recover your money.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
