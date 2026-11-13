@@ -32920,4 +32920,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-executive-impersonation-urgent-transfer-004",
+    categoryId: "social-engineering",
+    slug: "executive-impersonation-urgent-vendor-transfer",
+    title: "The Managing Director Needs an Urgent Transfer",
+    summary: "A message appearing to come from a senior executive pressures an employee to make an unapproved vendor payment and keep it confidential.",
+    scenarioBrief: "You work in the accounts department of a small company in Lagos. A WhatsApp message arrives using your managing director's name and profile photograph. The sender says they are in a confidential meeting and need you to transfer ₦780,000 to a new vendor account before the bank's cut-off time. They insist that you should not call because the deal is sensitive and promise to explain later. The message includes the name of a real supplier your company has used before, but the bank details are new.",
+    learnerContext: "Workplace fraud • Executive impersonation • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise executive impersonation and authority-pressure tactics in workplace messages.",
+      "Verify unusual payment instructions through a separate, trusted communication channel.",
+      "Follow documented approval and vendor-change procedures before transferring company funds.",
+      "Preserve evidence and notify the appropriate internal team if a suspicious payment request is received."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-executive-impersonation-004",
+        promptTitle: "Review the executive's urgent payment instruction",
+        instructions: "Inspect the fictional WhatsApp message and vendor-change note. Identify the signs of impersonation and the checks required before any company payment.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp instruction",
+            filename: "SIMULATED_director_payment_request.txt",
+            content: "[SIMULATED WORKPLACE CHAT — FICTIONAL]\\nManaging Director: I am in a confidential meeting. Transfer ₦780,000 to this new vendor account before 2:00 pm. Do not call me; I will explain later. Keep this between us for now.\\nTraining clues: unusual urgency; secrecy; refusal of voice verification; new payment destination; authority pressure.",
+            simulated: true
+          },
+          {
+            label: "Fictional vendor update note",
+            filename: "SIMULATED_vendor_bank_change.txt",
+            content: "[SIMULATED INTERNAL NOTE — NOT A REAL COMPANY RECORD]\\nSupplier: SAMPLE OFFICE SUPPLIES LTD\\nPrevious payment details: already on the company's approved vendor file.\\nNew instruction: use a different account number supplied in today's WhatsApp message. No signed vendor-change request or independent confirmation is attached.\\nTraining clues: changed bank details; missing approval trail; request received through an informal channel.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "executive-imp-q1",
+            question: "Which detail makes this payment request especially suspicious?",
+            options: [
+              { id: "a", text: "The sender knows the managing director's name" },
+              { id: "b", text: "The request combines secrecy and urgency with a new vendor bank account and no normal approval" },
+              { id: "c", text: "The message arrives through WhatsApp" }
+            ],
+            correctOptionId: "b",
+            explanation: "A familiar name or profile image does not authenticate the sender. A new payment destination combined with secrecy, urgency and missing approval should trigger independent verification and the company's payment controls."
+          },
+          {
+            id: "executive-imp-q2",
+            question: "What is the strongest way to verify the instruction?",
+            options: [
+              { id: "a", text: "Reply to the same WhatsApp account and ask whether the request is genuine" },
+              { id: "b", text: "Make a small test transfer to see whether the account works" },
+              { id: "c", text: "Contact the director using a previously verified number and confirm the vendor change through the normal approval process" }
+            ],
+            correctOptionId: "c",
+            explanation: "Verify using a separate channel already on record, not the contact details in the suspicious message. Confirm new vendor details through the organisation's established approval and callback process before payment."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "exec-imp-004-1",
+        stageKey: "urgent-director-message",
+        type: "decision",
+        title: "An urgent instruction arrives",
+        prompt: "The WhatsApp account using your managing director's name orders you to transfer ₦780,000 to a new vendor account and says not to call. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "exec-imp-004-1a",
+            optionKey: "pause-payment",
+            optionText: "Pause the transfer and verify the instruction with the director through a previously confirmed number or another trusted company channel.",
+            feedback: "Correct. Do not let urgency override identity checks or payment controls.",
+            consequence: "You avoid acting solely on an unverified message.",
+            nextStageId: "exec-imp-004-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "exec-imp-004-1b",
+            optionKey: "obey-director",
+            optionText: "Make the transfer immediately because the request appears to come from the managing director.",
+            feedback: "A name and profile photograph can be copied or an account can be compromised. Verify unusual payment instructions first.",
+            consequence: "Company funds may be sent to an account controlled by an impersonator.",
+            nextStageId: "exec-imp-004-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "exec-imp-004-2a",
+        stageKey: "separate-channel-verification",
+        type: "decision",
+        title: "You verify through a known channel",
+        prompt: "You call the director using the number already stored in the company's contacts. The director does not answer, and the WhatsApp sender says the deadline is only five minutes away. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "exec-imp-004-2a1",
+            optionKey: "wait-for-confirmation",
+            optionText: "Keep the payment on hold and follow the company's documented approval or escalation process until the instruction is independently confirmed.",
+            feedback: "Good. A missed call is not confirmation. A legitimate payment can wait for the required checks and approvals.",
+            consequence: "The unusual request remains blocked while you seek confirmation.",
+            nextStageId: "exec-imp-004-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "exec-imp-004-2a2",
+            optionKey: "trust-whatsapp-followup",
+            optionText: "Accept the WhatsApp sender's reassurance and proceed because the deadline is close.",
+            feedback: "The follow-up comes from the same unverified account. It does not independently prove who is messaging you.",
+            consequence: "The impersonator's pressure may push you past company controls.",
+            nextStageId: "exec-imp-004-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "exec-imp-004-2b",
+        stageKey: "after-transfer-pressure",
+        type: "decision",
+        title: "The sender asks for another payment",
+        prompt: "After the first transfer, the sender says the vendor account has a limit and asks you to send another ₦300,000 to a second account. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "exec-imp-004-2b1",
+            optionKey: "stop-and-alert-finance",
+            optionText: "Stop further transfers, alert your finance manager and contact the bank immediately through an official channel.",
+            feedback: "Correct. Stop the payment chain and escalate quickly. Do not rely on further instructions from the same account.",
+            consequence: "You may limit further loss and give the bank and company a chance to respond.",
+            nextStageId: "exec-imp-004-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -5
+          },
+          {
+            id: "exec-imp-004-2b2",
+            optionKey: "send-second-payment",
+            optionText: "Send the second payment because the sender says the first account cannot receive the full amount.",
+            feedback: "A second account and another urgent request increase the warning signs. Do not send more money.",
+            consequence: "Additional company funds may be lost.",
+            nextStageId: "exec-imp-004-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "exec-imp-004-3a",
+        stageKey: "vendor-change-validation",
+        type: "decision",
+        title: "The vendor details still need checking",
+        prompt: "The director later confirms they did not send the WhatsApp instruction. What should you do with the new vendor bank details and suspicious account?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "exec-imp-004-3a1",
+            optionKey: "report-and-preserve",
+            optionText: "Do not use the new details. Preserve the message and number, notify the appropriate manager or security contact, and follow the company's incident-reporting process.",
+            feedback: "Correct. Preserve the evidence and alert the organisation so it can warn staff and investigate the impersonation.",
+            consequence: "The attempted fraud is recorded and colleagues can be warned.",
+            nextStageId: "exec-imp-004-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "exec-imp-004-3a2",
+            optionKey: "ask-same-account",
+            optionText: "Ask the WhatsApp sender to explain the mistake and provide another document before reporting it.",
+            feedback: "Do not seek proof from the same unverified account. The sender controls the conversation and can fabricate more documents.",
+            consequence: "You give the impersonator another opportunity to manipulate you.",
+            nextStageId: "exec-imp-004-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 8
+          }
+        ]
+      },
+      {
+        id: "exec-imp-004-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You protected the company's payment process",
+        prompt: "You held the transfer, verified the director through a known channel, refused the unapproved bank-detail change and reported the suspicious message. Keep vendor records current, require independent callbacks for changes to payment details and follow dual-approval controls for significant transfers.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "exec-imp-004-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 48,
+        title: "You paused but need to escalate",
+        prompt: "You did not complete the payment, but continuing to negotiate with the unverified account could expose the company to further manipulation. Stop engaging, preserve the messages and payment instructions, and report the incident through your organisation's approved process.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "exec-imp-004-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "Company funds may have been exposed",
+        prompt: "Stop all further payments. Notify your finance manager and organisation's incident contact immediately, and contact the bank through an official channel to report the transfer and ask what response options are available. Preserve receipts, account details, messages and timestamps. Do not delete evidence or pay anyone claiming they can recover the funds for an advance fee.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
