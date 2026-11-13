@@ -33386,4 +33386,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-fake-voting-contest-account-theft-006",
+    categoryId: "social-engineering",
+    slug: "fake-voting-contest-social-account-phishing",
+    title: "Your Friend Asks You to Vote in an Online Contest",
+    summary: "A message from a familiar contact asks you to vote for someone in a contest, but the link leads to a fake login page designed to steal social media credentials.",
+    scenarioBrief: "A WhatsApp message arrives from a close friend with a familiar profile photo. It says their younger sister is competing in an online talent contest and asks you to vote using a link. The page looks like a popular social media login screen and says you must sign in before your vote can count. You enter your email and password, but the page reloads and says the vote failed. A few minutes later, your friend calls from another number and says their own account has been sending the same link without their knowledge.",
+    learnerContext: "Social media phishing • Impersonation • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise phishing links distributed through trusted or compromised contacts.",
+      "Identify fake login pages that harvest social media credentials under the pretext of voting.",
+      "Verify unusual requests with the contact through a separate trusted channel.",
+      "Respond quickly if a password has been entered on a suspicious page."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-voting-006",
+        promptTitle: "Inspect the contest link and login prompt",
+        instructions: "Review the fictional WhatsApp invitation and the simulated login-page details. Look for signs that the contest is being used to collect account credentials.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp invitation",
+            filename: "SIMULATED_contest_vote_invitation.txt",
+            content: "[SIMULATED WHATSAPP CHAT — FICTIONAL]\\nFriend: Please help my sister win this contest. Vote here before midnight. It takes only one minute.\\nFriend: Sign in with your social media account so the organisers can count your vote. Please share with other friends too.\\nTraining clues: unexpected voting link; urgency; request to sign in; message may come from a compromised contact.",
+            simulated: true
+          },
+          {
+            label: "Fictional login-page inspection",
+            filename: "SIMULATED_contest_login_page.txt",
+            content: "[SIMULATED PAGE INSPECTION — NOT A REAL WEBSITE]\\nPage heading: Cast Your Vote\\nSign-in prompt: Enter your social media email and password to continue.\\nAddress shown in training sample: https://social-vote-login.example/secure\\nPage behaviour: after credentials are entered, the page displays 'Vote unsuccessful — try again'.\\nTraining clues: unrelated contest domain; credential request; repeated login prompt; no independently verifiable organiser.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-voting-q1",
+            question: "What is the strongest warning sign on the contest page?",
+            options: [
+              { id: "a", text: "It asks you to sign in with your social media password on an unrelated contest website" },
+              { id: "b", text: "It includes a photograph of the contestant" },
+              { id: "c", text: "It says voting closes at midnight" }
+            ],
+            correctOptionId: "a",
+            explanation: "A contest should not need your social media password on an unrelated website. The page may be designed to collect credentials, especially when its address does not match the official service."
+          },
+          {
+            id: "fake-voting-q2",
+            question: "If you already entered your password on the suspicious page, what should you do first?",
+            options: [
+              { id: "a", text: "Try the same password again to confirm whether the vote works" },
+              { id: "b", text: "Use the official service from a trusted route to change the password, secure active sessions and enable two-step verification" },
+              { id: "c", text: "Forward the link to friends so they can check whether it works" }
+            ],
+            correctOptionId: "b",
+            explanation: "Treat the password as exposed. Use the genuine app or a website address you type yourself, change the password, sign out unfamiliar sessions, secure the linked email account and enable two-step verification."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "vote-phish-006-1",
+        stageKey: "contest-invitation",
+        type: "decision",
+        title: "A friend sends a voting link",
+        prompt: "Your friend asks you to vote for a family member using a link and says the deadline is tonight. What should you do before opening it?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "vote-phish-006-1a",
+            optionKey: "verify-with-friend",
+            optionText: "Contact your friend through a separate trusted channel and ask whether they really sent the link; do not enter credentials on the page.",
+            feedback: "Correct. A familiar account can be compromised. Confirm the request separately before interacting with the link.",
+            consequence: "You avoid treating the sender's profile as proof that the request is genuine.",
+            nextStageId: "vote-phish-006-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "vote-phish-006-1b",
+            optionKey: "open-and-login",
+            optionText: "Open the link and sign in because it came from someone you know.",
+            feedback: "A trusted contact's account may have been taken over. Never assume a link is safe because of who appears to have sent it.",
+            consequence: "You may expose your social media password to a fake page.",
+            nextStageId: "vote-phish-006-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "vote-phish-006-2a",
+        stageKey: "independent-contact-check",
+        type: "decision",
+        title: "You check with your friend",
+        prompt: "Your friend replies from their usual phone number that they did not send any voting link and cannot access their social media account. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "vote-phish-006-2a1",
+            optionKey: "warn-and-report",
+            optionText: "Do not open the link. Warn mutual contacts through trusted channels and help your friend use the platform's official account-recovery process.",
+            feedback: "Good. The message may have been sent by someone controlling your friend's account. Warn others and use official recovery routes.",
+            consequence: "You reduce the chance that other contacts will enter their passwords.",
+            nextStageId: "vote-phish-006-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "vote-phish-006-2a2",
+            optionKey: "test-link-anyway",
+            optionText: "Open the link in a private browser window to see whether it is really fake.",
+            feedback: "A private window does not make a phishing site safe. You do not need to visit the page to respond to a suspicious request.",
+            consequence: "You may still be exposed to credential theft or other deceptive prompts.",
+            nextStageId: "vote-phish-006-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 8
+          }
+        ]
+      },
+      {
+        id: "vote-phish-006-2b",
+        stageKey: "credentials-entered",
+        type: "decision",
+        title: "The page rejects your vote",
+        prompt: "You entered your password, but the page says the vote failed and asks you to sign in again. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "vote-phish-006-2b1",
+            optionKey: "secure-account",
+            optionText: "Stop using the page. Open the genuine service through its official app or a trusted address, change the exposed password and secure your sessions.",
+            feedback: "Correct. Treat the password as compromised and secure the account through the real service, not the suspicious page.",
+            consequence: "You begin limiting the attacker's opportunity to use the stolen credentials.",
+            nextStageId: "vote-phish-006-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -5
+          },
+          {
+            id: "vote-phish-006-2b2",
+            optionKey: "retry-login",
+            optionText: "Enter the password again because the first attempt may have failed due to a network problem.",
+            feedback: "Do not submit credentials again. The page may be collecting each attempt, and the failed vote message is not proof of a technical problem.",
+            consequence: "You may disclose the same password again and give the attacker more information.",
+            nextStageId: "vote-phish-006-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "vote-phish-006-3a",
+        stageKey: "protect-community",
+        type: "decision",
+        title: "You want to prevent further spread",
+        prompt: "Several people in your group say they have received the same voting message. What is the best way to help?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "vote-phish-006-3a1",
+            optionKey: "share-warning",
+            optionText: "Share a clear warning without reposting the live link, report the suspicious message or page and advise anyone who entered a password to secure their account.",
+            feedback: "Correct. A warning should explain the risk without spreading the phishing destination further.",
+            consequence: "Other people can avoid the fake login and exposed users can take protective action.",
+            nextStageId: "vote-phish-006-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "vote-phish-006-3a2",
+            optionKey: "forward-for-checking",
+            optionText: "Forward the link to all your groups and ask people to test whether it works.",
+            feedback: "Forwarding the link spreads the threat. Share the warning, not the suspicious destination.",
+            consequence: "More people may open the phishing page and expose their credentials.",
+            nextStageId: "vote-phish-006-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 10
+          }
+        ]
+      },
+      {
+        id: "vote-phish-006-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You stopped the phishing attempt from spreading",
+        prompt: "You verified the request separately, avoided the fake login page, warned mutual contacts and directed your friend to official account recovery. Continue to treat unexpected voting links and requests for social media passwords as suspicious.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "vote-phish-006-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 48,
+        title: "You avoided sharing credentials but could reduce exposure further",
+        prompt: "You did not submit your password, but opening or forwarding an unverified link can expose others to deception. Stop sharing the destination, warn contacts without reposting it and report the suspicious page through the platform's available reporting tools.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "vote-phish-006-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "Your social media credentials may be exposed",
+        prompt: "Stop interacting with the suspicious page. From the genuine service using its official app or a trusted address, change the exposed password, sign out unfamiliar sessions, review recovery details and enable two-step verification. Secure the linked email account as well, warn contacts through another channel and report the phishing message. If you reused the password elsewhere, change it on those services too.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
