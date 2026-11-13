@@ -35560,5 +35560,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "observer-scam-020-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but did not fully confirm the recruiter or report the impersonation. Contact the organisation through its independently located official channel, preserve the message and do not pay or submit further information.", isEntry: false, stageOrder: 6, options: [] },
       { id: "observer-scam-020-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and communication with the coordinator. Contact your bank through its official channel if you paid or disclosed financial information. If you shared identity documents, seek advice from the relevant identity authority about protecting your records. Preserve the notice, link, phone number, messages, receipt and transaction reference. Report the impersonation to the organisation and appropriate reporting channels. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-property-agent-viewing-deposit-021",
+    categoryId: "social-engineering",
+    slug: "fake-property-agent-viewing-deposit",
+    title: "A Fake Property Agent Demands a Viewing Deposit",
+    summary: "A scammer impersonates a property agent, advertises an attractive rental and demands a refundable viewing or inspection deposit before showing the property.",
+    scenarioBrief: "You are searching for a room to rent in Uyo. A Facebook post advertises a clean self-contained apartment at a price well below similar listings. The person who replies claims to be the agent and says several people want the apartment. Before you can inspect it, they demand ₦25,000 as a refundable viewing and inspection deposit, payable to a personal bank account. They send photographs and a short video of the interior, but refuse to arrange a physical viewing until payment is made. They also ask you to send your NIN slip and a photograph of your face for a tenancy file. When you ask for the property address and the landlord's independently verifiable contact, the agent says the details will only be released after payment.",
+    learnerContext: "Rental property impersonation • Advance-fee fraud • Identity protection • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise fake property listings and agents who demand money before a genuine viewing.",
+      "Identify urgency, unusually low rent and withheld property details as rental scam warning signs.",
+      "Verify property ownership or agency authority through independent checks before paying a deposit.",
+      "Protect identity documents and preserve evidence when reporting suspected rental fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-property-agent-021",
+        promptTitle: "Inspect the rental listing and viewing deposit demand",
+        instructions: "Review the fictional property advert and the agent's follow-up messages. Identify the information that is missing and what must be verified before payment.",
+        simulatedEvidence: [
+          {
+            label: "Fictional rental advert",
+            filename: "SIMULATED_rental_property_listing.txt",
+            content: "[SIMULATED PROPERTY ADVERT — FICTIONAL]\nSelf-contained apartment available in Uyo. Clean interior, water and prepaid meter. Rent is far below comparable listings. Serious tenants only. Message the agent privately for details.\nTraining clues: unusually attractive price; limited property details; no independently verifiable agency information.",
+            simulated: true
+          },
+          {
+            label: "Fictional viewing deposit request",
+            filename: "SIMULATED_property_viewing_deposit_chat.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nAgent: Many people want this apartment. Send ₦25,000 refundable inspection deposit to my personal account before I release the address. Also send your NIN slip and a selfie for the tenancy file. You cannot inspect first because I need to know you are serious.\nTraining clues: payment before viewing; personal account; property address withheld; premature identity-document request; pressure tactic.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-property-agent-q1",
+            question: "Which detail is the strongest warning sign in this rental offer?",
+            options: [
+              { id: "fake-property-agent-q1-a", text: "The advert includes photographs of the apartment" },
+              { id: "fake-property-agent-q1-b", text: "The agent withholds the address and demands a deposit to a personal account before allowing an inspection" },
+              { id: "fake-property-agent-q1-c", text: "The apartment is described as self-contained" }
+            ],
+            correctOptionId: "fake-property-agent-q1-b",
+            explanation: "Photographs can be copied from genuine listings. Paying before confirming the property, the agent's authority and the viewing arrangements creates a serious risk of advance-fee fraud."
+          },
+          {
+            id: "fake-property-agent-q2",
+            question: "What should you do before paying any viewing, reservation or tenancy fee?",
+            options: [
+              { id: "fake-property-agent-q2-a", text: "Pay quickly because the agent says other tenants are waiting" },
+              { id: "fake-property-agent-q2-b", text: "Send your NIN and selfie so the agent will trust you" },
+              { id: "fake-property-agent-q2-c", text: "Obtain the property address, inspect it in person where safe, and independently verify the landlord or agent's authority and the payment terms" }
+            ],
+            correctOptionId: "fake-property-agent-q2-c",
+            explanation: "Confirm that the property exists and is available, inspect it safely, and verify who is authorised to collect money. Do not send identity documents or deposits to an unverified contact."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "property-agent-scam-021-1",
+        stageKey: "attractive-rental-listing",
+        type: "decision",
+        title: "A cheap apartment appears online",
+        prompt: "A Facebook advert offers an attractive apartment in Uyo at a price well below similar listings. The agent says you must pay ₦25,000 before receiving the address. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "property-agent-scam-021-1a", optionKey: "request-details-and-verify", optionText: "Do not pay. Ask for the full address and arrange a safe inspection while independently checking the agent's identity and authority.", feedback: "Correct. Confirm the property and the agent before sending money or personal documents.", consequence: "You avoid paying for a property that may not exist or may not be available.", nextStageId: "property-agent-scam-021-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "property-agent-scam-021-1b", optionKey: "pay-to-unlock-address", optionText: "Send the deposit because the agent says the apartment will be given to someone else if you delay.", feedback: "Urgency and competition are often used to pressure prospective tenants into paying before checking a property.", consequence: "You may transfer money to someone who has no authority over the apartment.", nextStageId: "property-agent-scam-021-2b", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "property-agent-scam-021-2a",
+        stageKey: "inspection-and-authority-check",
+        type: "decision",
+        title: "The agent still refuses an inspection",
+        prompt: "The agent sends more interior photographs but still refuses to provide the address or arrange a viewing until you pay. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "property-agent-scam-021-2a1", optionKey: "decline-unverified-deposit", optionText: "Decline the payment and verify the property through an independently identified landlord, reputable agency or trusted local contact.", feedback: "Good. More photographs do not prove that the sender controls the property. Verify the property and the person's authority independently.", consequence: "You avoid relying solely on media supplied by the unverified agent.", nextStageId: "property-agent-scam-021-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "property-agent-scam-021-2a2", optionKey: "trust-property-photos", optionText: "Pay because the photographs and video look genuine and the agent sounds convincing.", feedback: "Images and videos can be copied from another listing. They do not prove ownership, availability or authority to collect a deposit.", consequence: "You may lose the deposit without ever seeing the property.", nextStageId: "property-agent-scam-021-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "property-agent-scam-021-2b",
+        stageKey: "after-viewing-deposit",
+        type: "decision",
+        title: "The agent demands more money and your NIN",
+        prompt: "After receiving the deposit, the agent asks for another ₦15,000 to release the keys and requests your NIN slip and a selfie. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "property-agent-scam-021-2b1", optionKey: "stop-payment-and-report", optionText: "Do not send more money or documents. Contact your bank through its official channel about the transfer and preserve the advert, messages and receipt.", feedback: "Correct. Stop further payments and protect your identity information. Report the suspected fraud promptly.", consequence: "You limit further financial exposure and preserve evidence for a report.", nextStageId: "property-agent-scam-021-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "property-agent-scam-021-2b2", optionKey: "pay-key-release-fee", optionText: "Pay the extra fee and send your NIN because you have already paid and do not want to lose the apartment.", feedback: "A previous payment does not make the next demand legitimate. Repeated fees and premature identity requests are warning signs.", consequence: "Your financial loss and identity exposure may increase.", nextStageId: "property-agent-scam-021-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "property-agent-scam-021-3a",
+        stageKey: "report-fake-property-agent",
+        type: "decision",
+        title: "The supposed landlord denies knowing the agent",
+        prompt: "Through an independently found contact, the property owner says the photographs were copied and the person messaging you is not authorised to rent the apartment. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "property-agent-scam-021-3a1", optionKey: "preserve-and-report-property-scam", optionText: "Save the advert, photographs, profile, phone number, messages and payment details. Report the fake listing to the platform and appropriate reporting channels.", feedback: "Correct. Preserve the evidence and report the impersonation so the listing can be investigated.", consequence: "You help prevent other prospective tenants from being deceived.", nextStageId: "property-agent-scam-021-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "property-agent-scam-021-3a2", optionKey: "delete-and-ignore-property-scam", optionText: "Delete the conversation and move on because you have found another apartment.", feedback: "Reporting the copied listing can help protect other people. Preserve the evidence before blocking the account.", consequence: "The same fake listing may continue targeting other renters.", nextStageId: "property-agent-scam-021-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "property-agent-scam-021-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the property before paying", prompt: "You refused the unverified deposit, confirmed the property and the agent's authority independently, and reported the copied listing. Inspect properties safely and agree on documented payment terms with a verified landlord or authorised agent before transferring money.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "property-agent-scam-021-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but did not fully verify the listing or preserve all evidence. Confirm the property through an independent source, do not send further money or identity documents, and report the suspicious account.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "property-agent-scam-021-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and communication with the suspected agent. Contact your bank through its official channel if you transferred money. If you shared identity documents, seek advice from the relevant identity authority about protecting your records. Preserve the listing, profile, phone number, messages, photographs, receipts and transaction reference. Report the suspected fraud to the platform and appropriate reporting channels. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
