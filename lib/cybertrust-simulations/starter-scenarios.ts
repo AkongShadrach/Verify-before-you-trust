@@ -22019,5 +22019,230 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-transfer-proof-004",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-transfer-confirmation-that-never-arrived",
+    "title": "The Transfer Confirmation That Never Arrived",
+    "summary": "A customer presents a convincing transfer receipt, but the merchant's bank account has not been credited.",
+    "scenarioBrief": "You run a small provisions shop. A customer buying goods worth ₦42,000 says they have transferred the money and shows you a screenshot of a successful bank transfer. The screenshot displays your shop name, the amount and a transaction reference. However, your bank app has not shown a credit alert and your available balance has not changed. The customer says interbank transfers can be delayed and urges you to release the goods immediately because they are in a hurry. You must decide how to verify the payment before handing over the goods.",
+    "learnerContext": "Screenshots, SMS messages and customer-provided receipts are not proof that funds have reached your account. Verify the credit independently using your own bank app, transaction history or official bank channel. Do not use a phone number or link supplied by the customer to confirm payment.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 10,
+    "learningObjectives": [
+      "Distinguish a customer-provided transfer receipt from confirmed funds received.",
+      "Verify incoming payments using the merchant's own bank account and transaction records.",
+      "Recognise pressure tactics that encourage premature release of goods.",
+      "Document a disputed payment and follow up through official bank channels."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "transfer-proof-evidence",
+        "promptTitle": "Check the payment evidence",
+        "instructions": "Compare the customer's screenshot with your own account records and decide what proves that the shop has actually been paid.",
+        "simulatedEvidence": [
+          {
+            "label": "Customer's transfer screenshot",
+            "simulated": true,
+            "filename": "customer-transfer-screenshot.txt",
+            "content": "[SIMULATED SCREENSHOT DETAILS] Status: Successful. Amount: ₦42,000.00. Beneficiary: Ade Stores. Reference: TRX-804291. Timestamp: 14:07. The screenshot was supplied by the customer and has not been independently verified."
+          },
+          {
+            "label": "Merchant bank account",
+            "simulated": true,
+            "filename": "merchant-account-check.txt",
+            "content": "[SIMULATED BANK APP] Available balance unchanged. Recent transactions: no incoming credit of ₦42,000.00. Last transaction: 13:51. Refresh completed at 14:10."
+          },
+          {
+            "label": "Customer's explanation",
+            "simulated": true,
+            "filename": "customer-pressure-note.txt",
+            "content": "[SIMULATED CUSTOMER STATEMENT] 'The transfer is successful. Your bank is just slow. I have shown you the receipt, please give me the goods now. I am already late.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "transfer-proof-q1",
+            "question": "What is the most reliable evidence that the shop has received the payment?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The money appears as a credit in the shop's own bank account or confirmed transaction history."
+              },
+              {
+                "id": "b",
+                "text": "The customer shows a screenshot with the shop's name and a successful status."
+              },
+              {
+                "id": "c",
+                "text": "The customer says the transfer reference proves the payment is complete."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A receipt or screenshot can be edited, reused or relate to a failed or pending transaction. Confirm the credit in your own account before releasing goods."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "transfer-proof-1",
+        "stageKey": "verify-credit-in-own-account",
+        "type": "decision",
+        "title": "The customer shows a successful transfer screenshot",
+        "prompt": "Your bank app shows no incoming credit. What should you do before releasing the goods?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "transfer-proof-1a",
+            "optionKey": "verify-own-bank-record",
+            "optionText": "Check your own bank app and transaction history. Release the goods only when the payment is credited and confirmed in your account.",
+            "feedback": "Correct. The recipient's own account record is the reliable confirmation. A screenshot supplied by the payer is not enough.",
+            "consequence": "You avoid releasing stock against an unconfirmed payment.",
+            "nextStageId": "transfer-proof-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "transfer-proof-1b",
+            "optionKey": "trust-screenshot",
+            "optionText": "Accept the screenshot as proof and hand over the goods because it shows a successful status and your shop name.",
+            "feedback": "A convincing screenshot does not establish that funds have reached your account. It may be altered, reused or show a transaction that did not complete.",
+            "consequence": "You may lose goods without receiving payment.",
+            "nextStageId": "transfer-proof-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "transfer-proof-2",
+        "stageKey": "resist-release-pressure",
+        "type": "decision",
+        "title": "The customer insists the transfer is delayed",
+        "prompt": "The customer says interbank transfers take time and pressures you to release the goods. What is the safest response?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "transfer-proof-2a",
+            "optionKey": "politely-wait-for-confirmed-credit",
+            "optionText": "Explain calmly that you can release the goods once the credit appears in your account, and offer to wait or let the customer check with their bank.",
+            "feedback": "Correct. A clear payment policy protects both parties. Urgency does not change the need to confirm receipt.",
+            "consequence": "You maintain control of the goods while the payment is unresolved.",
+            "nextStageId": "transfer-proof-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "transfer-proof-2b",
+            "optionKey": "release-on-promise",
+            "optionText": "Release the goods because the customer appears genuine and promises the credit will arrive shortly.",
+            "feedback": "A person's appearance or promise cannot confirm a bank transfer. Once the goods leave, recovering the money may be difficult.",
+            "consequence": "The shop takes an avoidable financial risk.",
+            "nextStageId": "transfer-proof-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "transfer-proof-3",
+        "stageKey": "use-independent-payment-verification",
+        "type": "decision",
+        "title": "The customer offers a phone number to confirm the transfer",
+        "prompt": "The customer gives you a number and says it belongs to a bank transfer support agent who can confirm the payment. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "transfer-proof-3a",
+            "optionKey": "contact-bank-independently",
+            "optionText": "Do not call the supplied number. If needed, contact your bank through the number in your official app, on your bank card or on its official website that you locate independently.",
+            "feedback": "Correct. A number supplied by the person whose payment is in question is not an independent source. Use contact details you already trust or locate yourself.",
+            "consequence": "You avoid being redirected to a fake support contact.",
+            "nextStageId": "transfer-proof-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "transfer-proof-3b",
+            "optionKey": "call-customer-supplied-number",
+            "optionText": "Call the number the customer supplied and follow the agent's instructions if they confirm the transfer.",
+            "feedback": "The number may be controlled by an accomplice. A caller cannot replace confirmation in your own account or an official bank channel.",
+            "consequence": "You may disclose information or be manipulated into releasing the goods.",
+            "nextStageId": "transfer-proof-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "transfer-proof-4",
+        "stageKey": "document-and-follow-up",
+        "type": "decision",
+        "title": "The payment remains unconfirmed",
+        "prompt": "The customer leaves without the goods, but the transfer still does not appear. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "transfer-proof-4a",
+            "optionKey": "preserve-details-and-report-if-needed",
+            "optionText": "Keep the screenshot and transaction reference as unverified evidence, record the time and amount, and contact your bank through an official channel if the customer claims the transfer was debited.",
+            "feedback": "Correct. Preserve the information without treating it as proof of receipt. Your bank can advise on any trace or dispute using the transaction details.",
+            "consequence": "You have a record for follow-up while your goods remain protected.",
+            "nextStageId": "transfer-proof-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "transfer-proof-4b",
+            "optionKey": "delete-evidence-and-ignore",
+            "optionText": "Delete the screenshot and transaction details because no money has arrived, and take no further action.",
+            "feedback": "Keeping the details can help resolve a genuine transfer delay or support a report if the receipt is fraudulent. Preserve evidence securely.",
+            "consequence": "Useful information may be lost if the payment is later disputed.",
+            "nextStageId": "transfer-proof-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 14
+          }
+        ]
+      },
+      {
+        "id": "transfer-proof-safe",
+        "stageKey": "payment-not-released-without-credit",
+        "type": "outcome",
+        "title": "You verify before releasing the goods",
+        "riskOutcomeScore": 13,
+        "prompt": "You checked your own bank records, resisted pressure, avoided an unverified support number and preserved the transaction details. Your payment policy should remain consistent: release goods only after the funds are confirmed in your own account. If the payer says they were debited, they should contact their bank through official channels while you monitor your account.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "transfer-proof-risk",
+        "stageKey": "goods-released-or-payment-unverified",
+        "type": "outcome",
+        "title": "The shop faces an avoidable payment risk",
+        "riskOutcomeScore": 87,
+        "prompt": "A customer screenshot, promise or supplied phone number cannot confirm that your account has received the funds. Do not release goods until you verify the credit in your own bank account. If goods have already been released or you disclosed information, preserve all evidence and contact your bank through official channels promptly.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
   }
 ];
