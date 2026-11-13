@@ -35682,5 +35682,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "property-agent-scam-021-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but did not fully verify the listing or preserve all evidence. Confirm the property through an independent source, do not send further money or identity documents, and report the suspicious account.", isEntry: false, stageOrder: 6, options: [] },
       { id: "property-agent-scam-021-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or identity information may be exposed", prompt: "Stop all further payments and communication with the suspected agent. Contact your bank through its official channel if you transferred money. If you shared identity documents, seek advice from the relevant identity authority about protecting your records. Preserve the listing, profile, phone number, messages, photographs, receipts and transaction reference. Report the suspected fraud to the platform and appropriate reporting channels. Be cautious of anyone demanding an advance fee to recover your money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-fake-electricity-disconnection-refund-022",
+    categoryId: "social-engineering",
+    slug: "fake-electricity-disconnection-refund",
+    title: "A Fake Electricity Officer Threatens to Disconnect Your Power",
+    summary: "A scammer impersonates an electricity distribution company worker, threatens an immediate disconnection and demands payment or sensitive details through an unofficial channel.",
+    scenarioBrief: "You receive a WhatsApp message from someone using the logo of your electricity distribution company. The sender claims your prepaid meter has an unpaid account adjustment and that your electricity will be disconnected within two hours unless you pay ₦32,000 into a personal bank account. They offer to generate a refund or reconnection token after payment and ask you to send your meter number, service address and a photograph of your last electricity receipt. When you question the demand, the sender warns that field workers are already on their way and tells you not to call the company's customer-care line because it will be too late.",
+    learnerContext: "Utility-company impersonation • Disconnection threats • Advance-fee fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise impersonation of electricity distribution company staff.",
+      "Identify urgent disconnection threats and personal-account payment requests as social engineering warning signs.",
+      "Verify bills, meter issues and reconnection instructions through independently confirmed utility channels.",
+      "Preserve suspicious messages and payment details and report attempted or completed fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-electricity-022",
+        promptTitle: "Inspect the urgent electricity disconnection notice",
+        instructions: "Review the fictional WhatsApp notice and payment request. Identify the details that need independent confirmation before you pay or disclose information.",
+        simulatedEvidence: [
+          {
+            label: "Fictional electricity disconnection warning",
+            filename: "SIMULATED_electricity_disconnection_notice.txt",
+            content: "[SIMULATED UTILITY MESSAGE — FICTIONAL]\nFINAL WARNING: Your meter has an outstanding account adjustment of ₦32,000. Pay within two hours to prevent disconnection. Transfer to the account sent in this chat and forward your receipt. Do not call customer care because the field team is already being deployed.\nTraining clues: urgent threat; unverified sender; personal-account payment; discouragement of independent verification.",
+            simulated: true
+          },
+          {
+            label: "Fictional payment and meter verification record",
+            filename: "SIMULATED_meter_payment_check.txt",
+            content: "[SIMULATED TRAINING RECORD — NOT A REAL CUSTOMER ACCOUNT]\nSender: Unverified WhatsApp number using a copied utility logo.\nPayment beneficiary: Personal bank account, not a published company payment channel.\nOfficial bill or notice: No matching notice supplied.\nTraining clues: copied branding; no official invoice; payment destination not independently confirmed.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-electricity-q1",
+            question: "Which combination of details makes this disconnection warning suspicious?",
+            options: [
+              { id: "fake-electricity-q1-a", text: "It mentions an electricity meter and a possible outstanding bill" },
+              { id: "fake-electricity-q1-b", text: "It imposes a two-hour threat, demands payment to a personal account and discourages contacting customer care" },
+              { id: "fake-electricity-q1-c", text: "It asks you to keep an electricity receipt" }
+            ],
+            correctOptionId: "fake-electricity-q1-b",
+            explanation: "Scammers exploit fear of losing electricity to rush customers into paying. A copied logo does not prove the sender works for the distribution company."
+          },
+          {
+            id: "fake-electricity-q2",
+            question: "What is the safest way to verify the alleged arrears or disconnection notice?",
+            options: [
+              { id: "fake-electricity-q2-a", text: "Pay first and ask for an official receipt afterwards" },
+              { id: "fake-electricity-q2-b", text: "Call the number in the WhatsApp message and follow its instructions" },
+              { id: "fake-electricity-q2-c", text: "Check your account through the utility's official app or portal, or contact customer care using independently verified details" }
+            ],
+            correctOptionId: "fake-electricity-q2-c",
+            explanation: "Use a known official app, portal, office or customer-care contact that you locate independently. Confirm the bill, meter details and approved payment destination before paying."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "electricity-scam-022-1",
+        stageKey: "urgent-disconnection-message",
+        type: "decision",
+        title: "A message threatens to disconnect your electricity",
+        prompt: "A WhatsApp sender says you owe ₦32,000 and must pay a personal account within two hours or your power will be disconnected. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "electricity-scam-022-1a", optionKey: "pause-and-check-official-account", optionText: "Do not pay or share more details yet. Check your account through the utility's official app or portal, or contact customer care using a number you already trust.", feedback: "Correct. Verify the bill and payment route independently before acting on a threatening message.", consequence: "You prevent urgency from pushing you into an unverified transfer.", nextStageId: "electricity-scam-022-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "electricity-scam-022-1b", optionKey: "pay-personal-account", optionText: "Transfer the money immediately because the sender says field workers are already on their way.", feedback: "A threat and a copied company logo do not authenticate a payment request. Confirm the bill through an official channel.", consequence: "Your money may go to an impersonator while the actual account remains unpaid.", nextStageId: "electricity-scam-022-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "electricity-scam-022-2a",
+        stageKey: "independent-bill-verification",
+        type: "decision",
+        title: "Your official account shows no matching charge",
+        prompt: "The utility's official portal shows no ₦32,000 adjustment. The WhatsApp sender says the portal is delayed and insists that you pay the personal account. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "electricity-scam-022-2a1", optionKey: "contact-verified-customer-care", optionText: "Contact the distribution company through its independently verified customer-care channel and ask it to confirm your meter status and any outstanding bill.", feedback: "Good. Confirm the discrepancy with the utility through a separate trusted channel.", consequence: "You avoid relying on the sender's explanation or payment instructions.", nextStageId: "electricity-scam-022-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "electricity-scam-022-2a2", optionKey: "trust-sender-portal-delay", optionText: "Accept the sender's explanation and pay because online account records may sometimes be delayed.", feedback: "A possible portal delay does not prove that the sender or beneficiary is genuine. Confirm directly with the utility first.", consequence: "You may send money to an unauthorised recipient.", nextStageId: "electricity-scam-022-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "electricity-scam-022-2b",
+        stageKey: "after-suspicious-transfer",
+        type: "decision",
+        title: "The sender demands another payment for a reconnection token",
+        prompt: "After you transfer ₦32,000, the sender claims the first payment was only an account adjustment and asks for another ₦11,000 to generate a reconnection token. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "electricity-scam-022-2b1", optionKey: "stop-contact-bank-and-utility", optionText: "Do not pay again. Contact your bank immediately through its official channel, preserve the transaction reference and messages, and notify the electricity company.", feedback: "Correct. Stop further transfers and report the suspected fraud promptly.", consequence: "You limit further loss and preserve evidence for the bank and utility.", nextStageId: "electricity-scam-022-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "electricity-scam-022-2b2", optionKey: "pay-reconnection-token-fee", optionText: "Send the extra money because the sender says it is required to restore your electricity.", feedback: "Repeated fees from an unverified sender are another warning sign. Stop and contact your bank and utility independently.", consequence: "Your financial loss may increase.", nextStageId: "electricity-scam-022-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "electricity-scam-022-3a",
+        stageKey: "report-utility-impersonation",
+        type: "decision",
+        title: "The utility confirms the WhatsApp demand is unauthorised",
+        prompt: "Customer care confirms that the sender is not an authorised staff member and that no such personal-account payment request was issued. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "electricity-scam-022-3a1", optionKey: "preserve-and-report-utility-scam", optionText: "Preserve the number, profile, messages and payment details. Report the account to the messaging platform and notify the utility through its official reporting channel.", feedback: "Correct. Preserve evidence and report the impersonation so other customers can be warned.", consequence: "You help the utility and platform investigate the fake disconnection campaign.", nextStageId: "electricity-scam-022-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "electricity-scam-022-3a2", optionKey: "delete-message-and-ignore", optionText: "Delete the conversation and do nothing because your electricity account is safe.", feedback: "Reporting the fake notice can help protect other customers. Preserve useful evidence before blocking the sender.", consequence: "The impersonator may continue targeting other households.", nextStageId: "electricity-scam-022-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "electricity-scam-022-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the bill before paying", prompt: "You checked your account through the utility's official channel, refused the unverified personal-account transfer and reported the impersonation. Use only payment channels confirmed by your electricity distribution company and retain official receipts.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "electricity-scam-022-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided the worst outcome but left a gap", prompt: "You did not fully verify or report the suspicious demand. Contact the utility through an independently verified channel, preserve the message and do not send further money or information to the sender.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "electricity-scam-022-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money may have gone to an impersonator", prompt: "Stop all further payments. Contact your bank immediately through its official channel and provide the amount, recipient details, time and transaction reference. Notify the electricity distribution company, preserve the messages and payment instructions, and report the account through the platform and appropriate channels. Be cautious of anyone demanding an advance fee to recover the money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
