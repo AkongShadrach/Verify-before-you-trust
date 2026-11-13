@@ -11567,5 +11567,357 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-fake-school-admission-001",
+    "categoryId": "scam-detection-and-fraud-prevention",
+    "slug": "fake-supplementary-admission-fee-scam",
+    "title": "The Supplementary Admission List That Does Not Exist",
+    "summary": "A fake admissions agent exploits applicants' hopes and deadlines with fabricated admission lists, forged letters and payments to personal accounts.",
+    "scenarioBrief": "You are awaiting admission to a Nigerian tertiary institution. A message claims you have been selected on a supplementary list and must pay an acceptance fee immediately through a link or personal bank account. The sender shares a polished admission letter image, pressures you not to contact the school and requests personal details. You must verify the offer and payment process before acting, and know how to respond if money has already been sent.",
+    "learnerContext": "Tertiary admission impersonation and acceptance-fee fraud • Nigeria",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Verify admission status through an institution's official portal and admissions office.",
+      "Recognise fabricated supplementary lists, forged letters, urgency and personal-account payment demands.",
+      "Protect examination and identity information from unverified agents.",
+      "Preserve evidence and report suspected admission-payment fraud promptly."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "ev-admission-scam-001",
+        "promptTitle": "Check the supplementary admission notice",
+        "instructions": "These are fictional training artefacts. The institution, names, reference numbers, contact details and payment instructions are invented and do not represent a real school.",
+        "simulatedEvidence": [
+          {
+            "label": "Forwarded admission announcement",
+            "filename": "SIMULATED_admission_notice.txt",
+            "content": "[SIMULATED NOTICE — FICTIONAL]\nSUPPLEMENTARY ADMISSION LIST — URGENT\n\nCongratulations! Your name has been selected for admission. Pay ₦48,500 acceptance and clearance fee before 5:00 p.m. today using the attached claim link. Do not visit the school or contact the admissions office because this is a confidential release.\n\nTraining clues: urgent deadline, secrecy and a link not independently verified by the institution.",
+            "simulated": true
+          },
+          {
+            "label": "Purported admission letter",
+            "filename": "SIMULATED_admission_letter_extract.txt",
+            "content": "[SIMULATED DOCUMENT — FICTIONAL]\nInstitution: Example Federal College\nApplicant: [FICTIONAL APPLICANT]\nReference: ADM/SUP/2026/7741\nStatus: Provisionally admitted\n\nThe admissions office cannot match this reference to its records. The letter image was supplied only by the sender and contains no verifiable portal confirmation.\n\nTraining clues: a logo, signature or reference number does not prove that an admission exists.",
+            "simulated": true
+          },
+          {
+            "label": "Payment request",
+            "filename": "SIMULATED_acceptance_payment_chat.txt",
+            "content": "[SIMULATED CHAT — FICTIONAL]\nAgent: Transfer ₦48,500 to this personal account to secure your place.\nAgent: Send your date of birth and examination number here.\nAgent: Do not call the school; they will cancel your offer.\n\nTraining clues: payment to an individual's account, unnecessary personal-data collection and discouragement of official verification.",
+            "simulated": true
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "admission-q1",
+            "question": "Which action best verifies the claimed admission?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Rely on the forwarded letter because it has the school's logo"
+              },
+              {
+                "id": "b",
+                "text": "Check the official admission portal and contact the admissions office using independently published details"
+              },
+              {
+                "id": "c",
+                "text": "Pay the fee first to obtain an application reference"
+              }
+            ],
+            "correctOptionId": "b",
+            "explanation": "Only the institution's recognised channels and records can confirm the offer and the correct payment procedure."
+          },
+          {
+            "id": "admission-q2",
+            "question": "What should you do if you already transferred money to the personal account?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Pay the sender's additional release fee"
+              },
+              {
+                "id": "b",
+                "text": "Wait for the admission list to be published"
+              },
+              {
+                "id": "c",
+                "text": "Contact your bank promptly through its official channel, preserve evidence and notify the institution"
+              }
+            ],
+            "correctOptionId": "c",
+            "explanation": "Prompt reporting may help limit further harm. Preserve transaction receipts and messages; recovery is not guaranteed."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "adm-1",
+        "stageKey": "admission-message",
+        "type": "decision",
+        "title": "A supplementary admission message arrives",
+        "prompt": "You receive a WhatsApp message claiming your name is on a supplementary admission list. It asks you to pay an acceptance fee today through a link. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "adm-1-1",
+            "optionKey": "check-official-admission-portal",
+            "optionText": "Open the institution's official website independently and check the admission status using the published process.",
+            "feedback": "Correct. Admission status must be confirmed through the institution's recognised channel, not a forwarded link.",
+            "consequence": "You avoid acting on an unverified message.",
+            "nextStageId": "adm-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "adm-1-2",
+            "optionKey": "pay-before-deadline",
+            "optionText": "Pay immediately because the message says the offer will expire today.",
+            "feedback": "Urgency is not proof of admission. A payment may be lost if the offer is fabricated.",
+            "consequence": "You risk paying an impersonator.",
+            "nextStageId": "adm-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "adm-2a",
+        "stageKey": "admission-reference",
+        "type": "decision",
+        "title": "The official portal shows no offer",
+        "prompt": "The institution's official portal shows no new admission offer. The sender insists the list is confidential. What next?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "adm-2a-1",
+            "optionKey": "contact-admissions-office",
+            "optionText": "Contact the admissions office using contact details published on the institution's official website and ask them to verify the claim.",
+            "feedback": "Correct. The institution can confirm whether an offer or supplementary list exists.",
+            "consequence": "You use an independent authoritative channel.",
+            "nextStageId": "adm-3a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "adm-2a-2",
+            "optionKey": "trust-confidential-list",
+            "optionText": "Trust the sender because they say the supplementary list has not been published publicly.",
+            "feedback": "A claim of confidentiality cannot replace independent confirmation.",
+            "consequence": "You may accept a fabricated offer.",
+            "nextStageId": "adm-3b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "adm-2b",
+        "stageKey": "payment-channel",
+        "type": "decision",
+        "title": "A payment account is provided",
+        "prompt": "The sender asks you to transfer the acceptance fee to an individual's account rather than a payment channel shown by the school. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "adm-2b-1",
+            "optionKey": "refuse-and-verify",
+            "optionText": "Do not transfer. Check the institution's official fee schedule and payment instructions independently.",
+            "feedback": "Correct. Payment instructions must match those published by the institution.",
+            "consequence": "You prevent an avoidable payment to an unverified recipient.",
+            "nextStageId": "adm-3c",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "adm-2b-2",
+            "optionKey": "transfer-to-reserve",
+            "optionText": "Transfer the money to reserve the place while you continue checking.",
+            "feedback": "A personal account and an unverified offer create a serious payment risk.",
+            "consequence": "You may lose the fee and receive no admission.",
+            "nextStageId": "adm-3d",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "adm-3a",
+        "stageKey": "document-authenticity",
+        "type": "decision",
+        "title": "You receive a letter image",
+        "prompt": "The letter has the school's logo, a reference number and a signature, but the admissions office cannot match the reference. What should you do?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "adm-3a-1",
+            "optionKey": "request-official-confirmation",
+            "optionText": "Ask the admissions office to confirm the reference against its records and explain the official next steps.",
+            "feedback": "Correct. Visual appearance is not enough; the reference must match institutional records.",
+            "consequence": "You distinguish a genuine letter from a copied or fabricated document.",
+            "nextStageId": "adm-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "adm-3a-2",
+            "optionKey": "accept-logo-and-signature",
+            "optionText": "Accept the letter because the logo and signature look convincing.",
+            "feedback": "Logos, signatures and reference numbers can be copied or invented.",
+            "consequence": "You may rely on a forged admission document.",
+            "nextStageId": "adm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "adm-3b",
+        "stageKey": "pressure-from-agent",
+        "type": "decision",
+        "title": "The sender discourages verification",
+        "prompt": "The sender says contacting the admissions office will cancel your admission and demands secrecy. What is safest?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "adm-3b-1",
+            "optionKey": "ignore-threat-contact-school",
+            "optionText": "Ignore the threat and contact the institution through its published official channel.",
+            "feedback": "Correct. An unverified sender cannot forbid independent checks.",
+            "consequence": "You resist intimidation and verify the claim.",
+            "nextStageId": "adm-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "adm-3b-2",
+            "optionKey": "obey-and-send-details",
+            "optionText": "Send your date of birth and examination details privately to prove your identity.",
+            "feedback": "Sensitive information should not be sent to an unverified contact.",
+            "consequence": "You expose personal information to a possible impersonator.",
+            "nextStageId": "adm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "adm-3c",
+        "stageKey": "safe-warning",
+        "type": "decision",
+        "title": "Other applicants are sharing the link",
+        "prompt": "Other applicants are forwarding the same link in a group. What should you do?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "adm-3c-1",
+            "optionKey": "report-to-school-and-admin",
+            "optionText": "Share the suspicious message privately with the school's verified admissions contact and the group administrator so they can issue a warning.",
+            "feedback": "Correct. Report evidence through trusted channels without amplifying the link.",
+            "consequence": "You help protect other applicants.",
+            "nextStageId": "adm-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "adm-3c-2",
+            "optionKey": "forward-link-to-applicants",
+            "optionText": "Forward the link widely so others can decide whether it is genuine.",
+            "feedback": "Forwarding a live suspicious link can expose more people.",
+            "consequence": "You may unintentionally spread the scam.",
+            "nextStageId": "adm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "adm-3d",
+        "stageKey": "payment-already-sent",
+        "type": "decision",
+        "title": "You have already made a transfer",
+        "prompt": "You transferred money to the personal account and now suspect fraud. What should you do immediately?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "adm-3d-1",
+            "optionKey": "contact-bank-preserve-proof",
+            "optionText": "Contact your bank promptly through its official channel, request assistance with the transfer, and preserve receipts and messages; also notify the institution's verified admissions office.",
+            "feedback": "Correct. Prompt reporting may help, though recovery is not guaranteed.",
+            "consequence": "You start the proper reporting process and preserve evidence.",
+            "nextStageId": "adm-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -20
+          },
+          {
+            "id": "adm-3d-2",
+            "optionKey": "pay-another-release-fee",
+            "optionText": "Pay an additional release fee because the sender promises to refund the first transfer afterward.",
+            "feedback": "Another payment does not validate the original claim and may increase the loss.",
+            "consequence": "You risk further financial harm.",
+            "nextStageId": "adm-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 30
+          }
+        ]
+      },
+      {
+        "id": "adm-safe",
+        "stageKey": "admission-claim-rejected-safely",
+        "type": "outcome",
+        "title": "You verify the claim before acting",
+        "prompt": "The institution confirms that the message was not an authorised admission notice. You avoided payment and unnecessary disclosure, and reported the suspicious message through a trusted channel.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "adm-risk",
+        "stageKey": "admission-scam-exposure",
+        "type": "outcome",
+        "title": "The fake admission offer causes exposure",
+        "prompt": "You have followed an unverified route and may have lost money or disclosed personal information. Stop further contact, preserve evidence and report to your bank and the institution through verified channels as appropriate. Recovery is not guaranteed.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      },
+      {
+        "id": "adm-contain",
+        "stageKey": "payment-reporting-started",
+        "type": "outcome",
+        "title": "You begin reporting the suspicious payment",
+        "prompt": "You have contacted your bank and preserved evidence. Follow the bank's instructions and notify the institution's verified admissions office. A report does not guarantee recovery, but prompt action may limit further harm.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      }
+    ]
   }
 ];
