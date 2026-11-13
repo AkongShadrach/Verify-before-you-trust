@@ -24438,4 +24438,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-unexpected-credit-016",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "the-stranger-wants-an-unexpected-credit-returned",
+  "title": "The Stranger Wants an Unexpected Credit Returned",
+  "summary": "A stranger claims to have transferred money to your account by mistake and pressures you to send it back to a different account.",
+  "scenarioBrief": "You run a small phone-accessories stall in Calabar. While checking your bank app, you notice an unexpected credit of ₦36,000 from a name you do not recognise. A few minutes later, a caller says they transferred the money to you by mistake while paying a supplier. The caller knows the amount and asks you to send ₦36,000 back immediately, but provides a different account number and says their original account is temporarily blocked. They send a screenshot of a transfer receipt and warn that they will report you if you delay. You must decide how to handle the unexpected credit without becoming part of a fraud or money-movement scheme.",
+  "learnerContext": "Do not spend or independently transfer unexpected funds based only on a caller's explanation, screenshot or pressure. Check whether the credit appears in your own bank transaction history, preserve its reference and the caller's messages, and contact your bank through its official app or verified support channel. Explain that the bank should guide the formal mistaken-transfer or reversal process. Do not send the money to a different account supplied by the caller, share an OTP or pay a processing fee. A displayed credit may still require investigation, and you should not assume that a caller's claim is genuine.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "learningObjectives": [
+    "Recognise risks associated with unexpected bank credits and mistaken-transfer claims.",
+    "Distinguish a verified account credit from a caller's explanation or screenshot.",
+    "Avoid sending unexpected funds to a different account nominated by an unknown caller.",
+    "Use official bank channels to report and resolve a suspected mistaken transfer while preserving evidence."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "unexpected-credit-evidence",
+      "promptTitle": "Investigate the unexpected bank credit",
+      "instructions": "Review the account entry, the caller's request and the transfer screenshot. Identify what is verified and which response avoids creating a second transaction risk.",
+      "simulatedEvidence": [
+        {
+          "label": "Bank app transaction entry",
+          "simulated": true,
+          "filename": "unexpected-credit-entry.txt",
+          "content": "[SIMULATED BANK APP RECORD] Credit: ₦36,000.00. Sender name: E. Danladi. Date: 13 November 2026. Time: 12:06 PM. Transaction reference: CR1311261206ED36. Status displayed: Successful."
+        },
+        {
+          "label": "Caller message",
+          "simulated": true,
+          "filename": "mistaken-transfer-caller.txt",
+          "content": "[SIMULATED WHATSAPP MESSAGE] 'I sent ₦36,000 to you by mistake. Please return it now to this other account because my own account is blocked. I have sent you the receipt. If you delay, I will report you to the police.'"
+        },
+        {
+          "label": "Caller-provided receipt",
+          "simulated": true,
+          "filename": "caller-transfer-receipt.txt",
+          "content": "[SIMULATED RECEIPT] Amount: ₦36,000.00. Sender: E. Danladi. Beneficiary shown: Account ending 4412. Reference: CR1311261206ED36. The caller's requested refund account ends 9087 and is not the originating account."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "unexpected-credit-q1",
+          "question": "The caller asks you to return the unexpected ₦36,000 to a different account. What is the safest response?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do not transfer it yourself. Contact your bank through an official channel and ask it to handle the suspected mistaken credit."
+            },
+            {
+              "id": "b",
+              "text": "Send the money to the new account because the caller has provided a receipt."
+            },
+            {
+              "id": "c",
+              "text": "Withdraw the money as cash and give it to whoever comes to collect it."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A third-party account and an urgent return demand are warning signs. Let your bank verify the transaction and guide the formal process."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "unexpected-credit-1",
+      "stageKey": "verify-unexpected-credit",
+      "type": "decision",
+      "title": "An unfamiliar credit appears",
+      "prompt": "You see ₦36,000 credited to your account, but you do not recognise the sender. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "unexpected-credit-1a",
+          "optionKey": "inspect-own-bank-record",
+          "optionText": "Check the transaction in your own bank app, note its reference and preserve the entry without spending or moving the money.",
+          "feedback": "Correct. Verify what your own account records show and keep the transaction details. An unexpected credit should not be treated as money you can freely spend.",
+          "consequence": "You preserve the original transaction record while avoiding an immediate transfer.",
+          "nextStageId": "unexpected-credit-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -14
+        },
+        {
+          "id": "unexpected-credit-1b",
+          "optionKey": "spend-unexpected-credit",
+          "optionText": "Treat the credit as available money and use it because it appears as successful in your app.",
+          "feedback": "Do not assume an unexpected payment is yours to keep or spend. It may be disputed or linked to a mistaken transfer that needs formal handling.",
+          "consequence": "You may spend funds that are later subject to a bank investigation or recovery process.",
+          "nextStageId": "unexpected-credit-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 24
+        }
+      ]
+    },
+    {
+      "id": "unexpected-credit-2",
+      "stageKey": "assess-return-instructions",
+      "type": "decision",
+      "title": "The caller gives you another account",
+      "prompt": "The caller says the transfer was a mistake but asks you to send the money to a different account because their original account is blocked. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "unexpected-credit-2a",
+          "optionKey": "decline-third-party-transfer",
+          "optionText": "Do not send the money to the new account. Tell the caller you will contact your bank and follow its official mistaken-transfer process.",
+          "feedback": "Correct. The new account has not been verified as the source of the funds. A bank-led process helps establish the facts and reduces the risk of moving disputed or fraudulent funds.",
+          "consequence": "You avoid creating a separate payment to an unverified beneficiary.",
+          "nextStageId": "unexpected-credit-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "unexpected-credit-2b",
+          "optionKey": "send-to-new-account",
+          "optionText": "Transfer the ₦36,000 to the account the caller supplied so the matter can end quickly.",
+          "feedback": "Sending funds to a different account could move money to an unrelated person and leave you responsible for explaining the separate transfer.",
+          "consequence": "You create a new transaction that may not resolve the original credit.",
+          "nextStageId": "unexpected-credit-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "unexpected-credit-3",
+      "stageKey": "report-through-bank",
+      "type": "decision",
+      "title": "The caller threatens to report you",
+      "prompt": "The caller becomes aggressive and sends more messages demanding immediate payment. How should you resolve the situation?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "unexpected-credit-3a",
+          "optionKey": "report-and-preserve-evidence",
+          "optionText": "Contact your bank through its official app or verified support number. Provide the credit reference and preserve the caller's messages. Follow the bank's instructions and keep the complaint reference.",
+          "feedback": "Correct. The bank can verify the incoming transaction and advise on the formal process. Keep the records and do not let threats force an unverified transfer.",
+          "consequence": "The issue is documented through a traceable official channel.",
+          "nextStageId": "unexpected-credit-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "unexpected-credit-3b",
+          "optionKey": "pay-to-stop-threats",
+          "optionText": "Send the money to the new account to avoid an argument or threat of police action.",
+          "feedback": "Pressure and threats do not authenticate the caller or the destination account. Do not transfer funds outside the bank's verified process.",
+          "consequence": "You may become involved in a second disputed transaction.",
+          "nextStageId": "unexpected-credit-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 26
+        }
+      ]
+    },
+    {
+      "id": "unexpected-credit-safe",
+      "stageKey": "unexpected-credit-reported",
+      "type": "outcome",
+      "title": "You handled the unexpected credit safely",
+      "riskOutcomeScore": 9,
+      "prompt": "You checked your own account record, refused to send the money to an unrelated account and reported the unexpected credit through your bank's official channel. Keep the transaction reference, caller messages and complaint number. Do not spend or move the funds unless your bank confirms the appropriate next step. A caller's promise or threat is not a substitute for bank verification.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    },
+    {
+      "id": "unexpected-credit-risk",
+      "stageKey": "unexpected-credit-misused",
+      "type": "outcome",
+      "title": "The unexpected credit created further financial exposure",
+      "riskOutcomeScore": 88,
+      "prompt": "Spending unexpected funds or transferring them to an unverified third-party account can create additional financial and legal complications. Stop further transfers. Contact your bank immediately through an official channel, explain exactly what happened, preserve all transaction references and messages, and follow the bank's formal dispute or reversal instructions.",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": []
+    }
+  ]
+}
 ];
