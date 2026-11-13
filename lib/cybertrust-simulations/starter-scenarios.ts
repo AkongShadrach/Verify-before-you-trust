@@ -7411,5 +7411,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-emergency-fundraiser-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "unverified-emergency-fundraiser-donation-scam",
+    title: "The Emergency Fundraiser That Cannot Be Verified",
+    summary: "A viral message asks for urgent donations to help a child needing surgery, but the organiser and payment details cannot be independently confirmed.",
+    scenarioBrief: "A message spreads through your neighbourhood WhatsApp group asking people to donate towards emergency surgery for a child. It includes a photograph, a moving story and a personal bank account number. The organiser says the hospital needs the money immediately and asks everyone to forward the message widely. You want to help, but you do not know the family or the person collecting the donations.",
+    learnerContext: "Online fundraising and donation fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise warning signs in urgent online fundraising appeals without assuming every fundraiser is fraudulent.",
+      "Verify the beneficiary, organiser and payment route through independently obtained trusted contacts.",
+      "Avoid spreading unverified appeals or exposing donors to payment and identity risks.",
+      "Respond appropriately if a donation has already been sent."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-emergency-fundraiser-001",
+        promptTitle: "Examine the forwarded emergency appeal",
+        instructions: "Review the fictional fundraising message and follow-up chat. These materials are simulated and do not refer to a real child, hospital or bank account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp fundraising message",
+            filename: "SIMULATED_emergency_fundraiser.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nURGENT HELP NEEDED. A child needs emergency surgery today. Please send any amount to the personal account below. The hospital will begin treatment once the target is reached. Share this message in every group.\n\nNo hospital contact, case reference or independently verifiable organiser details are included.\n\nTraining clue: emotional urgency and a request to forward widely are reasons to verify, not proof by themselves that the appeal is false.",
+            simulated: true
+          },
+          {
+            label: "Fictional organiser follow-up",
+            filename: "SIMULATED_fundraiser_followup.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nOrganiser: Please don't delay by calling the hospital. We are too busy. Just transfer to this personal account and send your receipt.\nOrganiser: If you ask too many questions, the child may not get help in time.\n\nTraining clue: discouraging independent verification and using guilt to rush payment are serious warning signs.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fundraiser-q1",
+            question: "What is the safest response to an urgent fundraiser you cannot verify?",
+            options: [
+              { id: "a", text: "Donate immediately because the message contains an emotional story and photograph" },
+              { id: "b", text: "Independently verify the beneficiary and organiser through a trusted contact or institution before donating or forwarding" },
+              { id: "c", text: "Forward it widely and let other people decide whether it is genuine" }
+            ],
+            correctOptionId: "b",
+            explanation: "Genuine emergencies deserve help, but emotional stories and photographs can be copied or misused. Verify the beneficiary, organiser and payment route using contact details obtained independently."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "fundraiser-1",
+        stageKey: "urgent-donation-request",
+        type: "decision",
+        title: "An urgent appeal appears in your group",
+        prompt: "The message asks for donations for a child's emergency surgery and urges everyone to forward it. You do not know the organiser. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "fundraiser-1a",
+            optionKey: "verify-before-donating",
+            optionText: "Independently verify the beneficiary, organiser and appeal using a trusted contact or institution before donating or forwarding it.",
+            feedback: "Correct. Verify the people and circumstances through a contact route you find independently. A photograph or emotional message is not enough to establish authenticity.",
+            consequence: "You avoid acting on an unverified appeal while leaving room to support a genuine emergency.",
+            nextStageId: "fundraiser-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "fundraiser-1b",
+            optionKey: "donate-and-forward-immediately",
+            optionText: "Transfer money immediately and forward the message to all your groups because the situation sounds urgent.",
+            feedback: "Urgency and emotional pressure can be used to bypass checks. Verify the appeal before sending money or spreading it.",
+            consequence: "You may lose money and help circulate a fraudulent appeal.",
+            nextStageId: "fundraiser-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "fundraiser-2a",
+        stageKey: "organiser-cannot-be-confirmed",
+        type: "decision",
+        title: "The organiser's identity is unclear",
+        prompt: "The message gives no reliable details about who is collecting the money. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "fundraiser-2a1",
+            optionKey: "seek-independent-confirmation",
+            optionText: "Ask a known family contact or the named institution for confirmation using contact details you obtain independently.",
+            feedback: "Correct. Do not rely only on phone numbers or links supplied in the forwarded appeal.",
+            consequence: "You seek confirmation from a source that is not controlled by the message sender.",
+            nextStageId: "fundraiser-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "fundraiser-2a2",
+            optionKey: "trust-group-admin",
+            optionText: "Trust the appeal because a familiar group administrator forwarded it.",
+            feedback: "A familiar person may have forwarded a message without checking it. Their involvement does not independently verify the fundraiser.",
+            consequence: "The appeal remains unverified, but you may treat it as genuine.",
+            nextStageId: "fundraiser-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "fundraiser-2b",
+        stageKey: "appeal-forwarded-or-paid",
+        type: "decision",
+        title: "You have already acted on the message",
+        prompt: "You forwarded the appeal and sent a donation. You now notice that the organiser discourages people from contacting the hospital. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "fundraiser-2b1",
+            optionKey: "stop-spreading-and-check",
+            optionText: "Stop forwarding the appeal, preserve the message and payment receipt, and try to verify the claim independently. Contact your bank promptly if you suspect fraud.",
+            feedback: "Correct. Stop further circulation, preserve records and contact your bank through an official channel about the payment.",
+            consequence: "You limit further spread and preserve information that may support a report, although a completed transfer may not be recoverable.",
+            nextStageId: "fundraiser-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "fundraiser-2b2",
+            optionKey: "forward-to-more-groups",
+            optionText: "Forward it to more groups because more donations may help confirm whether the story is genuine.",
+            feedback: "Forwarding does not verify the appeal and may expose more people to the same request.",
+            consequence: "The unverified payment request reaches a wider audience.",
+            nextStageId: "fundraiser-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "fundraiser-3a",
+        stageKey: "independent-check-underway",
+        type: "decision",
+        title: "You try to verify the emergency",
+        prompt: "You cannot confirm the story using the details in the message. The organiser sends another personal account number and asks you to pay quickly. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "fundraiser-3a1",
+            optionKey: "pause-unverified-payment",
+            optionText: "Do not pay until the beneficiary, organiser and payment destination are independently confirmed. If you still cannot verify them, do not donate through this appeal.",
+            feedback: "Correct. A second account number does not resolve the missing verification. You can choose a separate trusted charity or institution if you still want to help.",
+            consequence: "You avoid sending money to an unverified personal account.",
+            nextStageId: "fundraiser-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "fundraiser-3a2",
+            optionKey: "pay-new-account",
+            optionText: "Pay the new account because the organiser says the first account is having problems.",
+            feedback: "Changing payment details without independent confirmation adds another warning sign. Do not pay an account supplied only by the organiser.",
+            consequence: "You may send money to another account controlled by the same unverified person.",
+            nextStageId: "fundraiser-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "fundraiser-3b",
+        stageKey: "familiar-forwarder-trusted",
+        type: "decision",
+        title: "A familiar person also shared the appeal",
+        prompt: "You learn that the group administrator forwarded the message from another group and has not met the family. What should you do now?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "fundraiser-3b1",
+            optionKey: "verify-at-source",
+            optionText: "Treat the appeal as unverified and contact the named family or institution through independently obtained details before donating or sharing it further.",
+            feedback: "Correct. Forwarding chains can spread false information even when participants mean well. Verify at the source.",
+            consequence: "You prevent familiarity with the sender from replacing independent checks.",
+            nextStageId: "fundraiser-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "fundraiser-3b2",
+            optionKey: "assume-forwarded-means-verified",
+            optionText: "Assume the group administrator has verified it and send money to the account in the message.",
+            feedback: "A forwarded message is not proof of verification. The administrator may simply have passed it along.",
+            consequence: "You may donate to an unverified collector.",
+            nextStageId: "fundraiser-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "fundraiser-3c",
+        stageKey: "pressure-to-donate",
+        type: "decision",
+        title: "The organiser uses guilt to pressure you",
+        prompt: "The organiser says that asking questions means you do not care about the child. How should you respond?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "fundraiser-3c1",
+            optionKey: "decline-pressure-and-preserve",
+            optionText: "Do not let guilt or urgency force a payment. Preserve the messages and report the suspicious appeal to the group administrator or platform.",
+            feedback: "Correct. You can care about an emergency while refusing an unverified payment request.",
+            consequence: "You avoid pressure-driven payment and help limit further circulation.",
+            nextStageId: "fundraiser-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "fundraiser-3c2",
+            optionKey: "pay-to-avoid-guilt",
+            optionText: "Send money to prove that you care and avoid being criticised by the group.",
+            feedback: "A demand for proof of compassion is emotional pressure, not verification.",
+            consequence: "You may lose money to a fraudulent appeal.",
+            nextStageId: "fundraiser-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "fundraiser-3d",
+        stageKey: "donation-sent",
+        type: "decision",
+        title: "You have already donated",
+        prompt: "You now suspect the fundraiser may be false. What should you do about the payment?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "fundraiser-3d1",
+            optionKey: "contact-bank-and-report",
+            optionText: "Contact your bank or payment provider promptly through an official channel, provide the transaction reference and preserve the appeal and chat evidence.",
+            feedback: "Correct. Ask the provider what investigation or recall options may be available. Do not assume the transfer can be reversed.",
+            consequence: "You take prompt steps to report the transfer and preserve useful evidence.",
+            nextStageId: "fundraiser-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -25
+          },
+          {
+            id: "fundraiser-3d2",
+            optionKey: "pay-recovery-agent",
+            optionText: "Pay someone who messages you claiming they can recover the donation for an extra fee.",
+            feedback: "An unsolicited recovery offer may be a second scam. Use your bank or payment provider directly.",
+            consequence: "You risk losing additional money to a recovery scam.",
+            nextStageId: "fundraiser-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "fundraiser-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You verify before donating",
+        prompt: "You did not let urgency replace verification. You checked the beneficiary, organiser and payment route through independently obtained trusted contacts before deciding whether to contribute. If the appeal cannot be verified, do not donate through it or forward it. You can still support genuine causes through a trusted institution or charity.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "fundraiser-caution",
+        stageKey: "protective-outcome",
+        type: "outcome",
+        title: "You have limited further exposure",
+        prompt: "You stopped spreading the unverified appeal and began checking the claim. Preserve the original message, organiser details and any payment evidence. If you donated and suspect fraud, contact your bank or payment provider promptly through an official channel and report the message to the platform or group administrator. A completed payment may not be recoverable.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "fundraiser-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your donation or other people may be at risk",
+        prompt: "Do not send more money or forward the appeal. Warn people who received it that the fundraiser is unverified. Preserve messages, account details, transaction references and receipts. Contact your bank or payment provider promptly if you paid, and report the suspected fraud through appropriate channels. Do not pay an unsolicited recovery agent.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
