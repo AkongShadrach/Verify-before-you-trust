@@ -30190,4 +30190,294 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-support-screen-sharing-039",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-fake-support-screen-sharing-scam",
+  "title": "A Fake Pi Support Agent Requests a Screen-Sharing Session",
+  "summary": "A caller impersonating Pi support asks to view the learner's phone over WhatsApp and guides them towards exposing wallet information or approving an unsafe action.",
+  "scenarioBrief": "You post in a Pi community group that your wallet app is behaving unusually. A person claiming to be a Pi support volunteer sends you a WhatsApp message and says they can fix the issue through a video call and screen-sharing session. They ask you to open your wallet, navigate through settings and follow instructions while they watch. During the call, they tell you to reveal a recovery phrase or approve an unfamiliar prompt. You must recognise that screen sharing can expose sensitive information and that an unsolicited caller should not control your wallet actions.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Social engineering • Remote access and screen sharing • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise impersonation and unsolicited remote-support approaches in cryptocurrency communities.",
+    "Understand that screen sharing can expose private notifications, wallet balances, recovery information and transaction details.",
+    "Refuse requests to disclose wallet passphrases, install remote-control tools or approve unfamiliar wallet prompts.",
+    "Contain a suspicious screen-sharing session and preserve evidence if sensitive information may have been exposed."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-screenshare-039",
+      "promptTitle": "Inspect the WhatsApp support request and screen-sharing instructions",
+      "instructions": "Review the simulated WhatsApp conversation, caller profile and wallet prompt. Identify the warning signs and decide how to end the session safely.",
+      "simulatedEvidence": [
+        {
+          "label": "WhatsApp support message",
+          "simulated": true,
+          "filename": "whatsapp-support-message.txt",
+          "content": "[SIMULATED WHATSAPP CHAT] Account: Pi Wallet Help Desk. Message: We saw your post about your wallet problem. We can resolve it now. Start a WhatsApp video call, share your screen and follow my instructions. Do not disconnect until I confirm the repair. Training clue: unsolicited support contact, pressure to remain connected and a request to view your screen are warning signs."
+        },
+        {
+          "label": "Caller instructions during screen sharing",
+          "simulated": true,
+          "filename": "screen-share-instructions.txt",
+          "content": "[SIMULATED CALL TRANSCRIPT] Caller: Open your wallet. Go to the recovery section. Read the words on the screen so I can check them. If a confirmation window appears, tap approve quickly or the repair will fail. Training clue: a legitimate helper does not need your wallet passphrase and should not pressure you to approve an unfamiliar transaction."
+        },
+        {
+          "label": "Wallet approval prompt",
+          "simulated": true,
+          "filename": "unfamiliar-wallet-prompt.txt",
+          "content": "[SIMULATED WALLET SCREEN] A transaction approval prompt appears while the caller is watching. The destination and purpose are not explained. The caller says it is only a security check. Training clue: never approve an unexplained wallet request or rely on a caller's verbal assurance."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-screenshare-q1",
+          "question": "Why is an unsolicited screen-sharing request from a supposed wallet support agent dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It can expose private information on your screen and allow the caller to manipulate you into revealing secrets or approving actions."
+            },
+            {
+              "id": "b",
+              "text": "Screen sharing automatically makes the wallet safer because support can monitor it."
+            },
+            {
+              "id": "c",
+              "text": "It is safe as long as the caller has a professional profile picture."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A screen-sharing session can reveal sensitive information and give an attacker a live view of your actions. A profile picture or claimed support role does not establish legitimacy."
+        },
+        {
+          "id": "pi-screenshare-q2",
+          "question": "The caller tells you to approve an unfamiliar wallet prompt. What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Approve it because the caller says it is a routine security check."
+            },
+            {
+              "id": "b",
+              "text": "Stop the session, do not approve the prompt, and verify the issue independently through trusted official channels."
+            },
+            {
+              "id": "c",
+              "text": "Read your recovery phrase aloud so the caller can decide whether the prompt is genuine."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Never approve an unexplained wallet action or disclose your passphrase. End the call and verify independently through trusted official channels."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-screenshare-support-039-d1",
+      "stageKey": "unsolicited-support-contact",
+      "type": "decision",
+      "title": "A support volunteer contacts you first",
+      "prompt": "After you post about a wallet problem, an unknown person claiming to be Pi support contacts you on WhatsApp and offers immediate help. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-screenshare-support-039-d1a",
+          "optionKey": "do-not-trust-inbound",
+          "optionText": "Do not assume the person is genuine. Avoid moving into a private support session and verify any support route independently through trusted official channels.",
+          "feedback": "Correct. An unsolicited message and a convincing profile do not prove that someone represents Pi support.",
+          "consequence": "You avoid giving an unknown person a direct route into your device or wallet activity.",
+          "nextStageId": "pi-screenshare-support-039-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-screenshare-support-039-d1b",
+          "optionKey": "accept-call-share-screen",
+          "optionText": "Accept the video call and share your screen because the person responded quickly and knows about Pi.",
+          "feedback": "Attackers can monitor your screen and use a live conversation to guide you into revealing secrets or approving unsafe actions.",
+          "consequence": "The caller gains visibility into your device and may manipulate your next actions.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        },
+        {
+          "id": "pi-screenshare-support-039-d1c",
+          "optionKey": "send-wallet-details",
+          "optionText": "Send a screenshot of your wallet and account details so the person can identify the problem.",
+          "feedback": "Wallet screenshots and account details can expose sensitive information. Do not send them to an unverified contact.",
+          "consequence": "You may disclose information that helps the caller target your wallet or impersonate you.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 25
+        }
+      ]
+    },
+    {
+      "id": "pi-screenshare-support-039-d2",
+      "stageKey": "caller-asks-to-read-recovery-phrase",
+      "type": "decision",
+      "title": "The caller asks you to read words on your screen",
+      "prompt": "During the call, the person asks you to open the wallet recovery section and read the words displayed so they can check your wallet. What should you do?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-screenshare-support-039-d2a",
+          "optionKey": "refuse-and-end-session",
+          "optionText": "Do not reveal or display the passphrase. Stop screen sharing and end the call immediately.",
+          "feedback": "Correct. Your wallet passphrase is a secret that must never be disclosed to support agents, callers or anyone else.",
+          "consequence": "You prevent the caller from obtaining the wallet recovery phrase through the live session.",
+          "nextStageId": "pi-screenshare-support-039-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-screenshare-support-039-d2b",
+          "optionKey": "read-phrase-aloud",
+          "optionText": "Read the words aloud because the caller says they are only checking whether the wallet is configured correctly.",
+          "feedback": "Anyone who obtains the passphrase may be able to control the wallet. A support caller has no legitimate need to hear it.",
+          "consequence": "You may give the caller the information needed to access your wallet.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 50
+        },
+        {
+          "id": "pi-screenshare-support-039-d2c",
+          "optionKey": "type-phrase-in-chat",
+          "optionText": "Type the words into the WhatsApp chat instead of saying them aloud.",
+          "feedback": "Typing the phrase into chat still discloses it and creates another copy that the recipient can retain.",
+          "consequence": "The caller receives the wallet secret in a persistent message.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 50
+        }
+      ]
+    },
+    {
+      "id": "pi-screenshare-support-039-d3",
+      "stageKey": "unexplained-approval-prompt",
+      "type": "decision",
+      "title": "An unfamiliar approval prompt appears",
+      "prompt": "While the caller watches, an unexplained wallet approval prompt appears. They insist that you tap approve to complete the security check. What is the safest action?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-screenshare-support-039-d3a",
+          "optionKey": "reject-unknown-action",
+          "optionText": "Do not approve it. End the screen-sharing session and independently inspect the request only through trusted wallet guidance.",
+          "feedback": "Correct. A caller's explanation does not make an unknown transaction safe. Never approve a request you do not understand.",
+          "consequence": "You avoid authorising an action that may transfer assets or grant unintended permissions.",
+          "nextStageId": "pi-screenshare-support-039-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-screenshare-support-039-d3b",
+          "optionKey": "approve-to-finish",
+          "optionText": "Approve the prompt because the caller says it is only a wallet security check.",
+          "feedback": "A transaction or permission request can have real consequences. Never approve an unexplained action under pressure.",
+          "consequence": "You may authorise an unwanted transaction or permission.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        },
+        {
+          "id": "pi-screenshare-support-039-d3c",
+          "optionKey": "let-caller-control-phone",
+          "optionText": "Give the caller remote-control access so they can tap the correct option for you.",
+          "feedback": "Remote control gives an unknown person even greater access and may allow them to perform actions directly.",
+          "consequence": "The caller may operate your device and wallet without your informed control.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 50
+        }
+      ]
+    },
+    {
+      "id": "pi-screenshare-support-039-d4",
+      "stageKey": "contain-active-session",
+      "type": "decision",
+      "title": "You have already shared your screen",
+      "prompt": "You ended the call, but the caller saw your wallet screen for several minutes. What should you do next?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-screenshare-support-039-d4a",
+          "optionKey": "secure-and-preserve",
+          "optionText": "Confirm screen sharing and any remote-access permissions are stopped, remove untrusted access tools if installed, review wallet and account activity through trusted routes, preserve chat and transaction evidence, and follow official wallet guidance if secrets may have been exposed.",
+          "feedback": "Correct. Stop the exposure, check for changes and preserve evidence. If the passphrase was visible or disclosed, treat it as compromised and follow official wallet guidance.",
+          "consequence": "You contain the session and create a record of what the caller may have seen or requested.",
+          "nextStageId": "pi-screenshare-support-039-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-screenshare-support-039-d4b",
+          "optionKey": "continue-with-same-agent",
+          "optionText": "Call the same person back and ask them to confirm that your wallet is now secure.",
+          "feedback": "Do not rely on the suspected attacker to verify their own activity. Use trusted independent channels and inspect account activity safely.",
+          "consequence": "The caller may continue manipulating you or request more access.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        },
+        {
+          "id": "pi-screenshare-support-039-d4c",
+          "optionKey": "pay-for-cleanup",
+          "optionText": "Pay the caller's fee for a remote cleanup service and let them reconnect to your phone.",
+          "feedback": "A person who initiated suspicious access should not be trusted to clean up the device. A paid reconnect can deepen the compromise.",
+          "consequence": "You may grant the attacker another opportunity to access your device and accounts.",
+          "nextStageId": "pi-screenshare-support-039-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-screenshare-support-039-safe",
+      "stageKey": "screen-share-scam-stopped",
+      "type": "outcome",
+      "title": "You Stopped the Screen-Sharing Scam",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused to reveal the passphrase, rejected the unexplained approval prompt and ended the untrusted session. Review the device and wallet through trusted channels, preserve evidence and never let an unsolicited caller control your wallet decisions.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-screenshare-support-039-risk",
+      "stageKey": "wallet-or-device-exposed",
+      "type": "outcome",
+      "title": "Your Wallet or Device May Have Been Compromised",
+      "riskOutcomeScore": 98,
+      "prompt": "The caller may have observed sensitive information, obtained your recovery phrase or influenced an unsafe approval. Stop further contact, remove untrusted access, secure accounts from a trusted device, preserve evidence and follow official wallet guidance. Never share your passphrase or pay for guaranteed recovery.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
