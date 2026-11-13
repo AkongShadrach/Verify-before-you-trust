@@ -9426,6 +9426,176 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-phone-lost-device-001",
+    categoryId: "phone-device-and-application-security",
+    slug: "the-phone-you-left-behind",
+    title: "You Cannot Find Your Phone After Leaving a Bus",
+    summary: "A missing phone puts personal data, messaging accounts and payment apps at risk. The learner must use trusted recovery tools and protect linked accounts without exposing credentials.",
+    scenarioBrief: "You get home after travelling on a crowded bus in Lagos and realise your Android phone is missing. It contains personal photos, WhatsApp, email, mobile banking apps and saved account sessions. A friend suggests calling a number sent in a social media comment that claims to recover lost phones, while another person says you should share your Google verification code so they can locate it. You need to act quickly, protect your accounts and determine whether the device can be safely located or locked.",
+    learnerContext: "Beginner mobile security • Lost-device response and account protection",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Use the device maker's official lost-device service from a trusted device to locate, secure or erase a missing phone.",
+      "Protect important accounts and contact the mobile network provider through verified channels when necessary.",
+      "Avoid recovery scams, credential requests and sharing one-time verification codes."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-lost-device-001",
+        promptTitle: "Review the lost-phone messages",
+        instructions: "These are fictional messages received after the phone went missing. Assess whether the contacts and requests are trustworthy before acting.",
+        simulatedEvidence: [
+          {
+            label: "Fictional recovery messages",
+            filename: "SIMULATED_lost_phone_messages.txt",
+            content: "[SIMULATED MESSAGES]\nSocial media comment: 'I can track any phone. Send your Google email and verification code.'\nUnknown caller: 'Pay a recovery fee first and disable your account security.'\nOfficial account security alert: 'A new device sign-in was attempted. If this was not you, review your account security.'\n\nAssessment: Treat unsolicited recovery offers and requests for passwords or one-time codes as scams. Use the device provider's official lost-device service and account security pages directly.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "lost-device-q1",
+            question: "Which action is the safest first response?",
+            options: [
+              { id: "a", text: "Use a trusted borrowed device to open the manufacturer's or platform provider's official lost-device service, sign in securely and check available locate, secure or lock options" },
+              { id: "b", text: "Send the unknown recovery contact your verification code so they can track the phone" },
+              { id: "c", text: "Post your phone number, account email and device details publicly and ask strangers to help" }
+            ],
+            correctOptionId: "a",
+            explanation: "Use official recovery tools directly from a trusted device. Never share passwords or one-time codes with strangers claiming they can recover a phone."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "lostphone-1",
+        stageKey: "missing-phone-first-response",
+        type: "decision",
+        title: "Your phone is missing",
+        prompt: "You have checked your bag and contacted the bus operator, but the phone has not been found. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "lostphone-1a",
+            optionKey: "use-official-find-device",
+            optionText: "Use a trusted borrowed device to access the official Find Hub or device manufacturer's lost-device service directly, then check whether the phone can be located and remotely secured.",
+            feedback: "Correct. Official lost-device services can help locate, secure or erase a device, depending on its settings and connectivity. Access the service directly rather than following links from strangers.",
+            consequence: "You begin a controlled recovery process without giving control of your accounts to an unknown person.",
+            nextStageId: "lostphone-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "lostphone-1b",
+            optionKey: "share-code-with-recovery-agent",
+            optionText: "Send your Google verification code to someone online who promises to locate the phone.",
+            feedback: "Incorrect. A verification code can allow someone to sign in to your account. A legitimate recovery process does not require you to disclose your one-time code to a stranger.",
+            consequence: "Your email and cloud account may be taken over, exposing synced information and account recovery options.",
+            nextStageId: "lostphone-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 28
+          }
+        ]
+      },
+      {
+        id: "lostphone-2a",
+        stageKey: "secure-device-and-accounts",
+        type: "decision",
+        title: "The official service offers security options",
+        prompt: "The official service shows the phone's last known location and offers an option to secure or lock it. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "lostphone-2a1",
+            optionKey: "secure-device-review-accounts",
+            optionText: "Use the official secure or lock option, display only a safe return message if available, then review important account sessions and sign out the missing device where the provider allows it.",
+            feedback: "Correct. Locking the device and reviewing account sessions can reduce exposure while you assess whether recovery is possible. Avoid putting sensitive personal details in a lock-screen message.",
+            consequence: "The missing phone is harder to access, and you reduce the risk from accounts that remain signed in.",
+            nextStageId: "lostphone-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -16
+          },
+          {
+            id: "lostphone-2a2",
+            optionKey: "wait-without-securing",
+            optionText: "Do nothing until someone finds the phone because the screen lock should be enough.",
+            feedback: "Incorrect. A screen lock is important but should not replace available remote security actions or account reviews, especially if notifications or account sessions may expose information.",
+            consequence: "The phone and its signed-in accounts remain exposed for longer than necessary.",
+            nextStageId: "lostphone-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 18
+          }
+        ]
+      },
+      {
+        id: "lostphone-3a",
+        stageKey: "protect-number-and-decide-next-step",
+        type: "decision",
+        title: "You still cannot recover the phone",
+        prompt: "The phone remains missing. It has a SIM card linked to your banking and messaging accounts. What is the best next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "lostphone-3a1",
+            optionKey: "contact-network-and-preserve-evidence",
+            optionText: "Contact your mobile network provider through its verified customer-care channel to suspend or replace the SIM, notify relevant financial providers if needed, preserve security alerts, and consider remote erasure only after weighing recovery and backup implications.",
+            feedback: "Correct. Protecting the phone number can help prevent misuse of calls and SMS-based account recovery. Use verified provider channels and consider the consequences before remotely erasing the device.",
+            consequence: "You reduce the chance of SIM misuse and keep a record of the incident while deciding whether the device can be recovered.",
+            nextStageId: "lostphone-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -14
+          },
+          {
+            id: "lostphone-3a2",
+            optionKey: "pay-unverified-recovery-fee",
+            optionText: "Pay the unknown recovery agent and give them your account details so they can contact the person holding the phone.",
+            feedback: "Incorrect. An unverified recovery agent may be attempting to steal money or account access. Contact your network and service providers through official channels.",
+            consequence: "You may lose money and expose additional personal information without recovering the phone.",
+            nextStageId: "lostphone-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 24
+          }
+        ]
+      },
+      {
+        id: "lostphone-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 14,
+        title: "Your missing phone is being handled securely",
+        prompt: "You used the official lost-device service, secured the phone, reviewed important account sessions and contacted your mobile network through a verified channel. Keep recovery codes private, maintain current backups and report suspected theft to the appropriate authorities. If you later recover the phone, verify its security before using it again.",
+        isEntry: false,
+        stageOrder: 4,
+        options: []
+      },
+      {
+        id: "lostphone-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "Your missing phone and accounts may be exposed",
+        prompt: "An unknown person may have gained account access or the missing SIM may still be active. Stop communicating with unverified recovery contacts. From a trusted device, secure your primary email and other important accounts through their official providers, revoke unfamiliar sessions, contact your mobile network to suspend or replace the SIM, and alert financial providers if payment accounts may be at risk. Preserve relevant messages and alerts.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      }
+    ]
+  },
 
   {
     id: "ct-fake-emergency-fundraiser-001",
