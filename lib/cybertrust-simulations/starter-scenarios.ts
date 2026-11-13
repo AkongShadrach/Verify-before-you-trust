@@ -26425,4 +26425,256 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-fake-kyc-verification-025",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "the-pi-kyc-agent-asks-for-your-wallet-passphrase",
+  "title": "The Pi KYC Agent Asks for Your Wallet Passphrase",
+  "summary": "A social media account claims it can accelerate Pi KYC and migration, then requests identity documents and the wallet passphrase through an unofficial form.",
+  "scenarioBrief": "You have been waiting for an update on your Pi Network KYC status. In a community group, an account using a Pi-themed logo announces a limited KYC acceleration service. The account says it is connected to a verification team and can resolve pending cases within 24 hours. It sends you a form hosted on an unfamiliar website. The form asks for your full name, phone number, a photograph of your identity document, a selfie and your Pi Wallet passphrase. The account warns that your migration may be delayed if you do not submit the information immediately. You want to complete KYC, but you have not found this service through an official Pi Network channel. You must decide how to protect your identity and wallet.",
+  "learnerContext": "Treat unsolicited KYC acceleration offers and unofficial identity-document collection forms as high risk. Do not submit identity documents, selfies, account credentials or wallet passphrases to a contact or website you cannot independently authenticate. A wallet passphrase is a secret that can grant control of a non-custodial wallet; it is not a KYC verification detail and must never be shared. Access KYC only through the official Pi Network app or other official Pi Network channels that you navigate to independently. If identity documents or credentials have already been submitted, preserve the messages and website details, secure your wallet if its passphrase was exposed, and seek guidance through official channels. Identity-document exposure can create risks beyond the wallet itself, so remain alert for impersonation attempts.",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "learningObjectives": [
+    "Recognise fake KYC acceleration offers and impersonated verification accounts.",
+    "Distinguish legitimate identity verification from requests for wallet secrets.",
+    "Use independently accessed official Pi Network channels for KYC activity.",
+    "Respond to possible identity-document or wallet passphrase exposure."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "pi-fake-kyc-evidence",
+      "promptTitle": "Examine the KYC acceleration request",
+      "instructions": "Review the simulated community announcement and form fields. Identify which requests are unsafe and determine how to verify the KYC process independently.",
+      "simulatedEvidence": [
+        {
+          "label": "Community announcement",
+          "simulated": true,
+          "filename": "pi-kyc-accelerator-post.txt",
+          "content": "[SIMULATED COMMUNITY POST] 'PI KYC FAST TRACK — pending cases approved within 24 hours. Limited slots. Send your details now to avoid migration delays.' Account uses a Pi-themed logo and has not been verified through an official channel."
+        },
+        {
+          "label": "Unofficial verification form",
+          "simulated": true,
+          "filename": "third-party-kyc-form.txt",
+          "content": "[SIMULATED FORM] Required fields: Full name; phone number; identity document photograph; selfie; Pi Wallet passphrase. Website address is an unfamiliar third-party domain and is not verified as an official Pi Network service."
+        },
+        {
+          "label": "Direct message from account",
+          "simulated": true,
+          "filename": "kyc-agent-pressure-message.txt",
+          "content": "[SIMULATED MESSAGE] 'We are connected to the KYC team. Your wallet passphrase is required to synchronise your identity with migration. Submit within one hour or your case may be reset.'"
+        },
+        {
+          "label": "Official-channel reminder",
+          "simulated": true,
+          "filename": "pi-kyc-safety-reminder.txt",
+          "content": "[SIMULATED SECURITY REMINDER] Never share your Pi Wallet passphrase with anyone. Access account and KYC functions by independently opening the official Pi Network app or verified official Pi Network channels. Do not rely on links supplied by unsolicited accounts."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-kyc-q1",
+          "question": "Which request makes the form especially dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It asks for a wallet passphrase alongside identity documents."
+            },
+            {
+              "id": "b",
+              "text": "It asks which language you speak."
+            },
+            {
+              "id": "c",
+              "text": "It mentions that KYC is a verification process."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A wallet passphrase can give someone control of your wallet. It is never a detail to submit to a KYC agent or third-party form."
+        },
+        {
+          "id": "pi-kyc-q2",
+          "question": "How should you access your Pi KYC process?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the form sent by the account because it has a Pi logo."
+            },
+            {
+              "id": "b",
+              "text": "Open the official Pi Network app or independently navigate to verified official Pi Network channels."
+            },
+            {
+              "id": "c",
+              "text": "Ask the account to send a different link and submit the same details."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Logos and profile claims can be copied. Navigate independently to official channels rather than trusting links sent by an unsolicited account."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-kyc-1",
+      "stageKey": "reject-unofficial-kyc-fast-track",
+      "type": "decision",
+      "title": "A community account promises faster KYC",
+      "prompt": "The account says it can approve your KYC within 24 hours if you use its private form. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-kyc-1a",
+          "optionKey": "ignore-and-verify-officially",
+          "optionText": "Do not use the form. Independently open the official Pi Network app or verified official channels to check your KYC status and available steps.",
+          "feedback": "Correct. An unsolicited fast-track promise is not proof of authority. Navigate independently to official channels and avoid the supplied link.",
+          "consequence": "You avoid handing sensitive information to an unverified account.",
+          "nextStageId": "pi-kyc-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-kyc-1b",
+          "optionKey": "trust-pi-logo-and-submit",
+          "optionText": "Submit the form because the account uses a Pi logo and promises a quick approval.",
+          "feedback": "A copied logo and urgent promise do not establish that the account is authorised. Unofficial forms can collect identity documents for impersonation or fraud.",
+          "consequence": "Your identity information may be exposed to an unknown party.",
+          "nextStageId": "pi-kyc-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "pi-kyc-2",
+      "stageKey": "protect-wallet-passphrase",
+      "type": "decision",
+      "title": "The form requests your wallet passphrase",
+      "prompt": "The account says your wallet passphrase is needed to synchronise KYC with migration. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-kyc-2a",
+          "optionKey": "never-share-wallet-passphrase",
+          "optionText": "Never enter or disclose your wallet passphrase. Stop interacting with the account and treat the request as a serious scam warning.",
+          "feedback": "Correct. Your wallet passphrase is a secret that can grant access to your wallet. No KYC helper or support agent should ask you to reveal it.",
+          "consequence": "Your wallet remains protected from this credential-harvesting attempt.",
+          "nextStageId": "pi-kyc-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -22
+        },
+        {
+          "id": "pi-kyc-2b",
+          "optionKey": "share-passphrase-for-sync",
+          "optionText": "Enter the passphrase because the account says it is required for migration synchronisation.",
+          "feedback": "A person who obtains your passphrase may gain control of your wallet and its assets. Never disclose it for KYC, migration, support or verification.",
+          "consequence": "Your Pi wallet may be compromised.",
+          "nextStageId": "pi-kyc-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-kyc-3",
+      "stageKey": "respond-to-identity-document-request",
+      "type": "decision",
+      "title": "The form also requests your identity document and selfie",
+      "prompt": "You have not submitted anything yet. How should you handle the identity-document request?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-kyc-3a",
+          "optionKey": "submit-only-through-official-kyc-flow",
+          "optionText": "Do not upload documents to the third-party form. If identity verification is required, complete it only through the official KYC flow reached independently in the official app or verified channels.",
+          "feedback": "Correct. Identity documents and selfies are sensitive personal data. Submit them only through a verification flow you have independently authenticated.",
+          "consequence": "Your identity documents are not handed to an unknown third party.",
+          "nextStageId": "pi-kyc-4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "pi-kyc-3b",
+          "optionKey": "send-documents-to-agent",
+          "optionText": "Send the identity document and selfie but keep the wallet passphrase private.",
+          "feedback": "Keeping the passphrase secret is essential, but identity documents sent to an unknown party can still be misused for impersonation or other fraud.",
+          "consequence": "Your personal identity information may be exposed.",
+          "nextStageId": "pi-kyc-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 28
+        }
+      ]
+    },
+    {
+      "id": "pi-kyc-4",
+      "stageKey": "contain-prior-kyc-data-exposure",
+      "type": "decision",
+      "title": "You discover a friend already submitted the form",
+      "prompt": "Your friend tells you they uploaded an identity document and entered their wallet passphrase. What should they do first?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-kyc-4a",
+          "optionKey": "secure-wallet-preserve-evidence",
+          "optionText": "Treat the wallet as compromised. From a trusted device, follow official wallet security guidance to move any remaining assets to a securely created wallet if appropriate, preserve the form and messages, and report through official channels. Also watch for identity misuse.",
+          "feedback": "Correct. A disclosed passphrase can compromise the wallet. Prioritise protecting remaining assets using trusted official guidance, preserve evidence and recognise that the identity document may also be misused.",
+          "consequence": "The friend takes steps to limit further wallet loss and document the identity exposure.",
+          "nextStageId": "pi-kyc-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "pi-kyc-4b",
+          "optionKey": "wait-for-kyc-agent-response",
+          "optionText": "Wait for the agent to finish KYC because changing wallet access could interrupt the process.",
+          "feedback": "Waiting leaves a wallet exposed after its passphrase has been disclosed. Stop communicating with the account and prioritise wallet security through trusted channels.",
+          "consequence": "An attacker may have more time to access or transfer wallet assets.",
+          "nextStageId": "pi-kyc-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 32
+        }
+      ]
+    },
+    {
+      "id": "pi-kyc-safe",
+      "stageKey": "fake-kyc-attempt-avoided-or-contained",
+      "type": "outcome",
+      "title": "You protected your identity and Pi wallet",
+      "riskOutcomeScore": 10,
+      "prompt": "You rejected the unofficial fast-track form, kept your wallet passphrase secret and used independently accessed official channels. If information was already disclosed, preserve evidence, secure the wallet using trusted official guidance and remain alert for identity misuse. Do not trust anyone who promises guaranteed recovery or asks for another fee or secret.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-kyc-risk",
+      "stageKey": "kyc-identity-or-wallet-compromise-risk",
+      "type": "outcome",
+      "title": "Your identity or Pi wallet may be compromised",
+      "riskOutcomeScore": 95,
+      "prompt": "An unofficial KYC form can expose identity documents, while sharing a wallet passphrase can give an attacker control of the wallet. Stop interacting with the account and do not send more information or money. If the passphrase was exposed, use a trusted device and official wallet guidance to protect any remaining assets. Preserve the website address, messages and submission details, report the incident through official channels and watch for identity misuse.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
