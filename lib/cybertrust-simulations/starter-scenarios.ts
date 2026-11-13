@@ -8996,5 +8996,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-legal-threat-payment-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-court-summons-police-threat-payment-scam",
+    title: "The Fake Court Notice That Demands an Urgent Settlement",
+    summary: "A message impersonating a legal or law-enforcement office threatens arrest unless the recipient pays an immediate 'settlement' into a private account or wallet.",
+    scenarioBrief: "You receive a formal-looking email and WhatsApp message claiming that a complaint has been filed against you. The sender uses official-sounding language, a copied crest and a case reference, and threatens arrest unless you pay a settlement fee today. A caller then claims to be an intermediary who can make the matter disappear. You must distinguish a genuine official process from an intimidation scam, verify the claim safely and preserve evidence.",
+    learnerContext: "Impersonated legal and law-enforcement authority • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Assess impersonation indicators in threatening legal or law-enforcement messages without assuming every notice is fraudulent.",
+      "Verify case references and official contacts through independently sourced institutional channels.",
+      "Recognise demands for private transfers, secrecy and unofficial settlement as high-risk indicators.",
+      "Preserve digital evidence and report suspected impersonation without obstructing a genuine lawful process."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-legal-threat-001",
+        promptTitle: "Analyse the threatening notice and follow-up call",
+        instructions: "Review the fictional notice and chat transcript. They are simulated training materials and do not represent a real court, police unit, case, lawyer or official.",
+        simulatedEvidence: [
+          {
+            label: "Fictional legal enforcement notice",
+            filename: "SIMULATED_case_notice.txt",
+            content: "[SIMULATED NOTICE — FICTIONAL]\nNOTICE OF URGENT SETTLEMENT\nReference: DEMO/CASE/2026/041\nYou are required to pay an administrative settlement of ₦250,000 within six hours to prevent immediate arrest. Transfer to the designated account below and send proof to this WhatsApp number. Do not contact the court registry or police station, as doing so may delay the process.\n\nNo verifiable court registry contact, official payment instruction or independently checkable case information is supplied.\n\nTraining clue: a formal layout and case reference do not authenticate a notice. A demand to pay a private account to stop arrest is a serious warning sign.",
+            simulated: true
+          },
+          {
+            label: "Fictional follow-up message",
+            filename: "SIMULATED_intermediary_chat.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\nCaller: I work with the officers handling your file. I can settle this quietly if you send the money now.\nCaller: Do not tell anyone or visit the station. I will send you a clearance letter after payment.\nCaller: If you verify the reference, the opportunity to resolve it privately will disappear.\n\nTraining clue: secrecy, urgency and payment to an individual are inconsistent with safe independent verification.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "legal-threat-q1",
+            question: "What is the safest way to respond to a threatening notice that demands private payment to prevent arrest?",
+            options: [
+              { id: "a", text: "Pay first and verify later because the notice contains a case reference and official-looking crest" },
+              { id: "b", text: "Preserve the message and independently contact the relevant institution through verified official channels to confirm whether the notice and case are genuine" },
+              { id: "c", text: "Ask the caller to send an identity card and then transfer the money if it looks official" }
+            ],
+            correctOptionId: "b",
+            explanation: "Official-looking documents and identity images can be copied. Verify the claim directly with the relevant institution using contact details obtained independently, and do not pay an unofficial intermediary."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "legal-threat-1",
+        stageKey: "threatening-official-notice",
+        type: "decision",
+        title: "A threatening notice arrives",
+        prompt: "A message claims a case has been opened against you and demands ₦250,000 within six hours to prevent arrest. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "legal-threat-1a",
+            optionKey: "preserve-and-verify-notice",
+            optionText: "Preserve the original message and independently verify the claimed case with the relevant institution using contact details from its official source.",
+            feedback: "Correct. A case reference or official-looking crest is not proof. Preserve the evidence and verify through a channel not supplied by the sender.",
+            consequence: "You avoid acting under intimidation while allowing a genuine matter to be checked properly.",
+            nextStageId: "legal-threat-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "legal-threat-1b",
+            optionKey: "pay-before-deadline",
+            optionText: "Pay immediately because the sender claims an arrest will happen if the deadline passes.",
+            feedback: "Threats and countdowns are designed to pressure people into bypassing verification. Do not pay an unofficial demand.",
+            consequence: "You may transfer money to an impersonator and remain exposed to further demands.",
+            nextStageId: "legal-threat-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "legal-threat-2a",
+        stageKey: "case-reference-check",
+        type: "decision",
+        title: "You examine the case reference",
+        prompt: "The reference looks plausible, but the notice provides only a WhatsApp number. How should you check it?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "legal-threat-2a1",
+            optionKey: "contact-registry-independently",
+            optionText: "Find the relevant court registry or institution's contact details independently and ask whether the reference and notice can be verified.",
+            feedback: "Correct. Do not use only the phone number, link or contact person in the suspicious message.",
+            consequence: "You check the claim against an independent institutional source.",
+            nextStageId: "legal-threat-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "legal-threat-2a2",
+            optionKey: "message-number-on-notice",
+            optionText: "Send your personal details to the WhatsApp number and ask the sender to confirm the case.",
+            feedback: "The sender controls that number and can simply repeat the claim. You have not independently verified anything.",
+            consequence: "You may disclose additional personal information to an impersonator.",
+            nextStageId: "legal-threat-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "legal-threat-2b",
+        stageKey: "payment-demand",
+        type: "decision",
+        title: "The sender gives you a private account",
+        prompt: "The sender says the settlement must be paid into an individual's bank account or wallet and that no official receipt will be issued until later. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "legal-threat-2b1",
+            optionKey: "refuse-unofficial-payment",
+            optionText: "Do not transfer money. Preserve the payment instructions and verify any genuine obligation directly with the relevant institution.",
+            feedback: "Correct. Do not treat a private account or promise of a later receipt as an official payment route.",
+            consequence: "You avoid making an unverified payment and retain evidence for reporting.",
+            nextStageId: "legal-threat-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "legal-threat-2b2",
+            optionKey: "pay-private-account",
+            optionText: "Transfer the money to the private account because the sender says it is an approved settlement agent.",
+            feedback: "The sender's claim does not establish that the account belongs to an authorised institution or payment channel.",
+            consequence: "You risk losing money to an impersonator and receiving further demands.",
+            nextStageId: "legal-threat-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "legal-threat-3a",
+        stageKey: "independent-institution-check",
+        type: "decision",
+        title: "The institution cannot immediately confirm the reference",
+        prompt: "The official contact says they cannot confirm the reference during your first call and advises you to submit the notice for checking. What should you do?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "legal-threat-3a1",
+            optionKey: "follow-official-verification-process",
+            optionText: "Follow the institution's published verification process, keep a record of the enquiry and seek qualified legal assistance if a genuine legal matter is indicated.",
+            feedback: "Correct. An inability to confirm immediately is not proof either way. Continue through the institution's official process and obtain appropriate advice.",
+            consequence: "You avoid both panic-payment and dismissing a potentially genuine matter without checking.",
+            nextStageId: "legal-threat-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "legal-threat-3a2",
+            optionKey: "assume-no-case-exists",
+            optionText: "Assume the notice is definitely fake because the first person you called could not find the reference.",
+            feedback: "A failed first search does not conclusively establish that no genuine matter exists. Follow the official verification process.",
+            consequence: "You may ignore a legitimate communication that needs further checking.",
+            nextStageId: "legal-threat-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "legal-threat-3b",
+        stageKey: "sender-supplies-proof",
+        type: "decision",
+        title: "The sender sends an identity card",
+        prompt: "The caller sends a photograph of an identity card and a document bearing a crest. What is the safest interpretation?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "legal-threat-3b1",
+            optionKey: "verify-identity-through-institution",
+            optionText: "Treat the images as unverified and ask the institution through its official channel whether the person and notice are genuine.",
+            feedback: "Correct. Images can be copied or altered. The institution should independently confirm the identity and process.",
+            consequence: "You avoid treating easily copied images as authentication.",
+            nextStageId: "legal-threat-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "legal-threat-3b2",
+            optionKey: "trust-official-looking-id",
+            optionText: "Trust the caller because the identity card and crest look convincing.",
+            feedback: "A convincing image does not prove the person is who they claim to be or that the payment demand is genuine.",
+            consequence: "You may be manipulated by copied official material.",
+            nextStageId: "legal-threat-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "legal-threat-3c",
+        stageKey: "secrecy-and-intermediary-pressure",
+        type: "decision",
+        title: "An intermediary promises to make it disappear",
+        prompt: "A second caller claims to know the officers and offers to make the case disappear if you keep the arrangement secret. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "legal-threat-3c1",
+            optionKey: "reject-secret-intermediary",
+            optionText: "End the private payment discussion, preserve both contacts and report the suspected impersonation through independently verified institutional channels.",
+            feedback: "Correct. Secrecy and unofficial intervention are strong warning signs. Keep the evidence and report the conduct.",
+            consequence: "You avoid a second layer of manipulation and retain a record of the approach.",
+            nextStageId: "legal-threat-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "legal-threat-3c2",
+            optionKey: "pay-intermediary",
+            optionText: "Pay the intermediary because they claim they can prevent arrest without involving the institution.",
+            feedback: "An intermediary's claim is not proof of authority. Paying them may expose you to another demand.",
+            consequence: "You may lose more money while the underlying claim remains unresolved.",
+            nextStageId: "legal-threat-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "legal-threat-3d",
+        stageKey: "payment-already-sent",
+        type: "decision",
+        title: "You have already paid",
+        prompt: "After transferring money, the sender demands an additional 'clearance' fee and threatens to publish your details. What should you do?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "legal-threat-3d1",
+            optionKey: "stop-payment-and-report",
+            optionText: "Do not pay again. Contact your bank or payment provider promptly through an official channel, preserve all messages and transaction details, and report the threats.",
+            feedback: "Correct. Stop further payments, preserve evidence and ask your provider what investigation or recall options may be available.",
+            consequence: "You limit further loss and create a record of the suspected fraud and intimidation.",
+            nextStageId: "legal-threat-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "legal-threat-3d2",
+            optionKey: "pay-clearance-fee",
+            optionText: "Pay the extra clearance fee because the sender threatens to expose you.",
+            feedback: "Threats are being used to extract more money. Do not continue the payment chain.",
+            consequence: "You risk further financial loss and continued extortion.",
+            nextStageId: "legal-threat-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "legal-threat-safe",
+        stageKey: "verified-process-outcome",
+        type: "outcome",
+        title: "You used independent verification",
+        prompt: "You did not treat the message, crest, case reference or caller's identity images as proof. You preserved the notice and contacted the relevant institution through independently sourced official details. If the matter is genuine, follow the formal process and seek qualified legal assistance. Do not ignore a legitimate notice, but never pay an unofficial intermediary to make a threat disappear.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "legal-threat-caution",
+        stageKey: "exposure-limited-outcome",
+        type: "outcome",
+        title: "You have limited further exposure",
+        prompt: "You stopped additional payments and began reporting the suspected impersonation. Preserve the original notice, email headers if available, phone numbers, caller details, chats, payment instructions and transaction references. Contact your bank or payment provider promptly through an official channel if you paid, and report the threats through verified institutional or appropriate law-enforcement channels.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "legal-threat-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your money or personal information may be at risk",
+        prompt: "Do not send further money or disclose more personal information. Preserve all notices, identity images, messages, phone numbers, account details and transaction receipts. Contact your bank or payment provider promptly if you paid, verify any claimed legal matter through independently sourced official channels, and report suspected impersonation or extortion. If an actual legal notice is confirmed, use the formal process and seek qualified legal advice.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
