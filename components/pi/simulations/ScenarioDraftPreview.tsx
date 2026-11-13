@@ -22,7 +22,10 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   function choose(option: { nextStageId: string | null; riskDelta: number }) {
     if (option.nextStageId) {
       shouldScrollToRiskMeter.current = true;
-      setRiskScore((score) => Math.max(0, Math.min(100, score + option.riskDelta)));
+      const nextStage = previewStages.find((stage) => stage.id === option.nextStageId);
+      setRiskScore((score) => nextStage?.type === "outcome" && nextStage.riskOutcomeScore !== null
+        ? nextStage.riskOutcomeScore
+        : Math.max(0, Math.min(100, score + option.riskDelta)));
       setCurrentStageId(option.nextStageId);
     }
   }
