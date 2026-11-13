@@ -7728,5 +7728,322 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
+  },
+  {
+    id: "ct-fake-flight-ticket-agent-001",
+    categoryId: "scam-detection-and-fraud-prevention",
+    slug: "fake-flight-ticket-booking-agent-scam",
+    title: "The Flight Ticket Agent Who Wants Payment Before Verification",
+    summary: "A social-media travel agent advertises a discounted flight, sends a convincing itinerary and pressures a customer to transfer money before an airline booking can be independently confirmed.",
+    scenarioBrief: "You need to travel within Nigeria and find a social-media account advertising a discounted flight from Lagos to Abuja. The agent sends an itinerary screenshot and says only two seats remain. They request a bank transfer to a personal account before issuing the ticket. You must decide how to verify the booking, handle pressure and respond if you have already paid.",
+    learnerContext: "Travel booking fraud • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Identify warning signs in unsolicited or unusually discounted travel offers.",
+      "Verify an airline, travel agency and booking reference through independently obtained official channels.",
+      "Avoid transferring money to unverified personal accounts or sharing sensitive identity and payment information.",
+      "Take prompt, evidence-preserving action if a suspected fake ticket has already been paid for."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-flight-agent-001",
+        promptTitle: "Review the travel agent's offer",
+        instructions: "Examine these fictional booking messages and itinerary details. They are simulated training evidence and do not identify a real airline, agency, person or booking.",
+        simulatedEvidence: [
+          {
+            label: "Fictional social-media flight offer",
+            filename: "SIMULATED_discount_flight_offer.txt",
+            content: "[SIMULATED OFFER — FICTIONAL]\nLAGOS TO ABUJA TODAY. Special fare far below the usual advertised price. Only two seats left. Pay now to this personal bank account and send your transfer receipt. Ticket will be issued immediately.\n\nNo verifiable agency registration, official booking portal or airline contact details are supplied.\n\nTraining clue: a low fare alone does not prove fraud, but urgency and an unverified payment destination require checks.",
+            simulated: true
+          },
+          {
+            label: "Fictional itinerary screenshot transcription",
+            filename: "SIMULATED_itinerary_details.txt",
+            content: "[SIMULATED ITINERARY — FICTIONAL]\nPassenger: SAMPLE CUSTOMER\nRoute: Lagos (LOS) to Abuja (ABV)\nBooking reference: SAMPLE123\nStatus: PENDING\n\nThe agent claims this is a confirmed ticket but asks the customer not to contact the airline because the booking is handled privately.\n\nTraining clue: an itinerary image or reference typed by an agent is not proof of a ticket. Confirm status directly with the airline using its official website or contact details.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "flight-agent-q1",
+            question: "How should you confirm that the advertised flight booking is genuine?",
+            options: [
+              { id: "a", text: "Rely on the itinerary screenshot and the agent's assurance" },
+              { id: "b", text: "Check the booking directly with the airline through its official website or independently obtained contact details" },
+              { id: "c", text: "Transfer the money first because the agent says the fare expires soon" }
+            ],
+            correctOptionId: "b",
+            explanation: "Screenshots and booking references can be fabricated or altered. Confirm the booking and its status directly with the airline through an official channel before relying on it."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "flight-1",
+        stageKey: "discounted-flight-offer",
+        type: "decision",
+        title: "A discounted flight appears online",
+        prompt: "A social-media agent advertises a fare much cheaper than the prices you have seen elsewhere and says only two seats remain. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "flight-1a",
+            optionKey: "check-airline-fare-independently",
+            optionText: "Compare the fare and route on the airline's official website, and independently check whether the agent is an authorised seller.",
+            feedback: "Correct. Compare the offer with the airline's own information and verify the seller independently before proceeding.",
+            consequence: "You establish a reliable reference point before sharing details or paying.",
+            nextStageId: "flight-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "flight-1b",
+            optionKey: "rush-for-discount",
+            optionText: "Book immediately because the agent says the discount will disappear in minutes.",
+            feedback: "Urgency is not a reason to skip checks. Fraudsters may use scarcity to rush a transfer.",
+            consequence: "You move closer to paying an unverified seller.",
+            nextStageId: "flight-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "flight-2a",
+        stageKey: "seller-identity-check",
+        type: "decision",
+        title: "The seller's identity needs checking",
+        prompt: "The account has travel photos and customer comments, but you cannot confirm who operates it. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "flight-2a1",
+            optionKey: "verify-agency-through-independent-source",
+            optionText: "Look up the agency independently and confirm its identity and authorised contact details through reliable sources.",
+            feedback: "Correct. Do not treat profile photos, testimonials or contact details supplied only by the seller as independent proof.",
+            consequence: "You avoid relying on a social-media profile as the sole evidence of legitimacy.",
+            nextStageId: "flight-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "flight-2a2",
+            optionKey: "trust-comments-and-followers",
+            optionText: "Trust the account because it has many followers and positive comments.",
+            feedback: "Followers and comments can be purchased, copied or manipulated. They do not establish that the seller is authorised.",
+            consequence: "The seller remains unverified while you treat popularity as proof.",
+            nextStageId: "flight-3b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "flight-2b",
+        stageKey: "payment-pressure",
+        type: "decision",
+        title: "The agent demands an immediate transfer",
+        prompt: "You are close to paying. The agent says the fare will be lost unless you transfer to a personal bank account now. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "flight-2b1",
+            optionKey: "pause-and-verify-payment-destination",
+            optionText: "Pause the transaction. Verify the seller and payment destination through the airline or a trusted, independently confirmed agency channel.",
+            feedback: "Correct. Do not let a countdown or personal-account request replace verification.",
+            consequence: "You prevent an immediate transfer while the offer remains unverified.",
+            nextStageId: "flight-3c",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "flight-2b2",
+            optionKey: "transfer-to-personal-account",
+            optionText: "Transfer to the personal account because the agent promises to issue the ticket straight away.",
+            feedback: "A transfer receipt proves that money was sent, not that a valid ticket was issued.",
+            consequence: "Your money may be difficult to recover if the seller disappears.",
+            nextStageId: "flight-3d",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "flight-3a",
+        stageKey: "booking-reference-verification",
+        type: "decision",
+        title: "The agent sends a booking reference",
+        prompt: "The agent sends a screenshot and a booking reference, claiming your seat is confirmed. How should you check it?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "flight-3a1",
+            optionKey: "verify-reference-with-airline",
+            optionText: "Enter the reference on the airline's official booking-management page or contact the airline using independently obtained details.",
+            feedback: "Correct. Confirm the passenger, route, date and booking status directly with the airline.",
+            consequence: "You rely on the airline's own records rather than an image supplied by the seller.",
+            nextStageId: "flight-4a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "flight-3a2",
+            optionKey: "accept-screenshot-as-ticket",
+            optionText: "Accept the screenshot as proof because it contains your name and a booking code.",
+            feedback: "A screenshot can be edited, and a reference may be invalid, cancelled or only a temporary reservation.",
+            consequence: "You may arrive at the airport without a valid ticket.",
+            nextStageId: "flight-4b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "flight-3b",
+        stageKey: "social-proof-not-enough",
+        type: "decision",
+        title: "The profile looks popular",
+        prompt: "You notice that the comments are repetitive and several reviewers have recently created accounts. What should you do?",
+        isEntry: false,
+        stageOrder: 5,
+        options: [
+          {
+            id: "flight-3b1",
+            optionKey: "seek-independent-reviews-and-authorisation",
+            optionText: "Treat the comments as unverified and seek independent information about the agency and its authorisation.",
+            feedback: "Correct. Repeated or suspicious comments should not substitute for independent verification.",
+            consequence: "You avoid making a payment decision based on potentially manipulated social proof.",
+            nextStageId: "flight-4a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            id: "flight-3b2",
+            optionKey: "ignore-review-patterns",
+            optionText: "Ignore the unusual comments and proceed because the offer is still attractive.",
+            feedback: "An attractive fare does not remove the need to verify the seller and booking.",
+            consequence: "You continue toward a transaction despite unresolved warning signs.",
+            nextStageId: "flight-4b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "flight-3c",
+        stageKey: "agent-rejects-airline-contact",
+        type: "decision",
+        title: "The agent tells you not to contact the airline",
+        prompt: "The agent says the airline will not recognise your booking until payment is complete and insists that all communication must remain with them. What should you do?",
+        isEntry: false,
+        stageOrder: 6,
+        options: [
+          {
+            id: "flight-3c1",
+            optionKey: "insist-on-official-confirmation",
+            optionText: "Do not pay through the agent. Contact the airline independently and proceed only if the booking and seller can be verified.",
+            feedback: "Correct. A seller should not prevent you from confirming a booking with the airline.",
+            consequence: "You retain control of the verification process and avoid an unverified transfer.",
+            nextStageId: "flight-4a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "flight-3c2",
+            optionKey: "accept-agent-only-process",
+            optionText: "Follow the agent's private process and send payment without contacting the airline.",
+            feedback: "Refusing independent verification is a serious warning sign. Do not rely solely on the seller's explanation.",
+            consequence: "You may pay for a booking that does not exist or is not valid.",
+            nextStageId: "flight-4b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "flight-3d",
+        stageKey: "payment-already-sent",
+        type: "decision",
+        title: "You have already transferred the money",
+        prompt: "After paying, the agent stops responding and no valid ticket appears in the airline's system. What should you do now?",
+        isEntry: false,
+        stageOrder: 7,
+        options: [
+          {
+            id: "flight-3d1",
+            optionKey: "report-payment-and-preserve-evidence",
+            optionText: "Contact your bank or payment provider promptly through an official channel, request guidance, and preserve the chats, account details, advert and transfer reference.",
+            feedback: "Correct. Promptly report the suspected fraud and ask what investigation or recall options may be available. Recovery is not guaranteed.",
+            consequence: "You preserve evidence and give the payment provider an opportunity to advise on next steps.",
+            nextStageId: "flight-caution",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            id: "flight-3d2",
+            optionKey: "pay-ticket-recovery-contact",
+            optionText: "Pay another person who messages you claiming they can recover the money or issue a replacement ticket for an extra fee.",
+            feedback: "An unsolicited recovery or replacement offer may be another scam. Deal directly with your bank and the airline through official channels.",
+            consequence: "You risk losing more money and exposing additional personal information.",
+            nextStageId: "flight-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "flight-safe",
+        stageKey: "verified-booking-outcome",
+        type: "outcome",
+        title: "You verified before booking",
+        prompt: "You checked the seller and confirmed the booking directly with the airline through an official channel before relying on it. Pay only through a verified booking route, review the passenger and travel details, and keep the official confirmation. If the seller cannot be verified, walk away and book through the airline or a trusted authorised agent.",
+        isEntry: false,
+        stageOrder: 8,
+        options: []
+      },
+      {
+        id: "flight-caution",
+        stageKey: "exposure-limited-outcome",
+        type: "outcome",
+        title: "You have limited further exposure",
+        prompt: "You paused the transaction or reported a suspicious payment. Keep the original advert, messages, phone number, account details, transfer receipt and any booking reference. Contact the airline independently to confirm whether any booking exists. If money was sent, contact your bank or payment provider promptly through an official channel. Do not assume a transfer can be reversed.",
+        isEntry: false,
+        stageOrder: 9,
+        options: []
+      },
+      {
+        id: "flight-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        title: "Your money or travel plans may be at risk",
+        prompt: "Do not send more money or share additional identity or payment details with the seller. Contact your bank or payment provider promptly through an official channel, and contact the airline independently to check the booking. Preserve the advert, chats, account details, receipts and booking reference. Report the suspected fraud to the platform and appropriate authorities. Be wary of anyone demanding a fee to recover your money.",
+        isEntry: false,
+        stageOrder: 10,
+        options: []
+      }
+    ]
   }
 ];
