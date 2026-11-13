@@ -36902,5 +36902,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "cloud-031-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You reduced access but did not fully assess the exposure", prompt: "The link may be restricted, but the organisation has not established what information was exposed or reviewed available evidence. Involve the security or privacy lead, document uncertainties and follow the organisation's incident and notification procedures.", isEntry: false, stageOrder: 6, options: [] },
       { id: "cloud-031-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer and business information may have been exposed", prompt: "Treat this as a potential data exposure incident. Restrict further access through the approved administrator process, preserve sharing settings, access logs, link history and relevant communications, and notify the designated security, privacy or data-protection lead and management promptly. Identify the types of information involved, the likely recipients and the time period, while being clear about what logs cannot prove. Follow the organisation's incident-response and applicable legal notification procedures. Do not make unsupported assurances that no one accessed or copied the files.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-invoice-attachment-032",
+    categoryId: "business-protection",
+    slug: "fake-invoice-malicious-attachment",
+    title: "A Fake Invoice Attachment Infects the Office Computer",
+    summary: "A staff member receives an unexpected invoice attachment disguised as a routine supplier document and is pressured to enable active content to view it.",
+    scenarioBrief: "You are an accounts assistant at a small construction and building-materials company in Port Harcourt. Near the end of the workday, an email arrives with the subject 'Outstanding invoice — urgent review'. The sender's display name resembles a regular supplier, but the email address is unfamiliar. The message claims that a ₦680,000 invoice is overdue and says the attached document must be opened before the supplier releases the next delivery. The attachment is named Invoice_Updated.xlsm. When you open it, a warning appears asking you to enable macros or active content to display the invoice correctly. You were not expecting a revised invoice, and the supplier's normal account contact has not mentioned any change. Your supervisor is away, but the delivery is scheduled for tomorrow morning.",
+    learnerContext: "Malicious attachments • Business email compromise • Malware prevention • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise unexpected invoice attachments and sender inconsistencies as potential malware and fraud indicators.",
+      "Understand why enabling macros or active content in an untrusted document can execute malicious code.",
+      "Verify invoice authenticity through established supplier contacts and approved payment processes.",
+      "Respond appropriately if a suspicious attachment has already been opened or activated."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-invoice-032",
+        promptTitle: "Inspect the suspicious invoice email and attachment",
+        instructions: "Review the fictional email summary and endpoint security notice. Identify the warning signs and decide what to do before opening or enabling anything in the attachment.",
+        simulatedEvidence: [
+          {
+            label: "Fictional supplier invoice email",
+            filename: "SIMULATED_supplier_invoice_email.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nFrom display name: A. Okoro — Regular Supplier Accounts\nSender address: accounts.supplier-review@example.invalid\nSubject: Outstanding invoice — urgent review\nMessage: Please open the attached revised invoice immediately. The delivery scheduled for tomorrow may be delayed if this is not confirmed today. If the spreadsheet asks you to enable content, please do so to display the full invoice.\nAttachment: Invoice_Updated.xlsm\nTraining clues: unfamiliar sender address; unexpected revised invoice; urgency; request to enable macros or active content.",
+            simulated: true
+          },
+          {
+            label: "Fictional endpoint security notice",
+            filename: "SIMULATED_endpoint_security_notice.txt",
+            content: "[SIMULATED SECURITY NOTICE — FICTIONAL]\nFile type: Macro-enabled spreadsheet (.xlsm).\nOrigin: External email attachment.\nUser action requested by document: Enable macros / active content.\nNo matching revised invoice is recorded in the purchasing system. No independent supplier confirmation is recorded.\nTraining clues: executable document content; no expected transaction; no independent verification.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-invoice-032-q1",
+            question: "What is the safest action when the spreadsheet asks you to enable macros?",
+            options: [
+              { id: "fake-invoice-032-q1-a", text: "Enable macros because the invoice is urgent and the supplier name looks familiar" },
+              { id: "fake-invoice-032-q1-b", text: "Do not enable active content; close the document and verify the invoice through the supplier contact already on company records" },
+              { id: "fake-invoice-032-q1-c", text: "Forward the attachment to colleagues so they can test whether it opens" }
+            ],
+            correctOptionId: "fake-invoice-032-q1-b",
+            explanation: "Macros and other active content can execute code. An unexpected attachment from an unverified sender should not be enabled. Verify the business request through a separate trusted channel."
+          },
+          {
+            id: "fake-invoice-032-q2",
+            question: "If you already enabled the macros, what should you do?",
+            options: [
+              { id: "fake-invoice-032-q2-a", text: "Continue working and wait to see whether the computer behaves strangely" },
+              { id: "fake-invoice-032-q2-b", text: "Report it immediately to IT/security, stop interacting with the file and follow the incident-response instructions, including isolating the device if directed" },
+              { id: "fake-invoice-032-q2-c", text: "Delete the email and attachment so nobody else sees them" }
+            ],
+            correctOptionId: "fake-invoice-032-q2-b",
+            explanation: "Enabling active content may have run code even if no obvious symptoms appear. Prompt reporting and containment help responders investigate and protect other systems while preserving evidence."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "invoice-032-1",
+        stageKey: "unexpected-invoice-attachment",
+        type: "decision",
+        title: "An urgent invoice arrives from an unfamiliar address",
+        prompt: "The email resembles a supplier's usual messages, but the sender address is unfamiliar and the attachment asks you to enable macros. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "invoice-032-1a", optionKey: "do-not-enable-verify-supplier", optionText: "Do not enable macros or active content. Close the document, preserve the email and verify the invoice using the supplier's established contact details.", feedback: "Correct. You avoid executing untrusted content and check the invoice independently.", consequence: "The business can confirm whether the invoice is genuine without exposing the workstation to unnecessary risk.", nextStageId: "invoice-032-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "invoice-032-1b", optionKey: "enable-macros-to-view", optionText: "Enable macros because the invoice is urgent and the delivery may be delayed.", feedback: "Urgency does not make an attachment safe. Enabling macros can execute code that steals information or compromises the device.", consequence: "Malicious code may run on the accounts workstation.", nextStageId: "invoice-032-2b", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "invoice-032-2a",
+        stageKey: "supplier-verification",
+        type: "decision",
+        title: "The supplier has no record of the revised invoice",
+        prompt: "You call the supplier using the number stored in your purchasing records. The supplier says it did not send the email and has not issued a revised invoice. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "invoice-032-2a1", optionKey: "report-and-preserve-email", optionText: "Report the attempted malware delivery to IT/security and your supervisor. Preserve the original email and attachment as evidence, and do not forward or open it outside approved security procedures.", feedback: "Correct. The supplier's denial confirms the message is suspicious. Reporting helps the business investigate and warn other staff.", consequence: "The organisation can block related messages and examine whether other employees were targeted.", nextStageId: "invoice-032-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "invoice-032-2a2", optionKey: "delete-without-reporting", optionText: "Delete the email quietly because you did not enable the macros.", feedback: "Deleting it without reporting removes useful evidence and leaves other staff exposed to similar messages.", consequence: "The business may miss a wider phishing or malware campaign.", nextStageId: "invoice-032-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      {
+        id: "invoice-032-2b",
+        stageKey: "macros-enabled",
+        type: "decision",
+        title: "You already enabled the attachment's active content",
+        prompt: "The spreadsheet opened after you enabled macros. You have not noticed anything unusual, but you now suspect the email is fake. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "invoice-032-2b1", optionKey: "stop-and-contact-security", optionText: "Stop using the file, report the action immediately and follow IT/security instructions. Do not enter passwords or continue working on the device; isolate it if the incident team directs you or the response plan requires it.", feedback: "Correct. Malicious activity may not be visible. Prompt escalation lets responders contain and examine the device safely.", consequence: "The organisation can investigate possible execution and protect connected systems and accounts.", nextStageId: "invoice-032-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "invoice-032-2b2", optionKey: "keep-working-until-symptoms", optionText: "Keep working because the computer has not displayed a warning or obvious problem.", feedback: "Malware can operate without obvious symptoms. Do not wait for visible damage before reporting a suspected execution.", consequence: "An attacker may have more time to access files or credentials.", nextStageId: "invoice-032-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "invoice-032-3a",
+        stageKey: "improve-attachment-controls",
+        type: "decision",
+        title: "The attempted malware delivery has been reported",
+        prompt: "Your supervisor asks what process change would best reduce the chance of another employee opening a malicious invoice. Which action is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "invoice-032-3a1", optionKey: "layered-email-and-document-controls", optionText: "Use email filtering and endpoint protection, restrict macros from internet-originated files where appropriate, train staff to report unexpected attachments and verify invoices through approved purchasing controls.", feedback: "Correct. Technical safeguards and clear verification procedures reduce the chance that one deceptive email compromises the business.", consequence: "The business improves its ability to prevent, detect and respond to malicious attachments.", nextStageId: "invoice-032-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "invoice-032-3a2", optionKey: "rely-only-on-file-extension", optionText: "Tell staff to trust spreadsheet attachments as long as the filename contains the supplier's name.", feedback: "Filenames and familiar names can be forged. Staff need layered controls and independent verification, not trust based on appearance.", consequence: "Attackers can repeat the same technique using another filename or sender identity.", nextStageId: "invoice-032-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "invoice-032-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped a malicious attachment before execution", prompt: "You refused to enable active content, verified the invoice through an established supplier contact, reported the attempt and preserved the evidence. Continue using layered email and endpoint controls, macro restrictions and approved invoice verification procedures.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "invoice-032-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided the immediate trap but left a reporting gap", prompt: "You did not complete the unsafe action, but the suspicious email was not properly reported or preserved. Notify IT/security and your supervisor, retain relevant evidence and help the organisation check whether other staff received the same message.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "invoice-032-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The workstation may have been exposed to malware", prompt: "Treat the event as a potential malware incident. Stop interacting with the attachment and notify IT/security immediately. Follow the organisation's containment instructions, including disconnecting the affected device from networks when directed or required by the incident plan. From a clean device, follow guidance to secure potentially exposed accounts and review relevant access. Preserve the original email, attachment, timestamps, sender details and security alerts. Do not delete files, run random cleanup tools or reconnect the workstation until the authorised response team has assessed it.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
