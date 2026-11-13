@@ -16601,4 +16601,196 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-location-001",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-photo-that-reveals-your-location",
+    "title": "The Photo That Reveals Your Location",
+    "summary": "A learner shares a celebratory photo online without noticing that the post reveals their current location and that their home may be unattended.",
+    "scenarioBrief": "You are attending a family celebration and upload a photo to your public social media profile. The picture includes a visible event banner, the venue name and a location tag. A friend comments that the post tells strangers exactly where you are. You must decide what to share, who should see it and how to reduce unnecessary exposure.",
+    "learnerContext": "You use social media to keep in touch with friends and family. Your profile is public because you sometimes share community updates. You have not reviewed your audience or location-sharing settings recently.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 6,
+    "learningObjectives": [
+      "Recognise how photos, captions and location tags can reveal personal information.",
+      "Choose an appropriate audience before publishing a social media post.",
+      "Reduce unnecessary real-time location exposure and review privacy settings."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "location-post-evidence",
+        "promptTitle": "Review the social media post",
+        "instructions": "Examine the simulated post and identify the information a stranger could learn from it.",
+        "simulatedEvidence": [
+          {
+            "label": "Public social media post",
+            "simulated": true,
+            "content": "Caption: Enjoying the family celebration at Sunrise Event Centre, 14 Market Road, Ugep. We are having a wonderful time!\nPhoto details visible: event banner with venue name; identifiable street sign; several family members; location tag enabled.\nAudience: Public.\nPost time: 2:15 p.m."
+          },
+          {
+            "label": "Profile privacy snapshot",
+            "simulated": true,
+            "content": "Account visibility: Public.\nLocation tagging: Enabled.\nStory audience: Public.\nRecent posts: Several posts show the user's neighbourhood and regular places."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "location-evidence-q1",
+            "question": "Which combination creates the clearest privacy concern?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The public audience, identifiable venue details and real-time location tag."
+              },
+              {
+                "id": "b",
+                "text": "The fact that the photo was taken with a smartphone."
+              },
+              {
+                "id": "c",
+                "text": "The use of a short celebratory caption."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Together, a public audience, identifiable location clues and a real-time tag can help strangers determine where you are. A photo does not need to contain an address in its caption to reveal a location."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "social-location-1",
+        "stageKey": "review-before-posting",
+        "type": "decision",
+        "title": "Your celebration photo is ready to post",
+        "prompt": "You notice that the photo shows the venue banner and a street sign. Your profile is public and the location tag is switched on. What should you do before publishing?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "social-location-1a",
+            "optionKey": "remove-location-and-limit-audience",
+            "optionText": "Remove the location tag, check the image for identifying details and share only with the intended audience.",
+            "feedback": "Correct. Review both the image and its metadata, then choose an audience deliberately before posting.",
+            "consequence": "You reduce unnecessary location exposure while still being able to share the moment.",
+            "nextStageId": "social-location-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "social-location-1b",
+            "optionKey": "post-publicly-immediately",
+            "optionText": "Publish it immediately because the event is public and there is nothing sensitive in the caption.",
+            "feedback": "A public venue can still reveal where you are at a particular time. The image and location tag may expose more than the caption.",
+            "consequence": "Strangers may learn your current whereabouts and identify people with you.",
+            "nextStageId": "social-location-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "social-location-2a",
+        "stageKey": "choose-post-audience",
+        "type": "decision",
+        "title": "Choose who can see the post",
+        "prompt": "You have removed the location tag. The post is still set to Public. Which audience setting is most appropriate for a personal family celebration?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "social-location-2a1",
+            "optionKey": "select-trusted-audience",
+            "optionText": "Select a trusted friends or family audience and check that the audience setting applies to this post.",
+            "feedback": "Correct. A limited audience is more suitable when the content is intended for people you know.",
+            "consequence": "You reduce exposure beyond the people you intended to share the moment with.",
+            "nextStageId": "social-location-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "social-location-2a2",
+            "optionKey": "keep-public-for-engagement",
+            "optionText": "Keep the post public so more people can like and comment on it.",
+            "feedback": "Reach and engagement are not the same as privacy. Public posts can be viewed, copied and reshared by people you do not know.",
+            "consequence": "The post remains accessible to a much wider audience than the family and friends you had in mind.",
+            "nextStageId": "social-location-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "social-location-2b",
+        "stageKey": "respond-to-location-exposure",
+        "type": "decision",
+        "title": "A friend points out the location clues",
+        "prompt": "The post is already public. A friend warns you that the venue and location tag reveal where you are. What is the best response?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "social-location-2b1",
+            "optionKey": "edit-or-remove-exposed-post",
+            "optionText": "Remove the location tag or take the post down, review who may have seen it and avoid sharing further real-time details.",
+            "feedback": "Correct. Reduce ongoing exposure promptly and avoid adding more information that identifies your whereabouts.",
+            "consequence": "You limit continued visibility, although people may already have viewed or copied the post.",
+            "nextStageId": "social-location-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "social-location-2b2",
+            "optionKey": "leave-post-and-add-details",
+            "optionText": "Leave it online and add more photos so viewers can see the full celebration.",
+            "feedback": "Adding more real-time details can increase the amount of information available about your location and activities.",
+            "consequence": "You extend the exposure and make it easier to build a picture of your movements.",
+            "nextStageId": "social-location-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "social-location-safe",
+        "stageKey": "privacy-controls-reviewed",
+        "type": "outcome",
+        "riskOutcomeScore": 10,
+        "title": "You share with privacy in mind",
+        "prompt": "You removed unnecessary location clues and limited the post to the intended audience. Review your account's privacy and tagging settings periodically, and remember that even restricted posts can be copied or reshared by viewers.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "social-location-risk",
+        "stageKey": "location-information-exposed",
+        "type": "outcome",
+        "riskOutcomeScore": 78,
+        "title": "Your real-time location remains widely visible",
+        "prompt": "The public post reveals identifiable location information while you are still there. Remove or restrict the post, review location and tagging permissions, and avoid publishing further real-time details. Remember that deleting a post cannot guarantee that nobody saved or copied it.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "social-location-contain",
+        "stageKey": "exposure-reduced-after-posting",
+        "type": "outcome",
+        "riskOutcomeScore": 38,
+        "title": "You reduce the exposure after publishing",
+        "prompt": "You removed the location clue and stopped adding real-time details. Some viewers may already have seen or saved the original post, so review your audience, tagging and location settings before sharing again.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
+  }
 ];
