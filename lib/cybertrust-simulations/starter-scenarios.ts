@@ -34209,4 +34209,128 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "it-support-009-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "An unauthorised person may have controlled your device", prompt: "Contact your organisation's IT or security team immediately through a trusted channel. Follow instructions to isolate the device, revoke remote sessions, review accounts and reset affected credentials from a known-clean device. Preserve the application name, download URL, session details, timestamps, caller number and messages. Contact affected service providers through official channels if personal or financial accounts may be exposed.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+
+  {
+    id: "ct-ai-voice-clone-family-emergency-010",
+    categoryId: "social-engineering",
+    slug: "ai-voice-clone-family-emergency-transfer",
+    title: "A Familiar Voice Calls Begging for Emergency Money",
+    summary: "A scammer uses an AI-generated or manipulated voice resembling someone you know to create panic and demand an urgent transfer.",
+    scenarioBrief: "At about 9:30 p.m., you receive a call from a number you do not recognise. The caller sounds exactly like your younger sister and says she has been involved in a road accident outside Uyo. She is crying, speaking quickly and asking you to send ₦180,000 to a bank account belonging to someone she calls a helper. The caller says her phone battery is almost dead and begs you not to call your parents because they will panic. You have heard short voice notes from your sister on social media, and the caller's voice sounds familiar. The call ends abruptly before you can ask many questions.",
+    learnerContext: "AI voice impersonation • Family emergency scam • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise that familiar-sounding voices can be cloned or manipulated.",
+      "Identify urgency, secrecy and unusual payment instructions as social engineering warning signs.",
+      "Verify an emergency through a separate, previously trusted contact route.",
+      "Preserve call and payment evidence and respond quickly if money has been sent."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-ai-voice-clone-010",
+        promptTitle: "Examine the suspicious emergency call",
+        instructions: "Review the fictional call transcript and payment follow-up. Identify what the caller is asking you to do and which details still need independent confirmation.",
+        simulatedEvidence: [
+          {
+            label: "Fictional emergency call transcript",
+            filename: "SIMULATED_family_voice_call.txt",
+            content: "[SIMULATED CALL TRANSCRIPT — FICTIONAL]\nCaller: Sounds like your sister\nClaim: Road accident near Uyo; needs immediate assistance\nPressure: Send ₦180,000 now; phone battery almost dead\nSecrecy: Do not call parents or other relatives\nTraining clues: unfamiliar caller number; emotional urgency; secrecy; no independently confirmed location or incident; familiar voice alone is not proof of identity.",
+            simulated: true
+          },
+          {
+            label: "Fictional payment follow-up",
+            filename: "SIMULATED_emergency_transfer_details.txt",
+            content: "[SIMULATED PAYMENT MESSAGE — FICTIONAL]\nPlease transfer the money to this helper's account. Do not delay to call anyone. I will explain everything when I get to the hospital.\nAccount holder: Unverified third party\nTraining clues: payment to an unrelated person; no independently verified hospital or emergency contact; pressure to avoid calling family.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ai-voice-clone-q1",
+            question: "Why should you not rely on the caller's familiar-sounding voice as proof?",
+            options: [
+              { id: "a", text: "A familiar voice can be cloned or manipulated, and the caller's identity has not been confirmed through another trusted route" },
+              { id: "b", text: "People involved in accidents always call from unknown numbers" },
+              { id: "c", text: "A caller who is crying cannot be trusted" }
+            ],
+            correctOptionId: "a",
+            explanation: "AI tools and edited recordings can imitate a person's voice. A familiar sound is only one clue, not authentication. Confirm the emergency through a separate contact method you already trust."
+          },
+          {
+            id: "ai-voice-clone-q2",
+            question: "What is the safest immediate response to this call?",
+            options: [
+              { id: "a", text: "Send a smaller amount first to show support" },
+              { id: "b", text: "End the call and contact your sister or another family member using a number already saved or independently known; verify the incident before transferring money" },
+              { id: "c", text: "Call back the number that contacted you and follow the caller's instructions" }
+            ],
+            correctOptionId: "b",
+            explanation: "Use a separate trusted route, such as your sister's saved number or another relative. If you cannot reach her, verify through independently located emergency or hospital contacts rather than the details supplied by the caller."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "voice-clone-010-1",
+        stageKey: "familiar-voice-emergency",
+        type: "decision",
+        title: "A familiar voice calls in distress",
+        prompt: "The caller sounds like your sister and says she has been in an accident. She urgently needs ₦180,000 sent to a helper. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "voice-clone-010-1a", optionKey: "pause-and-call-saved-number", optionText: "Do not transfer money yet. End the call and try your sister's saved number or another family contact you already trust.", feedback: "Correct. A familiar-sounding voice does not independently establish identity. Verify through a separate trusted route.", consequence: "You avoid allowing the caller's emotional pressure to determine the payment.", nextStageId: "voice-clone-010-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "voice-clone-010-1b", optionKey: "transfer-immediately", optionText: "Send the ₦180,000 immediately because the caller sounds exactly like your sister and says it is an emergency.", feedback: "A cloned or manipulated voice can sound convincing. Urgency is a reason to verify quickly, not to skip verification.", consequence: "You may send money to an account controlled by a scammer.", nextStageId: "voice-clone-010-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "voice-clone-010-2a",
+        stageKey: "independent-family-verification",
+        type: "decision",
+        title: "You try another trusted contact",
+        prompt: "Your sister's saved number rings without an answer. The caller sends a message saying you must not involve anyone else because the situation is dangerous. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "voice-clone-010-2a1", optionKey: "contact-family-independently", optionText: "Contact another close relative using their saved number and ask them to verify your sister's whereabouts. If needed, independently contact a relevant hospital or emergency service.", feedback: "Good. A caller's demand for secrecy is a manipulation tactic. Independent confirmation from another route is safer.", consequence: "You gather information without depending on the suspicious caller.", nextStageId: "voice-clone-010-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "voice-clone-010-2a2", optionKey: "obey-secrecy-demand", optionText: "Keep the matter secret and continue chatting only with the caller because they said involving family could make things worse.", feedback: "Secrecy isolates you from people who could quickly confirm the emergency. Do not let an unverified caller control who you contact.", consequence: "The scammer retains control over the information you receive.", nextStageId: "voice-clone-010-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "voice-clone-010-2b",
+        stageKey: "after-payment-pressure",
+        type: "decision",
+        title: "The caller asks for another transfer",
+        prompt: "After you send the first payment, the caller says the hospital requires another ₦95,000 and sends a second account number. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "voice-clone-010-2b1", optionKey: "stop-and-contact-bank", optionText: "Do not send more money. Contact your bank immediately through its official channel, explain the suspected fraud and preserve the transaction reference and messages.", feedback: "Correct. Stop further payments and report the transaction promptly. Your bank can explain what action may still be possible.", consequence: "You limit further exposure and begin a documented response.", nextStageId: "voice-clone-010-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "voice-clone-010-2b2", optionKey: "send-second-payment", optionText: "Send the extra amount because the first transfer may not be enough to secure treatment.", feedback: "A second urgent request to another account increases the warning signs. Do not continue paying without independently confirming the emergency.", consequence: "Your financial loss may increase.", nextStageId: "voice-clone-010-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "voice-clone-010-3a",
+        stageKey: "confirm-and-warn",
+        type: "decision",
+        title: "The real situation becomes clearer",
+        prompt: "Your aunt reaches your sister through her saved number. Your sister confirms she is safe at home and has not been in an accident. What should you do with the suspicious call and message?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "voice-clone-010-3a1", optionKey: "preserve-and-report", optionText: "Preserve the number, call time, messages and any voice recording you lawfully have. Report the impersonation attempt to your mobile provider or platform and warn family members without forwarding the suspicious payment details.", feedback: "Correct. Preserve useful evidence and alert others carefully so the same impersonation attempt is less likely to succeed.", consequence: "Your family can respond to further attempts and retain information for reporting.", nextStageId: "voice-clone-010-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "voice-clone-010-3a2", optionKey: "delete-and-ignore", optionText: "Delete the call history and messages immediately and say nothing because no money was lost.", feedback: "Keeping the evidence can help identify repeated attempts and warn others. Report the incident even when no payment was made.", consequence: "Useful information about the attempted impersonation may be lost.", nextStageId: "voice-clone-010-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "voice-clone-010-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the emergency before acting", prompt: "You refused to rely on a familiar voice alone, contacted family through saved numbers and confirmed the truth independently. Voice cloning makes it important to verify urgent requests through a separate trusted route. Preserve suspicious messages and warn relatives about the attempt.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "voice-clone-010-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided an immediate payment but left a gap", prompt: "You did not fully verify the caller or preserve all useful information. Contact family through known numbers, retain remaining call and message details, and report suspicious impersonation attempts. Do not let demands for secrecy stop you from checking an emergency.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "voice-clone-010-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Money may have been sent to an impersonator", prompt: "Stop all further transfers. Contact your bank immediately through its official channel and provide the transaction reference, recipient details, time and amount. Preserve the caller number, messages, voice notes and any lawful recording. Inform your family and report the suspected fraud through appropriate channels. Do not pay anyone who promises guaranteed recovery for an advance fee.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
