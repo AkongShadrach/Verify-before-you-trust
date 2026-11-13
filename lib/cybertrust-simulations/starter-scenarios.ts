@@ -16793,4 +16793,196 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-quizapp-002",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-viral-quiz-wants-your-social-account",
+    "title": "The Viral Quiz Wants Your Social Account",
+    "summary": "A popular personality quiz asks the learner to sign in with a social media account and grant access to profile information, friends and other account data.",
+    "scenarioBrief": "A quiz is trending among your friends. It promises to reveal which career suits your personality and encourages you to share the result. When you open it, the page asks you to sign in through your social media account. The permission screen requests access to your public profile, email address, friends list and permission to post on your behalf. You must decide whether the quiz needs that access and how to protect your account.",
+    "learnerContext": "You regularly use social media and sometimes try quizzes shared by friends. You recognise the platform's sign-in screen but have not checked which third-party apps are connected to your account.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 8,
+    "learningObjectives": [
+      "Evaluate third-party app permissions before authorising social media access.",
+      "Recognise when requested permissions are excessive for the service being offered.",
+      "Review and revoke unnecessary connected-app access and secure the account if access was misused."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "quiz-app-permission-evidence",
+        "promptTitle": "Inspect the quiz app's access request",
+        "instructions": "Review the simulated authorisation details and decide whether the requested access is proportionate to the quiz.",
+        "simulatedEvidence": [
+          {
+            "label": "Quiz app sign-in page",
+            "simulated": true,
+            "content": "App name: PersonalityPath Quiz.\nClaim: Discover your ideal career in 60 seconds.\nSign-in method: Continue with SocialConnect.\nThe page says the quiz result can be shared with friends."
+          },
+          {
+            "label": "Requested account permissions",
+            "simulated": true,
+            "content": "Requested access: View public profile; read email address; view friends list; create posts on your behalf.\nPublisher: PersonalityPath Labs.\nPrivacy policy link: Opens a separate page with no clear explanation of data retention or deletion.\nThe quiz does not explain why it needs permission to publish posts or view your friends list."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "quiz-app-permission-q1",
+            "question": "Which permission is least justifiable for a personality quiz that only needs to display a result?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Permission to create posts on your behalf."
+              },
+              {
+                "id": "b",
+                "text": "Permission to display the quiz result on the quiz page."
+              },
+              {
+                "id": "c",
+                "text": "Permission to let you choose whether to share the result manually."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A quiz does not need authority to publish content on your behalf to calculate or display a result. Grant only permissions that are necessary and proportionate, and avoid authorising unexplained access."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "quiz-app-1",
+        "stageKey": "evaluate-third-party-permissions",
+        "type": "decision",
+        "title": "The quiz requests access to your account",
+        "prompt": "The permission screen asks to view your profile, email and friends list, and to create posts on your behalf. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "quiz-app-1a",
+            "optionKey": "decline-and-check-necessity",
+            "optionText": "Do not authorise it yet. Check the publisher and privacy policy, and ask whether the quiz can work without the excessive permissions.",
+            "feedback": "Correct. A familiar sign-in provider does not make every third-party app trustworthy. Assess the app and each requested permission before granting access.",
+            "consequence": "You avoid giving an unverified quiz unnecessary access to your account and contacts.",
+            "nextStageId": "quiz-app-2a",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "quiz-app-1b",
+            "optionKey": "approve-because-platform-is-familiar",
+            "optionText": "Approve everything because the sign-in page belongs to a social media platform you already use.",
+            "feedback": "The platform authenticates the sign-in, but it does not guarantee that the third-party app will handle your data responsibly.",
+            "consequence": "The quiz may receive data and publishing privileges that are unrelated to its purpose.",
+            "nextStageId": "quiz-app-2b",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "quiz-app-2a",
+        "stageKey": "find-minimum-access",
+        "type": "decision",
+        "title": "You inspect the app's information",
+        "prompt": "The publisher provides no clear reason for needing your friends list or permission to publish posts. The quiz can also be completed without connecting an account. What is the safest choice?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "quiz-app-2a1",
+            "optionKey": "use-no-login-option",
+            "optionText": "Use the no-login option, or leave the quiz if it cannot work without unnecessary account access.",
+            "feedback": "Correct. The safest permission is the one you do not need to grant. A simple quiz should not require broad access to your social graph or posting privileges.",
+            "consequence": "You can avoid unnecessary data collection while keeping control of your account.",
+            "nextStageId": "quiz-app-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "quiz-app-2a2",
+            "optionKey": "grant-access-for-convenience",
+            "optionText": "Grant the permissions because the quiz is popular and promises a personalised result.",
+            "feedback": "Popularity and personalisation claims do not explain why an app needs access to your friends list or the ability to publish content.",
+            "consequence": "You expose more account information and capabilities than the quiz needs.",
+            "nextStageId": "quiz-app-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "quiz-app-2b",
+        "stageKey": "respond-after-authorisation",
+        "type": "decision",
+        "title": "You already approved the request",
+        "prompt": "You completed the quiz and later notice an unfamiliar post published from your account. What should you do first?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "quiz-app-2b1",
+            "optionKey": "revoke-app-and-secure-account",
+            "optionText": "Use the platform's official settings to revoke the quiz app's access, remove the unauthorised post, review recent account activity and change your password if compromise is suspected.",
+            "feedback": "Correct. Revoke the app's authorisation through the platform, then check for other suspicious activity and secure the account.",
+            "consequence": "You stop the app's authorised access and begin addressing activity that may have occurred through your account.",
+            "nextStageId": "quiz-app-contain",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "quiz-app-2b2",
+            "optionKey": "ignore-unfamiliar-post",
+            "optionText": "Ignore the post because the quiz probably shared it automatically and your password has not changed.",
+            "feedback": "An unexpected post is a sign to review connected-app access and account activity. An unchanged password does not prove that the account is safe.",
+            "consequence": "The app may retain access and continue acting with the permissions you granted.",
+            "nextStageId": "quiz-app-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "quiz-app-safe",
+        "stageKey": "third-party-access-avoided",
+        "type": "outcome",
+        "riskOutcomeScore": 10,
+        "title": "You keep control of your social account",
+        "prompt": "You avoided granting a third-party quiz unnecessary permissions and chose not to connect your account. Periodically review connected apps, remove access you no longer need and remember that a legitimate sign-in provider does not certify every app using it.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "quiz-app-risk",
+        "stageKey": "excessive-third-party-access",
+        "type": "outcome",
+        "riskOutcomeScore": 82,
+        "title": "Your account data or publishing access is exposed",
+        "prompt": "You granted permissions that were not necessary for the quiz. Open the social platform directly using its official app or website, revoke the third-party app's access, inspect recent activity and remove unauthorised posts. If you entered your password on a page rather than using the platform's genuine authorisation flow, change it immediately and enable multi-factor authentication.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      },
+      {
+        "id": "quiz-app-contain",
+        "stageKey": "third-party-access-revoked",
+        "type": "outcome",
+        "riskOutcomeScore": 35,
+        "title": "You revoke the app and begin securing your account",
+        "prompt": "You revoked the quiz app's access and reviewed account activity. Check for unfamiliar connected apps, sessions and profile changes, enable multi-factor authentication, and change your password if you suspect it was disclosed or reused. Continue monitoring for unexpected posts or messages.",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": []
+      }
+    ]
+  }
 ];
