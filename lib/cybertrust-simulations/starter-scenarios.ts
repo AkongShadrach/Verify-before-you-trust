@@ -21377,5 +21377,197 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-social-privacy-impersonation-019",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-fake-support-account-in-your-comments",
+    "title": "The Fake Support Account in Your Comments",
+    "summary": "A fake customer-support account replies to a public complaint and asks the user to send account details through a private message.",
+    "scenarioBrief": "You post a public comment asking a mobile service provider about an unexplained charge. A reply quickly appears from an account using the provider's logo and the name 'Customer Support'. It says it can resolve the issue immediately if you send your phone number, one-time password and a screenshot of your account page through direct message. The account also asks you to follow a second profile for faster assistance. You notice the provider's genuine page has a different username. You must decide how to respond and help other users avoid the same impersonation.",
+    "learnerContext": "You can inspect the public account details, report comments and contact the provider through its independently verified page or official app. You should never share one-time passwords, PINs or authentication codes with a support agent. Do not move the conversation to an account whose identity has not been verified.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Recognise fake customer-support accounts and impersonation in public comment threads.",
+      "Verify support profiles through official channels found independently.",
+      "Protect one-time passwords, PINs and account screenshots from disclosure.",
+      "Report impersonation and warn others without amplifying malicious links."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "fake-support-evidence",
+        "promptTitle": "Review the support reply",
+        "instructions": "Inspect the fictional public reply and identify the requests that should make you stop before responding.",
+        "simulatedEvidence": [
+          {
+            "label": "Public support reply",
+            "simulated": true,
+            "filename": "support-comment.txt",
+            "content": "[SIMULATED COMMENT] Hello valued customer! We can fix this charge immediately. Send your phone number, OTP and account screenshot to our support inbox. Follow @ProviderHelpFast for priority service."
+          },
+          {
+            "label": "Profile comparison",
+            "simulated": true,
+            "filename": "support-profile-comparison.txt",
+            "content": "The replying account uses the provider's logo but has a slightly different username, was created recently and is not linked from the provider's official website."
+          },
+          {
+            "label": "Provider security notice",
+            "simulated": true,
+            "filename": "official-support-notice.txt",
+            "content": "The provider's genuine support page warns customers never to share passwords, PINs or one-time verification codes with anyone, including people claiming to be staff."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "fake-support-q1",
+            "question": "Which part of the reply is the strongest warning sign?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The account asks for your one-time password and account screenshot through an unverified direct message."
+              },
+              {
+                "id": "b",
+                "text": "The account replies publicly to your question."
+              },
+              {
+                "id": "c",
+                "text": "The account uses a customer-support display name."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "One-time passwords and authentication codes must remain secret. A support agent does not need them to investigate a billing complaint."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "fake-support-1",
+        "stageKey": "protect-authentication-code",
+        "type": "decision",
+        "title": "The support account asks for your OTP",
+        "prompt": "The account says it needs your one-time password to verify your identity. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "fake-support-1a",
+            "optionKey": "refuse-to-share-otp",
+            "optionText": "Do not share the OTP, PIN or password. Stop the conversation and verify support through the provider's independently confirmed official channel.",
+            "feedback": "Correct. Authentication codes are intended for you alone. Sharing one can allow someone else to access or take over your account.",
+            "consequence": "Your authentication secret remains protected while you verify the support request.",
+            "nextStageId": "fake-support-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "fake-support-1b",
+            "optionKey": "send-otp-for-fast-support",
+            "optionText": "Send the OTP because the account says it needs the code to confirm you are the account owner.",
+            "feedback": "An OTP can authorise a login, transaction or account change. A person claiming to be support should never ask you to disclose it.",
+            "consequence": "The impersonator may use the code to access or take control of your account.",
+            "nextStageId": "fake-support-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 28
+          }
+        ]
+      },
+      {
+        "id": "fake-support-2",
+        "stageKey": "verify-official-support-profile",
+        "type": "decision",
+        "title": "The profile uses the provider's logo",
+        "prompt": "The account looks familiar, but its username differs from the provider's genuine page. How should you verify it?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "fake-support-2a",
+            "optionKey": "use-independent-official-channel",
+            "optionText": "Open the provider's official app or independently locate its verified page and use the support contact details published there.",
+            "feedback": "Correct. Logos and display names can be copied. Use a trusted channel that you locate independently of the suspicious reply.",
+            "consequence": "You can continue the billing enquiry without relying on the impersonating account.",
+            "nextStageId": "fake-support-3",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "fake-support-2b",
+            "optionKey": "trust-logo-and-display-name",
+            "optionText": "Trust the account because it uses the provider's logo and calls itself Customer Support.",
+            "feedback": "A copied logo and convincing display name do not establish that an account belongs to the provider.",
+            "consequence": "You may disclose information to an impersonator.",
+            "nextStageId": "fake-support-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "fake-support-3",
+        "stageKey": "report-and-warn-about-impersonation",
+        "type": "decision",
+        "title": "Other customers are replying to the fake account",
+        "prompt": "You see other users asking the account for help. What should you do?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "fake-support-3a",
+            "optionKey": "report-account-and-post-safe-warning",
+            "optionText": "Report the impersonating account through the platform and post a brief warning telling users not to share OTPs or follow the suspicious profile, directing them to the provider's verified support channel.",
+            "feedback": "Correct. Reporting helps the platform review the account, while a short warning gives other customers a safe next step without spreading the malicious contact details.",
+            "consequence": "Other users are alerted and the impersonation can be reported through the proper channel.",
+            "nextStageId": "fake-support-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "fake-support-3b",
+            "optionKey": "repost-malicious-link-for-awareness",
+            "optionText": "Copy the suspicious profile link into several community groups and ask people to test whether it is genuine.",
+            "feedback": "Reposting the link may drive more people to the impersonator. Do not turn a warning into additional promotion of the suspicious account.",
+            "consequence": "The fake support profile receives more attention and potential victims.",
+            "nextStageId": "fake-support-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "fake-support-safe",
+        "stageKey": "support-impersonation-avoided",
+        "type": "outcome",
+        "title": "You avoid the fake support account",
+        "riskOutcomeScore": 11,
+        "prompt": "You kept your OTP private, verified the provider through an independent official channel and reported the impersonating profile. Continue to treat unexpected support messages cautiously. Genuine support should not ask you to disclose one-time codes, PINs or passwords. If you already shared a code, contact the provider immediately through its official channel and secure the affected account.",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": []
+      },
+      {
+        "id": "fake-support-risk",
+        "stageKey": "support-impersonation-exposure",
+        "type": "outcome",
+        "title": "The impersonator gains an opportunity",
+        "riskOutcomeScore": 88,
+        "prompt": "You may have disclosed an authentication code or amplified an unverified support account. Stop responding. If you shared an OTP or password, contact the provider immediately using its official app or independently verified contact details, change affected credentials where possible, review account activity and report unauthorised transactions or changes promptly. Do not send further screenshots, codes or personal details.",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": []
+      }
+    ]
   }
 ];
