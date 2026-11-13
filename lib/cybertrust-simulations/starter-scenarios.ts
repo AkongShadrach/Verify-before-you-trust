@@ -29911,4 +29911,283 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-crypto-pi-wallet-device-repair-shop-access-038",
+  "categoryId": "crypto-wallet-and-pi-network-safety",
+  "slug": "pi-wallet-device-repair-shop-access",
+  "title": "A Phone Repairer Wants to Access Your Pi Wallet",
+  "summary": "A repair technician asks for the phone unlock code and gets access to an already-unlocked wallet app and sensitive account information.",
+  "scenarioBrief": "Your Android phone develops a charging fault, so you take it to a local repair shop. The technician says they need your screen lock PIN and several minutes with the phone to test it. Your Pi Wallet app is still signed in, and private notifications are visible on the lock screen. The technician insists that giving them unrestricted access is the only way to complete the repair. You must decide how to protect your wallet and personal information while still getting the phone repaired.",
+  "learnerContext": "Cryptocurrency safety • Pi Network • Mobile device security • Nigeria",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 7,
+  "learningObjectives": [
+    "Recognise the risk of handing an unlocked phone or screen-lock credentials to an untrusted repair provider.",
+    "Protect wallet access, sensitive notifications and account sessions before handing over a device.",
+    "Use supervised repair practices and minimise access to personal data during servicing.",
+    "Respond safely if a device was accessed or wallet information may have been exposed."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "ev-pi-repair-access-038",
+      "promptTitle": "Inspect the repair request and device exposure",
+      "instructions": "Review the simulated repair-shop message, phone lock-screen settings and recent account activity. Identify what the technician is asking to access and decide how to protect the wallet before repair.",
+      "simulatedEvidence": [
+        {
+          "label": "Repair shop message",
+          "simulated": true,
+          "filename": "repair-technician-request.txt",
+          "content": "[SIMULATED CHAT] Technician: Bring the phone tomorrow. Leave it unlocked and send me your screen PIN so I can test charging, install a diagnostic app and check whether your apps are working. You can collect it later. Training clue: unrestricted access and requests for your unlock PIN are not automatically necessary for a charging-port repair."
+        },
+        {
+          "label": "Phone lock-screen preview settings",
+          "simulated": true,
+          "filename": "lock-screen-notification-settings.txt",
+          "content": "[SIMULATED ANDROID SETTINGS] Lock-screen notifications: Show all notification content. Wallet and email notifications may display sender names and message previews while the phone is locked. Training clue: visible previews can expose private information to people nearby."
+        },
+        {
+          "label": "Unexpected app and account activity",
+          "simulated": true,
+          "filename": "device-activity-review.txt",
+          "content": "[SIMULATED DEVICE REVIEW] After collecting the phone, you notice an unfamiliar app installation and a new account session notification. You cannot yet confirm whether the technician accessed your wallet. Training clue: preserve evidence and investigate from a trusted device; do not assume the app installation proves wallet funds were transferred."
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "pi-repair-q1",
+          "question": "What is the safest approach before leaving your phone for repair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Give the technician your PIN and wallet passphrase because repair staff need full access."
+            },
+            {
+              "id": "b",
+              "text": "Back up important data, remove or secure access to sensitive apps and information, disable notification previews, and use a reputable repair provider with supervised or limited access where possible."
+            },
+            {
+              "id": "c",
+              "text": "Write the PIN on the phone case so the technician does not forget it."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A repair provider should not need your wallet passphrase. Minimise access to sensitive apps and data, and do not hand over credentials unnecessarily. Follow device-maker guidance for repair or maintenance modes where available."
+        },
+        {
+          "id": "pi-repair-q2",
+          "question": "You collect the phone and find an unfamiliar app and a new account-session alert. What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ignore the alerts because the phone is physically back with you."
+            },
+            {
+              "id": "b",
+              "text": "Open the unfamiliar app and enter your wallet passphrase to check whether it is safe."
+            },
+            {
+              "id": "c",
+              "text": "Preserve the alerts, stop using the suspicious app, review account sessions from a trusted device and follow official wallet guidance if access may have been exposed."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Treat unexplained changes as a possible compromise. Preserve evidence, investigate through trusted settings and official channels, and never enter or disclose the wallet passphrase to an unknown app or technician."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "pi-repair-shop-device-access-038-d1",
+      "stageKey": "repairer-requests-pin",
+      "type": "decision",
+      "title": "The technician asks for your phone PIN",
+      "prompt": "At the repair shop, the technician says they need your screen lock PIN and unrestricted access to test a charging fault. What should you do?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "pi-repair-shop-device-access-038-d1a",
+          "optionKey": "refuse-share-pin",
+          "optionText": "Do not share your screen PIN or wallet passphrase. Ask what specific test requires access and whether the repair can be completed with you present or with limited access.",
+          "feedback": "Correct. A screen PIN protects the entire device. A repairer should not automatically receive unrestricted access, and your wallet passphrase must never be shared.",
+          "consequence": "You keep control of your credentials while asking for a safer repair process.",
+          "nextStageId": "pi-repair-shop-device-access-038-d2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d1b",
+          "optionKey": "hand-over-pin",
+          "optionText": "Give the technician your PIN and leave the phone unlocked because they say it is standard procedure.",
+          "feedback": "Unrestricted access can expose signed-in apps, private messages, files and account sessions. Do not assume this level of access is necessary.",
+          "consequence": "The technician may be able to inspect sensitive information or access an already-unlocked wallet app.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 40
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d1c",
+          "optionKey": "share-wallet-phrase",
+          "optionText": "Give the technician your Pi wallet passphrase as well so they can confirm that the wallet app works.",
+          "feedback": "A technician has no legitimate need for your wallet recovery phrase. Anyone who obtains it may be able to control the wallet.",
+          "consequence": "You disclose the secret that protects your wallet.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 50
+        }
+      ]
+    },
+    {
+      "id": "pi-repair-shop-device-access-038-d2",
+      "stageKey": "prepare-device-for-repair",
+      "type": "decision",
+      "title": "Prepare the phone before repair",
+      "prompt": "The shop agrees to let you prepare the phone first. Which steps best reduce exposure?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "pi-repair-shop-device-access-038-d2a",
+          "optionKey": "minimise-sensitive-access",
+          "optionText": "Back up essential data, sign out of or secure sensitive apps where practical, hide notification content, remove unnecessary sensitive files and use an available manufacturer-supported repair or maintenance mode.",
+          "feedback": "Correct. Minimise personal data and app access. Device-specific repair modes can help limit what a technician can see, where supported.",
+          "consequence": "You reduce the amount of personal and wallet-related information available during servicing.",
+          "nextStageId": "pi-repair-shop-device-access-038-d3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d2b",
+          "optionKey": "leave-wallet-open",
+          "optionText": "Leave the Pi Wallet and email open so the technician can test all the apps while you are away.",
+          "feedback": "Leaving sensitive apps open gives unnecessary access to wallet and account information.",
+          "consequence": "A person with physical access may view sensitive information or misuse an active session.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 35
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d2c",
+          "optionKey": "store-pin-near-phone",
+          "optionText": "Write your PIN on a piece of paper and place it inside the phone case for the technician.",
+          "feedback": "This makes the unlock code available to anyone handling the phone and defeats the purpose of the screen lock.",
+          "consequence": "The technician or another person may gain unrestricted access to the device.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 40
+        }
+      ]
+    },
+    {
+      "id": "pi-repair-shop-device-access-038-d3",
+      "stageKey": "review-after-repair",
+      "type": "decision",
+      "title": "You notice unfamiliar changes after repair",
+      "prompt": "You collect the phone and discover an unfamiliar app and a new account-session notification. What should you do first?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "pi-repair-shop-device-access-038-d3a",
+          "optionKey": "preserve-and-investigate",
+          "optionText": "Preserve screenshots and alerts, avoid opening the unfamiliar app, and review account sessions and device settings from a trusted device. Seek trusted technical help to inspect the phone.",
+          "feedback": "Correct. Preserve evidence and investigate from a trusted environment. Do not enter wallet secrets into an app you cannot verify.",
+          "consequence": "You can investigate possible unauthorised access without exposing more credentials.",
+          "nextStageId": "pi-repair-shop-device-access-038-d4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -10
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d3b",
+          "optionKey": "test-app-with-phrase",
+          "optionText": "Open the unfamiliar app and enter your Pi wallet passphrase to see whether it is connected to your wallet.",
+          "feedback": "That could disclose the passphrase to malicious software. Never test an unknown app with wallet credentials.",
+          "consequence": "You may expose your wallet secret to the very app you need to investigate.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d3c",
+          "optionKey": "delete-evidence",
+          "optionText": "Delete the app and all notifications immediately without recording what happened.",
+          "feedback": "Removing suspicious software may be necessary, but first preserve relevant evidence where safe to do so. Also review account access.",
+          "consequence": "You may lose useful evidence and overlook other unauthorised sessions or changes.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 3,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "pi-repair-shop-device-access-038-d4",
+      "stageKey": "wallet-access-may-be-exposed",
+      "type": "decision",
+      "title": "You suspect the wallet may have been accessed",
+      "prompt": "You cannot confirm whether the technician opened your wallet. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "pi-repair-shop-device-access-038-d4a",
+          "optionKey": "official-guidance-and-report",
+          "optionText": "Use a trusted device to review relevant account security, follow official Pi Wallet guidance if the passphrase or wallet access may have been exposed, preserve transaction details and report suspected misuse through appropriate official channels.",
+          "feedback": "Correct. Treat possible credential exposure seriously, use trusted official guidance and preserve evidence. Never send the passphrase to a technician or recovery agent.",
+          "consequence": "You reduce further exposure and retain information needed to investigate the incident.",
+          "nextStageId": "pi-repair-shop-device-access-038-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -15
+        },
+        {
+          "id": "pi-repair-shop-device-access-038-d4b",
+          "optionKey": "ask-technician-for-recovery",
+          "optionText": "Message the technician and send your wallet passphrase so they can check whether they changed anything.",
+          "feedback": "Never disclose the wallet passphrase. The technician is not a trusted wallet-security channel, and sharing the phrase could give someone control of the wallet.",
+          "consequence": "You may turn a possible device-access incident into a direct wallet compromise.",
+          "nextStageId": "pi-repair-shop-device-access-038-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 45
+        }
+      ]
+    },
+    {
+      "id": "pi-repair-shop-device-access-038-safe",
+      "stageKey": "device-access-limited",
+      "type": "outcome",
+      "title": "You Protected Your Wallet During the Repair",
+      "riskOutcomeScore": 8,
+      "prompt": "You refused to disclose credentials, limited the technician's access, prepared the phone and investigated unfamiliar activity from a trusted device. Continue using reputable repair providers, keep wallet secrets private and review device and account security after servicing.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "pi-repair-shop-device-access-038-risk",
+      "stageKey": "device-or-wallet-access-compromised",
+      "type": "outcome",
+      "title": "Your Phone or Wallet May Have Been Exposed",
+      "riskOutcomeScore": 98,
+      "prompt": "Unrestricted device access or disclosure of the wallet passphrase may expose sensitive information or wallet assets. Stop using suspicious apps, secure accounts from a trusted device, preserve evidence and follow official wallet guidance. Never share the passphrase or pay someone promising guaranteed recovery.",
+      "isEntry": false,
+      "stageOrder": 6,
+      "options": []
+    }
+  ]
+}
 ];
