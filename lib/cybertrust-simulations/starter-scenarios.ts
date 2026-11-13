@@ -32687,4 +32687,237 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+,
+  {
+    id: "ct-fake-police-arrest-bail-demand-003",
+    categoryId: "social-engineering",
+    slug: "fake-police-officer-arrest-bail-demand",
+    title: "A Caller Claims Your Relative Has Been Arrested",
+    summary: "A caller impersonating a police or anti-fraud officer demands an urgent transfer to secure a relative's release and warns you not to contact anyone else.",
+    scenarioBrief: "You receive a call from a person who claims to be an officer at a police command. He says your cousin has been detained after an incident and that the family must send ₦120,000 immediately for 'bail processing'. He gives you a personal bank account number and says the matter will become worse if you contact other relatives or visit the station. He knows your cousin's name and the town where your family lives.",
+    learnerContext: "Authority impersonation • Emergency pressure • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise authority impersonation, secrecy demands and urgent payment pressure.",
+      "Verify an alleged arrest through independently located official channels and trusted contacts.",
+      "Avoid transferring money to personal accounts based solely on an unsolicited caller's claims.",
+      "Preserve evidence and seek appropriate assistance if threats or extortion continue."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-police-bail-003",
+        promptTitle: "Inspect the alleged arrest and payment demand",
+        instructions: "Review the fictional call notes and follow-up message. Separate claims that can be checked from pressure tactics designed to stop independent verification.",
+        simulatedEvidence: [
+          {
+            label: "Fictional call transcript",
+            filename: "SIMULATED_arrest_bail_call.txt",
+            content: "[SIMULATED CALL — FICTIONAL OFFICER]\\nCaller: Your cousin has been brought in. We can settle this quickly if you send ₦120,000 now.\\nCaller: Do not call your family or come to the station. If you delay, things will get worse.\\nTraining clues: unsolicited authority claim; urgent payment demand; secrecy; threat; no independently verifiable case details.",
+            simulated: true
+          },
+          {
+            label: "Fictional payment instruction",
+            filename: "SIMULATED_bail_payment_request.txt",
+            content: "[SIMULATED MESSAGE — NOT AN OFFICIAL NOTICE]\\nSend the money to this personal account immediately. Use the narration 'documentation'. Send proof of payment here and do not speak to anyone else about this matter.\\nTraining clues: personal account; informal payment instruction; secrecy; pressure to provide proof.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-police-q1",
+            question: "Which combination of details most strongly suggests an impersonation or extortion attempt?",
+            options: [
+              { id: "a", text: "The caller knows your cousin's name and town" },
+              { id: "b", text: "The caller demands an urgent transfer to a personal account and tells you not to verify with anyone" },
+              { id: "c", text: "The caller says the matter is serious" }
+            ],
+            correctOptionId: "b",
+            explanation: "A name or location may be publicly known or obtained from others. An urgent personal-account payment demand combined with secrecy and threats is a strong warning sign. Verify the alleged arrest independently before taking action."
+          },
+          {
+            id: "fake-police-q2",
+            question: "What is the safest way to check whether your relative has actually been detained?",
+            options: [
+              { id: "a", text: "Call the number the caller gives you and ask them to confirm the arrest" },
+              { id: "b", text: "Send a small amount first to prove you are cooperating" },
+              { id: "c", text: "Contact your relative and trusted family members, and independently locate the relevant station's official contact details" }
+            ],
+            correctOptionId: "c",
+            explanation: "Do not use contact details supplied by the suspicious caller as your only source. Reach your relative or trusted family members and use independently verified official channels to establish the facts."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "police-imp-003-1",
+        stageKey: "arrest-call",
+        type: "decision",
+        title: "The alarming call",
+        prompt: "The caller claims your cousin has been arrested and demands ₦120,000 immediately. He warns you not to call your family. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "police-imp-003-1a",
+            optionKey: "pause-and-verify",
+            optionText: "Do not transfer money. End the call and try your cousin or another trusted family member using a number you already know.",
+            feedback: "Correct. A serious claim deserves prompt checking, not an unverified payment. Use contact details you already trust.",
+            consequence: "You begin verifying the alleged arrest without following the caller's instructions.",
+            nextStageId: "police-imp-003-2a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -12
+          },
+          {
+            id: "police-imp-003-1b",
+            optionKey: "pay-to-help",
+            optionText: "Transfer the money immediately because the caller sounds official and says your cousin is in danger.",
+            feedback: "A confident voice and knowledge of personal details do not establish official identity. Scammers use fear to rush payments.",
+            consequence: "You may send money to an impersonator and encourage further demands.",
+            nextStageId: "police-imp-003-2b",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "police-imp-003-2a",
+        stageKey: "independent-family-check",
+        type: "decision",
+        title: "You contact the family",
+        prompt: "Your cousin does not answer. Another relative says they have not heard anything. The caller rings again and insists you must pay before you can ask questions. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "police-imp-003-2a1",
+            optionKey: "verify-official-station",
+            optionText: "Independently locate the relevant police station's official contact details and ask trusted family to help verify the claim.",
+            feedback: "Good. Use official details you find independently, not a number or contact supplied by the caller.",
+            consequence: "You seek confirmation through sources outside the caller's control.",
+            nextStageId: "police-imp-003-3a",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -8
+          },
+          {
+            id: "police-imp-003-2a2",
+            optionKey: "call-supplied-number",
+            optionText: "Call the number the caller sends you because it may connect directly to the station.",
+            feedback: "That number may be controlled by the same person or an accomplice. Find official contact details independently.",
+            consequence: "You risk receiving false confirmation from someone involved in the deception.",
+            nextStageId: "police-imp-003-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "police-imp-003-2b",
+        stageKey: "after-payment-demand",
+        type: "decision",
+        title: "The caller asks for more money",
+        prompt: "After you send the first transfer, the caller demands another ₦80,000 and says the first payment covered only 'documentation'. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "police-imp-003-2b1",
+            optionKey: "stop-payment-report",
+            optionText: "Stop all further payments, contact your bank immediately through an official channel and preserve the transfer details and messages.",
+            feedback: "Correct. Do not let the first payment pressure you into sending more. Contact your bank quickly and keep evidence.",
+            consequence: "You may limit further loss and give the bank information it can use to review the transfer.",
+            nextStageId: "police-imp-003-risk",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -5
+          },
+          {
+            id: "police-imp-003-2b2",
+            optionKey: "pay-second-demand",
+            optionText: "Send the additional amount because you have already paid and want the matter to end.",
+            feedback: "A previous payment does not prove the demand is genuine. Repeated invented fees are a common extortion pattern.",
+            consequence: "You may suffer additional financial loss.",
+            nextStageId: "police-imp-003-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "police-imp-003-3a",
+        stageKey: "independent-verification-result",
+        type: "decision",
+        title: "You obtain independent information",
+        prompt: "A family member reaches your cousin, who confirms they are safe and have not been arrested. What should you do about the caller?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          {
+            id: "police-imp-003-3a1",
+            optionKey: "preserve-and-report",
+            optionText: "Save the call details and messages, warn your family through a trusted channel, block the caller and report the suspected impersonation through appropriate official channels.",
+            feedback: "Correct. Preserve evidence and alert others without continuing to engage with the caller.",
+            consequence: "Your family can recognise and report further attempts using the same story.",
+            nextStageId: "police-imp-003-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "police-imp-003-3a2",
+            optionKey: "argue-and-threaten",
+            optionText: "Keep the caller on the phone and threaten them until they reveal their identity.",
+            feedback: "Confronting the caller may expose you to more manipulation or harassment. Preserve evidence and report instead.",
+            consequence: "The caller may continue pressuring you or gather more information.",
+            nextStageId: "police-imp-003-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 8
+          }
+        ]
+      },
+      {
+        id: "police-imp-003-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        riskOutcomeScore: 12,
+        title: "You verified the claim before acting",
+        prompt: "You refused to pay an unverified caller, checked with trusted family members and independently located official channels. You preserved the suspicious contact details and warned relatives. If a real detention or legal matter is confirmed, seek appropriate legal assistance and follow verified official procedures rather than paying an unsolicited personal account.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "police-imp-003-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        riskOutcomeScore: 48,
+        title: "You avoided payment but need to close the loop",
+        prompt: "You did not transfer money, but arguing with the caller can prolong contact and create further risk. Stop engaging, preserve the call log and messages, warn trusted family members and verify any genuine legal matter through independently located official channels.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "police-imp-003-risk",
+        stageKey: "high-risk-outcome",
+        type: "outcome",
+        riskOutcomeScore: 92,
+        title: "The payment demand has caused financial risk",
+        prompt: "Do not send more money. Contact your bank immediately through its official app or independently verified number, explain that you may have been deceived and ask what steps are available to report or attempt to restrict the transfer. Preserve receipts, account details, call logs and messages. Verify the alleged arrest independently and report threats or extortion through appropriate official channels. Be cautious of anyone demanding an advance fee to recover the money.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
 ];
