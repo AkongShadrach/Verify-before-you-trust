@@ -23084,5 +23084,164 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "options": []
       }
     ]
+  },
+  {
+    "id": "ct-banking-pos-sim-sms-009",
+    "categoryId": "banking-payments-and-pos-safety",
+    "slug": "the-bank-alert-that-came-from-a-stranger",
+    "title": "The Bank Alert That Came from a Stranger",
+    "summary": "A shop owner receives a convincing payment notification from an unfamiliar number and must verify whether a customer has actually paid.",
+    "scenarioBrief": "You sell food items at a roadside shop. A customer says they have transferred ₦7,500 and shows you a message that looks like a bank credit alert. The message arrives from a regular mobile number rather than your bank's usual sender name. It includes your name, the amount and a transaction reference. Your own bank app has not shown any credit. The customer says network delays are common and asks you to release the items while the alert updates. You need to decide what to trust before handing over the goods.",
+    "learnerContext": "SMS messages can be spoofed, edited or sent from ordinary numbers. Never rely on a customer's screenshot or forwarded message as proof of payment. Confirm incoming funds in your own bank app or transaction history, and contact your bank through official channels if needed.",
+    "difficulty": "beginner",
+    "estimatedMinutes": 9,
+    "learningObjectives": [
+      "Recognise suspicious payment notifications sent from unfamiliar phone numbers.",
+      "Distinguish a message that resembles a bank alert from a confirmed account credit.",
+      "Verify incoming payments in the recipient's own bank account before releasing goods.",
+      "Respond calmly to payment pressure and preserve relevant transaction evidence."
+    ],
+    "moduleSlug": null,
+    "lessonId": null,
+    "xpReward": null,
+    "evidencePrompts": [
+      {
+        "id": "bank-alert-sms-evidence",
+        "promptTitle": "Check the payment notification",
+        "instructions": "Review the customer's message and your own account status. Identify which evidence confirms whether the money has arrived.",
+        "simulatedEvidence": [
+          {
+            "label": "Message shown by customer",
+            "simulated": true,
+            "filename": "customer-payment-message.txt",
+            "content": "[SIMULATED SMS FROM +234 803 555 0192] CREDIT ALERT! Your account has been credited with NGN 7,500.00. Sender: Customer. Ref: 829104772. Thank you for banking with us."
+          },
+          {
+            "label": "Merchant bank app",
+            "simulated": true,
+            "filename": "merchant-bank-app.txt",
+            "content": "[SIMULATED BANK APP] Available balance unchanged. Recent transactions: no incoming credit of ₦7,500.00. Last successful credit: yesterday at 16:22."
+          },
+          {
+            "label": "Customer's explanation",
+            "simulated": true,
+            "filename": "customer-explanation.txt",
+            "content": "[SIMULATED STATEMENT] 'The alert has entered. It is probably your network. Please give me the food now; I have shown you the message.'"
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "bank-alert-sms-q1",
+            "question": "What is the safest way to confirm that the customer has paid?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Check your own bank app or transaction history for the actual credit."
+              },
+              {
+                "id": "b",
+                "text": "Accept the SMS because it contains your name, amount and a reference number."
+              },
+              {
+                "id": "c",
+                "text": "Release the goods because the customer has shown you the message."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A message from an unfamiliar number can imitate a bank alert. Only confirm payment when the credit appears in your own account records."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "bank-alert-sms-1",
+        "stageKey": "verify-credit-in-own-account",
+        "type": "decision",
+        "title": "The customer shows you a bank-looking SMS",
+        "prompt": "The message says ₦7,500 has been credited, but it came from an ordinary phone number. What should you do?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "bank-alert-sms-1a",
+            "optionKey": "check-own-account",
+            "optionText": "Open your own bank app or transaction history and check whether the ₦7,500 credit has actually arrived.",
+            "feedback": "Correct. Your own account record is the reliable confirmation. Do not rely on the sender's message or screenshot.",
+            "consequence": "You verify payment independently before releasing the goods.",
+            "nextStageId": "bank-alert-sms-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -14
+          },
+          {
+            "id": "bank-alert-sms-1b",
+            "optionKey": "trust-customer-message",
+            "optionText": "Accept the SMS as proof because it includes your name, the amount and a transaction reference.",
+            "feedback": "These details can be copied into a fake message. A convincing alert does not prove that your account has been credited.",
+            "consequence": "You may release goods without receiving payment.",
+            "nextStageId": "bank-alert-sms-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 22
+          }
+        ]
+      },
+      {
+        "id": "bank-alert-sms-2",
+        "stageKey": "resist-release-pressure",
+        "type": "decision",
+        "title": "The customer asks you to release the goods",
+        "prompt": "Your balance has not changed. The customer says network delays are normal and asks you to trust the SMS. What should you do?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "bank-alert-sms-2a",
+            "optionKey": "wait-for-confirmed-credit",
+            "optionText": "Politely explain that you can release the goods once the credit appears in your account. Offer to wait while the customer checks with their bank.",
+            "feedback": "Correct. A consistent payment rule protects your business. Do not let urgency replace confirmation.",
+            "consequence": "Your goods remain safe while the payment is unresolved.",
+            "nextStageId": "bank-alert-sms-safe",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -12
+          },
+          {
+            "id": "bank-alert-sms-2b",
+            "optionKey": "release-on-sms-proof",
+            "optionText": "Release the goods because the customer has shown a detailed message and says the credit is delayed.",
+            "feedback": "A detailed message can still be fake. Wait until your own account confirms the money has arrived.",
+            "consequence": "You may lose the goods without receiving payment.",
+            "nextStageId": "bank-alert-sms-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 24
+          }
+        ]
+      },
+      {
+        "id": "bank-alert-sms-safe",
+        "stageKey": "fake-alert-payment-not-released",
+        "type": "outcome",
+        "title": "You verify the payment before releasing goods",
+        "riskOutcomeScore": 12,
+        "prompt": "You checked your own bank account and did not rely on a message from an unfamiliar number. Keep your payment policy consistent: release goods only after the funds are confirmed in your own account. If the customer insists they were debited, they should contact their bank through official channels. Preserve the message if you suspect an attempted scam.",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": []
+      },
+      {
+        "id": "bank-alert-sms-risk",
+        "stageKey": "fake-alert-payment-exposure",
+        "type": "outcome",
+        "title": "The fake alert may cost your business",
+        "riskOutcomeScore": 84,
+        "prompt": "The message does not prove that your account received the money. If you have not released the goods, stop and verify the credit in your own bank app. If you have already handed them over, preserve the message, transaction details and any available shop records. Report suspected fraud through appropriate official channels.",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": []
+      }
+    ]
   }
 ];
