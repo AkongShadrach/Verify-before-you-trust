@@ -24013,4 +24013,236 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     }
   ]
 }
+,
+{
+  "id": "ct-banking-pos-duplicate-debit-014",
+  "categoryId": "banking-payments-and-pos-safety",
+  "slug": "one-purchase-two-debit-alerts",
+  "title": "One Purchase, Two Debit Alerts",
+  "summary": "A customer receives two debit alerts after one POS purchase. The attendant offers an immediate cash refund but asks the customer to complete another transaction and share a verification code.",
+  "scenarioBrief": "You buy a generator part from an electronics shop in Calabar for ₦67,000 and pay once using your debit card. The POS terminal displays 'processing' for a while before printing one successful receipt. Moments later, your phone receives two debit alerts of ₦67,000 each, both carrying different transaction references. The attendant insists that one alert is only a temporary network issue and offers to give you ₦67,000 in cash if you insert your card again and follow a refund prompt. A second person claiming to be the shop's supervisor calls and says a bank verification code may arrive to confirm the reversal. You need to investigate the duplicate debit without exposing your account to another transaction.",
+  "learnerContext": "Two debit alerts after one purchase require careful verification, but an SMS alone may not establish whether both transactions settled. Check your bank's own transaction history and available balance, retain both references and the POS receipt, and contact the bank through an official channel to raise a duplicate POS debit dispute. Do not approve another terminal transaction, disclose an OTP or PIN, or pay a fee to receive a refund. Ask the merchant to document its side of the dispute without handling your card or phone.",
+  "difficulty": "advanced",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Investigate two debit notifications linked to one POS purchase without assuming that both have settled.",
+    "Compare transaction references, timestamps, receipts and account records when reporting a suspected duplicate debit.",
+    "Recognise refund procedures that create a second unauthorised transaction or request an OTP.",
+    "Preserve evidence and pursue a duplicate POS debit dispute through official bank channels."
+  ],
+  "moduleSlug": null,
+  "lessonId": null,
+  "xpReward": null,
+  "evidencePrompts": [
+    {
+      "id": "duplicate-pos-debit-evidence",
+      "promptTitle": "Compare the two debit records",
+      "instructions": "Review the purchase receipt, both bank notifications and the proposed refund instructions. Identify what is confirmed and which actions could create additional exposure.",
+      "simulatedEvidence": [
+        {
+          "label": "POS purchase receipt",
+          "simulated": true,
+          "filename": "single-pos-receipt.txt",
+          "content": "[SIMULATED POS RECEIPT] Merchant: Calabar Electronics & Parts. Amount: ₦67,000.00. Status: APPROVED. Terminal ID: POS-CR-20481. Transaction reference: POS671126-A91. Receipt count: 1."
+        },
+        {
+          "label": "First debit notification",
+          "simulated": true,
+          "filename": "first-debit-alert.txt",
+          "content": "[SIMULATED BANK ALERT] Debit: NGN 67,000.00. Merchant: CALABAR ELECTRONICS. Time: 14:32. Reference: POS671126-A91."
+        },
+        {
+          "label": "Second debit notification",
+          "simulated": true,
+          "filename": "second-debit-alert.txt",
+          "content": "[SIMULATED BANK ALERT] Debit: NGN 67,000.00. Merchant: CALABAR ELECTRONICS. Time: 14:34. Reference: POS671126-B07. Check your transaction history to establish whether this second entry is posted, pending or reversed."
+        },
+        {
+          "label": "Refund instruction",
+          "simulated": true,
+          "filename": "refund-instruction.txt",
+          "content": "[SIMULATED WHATSAPP MESSAGE] 'We can refund the extra ₦67,000 now. Insert your card again and select the refund option. If your bank sends a six-digit code, read it to our supervisor so we can authorise the reversal.'"
+        }
+      ],
+      "analysisQuestions": [
+        {
+          "id": "duplicate-pos-debit-q1",
+          "question": "What is the safest way to establish whether you have actually been debited twice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check your bank's own transaction history and balance, compare both references and ask the bank to confirm the status of each transaction."
+            },
+            {
+              "id": "b",
+              "text": "Accept the two SMS alerts as final proof and let the attendant process a new refund transaction."
+            },
+            {
+              "id": "c",
+              "text": "Assume the second alert is temporary and ignore it because the POS printed only one receipt."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The bank's transaction records and confirmation are needed to establish the status of each debit. Keep both references and the single POS receipt."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "duplicate-pos-1",
+      "stageKey": "verify-two-debit-records",
+      "type": "decision",
+      "title": "Two alerts for one purchase",
+      "prompt": "You have one POS receipt but two debit alerts with different references. What should you do first?",
+      "isEntry": true,
+      "stageOrder": 1,
+      "options": [
+        {
+          "id": "duplicate-pos-1a",
+          "optionKey": "check-bank-records",
+          "optionText": "Open your bank's official app or transaction history, compare both references and check whether the entries are posted, pending or reversed.",
+          "feedback": "Correct. You need to establish the status of both entries using your own bank records rather than relying on SMS alerts or the attendant's explanation.",
+          "consequence": "You gather reliable transaction information before taking further action.",
+          "nextStageId": "duplicate-pos-2",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "duplicate-pos-1b",
+          "optionKey": "assume-alert-is-temporary",
+          "optionText": "Ignore the second alert because the POS printed only one receipt and the attendant says it is a network issue.",
+          "feedback": "A single receipt does not prove that only one debit occurred. Check the account record and raise a dispute if the second debit is posted.",
+          "consequence": "A possible duplicate debit remains uninvestigated.",
+          "nextStageId": "duplicate-pos-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 20
+        }
+      ]
+    },
+    {
+      "id": "duplicate-pos-2",
+      "stageKey": "reject-second-transaction",
+      "type": "decision",
+      "title": "The attendant proposes a refund",
+      "prompt": "The attendant asks you to insert your card again and approve a refund prompt. What is the safest response?",
+      "isEntry": false,
+      "stageOrder": 2,
+      "options": [
+        {
+          "id": "duplicate-pos-2a",
+          "optionKey": "decline-new-pos-transaction",
+          "optionText": "Do not insert your card or approve another transaction. Explain that you will raise the suspected duplicate debit through your bank's official dispute process.",
+          "feedback": "Correct. A new POS transaction is not a safe way to resolve an unexplained duplicate debit. Keep the original card and payment records under your control.",
+          "consequence": "You avoid authorising another payment while the original entries are investigated.",
+          "nextStageId": "duplicate-pos-3",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -18
+        },
+        {
+          "id": "duplicate-pos-2b",
+          "optionKey": "approve-refund-terminal",
+          "optionText": "Insert your card and approve the refund prompt because the attendant says it will return the extra debit.",
+          "feedback": "A terminal prompt may authorise a new debit rather than a refund. Do not approve an unfamiliar transaction to recover money.",
+          "consequence": "You may authorise an additional transaction and increase your loss.",
+          "nextStageId": "duplicate-pos-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 30
+        }
+      ]
+    },
+    {
+      "id": "duplicate-pos-3",
+      "stageKey": "protect-authentication-code",
+      "type": "decision",
+      "title": "A supervisor asks for a verification code",
+      "prompt": "A caller claiming to be the shop supervisor says an OTP will arrive and asks you to read it out to complete the reversal. What should you do?",
+      "isEntry": false,
+      "stageOrder": 3,
+      "options": [
+        {
+          "id": "duplicate-pos-3a",
+          "optionKey": "refuse-otp-and-end-call",
+          "optionText": "Do not share the code. End the call and contact your bank independently using its official app or the number on your card.",
+          "feedback": "Correct. An OTP is confidential. A caller's claim to be a supervisor does not authenticate them or make it safe to disclose a code.",
+          "consequence": "Your authentication details remain protected and the bank can verify the dispute directly.",
+          "nextStageId": "duplicate-pos-4",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -20
+        },
+        {
+          "id": "duplicate-pos-3b",
+          "optionKey": "share-otp-for-reversal",
+          "optionText": "Read the OTP to the caller because they say it is required to release the refund.",
+          "feedback": "Never disclose an OTP to a caller. It may authorise access or a transaction rather than a refund.",
+          "consequence": "Your account or another transaction may be exposed to unauthorised activity.",
+          "nextStageId": "duplicate-pos-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 34
+        }
+      ]
+    },
+    {
+      "id": "duplicate-pos-4",
+      "stageKey": "preserve-and-report-evidence",
+      "type": "decision",
+      "title": "Prepare the bank dispute",
+      "prompt": "You are ready to report the suspected duplicate debit. Which evidence should you preserve and submit through the bank's official channel?",
+      "isEntry": false,
+      "stageOrder": 4,
+      "options": [
+        {
+          "id": "duplicate-pos-4a",
+          "optionKey": "retain-both-references-and-receipt",
+          "optionText": "Keep the single POS receipt, both debit references, amounts, timestamps, merchant and terminal details, and the bank complaint reference. Submit them through the official dispute channel.",
+          "feedback": "Correct. These records help the bank trace each transaction and investigate whether a duplicate debit settled or was reversed.",
+          "consequence": "You have a clear evidence trail and a traceable complaint.",
+          "nextStageId": "duplicate-pos-safe",
+          "sortOrder": 1,
+          "isCorrect": true,
+          "riskDelta": -16
+        },
+        {
+          "id": "duplicate-pos-4b",
+          "optionKey": "delete-records-and-rely-on-merchant",
+          "optionText": "Delete the alerts and receipt after sending screenshots to the attendant, then wait for the promised cash refund.",
+          "feedback": "Deleting original evidence weakens your ability to support a dispute. Keep the records and use your bank's official complaint process.",
+          "consequence": "Important evidence is lost and the dispute is left with an unverified merchant promise.",
+          "nextStageId": "duplicate-pos-risk",
+          "sortOrder": 2,
+          "isCorrect": false,
+          "riskDelta": 22
+        }
+      ]
+    },
+    {
+      "id": "duplicate-pos-safe",
+      "stageKey": "duplicate-debit-reported",
+      "type": "outcome",
+      "title": "You have protected your account and documented the dispute",
+      "riskOutcomeScore": 8,
+      "prompt": "You checked the bank's own records, refused another POS transaction, kept your OTP private and preserved both transaction references with the original receipt. Follow the bank's official dispute process and retain the complaint reference. Do not assume a reversal is complete until your bank confirms the transaction status and the funds are reflected in your account.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    },
+    {
+      "id": "duplicate-pos-risk",
+      "stageKey": "duplicate-debit-escalated",
+      "type": "outcome",
+      "title": "The refund attempt created additional exposure",
+      "riskOutcomeScore": 90,
+      "prompt": "Approving another terminal transaction, disclosing an OTP or discarding the original evidence can increase your exposure and complicate the dispute. Stop the interaction. Contact your bank immediately through an official channel, explain exactly what happened, request protection for your account if needed, and preserve any remaining receipts, alerts, messages and transaction references.",
+      "isEntry": false,
+      "stageOrder": 5,
+      "options": []
+    }
+  ]
+}
 ];
