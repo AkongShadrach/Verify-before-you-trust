@@ -17874,4 +17874,360 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   }
+  ,
+  {
+    "id": "ct-social-privacy-deepfake-006",
+    "categoryId": "social-media-and-privacy",
+    "slug": "the-familiar-face-in-the-fake-video",
+    "title": "The Familiar Face in the Fake Video",
+    "summary": "A community organiser discovers that a manipulated video using their face and voice is circulating online alongside a fake fundraising appeal. The learner must verify the content, protect their identity and help prevent further spread.",
+    "scenarioBrief": "You coordinate a community education project and regularly publish short videos on social media. One morning, several contacts send you a video that appears to show you endorsing an emergency fundraiser and asking supporters to transfer money to a personal bank account. The face and voice look convincing, but you did not record or approve the message. A second account has copied your profile photo and is replying to comments with payment details. You must investigate without amplifying the fake video, protect your accounts and help people verify the fundraiser.",
+    "learnerContext": "Your public videos provide enough facial and voice material for someone to imitate your appearance. You manage both a personal profile and a project page. The project has legitimate donation channels, but the payment details in the circulating video are not familiar to you.",
+    "difficulty": "advanced",
+    "estimatedMinutes": 15,
+    "learningObjectives": [
+      "Recognise how publicly available media can be misused to create deceptive impersonation content.",
+      "Verify suspicious video and fundraising claims through independent trusted channels rather than appearance alone.",
+      "Protect accounts and preserve evidence when impersonation spreads across platforms.",
+      "Communicate corrections safely without unnecessarily amplifying harmful content.",
+      "Coordinate platform reporting and warn affected contacts about fraudulent payment instructions."
+    ],
+    "evidencePrompts": [
+      {
+        "id": "deepfake-fundraiser-evidence",
+        "promptTitle": "Investigate the impersonation video",
+        "instructions": "Compare the video claim, the project’s known payment process and the account activity. Decide what can be verified and which response actions reduce harm.",
+        "simulatedEvidence": [
+          {
+            "label": "Circulating fundraising video",
+            "simulated": true,
+            "content": "A short video appears to show the project organiser saying: 'We have an emergency. Please send your support today to this personal account. Share this video widely.' The video uses the organiser's face and a voice that sounds similar. The organiser did not record or approve it."
+          },
+          {
+            "label": "Copied social media profile",
+            "simulated": true,
+            "content": "A new account uses the organiser's profile photograph and a similar display name. It replies to comments with a personal bank account and asks users to send proof of payment by direct message. The account is not listed on the project's official website."
+          },
+          {
+            "label": "Project's established donation information",
+            "simulated": true,
+            "content": "The project's official website lists its approved donation process and an organisation-controlled account. A notice says payment instructions are never changed through unsolicited direct messages. The personal account in the video is not listed."
+          },
+          {
+            "label": "Account security activity",
+            "simulated": true,
+            "content": "Your project page has no unfamiliar login alert. However, the impersonator has copied publicly visible photos and videos. Several followers have already shared the video and two people ask whether the personal account is genuine."
+          }
+        ],
+        "analysisQuestions": [
+          {
+            "id": "deepfake-fundraiser-q1",
+            "question": "What is the most reliable way to verify the fundraising request?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Check the project's established official website or contact channel and compare the payment instructions with the approved process."
+              },
+              {
+                "id": "b",
+                "text": "Decide whether the video is genuine by judging how natural the face and voice appear."
+              },
+              {
+                "id": "c",
+                "text": "Send a small amount to the personal account to see whether the recipient responds."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "Manipulated media can look and sound convincing. Verify the claim and payment destination through an independently known official channel, not through the video or the account promoting it."
+          },
+          {
+            "id": "deepfake-fundraiser-q2",
+            "question": "Which response is most likely to correct the misinformation without spreading it further?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Publish a clear correction through the established official project channels and direct people to the verified donation information without reposting the fake video."
+              },
+              {
+                "id": "b",
+                "text": "Repost the fake video repeatedly with angry captions so more people can identify it."
+              },
+              {
+                "id": "c",
+                "text": "Ask followers to investigate the personal account by contacting the account holder."
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "A correction should be easy to verify and should direct people to the genuine source. Reposting the manipulated content or encouraging direct confrontation can increase its reach and create additional risks."
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "deepfake-1",
+        "stageKey": "verify-video-and-claim",
+        "type": "decision",
+        "title": "A video appears to show you requesting money",
+        "prompt": "Contacts send you a video that appears to show you asking supporters to transfer money to a personal account. You did not record or approve it. What should you do first?",
+        "isEntry": true,
+        "stageOrder": 1,
+        "options": [
+          {
+            "id": "deepfake-1a",
+            "optionKey": "verify-through-established-channel",
+            "optionText": "Check the project's established website and contact channels, confirm the approved fundraising process and compare the payment details independently.",
+            "feedback": "Correct. Verify the claim and payment instructions using a trusted source that is independent of the circulating video.",
+            "consequence": "You establish that the personal payment request is unauthorised before directing supporters anywhere.",
+            "nextStageId": "deepfake-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "deepfake-1b",
+            "optionKey": "judge-video-by-appearance",
+            "optionText": "Assume the video is genuine because your face and voice look convincing.",
+            "feedback": "Appearance and voice are not reliable proof of authenticity. Manipulated media can imitate both.",
+            "consequence": "You may validate a fraudulent appeal and encourage people to send money to an unauthorised account.",
+            "nextStageId": "deepfake-3",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "deepfake-2",
+        "stageKey": "preserve-original-evidence",
+        "type": "decision",
+        "title": "You confirm the payment request is false",
+        "prompt": "The official project information confirms that the personal account is not an approved donation destination. What should you preserve before reporting the impersonation?",
+        "isEntry": false,
+        "stageOrder": 2,
+        "options": [
+          {
+            "id": "deepfake-2a",
+            "optionKey": "preserve-links-and-context",
+            "optionText": "Record the original post URL, account handle, timestamps, relevant messages and screenshots of the payment request. Store the evidence securely and limit access.",
+            "feedback": "Correct. Preserve the source and context so the platform and relevant authorities can review the incident.",
+            "consequence": "You retain useful evidence without making the manipulated content more public.",
+            "nextStageId": "deepfake-4",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "deepfake-2b",
+            "optionKey": "download-and-repost-everywhere",
+            "optionText": "Download the video and upload copies to multiple groups so everyone can inspect it.",
+            "feedback": "Reposting can increase the reach of the false appeal and make the manipulated content harder to contain.",
+            "consequence": "You may unintentionally amplify the impersonation and its payment instructions.",
+            "nextStageId": "deepfake-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "deepfake-3",
+        "stageKey": "respond-to-suspected-fraud",
+        "type": "decision",
+        "title": "You are unsure whether the video is genuine",
+        "prompt": "You have not yet checked the official donation information. People are asking whether they should pay the personal account. What should you tell them?",
+        "isEntry": false,
+        "stageOrder": 3,
+        "options": [
+          {
+            "id": "deepfake-3a",
+            "optionKey": "pause-payment-and-verify",
+            "optionText": "Tell them not to transfer money until the request is confirmed through the project's established official channel.",
+            "feedback": "Correct. A pause on payment prevents avoidable loss while the claim is checked.",
+            "consequence": "Supporters are less likely to act on an unverified payment instruction.",
+            "nextStageId": "deepfake-2",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "deepfake-3b",
+            "optionKey": "allow-small-test-payment",
+            "optionText": "Tell one supporter to make a small test payment to see whether the account is connected to the project.",
+            "feedback": "Never use a payment as a test of legitimacy. A small transfer can still be lost and does not establish who controls the account.",
+            "consequence": "You expose a supporter to financial loss without verifying the recipient.",
+            "nextStageId": "deepfake-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "deepfake-4",
+        "stageKey": "report-impersonation",
+        "type": "decision",
+        "title": "You identify a copied profile",
+        "prompt": "A second account uses your photo and a similar name to solicit payments. What is the appropriate response?",
+        "isEntry": false,
+        "stageOrder": 4,
+        "options": [
+          {
+            "id": "deepfake-4a",
+            "optionKey": "report-using-platform-impersonation-tools",
+            "optionText": "Report the account and video through the platform's impersonation, fraud and manipulated-media reporting options, attaching the evidence you preserved.",
+            "feedback": "Correct. Use the platform's official reporting process and provide relevant evidence.",
+            "consequence": "The platform receives a structured report that can be reviewed for impersonation and fraud.",
+            "nextStageId": "deepfake-5",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "deepfake-4b",
+            "optionKey": "publicly-confront-impersonator",
+            "optionText": "Message the copied account and threaten to expose whoever is behind it unless they delete the profile.",
+            "feedback": "Direct confrontation may alert the operator, provoke further abuse or expose you to additional manipulation.",
+            "consequence": "You risk escalating the incident without removing the fraudulent content.",
+            "nextStageId": "deepfake-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "deepfake-5",
+        "stageKey": "publish-safe-correction",
+        "type": "decision",
+        "title": "Supporters need a clear correction",
+        "prompt": "People are sharing the video and asking which payment details are genuine. How should you correct the misinformation?",
+        "isEntry": false,
+        "stageOrder": 5,
+        "options": [
+          {
+            "id": "deepfake-5a",
+            "optionKey": "publish-official-correction",
+            "optionText": "Publish a concise correction through the established project channels, state that the video and personal account are unauthorised, and link to the verified donation information.",
+            "feedback": "Correct. Use a trusted channel and give supporters a safe way to verify the real payment process.",
+            "consequence": "You reduce confusion without giving the fake video another round of publicity.",
+            "nextStageId": "deepfake-6",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "deepfake-5b",
+            "optionKey": "quote-post-fake-video",
+            "optionText": "Quote-post the fake video and repeat its payment details while warning everyone that it is fraudulent.",
+            "feedback": "Repeating the video and payment details can help the fraudulent appeal reach more people.",
+            "consequence": "The correction may unintentionally amplify the very content it is trying to stop.",
+            "nextStageId": "deepfake-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 20
+          }
+        ]
+      },
+      {
+        "id": "deepfake-6",
+        "stageKey": "review-public-media-and-privacy",
+        "type": "decision",
+        "title": "You review the media available on your profiles",
+        "prompt": "Your public videos and photographs may have been used to imitate your appearance. What is the most balanced response?",
+        "isEntry": false,
+        "stageOrder": 6,
+        "options": [
+          {
+            "id": "deepfake-6a",
+            "optionKey": "review-exposure-and-account-controls",
+            "optionText": "Review public profile details, old posts, tagged content and account security; limit unnecessary personal information while keeping legitimate project information accessible.",
+            "feedback": "Correct. Reduce unnecessary exposure and strengthen account controls without assuming that removing every public video will undo a copy already made.",
+            "consequence": "You make future collection of personal material harder and improve the security of the accounts used for the project.",
+            "nextStageId": "deepfake-7",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -10
+          },
+          {
+            "id": "deepfake-6b",
+            "optionKey": "share-more-private-material",
+            "optionText": "Publish extra personal videos and identity documents to prove which content is really yours.",
+            "feedback": "Publishing more private material creates additional exposure and is not a reliable way to prove authenticity.",
+            "consequence": "You provide more material that could be copied or misused.",
+            "nextStageId": "deepfake-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "deepfake-7",
+        "stageKey": "monitor-supporters-and-payment-channel",
+        "type": "decision",
+        "title": "You check whether anyone has paid",
+        "prompt": "A supporter tells you they already transferred money to the personal account. What should you advise them to do?",
+        "isEntry": false,
+        "stageOrder": 7,
+        "options": [
+          {
+            "id": "deepfake-7a",
+            "optionKey": "contact-bank-and-preserve-transaction-evidence",
+            "optionText": "Ask them to contact their bank or payment provider immediately through official channels, report the suspected fraud, preserve transaction details and report the impersonation to the platform.",
+            "feedback": "Correct. Promptly contact the payment provider and preserve the transaction evidence. Recovery is not guaranteed, but speed matters.",
+            "consequence": "The supporter can begin the formal fraud-reporting process and provide evidence to the relevant organisations.",
+            "nextStageId": "deepfake-contained",
+            "sortOrder": 1,
+            "isCorrect": true,
+            "riskDelta": -15
+          },
+          {
+            "id": "deepfake-7b",
+            "optionKey": "pay-recovery-fee-to-impersonator",
+            "optionText": "Tell them to reply to the account and pay a recovery fee because the person may return the money.",
+            "feedback": "Do not negotiate with the suspected impersonator or send additional money. Recovery offers from the same account may be another layer of fraud.",
+            "consequence": "The supporter may lose more money and disclose further information.",
+            "nextStageId": "deepfake-risk",
+            "sortOrder": 2,
+            "isCorrect": false,
+            "riskDelta": 25
+          }
+        ]
+      },
+      {
+        "id": "deepfake-safe",
+        "stageKey": "impersonation-prevented",
+        "type": "outcome",
+        "riskOutcomeScore": 12,
+        "title": "You verify the appeal and stop the false payment request",
+        "prompt": "You independently confirmed the project's genuine payment process, warned supporters not to pay the unauthorised account and reported the impersonation. Continue using established channels for public corrections and keep official donation details easy to verify.",
+        "isEntry": false,
+        "stageOrder": 8,
+        "options": []
+      },
+      {
+        "id": "deepfake-contained",
+        "stageKey": "impersonation-contained-and-reported",
+        "type": "outcome",
+        "riskOutcomeScore": 28,
+        "title": "You contain the impersonation and support affected people",
+        "prompt": "You preserved evidence, reported the copied account and manipulated video, published a correction through trusted project channels, reviewed account privacy and directed the affected supporter to their bank or payment provider. Continue monitoring for reposts and follow up through official reporting channels. Some copies may remain online, and money recovery is not guaranteed.",
+        "isEntry": false,
+        "stageOrder": 9,
+        "options": []
+      },
+      {
+        "id": "deepfake-risk",
+        "stageKey": "impersonation-and-fundraising-harm",
+        "type": "outcome",
+        "riskOutcomeScore": 94,
+        "title": "The fake appeal continues to expose supporters to harm",
+        "prompt": "The unauthorised video or payment instructions were amplified, or supporters were directed toward an unverified account. Stop sharing the content, publish a correction through established channels, preserve the original links and relevant messages securely, report the impersonation and advise anyone who paid to contact their bank or payment provider immediately. Do not confront the suspected operator or pay recovery fees.",
+        "isEntry": false,
+        "stageOrder": 10,
+        "options": []
+      }
+    ]
+  }
 ];
