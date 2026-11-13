@@ -33,6 +33,8 @@ export type CyberTrustScenarioStageDraft = {
   isEntry: boolean;
   stageOrder: number;
   options: CyberTrustScenarioOptionDraft[];
+  /** Final remaining-risk score applied when this outcome is reached (0–100). */
+  riskOutcomeScore?: number | null;
 };
 
 export type CyberTrustScenarioOptionDraft = {
@@ -74,6 +76,7 @@ export type CyberTrustScenarioPreviewStage = {
   title: string | null;
   prompt: string;
   options: Array<{ id: string; text: string; nextStageId: string | null; riskDelta: number }>;
+  riskOutcomeScore: number | null;
 };
 
 /** Allow-listed learner-style projection: deliberately omits correctness, feedback and consequences. */
@@ -85,6 +88,9 @@ export function toScenarioPreviewStages(
     type: stage.type,
     title: stage.title ?? null,
     prompt: stage.prompt,
+    riskOutcomeScore: stage.type === "outcome" && typeof stage.riskOutcomeScore === "number" && Number.isFinite(stage.riskOutcomeScore)
+      ? Math.max(0, Math.min(100, stage.riskOutcomeScore))
+      : null,
     options: stage.options
       .slice()
       .sort((a, b) => a.sortOrder - b.sortOrder)
