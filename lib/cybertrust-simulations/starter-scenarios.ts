@@ -36780,5 +36780,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "fake-it-030-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided access but left a reporting gap", prompt: "You did not complete the unsafe request, but the attempt was not fully reported or the organisation still relies on informal trust. Notify the appropriate manager and IT contact, preserve call details and reinforce independent verification for every support session.", isEntry: false, stageOrder: 6, options: [] },
       { id: "fake-it-030-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "An unauthorised person may have accessed business systems", prompt: "Treat the event as a potential security incident. End the remote session and isolate the affected device from the network if safe and consistent with the incident plan. Contact the genuine IT/security team and management immediately using a trusted channel. From a clean device, follow their instructions to secure affected accounts, revoke remote sessions, reset exposed credentials and check financial or business systems for unauthorised activity. Preserve call details, application names, connection records, system logs and a timeline. Do not delete evidence or reconnect the device until IT has assessed it.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-public-cloud-folder-exposure-031",
+    categoryId: "business-protection",
+    slug: "business-cloud-folder-public-link-exposure",
+    title: "A Shared Business Folder Is Accidentally Open to Everyone",
+    summary: "An employee discovers that a cloud folder containing customer records and business documents can be opened by anyone with its shared link, including people outside the company.",
+    scenarioBrief: "You are an operations assistant at a small consulting and logistics business in Abuja. Your team uses a cloud-storage service to share delivery schedules, customer contact details, invoices and scanned identification documents. A colleague created a folder link to make it easier for a temporary contractor to collect a few files. During a routine check, you notice that the link setting says anyone with the link can view the folder. The link has also been forwarded in a large WhatsApp group used by several vendors. You cannot tell who has opened or downloaded the files. A manager says the team is busy and suggests leaving the link active until the project ends next week. You need to decide how to limit further exposure without destroying evidence.",
+    learnerContext: "Cloud data exposure • Excessive sharing permissions • Customer privacy • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise how public or broadly shared cloud links can expose confidential business information.",
+      "Apply least-privilege access by limiting sharing to named, authorised people.",
+      "Contain a suspected data exposure while preserving access records and evidence.",
+      "Notify the appropriate privacy, security and management contacts and review affected information."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-cloud-exposure-031",
+        promptTitle: "Review the exposed cloud folder settings",
+        instructions: "Inspect the fictional sharing notice and the company's information-handling procedure. Identify why the link is risky and which steps should be taken before the team resumes sharing files.",
+        simulatedEvidence: [
+          {
+            label: "Fictional cloud-folder sharing notice",
+            filename: "SIMULATED_cloud_folder_sharing_notice.txt",
+            content: "[SIMULATED CLOUD STORAGE NOTICE — FICTIONAL]\nFolder: Client Deliveries / Current Projects\nAccess setting: Anyone with the link can view\nFolder contents: customer names and phone numbers, delivery addresses, invoices and scanned identity documents\nSharing history: Link copied into a vendor WhatsApp group. Exact viewers and downloads have not yet been reviewed.\nTraining clues: broad link access; sensitive records; uncontrolled onward sharing; uncertain exposure scope.",
+            simulated: true
+          },
+          {
+            label: "Fictional company data-sharing procedure",
+            filename: "SIMULATED_cloud_data_sharing_policy.txt",
+            content: "[SIMULATED INTERNAL PROCEDURE — FICTIONAL]\nConfidential business and customer records must be shared only with named, authorised recipients who need the information for an approved task. Public or anyone-with-the-link access is prohibited for restricted folders. Suspected exposure must be reported promptly. Preserve relevant sharing settings, access logs and communications before making changes where feasible, and involve the designated security or privacy lead.\nTraining clues: least privilege; approved recipients; prompt escalation; evidence preservation.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "cloud-exposure-031-q1",
+            question: "What is the most appropriate immediate response to the exposed folder?",
+            options: [
+              { id: "cloud-exposure-031-q1-a", text: "Restrict the link to authorised named users, preserve relevant sharing and access evidence, and notify the designated security or privacy contact" },
+              { id: "cloud-exposure-031-q1-b", text: "Leave the link open because only people who receive it can access it" },
+              { id: "cloud-exposure-031-q1-c", text: "Delete the entire folder immediately without informing anyone" }
+            ],
+            correctOptionId: "cloud-exposure-031-q1-a",
+            explanation: "Anyone-with-the-link access can spread beyond the intended recipients. Contain further access, retain relevant evidence and escalate so the organisation can assess the exposure properly."
+          },
+          {
+            id: "cloud-exposure-031-q2",
+            question: "Why should the business review access logs and identify the information in the folder?",
+            options: [
+              { id: "cloud-exposure-031-q2-a", text: "To establish what information may have been accessed, when, and by which accounts where records are available" },
+              { id: "cloud-exposure-031-q2-b", text: "To prove that no one copied the files, even if the service has no download records" },
+              { id: "cloud-exposure-031-q2-c", text: "To find people to blame before restricting the link" }
+            ],
+            correctOptionId: "cloud-exposure-031-q2-a",
+            explanation: "Access records and a content inventory help the response team understand the possible scope and decide on appropriate notifications and protective steps. Logs may not show every copy or screenshot."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "cloud-031-1",
+        stageKey: "public-link-discovered",
+        type: "decision",
+        title: "You discover the folder is open through a shared link",
+        prompt: "The folder contains customer contact details and scanned documents. Its setting allows anyone with the link to view it, and the link has been forwarded to a vendor group. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "cloud-031-1a", optionKey: "restrict-and-escalate", optionText: "Use the approved process to restrict access to named authorised users, preserve the current sharing details and relevant logs where feasible, and alert the security or privacy lead.", feedback: "Correct. You are containing further exposure while retaining evidence needed to understand what happened.", consequence: "The organisation can limit further access and begin a documented exposure assessment.", nextStageId: "cloud-031-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "cloud-031-1b", optionKey: "leave-link-until-project-ends", optionText: "Leave the link open until the project ends because the vendors already have it and the team is busy.", feedback: "The link may be forwarded again or accessed by unintended people. Convenience does not justify exposing confidential records.", consequence: "More unauthorised people may access or copy the information.", nextStageId: "cloud-031-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "cloud-031-2a",
+        stageKey: "sharing-restricted",
+        type: "decision",
+        title: "Access has been restricted",
+        prompt: "You have changed the folder to named-user access. What should you do to help determine the possible scope of exposure?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "cloud-031-2a1", optionKey: "review-logs-and-content-inventory", optionText: "Work with the authorised administrator to preserve and review available access logs, link-sharing history and the folder's contents, then document what is known and unknown.", feedback: "Correct. A careful review helps the response team understand the affected data and the limits of available evidence.", consequence: "The business has a clearer basis for risk assessment and any required follow-up.", nextStageId: "cloud-031-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "cloud-031-2a2", optionKey: "assume-no-one-downloaded", optionText: "Assume nobody downloaded the files because no one has complained and the link is now restricted.", feedback: "Do not assume that no access occurred. Logs may be incomplete, and people can copy or capture information without notifying the business.", consequence: "The organisation may underestimate the exposure and fail to take necessary protective steps.", nextStageId: "cloud-031-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "cloud-031-2b",
+        stageKey: "link-remains-public",
+        type: "decision",
+        title: "The public link is still active",
+        prompt: "A colleague reports that an unknown vendor has asked questions about a customer's delivery address found in the folder. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "cloud-031-2b1", optionKey: "contain-and-escalate-immediately", optionText: "Restrict the link immediately through the approved process, preserve available evidence, and escalate the suspected exposure to the security or privacy lead and management.", feedback: "Correct. The new information increases concern. Containment and prompt escalation should not wait for a complete investigation.", consequence: "The business limits further access and starts assessing the potential customer-data exposure.", nextStageId: "cloud-031-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "cloud-031-2b2", optionKey: "ask-vendor-to-delete-files", optionText: "Ask the vendor group to delete anything they may have downloaded, then leave the link unchanged.", feedback: "You cannot rely on an informal request to control copies or stop further access. Restrict the link and escalate the incident.", consequence: "The information remains accessible and the business loses time in containing the exposure.", nextStageId: "cloud-031-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "cloud-031-3a",
+        stageKey: "prevent-repeat-exposure",
+        type: "decision",
+        title: "The team reviews its file-sharing practices",
+        prompt: "Your manager asks how to prevent similar exposure when contractors need project documents. Which approach is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "cloud-031-3a1", optionKey: "named-users-expiry-and-review", optionText: "Use named accounts with least-privilege permissions, share only the required files, set access expiry where supported and periodically review external access.", feedback: "Correct. Narrow, time-limited access reduces unnecessary exposure and makes external sharing easier to manage.", consequence: "The business establishes safer and more auditable collaboration practices.", nextStageId: "cloud-031-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "cloud-031-3a2", optionKey: "use-one-public-link-for-everyone", optionText: "Keep using one public folder link but remind contractors not to forward it.", feedback: "A reminder cannot enforce access boundaries. Use named recipients and permissions that match each person's role and task.", consequence: "The same public-link exposure can happen again.", nextStageId: "cloud-031-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "cloud-031-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You contained the cloud-folder exposure", prompt: "You restricted access to authorised named users, preserved available evidence, escalated the issue and reviewed the information and access records. Apply least privilege, time-limited sharing where supported and regular reviews of external access.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "cloud-031-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You reduced access but did not fully assess the exposure", prompt: "The link may be restricted, but the organisation has not established what information was exposed or reviewed available evidence. Involve the security or privacy lead, document uncertainties and follow the organisation's incident and notification procedures.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "cloud-031-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer and business information may have been exposed", prompt: "Treat this as a potential data exposure incident. Restrict further access through the approved administrator process, preserve sharing settings, access logs, link history and relevant communications, and notify the designated security, privacy or data-protection lead and management promptly. Identify the types of information involved, the likely recipients and the time period, while being clear about what logs cannot prove. Follow the organisation's incident-response and applicable legal notification procedures. Do not make unsupported assurances that no one accessed or copied the files.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
