@@ -48,7 +48,6 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         const stage = previewStages.find((item) => item.id === stageId);
         const option = stage?.options.find((item) => item.id === event.option_id);
         if (option?.nextStageId) {
-          const next = previewStages.find((item) => item.id === option.nextStageId);
           // Risk follows the selected decision; terminal-stage metadata
           // must not overwrite the score earned along the learner's path.
           score = applySimulationRiskDelta(score, option.riskDelta);
@@ -70,7 +69,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       if (event.event_type !== "decision" && typeof event.risk_score === "number") score = event.risk_score;
     }
     setCurrentStageId(savedAttempt.status === "completed" ? (savedAttempt.current_stage_id ?? stageId) : stageId);
-    setRiskScore(savedAttempt.risk_score ?? score);
+    setRiskScore(score);
     setEvidenceAnswers(answers);
     setEvidenceSteps(steps);
     setAttempt(savedAttempt);
