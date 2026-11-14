@@ -29,6 +29,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const attemptIdRef = useRef<string | null>(null);
   const busyRef = useRef(false);
   const completionStartedRef = useRef(false);
+  const initializationStartedRef = useRef(false);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -110,6 +111,8 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   }, [draft.id, draft.slug, draft.title, draft.categoryId, entry?.id, restore]);
 
   useEffect(() => {
+    if (initializationStartedRef.current) return;
+    initializationStartedRef.current = true;
     void startOrResume();
   }, [startOrResume]);
 
