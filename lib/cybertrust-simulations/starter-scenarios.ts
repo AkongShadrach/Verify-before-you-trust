@@ -38000,5 +38000,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ransomware-040-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You slowed the attack but recovery controls remain incomplete", prompt: "The business has not fully confirmed containment or backup integrity. Keep affected systems isolated as advised, preserve evidence, involve qualified responders and do not reconnect systems or restore files until they have been checked.", isEntry: false, stageOrder: 6, options: [] },
       { id: "ransomware-040-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The infection may have spread to recovery data", prompt: "Stop further restoration attempts and contact qualified incident responders immediately. Keep potentially affected backup media protected and do not connect it to compromised systems. Preserve the ransom note, logs, suspicious attachment, affected-device details and timeline. Notify management, assess whether customer or employee information may have been exposed, and follow applicable legal, contractual and reporting obligations. Do not assume that paying the ransom will restore files or prevent disclosure.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-bank-relationship-manager-041",
+    categoryId: "business-protection",
+    slug: "fake-bank-relationship-manager-otp-theft",
+    title: "A Fake Bank Relationship Manager Requests Your Business Banking OTP",
+    summary: "A caller impersonating a company's bank relationship manager claims the business account needs urgent security verification and asks an employee to disclose an OTP or token code.",
+    scenarioBrief: "You are the finance officer of a small wholesale business in Port Harcourt. A caller introduces himself as the relationship manager assigned to your company's bank account. He knows the company's name and mentions a recent deposit, then says the bank is upgrading its business banking security system. He claims that a temporary restriction will be placed on outgoing transfers unless you complete verification immediately. A message containing a one-time password arrives on the phone registered to the business account. The caller asks you to read the code aloud so he can complete the upgrade. He also asks you to confirm the account login and token details. The caller warns that the finance team should not attempt any transfers until he confirms the upgrade. You have not initiated a support request and have not independently contacted the bank.",
+    learnerContext: "Bank impersonation • Business account takeover • OTP theft • Nigerian SMEs",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise bank relationship manager impersonation and account-upgrade pretexts.",
+      "Understand that OTPs, token codes, PINs and passwords must never be disclosed to callers.",
+      "Verify banking requests using contact details and support channels independently obtained from the bank.",
+      "Respond quickly to suspected business account compromise and preserve evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-bank-manager-041",
+        promptTitle: "Inspect the business banking security call",
+        instructions: "Review the fictional call summary and OTP message. Identify why the caller's knowledge of business details does not authenticate the request.",
+        simulatedEvidence: [
+          {
+            label: "Fictional relationship manager call summary",
+            filename: "SIMULATED_fake_bank_manager_call.txt",
+            content: "[SIMULATED CALL SUMMARY — FICTIONAL]\nCaller: Claims to be the company's bank relationship manager.\nPretext: Mandatory security upgrade and possible restriction of outgoing transfers.\nRequest: Read an OTP aloud and confirm online banking and token details.\nVerification: No support request was initiated by the business; caller identity has not been independently confirmed.\nTraining clues: unsolicited call; urgency; request for authentication secrets; impersonation using publicly or previously obtained business details.",
+            simulated: true
+          },
+          {
+            label: "Fictional one-time password notification",
+            filename: "SIMULATED_business_otp_notification.txt",
+            content: "[SIMULATED BANK NOTIFICATION — FICTIONAL]\nA one-time code has been generated for a business banking action. Do not share this code with anyone.\nTraining clues: an OTP may authorise a login, transfer or sensitive account action; a caller asking for it may be attempting to take over the account.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-bank-manager-041-q1",
+            question: "Why should you refuse to read the OTP to the caller?",
+            options: [
+              { id: "fake-bank-manager-041-q1-a", text: "Because the caller may be trying to use the code to authenticate an action or take control of the business account" },
+              { id: "fake-bank-manager-041-q1-b", text: "Because OTPs are only used for personal accounts, not business accounts" },
+              { id: "fake-bank-manager-041-q1-c", text: "Because the code should be shared only after the caller confirms the company's account balance" }
+            ],
+            correctOptionId: "fake-bank-manager-041-q1-a",
+            explanation: "An OTP or token code is an authentication secret. A bank employee should not ask you to disclose it over an unsolicited call or message."
+          },
+          {
+            id: "fake-bank-manager-041-q2",
+            question: "How should you verify the claimed security upgrade?",
+            options: [
+              { id: "fake-bank-manager-041-q2-a", text: "Call the number the caller sends you and follow the instructions" },
+              { id: "fake-bank-manager-041-q2-b", text: "End the call and contact the bank using the number on your bank card, official app or independently located official website" },
+              { id: "fake-bank-manager-041-q2-c", text: "Read the OTP but ask the caller to confirm the last transaction first" }
+            ],
+            correctOptionId: "fake-bank-manager-041-q2-b",
+            explanation: "Use a trusted contact route that you locate independently. Do not rely on a number or link supplied by the person whose identity is in question."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "bank-manager-041-1",
+        stageKey: "unsolicited-bank-security-call",
+        type: "decision",
+        title: "A caller claims your business account needs urgent verification",
+        prompt: "The caller says outgoing transfers may be blocked unless you read out the OTP that just arrived on your registered phone. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "bank-manager-041-1a", optionKey: "refuse-to-share-otp", optionText: "Do not disclose the OTP, PIN, password or token code. End the call and independently contact the bank using a trusted official channel.", feedback: "Correct. Authentication codes must remain secret. Verify the caller's claim separately.", consequence: "You prevent the caller from using the code to authorise an account action.", nextStageId: "bank-manager-041-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "bank-manager-041-1b", optionKey: "read-otp-to-caller", optionText: "Read the OTP aloud because the caller knows your company name and recent deposit details.", feedback: "Knowledge of business information does not prove the caller is genuine. Sharing the code could allow an unauthorised action.", consequence: "The caller may gain access or authorise a transaction.", nextStageId: "bank-manager-041-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "bank-manager-041-2a",
+        stageKey: "independent-bank-verification",
+        type: "decision",
+        title: "The caller sends another number and insists the upgrade is urgent",
+        prompt: "The caller sends a phone number labelled 'bank security desk' and says the business must call it immediately to avoid account restriction. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "bank-manager-041-2a1", optionKey: "use-known-bank-contact", optionText: "Do not use the number supplied by the caller. Contact the bank through the official app, the number on your bank card or its independently located official website.", feedback: "Good. A separate trusted channel helps establish whether the security upgrade or account restriction is real.", consequence: "You avoid being redirected to another number controlled by the impersonator.", nextStageId: "bank-manager-041-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "bank-manager-041-2a2", optionKey: "call-supplied-security-number", optionText: "Call the supplied number because it is labelled as the bank's security desk.", feedback: "A label does not authenticate a phone number. Obtain contact details independently from the bank.", consequence: "You may continue interacting with the same fraud operation.", nextStageId: "bank-manager-041-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "bank-manager-041-2b",
+        stageKey: "possible-account-compromise",
+        type: "decision",
+        title: "You have disclosed the OTP",
+        prompt: "After you share the code, you receive an alert for a business banking login or transfer you did not initiate. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "bank-manager-041-2b1", optionKey: "contact-bank-freeze-access", optionText: "Contact the bank's official fraud channel immediately, request urgent protection of the business account and alert authorised company management.", feedback: "Correct. Treat unexpected account activity as a potential compromise and act quickly through trusted bank channels.", consequence: "The bank can advise on restricting access and responding to unauthorised activity.", nextStageId: "bank-manager-041-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "bank-manager-041-2b2", optionKey: "wait-for-caller-confirmation", optionText: "Wait for the caller to confirm the upgrade because the activity may be part of the bank's process.", feedback: "Do not wait for the unverified caller. Unexpected logins or transfers require immediate independent contact with the bank.", consequence: "An attacker may continue accessing or moving company funds.", nextStageId: "bank-manager-041-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "bank-manager-041-3a",
+        stageKey: "report-bank-impersonation",
+        type: "decision",
+        title: "The bank confirms there is no such security upgrade request",
+        prompt: "The bank confirms that it did not call you and that its staff will never ask you to disclose an OTP. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "bank-manager-041-3a1", optionKey: "preserve-and-report-bank-scam", optionText: "Preserve the caller's number, call time, messages and OTP notification. Report the impersonation to the bank and alert the company's authorised finance and security contacts.", feedback: "Correct. Evidence and internal notification help the bank and business assess the attempted fraud and protect other staff.", consequence: "The company can warn employees and strengthen account protection.", nextStageId: "bank-manager-041-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "bank-manager-041-3a2", optionKey: "delete-and-ignore-bank-call", optionText: "Delete the messages and ignore the incident because you did not complete a transfer.", feedback: "An attempted account takeover should still be reported. Preserve the evidence and notify the appropriate people.", consequence: "The attempted attack may go unrecorded and other employees may be targeted.", nextStageId: "bank-manager-041-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "bank-manager-041-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected the business banking credentials", prompt: "You refused to disclose the OTP, contacted the bank independently and reported the impersonation. Remind staff that no caller should receive an OTP, PIN, password or token code. Confirm bank requests through known channels and maintain clear procedures for reporting suspicious account activity.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "bank-manager-041-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided sharing the code but did not complete reporting", prompt: "You avoided the immediate credential disclosure but did not fully report or document the attempt. Contact the bank through a trusted channel, preserve the call details and alert the company's authorised finance contact.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "bank-manager-041-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business banking account may be compromised", prompt: "Contact the bank's official fraud channel immediately and request urgent protection of the business account, including blocking or restricting affected access and reviewing unauthorised activity. Alert authorised company management, preserve OTP notifications, call logs, messages and transaction references, and follow the bank's recovery and incident procedures. Change credentials only through verified bank processes and warn staff about the impersonation. Do not share further codes with anyone who calls claiming to help.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
