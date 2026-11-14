@@ -25,6 +25,7 @@ export default function CyberTrustSimulationCentrePage() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [scrollToLibrary, setScrollToLibrary] = useState(false);
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
+  const learnerPreviewRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => {
       // Keep the canonical SIM-swap scenario in Identity Protection only.
@@ -52,6 +53,22 @@ export default function CyberTrustSimulationCentrePage() {
     return () => cancelAnimationFrame(frame);
   }, [category, scrollToLibrary]);
 
+  // Opening any scenario must begin at the learner preview card, regardless
+  // of the library card's previous scroll position or browser restoration.
+  useEffect(() => {
+    if (!active) return;
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        learnerPreviewRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [activeId, active?.id]);
+
   function chooseCategory(value: string) {
     setCategory(value);
     setActiveId(null);
@@ -75,7 +92,9 @@ export default function CyberTrustSimulationCentrePage() {
                 <h1>{active.title}</h1>
                 <p>{active.scenarioBrief}</p>
               </div>
-              <ScenarioDraftPreview draft={active}/>
+              <div ref={learnerPreviewRef} style={{ scrollMarginTop: "104px" }}>
+                <ScenarioDraftPreview key={active.id} draft={active}/>
+              </div>
               <p className="ct-sim-disclaimer">Training simulation only. Do not enter real passwords, verification codes, bank details, identity numbers or crypto recovery phrases.</p>
             </>
           ) : (
