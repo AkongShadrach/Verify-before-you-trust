@@ -45526,4 +45526,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-011",
+    categoryId: "identity-protection",
+    slug: "identity-used-for-unauthorised-mobile-contract",
+    title: "Someone Uses Your Identity to Obtain a Mobile Phone Contract Without Your Consent",
+    summary: "You receive a postpaid bill and collections message for a mobile line you never opened. Verify the account with the telecom provider, dispute the record and preserve evidence.",
+    scenarioBrief: "You receive an email and SMS from a fictional telecom provider stating that a postpaid mobile line registered in your name has an overdue balance. You have never applied for that contract and do not recognise the phone number. Later, someone claiming to be a provider's recovery agent calls and offers to remove the debt if you send a photograph of your NIN slip and pay a small processing fee. You do not yet know whether the account is genuine, whether your identity details were misused or whether the messages themselves are fraudulent.",
+    learnerContext: "Treat the notice as an allegation to verify, not proof that identity theft has occurred. Do not pay an unknown caller or send identity documents, OTPs or account credentials to an unverified contact. Independently access the telecom provider's official website, app or customer-care channel and ask it to confirm whether the contract exists, how it was opened and what records support the account. Request a formal dispute and case reference if the account is not yours. Preserve the original messages, email headers where available, bills, call details and provider responses. If the provider does not resolve the complaint, use the appropriate official consumer complaint route, including the Nigerian Communications Commission's published channels.",
+    difficulty: "intermediate",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Recognise warning signs of possible identity misuse in an unfamiliar postpaid mobile contract.",
+      "Verify an alleged telecom account through independently accessed provider channels.",
+      "Avoid disclosing identity documents, OTPs or money to unverified recovery agents.",
+      "Dispute an account that is not yours and preserve records for investigation."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 155,
+    evidencePrompts: [
+      {
+        id: "id-protect-011-evidence-1",
+        promptTitle: "An unfamiliar postpaid bill",
+        instructions: "Review the fictional account notice and decide what it establishes and what still needs verification.",
+        simulatedEvidence: "SIMULATED EMAIL: Account holder: [Your name]. Service: Postpaid mobile line ending 4821. Amount due: ₦18,600. Payment due date: 20 November. You did not apply for this service and do not recognise the number. This fictional notice does not establish that a real account exists or that your identity was misused.",
+        analysisQuestions: [
+          {
+            id: "id-protect-011-q1",
+            question: "What is the safest first step?",
+            options: [
+              { id: "id-protect-011-q1-a", text: "Pay immediately so the alleged debt does not increase." },
+              { id: "id-protect-011-q1-b", text: "Independently contact the named telecom provider and ask it to verify whether the account exists and how it was opened." },
+              { id: "id-protect-011-q1-c", text: "Assume the notice is genuine because it contains your name." }
+            ],
+            correctOptionId: "id-protect-011-q1-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-011-evidence-2",
+        promptTitle: "A recovery agent asks for your NIN and a fee",
+        instructions: "Identify the unsafe request in the simulated call transcript.",
+        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'I can clear this account today. Send a picture of your NIN slip on WhatsApp and transfer ₦2,000 for the correction. Do not contact the provider because that will delay the process.'",
+        analysisQuestions: [
+          {
+            id: "id-protect-011-q2",
+            question: "How should you respond?",
+            options: [
+              { id: "id-protect-011-q2-a", text: "Send the NIN image but wait before paying." },
+              { id: "id-protect-011-q2-b", text: "Share an OTP only after the caller confirms your name." },
+              { id: "id-protect-011-q2-c", text: "Do not send documents, codes or money; end the call and verify the matter through the provider's official channel." }
+            ],
+            correctOptionId: "id-protect-011-q2-c"
+          }
+        ]
+      },
+      {
+        id: "id-protect-011-evidence-3",
+        promptTitle: "Prepare a formal account dispute",
+        instructions: "Select the records and requests that will support a documented investigation.",
+        simulatedEvidence: "SIMULATED RECORDS: Original email saved; SMS screenshot saved; sender address and message time recorded; caller number and call time noted; no payment or identity document sent; provider has not yet confirmed the account.",
+        analysisQuestions: [
+          {
+            id: "id-protect-011-q3",
+            question: "What should you do when contacting the provider?",
+            options: [
+              { id: "id-protect-011-q3-a", text: "Ask for account verification, the contract-opening records and a formal dispute reference; retain the provider's response and your original notices." },
+              { id: "id-protect-011-q3-b", text: "Delete the messages after making a phone call." },
+              { id: "id-protect-011-q3-c", text: "Post your NIN and the bill publicly to prove the account is not yours." }
+            ],
+            correctOptionId: "id-protect-011-q3-a"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-011-stage-1",
+        stageKey: "verify-unfamiliar-contract",
+        type: "decision",
+        title: "A mobile contract you never opened",
+        prompt: "A postpaid bill arrives for a number you do not recognise. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "verify-with-provider",
+            optionText: "Contact the telecom provider through an independently accessed official channel and ask it to verify the account.",
+            feedback: "Correct. A notice bearing your name is not enough to prove that the contract is valid or that you opened it.",
+            consequence: "You can establish whether the account exists and begin a documented inquiry.",
+            nextStageId: "id-protect-011-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "pay-the-bill",
+            optionText: "Pay the bill immediately to avoid possible penalties.",
+            feedback: "Do not pay an unfamiliar claim before independently confirming it and understanding the dispute process.",
+            consequence: "You may lose money to a false claim or complicate the dispute.",
+            nextStageId: "id-protect-011-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            optionKey: "trust-the-name",
+            optionText: "Assume the account is yours because the notice displays your name.",
+            feedback: "Names can appear on inaccurate, mistaken or fraudulent notices. Verify the account and its origin.",
+            consequence: "A potentially serious identity issue may go unchallenged.",
+            nextStageId: "id-protect-011-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-011-stage-2",
+        stageKey: "refuse-identity-document-request",
+        type: "decision",
+        title: "The caller offers to clear the debt",
+        prompt: "A caller asks you to send your NIN slip and pay a processing fee, while warning you not to contact the provider. What do you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-and-end-call",
+            optionText: "Refuse to send documents, OTPs or money, end the call and continue through the provider's verified channel.",
+            feedback: "Correct. The caller's identity and authority have not been established, and discouraging independent verification is a warning sign.",
+            consequence: "You avoid exposing additional identity information or paying an unverified person.",
+            nextStageId: "id-protect-011-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "send-nin",
+            optionText: "Send the NIN image because the caller already knows about the alleged debt.",
+            feedback: "Knowledge of a bill does not authenticate the caller. Do not disclose identity documents to an unverified contact.",
+            consequence: "More personal information may be exposed.",
+            nextStageId: "id-protect-011-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          },
+          {
+            optionKey: "pay-processing-fee",
+            optionText: "Pay the fee first and ask for a receipt later.",
+            feedback: "Do not transfer money to an unsolicited caller. Verify the complaint and any legitimate charges directly with the provider.",
+            consequence: "You may lose money without resolving the alleged account.",
+            nextStageId: "id-protect-011-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "id-protect-011-stage-3",
+        stageKey: "dispute-and-preserve-records",
+        type: "decision",
+        title: "The provider must investigate the account",
+        prompt: "The provider confirms that a postpaid account is listed under your details, but you deny opening it. What should you request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-dispute",
+            optionText: "Submit a formal dispute, request the account-opening and verification records, ask what protective restriction can be applied during review, and retain the case reference and response.",
+            feedback: "Correct. A documented dispute allows the provider to investigate the account's origin without assuming the allegation is already proven.",
+            consequence: "The provider has a traceable request to investigate and explain the account.",
+            nextStageId: "id-protect-011-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "delete-notices",
+            optionText: "Delete the notices because the provider now knows about the issue.",
+            feedback: "Keep the original notices and call details. They may help establish when and how the claim reached you.",
+            consequence: "Useful records may be lost.",
+            nextStageId: "id-protect-011-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          },
+          {
+            optionKey: "publish-nin",
+            optionText: "Publish your NIN and the bill online to prove the account is not yours.",
+            feedback: "Do not expose sensitive identity information publicly. Use the provider's documented dispute process.",
+            consequence: "Your personal information may be exposed to further misuse.",
+            nextStageId: "id-protect-011-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-011-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "Your identity dispute is documented",
+        prompt: "You verified the account through the provider, refused the caller's requests, submitted a formal dispute and preserved the records and case reference. The provider can now investigate the account's origin.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 90
+      },
+      {
+        id: "id-protect-011-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The complaint needs stronger evidence",
+        prompt: "You contacted the provider but discarded some original notices. Ask whether copies can be retrieved, keep all remaining records and obtain a written dispute reference.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 55
+      },
+      {
+        id: "id-protect-011-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity details are now more exposed",
+        prompt: "Publishing your NIN creates an additional privacy risk. Remove the public post if possible, report the exposure to the relevant platform and continue the account dispute privately through verified provider channels.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 20
+      }
+    ]
+  },
 ];
