@@ -78,15 +78,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const startOrResume = useCallback(async () => {
     setLoading(true);
     setError(null);
-    try {
-      const history = await requestJson("/api/pi/simulations/attempts?limit=50");
-      const matching = (history.attempts ?? []).find((item: Attempt & { scenario_id: string }) =>
-        item.status === "in_progress" && item.scenario_id === (draft.id ?? draft.slug));
-      if (matching) {
-        const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
-        await restore(saved.attempt, saved.events ?? []);
-        return;
-      }
+    const createFreshAttempt = async () => {
       const started = await requestJson("/api/pi/simulations/attempts", {
         method: "POST",
         body: JSON.stringify({
@@ -96,14 +88,43 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           scenarioCategory: draft.categoryId,
         }),
       });
-      setAttempt(started.attempt);
-      attemptIdRef.current = started.attempt.id;
+      const fresh = started.attempt as Attempt | undefined;
+      if (!fresh || typeof fresh.id !== "string" || fresh.status !== "in_progress") {
+        throw new Error("The simulation attempt could not be initialized. Please reopen this simulation.");
+      }
+      setAttempt(fresh);
+      attemptIdRef.current = fresh.id;
       setCurrentStageId(entry?.id ?? null);
       setRiskScore(30);
       setEvidenceAnswers({});
       setEvidenceSteps({});
       setXpAwarded(null);
       completionStartedRef.current = false;
+    };
+    try {
+      // Resume saved work when history is available. If history or its detail
+      // endpoint is temporarily unavailable, start a fresh attempt automatically
+      // so learners are not left with disabled controls waiting for a manual restart.
+      let matching: (Attempt & { id: string; scenario_id: string }) | undefined;
+      try {
+        const history = await requestJson("/api/pi/simulations/attempts?limit=50");
+        matching = (history.attempts ?? []).find((item: Attempt & { scenario_id: string }) =>
+          item.status === "in_progress" && item.scenario_id === (draft.id ?? draft.slug));
+      } catch {
+        matching = undefined;
+      }
+      if (matching) {
+        try {
+          const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
+          if (saved.attempt?.id && saved.attempt.status === "in_progress") {
+            await restore(saved.attempt, saved.events ?? []);
+            return;
+          }
+        } catch {
+          // Fall through to a new attempt; previous history remains preserved.
+        }
+      }
+      await createFreshAttempt();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We could not start this simulation.");
     } finally {
