@@ -37512,5 +37512,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "payment-036-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You delayed the release but left a control weakness", prompt: "You did not immediately release the goods, but you considered relying on a promise or unverified receipt. Keep the goods secured until confirmed credit appears, use only approved banking channels and record the transaction outcome.", isEntry: false, stageOrder: 6, options: [] },
       { id: "payment-036-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business may have lost goods to a fake transfer", prompt: "Notify management and finance promptly. Preserve the original customer communications, screenshot, order and dispatch records, CCTV where lawfully available, and the bank-account check showing no matching credit. Follow the organisation's incident and reporting procedures and contact the bank through its official channel if there is a relevant transaction to trace. Review the payment-release process and do not threaten, publicly expose or confront a suspected fraudster. If the customer has been identified, let authorised management handle any further contact and lawful recovery steps.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-qr-payment-redirection-037",
+    categoryId: "business-protection",
+    slug: "fake-qr-code-payment-redirection",
+    title: "A Fake QR Code Redirects Business Payments to a Fraudster",
+    summary: "A fraudster replaces a business payment QR code with one linked to an unauthorised account, causing customers to send payments to the wrong beneficiary.",
+    scenarioBrief: "You manage the front desk of a busy restaurant and event venue in Port Harcourt. The business displays a QR code at the counter and on printed invoices so customers can pay quickly. A customer reports that after scanning the code on a newly printed table tent, their banking app displayed a personal account name rather than the registered business name. They paused before confirming the transfer. You inspect the display and notice that a sticker with a different QR code has been placed over the original. A staff member says the replacement cards were delivered by someone claiming to be a printing vendor, but nobody checked the delivery with management. Other copies may already be at the reception desk and in takeaway packages. You need to prevent further misdirected payments, check whether anyone has already paid and preserve evidence.",
+    learnerContext: "QR-code payment fraud • Payment redirection • Vendor impersonation • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise tampered QR codes and payment beneficiary mismatches.",
+      "Verify the displayed beneficiary name and amount before authorising business payments.",
+      "Contain suspected payment redirection across printed materials and digital channels.",
+      "Preserve evidence and reconcile reports of payments sent to unauthorised accounts."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-qr-payment-037",
+        promptTitle: "Inspect the suspicious business payment QR code",
+        instructions: "Review the fictional customer report and print-delivery note. Identify the warning signs and decide how the business should respond before more customers scan the code.",
+        simulatedEvidence: [
+          {
+            label: "Fictional customer payment report",
+            filename: "SIMULATED_qr_payment_customer_report.txt",
+            content: "[SIMULATED CUSTOMER REPORT — FICTIONAL]\nLocation: Business reception counter\nCustomer action: Scanned QR code printed on a table tent.\nBanking app beneficiary displayed: Individual account name, not the registered business name.\nCustomer action taken: Transfer was not confirmed.\nTraining clues: beneficiary mismatch; unexpected payment destination; customer stopped before authorisation.",
+            simulated: true
+          },
+          {
+            label: "Fictional QR print delivery note",
+            filename: "SIMULATED_qr_print_delivery_note.txt",
+            content: "[SIMULATED DELIVERY NOTE — FICTIONAL]\nItems delivered: Replacement QR table tents and invoice stickers.\nDelivery contact: Person claiming to represent the print vendor.\nApproval record: No purchase order or delivery confirmation found.\nInspection: Several stickers appear to cover the original QR code.\nTraining clues: unverified vendor; unauthorised replacement; tampered payment materials.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-qr-037-q1",
+            question: "What should the employee do after noticing that the QR code displays an individual beneficiary?",
+            options: [
+              { id: "fake-qr-037-q1-a", text: "Tell the customer to proceed because the QR code is displayed inside the business" },
+              { id: "fake-qr-037-q1-b", text: "Stop use of the suspicious code, verify payment details through the business's approved channel and alert management" },
+              { id: "fake-qr-037-q1-c", text: "Ask the customer to send a small test payment to see whether it works" }
+            ],
+            correctOptionId: "fake-qr-037-q1-b",
+            explanation: "A QR code can be replaced or altered. A beneficiary mismatch is a reason to stop and verify, not to test with money."
+          },
+          {
+            id: "fake-qr-037-q2",
+            question: "What should the business do about QR codes already distributed to customers?",
+            options: [
+              { id: "fake-qr-037-q2-a", text: "Assume all copies are safe if only the counter display was inspected" },
+              { id: "fake-qr-037-q2-b", text: "Remove or disable suspect codes across all locations and channels, notify customers through trusted channels, and reconcile any reported transfers" },
+              { id: "fake-qr-037-q2-c", text: "Keep the codes active and change the business bank account later" }
+            ],
+            correctOptionId: "fake-qr-037-q2-b",
+            explanation: "The same unauthorised code may have been copied to multiple materials. A coordinated recall, customer warning and payment review are needed."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "qr-037-1",
+        stageKey: "beneficiary-mismatch-discovered",
+        type: "decision",
+        title: "A customer notices an unfamiliar payment beneficiary",
+        prompt: "The QR code opens a payment instruction showing an individual account instead of the business's registered account. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "qr-037-1a", optionKey: "stop-and-verify-payment-code", optionText: "Tell the customer not to proceed, stop displaying the suspect QR code and verify the correct payment details through the business's approved channel.", feedback: "Correct. A beneficiary mismatch must be resolved before any payment is authorised.", consequence: "The customer avoids sending money to an unauthorised account.", nextStageId: "qr-037-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "qr-037-1b", optionKey: "allow-transfer-to-individual", optionText: "Allow the customer to pay because the QR code was placed on official-looking business material.", feedback: "Printed branding does not authenticate the payment destination. QR stickers can be replaced or tampered with.", consequence: "The customer's payment may be diverted to a fraudster.", nextStageId: "qr-037-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "qr-037-2a",
+        stageKey: "suspect-codes-contained",
+        type: "decision",
+        title: "The suspect QR code has been taken out of use",
+        prompt: "You discover that replacement QR stickers may also appear on invoices and takeaway packages. What should the business do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "qr-037-2a1", optionKey: "recall-all-suspect-materials", optionText: "Remove or disable suspect codes wherever they appear, notify staff and customers through trusted channels, and replace them only after payment details are independently verified.", feedback: "Correct. The response must cover every location and copy, not just the first code reported.", consequence: "The business reduces the chance of additional customers being redirected.", nextStageId: "qr-037-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "qr-037-2a2", optionKey: "replace-only-counter-code", optionText: "Replace only the code at the counter and assume the other printed copies are genuine.", feedback: "The same unauthorised QR code may be on invoices, packages or other displays. Check all distribution points.", consequence: "Customers may continue scanning an unsafe code elsewhere.", nextStageId: "qr-037-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "qr-037-2b",
+        stageKey: "payment-may-have-been-diverted",
+        type: "decision",
+        title: "A customer has already paid the unfamiliar beneficiary",
+        prompt: "Another customer shows a transfer receipt for a payment sent to the individual account. What should the business do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "qr-037-2b1", optionKey: "notify-bank-and-preserve-records", optionText: "Ask the customer to contact their bank immediately through its official channel, notify business management and the business bank, preserve the QR material and transaction details, and follow the incident reporting process.", feedback: "Correct. Prompt bank notification may help the customer seek assistance, while the business preserves evidence and coordinates its response.", consequence: "The incident can be investigated and other customers warned.", nextStageId: "qr-037-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "qr-037-2b2", optionKey: "promise-automatic-refund", optionText: "Promise an immediate refund from the business without first verifying the transaction or notifying management.", feedback: "Do not make unsupported promises or move funds outside approved procedures. Preserve the details and escalate through the bank and incident process.", consequence: "The business may create additional financial loss and complicate the investigation.", nextStageId: "qr-037-risk", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "qr-037-3a",
+        stageKey: "secure-business-payment-materials",
+        type: "decision",
+        title: "The business reviews how QR payment materials are produced",
+        prompt: "Management asks how to prevent another QR-code replacement. Which control is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "qr-037-3a1", optionKey: "controlled-qr-generation-and-inspection", optionText: "Generate QR codes from verified business payment details, approve print orders, inspect delivered materials, secure displays and periodically test the beneficiary shown before distribution.", feedback: "Correct. Controlled production, delivery checks and routine inspection make unauthorised substitutions easier to detect.", consequence: "The business improves the integrity of its payment instructions.", nextStageId: "qr-037-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "qr-037-3a2", optionKey: "trust-vendor-delivery", optionText: "Allow any print vendor to replace QR materials without approval because the business logo is present.", feedback: "A logo can be copied and a delivery person may be impersonated. Payment materials require authorised approval and inspection.", consequence: "The business remains vulnerable to payment redirection.", nextStageId: "qr-037-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "qr-037-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped the payment redirection attempt", prompt: "You stopped customers from using the suspect code, checked every distribution point, preserved evidence and strengthened QR production and inspection controls. Always confirm the beneficiary name and amount before authorising a transfer.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "qr-037-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You contained one code but left other copies at risk", prompt: "The first suspect code was addressed, but other printed or distributed copies may remain active. Coordinate a full recall, warn customers through trusted channels and review payment reports before declaring the incident contained.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "qr-037-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer payments may have been diverted", prompt: "Treat this as a payment-redirection incident. Stop use of all suspect QR codes and preserve the original materials, photographs, delivery details, messages and transaction records. Notify business management and the business's bank through official channels. Advise affected customers to contact their own banks promptly through official channels and retain transfer references and beneficiary details. Reconcile business receipts against customer reports, warn customers using trusted communication channels and follow the organisation's incident and reporting procedures. Do not promise recovery or make unverified claims about who received the funds.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
