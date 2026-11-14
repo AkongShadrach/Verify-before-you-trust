@@ -38610,5 +38610,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "customs-release-045-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The payment demand remains insufficiently verified", prompt: "You have not established that the sender is authorised or that the charge and beneficiary are genuine. Keep the transfer blocked, confirm the shipment and charge through independently sourced authorised channels, and preserve the suspicious message for review.", isEntry: false, stageOrder: 6, options: [] },
       { id: "customs-release-045-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been sent to an impersonator", prompt: "Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; do not assume the transfer can be recovered. Notify company management, finance and the established clearing company. Preserve the message, sender details, beneficiary information, transfer receipt and shipment records. Review whether other staff received similar instructions and reinforce independent verification of payment changes.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-tender-award-fee-046",
+    categoryId: "business-protection",
+    slug: "fake-public-tender-award-processing-fee",
+    title: "A Fake Tender Award Demands an Upfront Processing Fee",
+    summary: "A Nigerian SME receives a convincing tender award notice from an alleged public institution, but the sender demands an urgent processing fee through an unverified payment channel.",
+    scenarioBrief: "You are the operations manager of a small engineering and supplies company in Nigeria. Your company recently submitted documents for a public-sector supply opportunity advertised online. A message arrives congratulating the company on being shortlisted and then selected for the contract. It includes a letter bearing an institution's logo, a reference number and a signature image. The sender says the award will be withdrawn unless you pay ₦420,000 for registration, document activation and contract processing before 2 p.m. The money must be sent to an account belonging to an individual described as a liaison officer. The message also asks you to keep the award confidential until payment is confirmed. Your team cannot find the award notice on the institution's independently accessed procurement information, and no one in management has received formal communication through the channel used during the application. You must verify the award and protect the company from an advance-fee scam.",
+    learnerContext: "Procurement and tender fraud • Public institution impersonation • Advance-fee scams • Nigerian SME protection",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Identify warning signs in unsolicited tender award and contract-processing fee demands.",
+      "Verify procurement notices, award decisions and official payment instructions through independently sourced institutional channels.",
+      "Recognise forged award letters, personal-account demands and secrecy pressure as reasons to pause.",
+      "Preserve evidence and report suspected procurement impersonation through appropriate organisational and institutional channels."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-tender-award-046",
+        promptTitle: "Examine the alleged tender award",
+        instructions: "Review the fictional award notice and fee demand. Identify what can and cannot be treated as proof that the company won a genuine contract.",
+        simulatedEvidence: [
+          {
+            label: "Fictional tender award notification",
+            filename: "SIMULATED_tender_award_notice.txt",
+            content: "[SIMULATED NOTICE — FICTIONAL]\nSubject: Congratulations — Contract Award Confirmation\nYour company has been selected for a supply contract. To activate the award, pay the processing and document registration fee before 2 p.m. Training clues: no independently confirmed award publication; generic contact route; deadline pressure; award status tied to payment.",
+            simulated: true
+          },
+          {
+            label: "Fictional contract processing payment instruction",
+            filename: "SIMULATED_tender_processing_payment.txt",
+            content: "[SIMULATED PAYMENT NOTE — FICTIONAL]\nAmount: ₦420,000\nBeneficiary: Individual account described as a liaison officer\nSupporting evidence: No independently verified institutional invoice or payment reference supplied\nAdditional instruction: Keep the award confidential until payment is confirmed. Training clues: personal beneficiary; missing official payment documentation; secrecy demand.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-tender-award-046-q1",
+            question: "Which detail most strongly indicates that the alleged award needs independent verification?",
+            options: [
+              { id: "fake-tender-award-046-q1-a", text: "The notice contains the institution's logo and a reference number" },
+              { id: "fake-tender-award-046-q1-b", text: "The sender demands an urgent fee to a personal account and provides no independently verifiable award or official payment instruction" },
+              { id: "fake-tender-award-046-q1-c", text: "The company previously submitted a tender application" }
+            ],
+            correctOptionId: "fake-tender-award-046-q1-b",
+            explanation: "Logos and reference numbers can be copied or fabricated. An unverified award tied to an urgent personal-account payment is a significant warning sign."
+          },
+          {
+            id: "fake-tender-award-046-q2",
+            question: "What is the safest way to confirm whether the company has actually won the contract?",
+            options: [
+              { id: "fake-tender-award-046-q2-a", text: "Reply to the sender and ask for a photograph of their identity card" },
+              { id: "fake-tender-award-046-q2-b", text: "Pay the fee and wait for the formal contract to arrive" },
+              { id: "fake-tender-award-046-q2-c", text: "Contact the institution through independently located official channels and check the procurement or award record using the proper reference" }
+            ],
+            correctOptionId: "fake-tender-award-046-q2-c",
+            explanation: "Verify the award with the institution using contact details obtained independently, not the sender's phone number, links or payment instructions."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "tender-award-046-1",
+        stageKey: "unexpected-award-message",
+        type: "decision",
+        title: "A message says your company has won a public contract",
+        prompt: "The sender says the award will be withdrawn unless you pay ₦420,000 to an individual's account before 2 p.m. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "tender-award-046-1a", optionKey: "pause-and-check-award", optionText: "Do not pay. Verify the award and any fee directly with the institution through independently sourced official contact details and procurement records.", feedback: "Correct. A convincing letter is not proof of an award, and a payment demand must be verified separately.", consequence: "The company avoids paying an unverified intermediary.", nextStageId: "tender-award-046-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "tender-award-046-1b", optionKey: "pay-to-secure-contract", optionText: "Pay immediately because losing a public contract could cost the company much more.", feedback: "The potential value of a contract does not make an unverified fee legitimate. Urgency is being used to bypass checks.", consequence: "Company funds may be lost to an advance-fee fraudster.", nextStageId: "tender-award-046-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "tender-award-046-2a",
+        stageKey: "institution-record-check",
+        type: "decision",
+        title: "The institution's independently accessed records show no matching award",
+        prompt: "The procurement contact reached through the institution's published channel cannot confirm the award. The sender insists the contract is confidential until the fee is paid. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "tender-award-046-2a1", optionKey: "request-formal-confirmation", optionText: "Keep the payment blocked and request written confirmation from the institution through its established procurement channel, including the official award record and any authorised fee instructions.", feedback: "Correct. Confidentiality claims do not replace formal verification through the institution's established process.", consequence: "The company avoids treating an unverified message as a valid award.", nextStageId: "tender-award-046-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "tender-award-046-2a2", optionKey: "trust-confidentiality-claim", optionText: "Accept the sender's explanation because public contracts may involve confidential information.", feedback: "A confidentiality claim does not establish that the sender represents the institution or that the fee is authorised.", consequence: "The sender may use secrecy to prevent colleagues from detecting the fraud.", nextStageId: "tender-award-046-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "tender-award-046-2b",
+        stageKey: "fee-already-paid",
+        type: "decision",
+        title: "The processing fee has already been transferred",
+        prompt: "After payment, the sender asks for another fee and the institution says it did not issue the award notice. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "tender-award-046-2b1", optionKey: "report-transfer-and-preserve-proof", optionText: "Contact the bank immediately through its official channel, report the suspected fraudulent transfer and provide the transaction details. Alert company management and preserve the notice, messages and payment receipt.", feedback: "Correct. Do not send another payment. Promptly report the transfer and preserve evidence for the bank and investigation.", consequence: "The company can pursue available urgent response steps and document the incident.", nextStageId: "tender-award-046-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "tender-award-046-2b2", optionKey: "pay-second-fee", optionText: "Pay the additional fee because the first payment may have been only the initial stage of processing.", feedback: "An additional demand after an unverified payment is a further warning sign. Stop payments and report the incident.", consequence: "The company may lose more money to the same fraud.", nextStageId: "tender-award-046-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "tender-award-046-3a",
+        stageKey: "report-fake-award",
+        type: "decision",
+        title: "The institution confirms that the award notice is not genuine",
+        prompt: "The institution confirms that it did not issue the letter or authorise the payment request. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "tender-award-046-3a1", optionKey: "preserve-and-report-tender-fraud", optionText: "Preserve the notice, sender details, payment instructions and application records. Report the impersonation to the institution and the company's management, and warn staff involved in procurement and finance.", feedback: "Correct. Evidence preservation and internal warnings help prevent repeat targeting and support investigation.", consequence: "The organisation can document the fraud attempt and alert relevant stakeholders.", nextStageId: "tender-award-046-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "tender-award-046-3a2", optionKey: "delete-fake-notice", optionText: "Delete the notice because the institution has confirmed that the company did not win the contract.", feedback: "Deleting the notice discards useful evidence and leaves other staff unaware of the impersonation attempt.", consequence: "The same sender may target another employee or supplier.", nextStageId: "tender-award-046-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "tender-award-046-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the award and stopped an advance-fee scam", prompt: "You refused to pay an unverified fee, checked the award through the institution's independently sourced channel and reported the impersonation. For future tenders, retain the original application trail, verify award notices directly with the procuring institution, and require finance approval and official documentation before making contract-related payments.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "tender-award-046-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The alleged award remains unverified", prompt: "You have not established that the sender is authorised or that the award and fee are genuine. Keep all payments blocked, obtain written confirmation through the institution's established procurement channel and preserve the suspicious communication for review.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "tender-award-046-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been lost to a fake tender award", prompt: "Do not send any further money. Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Notify company management and the institution being impersonated. Preserve the award letter, sender details, messages, account information, transfer receipt and application records. Review whether other employees received similar notices and report the incident through appropriate organisational and official channels.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
