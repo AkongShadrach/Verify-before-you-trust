@@ -45994,4 +45994,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-013",
+    categoryId: "identity-protection",
+    slug: "impersonation-fake-social-profile-using-name-and-photos",
+    title: "Someone Creates a Fake Social Media Account Using Your Name and Photos to Defraud Others",
+    summary: "Friends report a social profile using your name and pictures to request money. Verify the impersonation, warn contacts safely, report the account and preserve evidence.",
+    scenarioBrief: "Several friends send you screenshots of a social media profile using your name, a familiar photograph and details copied from your public posts. The account is messaging people, claiming you have an urgent financial problem and asking them to transfer money to a mobile wallet. One friend has already sent ₦25,000. The profile is not yours, but you do not yet know who created it or whether the creator has access to any of your accounts.",
+    learnerContext: "A copied profile can be impersonation without meaning that your own account has been taken over. Check your own account's login activity and security settings separately, enable multifactor authentication where available and change a password if you find signs of unauthorised access. Preserve the fake profile URL or username, screenshots, message timestamps, payment instructions and reports from affected contacts. Report the profile through the platform's impersonation process and ask trusted contacts to report it too. Warn your contacts using a channel they already know belongs to you; do not repost sensitive personal information or publicly accuse a named person without evidence. If someone transferred money, advise them to contact their bank or payment provider immediately through official channels, request a fraud report and preserve transaction details. Do not engage the impersonator or pay anyone claiming they can remove the account.",
+    difficulty: "intermediate",
+    estimatedMinutes: 11,
+    learningObjectives: [
+      "Distinguish a fake profile impersonating you from a confirmed compromise of your own account.",
+      "Preserve profile identifiers, messages, timestamps and payment evidence.",
+      "Report impersonation through a platform's official reporting process and warn contacts safely.",
+      "Help affected contacts report suspicious transfers promptly through their financial providers."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 160,
+    evidencePrompts: [
+      {
+        id: "id-protect-013-evidence-1",
+        promptTitle: "A profile using your name and photograph",
+        instructions: "Inspect the fictional profile report and identify the appropriate first response.",
+        simulatedEvidence: "SIMULATED PROFILE REPORT: Display name: Your Name. Profile photo: a photograph previously shared publicly by you. Username: @yourname_helpdesk. Bio: 'New account — message me for urgent assistance.' Friends report that this account is asking for emergency transfers. This evidence suggests impersonation but does not identify who created the account or prove your own account was accessed.",
+        analysisQuestions: [
+          {
+            id: "id-protect-013-q1",
+            question: "What should you do first?",
+            options: [
+              { id: "id-protect-013-q1-a", text: "Preserve the profile URL and screenshots, then report it through the platform's official impersonation process." },
+              { id: "id-protect-013-q1-b", text: "Message the profile and threaten whoever replies." },
+              { id: "id-protect-013-q1-c", text: "Assume your own account has definitely been hacked and delete it immediately." }
+            ],
+            correctOptionId: "id-protect-013-q1-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-013-evidence-2",
+        promptTitle: "Friends receive requests for emergency transfers",
+        instructions: "Review the simulated message and decide how to protect contacts without spreading more personal information.",
+        simulatedEvidence: "SIMULATED DIRECT MESSAGE: 'Please send ₦25,000 to this wallet now. I lost access to my normal number. Do not call me; I will explain later.' A friend confirms that the message came from the copied profile, not your known account.",
+        analysisQuestions: [
+          {
+            id: "id-protect-013-q2",
+            question: "How should you warn your contacts?",
+            options: [
+              { id: "id-protect-013-q2-a", text: "Post your full identity documents publicly so everyone can compare them." },
+              { id: "id-protect-013-q2-b", text: "Use a known, trusted channel to state that the profile is fake, ask contacts not to transfer money and encourage them to report it." },
+              { id: "id-protect-013-q2-c", text: "Ask friends to send money to you first to confirm which account is genuine." }
+            ],
+            correctOptionId: "id-protect-013-q2-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-013-evidence-3",
+        promptTitle: "A friend has already transferred money",
+        instructions: "Choose the steps that preserve evidence and give the affected person the best chance of getting timely assistance.",
+        simulatedEvidence: "SIMULATED REPORT FROM FRIEND: Transfer amount: ₦25,000. Date and time: 14:32. Destination: wallet identifier ending 9082. Transaction reference: TXN-EXAMPLE-441. The friend has a bank debit alert and a screenshot of the impersonating account's payment request.",
+        analysisQuestions: [
+          {
+            id: "id-protect-013-q3",
+            question: "What should your friend do next?",
+            options: [
+              { id: "id-protect-013-q3-a", text: "Delete the debit alert and wait for the impersonator to refund the money." },
+              { id: "id-protect-013-q3-b", text: "Pay a recovery agent who promises a guaranteed refund." },
+              { id: "id-protect-013-q3-c", text: "Contact their bank or payment provider immediately through an official channel, report the transfer and preserve the transaction reference and messages." }
+            ],
+            correctOptionId: "id-protect-013-q3-c"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-013-stage-1",
+        stageKey: "document-and-report-fake-profile",
+        type: "decision",
+        title: "A fake profile is using your identity",
+        prompt: "Friends show you an account using your name and photograph to request money. What is the safest first action?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "preserve-and-report",
+            optionText: "Save the profile URL, username, screenshots and timestamps, then report the account through the platform's official impersonation process.",
+            feedback: "Correct. Preserve identifying evidence before reporting so the platform and any later investigation have useful details.",
+            consequence: "You create a record of the impersonating account and submit it through the platform's proper channel.",
+            nextStageId: "id-protect-013-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "confront-impersonator",
+            optionText: "Send threats to the fake account and try to force the operator to reveal their identity.",
+            feedback: "Confrontation may escalate the situation and does not reliably identify the operator.",
+            consequence: "You may alert the impersonator or lose a useful opportunity to preserve evidence.",
+            nextStageId: "id-protect-013-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "delete-own-account",
+            optionText: "Delete your real social media account immediately because the fake profile proves it was hacked.",
+            feedback: "A copied profile does not by itself prove your own account was compromised. Check its security activity separately.",
+            consequence: "You may lose access to your own account and useful records without addressing the fake profile.",
+            nextStageId: "id-protect-013-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-013-stage-2",
+        stageKey: "warn-contacts-and-check-account",
+        type: "decision",
+        title: "The fake account is asking friends for money",
+        prompt: "The impersonating profile is asking your contacts for urgent transfers. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "warn-through-known-channel",
+            optionText: "Warn contacts through a channel they already know is yours, ask them not to transfer money and encourage them to report the fake profile. Separately check your own account's login activity and security settings.",
+            feedback: "Correct. A trusted warning helps limit harm, while a separate security check determines whether your real account also needs protection.",
+            consequence: "Contacts receive a reliable warning and you check for signs of a separate account compromise.",
+            nextStageId: "id-protect-013-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "publish-private-documents",
+            optionText: "Publish your NIN, home address and private documents so friends can identify the real you.",
+            feedback: "Do not expose sensitive identity information publicly. Use a known channel and a simple warning instead.",
+            consequence: "You create additional privacy and identity risks.",
+            nextStageId: "id-protect-013-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          },
+          {
+            optionKey: "ignore-messages",
+            optionText: "Ignore the reports because the fake profile is not your real account.",
+            feedback: "Even if your own account is secure, the impersonator may still defraud your contacts.",
+            consequence: "More contacts may trust the fake profile and send money.",
+            nextStageId: "id-protect-013-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-013-stage-3",
+        stageKey: "support-victim-and-preserve-payment-records",
+        type: "decision",
+        title: "A friend has sent money to the fake profile",
+        prompt: "A friend tells you they transferred ₦25,000 to the payment details sent by the impersonator. What should they do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "report-transfer-immediately",
+            optionText: "Contact their bank or payment provider immediately through an official channel, report the transfer and preserve the debit alert, transaction reference and messages.",
+            feedback: "Correct. Prompt reporting gives the financial provider a chance to assess what action may still be possible. A recovery is not guaranteed.",
+            consequence: "The affected person has a traceable fraud report and preserves records for follow-up.",
+            nextStageId: "id-protect-013-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "pay-recovery-agent",
+            optionText: "Pay an online recovery agent who guarantees the money will be returned.",
+            feedback: "Guaranteed recovery offers from unknown agents can be a second scam. Use the bank or payment provider's official fraud process.",
+            consequence: "The victim may lose more money and delay reporting.",
+            nextStageId: "id-protect-013-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          },
+          {
+            optionKey: "wait-for-refund",
+            optionText: "Wait for the impersonator to refund the transfer before contacting the bank.",
+            feedback: "Do not delay reporting. The provider can explain available steps and preserve a timely record of the complaint.",
+            consequence: "An opportunity for prompt intervention may be lost.",
+            nextStageId: "id-protect-013-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-013-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "The impersonation and payment attempt are documented",
+        prompt: "You preserved the fake profile evidence, reported it through the platform, warned contacts through a trusted channel and helped the affected friend report the transfer promptly. Keep the case references and follow up through official channels.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 90
+      },
+      {
+        id: "id-protect-013-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The payment report has been delayed",
+        prompt: "The victim has not yet contacted their financial provider. Encourage them to report the transfer immediately, preserve all transaction records and avoid anyone promising guaranteed recovery.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 55
+      },
+      {
+        id: "id-protect-013-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "A second recovery scam may be underway",
+        prompt: "The victim has paid an unverified recovery agent. Stop further payments, preserve the agent's messages and payment details, and report both the original transfer and the additional payment to the financial provider through official channels.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 20
+      }
+    ]
+  },
 ];
