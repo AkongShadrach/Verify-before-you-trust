@@ -43758,4 +43758,273 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-identity-protection-005",
+    categoryId: "identity-protection",
+    slug: "fake-social-media-profile-impersonates-you-to-defraud-contacts",
+    title: "Someone Creates a Fake Social Media Account Using Your Name and Photos",
+    summary: "Friends report that an account using your name and photographs is asking them for urgent transfers. You must verify the impersonation, warn contacts safely, report the fake profile and preserve evidence.",
+    scenarioBrief: "You live in Port Harcourt and receive a WhatsApp call from your cousin. She asks why you created a new Facebook account and requested ₦45,000 for an emergency. You did not create the account or ask anyone for money. She sends a screenshot showing your name, profile photograph and copied public pictures. The account has already messaged several friends and relatives. One person says they have sent money. You are angry and want to post the suspected person's phone number publicly, but you have not established who controls the fake profile.",
+    learnerContext: "A profile using your name and photographs may be impersonating you, but copied images alone do not identify the person operating it. Preserve the profile URL, username, screenshots, message details, payment claims and times reported by contacts. Report the profile through the platform's impersonation process and ask affected contacts to report it too. Warn friends through an account or phone channel they already know is yours. Do not engage with the impersonator, publish unverified accusations, share private identity documents publicly or ask friends to send money to recover funds. Anyone who transferred money should promptly contact their own bank or payment provider through official channels and preserve the transaction reference.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise social-media identity impersonation and understand how copied names and photographs can be abused",
+      "Verify reports of a fake profile without engaging with the impersonator",
+      "Preserve profile links, usernames, screenshots, messages, timestamps and reports from affected contacts",
+      "Use the platform's official impersonation-reporting process and warn contacts through a trusted channel",
+      "Guide people who transferred money to contact their bank or payment provider promptly through official channels"
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "respond-to-social-media-identity-impersonation",
+    xpReward: 135,
+    evidencePrompts: [
+      {
+        id: "id-protect-005-profile",
+        promptTitle: "Impersonating social media profile",
+        instructions: "Review the fictional profile report. Record the profile URL, username, visible name, copied images and discovery time. Do not assume the identity of the person operating the account.",
+        simulatedEvidence: [
+          {
+            label: "Fictional profile observation",
+            simulated: true,
+            content: "[SIMULATED PROFILE — FICTIONAL]\nPlatform: Facebook\nDisplayed name: Akong Raphael\nUsername: facebook.com/profile.php?id=100090005555\nProfile photograph: Image copied from the person's public profile\nRecent activity: Messages sent to friends requesting ₦45,000 for an urgent emergency\nDiscovered: 14 November 2026, 14:05 WAT\nAccount operator: Unknown; not established by the copied name or photograph."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-005-q1",
+            question: "What should you preserve first when documenting the fake profile?",
+            options: [
+              { id: "id-protect-005-a1", text: "The profile URL, username, screenshots, visible details and time observed" },
+              { id: "id-protect-005-b1", text: "Only the suspected operator's name, even though it is unknown" },
+              { id: "id-protect-005-c1", text: "A modified screenshot with the username removed" },
+              { id: "id-protect-005-d1", text: "Your password and login code so investigators can enter your account" }
+            ],
+            correctOptionId: "id-protect-005-a1",
+            explanation: "The original profile link and time-stamped observations help the platform and investigators locate the account. Do not guess who operates it or disclose your credentials."
+          }
+        ]
+      },
+      {
+        id: "id-protect-005-messages",
+        promptTitle: "Messages sent to friends requesting money",
+        instructions: "Review the fictional reports from contacts. Record who received a message, when it arrived, what was requested and whether money was transferred. Ask contacts to retain their original messages and transaction records.",
+        simulatedEvidence: [
+          {
+            label: "Fictional contact reports",
+            simulated: true,
+            content: "Contact A: Received a message at 13:42 WAT asking for ₦45,000 for an emergency. No payment made.\nContact B: Received the same request at 13:51 WAT. Sent ₦20,000 before checking with the real account owner.\nContact C: Received a request for a bank account number but did not respond.\nAll times and amounts are simulated for training. Transaction status should be verified from the sender's bank or payment record."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-005-q2",
+            question: "What should the friend who transferred money do first?",
+            options: [
+              { id: "id-protect-005-a2", text: "Contact their bank or payment provider immediately through an official channel, report the suspected fraud and retain the transaction reference" },
+              { id: "id-protect-005-b2", text: "Pay another fee to the fake profile to reverse the transfer" },
+              { id: "id-protect-005-c2", text: "Delete the transaction alert and wait for the impersonator to refund the money" },
+              { id: "id-protect-005-d2", text: "Send their OTP to the profile owner to prove the transfer was genuine" }
+            ],
+            correctOptionId: "id-protect-005-a2",
+            explanation: "The sender's bank or payment provider is the appropriate first contact for reporting a suspicious transfer and asking what response options are available. Preserve the transaction reference and related messages."
+          }
+        ]
+      },
+      {
+        id: "id-protect-005-report",
+        promptTitle: "Platform impersonation report and trusted warning",
+        instructions: "Review the fictional response checklist. Confirm that the fake profile is reported through the platform's official process and that friends are warned through a channel they already recognise as yours.",
+        simulatedEvidence: [
+          {
+            label: "Fictional response log",
+            simulated: true,
+            content: "Incident reference: VBVT-ID-2026-005\nFake profile URL preserved: Yes\nScreenshots and message reports retained: Yes\nPlatform impersonation report submitted: Pending\nTrusted-channel warning sent to contacts: Pending\nSuspected operator identified: No\nAffected contact with transfer: Referred to their bank through official channels."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-005-q3",
+            question: "Which response best reduces further harm while preserving a reliable record?",
+            options: [
+              { id: "id-protect-005-a3", text: "Report the profile through the platform, warn contacts from a trusted existing channel, and keep the evidence and report reference" },
+              { id: "id-protect-005-b3", text: "Publish a suspected person's private details and encourage followers to confront them" },
+              { id: "id-protect-005-c3", text: "Message the fake profile and negotiate for it to be deleted" },
+              { id: "id-protect-005-d3", text: "Delete all screenshots after warning one friend" }
+            ],
+            correctOptionId: "id-protect-005-a3",
+            explanation: "Use the platform's official reporting route and a trusted channel to warn contacts. Preserve the evidence and avoid unsupported accusations or direct engagement."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-005-stage-discovery",
+        stageKey: "fake-profile-discovery",
+        type: "decision",
+        title: "A friend reports a fake account",
+        prompt: "Your cousin sends a screenshot of a social media profile using your name and photograph. The profile is asking your friends for emergency transfers. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "id-protect-005-discovery-a",
+            optionKey: "confront-profile",
+            optionText: "Message the fake profile and threaten the person until they reveal who they are.",
+            feedback: "Direct engagement can alert the operator, expose you to manipulation or cause useful content to disappear. Preserve the details and use official reporting channels.",
+            consequence: "You may escalate the interaction without establishing who controls the profile.",
+            nextStageId: "id-protect-005-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            id: "id-protect-005-discovery-b",
+            optionKey: "preserve-profile",
+            optionText: "Ask your cousin to preserve the profile link and message screenshots, record when they were seen, and send you the details through a trusted channel.",
+            feedback: "Correct. Preserve the original profile details and reports from recipients before taking further steps.",
+            consequence: "You begin a factual record that can support platform reporting and follow-up.",
+            nextStageId: "id-protect-005-stage-contacts",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-005-discovery-c",
+            optionKey: "public-accusation",
+            optionText: "Post the name and phone number of someone you suspect, even though you have no proof they operate the account.",
+            feedback: "Copied photographs do not identify the operator. Publicly accusing someone without evidence can harm an innocent person and expose private information.",
+            consequence: "You risk spreading misinformation and creating a separate privacy problem.",
+            nextStageId: "id-protect-005-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-005-stage-contacts",
+        stageKey: "warn-contacts-and-check-transfers",
+        type: "decision",
+        title: "Friends are receiving payment requests",
+        prompt: "Several friends confirm that the fake profile requested money. One says they already transferred ₦20,000. How should you respond?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "id-protect-005-contacts-a",
+            optionKey: "trusted-warning",
+            optionText: "Warn contacts through your established phone number or genuine account, tell them not to pay the fake profile, and ask anyone who transferred money to contact their bank immediately.",
+            feedback: "Correct. A trusted existing channel helps contacts distinguish your real warning from another message sent by the impersonator. Affected senders should contact their own bank or payment provider.",
+            consequence: "Further transfers may be prevented and the affected sender can begin a timely fraud report.",
+            nextStageId: "id-protect-005-stage-report",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-005-contacts-b",
+            optionKey: "reply-from-fake",
+            optionText: "Reply to everyone from the fake profile and ask them to send money to a different account instead.",
+            feedback: "Never use or continue the impersonating account to communicate payment instructions. Warn people from a channel they already know belongs to you.",
+            consequence: "Contacts may be further misled and additional money may be lost.",
+            nextStageId: "id-protect-005-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          },
+          {
+            id: "id-protect-005-contacts-c",
+            optionKey: "wait-silently",
+            optionText: "Stay silent until the platform removes the profile, even though friends are still receiving requests.",
+            feedback: "Platform review can take time. Warn contacts promptly through a trusted channel while the report is being processed.",
+            consequence: "More contacts may believe the requests are genuine.",
+            nextStageId: "id-protect-005-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-005-stage-report",
+        stageKey: "platform-report-and-record",
+        type: "decision",
+        title: "Report the impersonation",
+        prompt: "You have preserved the fake profile link and screenshots. What is the best next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "id-protect-005-report-a",
+            optionKey: "official-report",
+            optionText: "Submit an impersonation report through the platform's official reporting process, retain the report reference or confirmation, and keep the original evidence.",
+            feedback: "Correct. The platform's official impersonation process is the appropriate route to request review of the fake account. Keep your evidence and the report confirmation.",
+            consequence: "The incident is formally reported and can be followed up.",
+            nextStageId: "id-protect-005-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-005-report-b",
+            optionKey: "delete-all",
+            optionText: "Delete the screenshots and messages because the platform has received your report.",
+            feedback: "Keep your evidence. A report submission does not replace your own record of what happened or the reports from affected contacts.",
+            consequence: "You may lose useful material for follow-up or related fraud reports.",
+            nextStageId: "id-protect-005-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          },
+          {
+            id: "id-protect-005-report-c",
+            optionKey: "pay-recovery-agent",
+            optionText: "Pay an online recovery agent who promises to identify the profile owner and remove the account.",
+            feedback: "An unsolicited recovery offer is not proof of authority. Do not pay an unverified person or provide account credentials.",
+            consequence: "You may lose more money or expose additional personal information.",
+            nextStageId: "id-protect-005-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "id-protect-005-stage-success",
+        stageKey: "success-outcome",
+        type: "outcome",
+        title: "The impersonation is reported and contacts are warned",
+        prompt: "You preserved the fake profile URL, username, screenshots and messages; warned friends through an established trusted channel; directed anyone who transferred money to their bank or payment provider; and submitted an official platform impersonation report. You retained the report confirmation and did not publicly accuse an unverified person. The platform's review outcome remains pending until it responds.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-005-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "Some contacts or evidence still need attention",
+        prompt: "You have not completed all the recommended steps. Preserve the fake profile details and contact reports, warn friends through a trusted existing channel, and submit the impersonation report through the platform's official process. Keep the evidence and any report reference for follow-up.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-005-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "The impersonation may cause further harm",
+        prompt: "Direct engagement, unsupported accusations or payment to an unverified recovery agent may worsen the situation. Stop further contact with the impersonator, preserve the profile and message details, warn contacts through a trusted channel, submit an official platform report and direct affected senders to their banks or payment providers. Do not share credentials or identity documents with anyone offering unofficial recovery.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
