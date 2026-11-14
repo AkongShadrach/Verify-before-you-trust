@@ -37756,5 +37756,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "inspector-038-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 50, title: "You paused but did not complete the verification", prompt: "You avoided some immediate risk but have not fully confirmed the visitor's authority or reported the suspected impersonation. Contact the regulator through independently located official details, preserve all available records and seek qualified advice if a genuine compliance notice is presented.", isEntry: false, stageOrder: 6, options: [] },
       { id: "inspector-038-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Business funds may have been paid to an impersonator", prompt: "Stop all further transfers. Notify business management and contact the bank immediately through its official channel with the amount, beneficiary, time and transaction reference. Preserve messages, photographs, notices, visitor details and CCTV where lawfully available. Report the suspected impersonation to the relevant regulator through independently verified channels and follow the organisation's incident procedures. Do not confront the visitor or make unsupported public accusations.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-familiar-ceo-whatsapp-payment-039",
+    categoryId: "business-protection",
+    slug: "familiar-ceo-whatsapp-urgent-payment",
+    title: "A Familiar CEO Sends an Urgent WhatsApp Payment Instruction",
+    summary: "An impostor uses a familiar executive's name and photograph to ask an employee to pay an unfamiliar bank account, claiming to be unavailable for calls because of a meeting.",
+    scenarioBrief: "You work in the accounts department of a Nigerian trading company. A WhatsApp message arrives from a number displaying the CEO's familiar name and photograph. The sender says they are currently in an important meeting and cannot take calls, but a supplier payment must be made immediately to avoid delaying a shipment. They provide new bank account details belonging to an unfamiliar beneficiary and ask you to send the transfer confirmation privately. When you ask whether the finance manager approved the change, the sender says the instruction is confidential and that you should not disturb anyone else. The message sounds like the CEO's usual brief writing style, and the profile photograph looks familiar. You must decide whether to act on the instruction or use the company's payment-verification controls.",
+    learnerContext: "CEO impersonation • Business email and messaging compromise • Payment diversion • Nigerian SMEs",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise executive impersonation through WhatsApp display names, profile photographs and familiar writing styles.",
+      "Identify urgency, unavailability for calls, secrecy and unfamiliar beneficiary details as business payment fraud warning signs.",
+      "Verify executive payment instructions and bank-detail changes through an independent trusted channel and dual-approval process.",
+      "Preserve messages and transaction evidence and respond promptly if a transfer has been made."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-familiar-ceo-whatsapp-039",
+        promptTitle: "Examine the CEO's urgent payment instruction",
+        instructions: "Review the fictional WhatsApp conversation and payment details. Identify what must be independently verified before any transfer is authorised.",
+        simulatedEvidence: [
+          {
+            label: "Fictional CEO WhatsApp message",
+            filename: "SIMULATED_ceo_urgent_payment_message.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE — FICTIONAL]\nCEO: I am in a very important meeting and cannot make or receive calls now. Please transfer ₦2,450,000 to the new supplier account below immediately. The shipment must leave today. Send the transfer receipt directly to me when done. Please do not delay this instruction by involving other people.\nTraining clues: familiar executive identity; new number; urgent payment; refusal or inability to take calls; secrecy; bypassing normal approval.",
+            simulated: true
+          },
+          {
+            label: "Fictional supplier bank-detail change",
+            filename: "SIMULATED_supplier_new_bank_details.txt",
+            content: "[SIMULATED PAYMENT DETAILS — FICTIONAL]\nBeneficiary name: Unfamiliar individual account name.\nBank details: Supplied only in the WhatsApp chat.\nSupplier record: Existing approved supplier has a different beneficiary on file.\nApproval record: No verified supplier change request or second-person authorisation.\nTraining clues: beneficiary mismatch; unverified bank-detail change; payment instruction outside approved workflow.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-ceo-039-q1",
+            question: "Which combination of details most strongly suggests that the WhatsApp instruction may be fraudulent?",
+            options: [
+              { id: "fake-ceo-039-q1-a", text: "The sender uses the CEO's familiar photograph and mentions a supplier shipment" },
+              { id: "fake-ceo-039-q1-b", text: "The sender demands an urgent transfer to an unfamiliar beneficiary, refuses calls and tells the employee to bypass normal approval" },
+              { id: "fake-ceo-039-q1-c", text: "The message is short and written in a familiar style" }
+            ],
+            correctOptionId: "fake-ceo-039-q1-b",
+            explanation: "A familiar photograph, name or writing style can be copied. Urgency, an unfamiliar beneficiary, inability to verify by voice and instructions to bypass controls are strong warning signs."
+          },
+          {
+            id: "fake-ceo-039-q2",
+            question: "What is the safest way to verify the payment instruction?",
+            options: [
+              { id: "fake-ceo-039-q2-a", text: "Reply to the same WhatsApp number and ask whether the account is correct" },
+              { id: "fake-ceo-039-q2-b", text: "Make a small test transfer and wait for the sender to confirm receipt" },
+              { id: "fake-ceo-039-q2-c", text: "Use a previously known CEO contact or established internal channel to confirm the request, then obtain the required independent finance approval and verify the beneficiary against supplier records" }
+            ],
+            correctOptionId: "fake-ceo-039-q2-c",
+            explanation: "Do not verify a suspicious instruction through the same account that sent it. Use a known contact method and the company's established payment approval process."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ceo-039-1",
+        stageKey: "urgent-executive-payment",
+        type: "decision",
+        title: "A familiar CEO asks for an immediate transfer",
+        prompt: "A WhatsApp account displaying the CEO's photograph says they are in a meeting and cannot take calls. It asks you to transfer ₦2,450,000 to a new unfamiliar account immediately. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ceo-039-1a", optionKey: "pause-and-use-known-contact", optionText: "Pause the payment and contact the CEO through a previously known number or established internal channel. Do not use the number or contact details in the suspicious message to verify it.", feedback: "Correct. Independently verify the executive's identity before taking action on a payment instruction.", consequence: "You prevent a copied profile and urgent message from authorising a transfer.", nextStageId: "ceo-039-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ceo-039-1b", optionKey: "transfer-as-instructed", optionText: "Transfer immediately because the message appears to come from the CEO and the shipment is urgent.", feedback: "A familiar name and photograph do not authenticate the account. Never bypass payment controls because of pressure.", consequence: "Company funds may be sent to a fraudster's account.", nextStageId: "ceo-039-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ceo-039-2a",
+        stageKey: "independent-executive-verification",
+        type: "decision",
+        title: "The sender insists that the CEO cannot take calls",
+        prompt: "The WhatsApp sender replies that the meeting is confidential and says you must not call the CEO or involve the finance manager. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ceo-039-2a1", optionKey: "follow-dual-approval-process", optionText: "Continue to withhold payment, use the company's established escalation route and require independent confirmation and the normal second-person approval.", feedback: "Good. A genuine executive instruction should not require staff to bypass the organisation's financial controls.", consequence: "The payment remains on hold until the request and beneficiary are verified.", nextStageId: "ceo-039-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ceo-039-2a2", optionKey: "obey-confidentiality-pressure", optionText: "Keep the instruction secret and pay because the sender says involving finance will delay the shipment.", feedback: "Secrecy and bypassing established approval are classic business payment fraud tactics. Escalate through trusted internal channels.", consequence: "The impostor may gain control of the payment process.", nextStageId: "ceo-039-caution", sortOrder: 2, isCorrect: false, riskDelta: 14 }
+        ]
+      },
+      {
+        id: "ceo-039-2b",
+        stageKey: "after-unauthorised-transfer",
+        type: "decision",
+        title: "The transfer has been sent to the unfamiliar account",
+        prompt: "You have made the transfer. The sender now asks you to make another payment and says the first one was only a deposit. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ceo-039-2b1", optionKey: "alert-bank-and-management", optionText: "Stop further payments. Contact your bank immediately through its official fraud channel, alert finance management and preserve the transaction reference and WhatsApp evidence.", feedback: "Correct. Speed matters. The bank may advise on urgent steps to trace or attempt to recall the transfer.", consequence: "You limit further exposure and initiate the organisation's incident response.", nextStageId: "ceo-039-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ceo-039-2b2", optionKey: "send-second-payment", optionText: "Send the additional payment because the sender claims the shipment cannot be released otherwise.", feedback: "Do not make another transfer. A second demand from the same unverified account increases the potential loss.", consequence: "The business may lose more funds.", nextStageId: "ceo-039-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ceo-039-3a",
+        stageKey: "report-executive-impersonation",
+        type: "decision",
+        title: "The real CEO denies sending the WhatsApp instruction",
+        prompt: "You reach the CEO through the number already stored in the company's records. The CEO confirms that they did not send the payment instruction. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ceo-039-3a1", optionKey: "preserve-and-report-impostor", optionText: "Preserve the chat, phone number, profile details and bank beneficiary. Report the impersonation to management, the platform and the bank if any payment was attempted.", feedback: "Correct. Preserve evidence and notify the organisation so it can warn staff and protect its payment process.", consequence: "The company can investigate and alert other employees to the impersonation.", nextStageId: "ceo-039-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ceo-039-3a2", optionKey: "block-without-preserving", optionText: "Block the number immediately and delete the conversation without informing anyone.", feedback: "Blocking may be appropriate after evidence is preserved, but management should be informed so the business can assess exposure and warn staff.", consequence: "The company may miss an opportunity to prevent other attempted payments.", nextStageId: "ceo-039-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "ceo-039-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the CEO and protected company funds", prompt: "You contacted the CEO through a known channel, followed dual approval, refused the unfamiliar account and reported the impersonation. Maintain a rule that payment instructions and bank-detail changes must be independently verified and approved by authorised staff, even when they appear to come from senior management.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ceo-039-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You delayed the payment but left a control gap", prompt: "You did not fully verify the instruction or report the attempted impersonation. Confirm the request through a known executive contact, alert finance management, preserve the chat and review whether other staff received similar messages. Do not transfer funds to the unfamiliar account.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ceo-039-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been transferred to an impostor", prompt: "Stop all further transfers. Contact the sending bank immediately through its official fraud channel with the amount, beneficiary, time and transaction reference; ask what urgent recall or tracing steps are available. Notify the CEO and finance leadership through trusted channels, preserve the full WhatsApp conversation, phone number, profile details and payment records, and follow the organisation's incident response and reporting procedures. Warn relevant staff about the impersonation attempt. Do not confront the suspected fraudster or make unsupported promises that funds will be recovered.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
