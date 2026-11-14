@@ -41737,4 +41737,171 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-016",
+    categoryId: "evidence-preservation",
+    slug: "preserve-compromised-business-email-forwarding-rule",
+    title: "A Hidden Email Rule Is Quietly Forwarding Your Business Messages",
+    summary: "A business discovers an unfamiliar mailbox forwarding rule after a supplier reports receiving a suspicious payment-change request. Preserve mailbox rules, sign-in and audit records before authorised containment changes the compromised account.",
+    scenarioBrief: "You are the IT support officer for a small distribution company in Port Harcourt, Rivers State. A supplier calls to verify an email that appears to come from your finance manager, asking them to pay an outstanding invoice into a different bank account. The finance manager says they did not send it. During an authorised review, you notice an unfamiliar mailbox rule that forwards messages containing words such as 'invoice' and 'payment' to an external address. The account also shows sign-ins from an unfamiliar location, but the available summary does not establish who controlled those sessions. The managing director wants you to delete the rule and clear the sign-in history immediately. You must preserve the relevant mailbox configuration and provider records, coordinate containment with the authorised administrator, protect business correspondence and avoid treating an IP address or location estimate as proof of an individual's identity.",
+    learnerContext: "Business email compromise and suspicious forwarding rule • Nigerian SME",
+    difficulty: "advanced",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Preserve the original mailbox rule configuration and relevant message, sign-in and audit records.",
+      "Document the source, time and authorised method used to export mailbox and identity-provider evidence.",
+      "Coordinate prompt containment without deleting or concealing relevant audit history.",
+      "Distinguish an account sign-in or IP address from verified identification of the person operating a session.",
+      "Maintain a factual timeline and restricted evidence handover while protecting confidential business correspondence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-016",
+        promptTitle: "Investigate the suspicious mailbox forwarding rule",
+        instructions: "Review the fictional supplier email, mailbox rule snapshot, sign-in summary and incident note. Identify what should be preserved before or during containment. Do not send a test payment, contact the suspicious destination or publish private mailbox information.",
+        simulatedEvidence: [
+          {
+            label: "Fictional suspicious supplier email",
+            filename: "SIMULATED_supplier_payment_change_email.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nDisplayed sender: finance.manager@sample-distribution.invalid\nRecipient: supplier.accounts@example.org (fictional)\nDate: 14 Nov 2026, 08:12 WAT\nSubject: Updated bank details for outstanding invoice\nMessage: 'Please use the revised account details attached for today's payment. Keep this change within the finance team until processing is complete.'\nSupplier response: Called the company using a previously verified phone number before making payment.\nTraining note: Preserve the original email and full headers where available. A displayed sender address does not prove the genuine account owner sent it.",
+            simulated: true
+          },
+          {
+            label: "Fictional mailbox rule snapshot",
+            filename: "SIMULATED_mailbox_rule_snapshot.txt",
+            content: "[SIMULATED MAILBOX CONFIGURATION — FICTIONAL]\nMailbox: finance.manager@sample-distribution.invalid\nRule name: Invoice Review 2\nObserved condition: Subject or body contains 'invoice' or 'payment'\nAction: Forward a copy to external-review@example.invalid\nRule status: Enabled when inspected at 09:06 WAT\nCreation time: 13 Nov 2026, 19:42 WAT (provider-displayed value)\nCreator account: Mailbox owner account; session attribution not established\nTraining note: Preserve the rule details and available audit event before authorised removal or disabling. Do not assume the mailbox owner personally created it.",
+            simulated: true
+          },
+          {
+            label: "Fictional identity sign-in summary",
+            filename: "SIMULATED_identity_signin_summary.txt",
+            content: "[SIMULATED IDENTITY AUDIT SUMMARY — FICTIONAL]\nAccount: finance.manager@sample-distribution.invalid\nEvent A: Successful sign-in, 13 Nov 2026, 19:38 WAT\nNetwork indicator: IP 203.0.113.42 (documentation-range example)\nApproximate location: Outside the company's usual region; geolocation accuracy not established\nEvent B: Mailbox rule created, 13 Nov 2026, 19:42 WAT\nMulti-factor status: Provider detail export pending\nSession and device details: Not included in this summary\nTraining note: An IP address and approximate geolocation are investigative indicators, not proof of a person's identity or physical location.",
+            simulated: true
+          },
+          {
+            label: "Fictional incident and evidence register",
+            filename: "SIMULATED_mailbox_incident_register.txt",
+            content: "[SIMULATED INCIDENT REGISTER — FICTIONAL]\nIncident reference: BEC-2026-016\nReported: 14 Nov 2026, 08:55 WAT\nReporter: Supplier accounts contact\nConcern: Suspected fraudulent bank-detail change request\nMailbox rule discovered: 14 Nov 2026, 09:06 WAT\nContainment status: Pending authorised administrator action\nEvidence preserved: Supplier email copy available; original headers pending; mailbox rule snapshot pending formal export; identity-provider audit export pending\nCaution: Do not clear audit history. Record each containment action and preserve relevant source records under restricted access.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-016-q1",
+            question: "What should be preserved before or as the suspicious forwarding rule is disabled?",
+            options: [
+              { id: "ev-preserve-016-q1-a", text: "The rule's conditions, destination and creation details, relevant mailbox audit events, sign-in records and supplier email with full headers where available" },
+              { id: "ev-preserve-016-q1-b", text: "Only the external forwarding address, after deleting all mailbox logs" },
+              { id: "ev-preserve-016-q1-c", text: "A rewritten copy of the supplier email without the original sender or timestamps" }
+            ],
+            correctOptionId: "ev-preserve-016-q1-a",
+            explanation: "Preserve the relevant original configuration and provider records, including their source and collection time. Then coordinate prompt authorised containment and record the change."
+          },
+          {
+            id: "ev-preserve-016-q2",
+            question: "What does the unfamiliar IP address and approximate location prove?",
+            options: [
+              { id: "ev-preserve-016-q2-a", text: "It conclusively identifies the employee who created the forwarding rule" },
+              { id: "ev-preserve-016-q2-b", text: "It is an investigative indicator that needs correlation with other provider and device records; it does not by itself identify a person" },
+              { id: "ev-preserve-016-q2-c", text: "It proves that the finance manager travelled to that location" }
+            ],
+            correctOptionId: "ev-preserve-016-q2-b",
+            explanation: "IP geolocation and account activity have limitations. Preserve the records and avoid attributing a session to a person without corroborating evidence."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-016-1",
+        stageKey: "suspicious-payment-change-reported",
+        type: "decision",
+        title: "A supplier questions a bank-detail change",
+        prompt: "The supplier has received an unexpected payment-change email, and the finance manager denies sending it. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-016-1a", optionKey: "open-incident-and-preserve-email", optionText: "Open an incident record, preserve the supplier's original email and available headers, record the supplier's report and notify the authorised security and mail administrators.", feedback: "Correct. Preserve the original communication and record how the report was received. The supplier's decision to verify through a known number may have prevented a fraudulent payment.", consequence: "The suspected business email compromise is recorded and relevant administrators can begin a controlled investigation.", nextStageId: "ev-preserve-016-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-016-1b", optionKey: "pay-to-test-account", optionText: "Send a small payment to the new account to see whether the details are genuine.", feedback: "Never test suspicious bank details with a real payment. Verify changes independently using an established trusted contact method and preserve the message as evidence.", consequence: "Company funds may be sent to an account controlled by a fraudster.", nextStageId: "ev-preserve-016-risk", sortOrder: 2, isCorrect: false, riskDelta: 27 }
+        ]
+      },
+      {
+        id: "ev-preserve-016-2a",
+        stageKey: "preserve-forwarding-rule",
+        type: "decision",
+        title: "An unfamiliar forwarding rule is discovered",
+        prompt: "The mailbox contains a rule forwarding invoice and payment messages to an external address. What is the correct response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-016-2a1", optionKey: "capture-rule-then-authorised-disable", optionText: "Have the authorised administrator capture the rule's conditions, destination, status and available creation details, preserve the relevant audit event, then disable or remove it through the approved containment process and record the exact change.", feedback: "Correct. Preserve the original configuration and its audit context, then promptly stop the suspicious forwarding through an authorised action.", consequence: "The forwarding activity can be contained while its original configuration and handling history remain documented.", nextStageId: "ev-preserve-016-3a", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-016-2a2", optionKey: "delete-rule-and-clear-history", optionText: "Delete the rule and clear the mailbox audit history so the suspicious activity cannot be seen.", feedback: "Do not erase audit history. Preserve relevant records and document the authorised containment action; concealing the activity undermines the investigation.", consequence: "The original rule details and audit trail may be lost.", nextStageId: "ev-preserve-016-risk", sortOrder: 2, isCorrect: false, riskDelta: 26 }
+        ]
+      },
+      {
+        id: "ev-preserve-016-3a",
+        stageKey: "preserve-identity-and-mail-audit",
+        type: "decision",
+        title: "The sign-in summary shows an unfamiliar network indicator",
+        prompt: "The account has a successful sign-in from an unfamiliar IP address shortly before the forwarding rule was created. What should you request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-016-3a1", optionKey: "request-detailed-provider-records", optionText: "Request authorised preservation of detailed sign-in, session, multi-factor and mailbox audit records for the relevant period, including available device and rule-change details. Record the export source, query period and custodian.", feedback: "Correct. Detailed provider records may help correlate events. Preserve them without assuming that an IP address or approximate location identifies a person.", consequence: "The investigation has a stronger record of account and mailbox activity for authorised analysis.", nextStageId: "ev-preserve-016-4a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-016-3a2", optionKey: "accuse-person-from-geolocation", optionText: "Accuse the employee who lives nearest the displayed IP location because the location proves who signed in.", feedback: "IP geolocation is approximate and may reflect VPNs, proxies, mobile networks or other infrastructure. It does not identify a person by itself.", consequence: "An innocent person may be accused and the investigation misdirected.", nextStageId: "ev-preserve-016-caution", sortOrder: 2, isCorrect: false, riskDelta: 19 }
+        ]
+      },
+      {
+        id: "ev-preserve-016-4a",
+        stageKey: "secure-account-and-handover",
+        type: "decision",
+        title: "Prepare the account-security and evidence handover",
+        prompt: "The rule has been disabled and relevant provider records have been requested. What should happen next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-016-4a1", optionKey: "document-actions-and-restrict-handover", optionText: "Coordinate account protection with the authorised administrator, preserve affected messages and audit records, document each action and time, verify payment instructions independently with the supplier, and restrict evidence access to authorised responders.", feedback: "Correct. Account protection and evidence preservation should proceed together. Record actions accurately and verify any payment instruction using an established trusted channel.", consequence: "The account is secured through authorised procedures and the evidence is ready for controlled review.", nextStageId: "ev-preserve-016-success", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-016-4a2", optionKey: "forward-private-mailbox-to-staff", optionText: "Forward the finance manager's entire mailbox to the company WhatsApp group so staff can search for suspicious messages.", feedback: "Do not expose confidential business correspondence. Use restricted, authorised evidence collection and share only information necessary for the investigation.", consequence: "Sensitive financial and personal information may be disclosed unnecessarily.", nextStageId: "ev-preserve-016-risk", sortOrder: 2, isCorrect: false, riskDelta: 23 }
+        ]
+      },
+      {
+        id: "ev-preserve-016-success",
+        stageKey: "mailbox-compromise-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 7,
+        title: "The suspicious forwarding activity is contained and documented",
+        prompt: "The supplier's email and available headers were preserved, the forwarding rule was captured before authorised disabling, and relevant identity and mailbox audit records were requested. Account-protection actions and payment verification were documented. The report treats the IP address and location as indicators rather than proof of an individual's identity, and confidential mailbox evidence remains restricted.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-016-caution",
+        stageKey: "attribution-or-record-gap",
+        type: "outcome",
+        riskOutcomeScore: 58,
+        title: "The evidence has an attribution or preservation gap",
+        prompt: "The available sign-in summary does not establish who operated the session, or some original rule and email details may not have been preserved. Record the limitation, request remaining provider records through authorised channels, retain the original supplier communication and avoid unsupported accusations. Do not recreate missing audit events or describe estimates as confirmed identity.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-016-risk",
+        stageKey: "financial-or-evidence-risk",
+        type: "outcome",
+        riskOutcomeScore: 97,
+        title: "The response may have enabled fraud or damaged evidence",
+        prompt: "A test payment, erased audit history or broad disclosure of mailbox contents may have increased financial harm or compromised the investigation. Stop further payment changes and unauthorised sharing, notify the authorised incident lead, preserve remaining records, document every action already taken and follow the organisation's approved account-compromise and payment-dispute procedures.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
