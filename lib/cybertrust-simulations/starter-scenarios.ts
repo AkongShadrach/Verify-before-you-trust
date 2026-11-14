@@ -39484,4 +39484,145 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ev-preserve-001-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 92, title: "Evidence may have been lost or exposed", prompt: "Stop sending information to the unknown number. Preserve any remaining original records, note what was deleted, changed or disclosed and when, and contact your bank promptly through its official channel. Share relevant evidence only with appropriate reporting contacts. Never fabricate a missing conversation or rely on a stranger's promise to recover your money.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-evidence-preservation-002",
+    categoryId: "evidence-preservation",
+    slug: "preserve-suspicious-email-and-headers",
+    title: "A Suspicious Email Disappears from the Inbox",
+    summary: "A staff member receives a suspicious email with an attachment and a link. Before it can be reported, the message disappears from the inbox.",
+    scenarioBrief: "You help manage accounts for a small organisation in Calabar. An employee receives an email that appears to come from the organisation's bank, warning that online banking access will be suspended unless the employee opens an attached form and confirms account details. The employee does not open the attachment, but clicks the email's report option. The message then disappears from the inbox. The employee has a notification preview and remembers the sender display name, but is unsure how to preserve useful evidence without interacting with the attachment or forwarding the message unsafely.",
+    learnerContext: "Email evidence handling • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Identify useful email evidence, including sender address, timestamps, subject, message headers and attachment details.",
+      "Preserve a suspicious email using approved, non-destructive procedures without opening risky attachments or links.",
+      "Document evidence sources and handling actions while protecting sensitive information."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-002",
+        promptTitle: "Examine the suspicious email report",
+        instructions: "Review the fictional email details and incident notes. Decide what evidence is useful, how it should be preserved and how to record any missing information.",
+        simulatedEvidence: [
+          {
+            label: "Fictional email notification preview",
+            filename: "SIMULATED_email_notification.txt",
+            content: "[SIMULATED EMAIL PREVIEW — FICTIONAL]\nDisplayed sender name: Example Bank Security Team\nVisible sender address: security-alert@example.invalid\nSubject: URGENT: Confirm your business account today\nReceived: 14 Nov 2026, 07:52 WAT\nPreview: Your business online banking access will be restricted today. Open the attached customer verification form and confirm your account information.\nAttachment shown: Business_Account_Verification.html\nLink text shown: Review account now\nTraining clues: urgent threat; request for account information; HTML attachment; display name and sender address must be assessed separately. The .invalid domain is reserved for examples and is not a real bank domain.",
+            simulated: true
+          },
+          {
+            label: "Fictional employee incident note",
+            filename: "SIMULATED_employee_observation.txt",
+            content: "[SIMULATED INCIDENT NOTE — FICTIONAL]\nEmployee: Staff member A\n14 Nov 2026, 07:52 WAT — Email notification appeared.\n14 Nov 2026, 07:55 WAT — Employee viewed the message preview but did not open the attachment or click the link.\n14 Nov 2026, 07:57 WAT — Employee used the organisation's mail-client report-phishing option.\n14 Nov 2026, 08:03 WAT — Message no longer appeared in the employee's inbox.\nStill available: notification preview and employee recollection.\nNot yet collected: original message from the mail system, full headers, attachment hash or mail gateway logs.\nTraining note: distinguish observed facts from recollection and records that have not yet been obtained.",
+            simulated: true
+          },
+          {
+            label: "Fictional security-team handling log",
+            filename: "SIMULATED_evidence_handling_log.txt",
+            content: "[SIMULATED HANDLING LOG — FICTIONAL]\nEvidence reference: MAIL-INC-2026-014\nCollected by: Not yet assigned\nCollection date/time: Not yet recorded\nSource system: Employee mailbox and organisation mail service\nOriginal message status: Not yet retrieved\nPreservation action: Pending\nAccess or transfer history: Not yet recorded\nTraining clues: record who collected the item, when, from which system, how it was preserved and who subsequently accessed it.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-002-q1",
+            question: "Which information should the security team try to preserve from the original email?",
+            options: [
+              { id: "ev-preserve-002-q1-a", text: "Only the sender display name and a cropped screenshot of the warning" },
+              { id: "ev-preserve-002-q1-b", text: "The original message where available, full email headers, sender and recipient details, timestamps, subject, attachment metadata and relevant mail-system logs" },
+              { id: "ev-preserve-002-q1-c", text: "A newly typed copy of the email text without recording where it came from" }
+            ],
+            correctOptionId: "ev-preserve-002-q1-b",
+            explanation: "The original message and its metadata can provide context that a screenshot or typed copy cannot. Preserve relevant headers and system logs through authorised procedures, and record the source and collection details."
+          },
+          {
+            id: "ev-preserve-002-q2",
+            question: "The message is no longer visible in the employee's inbox. What is the safest evidence-preservation step?",
+            options: [
+              { id: "ev-preserve-002-q2-a", text: "Ask the employee to search for the attachment on a personal device and open it to confirm what it contains" },
+              { id: "ev-preserve-002-q2-b", text: "Recreate the email from memory and label it as the original" },
+              { id: "ev-preserve-002-q2-c", text: "Ask an authorised mail administrator or security team to retrieve the original from available quarantine, reporting or mail-system records, preserving it through approved procedures" }
+            ],
+            correctOptionId: "ev-preserve-002-q2-c",
+            explanation: "Use authorised mail-system and security procedures to locate and preserve the original if available. Do not open suspicious files or present recollection as an original record."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-002-1",
+        stageKey: "suspicious-email-reported",
+        type: "decision",
+        title: "The suspicious email has disappeared",
+        prompt: "The employee says the email vanished after they used the report-phishing option. The notification preview remains. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-002-1a", optionKey: "record-observations-and-escalate", optionText: "Record the employee's observations and the times of the actions taken. Ask the authorised security or mail administrator to preserve and retrieve the original message and related logs through approved tools.", feedback: "Correct. Record what is known, distinguish recollection from collected evidence and use authorised systems to preserve the original message where available.", consequence: "The organisation begins a traceable preservation process without exposing staff to the suspicious attachment.", nextStageId: "ev-preserve-002-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-002-1b", optionKey: "open-attachment-to-identify-it", optionText: "Ask the employee to find and open the HTML attachment on another device so you can see what it does.", feedback: "Do not open a suspicious attachment on an ordinary device to investigate it. Preserve it through authorised security procedures and use an appropriately controlled analysis process if needed.", consequence: "The attachment could expose another device or account to harm, while the original evidence remains unpreserved.", nextStageId: "ev-preserve-002-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-002-2a",
+        stageKey: "retrieve-original-message",
+        type: "decision",
+        title: "The mail administrator locates a retained copy",
+        prompt: "The authorised mail administrator finds a retained copy in the organisation's reporting or quarantine system. What should happen next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-002-2a1", optionKey: "preserve-original-and-headers", optionText: "Preserve the original message and full headers using the approved mail-system export or evidence procedure. Record the source, collector, date and time, file details and any transfer or access.", feedback: "Correct. Preserve the message and metadata in a traceable way. The handling record helps explain where the evidence came from and what happened to it.", consequence: "The security team retains a more complete record for review.", nextStageId: "ev-preserve-002-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-002-2a2", optionKey: "forward-inline-to-personal-email", optionText: "Forward the message to a personal email account so you can inspect it outside the organisation.", feedback: "Forwarding suspicious content to a personal account can spread risk and may alter message details. Follow the organisation's approved preservation and secure-transfer process.", consequence: "The evidence may be exposed to an uncontrolled mailbox and some original context may be lost.", nextStageId: "ev-preserve-002-caution", sortOrder: 2, isCorrect: false, riskDelta: 16 }
+        ]
+      },
+      {
+        id: "ev-preserve-002-2b",
+        stageKey: "original-message-not-found",
+        type: "decision",
+        title: "No retained original is immediately available",
+        prompt: "The administrator cannot locate the original message in the first system checked. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-002-2b1", optionKey: "preserve-available-records", optionText: "Preserve the notification preview and employee's contemporaneous notes as separate records, label their source accurately, and ask authorised administrators to check other approved mail logs or reporting records.", feedback: "Correct. Preserve what is genuinely available and identify it accurately. Continue checking authorised sources without claiming that a preview or recollection is the original email.", consequence: "The evidence gap is documented and further legitimate sources can be checked.", nextStageId: "ev-preserve-002-3b", sortOrder: 1, isCorrect: true, riskDelta: -6 },
+          { id: "ev-preserve-002-2b2", optionKey: "rebuild-as-original-email", optionText: "Create a new email with the same visible text and record it as the original message.", feedback: "Do not fabricate or mislabel evidence. A reconstruction may be kept as a clearly labelled explanatory note, but it is not the original email.", consequence: "The evidence record becomes misleading and its reliability may be challenged.", nextStageId: "ev-preserve-002-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-002-3a",
+        stageKey: "document-evidence-handling",
+        type: "decision",
+        title: "The original message and headers are preserved",
+        prompt: "The message has been preserved through the approved process. How should the team maintain a reliable evidence record?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-002-3a1", optionKey: "complete-handling-log", optionText: "Complete the handling log with the evidence reference, source system, collector, collection time, original filename or export details, integrity checks used by the team and each authorised transfer or access.", feedback: "Correct. A clear handling log supports traceability. Use the organisation's approved integrity-check and evidence-storage procedures.", consequence: "The team can account for how the evidence was collected, stored and accessed.", nextStageId: "ev-preserve-002-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ev-preserve-002-3a2", optionKey: "share-untracked-copies", optionText: "Send copies to several colleagues in ordinary chat groups so everyone can inspect them quickly.", feedback: "Limit access to authorised people and use approved secure channels. Untracked distribution increases exposure and makes it harder to account for evidence handling.", consequence: "Sensitive evidence may spread without a reliable access record.", nextStageId: "ev-preserve-002-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-002-3b",
+        stageKey: "document-evidence-gap",
+        type: "decision",
+        title: "Only secondary records are available so far",
+        prompt: "The original message has not yet been recovered, but the preview and employee notes are preserved. How should the report describe them?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-002-3b1", optionKey: "label-source-and-limitations", optionText: "Label each item as a notification preview or employee note, record who supplied it and when, and clearly state that the original email and full headers have not yet been obtained.", feedback: "Correct. Accurate labels and transparent limitations prevent secondary records from being mistaken for original evidence.", consequence: "Investigators can assess what is known and what remains outstanding.", nextStageId: "ev-preserve-002-caution", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-002-3b2", optionKey: "claim-original-was-preserved", optionText: "Describe the preview as a preserved copy of the original email so the report looks complete.", feedback: "Do not overstate what was collected. A preview is not necessarily the full original message and does not contain all its headers or metadata.", consequence: "The report may misrepresent the available evidence.", nextStageId: "ev-preserve-002-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      { id: "ev-preserve-002-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "The email evidence is preserved with a traceable record", prompt: "The original message and relevant metadata were preserved through authorised systems, and the team recorded the source, collection details and access history. Keep evidence in approved restricted storage, use secure transfers and avoid opening suspicious content outside an authorised controlled process. Share only with people responsible for handling the incident.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ev-preserve-002-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 50, title: "Some evidence is available, but its completeness or handling needs review", prompt: "Keep the available records unchanged and clearly labelled. Document what has not been recovered, continue checks through authorised mail-system sources and update the incident record when further evidence is obtained. Do not treat a preview, recollection or reconstructed note as the original email.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ev-preserve-002-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 92, title: "Evidence integrity or device safety may be at risk", prompt: "Stop interacting with the suspicious attachment or link and notify the authorised security team. Preserve remaining records and document any unsafe handling or evidence changes honestly. Do not fabricate missing messages, distribute suspicious files through personal accounts or claim that secondary records are originals. Follow the organisation's incident-response and evidence-handling procedures.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
