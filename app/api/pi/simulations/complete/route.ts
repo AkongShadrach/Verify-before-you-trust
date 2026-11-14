@@ -62,12 +62,27 @@ export async function POST(request: NextRequest) {
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
     const { data: attempt, error: attemptError } = await client.from("cybertrust_pi_simulation_attempts")
-      .select("id,scenario_id,status,risk_score")
+      .select("id,scenario_id,status,risk_score,xp_awarded,metadata")
       .eq("id", input.attemptId).eq("pi_uid", session.uid).maybeSingle();
     if (attemptError) throw attemptError;
     if (!attempt) return fail("Simulation attempt was not found.", 404);
     if (attempt.status === "completed") {
-      return NextResponse.json({ completed: true, alreadyCompleted: true, xpAwarded: 0 }, { headers: { "Cache-Control": "no-store" } });
+      const savedOutcomeId = attempt.metadata && typeof attempt.metadata === "object"
+        ? (attempt.metadata as Record<string, unknown>).completionStageId
+        : null;
+      if (typeof savedOutcomeId === "string") {
+        const { error: outcomeRepairError } = await client.from("cybertrust_pi_simulation_attempts")
+          .update({ current_stage_id: savedOutcomeId })
+          .eq("id", attempt.id)
+          .eq("pi_uid", session.uid)
+          .eq("status", "completed");
+        if (outcomeRepairError) throw outcomeRepairError;
+      }
+      return NextResponse.json({
+        completed: true,
+        alreadyCompleted: true,
+        xpAwarded: typeof attempt.xp_awarded === "number" ? attempt.xp_awarded : 0,
+      }, { headers: { "Cache-Control": "no-store" } });
     }
     if (attempt.status !== "in_progress") return fail("This simulation attempt is no longer active.", 409);
 
