@@ -44,7 +44,8 @@ export default function CyberTrustSimulationCentrePage() {
   );
   // Resolve the selected scenario from the full canonical library so a
   // direct URL or browser refresh can reopen it even for category-restricted items.
-  const active = CYBERTRUST_STARTER_SCENARIOS.find((scenario) => scenario.id === activeId) ?? null;
+  const scenarioKey = (scenario: (typeof CYBERTRUST_STARTER_SCENARIOS)[number]) => scenario.id || scenario.slug;
+  const active = CYBERTRUST_STARTER_SCENARIOS.find((scenario) => scenarioKey(scenario) === activeId) ?? null;
 
   useEffect(() => {
     const restoreScenarioFromUrl = () => {
@@ -54,13 +55,13 @@ export default function CyberTrustSimulationCentrePage() {
         setActiveId(null);
         return;
       }
-      const scenario = CYBERTRUST_STARTER_SCENARIOS.find((item) => item.id === scenarioId);
+      const scenario = CYBERTRUST_STARTER_SCENARIOS.find((item) => scenarioKey(item) === scenarioId);
       if (!scenario) {
         setActiveId(null);
         return;
       }
       setCategory(scenario.categoryId ?? "all");
-      setActiveId(scenario.id ?? null);
+      setActiveId(scenarioKey(scenario));
     };
 
     restoreScenarioFromUrl();
@@ -73,7 +74,7 @@ export default function CyberTrustSimulationCentrePage() {
     const url = new URL(window.location.href);
     url.searchParams.set("scenario", scenarioId);
     window.history.pushState({ scenarioId }, "", url);
-    const scenario = CYBERTRUST_STARTER_SCENARIOS.find((item) => item.id === scenarioId);
+    const scenario = CYBERTRUST_STARTER_SCENARIOS.find((item) => scenarioKey(item) === scenarioId);
     if (scenario?.categoryId) setCategory(scenario.categoryId);
     setActiveId(scenarioId);
   }
@@ -134,7 +135,7 @@ export default function CyberTrustSimulationCentrePage() {
                 <p>{active.scenarioBrief}</p>
               </div>
               <div ref={learnerPreviewRef} style={{ scrollMarginTop: "104px" }}>
-                <ScenarioDraftPreview key={active.id} draft={active}/>
+                <ScenarioDraftPreview key={scenarioKey(active)} draft={active}/>
               </div>
               <p className="ct-sim-disclaimer">Training simulation only. Do not enter real passwords, verification codes, bank details, identity numbers or crypto recovery phrases.</p>
             </>
@@ -157,12 +158,12 @@ export default function CyberTrustSimulationCentrePage() {
               </div>
               <div className="ct-sim-card-grid">
                 {visible.map((scenario, index) => (
-                  <article className="ct-sim-library-card" key={scenario.id}>
+                  <article className="ct-sim-library-card" key={scenarioKey(scenario)}>
                     <div className="ct-sim-card-top"><span>SCENARIO {String(index + 1).padStart(2, "0")}</span><span className={"ct-sim-difficulty " + scenario.difficulty}>{scenario.difficulty}</span></div>
                     <h3>{scenario.title}</h3>
                     <p>{scenario.summary}</p>
                     <div className="ct-sim-card-meta"><span><Clock3 size={14}/>{scenario.estimatedMinutes} min</span><span>{scenario.stages.filter((stage) => stage.type === "decision").length} decision points</span></div>
-                    <button type="button" onClick={() => openScenario(scenario.id ?? null)}>Start simulation <ArrowRight size={16}/></button>
+                    <button type="button" onClick={() => openScenario(scenarioKey(scenario))}>Start simulation <ArrowRight size={16}/></button>
                   </article>
                 ))}
               </div>
