@@ -40550,4 +40550,181 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-009",
+    categoryId: "evidence-preservation",
+    slug: "preserve-cloud-drive-sharing-and-version-evidence",
+    title: "A Public Cloud Link Exposes Your Organisation's Private Files",
+    summary: "A staff member discovers that a cloud folder containing internal documents was accessible through an unexpected public link. The team must preserve sharing settings, access records and file history before making authorised containment changes.",
+    scenarioBrief: "You are the administrator of a small training organisation in Calabar. A staff member receives a message from an unknown person who quotes a sentence from an internal planning document and says they found it through a shared cloud link. You check the organisation's cloud workspace and discover that a folder containing staff schedules, draft budgets and programme documents appears to have a link setting that allows anyone with the link to view it. Some files also show recent edits that the team cannot immediately explain. Your manager asks you to close the link at once. You must reduce further exposure, but you also need to preserve the original sharing configuration, available access and audit records, file versions and the exact actions taken. You are authorised to administer the workspace, but you must not assume that every access event identifies a specific person.",
+    learnerContext: "Cloud document exposure • Small organisation in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve cloud sharing permissions, link settings, access logs and file-version history relevant to a suspected exposure.",
+      "Record the original state and time of authorised containment changes without delaying necessary protection.",
+      "Distinguish account or link activity from conclusive identification of an individual.",
+      "Maintain a traceable record of evidence collection, access restrictions and provider support requests."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-009",
+        promptTitle: "Examine the exposed cloud folder",
+        instructions: "Review the fictional cloud-sharing snapshot, activity extract and incident note. Identify which records should be preserved before and during authorised containment. Do not publish the link, download unrelated personal files or assume that an account identifier proves who viewed a document.",
+        simulatedEvidence: [
+          {
+            label: "Fictional cloud-sharing settings snapshot",
+            filename: "SIMULATED_cloud_sharing_snapshot.txt",
+            content: "[SIMULATED WORKSPACE SNAPSHOT — FICTIONAL]\nWorkspace: Example Training Organisation\nFolder: Programme Planning / Internal Drafts\nSnapshot time: 14 Nov 2026, 10:32 WAT\nLink access: Anyone with the link can view\nFolder owner: operations@example.org (fictional)\nExternal named collaborators: Two accounts listed\nLink created: 10 Nov 2026, 16:20 WAT (displayed workspace value)\nLink creator: Account identifier ops-admin-02\nTraining note: Preserve the settings view and available export or provider record with collection time. A link setting alone does not prove that an unknown person accessed the folder.",
+            simulated: true
+          },
+          {
+            label: "Fictional cloud activity extract",
+            filename: "SIMULATED_cloud_activity_log.txt",
+            content: "[SIMULATED AUDIT EXTRACT — FICTIONAL]\n14 Nov 2026, 09:48 WAT — Document 'staff-roster-draft.docx' viewed through shared-link access\n14 Nov 2026, 09:53 WAT — Document 'programme-budget-draft.xlsx' viewed through shared-link access\n14 Nov 2026, 10:04 WAT — 'programme-budget-draft.xlsx' version 12 created under account ops-admin-02\n14 Nov 2026, 10:16 WAT — External link access event recorded; viewer identity unavailable in this extract\nTraining note: Preserve the original audit export and its metadata. These entries do not independently identify the person behind an anonymous or shared-link event.",
+            simulated: true
+          },
+          {
+            label: "Fictional file version history",
+            filename: "SIMULATED_cloud_version_history.txt",
+            content: "[SIMULATED VERSION HISTORY — FICTIONAL]\nFile: programme-budget-draft.xlsx\nVersion 10 — 12 Nov 2026, 15:02 WAT — Created by account finance-01\nVersion 11 — 13 Nov 2026, 11:27 WAT — Edited by account ops-admin-02\nVersion 12 — 14 Nov 2026, 10:04 WAT — Edited by account ops-admin-02\nCurrent status: Version history available in workspace\nTraining note: Do not overwrite or restore a version before recording the available history and obtaining appropriate authorisation. Preserve the original version references and relevant metadata.",
+            simulated: true
+          },
+          {
+            label: "Fictional incident and containment note",
+            filename: "SIMULATED_cloud_incident_register.txt",
+            content: "[SIMULATED INCIDENT REGISTER — FICTIONAL]\nIncident reference: CLD-INC-2026-009\nFirst report received: 14 Nov 2026, 10:25 WAT\nReporter: Programme coordinator\nReported concern: Unknown person quoted text from an internal planning document\nInitial sharing state observed: Anyone with the link can view\nContainment action: Pending authorised decision\nEvidence captured: Settings snapshot pending formal export; audit extract and version history available\nCollector, collection times and storage location: To be recorded\nCaution: Do not place the live public link in an unrestricted report. Preserve it securely as restricted incident evidence if required.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-009-q1",
+            question: "What should be preserved before or as the public link is restricted?",
+            options: [
+              { id: "ev-preserve-009-q1-a", text: "The observed sharing settings, relevant audit events, file-version history, timestamps, collector details and the exact authorised containment action" },
+              { id: "ev-preserve-009-q1-b", text: "Only a screenshot of the unknown person's message, while leaving the cloud settings and logs undocumented" },
+              { id: "ev-preserve-009-q1-c", text: "A copy of every file in the organisation's cloud workspace, including unrelated personal documents" }
+            ],
+            correctOptionId: "ev-preserve-009-q1-a",
+            explanation: "Preserve the configuration and relevant activity records, plus file history and a record of any containment change. Collect only what is relevant and authorised; do not unnecessarily copy unrelated information."
+          },
+          {
+            id: "ev-preserve-009-q2",
+            question: "What does an audit entry showing a shared-link view establish?",
+            options: [
+              { id: "ev-preserve-009-q2-a", text: "It proves the named folder owner personally opened the document" },
+              { id: "ev-preserve-009-q2-b", text: "It records a view event associated with shared-link access, but may not identify the individual viewer" },
+              { id: "ev-preserve-009-q2-c", text: "It proves the viewer downloaded and distributed every file in the folder" }
+            ],
+            correctOptionId: "ev-preserve-009-q2-b",
+            explanation: "A shared-link event can show that access occurred without identifying the person behind it or proving what they did after viewing. Preserve the original log and its limitations."
+          },
+          {
+            id: "ev-preserve-009-q3",
+            question: "How should the administrator document closing the public link?",
+            options: [
+              { id: "ev-preserve-009-q3-a", text: "Record the authorisation, time, account used, setting before and after the change, confirmation and any resulting impact on access" },
+              { id: "ev-preserve-009-q3-b", text: "Change the setting silently and later claim that public access never existed" },
+              { id: "ev-preserve-009-q3-c", text: "Delete the audit history so nobody can use the old link" }
+            ],
+            correctOptionId: "ev-preserve-009-q3-a",
+            explanation: "Containment should be documented, not concealed. Record the original state and the authorised change so investigators can understand both the exposure and the response."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-009-1",
+        stageKey: "unexpected-public-link",
+        type: "decision",
+        title: "An unknown person quotes an internal document",
+        prompt: "You discover that an internal folder is set to 'Anyone with the link can view'. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-009-1a", optionKey: "capture-sharing-state-and-alert-lead", optionText: "Record the current sharing configuration and relevant folder details securely, notify the authorised incident lead and prepare to restrict the link without unnecessary delay.", feedback: "Correct. Capture the relevant original state and promptly coordinate authorised containment. Do not circulate the live link or expose more files while collecting evidence.", consequence: "The exposure configuration is documented and containment can proceed under an accountable process.", nextStageId: "ev-preserve-009-2a", sortOrder: 1, isCorrect: true, riskDelta: -11 },
+          { id: "ev-preserve-009-1b", optionKey: "delete-folder-immediately", optionText: "Delete the entire folder immediately without recording its sharing settings or file history.", feedback: "Incorrect. Deleting the folder may disrupt operations and remove useful records. Restrict exposure through an authorised control and preserve relevant metadata and history.", consequence: "Relevant file and access context may be lost before it is recorded.", nextStageId: "ev-preserve-009-caution", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ev-preserve-009-2a",
+        stageKey: "preserve-audit-and-version-records",
+        type: "decision",
+        title: "The activity log shows shared-link views",
+        prompt: "The audit extract records document views, but the viewer identity is unavailable. What is the correct interpretation and next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-009-2a1", optionKey: "preserve-original-log-with-limitations", optionText: "Preserve the original audit export and relevant file-version history, recording the source, collection time and the fact that the viewer is not identified in this extract.", feedback: "Correct. Preserve the record and its limitations. Do not turn a shared-link event into an unsupported claim about an individual.", consequence: "The activity and version history are available for authorised correlation.", nextStageId: "ev-preserve-009-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-009-2a2", optionKey: "accuse-folder-owner", optionText: "Accuse the folder owner of personally viewing and leaking the files because their account created the link.", feedback: "The account associated with link creation is not proof of who viewed or disclosed the documents. Preserve the records and let an authorised investigation establish what happened.", consequence: "An unsupported accusation may misdirect the investigation.", nextStageId: "ev-preserve-009-caution", sortOrder: 2, isCorrect: false, riskDelta: 17 }
+        ]
+      },
+      {
+        id: "ev-preserve-009-3a",
+        stageKey: "authorised-link-containment",
+        type: "decision",
+        title: "The manager authorises link restriction",
+        prompt: "The incident lead authorises you to change the folder from public-link access to restricted access. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-009-3a1", optionKey: "restrict-and-document-change", optionText: "Apply the authorised restriction, record the time and account used, capture the resulting setting and note any expected impact on legitimate collaborators.", feedback: "Correct. Reduce ongoing exposure while maintaining a clear record of the original state and the authorised containment action.", consequence: "The public link is restricted and the change is traceable.", nextStageId: "ev-preserve-009-4a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-009-3a2", optionKey: "leave-public-link-active", optionText: "Leave the public link active for several more days so you can see whether anyone else opens the files.", feedback: "Do not prolong an unnecessary exposure to collect more events. Preserve the records already available and use approved provider or security processes for further investigation.", consequence: "Sensitive documents remain exposed while the team waits for additional activity.", nextStageId: "ev-preserve-009-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-009-4a",
+        stageKey: "evidence-handover",
+        type: "decision",
+        title: "Prepare a defensible evidence handover",
+        prompt: "You have captured the settings, logs, version references and containment action. What belongs in the handover?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-009-4a1", optionKey: "document-provenance-and-access", optionText: "Provide a restricted evidence register listing each record, source, collection time, collector, storage location, access history, relevant provider case reference and containment action.", feedback: "Correct. A traceable register helps reviewers understand where each record came from and who has handled it.", consequence: "The evidence package is organised for authorised review while sensitive material remains access-controlled.", nextStageId: "ev-preserve-009-success", sortOrder: 1, isCorrect: true, riskDelta: -11 },
+          { id: "ev-preserve-009-4a2", optionKey: "share-link-and-files-publicly", optionText: "Post the live link, screenshots and downloaded documents in a public group to ask who accessed them.", feedback: "Do not spread the exposure or disclose internal documents. Keep incident material in approved restricted storage and share it only with authorised parties.", consequence: "The incident may cause further disclosure and loss of control over sensitive information.", nextStageId: "ev-preserve-009-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-009-success",
+        stageKey: "exposure-contained-and-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The cloud exposure is contained and documented",
+        prompt: "The original sharing configuration, relevant audit records and file-version history have been preserved. The public link was restricted through an authorised action, and the change was recorded with its time and account. The evidence register identifies sources, collectors and access history, while the report avoids claiming that a log entry identifies an unknown viewer.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-009-caution",
+        stageKey: "evidence-record-incomplete",
+        type: "outcome",
+        riskOutcomeScore: 56,
+        title: "The evidence record has avoidable gaps",
+        prompt: "Some original settings or file-history details may not have been recorded before changes were made, or the report contains unsupported assumptions. Preserve all remaining provider records, document exactly what changed and when, identify unknowns honestly and keep further access restricted through authorised controls.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-009-risk",
+        stageKey: "continued-cloud-exposure",
+        type: "outcome",
+        riskOutcomeScore: 95,
+        title: "Sensitive cloud documents remain at risk",
+        prompt: "The public link may still expose internal documents, or evidence may have been disclosed beyond authorised investigators. Stop public sharing, apply the approved access restriction, preserve the remaining audit and version records, notify the incident lead and affected parties as appropriate, and document every action without deleting or concealing the original records.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
