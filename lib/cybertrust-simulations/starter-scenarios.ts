@@ -38244,5 +38244,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "grant-042-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but have not fully confirmed or reported the offer. Contact the responsible agency through independently located official details, preserve the message and do not pay or submit further documents until the programme is verified.", isEntry: false, stageOrder: 6, options: [] },
       { id: "grant-042-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or business information may be exposed", prompt: "Stop further payments and contact your bank through its official channel if you transferred money. If you submitted identity or company documents, alert relevant business management and seek guidance from the appropriate authorities about protecting exposed information. Preserve the form URL, messages, phone numbers, beneficiary details, receipt and transaction reference. Report the impersonation to the agency and platform. Be cautious of anyone demanding an advance fee to recover lost money.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fraudulent-vendor-onboarding-043",
+    categoryId: "business-protection",
+    slug: "fraudulent-vendor-onboarding-documents",
+    title: "A Fraudster Uses Forged Documents to Become an Approved Supplier",
+    summary: "A person posing as a legitimate supplier submits altered company documents and fabricated references to get added to a business's approved vendor list before sending an invoice.",
+    scenarioBrief: "You are responsible for procurement at a growing Nigerian construction and facilities company. An unfamiliar supplier contacts the business offering electrical materials at a price noticeably below the usual market rate. The representative sends a company registration certificate, tax document, bank letter and two customer references. The documents look professional, but the bank account beneficiary is an individual's name and the references are only mobile numbers supplied by the representative. The supplier pressures you to complete vendor onboarding today so it can reserve stock. After a colleague adds the supplier to the vendor system without completing independent checks, an invoice arrives requesting a 70 percent advance payment. The supplier says the price is valid only until close of business. You must decide whether to approve the vendor and payment or pause the process for verification.",
+    learnerContext: "Vendor impersonation • Procurement fraud • Forged business documents • Nigerian SMEs",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise fraudulent supplier onboarding and forged or altered business documents.",
+      "Identify mismatched beneficiary names, unverifiable references and unusually pressured advance payments.",
+      "Verify supplier identity, registration, bank ownership and references independently before adding a vendor.",
+      "Apply separation of duties and preserve procurement evidence when fraud is suspected."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fraudulent-vendor-043",
+        promptTitle: "Inspect the new supplier onboarding pack",
+        instructions: "Review the fictional supplier documents and advance invoice. Identify the discrepancies that should prevent approval until independently resolved.",
+        simulatedEvidence: [
+          {
+            label: "Fictional supplier onboarding summary",
+            filename: "SIMULATED_vendor_onboarding_summary.txt",
+            content: "[SIMULATED SUPPLIER RECORD — FICTIONAL]\nSupplier: BrightAxis Electrical Supplies.\nDocuments submitted: Company registration certificate, tax document, bank letter and two customer references.\nVerification status: Documents received but not independently authenticated. References: phone numbers supplied by the applicant only.\nBank beneficiary: Individual name that does not match the supplier's registered business name.\nTraining clues: unverified documents; unverifiable references; beneficiary mismatch; pressure to complete onboarding immediately.",
+            simulated: true
+          },
+          {
+            label: "Fictional advance payment invoice",
+            filename: "SIMULATED_vendor_advance_invoice.txt",
+            content: "[SIMULATED INVOICE — FICTIONAL]\nRequest: 70 percent advance payment to reserve electrical materials.\nPayment destination: Individual bank account supplied by the representative.\nDeadline: Close of business today.\nPurchase order: No approved purchase order or completed vendor due diligence recorded.\nTraining clues: advance payment pressure; no completed approval trail; account ownership discrepancy.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fraudulent-vendor-043-q1",
+            question: "Which issue most urgently requires investigation before this supplier can be approved?",
+            options: [
+              { id: "fraudulent-vendor-043-q1-a", text: "The supplier offers electrical materials at a competitive price" },
+              { id: "fraudulent-vendor-043-q1-b", text: "The beneficiary is an individual's name that does not match the supplier, and the submitted documents and references have not been independently verified" },
+              { id: "fraudulent-vendor-043-q1-c", text: "The supplier sent several documents in one email" }
+            ],
+            correctOptionId: "fraudulent-vendor-043-q1-b",
+            explanation: "A beneficiary mismatch combined with unverified documents and references is a material procurement risk. Confirm the legal supplier and account ownership independently before approval."
+          },
+          {
+            id: "fraudulent-vendor-043-q2",
+            question: "What is the safest next step before adding the supplier or paying the invoice?",
+            options: [
+              { id: "fraudulent-vendor-043-q2-a", text: "Call only the references supplied by the applicant and approve if they answer" },
+              { id: "fraudulent-vendor-043-q2-b", text: "Pay the advance to secure the price and complete checks afterwards" },
+              { id: "fraudulent-vendor-043-q2-c", text: "Pause onboarding and independently verify registration, references and bank beneficiary using trusted sources, then follow the company's documented approval process" }
+            ],
+            correctOptionId: "fraudulent-vendor-043-q2-c",
+            explanation: "Do not rely solely on contact details supplied by the applicant. Independently confirm the supplier's identity, account ownership and authority, and require the normal procurement approvals."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "vendor-043-1",
+        stageKey: "new-supplier-application",
+        type: "decision",
+        title: "A new supplier offers unusually attractive prices",
+        prompt: "The supplier sends company documents and asks to be added to your approved vendor list today. The bank beneficiary is an individual's name. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "vendor-043-1a", optionKey: "pause-and-verify-vendor", optionText: "Pause onboarding and independently verify the supplier's registration, references and bank account ownership before approval.", feedback: "Correct. Documents supplied by an applicant are claims to verify, not proof of legitimacy.", consequence: "The business avoids approving an unverified supplier.", nextStageId: "vendor-043-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "vendor-043-1b", optionKey: "approve-documents-as-submitted", optionText: "Approve the vendor because the documents look professional and the price is attractive.", feedback: "Professional-looking documents can be forged or altered. Verify the business and beneficiary independently.", consequence: "A fraudulent supplier may enter the approved vendor system.", nextStageId: "vendor-043-2b", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "vendor-043-2a",
+        stageKey: "independent-vendor-checks",
+        type: "decision",
+        title: "The supplied references confirm the supplier",
+        prompt: "The two reference numbers provided by the applicant both praise the supplier. You have not independently established who owns those numbers. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "vendor-043-2a1", optionKey: "find-independent-reference-contacts", optionText: "Locate the referenced organisations independently and contact them using their published contact details. Confirm the supplier relationship and verify the bank beneficiary through an appropriate trusted process.", feedback: "Good. References controlled by the applicant can be fabricated or coordinated. Find independent contact details and verify each material claim.", consequence: "The business obtains evidence from sources not controlled by the applicant.", nextStageId: "vendor-043-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "vendor-043-2a2", optionKey: "trust-applicant-references", optionText: "Accept the references because both phone numbers gave positive feedback.", feedback: "The applicant supplied the numbers, so the people answering may not be independent references. Verify them through the organisations themselves.", consequence: "Fabricated references may be used to legitimise the supplier.", nextStageId: "vendor-043-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "vendor-043-2b",
+        stageKey: "advance-invoice-pressure",
+        type: "decision",
+        title: "The newly added supplier demands a large advance",
+        prompt: "An invoice arrives requesting 70 percent upfront payment to an individual's account before close of business. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "vendor-043-2b1", optionKey: "hold-payment-and-escalate", optionText: "Hold the payment, notify procurement and finance management, and require the vendor checks and documented approvals to be completed before any transfer.", feedback: "Correct. No deadline or discount should override supplier verification and payment controls.", consequence: "The business prevents an unverified advance payment.", nextStageId: "vendor-043-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "vendor-043-2b2", optionKey: "pay-advance-to-reserve-stock", optionText: "Pay the advance to reserve the materials and resolve the beneficiary mismatch later.", feedback: "Paying first removes an important control. Resolve the discrepancy and obtain approval before any transfer.", consequence: "Company funds may be sent to a fraudulent beneficiary.", nextStageId: "vendor-043-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "vendor-043-3a",
+        stageKey: "report-fraudulent-vendor",
+        type: "decision",
+        title: "Independent checks reveal inconsistencies",
+        prompt: "The referenced organisations cannot confirm the supplier, and the bank beneficiary still does not match the business identity. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "vendor-043-3a1", optionKey: "reject-pending-investigation", optionText: "Keep the vendor and invoice on hold, preserve the submitted documents and communications, and report the suspected onboarding fraud through the company's procurement and security process.", feedback: "Correct. Do not approve the supplier until the discrepancies are resolved. Preserve the evidence for a proper review.", consequence: "The business can investigate without releasing funds.", nextStageId: "vendor-043-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "vendor-043-3a2", optionKey: "approve-with-warning", optionText: "Approve the supplier with a warning because the business may need the materials urgently.", feedback: "Unresolved identity and beneficiary discrepancies are not minor administrative issues. Keep the supplier blocked pending verification.", consequence: "A potentially fraudulent vendor remains able to submit payment demands.", nextStageId: "vendor-043-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      { id: "vendor-043-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped an unverified supplier from receiving company funds", prompt: "You independently checked the supplier and references, identified unresolved discrepancies, withheld approval and preserved the evidence. Maintain documented vendor due diligence, independent bank-account verification, purchase-order controls and separation between vendor creation and payment approval.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "vendor-043-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The supplier remains unverified", prompt: "You have not fully resolved the supplier's identity, references or bank beneficiary. Keep the vendor and invoice on hold, use independent sources to verify the claims and follow the company's procurement escalation process before proceeding.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "vendor-043-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been sent to a fraudulent supplier", prompt: "Stop any further payment. Contact the bank immediately through its official channel with the beneficiary, amount, time and transaction reference and ask what urgent tracing or recall steps are available. Notify finance and procurement leadership, preserve the onboarding documents, invoice, messages and approval history, and follow the company's incident reporting process. Review whether the vendor record or other pending invoices need to be suspended. Do not assume a transfer can be recovered.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
