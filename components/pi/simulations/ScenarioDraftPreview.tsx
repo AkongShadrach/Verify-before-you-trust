@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Eye, RotateCcw, ShieldCheck } from "lucide-react";
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
+import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
 
 type Props = { draft: CyberTrustScenarioDraft };
 type Attempt = { id: string; status: "in_progress" | "completed" | "abandoned"; risk_score: number; current_stage_id: string | null; xp_awarded?: number | null };
@@ -20,7 +21,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
-  const [riskScore, setRiskScore] = useState(30);
+  const [riskScore, setRiskScore] = useState(SIMULATION_STARTING_RISK);
   const riskMeterRef = useRef<HTMLDivElement | null>(null);
   const shouldScrollToRiskMeter = useRef(false);
   const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
@@ -39,7 +40,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
 
   const restore = useCallback(async (savedAttempt: Attempt, events: SavedEvent[]) => {
     let stageId = entry?.id ?? null;
-    let score = 30;
+    let score = SIMULATION_STARTING_RISK;
     const answers: Record<string, string> = {};
     const steps: Record<string, boolean> = {};
     for (const event of events) {
@@ -48,9 +49,9 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         const option = stage?.options.find((item) => item.id === event.option_id);
         if (option?.nextStageId) {
           const next = previewStages.find((item) => item.id === option.nextStageId);
-          score = next?.type === "outcome" && next.riskOutcomeScore !== null
-            ? next.riskOutcomeScore
-            : Math.max(0, Math.min(100, score + option.riskDelta));
+          // Risk follows the selected decision; terminal-stage metadata
+          // must not overwrite the score earned along the learner's path.
+          score = applySimulationRiskDelta(score, option.riskDelta);
           stageId = option.nextStageId;
         }
       }
@@ -64,7 +65,9 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         if (typeof questionId === "string" && event.payload?.cleared === true) delete answers[questionId];
         else if (typeof questionId === "string" && typeof selectedOptionId === "string") answers[questionId] = selectedOptionId;
       }
-      if (typeof event.risk_score === "number") score = event.risk_score;
+      // Older decision events may contain the previous forced outcome score.
+      // Recalculate decision risk from the scenario path instead of trusting it.
+      if (event.event_type !== "decision" && typeof event.risk_score === "number") score = event.risk_score;
     }
     setCurrentStageId(savedAttempt.status === "completed" ? (savedAttempt.current_stage_id ?? stageId) : stageId);
     setRiskScore(savedAttempt.risk_score ?? score);
@@ -95,7 +98,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       setAttempt(fresh);
       attemptIdRef.current = fresh.id;
       setCurrentStageId(entry?.id ?? null);
-      setRiskScore(30);
+      setRiskScore(SIMULATION_STARTING_RISK);
       setEvidenceAnswers({});
       setEvidenceSteps({});
       setXpAwarded(null);
@@ -171,10 +174,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     if (!option.nextStageId || !current || !attemptIdRef.current || attempt?.status !== "in_progress") return;
     const previousStageId = currentStageId;
     const previousRisk = riskScore;
-    const nextStage = previewStages.find((stage) => stage.id === option.nextStageId);
-    const nextRisk = nextStage?.type === "outcome" && nextStage.riskOutcomeScore !== null
-      ? nextStage.riskOutcomeScore
-      : Math.max(0, Math.min(100, riskScore + option.riskDelta));
+    const nextRisk = applySimulationRiskDelta(riskScore, option.riskDelta);
 
     // Optimistic navigation: the next decision appears on the same tap.
     shouldScrollToRiskMeter.current = true;
