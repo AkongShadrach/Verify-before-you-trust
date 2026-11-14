@@ -44563,4 +44563,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         riskOutcomeScore: 90
       }
     ]
-  },];
+  },  {
+    id: "ct-identity-protection-008",
+    categoryId: "identity-protection",
+    slug: "fintech-wallet-opened-using-your-identity",
+    title: "You Discover a Mobile Money Wallet Was Opened Using Your Identity",
+    summary: "A fintech provider sends an alert for a wallet you never created. Verify the account independently, secure your information and dispute the unauthorised registration.",
+    scenarioBrief: "You live in Port Harcourt and receive an SMS welcoming you to a mobile money wallet from a fintech provider you recognise by name but have never used. A second message says the wallet has been activated and includes a partial account reference. Later, a caller claiming to be from the provider says the account was opened with your identity details and asks you to confirm your BVN, NIN and a one-time password so the account can be closed. You do not know whether the messages are genuine or whether an account actually exists.",
+    learnerContext: "An unexpected account alert is a reason to verify, not proof by itself that an account was opened. Do not disclose an OTP, PIN, password, BVN, NIN or full identity document to an unsolicited caller or reply channel. Use contact details obtained independently from the provider's official app, website or verified customer-care materials. Preserve the original alerts and request a traceable investigation.",
+    difficulty: "intermediate",
+    estimatedMinutes: 12,
+    learningObjectives: [
+      "Distinguish an unexpected account notification from a verified account record.",
+      "Recognise attempts to obtain identity details or one-time passwords under the pretext of closing an account.",
+      "Verify a financial service provider through independently obtained official channels.",
+      "Preserve evidence and request a formal account review or dispute."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 145,
+    evidencePrompts: [
+      {
+        id: "id-protect-008-evidence-1",
+        promptTitle: "Examine the unexpected wallet alert",
+        instructions: "Review the welcome SMS and activation notification. Identify what they establish and what still needs independent confirmation.",
+        simulatedEvidence: "SMS 1: \"Welcome. Your mobile wallet has been created. Your wallet reference ends in 4821.\" SMS 2: \"Your wallet is now active. If you did not request this service, contact customer support.\" The sender name resembles the provider's brand, but the message contains no independently verified account details.",
+        analysisQuestions: [
+          {
+            id: "id-protect-008-q1",
+            question: "What is the safest conclusion from these messages alone?",
+            options: [
+              { id: "id-protect-008-q1-a", text: "A wallet definitely exists and the sender is genuine." },
+              { id: "id-protect-008-q1-b", text: "The messages are an alert to investigate, but their sender and account claim must be verified independently." },
+              { id: "id-protect-008-q1-c", text: "The messages should be deleted immediately." }
+            ],
+            correctOptionId: "id-protect-008-q1-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-008-evidence-2",
+        promptTitle: "Assess the caller's verification request",
+        instructions: "Read the caller's message and identify the security red flags.",
+        simulatedEvidence: "Caller: \"I am from the wallet investigation unit. We found an account opened with your BVN and NIN. To close it now, read the six-digit code that has just been sent to your phone. Do not call the normal customer-care line because this is an urgent security matter.\"",
+        analysisQuestions: [
+          {
+            id: "id-protect-008-q2",
+            question: "Which part of the caller's request is the clearest warning sign?",
+            options: [
+              { id: "id-protect-008-q2-a", text: "The caller asks for an OTP and discourages independent contact with customer care." },
+              { id: "id-protect-008-q2-b", text: "The caller mentions a wallet." },
+              { id: "id-protect-008-q2-c", text: "The caller says the matter is urgent." }
+            ],
+            correctOptionId: "id-protect-008-q2-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-008-evidence-3",
+        promptTitle: "Choose a reliable verification route",
+        instructions: "Compare the available next steps and select the one that creates a traceable, independently verified report.",
+        simulatedEvidence: "You can open the provider's official app from your existing app store installation, type its known official website address yourself, or use a phone number supplied by the caller. You have saved the original SMS messages and call log.",
+        analysisQuestions: [
+          {
+            id: "id-protect-008-q3",
+            question: "What should you do first?",
+            options: [
+              { id: "id-protect-008-q3-a", text: "Call the number supplied by the caller and follow their instructions." },
+              { id: "id-protect-008-q3-b", text: "Post your BVN and the alert publicly to ask whether the account is real." },
+              { id: "id-protect-008-q3-c", text: "Contact the provider using independently verified official channels, ask whether an account exists and request a formal dispute if it does." }
+            ],
+            correctOptionId: "id-protect-008-q3-c"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-008-stage-1",
+        stageKey: "verify-alert",
+        type: "decision",
+        title: "An account you never opened",
+        prompt: "You receive an unexpected wallet activation alert. What is your first response?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "preserve-and-verify",
+            optionText: "Save the original messages and verify the alert through the provider's independently located official app or website.",
+            feedback: "Correct. Preserve the alert and verify the claim without using contact details supplied in the unexpected message.",
+            consequence: "You retain useful evidence and avoid treating an unverified sender as trusted.",
+            nextStageId: "id-protect-008-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            optionKey: "reply-for-details",
+            optionText: "Reply to the SMS and ask the sender to provide your full account details.",
+            feedback: "A reply may confirm that your number is active and keeps you engaged with an unverified sender.",
+            consequence: "You expose yourself to further social engineering.",
+            nextStageId: "id-protect-008-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 10
+          },
+          {
+            optionKey: "ignore-everything",
+            optionText: "Ignore the alert and delete it without checking whether an account exists.",
+            feedback: "Deleting the alert removes potentially useful evidence and leaves the account claim unresolved.",
+            consequence: "An unauthorised account, if genuine, may remain undiscovered.",
+            nextStageId: "id-protect-008-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-008-stage-2",
+        stageKey: "reject-otp-request",
+        type: "decision",
+        title: "The caller asks for your OTP",
+        prompt: "A caller says they can close the wallet if you read out the OTP sent to your phone. What do you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-and-end-call",
+            optionText: "Refuse to share any OTP or PIN, end the call and contact the provider independently.",
+            feedback: "Correct. An OTP is a security credential; do not disclose it to an unsolicited caller.",
+            consequence: "You prevent the caller from using the code to access or authorise activity on an account.",
+            nextStageId: "id-protect-008-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "share-otp",
+            optionText: "Read out the OTP because the caller claims to be closing the account.",
+            feedback: "A caller's claimed role does not make an OTP request safe.",
+            consequence: "The code may enable an unauthorised login, reset or transaction.",
+            nextStageId: "id-protect-008-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          },
+          {
+            optionKey: "share-bvn-only",
+            optionText: "Do not share the OTP, but confirm your BVN and NIN to prove your identity.",
+            feedback: "Do not provide sensitive identity details to an unsolicited caller. Verify the provider and its process first.",
+            consequence: "You disclose information that may be used in further identity fraud attempts.",
+            nextStageId: "id-protect-008-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-008-stage-3",
+        stageKey: "report-account",
+        type: "decision",
+        title: "You need to establish whether the wallet exists",
+        prompt: "You have ended the suspicious call. How will you handle the possible account?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-provider-dispute",
+            optionText: "Use independently verified provider channels, ask them to confirm whether the wallet exists, and request a fraud review and restriction if it is unauthorised.",
+            feedback: "Correct. Ask for a case reference, written acknowledgement and the provider's formal dispute process.",
+            consequence: "You create a traceable report and give the provider an opportunity to investigate and secure the account.",
+            nextStageId: "id-protect-008-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "public-accusation",
+            optionText: "Publish the provider's name and accuse it of identity theft before confirming the account record.",
+            feedback: "Avoid public conclusions before the facts are established. A factual private report is more useful.",
+            consequence: "An unsupported accusation may distract from resolving the account issue.",
+            nextStageId: "id-protect-008-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 10
+          },
+          {
+            optionKey: "send-documents-to-caller",
+            optionText: "Send a photograph of your NIN slip and BVN details to the caller so they can investigate.",
+            feedback: "Do not send identity documents to an unverified person or channel.",
+            consequence: "Your personal information may be exposed to further misuse.",
+            nextStageId: "id-protect-008-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-008-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You have opened a traceable identity-fraud investigation",
+        prompt: "You preserved the original alerts and call details, refused to share credentials and contacted the provider through independently verified channels. You asked whether the wallet exists, requested a formal review and any appropriate restriction, and retained the case reference and written response. If the provider confirms misuse, follow its documented dispute process and consider reporting the matter to the appropriate official channel.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-008-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The account claim remains unresolved",
+        prompt: "You have not yet established whether a wallet exists. Keep the original messages and call log, avoid public accusations and contact the provider through independently verified official channels. Ask for written confirmation and a case reference.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-008-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information may have been exposed",
+        prompt: "You sent sensitive identity information to an unverified caller. Stop further disclosure, preserve the messages and call details, and contact the provider through independently verified channels. Explain exactly what you shared, request an urgent review and follow the provider's guidance on protecting any affected account or identity record.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
+];
