@@ -38122,5 +38122,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "bank-manager-041-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You avoided sharing the code but did not complete reporting", prompt: "You avoided the immediate credential disclosure but did not fully report or document the attempt. Contact the bank through a trusted channel, preserve the call details and alert the company's authorised finance contact.", isEntry: false, stageOrder: 6, options: [] },
       { id: "bank-manager-041-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business banking account may be compromised", prompt: "Contact the bank's official fraud channel immediately and request urgent protection of the business account, including blocking or restricting affected access and reviewing unauthorised activity. Alert authorised company management, preserve OTP notifications, call logs, messages and transaction references, and follow the bank's recovery and incident procedures. Change credentials only through verified bank processes and warn staff about the impersonation. Do not share further codes with anyone who calls claiming to help.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-business-grant-application-042",
+    categoryId: "business-protection",
+    slug: "fake-business-grant-application-fee",
+    title: "A Fake Government Business Grant Demands a Registration Fee",
+    summary: "A scammer impersonates a government enterprise-support programme and promises a business grant after the owner pays a processing fee and submits sensitive company and identity information.",
+    scenarioBrief: "You own a small fashion and garment business in Port Harcourt. A message forwarded into a local business WhatsApp group advertises a ₦3,000,000 government grant for small businesses. The sender uses a government-style logo and claims that applications close at midnight. You are directed to a form that asks for your business registration documents, NIN, bank account details and a photograph. After submitting the form, a supposed programme officer calls and says your application has been shortlisted, but you must pay ₦18,500 for registration, verification and grant-release processing. The payment beneficiary is an individual rather than a government agency. When you ask for an official programme announcement, the caller says the grant is handled privately and warns that your slot will be given to another applicant if you delay. You must determine whether the opportunity and payment request are genuine before exposing your business or personal information.",
+    learnerContext: "Fake business grants • Government programme impersonation • Advance-fee fraud • Nigerian SMEs",
+    difficulty: "beginner",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise fake government grant and business-support programme announcements.",
+      "Identify advance processing fees, artificial deadlines and personal-account payment requests as warning signs.",
+      "Verify grant programmes through independently located official government and agency channels.",
+      "Protect business registration documents, identity information and banking details from fraudulent application forms."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-business-grant-042",
+        promptTitle: "Inspect the business grant announcement and processing demand",
+        instructions: "Review the fictional grant notice and payment request. Identify which details need independent confirmation before applying or paying.",
+        simulatedEvidence: [
+          {
+            label: "Fictional government grant announcement",
+            filename: "SIMULATED_business_grant_announcement.txt",
+            content: "[SIMULATED GRANT ANNOUNCEMENT — FICTIONAL]\nSmall businesses can receive up to ₦3,000,000. Applications close at midnight. Register through the attached form and submit your business documents, NIN and bank details.\nSender: Unverified WhatsApp group administrator.\nTraining clues: forwarded announcement; unverified programme; urgency; sensitive data collection; no independently confirmed official notice.",
+            simulated: true
+          },
+          {
+            label: "Fictional grant processing payment request",
+            filename: "SIMULATED_grant_processing_fee.txt",
+            content: "[SIMULATED PAYMENT REQUEST — FICTIONAL]\nAmount: ₦18,500 for registration, verification and grant-release processing.\nBeneficiary: Individual personal bank account.\nOfficial programme reference: Not provided.\nTraining clues: upfront fee; personal beneficiary; no official payment instruction; threat of losing the grant slot.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-grant-042-q1",
+            question: "Which detail is the strongest warning sign that this grant offer may be fraudulent?",
+            options: [
+              { id: "fake-grant-042-q1-a", text: "The announcement says small businesses are eligible for support" },
+              { id: "fake-grant-042-q1-b", text: "The officer demands an urgent processing fee into an individual's account without an independently verifiable official programme notice" },
+              { id: "fake-grant-042-q1-c", text: "The application asks for the name of the business" }
+            ],
+            correctOptionId: "fake-grant-042-q1-b",
+            explanation: "A grant logo and promise of funding do not authenticate a programme. Verify the scheme and its official application and payment rules independently before sending money or documents."
+          },
+          {
+            id: "fake-grant-042-q2",
+            question: "How should you verify the grant before proceeding?",
+            options: [
+              { id: "fake-grant-042-q2-a", text: "Search for the responsible government agency independently and confirm the programme through its official website or published contact details" },
+              { id: "fake-grant-042-q2-b", text: "Pay the fee because the caller says your application has already been shortlisted" },
+              { id: "fake-grant-042-q2-c", text: "Ask the WhatsApp group administrator to confirm that other people have paid" }
+            ],
+            correctOptionId: "fake-grant-042-q2-a",
+            explanation: "Find the relevant agency through an independent search and confirm the grant, eligibility, application portal and any legitimate fees directly. Do not rely on the forwarded message or its sender."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "grant-042-1",
+        stageKey: "grant-announcement",
+        type: "decision",
+        title: "A WhatsApp group advertises a ₦3 million business grant",
+        prompt: "The announcement uses a government-style logo and says applications close at midnight. It asks for your NIN, business documents and bank details. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "grant-042-1a", optionKey: "verify-grant-independently", optionText: "Do not submit the form yet. Identify the government agency supposedly running the scheme and confirm the grant through its independently located official channels.", feedback: "Correct. Verify the programme before sharing sensitive information or following application links.", consequence: "You avoid handing business and identity information to an unverified sender.", nextStageId: "grant-042-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "grant-042-1b", optionKey: "submit-documents-immediately", optionText: "Submit all requested documents quickly because the grant could transform your business.", feedback: "A large promised grant and deadline can be used to pressure applicants. Confirm the programme and form before sharing documents.", consequence: "Your identity and business records may be collected by a fraudster.", nextStageId: "grant-042-2b", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "grant-042-2a",
+        stageKey: "official-programme-check",
+        type: "decision",
+        title: "You cannot find an official grant announcement",
+        prompt: "The agency's independently located website contains no matching grant notice. The caller says the programme is private and asks you to keep the application confidential. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "grant-042-2a1", optionKey: "contact-agency-officially", optionText: "Contact the agency through its published official contact details and ask whether the programme, application form and officer are genuine.", feedback: "Good. Confirm the opportunity with the agency itself, not the person promoting it.", consequence: "You can establish whether the grant exists before proceeding.", nextStageId: "grant-042-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "grant-042-2a2", optionKey: "trust-private-grant-claim", optionText: "Continue with the caller because some government programmes may be handled privately.", feedback: "A claim of private handling does not establish legitimacy. Obtain confirmation from the responsible agency through a trusted channel.", consequence: "You may be drawn into an advance-fee scam.", nextStageId: "grant-042-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "grant-042-2b",
+        stageKey: "grant-processing-payment",
+        type: "decision",
+        title: "A supposed programme officer demands a processing fee",
+        prompt: "The caller says you have been shortlisted but must pay ₦18,500 into an individual's bank account before midnight. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "grant-042-2b1", optionKey: "refuse-unverified-fee", optionText: "Do not pay. Preserve the payment instructions and verify the programme and its payment rules directly with the responsible agency.", feedback: "Correct. Do not let a promised grant or a threatened deadline justify an unverified personal-account transfer.", consequence: "You prevent an immediate payment to a potentially fraudulent beneficiary.", nextStageId: "grant-042-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "grant-042-2b2", optionKey: "pay-grant-processing-fee", optionText: "Pay the fee because the officer says your grant has been approved and the payment is the final step.", feedback: "A claim of approval does not authenticate the officer or beneficiary. Verify before transferring money.", consequence: "You may lose money to the impersonator.", nextStageId: "grant-042-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "grant-042-3a",
+        stageKey: "report-fake-grant",
+        type: "decision",
+        title: "The agency denies running the grant programme",
+        prompt: "The agency confirms that it did not announce the grant and did not authorise the WhatsApp officer. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "grant-042-3a1", optionKey: "preserve-and-report-grant-scam", optionText: "Preserve the announcement, form link, caller's number and payment details. Report the impersonation to the agency and messaging platform through their official channels.", feedback: "Correct. Preserve evidence and report the fake programme so other business owners can be warned.", consequence: "You help limit the spread of the fraudulent grant announcement.", nextStageId: "grant-042-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "grant-042-3a2", optionKey: "delete-grant-message", optionText: "Delete the message and move on because you have confirmed the grant is fake.", feedback: "Preserve and report the evidence. Other applicants may still be exposed to the same announcement.", consequence: "The impersonation may continue circulating without being reported.", nextStageId: "grant-042-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "grant-042-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the grant before applying", prompt: "You confirmed the programme directly with the responsible agency, refused the unverified fee and reported the impersonation. Apply only through channels confirmed by the agency, and share only information required by a verified application process.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "grant-042-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete verification", prompt: "You avoided some immediate risk but have not fully confirmed or reported the offer. Contact the responsible agency through independently located official details, preserve the message and do not pay or submit further documents until the programme is verified.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "grant-042-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your money or business information may be exposed", prompt: "Stop further payments and contact your bank through its official channel if you transferred money. If you submitted identity or company documents, alert relevant business management and seek guidance from the appropriate authorities about protecting exposed information. Preserve the form URL, messages, phone numbers, beneficiary details, receipt and transaction reference. Report the impersonation to the agency and platform. Be cautious of anyone demanding an advance fee to recover lost money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
