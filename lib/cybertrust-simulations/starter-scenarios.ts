@@ -40195,4 +40195,182 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ev-preserve-006-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 96, title: "The account or its evidence may be further compromised", prompt: "Stop sharing codes or credentials and stop engaging with unsolicited recovery contacts. Use the platform's independently accessed recovery process, preserve remaining genuine alerts and reports, and document any code disclosure, session change or other action honestly. Warn customers through a verified alternative channel and do not fabricate account activity or attribution.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+
+,
+  {
+    id: "ct-evidence-preservation-007",
+    categoryId: "evidence-preservation",
+    slug: "preserve-unknown-usb-device-evidence",
+    title: "An Unknown USB Drive Is Found Beside the Office Computer",
+    summary: "A staff member finds an unlabelled USB drive near a workstation after confidential files go missing. The team must preserve the device and surrounding records without connecting it or altering potential evidence.",
+    scenarioBrief: "You are the operations supervisor at a small accounting firm in Port Harcourt. On Monday morning, a staff member finds an unlabelled USB flash drive beside the shared office computer. On Friday, the firm noticed that a folder containing client documents had disappeared from the shared drive. Nobody knows who owns the USB drive or whether it is related. A colleague suggests plugging it into the office computer to identify its contents. The workstation may be relevant to the missing-files incident, and several staff members used the room over the weekend. Your task is to protect people and systems while preserving the device, its discovery context and relevant records for an authorised investigation.",
+    learnerContext: "Unknown removable media • Small professional services firm in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve an unknown removable storage device without connecting it to an ordinary workstation.",
+      "Document the discovery location, condition, time, discoverer and every subsequent transfer or handling action.",
+      "Preserve relevant access records and workstation context through authorised personnel without altering potential evidence.",
+      "Maintain a clear chain-of-custody record and distinguish observed facts from assumptions about ownership or use."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-007",
+        promptTitle: "Assess the unknown USB device and missing-file incident",
+        instructions: "Review the fictional discovery note, access log extract and evidence register. Identify what can be stated as fact, what remains unverified and how the device should be secured. Do not connect the USB device to a computer or attempt to inspect its contents.",
+        simulatedEvidence: [
+          {
+            label: "Fictional device discovery note",
+            filename: "SIMULATED_usb_discovery_note.txt",
+            content: "[SIMULATED DISCOVERY NOTE — FICTIONAL]\nIncident reference: FIN-INC-2026-014\nDate/time found: 16 Nov 2026, 08:07 WAT\nFound by: Office administrator\nLocation: Floor beside shared workstation WS-04, Port Harcourt office\nDevice description: One unlabelled black USB flash drive; exterior appears intact; no visible owner name\nInitial handling: Administrator reports picking it up by its casing and placing it on an empty desk\nDevice connected to a computer: No, according to the discoverer\nImportant limitation: The discoverer did not witness who placed the device there. Its owner and relationship to the missing files are unknown.",
+            simulated: true
+          },
+          {
+            label: "Fictional shared-drive access log extract",
+            filename: "SIMULATED_shared_drive_access_excerpt.txt",
+            content: "[SIMULATED SYSTEM LOG EXTRACT — FICTIONAL]\nSystem: Shared document storage\nFriday 13 Nov 2026, 17:42 WAT — User account staff-07 accessed client-records folder\nFriday 13 Nov 2026, 17:49 WAT — Several file deletion events recorded under staff-07 session\nFriday 13 Nov 2026, 18:03 WAT — Session ended\nMonday 16 Nov 2026, 07:55 WAT — Administrator reported missing client documents\nTraining note: These entries identify account activity, not necessarily the individual at the keyboard. Preserve the original export and request authorised review of identity, time synchronisation and relevant audit context.",
+            simulated: true
+          },
+          {
+            label: "Fictional colleague suggestion",
+            filename: "SIMULATED_colleague_chat.txt",
+            content: "[SIMULATED INTERNAL CHAT — FICTIONAL]\n16 Nov 2026, 08:10 WAT\nColleague: 'Just plug the flash drive into WS-04. We can open it and see whose files are inside.'\nSupervisor: No approval has been given to connect or examine the device.\nTraining clue: An unknown removable device may contain malicious software or data that could be altered by ordinary access. Curiosity is not authorisation.",
+            simulated: true
+          },
+          {
+            label: "Fictional chain-of-custody register",
+            filename: "SIMULATED_usb_chain_of_custody.txt",
+            content: "[SIMULATED EVIDENCE REGISTER — FICTIONAL]\nEvidence ID: USB-014-A\nDescription: Unlabelled black USB flash drive, exterior intact\nFound at: Beside workstation WS-04\nFound date/time: 16 Nov 2026, 08:07 WAT\nFound by: Office administrator\nCurrent location: Empty desk; secure storage not yet assigned\nDevice connected or contents viewed: No, per discoverer's account\nPhotographs of position and condition: Pending\nPackaging/seal reference: Pending\nTransfers, handlers and timestamps: Pending\nAuthorised examiner: Not yet assigned\nCaution: Do not write a guessed owner, suspected contents or presumed link to the missing files as established fact.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-007-q1",
+            question: "What is the safest immediate response to the unknown USB drive?",
+            options: [
+              { id: "ev-preserve-007-q1-a", text: "Do not connect it. Restrict unnecessary handling, document its location and condition, and arrange authorised secure collection." },
+              { id: "ev-preserve-007-q1-b", text: "Plug it into the shared workstation using an antivirus scan first." },
+              { id: "ev-preserve-007-q1-c", text: "Open its casing to look for a serial number and identify the owner." }
+            ],
+            correctOptionId: "ev-preserve-007-q1-a",
+            explanation: "An unknown device should not be connected to an ordinary workstation. Record its discovery context and condition, minimise handling and transfer it through an authorised, documented process."
+          },
+          {
+            id: "ev-preserve-007-q2",
+            question: "What does the shared-drive log establish about the missing files?",
+            options: [
+              { id: "ev-preserve-007-q2-a", text: "It proves staff-07 personally deleted the files and owns the USB drive." },
+              { id: "ev-preserve-007-q2-b", text: "It records deletion events under a staff-07 session, but does not by itself identify the person at the keyboard or connect the USB drive to the incident." },
+              { id: "ev-preserve-007-q2-c", text: "It proves the USB drive contains the missing client documents." }
+            ],
+            correctOptionId: "ev-preserve-007-q2-b",
+            explanation: "An account or session identifier is not conclusive proof of the human operator. The USB device's ownership and relationship to the missing files remain unverified."
+          },
+          {
+            id: "ev-preserve-007-q3",
+            question: "Which record best supports a reliable chain of custody?",
+            options: [
+              { id: "ev-preserve-007-q3-a", text: "A dated record of the device description, discovery context, each handler, transfer time, packaging or seal reference, storage location and authorised access." },
+              { id: "ev-preserve-007-q3-b", text: "A note saying 'USB found and kept safe' with no names or timestamps." },
+              { id: "ev-preserve-007-q3-c", text: "A list of suspected owners based on who works in the office." }
+            ],
+            correctOptionId: "ev-preserve-007-q3-a",
+            explanation: "A chain-of-custody record documents who handled the item, when, why and where it was stored. It should record observable facts, not speculation."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-007-1",
+        stageKey: "unknown-device-discovered",
+        type: "decision",
+        title: "The unknown USB drive is beside the workstation",
+        prompt: "A colleague wants to plug the device into WS-04 to identify its owner. What is your first decision?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-007-1a", optionKey: "do-not-connect-document-discovery", optionText: "Tell staff not to connect or inspect it. Record where and when it was found, its visible condition and who first handled it.", feedback: "Correct. Preserve the device in its discovery context and avoid changing its contents or exposing the workstation to a possible threat.", consequence: "The device remains unaltered while its discovery details are captured.", nextStageId: "ev-preserve-007-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-007-1b", optionKey: "plug-in-to-identify", optionText: "Connect it to WS-04 and open the folders to find the owner's name.", feedback: "Incorrect. Connecting unknown media can introduce malware, alter device data or contaminate a workstation that may itself be relevant to the incident.", consequence: "Potential evidence and the office environment may be altered before an authorised examination.", nextStageId: "ev-preserve-007-risk", sortOrder: 2, isCorrect: false, riskDelta: 28 }
+        ]
+      },
+      {
+        id: "ev-preserve-007-2a",
+        stageKey: "secure-and-record-device",
+        type: "decision",
+        title: "The device must be secured",
+        prompt: "The administrator has placed the USB drive on an empty desk. What should happen next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-007-2a1", optionKey: "authorised-secure-collection", optionText: "Limit further handling, photograph its position and visible condition where permitted, then have an authorised person package and secure it using a documented process.", feedback: "Correct. Preserve the discovery context and minimise handling. Packaging and storage should follow the organisation's evidence procedure and the needs of the authorised examiner.", consequence: "The device is secured with its condition and handling history documented.", nextStageId: "ev-preserve-007-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-007-2a2", optionKey: "pass-device-around", optionText: "Ask several staff members to handle it and check whether anyone recognises it.", feedback: "Avoid unnecessary handling. Multiple undocumented handlers make it harder to establish who had control of the device and when.", consequence: "The device's handling history becomes less reliable.", nextStageId: "ev-preserve-007-caution", sortOrder: 2, isCorrect: false, riskDelta: 15 }
+        ]
+      },
+      {
+        id: "ev-preserve-007-3a",
+        stageKey: "preserve-related-system-records",
+        type: "decision",
+        title: "The missing files need a separate evidence trail",
+        prompt: "The shared-drive log shows deletion events under staff-07. What should you preserve and report?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-007-3a1", optionKey: "preserve-original-audit-logs", optionText: "Preserve the original audit-log export and relevant system context through an authorised administrator, record the export details and state that the account activity does not identify the human operator by itself.", feedback: "Correct. Keep the original records and their provenance. An account identifier is a lead for investigation, not proof of who acted or whether the USB is connected.", consequence: "The digital activity and physical device are documented as separate evidence items pending authorised correlation.", nextStageId: "ev-preserve-007-4a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-007-3a2", optionKey: "accuse-account-holder", optionText: "Name the staff member as the culprit and state that the USB drive was used to steal the files.", feedback: "The available records do not establish either conclusion. Avoid accusations and distinguish recorded account events from verified human identity or device use.", consequence: "An unsupported allegation may misdirect the investigation and damage trust.", nextStageId: "ev-preserve-007-caution", sortOrder: 2, isCorrect: false, riskDelta: 17 }
+        ]
+      },
+      {
+        id: "ev-preserve-007-4a",
+        stageKey: "complete-evidence-register",
+        type: "decision",
+        title: "The evidence register is ready for review",
+        prompt: "Before handing the incident to the authorised investigator, how should you complete the record?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-007-4a1", optionKey: "complete-chain-of-custody", optionText: "Record the evidence ID, description, discovery details, handlers, transfer timestamps, seal or packaging reference, secure storage and authorised access. Mark unknown details as unknown.", feedback: "Correct. A factual, complete handling record supports integrity and allows later reviewers to identify gaps without mistaking assumptions for facts.", consequence: "The evidence package is ready for a documented handover to an authorised examiner.", nextStageId: "ev-preserve-007-success", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-007-4a2", optionKey: "fill-gaps-with-assumptions", optionText: "Fill in likely ownership and handling times so the register looks complete.", feedback: "Never invent missing details. Clearly mark unknown information and record who supplied each statement.", consequence: "The register would contain unreliable information and weaken confidence in the evidence history.", nextStageId: "ev-preserve-007-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-007-success",
+        stageKey: "preservation-complete",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The device and incident records are preserved",
+        prompt: "The USB drive was not connected or unnecessarily handled. Its discovery context, condition, handlers and secure storage are documented. The original shared-drive audit records are preserved separately, and the report correctly distinguishes account activity from proof of an individual's actions. The device can now be examined by an authorised specialist using an appropriate forensic process.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-007-caution",
+        stageKey: "preservation-gaps",
+        type: "outcome",
+        riskOutcomeScore: 54,
+        title: "Some evidence-handling gaps remain",
+        prompt: "The device has not necessarily been compromised, but unnecessary handling, missing timestamps or unsupported assumptions have weakened the record. Stop further informal examination, document what actually happened, identify unknowns honestly and arrange an authorised handover. Preserve the original system logs independently.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-007-risk",
+        stageKey: "evidence-and-system-risk",
+        type: "outcome",
+        riskOutcomeScore: 96,
+        title: "The device or workstation may have been exposed",
+        prompt: "Connecting unknown media to an ordinary workstation may have changed potential evidence or exposed the system to malicious content. Stop further interaction. Record exactly what was connected, by whom and when; notify the authorised incident-response lead; preserve relevant system alerts and logs; and follow approved containment and forensic procedures. Do not conceal or reverse the action by deleting records.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
