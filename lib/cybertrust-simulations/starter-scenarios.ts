@@ -46462,4 +46462,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-015",
+    categoryId: "identity-protection",
+    slug: "business-company-registered-using-identity-without-consent",
+    title: "Someone Uses Your Identity to Register a Business or Company Without Your Consent",
+    summary: "You discover a company registration or official business record that appears to use your personal details without your permission. Verify the record with the Corporate Affairs Commission, preserve evidence and submit a formal identity-misuse complaint.",
+    scenarioBrief: "A business associate tells you that your name appears as a director or person with significant control in the public details of a company you have never joined. You check the Corporate Affairs Commission's official company search and find a record containing your name and some personal details. You did not authorise the registration or sign any incorporation documents. Shortly afterwards, a person claiming to be a registration agent contacts you and offers to remove your name if you send your NIN slip, a selfie and a processing fee through WhatsApp. You do not yet know whether the record is accurate, whether someone misused your identity or whether there has been an administrative error.",
+    learnerContext: "Treat the discovery as a serious issue to verify, but do not assume that a search result alone proves who submitted the filing or committed wrongdoing. Preserve the company name, RC number, search result, date accessed and any available filing or appointment details. Contact the Corporate Affairs Commission through its independently accessed official channels and ask how to obtain the relevant registration, director or beneficial-ownership records and submit a formal dispute or complaint. Do not send identity documents, selfies, OTPs or money to an unsolicited agent. Ask the Commission what evidence and procedure are required to correct an inaccurate record. Keep copies of your complaint, supporting documents and reference numbers. If you suspect forged signatures or broader identity misuse, consider reporting through the appropriate law-enforcement or identity-management channels and obtain professional legal advice where necessary. Do not publicly accuse a named person without evidence.",
+    difficulty: "advanced",
+    estimatedMinutes: 12,
+    learningObjectives: [
+      "Recognise unauthorised use of personal details in company registration and corporate records.",
+      "Verify a company record and obtain relevant filing information through official CAC channels.",
+      "Avoid disclosing identity documents or paying unverified agents who promise to remove a name.",
+      "Submit a formal record-correction or identity-misuse complaint and preserve a clear evidence trail."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 170,
+    evidencePrompts: [
+      {
+        id: "id-protect-015-evidence-1",
+        promptTitle: "Your name appears in an unfamiliar company record",
+        instructions: "Review the fictional company-search result and decide what it establishes and what still needs confirmation.",
+        simulatedEvidence: "SIMULATED CAC SEARCH EXTRACT: Company name: Greenfield Atlantic Services Ltd. RC number: RC-EXAMPLE-2026. Role displayed: Director. Appointment date: 12 September. You have never been involved with this company. The fictional extract is an alert for investigation; it does not establish who submitted the filing or whether the entry is accurate.",
+        analysisQuestions: [
+          {
+            id: "id-protect-015-q1",
+            question: "What should you do first?",
+            options: [
+              { id: "id-protect-015-q1-a", text: "Preserve the search result and company identifiers, then verify the record and complaint process through the CAC's independently accessed official channels." },
+              { id: "id-protect-015-q1-b", text: "Immediately accuse the first listed company contact of identity theft on social media." },
+              { id: "id-protect-015-q1-c", text: "Ignore the record because you did not sign any documents." }
+            ],
+            correctOptionId: "id-protect-015-q1-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-015-evidence-2",
+        promptTitle: "An agent offers to remove your name for a fee",
+        instructions: "Identify the unsafe elements in the agent's message.",
+        simulatedEvidence: "SIMULATED WHATSAPP MESSAGE: 'I know the CAC officers handling this company. Send your NIN slip, a selfie holding it and ₦15,000. I will remove your name today. Do not submit a complaint yourself or the process will become complicated.'",
+        analysisQuestions: [
+          {
+            id: "id-protect-015-q2",
+            question: "What is the safest response?",
+            options: [
+              { id: "id-protect-015-q2-a", text: "Send the NIN slip but ask for an official receipt before paying." },
+              { id: "id-protect-015-q2-b", text: "Do not send documents or money; preserve the message and contact the CAC through its independently verified official channels." },
+              { id: "id-protect-015-q2-c", text: "Send an OTP to prove that you are the person named in the record." }
+            ],
+            correctOptionId: "id-protect-015-q2-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-015-evidence-3",
+        promptTitle: "Prepare a formal corporate-record dispute",
+        instructions: "Choose the evidence and requests that will help the Commission investigate the disputed appointment.",
+        simulatedEvidence: "SIMULATED INCIDENT FILE: Company name and RC number saved; CAC search extract downloaded; date and time of discovery recorded; unsolicited agent's WhatsApp number and messages preserved; no documents or money sent; no formal complaint submitted yet.",
+        analysisQuestions: [
+          {
+            id: "id-protect-015-q3",
+            question: "What should your formal complaint include?",
+            options: [
+              { id: "id-protect-015-q3-a", text: "Only a social media post asking the public to identify the company." },
+              { id: "id-protect-015-q3-b", text: "A payment to the agent in exchange for a verbal promise." },
+              { id: "id-protect-015-q3-c", text: "The company identifiers, preserved search result, a clear statement that you did not authorise the appointment, a request for relevant filing records and the official correction or investigation process." }
+            ],
+            correctOptionId: "id-protect-015-q3-c"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-015-stage-1",
+        stageKey: "verify-unfamiliar-company-record",
+        type: "decision",
+        title: "You appear as a director of a company you do not know",
+        prompt: "A company search shows your name as a director, but you never agreed to the appointment. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "preserve-and-contact-cac",
+            optionText: "Preserve the company name, RC number and search result, then contact the CAC through independently accessed official channels to verify the record and complaint process.",
+            feedback: "Correct. Preserve the identifiers and verify the record with the authority responsible for the corporate register.",
+            consequence: "You create an evidence trail and establish the official route for investigating the disputed appointment.",
+            nextStageId: "id-protect-015-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "ignore-company-record",
+            optionText: "Ignore the record because you never signed company documents.",
+            feedback: "An unfamiliar corporate appointment should be checked and formally disputed; ignoring it may leave inaccurate records uncorrected.",
+            consequence: "The disputed record may remain active and continue to be associated with your identity.",
+            nextStageId: "id-protect-015-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "publicly-accuse",
+            optionText: "Publicly accuse the company contact of forging your identity before investigating the filing.",
+            feedback: "Do not make unsupported public accusations. Verify the record and preserve evidence first.",
+            consequence: "You may create legal and reputational complications without establishing who submitted the filing.",
+            nextStageId: "id-protect-015-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-015-stage-2",
+        stageKey: "refuse-unverified-removal-agent",
+        type: "decision",
+        title: "An agent asks for your NIN and a removal fee",
+        prompt: "A person claims they can remove your name if you send identity documents and money through WhatsApp. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-and-use-official-channel",
+            optionText: "Do not send documents, OTPs or money. Preserve the message and use the CAC's independently verified official complaint process.",
+            feedback: "Correct. An unsolicited agent's claim does not establish authority to alter corporate records.",
+            consequence: "You avoid exposing more identity information and keep the matter within an accountable official process.",
+            nextStageId: "id-protect-015-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "send-nin-to-agent",
+            optionText: "Send your NIN slip and selfie because the agent says they know CAC staff.",
+            feedback: "A claim of official connections is not verification. Do not send sensitive identity documents to an unverified person.",
+            consequence: "Your identity documents may be exposed to further misuse.",
+            nextStageId: "id-protect-015-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          },
+          {
+            optionKey: "pay-agent",
+            optionText: "Pay the ₦15,000 fee first and ask the agent for proof after the removal.",
+            feedback: "Do not pay an unsolicited intermediary. Confirm any legitimate fees and procedures directly with the CAC.",
+            consequence: "You may lose money without correcting the corporate record.",
+            nextStageId: "id-protect-015-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "id-protect-015-stage-3",
+        stageKey: "submit-corporate-record-dispute",
+        type: "decision",
+        title: "Submit a formal dispute about the company record",
+        prompt: "The CAC's official channel confirms that a record exists and explains how to submit a complaint. What should you provide?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-cac-complaint",
+            optionText: "Submit the company name and RC number, the preserved search result, a factual statement that you did not authorise the appointment, and a request for the relevant filing records and official correction or investigation process.",
+            feedback: "Correct. A factual, documented complaint gives the Commission specific information to investigate.",
+            consequence: "Your dispute is traceable and supported by the relevant corporate identifiers and preserved evidence.",
+            nextStageId: "id-protect-015-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "send-complaint-to-agent",
+            optionText: "Send all your documents to the WhatsApp agent and ask them to handle the complaint privately.",
+            feedback: "Do not route sensitive documents through an unverified intermediary. Use the official process and retain your own copies.",
+            consequence: "You may expose more personal information and lose control of the complaint record.",
+            nextStageId: "id-protect-015-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            optionKey: "delete-evidence",
+            optionText: "Delete the search extract and messages because the CAC has now been contacted.",
+            feedback: "Keep the original search result and all relevant correspondence until the matter is resolved.",
+            consequence: "Useful evidence and the incident timeline may be lost.",
+            nextStageId: "id-protect-015-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-015-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "Your corporate identity dispute is formally recorded",
+        prompt: "You preserved the company identifiers and search result, refused the unverified agent's request, and submitted a factual complaint through the CAC's official process. You retained the complaint reference and copies of all supporting records. Follow up through verified channels and seek appropriate legal advice if the records or consequences are complex.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 90
+      },
+      {
+        id: "id-protect-015-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The disputed company record still needs a formal evidence trail",
+        prompt: "You have not yet completed a documented complaint or retained all supporting evidence. Preserve the remaining records and submit the dispute through the CAC's independently verified official process. Obtain and keep a case reference.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 55
+      },
+      {
+        id: "id-protect-015-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity documents or money may have been exposed",
+        prompt: "If you sent identity documents or money to an unverified agent, preserve the messages and payment details, contact your financial provider if a transfer occurred, and report the suspected misuse through the appropriate official channels. Do not send further information or payments.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 20
+      }
+    ]
+  },
 ];
