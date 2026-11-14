@@ -39098,5 +39098,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "insurance-broker-049-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The renewal payment route remains unresolved", prompt: "You have not fully resolved the beneficiary discrepancy or reported the suspicious request. Keep the transfer blocked, confirm the actual policy status and renewal date with the insurer through independently verified details, and preserve the message for investigation.", isEntry: false, stageOrder: 6, options: [] },
       { id: "insurance-broker-049-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The premium may have been diverted and insurance cover may be unclear", prompt: "Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Contact the insurer directly to confirm whether the policy is active, whether the premium was received and what verified steps are available to maintain or reinstate cover. Notify company management, preserve the messages, sender details, policy documents, beneficiary information and transfer receipt, and report the impersonation. Do not assume that a transfer to an individual renewed the policy.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-loan-upfront-fee-050",
+    categoryId: "business-protection",
+    slug: "fake-business-loan-upfront-insurance-fee",
+    title: "A Fake Business Loan Offer Demands an Upfront Insurance Fee",
+    summary: "A Nigerian SME receives an attractive business loan offer, but the supposed lender demands an upfront insurance and verification payment before releasing the funds.",
+    scenarioBrief: "You are the owner of a small food-processing business in Nigeria. Your company has been looking for financing to purchase equipment and increase production. A person claiming to represent a finance company contacts you on WhatsApp and says your business has been pre-approved for a ₦15 million loan with a low monthly repayment. The sender shares a polished offer letter bearing the finance company's logo and says the money can be released within 24 hours. Before disbursement, however, you must pay ₦275,000 for insurance, credit verification and file activation. The sender provides a personal bank account and says the fee is refundable if the loan is not released. When you ask to speak with the company's official office, the sender insists that the offer is a special private arrangement and that delays could cause the approval to expire. You must determine whether the lender and offer are genuine before exposing company funds or documents.",
+    learnerContext: "Business loan advance-fee fraud • Financial services impersonation • Document protection • Nigerian SME finance",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise advance-fee warning signs in unsolicited business loan offers.",
+      "Verify a lender's identity, authorisation and loan terms through independently sourced official channels.",
+      "Avoid sending upfront payments or sensitive business documents to unverified agents.",
+      "Respond to suspected loan fraud by preserving evidence, notifying financial institutions where relevant and protecting company records."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-business-loan-050",
+        promptTitle: "Inspect the business loan offer and fee demand",
+        instructions: "Review the fictional loan offer and payment instruction. Identify the claims and requests that require independent verification before the business proceeds.",
+        simulatedEvidence: [
+          {
+            label: "Fictional business loan pre-approval message",
+            filename: "SIMULATED_business_loan_offer.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nCongratulations. Your business has been pre-approved for a ₦15,000,000 facility. Funds can be released within 24 hours after payment of the required insurance, credit verification and file activation fee. Your approval may expire today.\nTraining clues: unsolicited approval; unusually quick disbursement promise; upfront fee; pressure to act quickly.",
+            simulated: true
+          },
+          {
+            label: "Fictional loan processing payment instruction",
+            filename: "SIMULATED_loan_processing_fee.txt",
+            content: "[SIMULATED PAYMENT NOTE — FICTIONAL]\nRequired payment: ₦275,000\nBeneficiary: Personal bank account described as a loan officer's collection account\nRefund claim: Fee will be refunded if the loan is not released\nVerification: No confirmation from an independently contacted lender; no verified official invoice or payment channel supplied.\nTraining clues: personal beneficiary; unsupported refund promise; unverified lender and loan conditions.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-business-loan-050-q1",
+            question: "Which combination most strongly suggests that this loan offer may be an advance-fee scam?",
+            options: [
+              { id: "fake-business-loan-050-q1-a", text: "The business needs financing to buy equipment" },
+              { id: "fake-business-loan-050-q1-b", text: "The sender promises rapid loan disbursement but demands an upfront fee into a personal account and pressures the business to keep the arrangement private" },
+              { id: "fake-business-loan-050-q1-c", text: "The offer letter contains the finance company's logo" }
+            ],
+            correctOptionId: "fake-business-loan-050-q1-b",
+            explanation: "A logo and offer letter can be copied. An unverified lender demanding upfront money through a personal account under time pressure is a serious warning sign."
+          },
+          {
+            id: "fake-business-loan-050-q2",
+            question: "What is the safest way to check whether the lender and loan offer are genuine?",
+            options: [
+              { id: "fake-business-loan-050-q2-a", text: "Pay the fee because it is described as refundable" },
+              { id: "fake-business-loan-050-q2-b", text: "Send the requested company documents first so the lender can prove its identity" },
+              { id: "fake-business-loan-050-q2-c", text: "Find the lender's official contact details independently, confirm its identity and relevant authorisation, and verify the offer and all fees directly before sharing documents or paying" }
+            ],
+            correctOptionId: "fake-business-loan-050-q2-c",
+            explanation: "Verify the organisation and the offer through independently sourced channels. Do not rely on contact details, documents or assurances supplied only by the person requesting payment."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "business-loan-050-1",
+        stageKey: "unexpected-loan-preapproval",
+        type: "decision",
+        title: "A finance company offers your business a large pre-approved loan",
+        prompt: "The sender promises ₦15 million within 24 hours but requires ₦275,000 upfront into a personal account. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "business-loan-050-1a", optionKey: "verify-lender-before-payment", optionText: "Do not pay or send documents yet. Independently identify the finance company, contact it through its official channel and verify the offer, fees and the person's authority.", feedback: "Correct. Verify the lender and the specific offer before exposing company money or information.", consequence: "The business avoids paying an unverified loan agent.", nextStageId: "business-loan-050-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "business-loan-050-1b", optionKey: "pay-refundable-processing-fee", optionText: "Pay the fee because the loan is valuable and the sender says the payment is refundable.", feedback: "A refund promise does not prove the lender is genuine or guarantee repayment. Verify the offer and payment route first.", consequence: "Company funds may be lost to an advance-fee fraudster.", nextStageId: "business-loan-050-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "business-loan-050-2a",
+        stageKey: "independent-lender-verification",
+        type: "decision",
+        title: "The lender's independently sourced contact cannot confirm the offer",
+        prompt: "You contact the finance company using details found independently. Its representative cannot find your application or confirm the loan officer. The WhatsApp sender says the offer is handled by a special desk. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "business-loan-050-2a1", optionKey: "hold-and-request-formal-confirmation", optionText: "Keep the payment and document submission on hold. Ask the organisation to confirm in writing through its official channel whether the offer and agent are genuine, and verify any relevant authorisation before proceeding.", feedback: "Correct. A special-desk explanation does not replace confirmation from the actual organisation.", consequence: "The business avoids relying on an unverified intermediary.", nextStageId: "business-loan-050-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "business-loan-050-2a2", optionKey: "trust-special-desk-explanation", optionText: "Continue with the WhatsApp sender because special loan officers may not appear in the company's general records.", feedback: "Do not treat an explanation from the unverified sender as proof. Require independent confirmation of the person's role and offer.", consequence: "The sender may obtain money or sensitive business records under false pretences.", nextStageId: "business-loan-050-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "business-loan-050-2b",
+        stageKey: "upfront-fee-already-paid",
+        type: "decision",
+        title: "The upfront fee has already been transferred",
+        prompt: "After receiving your money, the sender demands another payment for a supposed final release certificate. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "business-loan-050-2b1", optionKey: "stop-payments-contact-bank", optionText: "Do not pay again. Contact your bank immediately through its official channel, report the suspected fraudulent transfer and provide transaction details. Alert company management and preserve all communications.", feedback: "Correct. A second fee demand is another warning sign. Report the first transfer promptly and preserve evidence.", consequence: "The business can pursue available bank response steps and prevent further payments.", nextStageId: "business-loan-050-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "business-loan-050-2b2", optionKey: "pay-final-release-fee", optionText: "Pay the additional fee because the loan may be released as soon as the final certificate is issued.", feedback: "Repeated unexpected fees are a strong indication of advance-fee fraud. Stop payments and report the incident.", consequence: "The company may lose additional funds to the same fraud.", nextStageId: "business-loan-050-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "business-loan-050-3a",
+        stageKey: "report-fake-loan-offer",
+        type: "decision",
+        title: "The finance company confirms that the offer is not genuine",
+        prompt: "The organisation confirms that it did not approve the loan or authorise the WhatsApp agent. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "business-loan-050-3a1", optionKey: "preserve-and-report-loan-impersonation", optionText: "Preserve the offer letter, sender details, payment instructions and any documents requested. Report the impersonation to the finance company and company management, and warn staff not to send money or business records.", feedback: "Correct. Evidence preservation and internal warnings help prevent further targeting and support investigation.", consequence: "The business documents the attempt and protects colleagues from the same offer.", nextStageId: "business-loan-050-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "business-loan-050-3a2", optionKey: "delete-and-ignore-offer", optionText: "Delete the message because the finance company has confirmed that the loan is fake.", feedback: "Preserving the message can help the organisation and authorities investigate the impersonation. Warn relevant staff as well.", consequence: "The attempt may remain undocumented and another employee may be targeted.", nextStageId: "business-loan-050-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "business-loan-050-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped an advance-fee loan scam", prompt: "You independently checked the lender and offer, refused the unverified payment and reported the impersonation. For future financing, verify the organisation and its relevant authorisation, review the complete loan agreement and fee schedule, confirm payment instructions through official channels and restrict access to sensitive company documents.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "business-loan-050-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The loan offer remains unverified", prompt: "You have not established that the lender, agent or payment request is genuine. Keep the payment blocked and do not send sensitive company records until the organisation confirms the offer and the person's authority through independently sourced official channels.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "business-loan-050-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds or confidential business records may be exposed", prompt: "Stop all further payments and document submissions. Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Notify company management, preserve the messages, offer letter, sender details, beneficiary information and transaction receipts, and assess whether business documents or identity information were shared. If records were exposed, identify affected accounts and take appropriate steps to secure them. Report the impersonation through relevant official channels and do not rely on the sender's refund or recovery promises.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
