@@ -38976,5 +38976,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "domain-renewal-048-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The renewal notice has not been fully resolved", prompt: "You have not fully confirmed the sender or completed the reporting process. Keep the payment blocked, verify the domain status through the provider's independently accessed account and support channel, and preserve the suspicious email and link.", isEntry: false, stageOrder: 6, options: [] },
       { id: "domain-renewal-048-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your provider credentials or payment details may be exposed", prompt: "Contact the genuine domain or hosting provider through its official channel. Change exposed credentials from a trusted device, revoke suspicious sessions, review account administrators and domain settings, and enable multi-factor authentication where available. If payment information was submitted, contact the bank or card provider immediately through its official channel. Preserve the phishing email, URL, screenshots, alerts and transaction details, and assess whether website, DNS or business email settings were changed. Do not assume a payment can be recovered or a domain account is safe until the provider confirms it.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-insurance-broker-renewal-049",
+    categoryId: "business-protection",
+    slug: "fake-business-insurance-renewal-broker",
+    title: "A Fake Insurance Broker Diverts Your Business Premium",
+    summary: "A person impersonating the company's insurance broker sends a renewal reminder and new payment details, attempting to divert a business insurance premium to an unverified account.",
+    scenarioBrief: "You are the administrator of a Nigerian distribution company whose delivery vans and warehouse contents are covered by business insurance. A message arrives from someone using the name and logo of the company's usual insurance broker. The sender says the policy is due for renewal today and that cover may lapse unless a premium of ₦740,000 is paid before 4 p.m. The message attaches a renewal schedule and provides a new bank account belonging to an individual, explaining that the brokerage recently changed its collection arrangements. The finance manager remembers receiving a renewal notice from the insurer last month, but the amount and payment instructions were different. The sender warns that the company will have no protection if it delays and asks that the payment not be discussed with the insurer because the broker is handling the renewal. You must verify the policy status, broker authority and payment beneficiary before making a transfer.",
+    learnerContext: "Insurance payment diversion • Broker impersonation • Business continuity • Nigerian SME protection",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise insurance renewal impersonation and payment diversion tactics.",
+      "Verify policy status, premium amounts and broker authority directly with the insurer using independently sourced contact details.",
+      "Treat changes to payment beneficiaries as high-risk and require separate confirmation and approval.",
+      "Respond to suspected premium diversion by contacting the bank, insurer and company management and preserving evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-insurance-broker-049",
+        promptTitle: "Inspect the insurance renewal and payment instruction",
+        instructions: "Review the fictional renewal message and finance comparison note. Identify the payment and identity details that require independent verification.",
+        simulatedEvidence: [
+          {
+            label: "Fictional insurance renewal message",
+            filename: "SIMULATED_insurance_renewal_message.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nYour business policy expires today. Pay the ₦740,000 renewal premium before 4 p.m. to the new account below to prevent a lapse in cover. Our brokerage has updated its collection arrangements. Please do not contact the insurer directly because we are handling the renewal.\nTraining clues: urgent deadline; new beneficiary; discourages direct insurer verification; payment instructions differ from prior records.",
+            simulated: true
+          },
+          {
+            label: "Fictional policy and payment comparison note",
+            filename: "SIMULATED_insurance_policy_comparison.txt",
+            content: "[SIMULATED INTERNAL NOTE — FICTIONAL]\nPrevious insurer renewal notice: Different premium and payment instructions.\nNew message: Personal bank account not present in the company's approved payee records.\nBroker identity: Display name and logo resemble the established broker, but the sender address or number has not been confirmed.\nTraining clues: beneficiary mismatch; unverified change of collection details; verify policy status and authority with the insurer.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-insurance-broker-049-q1",
+            question: "Which detail is the strongest warning that the premium request may be fraudulent?",
+            options: [
+              { id: "fake-insurance-broker-049-q1-a", text: "The message refers to the company's insurance policy" },
+              { id: "fake-insurance-broker-049-q1-b", text: "The sender changes the beneficiary to an individual's account, creates urgency and discourages the company from contacting the insurer" },
+              { id: "fake-insurance-broker-049-q1-c", text: "The company wants to keep its vehicles and warehouse insured" }
+            ],
+            correctOptionId: "fake-insurance-broker-049-q1-b",
+            explanation: "A new personal beneficiary and pressure not to verify directly are major warning signs. A familiar logo or broker name does not authenticate the payment instruction."
+          },
+          {
+            id: "fake-insurance-broker-049-q2",
+            question: "What is the safest way to confirm the renewal premium and payment beneficiary?",
+            options: [
+              { id: "fake-insurance-broker-049-q2-a", text: "Call the number in the new message and ask the sender to repeat the account details" },
+              { id: "fake-insurance-broker-049-q2-b", text: "Pay the premium first so the policy does not lapse, then confirm with the insurer" },
+              { id: "fake-insurance-broker-049-q2-c", text: "Contact the insurer using independently verified details and confirm the policy status, premium, authorised broker and official payment instructions" }
+            ],
+            correctOptionId: "fake-insurance-broker-049-q2-c",
+            explanation: "The insurer can independently confirm the policy and authorised payment route. Do not rely on contact details or account changes supplied only in the suspicious message."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "insurance-broker-049-1",
+        stageKey: "urgent-policy-renewal-demand",
+        type: "decision",
+        title: "A broker demands an urgent premium payment to a new account",
+        prompt: "The sender says your business policy expires today and asks for ₦740,000 to an individual's account. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "insurance-broker-049-1a", optionKey: "verify-with-insurer-directly", optionText: "Pause the transfer and contact the insurer through independently verified contact details to confirm the policy, premium, broker authority and payment instructions.", feedback: "Correct. Confirm the policy and beneficiary independently before paying a changed account.", consequence: "The business avoids diverting its premium to an unverified recipient.", nextStageId: "insurance-broker-049-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "insurance-broker-049-1b", optionKey: "pay-to-avoid-policy-lapse", optionText: "Pay immediately because the company cannot risk having its vehicles and warehouse uninsured.", feedback: "The need for insurance is real, but it does not authenticate the new beneficiary. Verify the policy and payment route first.", consequence: "The premium may be sent to an impersonator while the real policy remains unpaid.", nextStageId: "insurance-broker-049-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "insurance-broker-049-2a",
+        stageKey: "insurer-confirms-payment-details",
+        type: "decision",
+        title: "The insurer cannot confirm the new bank account",
+        prompt: "The insurer's verified customer service team confirms the policy is active for several more weeks and says the personal account is not an authorised premium collection account. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "insurance-broker-049-2a1", optionKey: "reject-new-beneficiary-and-report", optionText: "Do not pay the new account. Ask the insurer to confirm the correct renewal date and official payment process, and report the suspicious message to the insurer and company management.", feedback: "Correct. You have confirmed that the sender's payment route is not authorised and can now report the attempted diversion.", consequence: "The company keeps its premium within the verified renewal process.", nextStageId: "insurance-broker-049-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "insurance-broker-049-2a2", optionKey: "trust-broker-collection-explanation", optionText: "Pay the personal account because the broker may have a separate collection arrangement that the insurer's service team does not know about.", feedback: "Do not override the insurer's confirmation based on the sender's explanation. Require independently verified written authority before any payment.", consequence: "Company funds may be diverted despite the insurer's warning.", nextStageId: "insurance-broker-049-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "insurance-broker-049-2b",
+        stageKey: "premium-transfer-already-made",
+        type: "decision",
+        title: "The premium has already been transferred",
+        prompt: "After the transfer, the insurer confirms that it did not receive the premium and the broker denies sending the message. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "insurance-broker-049-2b1", optionKey: "contact-bank-insurer-and-management", optionText: "Contact the bank immediately through its official channel to report the suspected fraudulent transfer and provide transaction details. Alert company management and the insurer, and preserve the message and payment receipt.", feedback: "Correct. Promptly report the transfer and notify the insurer so the business can clarify its actual cover and renewal position.", consequence: "The business can pursue available bank response steps and avoid assuming the policy was renewed.", nextStageId: "insurance-broker-049-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "insurance-broker-049-2b2", optionKey: "ask-sender-for-refund-first", optionText: "Ask the sender to refund the money and wait for their response before notifying the bank or insurer.", feedback: "Do not delay reporting while negotiating with a suspected fraudster. Contact the bank and insurer through verified channels immediately.", consequence: "Delay may reduce the opportunity for timely action and leave the policy status unclear.", nextStageId: "insurance-broker-049-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "insurance-broker-049-3a",
+        stageKey: "preserve-insurance-impersonation-evidence",
+        type: "decision",
+        title: "The insurer confirms that the payment instruction was fraudulent",
+        prompt: "The insurer confirms that it did not authorise the new account or the urgent payment demand. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "insurance-broker-049-3a1", optionKey: "preserve-and-warn-staff", optionText: "Preserve the message, sender details, attached schedule and account information. Warn finance and operations staff, and ask the insurer to record and investigate the impersonation attempt.", feedback: "Correct. Preserve evidence and alert the people who may otherwise act on a similar renewal instruction.", consequence: "The company can document the attempted fraud and strengthen its renewal controls.", nextStageId: "insurance-broker-049-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "insurance-broker-049-3a2", optionKey: "delete-message-after-confirmation", optionText: "Delete the message because the insurer has confirmed that the policy remains active.", feedback: "The evidence may help the insurer investigate and protect other customers. Preserve and report the suspicious message.", consequence: "The impersonation attempt may go undocumented and continue against other businesses.", nextStageId: "insurance-broker-049-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "insurance-broker-049-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You prevented an insurance premium diversion", prompt: "You verified the policy and payment instructions directly with the insurer, rejected the unapproved beneficiary and reported the impersonation. Keep policy schedules and renewal dates on file, maintain approved insurer payment details and require a separate trusted-channel confirmation whenever broker contact or bank details change.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "insurance-broker-049-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The renewal payment route remains unresolved", prompt: "You have not fully resolved the beneficiary discrepancy or reported the suspicious request. Keep the transfer blocked, confirm the actual policy status and renewal date with the insurer through independently verified details, and preserve the message for investigation.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "insurance-broker-049-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The premium may have been diverted and insurance cover may be unclear", prompt: "Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Contact the insurer directly to confirm whether the policy is active, whether the premium was received and what verified steps are available to maintain or reinstate cover. Notify company management, preserve the messages, sender details, policy documents, beneficiary information and transfer receipt, and report the impersonation. Do not assume that a transfer to an individual renewed the policy.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
