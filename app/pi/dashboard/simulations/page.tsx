@@ -42,7 +42,48 @@ export default function CyberTrustSimulationCentrePage() {
     }),
     [category],
   );
-  const active = visible.find((scenario) => scenario.id === activeId) ?? null;
+  // Resolve the selected scenario from the full canonical library so a
+  // direct URL or browser refresh can reopen it even for category-restricted items.
+  const active = CYBERTRUST_STARTER_SCENARIOS.find((scenario) => scenario.id === activeId) ?? null;
+
+  useEffect(() => {
+    const restoreScenarioFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const scenarioId = params.get("scenario");
+      if (!scenarioId) {
+        setActiveId(null);
+        return;
+      }
+      const scenario = CYBERTRUST_STARTER_SCENARIOS.find((item) => item.id === scenarioId);
+      if (!scenario) {
+        setActiveId(null);
+        return;
+      }
+      setCategory(scenario.categoryId ?? "all");
+      setActiveId(scenario.id ?? null);
+    };
+
+    restoreScenarioFromUrl();
+    window.addEventListener("popstate", restoreScenarioFromUrl);
+    return () => window.removeEventListener("popstate", restoreScenarioFromUrl);
+  }, []);
+
+  function openScenario(scenarioId: string | null) {
+    if (!scenarioId) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("scenario", scenarioId);
+    window.history.pushState({ scenarioId }, "", url);
+    const scenario = CYBERTRUST_STARTER_SCENARIOS.find((item) => item.id === scenarioId);
+    if (scenario?.categoryId) setCategory(scenario.categoryId);
+    setActiveId(scenarioId);
+  }
+
+  function closeScenario() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("scenario");
+    window.history.pushState({}, "", url);
+    setActiveId(null);
+  }
 
   useEffect(() => {
     if (!scrollToLibrary) return;
@@ -86,7 +127,7 @@ export default function CyberTrustSimulationCentrePage() {
         <div className="ct-dashboard-content ct-sim-centre">
           {active ? (
             <>
-              <button className="ct-sim-back" type="button" onClick={() => setActiveId(null)}><ArrowLeft size={16}/> Back to simulations</button>
+              <button className="ct-sim-back" type="button" onClick={closeScenario}><ArrowLeft size={16}/> Back to simulations</button>
               <div className="ct-sim-play-heading">
                 <span className="ct-eyebrow">INTERACTIVE SCENARIO</span>
                 <h1>{active.title}</h1>
@@ -121,7 +162,7 @@ export default function CyberTrustSimulationCentrePage() {
                     <h3>{scenario.title}</h3>
                     <p>{scenario.summary}</p>
                     <div className="ct-sim-card-meta"><span><Clock3 size={14}/>{scenario.estimatedMinutes} min</span><span>{scenario.stages.filter((stage) => stage.type === "decision").length} decision points</span></div>
-                    <button type="button" onClick={() => setActiveId(scenario.id ?? null)}>Start simulation <ArrowRight size={16}/></button>
+                    <button type="button" onClick={() => openScenario(scenario.id ?? null)}>Start simulation <ArrowRight size={16}/></button>
                   </article>
                 ))}
               </div>
