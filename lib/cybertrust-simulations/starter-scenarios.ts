@@ -42046,8 +42046,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-017-start-a",
+            optionKey: "ev-preserve-017-start-a",
             optionText: "Recommend paying before the deadline to avoid possible suspension",
             feedback: "The organisation may transfer funds to an unverified beneficiary and destroy the opportunity to assess the demand calmly.",
             consequence: "The organisation may transfer funds to an unverified beneficiary and destroy the opportunity to assess the demand calmly.",
@@ -42057,8 +42057,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-017-start-b",
+            optionKey: "ev-preserve-017-start-b",
             optionText: "Ask staff not to pay or contact the sender, and preserve the original message for review",
             feedback: "You prevent an impulsive transaction while retaining the material needed for a controlled assessment.",
             consequence: "You prevent an impulsive transaction while retaining the material needed for a controlled assessment.",
@@ -42068,8 +42068,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-017-start-c",
+            optionKey: "ev-preserve-017-start-c",
             optionText: "Delete the email and tell the director it is probably spam",
             feedback: "Potentially important evidence is lost before the organisation can document or investigate the incident.",
             consequence: "Potentially important evidence is lost before the organisation can document or investigate the incident.",
@@ -42090,8 +42090,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-017-preserve-a",
+            optionKey: "ev-preserve-017-preserve-a",
             optionText: "Forward the email to your personal account and work from that copy",
             feedback: "Forwarding may alter or omit useful header context and exposes business information to an unauthorised mailbox.",
             consequence: "Forwarding may alter or omit useful header context and exposes business information to an unauthorised mailbox.",
@@ -42101,8 +42101,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 15
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-017-preserve-b",
+            optionKey: "ev-preserve-017-preserve-b",
             optionText: "Retain the original mailbox item, export full headers, and record attachment metadata",
             feedback: "The organisation preserves the received message and the technical context needed for later review.",
             consequence: "The organisation preserves the received message and the technical context needed for later review.",
@@ -42112,8 +42112,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-017-preserve-c",
+            optionKey: "ev-preserve-017-preserve-c",
             optionText: "Copy only the visible text into the incident report",
             feedback: "The report omits important delivery and attachment details that may help establish the message’s origin and handling.",
             consequence: "The report omits important delivery and attachment details that may help establish the message’s origin and handling.",
@@ -42134,8 +42134,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-017-document-a",
+            optionKey: "ev-preserve-017-document-a",
             optionText: "Record the exact amount, beneficiary, account, deadline, sender, phone number, and receipt times",
             feedback: "The incident record captures the specific payment pressure and gives authorised reviewers facts to verify independently.",
             consequence: "The incident record captures the specific payment pressure and gives authorised reviewers facts to verify independently.",
@@ -42145,8 +42145,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-017-document-b",
+            optionKey: "ev-preserve-017-document-b",
             optionText: "Call the number in the notice and ask the person to confirm the account",
             feedback: "The caller is relying on a contact channel supplied by the unverified message and may disclose information to the sender.",
             consequence: "The caller is relying on a contact channel supplied by the unverified message and may disclose information to the sender.",
@@ -42156,8 +42156,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-017-document-c",
+            optionKey: "ev-preserve-017-document-c",
             optionText: "Post the PDF and account number in a public business group to ask whether it is genuine",
             feedback: "Public sharing can expose sensitive business details, spread the fraudulent notice, and compromise the investigation.",
             consequence: "Public sharing can expose sensitive business details, spread the fraudulent notice, and compromise the investigation.",
@@ -42178,8 +42178,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 4,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-017-verify-a",
+            optionKey: "ev-preserve-017-verify-a",
             optionText: "Use contact details independently obtained from an official CAC source or the company’s established authorised adviser",
             feedback: "The organisation checks the claim through a channel not supplied by the suspicious email and keeps a record of the enquiry.",
             consequence: "The organisation checks the claim through a channel not supplied by the suspicious email and keeps a record of the enquiry.",
@@ -42189,8 +42189,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-017-verify-b",
+            optionKey: "ev-preserve-017-verify-b",
             optionText: "Trust the logo and RC number because both match the company’s records",
             feedback: "Copied public identifiers and graphics are treated as authentication even though they can be reused by an impersonator.",
             consequence: "Copied public identifiers and graphics are treated as authentication even though they can be reused by an impersonator.",
@@ -42200,8 +42200,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-017-verify-c",
+            optionKey: "ev-preserve-017-verify-c",
             optionText: "Reply to the email asking the sender to provide another copy of the notice",
             feedback: "The organisation continues engaging through an unverified channel and may alert the sender to its response process.",
             consequence: "The organisation continues engaging through an unverified channel and may alert the sender to its response process.",
@@ -42220,7 +42220,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "You retain the original email and PDF, record the full headers and file metadata, document the payment details and internal timeline, and restrict access through an evidence register. The director is advised not to pay or use the notice’s contact details. The claim is referred for independent verification through an established official channel. The organisation preserves the evidence and avoids treating the copied RC number or logo as proof.",
         isEntry: false,
         stageOrder: 5,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 8
       },
       {
@@ -42231,7 +42233,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "The organisation has not paid, but the evidence record is incomplete or staff have used an untrusted communication channel. Stop further interaction, preserve whatever original material remains, document the handling gap honestly, and escalate to the authorised incident handler for controlled recovery and verification.",
         isEntry: false,
         stageOrder: 6,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 55
       },
       {
@@ -42242,7 +42246,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "Paying an unverified account, deleting the original email, or trusting contact details supplied by the notice can cause financial loss and weaken the evidence trail. Stop any pending transaction through the organisation’s authorised bank contact if possible, preserve remaining records, and escalate immediately. Do not attempt to confront or investigate the sender personally.",
         isEntry: false,
         stageOrder: 7,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 95
       }
     ]
@@ -42390,8 +42396,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-018-stage-start-a",
+            optionKey: "ev-preserve-018-stage-start-a",
             optionText: "Reset the handset immediately and reinstall the messaging app",
             feedback: "The reset may remove locally available evidence before the incident has been documented.",
             consequence: "The reset may remove locally available evidence before the incident has been documented.",
@@ -42401,8 +42407,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-018-stage-start-b",
+            optionKey: "ev-preserve-018-stage-start-b",
             optionText: "Record the timeline, preserve the handset’s current state, and alert the authorised incident handler",
             feedback: "The organisation begins a controlled response while retaining the device and incident details for examination.",
             consequence: "The organisation begins a controlled response while retaining the device and incident details for examination.",
@@ -42412,8 +42418,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-018-stage-start-c",
+            optionKey: "ev-preserve-018-stage-start-c",
             optionText: "Reply from a colleague’s phone pretending to be the attacker",
             feedback: "Uncontrolled engagement may alert the suspected attacker and create additional risks for staff and customers.",
             consequence: "Uncontrolled engagement may alert the suspected attacker and create additional risks for staff and customers.",
@@ -42434,8 +42440,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-018-stage-device-a",
+            optionKey: "ev-preserve-018-stage-device-a",
             optionText: "Keep it unchanged, restrict access, document visible details, and follow the authorised evidence procedure",
             feedback: "The device and its current state remain available for an appropriately authorised examination.",
             consequence: "The device and its current state remain available for an appropriately authorised examination.",
@@ -42445,8 +42451,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-018-stage-device-b",
+            optionKey: "ev-preserve-018-stage-device-b",
             optionText: "Remove the SIM, discard it, and use a replacement without recording anything",
             feedback: "You may lose or complicate evidence relating to the affected line and its handling.",
             consequence: "You may lose or complicate evidence relating to the affected line and its handling.",
@@ -42456,8 +42462,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 15
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-018-stage-device-c",
+            optionKey: "ev-preserve-018-stage-device-c",
             optionText: "Delete the WhatsApp installation so the attacker cannot access it",
             feedback: "Deleting the app can alter or remove locally available records and does not reliably contain an account takeover.",
             consequence: "Deleting the app can alter or remove locally available records and does not reliably contain an account takeover.",
@@ -42478,8 +42484,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-018-stage-customers-a",
+            optionKey: "ev-preserve-018-stage-customers-a",
             optionText: "Ask for permission, preserve the message context and timestamps, and limit collection to relevant information",
             feedback: "The organisation retains useful customer evidence while respecting privacy and minimising unnecessary data.",
             consequence: "The organisation retains useful customer evidence while respecting privacy and minimising unnecessary data.",
@@ -42489,8 +42495,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-018-stage-customers-b",
+            optionKey: "ev-preserve-018-stage-customers-b",
             optionText: "Ask customers to post their complete chats and bank statements publicly",
             feedback: "Sensitive customer information may be exposed and the evidence may be altered or spread beyond authorised responders.",
             consequence: "Sensitive customer information may be exposed and the evidence may be altered or spread beyond authorised responders.",
@@ -42500,8 +42506,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-018-stage-customers-c",
+            optionKey: "ev-preserve-018-stage-customers-c",
             optionText: "Tell customers to delete the suspicious conversation after taking one cropped screenshot",
             feedback: "Deleting the original conversation may remove context and details that could be useful during investigation.",
             consequence: "Deleting the original conversation may remove context and details that could be useful during investigation.",
@@ -42522,8 +42528,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 4,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-018-stage-provider-a",
+            optionKey: "ev-preserve-018-stage-provider-a",
             optionText: "Use independently obtained official provider channels, record case references, and follow the account holder’s identity-verification process",
             feedback: "Recovery is coordinated through a trusted route, with a documented record of provider instructions and actions.",
             consequence: "Recovery is coordinated through a trusted route, with a documented record of provider instructions and actions.",
@@ -42533,8 +42539,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-018-stage-provider-b",
+            optionKey: "ev-preserve-018-stage-provider-b",
             optionText: "Call the number in the fraudulent message and share the account holder’s details",
             feedback: "You may disclose sensitive information directly to the person behind the suspicious activity.",
             consequence: "You may disclose sensitive information directly to the person behind the suspicious activity.",
@@ -42544,8 +42550,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-018-stage-provider-c",
+            optionKey: "ev-preserve-018-stage-provider-c",
             optionText: "Assume the SIM was definitely swapped and publicly accuse a telecom employee",
             feedback: "The cause and responsible party have not been established; unsupported accusations can harm others and undermine a sound investigation.",
             consequence: "The cause and responsible party have not been established; unsupported accusations can harm others and undermine a sound investigation.",
@@ -42564,7 +42570,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "You preserve the affected handset’s current state, record the network-loss and account-access timeline, collect customer reports with permission, and log the mobile operator’s case reference. The organisation warns customers through trusted channels not to act on payment-change messages, coordinates account recovery through independently obtained provider channels, and maintains a restricted evidence register. The suspected SIM-swap method remains a hypothesis until supported by provider and technical records.",
         isEntry: false,
         stageOrder: 5,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 8
       },
       {
@@ -42575,7 +42583,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "Some records may be incomplete, or staff have made assumptions before the provider investigation is complete. Pause further handling, preserve remaining material, document every action already taken, and ask the authorised incident handler to close the evidence gaps and coordinate recovery.",
         isEntry: false,
         stageOrder: 6,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 55
       },
       {
@@ -42586,7 +42596,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "Resetting the handset, deleting conversations, sharing sensitive customer information, or contacting an unverified number can weaken the evidence trail and increase harm. Stop unauthorised actions, preserve remaining records, notify the incident handler, and coordinate urgent line and account protection through independently verified provider channels.",
         isEntry: false,
         stageOrder: 7,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 95
       }
     ]
@@ -42734,8 +42746,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-019-stage-start-a",
+            optionKey: "ev-preserve-019-stage-start-a",
             optionText: "Restart the server and delete the ransom note before management sees it",
             feedback: "Unauthorised changes may alter system state and remove an important incident artifact.",
             consequence: "Unauthorised changes may alter system state and remove an important incident artifact.",
@@ -42745,8 +42757,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-019-stage-start-b",
+            optionKey: "ev-preserve-019-stage-start-b",
             optionText: "Notify authorised IT and incident responders, document what is visible, and avoid changing affected systems",
             feedback: "The incident is escalated while the visible evidence and current system state are protected from unnecessary changes.",
             consequence: "The incident is escalated while the visible evidence and current system state are protected from unnecessary changes.",
@@ -42756,8 +42768,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-019-stage-start-c",
+            optionKey: "ev-preserve-019-stage-start-c",
             optionText: "Download a random decryption utility and test it on the shared drive",
             feedback: "An untrusted tool may worsen the incident, alter evidence, or introduce additional malicious software.",
             consequence: "An untrusted tool may worsen the incident, alter evidence, or introduce additional malicious software.",
@@ -42778,8 +42790,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-019-stage-note-a",
+            optionKey: "ev-preserve-019-stage-note-a",
             optionText: "Record its exact location, filename, discovery time, and visible contents, then refer preservation to authorised responders",
             feedback: "The organisation documents the artifact without editing or deleting it.",
             consequence: "The organisation documents the artifact without editing or deleting it.",
@@ -42789,8 +42801,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-019-stage-note-b",
+            optionKey: "ev-preserve-019-stage-note-b",
             optionText: "Rename and edit the note so the payment instructions disappear",
             feedback: "The original artifact is changed, reducing confidence in the evidence record.",
             consequence: "The original artifact is changed, reducing confidence in the evidence record.",
@@ -42800,8 +42812,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-019-stage-note-c",
+            optionKey: "ev-preserve-019-stage-note-c",
             optionText: "Message the attacker to ask for proof that files can be recovered",
             feedback: "Unauthorised negotiation can create additional risks and distract from evidence preservation and containment.",
             consequence: "Unauthorised negotiation can create additional risks and distract from evidence preservation and containment.",
@@ -42822,8 +42834,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-019-stage-timeline-a",
+            optionKey: "ev-preserve-019-stage-timeline-a",
             optionText: "Record each report’s time, source, affected resource, and whether it was directly observed or reported by someone else",
             feedback: "Responders can compare accounts and distinguish observations from second-hand information.",
             consequence: "Responders can compare accounts and distinguish observations from second-hand information.",
@@ -42833,8 +42845,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-019-stage-timeline-b",
+            optionKey: "ev-preserve-019-stage-timeline-b",
             optionText: "Write that the first employee who noticed the issue caused the attack",
             feedback: "An unsupported accusation is substituted for evidence and may misdirect the investigation.",
             consequence: "An unsupported accusation is substituted for evidence and may misdirect the investigation.",
@@ -42844,8 +42856,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-019-stage-timeline-c",
+            optionKey: "ev-preserve-019-stage-timeline-c",
             optionText: "Wait until the incident ends before recording any times",
             feedback: "Important details may be forgotten or become difficult to verify.",
             consequence: "Important details may be forgotten or become difficult to verify.",
@@ -42866,8 +42878,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 4,
         options: [
           {
-            id: "a",
-            optionKey: "a",
+            id: "ev-preserve-019-stage-logs-a",
+            optionKey: "ev-preserve-019-stage-logs-a",
             optionText: "Ask authorised responders to preserve relevant logs and assess backup integrity before any restoration",
             feedback: "Potentially useful records are identified, and restoration is coordinated so it does not overwrite evidence or reintroduce compromised data.",
             consequence: "Potentially useful records are identified, and restoration is coordinated so it does not overwrite evidence or reintroduce compromised data.",
@@ -42877,8 +42889,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
-            id: "b",
-            optionKey: "b",
+            id: "ev-preserve-019-stage-logs-b",
+            optionKey: "ev-preserve-019-stage-logs-b",
             optionText: "Restore every backup immediately without checking its integrity or recording the action",
             feedback: "An uncontrolled restoration may overwrite evidence or restore compromised files and configurations.",
             consequence: "An uncontrolled restoration may overwrite evidence or restore compromised files and configurations.",
@@ -42888,8 +42900,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
-            id: "c",
-            optionKey: "c",
+            id: "ev-preserve-019-stage-logs-c",
+            optionKey: "ev-preserve-019-stage-logs-c",
             optionText: "Ask staff to copy server logs and files to personal USB drives",
             feedback: "Uncontrolled copying can spread malicious files, expose sensitive information, and weaken evidence handling.",
             consequence: "Uncontrolled copying can spread malicious files, expose sensitive information, and weaken evidence handling.",
@@ -42908,7 +42920,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "You preserve the ransom note’s details, record affected filenames and error messages, build a source-attributed timeline, and promptly involve authorised incident responders. Relevant logs and backup records are identified for controlled preservation. Any isolation, forensic collection, and recovery decisions are made by authorised personnel and documented. No one pays, negotiates, wipes systems, or runs untrusted recovery tools as an improvised response.",
         isEntry: false,
         stageOrder: 5,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 8
       },
       {
@@ -42919,7 +42933,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "Some observations may have been delayed, incompletely attributed, or handled outside the approved process. Stop further unauthorised changes, document what has already happened, preserve remaining records, and let the incident response lead decide how to close the gaps safely.",
         isEntry: false,
         stageOrder: 6,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 55
       },
       {
@@ -42930,7 +42946,9 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         prompt: "Restarting or wiping systems, deleting the ransom note, running untrusted tools, or restoring backups without assessment can destroy evidence and complicate recovery. Stop further changes, notify the authorised incident response lead immediately, record every action already taken, and preserve remaining evidence under their direction.",
         isEntry: false,
         stageOrder: 7,
-        options: [],
+        options: [
+          
+        ],
         riskOutcomeScore: 95
       }
     ]
