@@ -44564,4 +44564,4 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
-];\n
+]];
