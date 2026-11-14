@@ -46228,4 +46228,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-014",
+    categoryId: "identity-protection",
+    slug: "unauthorised-bank-account-opened-using-personal-information",
+    title: "Someone Uses Your Personal Information to Open a Bank Account Without Your Consent",
+    summary: "You receive a welcome message for a bank account you did not open. Verify the account with the bank, request protective action and preserve a formal identity-misuse report.",
+    scenarioBrief: "You receive a welcome SMS from a fictional bank thanking you for opening a savings account at a branch you have never visited. The message includes a partially masked account number. Later, an email says the account has been activated for digital banking. You did not apply for the account or authorise anyone to do so. A caller claiming to be a bank officer says they can close it if you provide your BVN, NIN and the OTP sent to your phone. You are concerned that your personal information may have been misused, but the messages have not yet been independently verified.",
+    learnerContext: "Treat the messages as a serious warning that requires prompt verification, not as proof by themselves that an account was opened using your identity. Contact the bank through an independently accessed official channel and ask it to confirm whether the account exists, what identity-verification and application records are associated with it, and how to submit a formal dispute. Do not disclose an OTP, PIN, password or additional identity documents to an unsolicited caller. Ask the bank to apply appropriate protective restrictions while it investigates, explain any linked cards or digital-banking access, and provide a case reference. Preserve the original messages, email details, call records, dates and all bank responses. Review your own financial records for unfamiliar activity and report any confirmed unauthorised transaction promptly through the relevant provider. Escalate an unresolved complaint through the appropriate official complaint channels.",
+    difficulty: "advanced",
+    estimatedMinutes: 12,
+    learningObjectives: [
+      "Recognise unexpected bank-account activation messages as a reason to verify possible identity misuse.",
+      "Confirm an alleged account directly with the bank through independently accessed official channels.",
+      "Protect OTPs, PINs and identity documents from unsolicited callers.",
+      "Request a formal investigation, appropriate account safeguards and a traceable complaint reference."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 170,
+    evidencePrompts: [
+      {
+        id: "id-protect-014-evidence-1",
+        promptTitle: "A bank account you did not open",
+        instructions: "Review the fictional account notifications and decide what needs to be verified.",
+        simulatedEvidence: "SIMULATED SMS: Welcome to Example Bank. Your savings account ending 6042 has been opened successfully. SIMULATED EMAIL: Digital banking activation completed. You did not visit the bank or submit an account application. These fictional messages do not independently prove that an account exists or establish who initiated the request.",
+        analysisQuestions: [
+          {
+            id: "id-protect-014-q1",
+            question: "What is the safest immediate response?",
+            options: [
+              { id: "id-protect-014-q1-a", text: "Ignore the messages because the account number is partially masked." },
+              { id: "id-protect-014-q1-b", text: "Contact the bank using independently verified official details and ask it to confirm whether the account exists and how it was opened." },
+              { id: "id-protect-014-q1-c", text: "Reply with your BVN and NIN to ask the sender to identify the account." }
+            ],
+            correctOptionId: "id-protect-014-q1-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-014-evidence-2",
+        promptTitle: "A caller offers to close the account",
+        instructions: "Identify the security risk in the caller's proposed account-closure process.",
+        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'I am from the bank's account protection unit. I can close the account immediately. Read the OTP that has just arrived and confirm your BVN and NIN. Do not call the branch because this is an internal process.'",
+        analysisQuestions: [
+          {
+            id: "id-protect-014-q2",
+            question: "How should you respond?",
+            options: [
+              { id: "id-protect-014-q2-a", text: "Do not disclose the OTP or identity details; end the call and contact the bank through a verified channel." },
+              { id: "id-protect-014-q2-b", text: "Share the OTP because the caller says they can close the account." },
+              { id: "id-protect-014-q2-c", text: "Provide your PIN instead of the OTP." }
+            ],
+            correctOptionId: "id-protect-014-q2-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-014-evidence-3",
+        promptTitle: "Prepare a formal identity-misuse complaint",
+        instructions: "Select the information and requests that will help the bank investigate and protect the account.",
+        simulatedEvidence: "SIMULATED INCIDENT LOG: Welcome SMS saved; activation email retained; call number and time recorded; no OTP shared; account not yet confirmed through the bank; no complaint reference received.",
+        analysisQuestions: [
+          {
+            id: "id-protect-014-q3",
+            question: "What should you request from the bank?",
+            options: [
+              { id: "id-protect-014-q3-a", text: "Ask the caller to send a personal email confirming the account is closed." },
+              { id: "id-protect-014-q3-b", text: "Delete the notifications after making an informal phone call." },
+              { id: "id-protect-014-q3-c", text: "Request account verification, the application and identity-check records, appropriate protective restrictions, a formal investigation and a case reference." }
+            ],
+            correctOptionId: "id-protect-014-q3-c"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-014-stage-1",
+        stageKey: "verify-unrequested-bank-account",
+        type: "decision",
+        title: "An account-opening message arrives unexpectedly",
+        prompt: "You receive a bank welcome message for an account you never opened. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "contact-bank-independently",
+            optionText: "Contact the bank through independently verified official details and ask it to confirm the account and the application process used.",
+            feedback: "Correct. Verify the account and its origin directly with the bank rather than relying on the message or an incoming caller.",
+            consequence: "You begin a traceable inquiry into whether the account exists and whether your details were used.",
+            nextStageId: "id-protect-014-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "ignore-notice",
+            optionText: "Ignore the messages because you did not apply for an account.",
+            feedback: "An unexpected account notice deserves prompt verification even if you did not initiate it.",
+            consequence: "A potentially unauthorised account or misuse of your details may remain uninvestigated.",
+            nextStageId: "id-protect-014-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "reply-with-details",
+            optionText: "Reply to the message with your BVN and NIN to help the sender locate the account.",
+            feedback: "Do not send sensitive identity details in response to an unsolicited message. Use the bank's verified contact route.",
+            consequence: "You may expose more personal information to an unverified recipient.",
+            nextStageId: "id-protect-014-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-014-stage-2",
+        stageKey: "refuse-otp-and-credential-request",
+        type: "decision",
+        title: "The caller requests an OTP to close the account",
+        prompt: "A caller says they can close the account if you read out an OTP and confirm your BVN. What do you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-and-call-bank",
+            optionText: "Refuse to disclose the OTP or identity details, end the call and contact the bank through a verified channel.",
+            feedback: "Correct. An OTP is a security credential. An unsolicited caller's claim to work for the bank does not authenticate the request.",
+            consequence: "You avoid handing over a code that could authorise access or transactions.",
+            nextStageId: "id-protect-014-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "share-otp",
+            optionText: "Read the OTP because the caller promises to close the account.",
+            feedback: "Never disclose an OTP to an unsolicited caller, even when they claim to be resolving an account problem.",
+            consequence: "The caller may use the code to authorise an action.",
+            nextStageId: "id-protect-014-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 40
+          },
+          {
+            optionKey: "share-pin",
+            optionText: "Withhold the OTP but provide your bank PIN for identity confirmation.",
+            feedback: "Your PIN is also confidential and must not be disclosed to a caller.",
+            consequence: "Your existing bank access may be exposed.",
+            nextStageId: "id-protect-014-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-014-stage-3",
+        stageKey: "request-formal-bank-investigation",
+        type: "decision",
+        title: "Ask the bank to investigate and protect the account",
+        prompt: "The bank confirms that an account is recorded under your details, but you did not open it. What should you request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-investigation-and-safeguards",
+            optionText: "Submit a formal dispute, request the account-opening and identity-verification records, ask for appropriate restrictions while the matter is investigated, and retain the case reference.",
+            feedback: "Correct. A documented investigation and proportionate safeguards help the bank examine the account without assuming the facts are already established.",
+            consequence: "The bank has a traceable complaint and can investigate the account's origin and linked services.",
+            nextStageId: "id-protect-014-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "trust-incoming-caller",
+            optionText: "Call the number supplied by the person who offered to close the account.",
+            feedback: "Do not rely on contact details supplied by an unsolicited caller. Use details you independently verified.",
+            consequence: "You may be drawn into further social engineering.",
+            nextStageId: "id-protect-014-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            optionKey: "delete-records",
+            optionText: "Delete the welcome message and activation email once you have spoken to someone.",
+            feedback: "Keep the original notifications and call details. They may help establish the timeline of the incident.",
+            consequence: "Useful evidence may be lost.",
+            nextStageId: "id-protect-014-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-014-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "The suspected account misuse is formally reported",
+        prompt: "You verified the account with the bank, refused to disclose credentials, requested a formal investigation and appropriate safeguards, and preserved the notices and case reference. Follow up through the bank's verified complaint channel.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 90
+      },
+      {
+        id: "id-protect-014-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The bank inquiry needs a stronger evidence trail",
+        prompt: "You made contact but did not use a verified channel or preserve all original notices. Recontact the bank through independently verified details, submit a written dispute and retain the case reference and remaining records.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 55
+      },
+      {
+        id: "id-protect-014-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "An account-security credential may have been exposed",
+        prompt: "If you disclosed an OTP or PIN, contact the bank immediately through a verified channel, ask it to secure affected access and review transactions, change compromised credentials using the bank's safe process, and preserve the call details.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 20
+      }
+    ]
+  },
 ];
