@@ -42446,4 +42446,275 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-evidence-preservation-019",
+    categoryId: "evidence-preservation",
+    slug: "ransom-note-after-shared-office-files-are-encrypted",
+    title: "A Ransom Note Appears After Shared Office Files Become Unavailable",
+    summary: "A small organisation discovers that shared files have become inaccessible and a ransom note demands payment in cryptocurrency. The learner must preserve visible evidence, protect affected systems, document the incident timeline, and escalate without attempting risky recovery or communicating with the attacker.",
+    scenarioBrief: "You work in the administration team of a training and consulting firm in Uyo. At 8:40 a.m., staff members report that shared folders containing invoices, staff documents, and client project files will no longer open. Several filenames appear to have changed, and a text file on the shared drive demands payment in cryptocurrency within 48 hours in exchange for a decryption key. A colleague suggests restarting the file server and deleting the ransom note so management will not panic. The IT support officer asks you to help preserve what is visible while the incident response team takes control.",
+    learnerContext: "You are not the incident commander or forensic examiner. Your responsibility is to preserve observations and records, avoid actions that could alter evidence, and promptly notify authorised responders. You may document affected users, systems, error messages, ransom-note details, and business impact. Do not run unknown tools, connect personal storage devices, attempt to decrypt files, or negotiate with the attacker. Follow the organisation’s approved isolation and continuity instructions under the direction of authorised technical staff.",
+    difficulty: "advanced",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve the ransom note, affected filenames, error messages, and visible system information without modifying the affected files",
+      "Document the incident timeline, affected users, shared resources, and operational impact",
+      "Escalate promptly and follow authorised containment instructions rather than independently restarting or wiping systems",
+      "Preserve relevant logs and backups through authorised technical responders",
+      "Avoid paying, negotiating, or running untrusted recovery tools as an unauthorised response"
+    ],
+    moduleSlug: "evidence-preservation",
+    lessonId: "preserve-ransomware-incident-evidence",
+    xpReward: 140,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-019-note",
+        title: "Ransom note and affected file observations",
+        description: "The ransom note as found, its original location and filename, visible demand, deadline, contact instructions, and a record of affected filenames and error messages.",
+        evidenceType: "incident-artifact",
+        simulatedContent: "Discovery time: 14 November 2026, 08:40 WAT\nLocation: Shared drive /Operations/\nNote filename: READ_ME_RECOVERY.txt\nDemand: cryptocurrency payment within 48 hours\nClaim: attacker will provide a decryption key after payment\nContact: encrypted email address and messaging handle shown in note\nObserved impact: multiple shared documents will not open; several filenames have unfamiliar extensions\nNo payment or contact has been made.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-019-q1",
+            question: "What is the safest way to preserve the ransom note?",
+            options: [
+              { id: "a", text: "Delete it immediately so staff do not see it" },
+              { id: "b", text: "Record its location, filename, visible contents and discovery time, and have authorised responders preserve it using approved procedures" },
+              { id: "c", text: "Edit the note to remove the payment instructions before saving it" },
+              { id: "d", text: "Upload the note to a public file-sharing site for analysis" }
+            ],
+            correctOptionId: "b",
+            explanation: "The note may contain useful incident indicators. Preserve its original state and document how and when it was found, using an authorised evidence-handling process."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-timeline",
+        title: "Incident timeline and staff reports",
+        description: "A time-stamped record of first observations, affected users, systems, shared folders, and business disruption, distinguishing reported facts from unverified assumptions.",
+        evidenceType: "incident-record",
+        simulatedContent: "08:40 WAT: first staff report that shared files will not open\n08:46 WAT: second staff member reports unfamiliar filename extensions\n08:52 WAT: ransom note located in shared Operations folder\n09:00 WAT: IT support officer notified\n09:06 WAT: management informed\nAffected resources reported: shared Operations folder and client project folder\nBusiness impact: invoice processing and two client deliverables delayed\nTechnical cause: not yet confirmed by authorised responders.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-019-q2",
+            question: "Why should the incident timeline record both the time and source of each observation?",
+            options: [
+              { id: "a", text: "So reports can be compared and investigators can distinguish direct observations from second-hand accounts" },
+              { id: "b", text: "So the earliest reporter can automatically be blamed" },
+              { id: "c", text: "So uncertain details can be recorded as confirmed facts" },
+              { id: "d", text: "So the organisation can avoid notifying its incident response team" }
+            ],
+            correctOptionId: "a",
+            explanation: "A source-attributed timeline helps responders reconstruct events and evaluate the reliability of each report without turning assumptions into facts."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-logs",
+        title: "System and security log preservation request",
+        description: "A record identifying potentially relevant server, endpoint, identity, network, and security logs for authorised technical staff to preserve.",
+        evidenceType: "technical-record",
+        simulatedContent: "Potential sources identified for authorised responders: file-server event logs; endpoint detection alerts; identity sign-in and authentication logs; backup job history; network security alerts; file-access audit records where enabled\nLog collection status: requested from IT support\nCollection owner: authorised incident response lead\nTime range requested: period before first reported file-access failure through containment\nNo logs have been altered or exported by administration staff.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-019-q3",
+            question: "Who should collect and preserve technical logs from affected infrastructure?",
+            options: [
+              { id: "a", text: "Any employee who knows the server password" },
+              { id: "b", text: "Authorised technical responders following the organisation’s incident and evidence procedures" },
+              { id: "c", text: "An unknown online account offering free ransomware recovery" },
+              { id: "d", text: "A staff member using a personal USB drive without approval" }
+            ],
+            correctOptionId: "b",
+            explanation: "Infrastructure logs may be volatile, sensitive, or subject to retention limits. Authorised responders should collect them using controlled procedures."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-register",
+        title: "Evidence register and containment decision log",
+        description: "A restricted record of collected evidence, custodians, timestamps, storage locations, integrity checks, authorised containment decisions, and any evidence-handling gaps.",
+        evidenceType: "incident-record",
+        simulatedContent: "Incident reference: VBVT-2026-1114-019\nEvidence items: ransom note observation; affected filename list; staff incident reports; system log preservation request; backup status report\nEvidence custodian: assigned incident response lead\nAdministrative report prepared: 09:20 WAT\nContainment: awaiting authorised technical direction\nIntegrity checks: to be recorded by the team collecting each item\nOutstanding question: extent and initial access method not yet established.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-019-q4",
+            question: "What should the evidence register include when authorised responders isolate or otherwise contain affected systems?",
+            options: [
+              { id: "a", text: "Only the name of the person who suggested isolation" },
+              { id: "b", text: "The decision authority, action taken, time, systems affected, reason, and any evidence-handling considerations" },
+              { id: "c", text: "A statement that all files are permanently lost" },
+              { id: "d", text: "A record that the ransom was paid, even if no payment occurred" }
+            ],
+            correctOptionId: "b",
+            explanation: "Containment actions can affect system state and evidence. Recording who authorised what, when, and why helps responders understand those effects."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-019-stage-start",
+        stageKey: "start",
+        stageOrder: 1,
+        stageType: "decision",
+        title: "Shared files become inaccessible",
+        narrative: "Staff report that shared documents will not open, unfamiliar filename extensions have appeared, and a ransom note demands cryptocurrency. A colleague suggests restarting the server and deleting the note.",
+        decisionPrompt: "What should you do first?",
+        choices: [
+          {
+            id: "a",
+            label: "Restart the server and delete the ransom note before management sees it",
+            consequence: "Unauthorised changes may alter system state and remove an important incident artifact.",
+            riskDelta: 25,
+            nextStageId: "ev-preserve-019-stage-risk"
+          },
+          {
+            id: "b",
+            label: "Notify authorised IT and incident responders, document what is visible, and avoid changing affected systems",
+            consequence: "The incident is escalated while the visible evidence and current system state are protected from unnecessary changes.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-019-stage-note"
+          },
+          {
+            id: "c",
+            label: "Download a random decryption utility and test it on the shared drive",
+            consequence: "An untrusted tool may worsen the incident, alter evidence, or introduce additional malicious software.",
+            riskDelta: 25,
+            nextStageId: "ev-preserve-019-stage-risk"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-stage-note",
+        stageKey: "preserve-ransom-note",
+        stageOrder: 2,
+        stageType: "decision",
+        title: "Preserve the ransom note",
+        narrative: "The note remains in the shared folder. It contains a cryptocurrency address, a deadline, and instructions to contact an unknown account.",
+        decisionPrompt: "How should you handle the note?",
+        choices: [
+          {
+            id: "a",
+            label: "Record its exact location, filename, discovery time, and visible contents, then refer preservation to authorised responders",
+            consequence: "The organisation documents the artifact without editing or deleting it.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-019-stage-timeline"
+          },
+          {
+            id: "b",
+            label: "Rename and edit the note so the payment instructions disappear",
+            consequence: "The original artifact is changed, reducing confidence in the evidence record.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-019-stage-caution"
+          },
+          {
+            id: "c",
+            label: "Message the attacker to ask for proof that files can be recovered",
+            consequence: "Unauthorised negotiation can create additional risks and distract from evidence preservation and containment.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-019-stage-risk"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-stage-timeline",
+        stageKey: "document-timeline",
+        stageOrder: 3,
+        stageType: "decision",
+        title: "Build a reliable incident timeline",
+        narrative: "Several employees have reported problems at different times. Some saw files fail to open; others only heard about the ransom note from colleagues.",
+        decisionPrompt: "Which timeline entry is most useful?",
+        choices: [
+          {
+            id: "a",
+            label: "Record each report’s time, source, affected resource, and whether it was directly observed or reported by someone else",
+            consequence: "Responders can compare accounts and distinguish observations from second-hand information.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-019-stage-logs"
+          },
+          {
+            id: "b",
+            label: "Write that the first employee who noticed the issue caused the attack",
+            consequence: "An unsupported accusation is substituted for evidence and may misdirect the investigation.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-019-stage-caution"
+          },
+          {
+            id: "c",
+            label: "Wait until the incident ends before recording any times",
+            consequence: "Important details may be forgotten or become difficult to verify.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-019-stage-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-stage-logs",
+        stageKey: "preserve-technical-logs",
+        stageOrder: 4,
+        stageType: "decision",
+        title: "Protect technical records and backups",
+        narrative: "The IT support officer asks which records may help determine what happened. Staff are also asking whether they should restore the shared folders from backup immediately.",
+        decisionPrompt: "What is the safest instruction?",
+        choices: [
+          {
+            id: "a",
+            label: "Ask authorised responders to preserve relevant logs and assess backup integrity before any restoration",
+            consequence: "Potentially useful records are identified, and restoration is coordinated so it does not overwrite evidence or reintroduce compromised data.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-019-stage-success"
+          },
+          {
+            id: "b",
+            label: "Restore every backup immediately without checking its integrity or recording the action",
+            consequence: "An uncontrolled restoration may overwrite evidence or restore compromised files and configurations.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-019-stage-risk"
+          },
+          {
+            id: "c",
+            label: "Ask staff to copy server logs and files to personal USB drives",
+            consequence: "Uncontrolled copying can spread malicious files, expose sensitive information, and weaken evidence handling.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-019-stage-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-019-stage-success",
+        stageKey: "success-outcome",
+        stageOrder: 5,
+        stageType: "outcome",
+        outcome: "success",
+        title: "Ransomware evidence is preserved and response is coordinated",
+        narrative: "You preserve the ransom note’s details, record affected filenames and error messages, build a source-attributed timeline, and promptly involve authorised incident responders. Relevant logs and backup records are identified for controlled preservation. Any isolation, forensic collection, and recovery decisions are made by authorised personnel and documented. No one pays, negotiates, wipes systems, or runs untrusted recovery tools as an improvised response.",
+        riskDelta: -20,
+        isTerminal: true
+      },
+      {
+        id: "ev-preserve-019-stage-caution",
+        stageKey: "caution-outcome",
+        stageOrder: 6,
+        stageType: "outcome",
+        outcome: "caution",
+        title: "The evidence record needs improvement",
+        narrative: "Some observations may have been delayed, incompletely attributed, or handled outside the approved process. Stop further unauthorised changes, document what has already happened, preserve remaining records, and let the incident response lead decide how to close the gaps safely.",
+        riskDelta: 5,
+        isTerminal: true
+      },
+      {
+        id: "ev-preserve-019-stage-risk",
+        stageKey: "risk-outcome",
+        stageOrder: 7,
+        stageType: "outcome",
+        outcome: "risk",
+        title: "Uncontrolled actions may have worsened the incident",
+        narrative: "Restarting or wiping systems, deleting the ransom note, running untrusted tools, or restoring backups without assessment can destroy evidence and complicate recovery. Stop further changes, notify the authorised incident response lead immediately, record every action already taken, and preserve remaining evidence under their direction.",
+        riskDelta: 25,
+        isTerminal: true
+      }
+    ]
+  },
 ];
