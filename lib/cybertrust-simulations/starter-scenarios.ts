@@ -44587,7 +44587,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-008-evidence-1",
         promptTitle: "Examine the unexpected wallet alert",
         instructions: "Review the welcome SMS and activation notification. Identify what they establish and what still needs independent confirmation.",
-        simulatedEvidence: "SMS 1: \"Welcome. Your mobile wallet has been created. Your wallet reference ends in 4821.\" SMS 2: \"Your wallet is now active. If you did not request this service, contact customer support.\" The sender name resembles the provider's brand, but the message contains no independently verified account details.",
+        simulatedEvidence: [
+          {
+            label: "Examine the unexpected wallet alert",
+            simulated: true,
+            content: "SMS 1: \"Welcome. Your mobile wallet has been created. Your wallet reference ends in 4821.\" SMS 2: \"Your wallet is now active. If you did not request this service, contact customer support.\" The sender name resembles the provider's brand, but the message contains no independently verified account details."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-008-q1",
@@ -44597,7 +44603,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-008-q1-b", text: "The messages are an alert to investigate, but their sender and account claim must be verified independently." },
               { id: "id-protect-008-q1-c", text: "The messages should be deleted immediately." }
             ],
-            correctOptionId: "id-protect-008-q1-b"
+            correctOptionId: "id-protect-008-q1-b",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -44605,7 +44612,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-008-evidence-2",
         promptTitle: "Assess the caller's verification request",
         instructions: "Read the caller's message and identify the security red flags.",
-        simulatedEvidence: "Caller: \"I am from the wallet investigation unit. We found an account opened with your BVN and NIN. To close it now, read the six-digit code that has just been sent to your phone. Do not call the normal customer-care line because this is an urgent security matter.\"",
+        simulatedEvidence: [
+          {
+            label: "Assess the caller's verification request",
+            simulated: true,
+            content: "Caller: \"I am from the wallet investigation unit. We found an account opened with your BVN and NIN. To close it now, read the six-digit code that has just been sent to your phone. Do not call the normal customer-care line because this is an urgent security matter.\""
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-008-q2",
@@ -44615,7 +44628,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-008-q2-b", text: "The caller mentions a wallet." },
               { id: "id-protect-008-q2-c", text: "The caller says the matter is urgent." }
             ],
-            correctOptionId: "id-protect-008-q2-a"
+            correctOptionId: "id-protect-008-q2-a",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -44623,7 +44637,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-008-evidence-3",
         promptTitle: "Choose a reliable verification route",
         instructions: "Compare the available next steps and select the one that creates a traceable, independently verified report.",
-        simulatedEvidence: "You can open the provider's official app from your existing app store installation, type its known official website address yourself, or use a phone number supplied by the caller. You have saved the original SMS messages and call log.",
+        simulatedEvidence: [
+          {
+            label: "Choose a reliable verification route",
+            simulated: true,
+            content: "You can open the provider's official app from your existing app store installation, type its known official website address yourself, or use a phone number supplied by the caller. You have saved the original SMS messages and call log."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-008-q3",
@@ -44633,7 +44653,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-008-q3-b", text: "Post your BVN and the alert publicly to ask whether the account is real." },
               { id: "id-protect-008-q3-c", text: "Contact the provider using independently verified official channels, ask whether an account exists and request a formal dispute if it does." }
             ],
-            correctOptionId: "id-protect-008-q3-c"
+            correctOptionId: "id-protect-008-q3-c",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       }
@@ -44649,6 +44670,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-008-preserve-and-verify",
             optionKey: "preserve-and-verify",
             optionText: "Save the original messages and verify the alert through the provider's independently located official app or website.",
             feedback: "Correct. Preserve the alert and verify the claim without using contact details supplied in the unexpected message.",
@@ -44659,6 +44681,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
+            id: "ct-identity-protection-008-reply-for-details",
             optionKey: "reply-for-details",
             optionText: "Reply to the SMS and ask the sender to provide your full account details.",
             feedback: "A reply may confirm that your number is active and keeps you engaged with an unverified sender.",
@@ -44669,6 +44692,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 10
           },
           {
+            id: "ct-identity-protection-008-ignore-everything",
             optionKey: "ignore-everything",
             optionText: "Ignore the alert and delete it without checking whether an account exists.",
             feedback: "Deleting the alert removes potentially useful evidence and leaves the account claim unresolved.",
@@ -44690,6 +44714,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-008-refuse-and-end-call",
             optionKey: "refuse-and-end-call",
             optionText: "Refuse to share any OTP or PIN, end the call and contact the provider independently.",
             feedback: "Correct. An OTP is a security credential; do not disclose it to an unsolicited caller.",
@@ -44700,6 +44725,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-008-share-otp",
             optionKey: "share-otp",
             optionText: "Read out the OTP because the caller claims to be closing the account.",
             feedback: "A caller's claimed role does not make an OTP request safe.",
@@ -44710,6 +44736,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 35
           },
           {
+            id: "ct-identity-protection-008-share-bvn-only",
             optionKey: "share-bvn-only",
             optionText: "Do not share the OTP, but confirm your BVN and NIN to prove your identity.",
             feedback: "Do not provide sensitive identity details to an unsolicited caller. Verify the provider and its process first.",
@@ -44731,6 +44758,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-008-formal-provider-dispute",
             optionKey: "formal-provider-dispute",
             optionText: "Use independently verified provider channels, ask them to confirm whether the wallet exists, and request a fraud review and restriction if it is unauthorised.",
             feedback: "Correct. Ask for a case reference, written acknowledgement and the provider's formal dispute process.",
@@ -44741,6 +44769,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-008-public-accusation",
             optionKey: "public-accusation",
             optionText: "Publish the provider's name and accuse it of identity theft before confirming the account record.",
             feedback: "Avoid public conclusions before the facts are established. A factual private report is more useful.",
@@ -44751,6 +44780,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 10
           },
           {
+            id: "ct-identity-protection-008-send-documents-to-caller",
             optionKey: "send-documents-to-caller",
             optionText: "Send a photograph of your NIN slip and BVN details to the caller so they can investigate.",
             feedback: "Do not send identity documents to an unverified person or channel.",
@@ -44821,7 +44851,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-009-evidence-1",
         promptTitle: "Review the business account notification",
         instructions: "Examine the notification and identify which details need independent confirmation.",
-        simulatedEvidence: "Email subject: Business account application approved. Message: \"Your business account for Northgate Supplies has been activated. You are listed as an authorised signatory. If you did not submit this application, contact the bank immediately.\" The email displays the bank's logo and a sender name that resembles the bank's name, but its authenticity has not been checked.",
+        simulatedEvidence: [
+          {
+            label: "Review the business account notification",
+            simulated: true,
+            content: "Email subject: Business account application approved. Message: \"Your business account for Northgate Supplies has been activated. You are listed as an authorised signatory. If you did not submit this application, contact the bank immediately.\" The email displays the bank's logo and a sender name that resembles the bank's name, but its authenticity has not been checked."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-009-q1",
@@ -44831,7 +44867,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-009-q1-b", text: "It is an alert that needs independent verification; the logo and sender display name do not prove authenticity." },
               { id: "id-protect-009-q1-c", text: "It proves that the named company committed identity fraud." }
             ],
-            correctOptionId: "id-protect-009-q1-b"
+            correctOptionId: "id-protect-009-q1-b",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -44839,7 +44876,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-009-evidence-2",
         promptTitle: "Assess the relationship officer's request",
         instructions: "Read the caller's message and identify the unsafe requests.",
-        simulatedEvidence: "Caller: \"I am handling the account cancellation. Send your NIN slip and a selfie holding it. I will also send a six-digit verification code; read it to me so I can remove your name from the account. Do not visit a branch because that will delay the cancellation.\"",
+        simulatedEvidence: [
+          {
+            label: "Assess the relationship officer's request",
+            simulated: true,
+            content: "Caller: \"I am handling the account cancellation. Send your NIN slip and a selfie holding it. I will also send a six-digit verification code; read it to me so I can remove your name from the account. Do not visit a branch because that will delay the cancellation.\""
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-009-q2",
@@ -44849,7 +44892,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-009-q2-b", text: "Read the OTP because the caller already knows the company name." },
               { id: "id-protect-009-q2-c", text: "Share neither documents nor OTP; end the call and verify the matter through the bank's independently sourced official channels." }
             ],
-            correctOptionId: "id-protect-009-q2-c"
+            correctOptionId: "id-protect-009-q2-c",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -44857,7 +44901,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-009-evidence-3",
         promptTitle: "Prepare a formal identity-misuse report",
         instructions: "Choose the evidence and details that will help the bank investigate.",
-        simulatedEvidence: "You still have the original email with its full headers, the caller's phone number, the call time and a screenshot of the account notification. You have not yet contacted the bank using a verified channel.",
+        simulatedEvidence: [
+          {
+            label: "Prepare a formal identity-misuse report",
+            simulated: true,
+            content: "You still have the original email with its full headers, the caller's phone number, the call time and a screenshot of the account notification. You have not yet contacted the bank using a verified channel."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-009-q3",
@@ -44867,7 +44917,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-009-q3-b", text: "Delete the email and call log to prevent further contact." },
               { id: "id-protect-009-q3-c", text: "Post the account notification and your identity details on social media." }
             ],
-            correctOptionId: "id-protect-009-q3-a"
+            correctOptionId: "id-protect-009-q3-a",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       }
@@ -44883,6 +44934,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-009-preserve-verify",
             optionKey: "preserve-verify",
             optionText: "Preserve the original notification and verify it using the bank's official contact details obtained independently.",
             feedback: "Correct. The alert needs to be checked without relying on links or phone numbers in the unexpected message.",
@@ -44893,6 +44945,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -10
           },
           {
+            id: "ct-identity-protection-009-click-email-link",
             optionKey: "click-email-link",
             optionText: "Click the link in the email and enter your identity details to view the account.",
             feedback: "An unexpected email link may lead to a credential or identity-harvesting page.",
@@ -44903,6 +44956,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
+            id: "ct-identity-protection-009-assume-bank-error",
             optionKey: "assume-bank-error",
             optionText: "Assume it is a harmless bank error and take no action.",
             feedback: "It may be an error or a fake message, but ignoring it leaves the claim unverified.",
@@ -44924,6 +44978,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-009-refuse-verify",
             optionKey: "refuse-verify",
             optionText: "Refuse to share the documents or OTP, end the call and contact the bank independently.",
             feedback: "Correct. An unsolicited caller must not receive your security codes or identity documents.",
@@ -44934,6 +44989,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-009-send-id",
             optionKey: "send-id",
             optionText: "Send the NIN slip and selfie because the caller says they are required for cancellation.",
             feedback: "Do not send identity documents to an unverified caller or channel.",
@@ -44944,6 +45000,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 30
           },
           {
+            id: "ct-identity-protection-009-read-otp",
             optionKey: "read-otp",
             optionText: "Read out the OTP but refuse to send the documents.",
             feedback: "An OTP is a security credential. Never disclose it to an unsolicited caller.",
@@ -44965,6 +45022,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-009-formal-bank-investigation",
             optionKey: "formal-bank-investigation",
             optionText: "Ask the bank through verified channels to check for accounts, signatory mandates or applications linked to your identity, secure any confirmed unauthorised account and provide a case reference.",
             feedback: "Correct. Request a documented investigation and follow the bank's formal dispute process.",
@@ -44975,6 +45033,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-009-confront-company",
             optionKey: "confront-company",
             optionText: "Contact the unfamiliar company using the number in the email and demand that it remove your name.",
             feedback: "The company details and contact information in the message are not yet verified.",
@@ -44985,6 +45044,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 15
           },
           {
+            id: "ct-identity-protection-009-public-post",
             optionKey: "public-post",
             optionText: "Publish your NIN details and the account alert online to prove that you did not open the account.",
             feedback: "Never publish sensitive identity information. A private, documented report is safer.",
@@ -45316,7 +45376,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-010-evidence-1",
         promptTitle: "Unexpected card replacement alert",
         instructions: "Review the fictional bank alerts. Identify which actions need immediate verification.",
-        simulatedEvidence: "SIMULATED SMS: Your debit card replacement request has been received. Delivery destination: address ending 14. SIMULATED SMS 2: Your registered mobile number has been updated. You did not request either change. These messages are fictional and do not establish that a bank system was accessed.",
+        simulatedEvidence: [
+          {
+            label: "Unexpected card replacement alert",
+            simulated: true,
+            content: "SIMULATED SMS: Your debit card replacement request has been received. Delivery destination: address ending 14. SIMULATED SMS 2: Your registered mobile number has been updated. You did not request either change. These messages are fictional and do not establish that a bank system was accessed."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-010-q1",
@@ -45326,7 +45392,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-010-q1-b", text: "Contact the bank immediately through an independently verified channel and ask it to check and secure the card and contact changes." },
               { id: "id-protect-010-q1-c", text: "Reply to the SMS with your PIN to cancel the request." }
             ],
-            correctOptionId: "id-protect-010-q1-b"
+            correctOptionId: "id-protect-010-q1-b",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45334,7 +45401,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-010-evidence-2",
         promptTitle: "The caller requests an OTP",
         instructions: "Read the caller's request and identify the credential-theft warning sign.",
-        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'I can reverse the card replacement and restore your phone number. Read me the six-digit code that has just arrived. Do not call the bank's normal line because this is a special security process.'",
+        simulatedEvidence: [
+          {
+            label: "The caller requests an OTP",
+            simulated: true,
+            content: "SIMULATED CALL TRANSCRIPT: The caller says, 'I can reverse the card replacement and restore your phone number. Read me the six-digit code that has just arrived. Do not call the bank's normal line because this is a special security process.'"
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-010-q2",
@@ -45344,7 +45417,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-010-q2-b", text: "The caller mentions a debit card." },
               { id: "id-protect-010-q2-c", text: "The caller says there is a security issue." }
             ],
-            correctOptionId: "id-protect-010-q2-a"
+            correctOptionId: "id-protect-010-q2-a",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45352,7 +45426,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-010-evidence-3",
         promptTitle: "Preserve the incident record",
         instructions: "Select the records that will help the bank investigate the suspected unauthorised changes.",
-        simulatedEvidence: "SIMULATED INCIDENT NOTES: Original SMS alerts saved; caller number recorded; call time noted; no OTP shared; bank not yet contacted; transaction history not yet reviewed.",
+        simulatedEvidence: [
+          {
+            label: "Preserve the incident record",
+            simulated: true,
+            content: "SIMULATED INCIDENT NOTES: Original SMS alerts saved; caller number recorded; call time noted; no OTP shared; bank not yet contacted; transaction history not yet reviewed."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-010-q3",
@@ -45362,7 +45442,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-010-q3-b", text: "Delete the alerts once you have called the suspicious number." },
               { id: "id-protect-010-q3-c", text: "Post your card number and alerts publicly to get help." }
             ],
-            correctOptionId: "id-protect-010-q3-a"
+            correctOptionId: "id-protect-010-q3-a",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       }
@@ -45378,6 +45459,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-010-contact-bank",
             optionKey: "contact-bank",
             optionText: "Contact the bank immediately using independently verified details and ask it to check the requests and secure affected services.",
             feedback: "Correct. Treat unexpected card and contact changes as urgent, and use a trusted channel to reach the bank.",
@@ -45388,6 +45470,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-010-wait-for-card",
             optionKey: "wait-for-card",
             optionText: "Wait until the replacement card arrives before taking action.",
             feedback: "Waiting may give an unauthorised person time to receive or use a replacement card or control account notifications.",
@@ -45398,6 +45481,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-010-reply-sms",
             optionKey: "reply-sms",
             optionText: "Reply to the alert with your card PIN to cancel the request.",
             feedback: "Never send a PIN by SMS or to an unsolicited contact.",
@@ -45419,6 +45503,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-010-refuse-code",
             optionKey: "refuse-code",
             optionText: "Do not disclose the OTP. End the call and continue with the bank through its independently verified channel.",
             feedback: "Correct. An OTP can authorise access or transactions. Do not disclose it to an unsolicited caller.",
@@ -45429,6 +45514,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-010-read-code",
             optionKey: "read-code",
             optionText: "Read the OTP because the caller knows about the card replacement.",
             feedback: "Knowledge of an alert does not prove the caller works for the bank.",
@@ -45439,6 +45525,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 40
           },
           {
+            id: "ct-identity-protection-010-share-pin",
             optionKey: "share-pin",
             optionText: "Refuse the OTP but provide your PIN for identity confirmation.",
             feedback: "A PIN is also a secret credential. Do not disclose it to an unsolicited caller.",
@@ -45460,6 +45547,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-010-formal-bank-report",
             optionKey: "formal-bank-report",
             optionText: "Ask the bank to investigate the card replacement and contact changes, secure or block affected services as appropriate, review recent transactions and give you a case reference.",
             feedback: "Correct. Request a documented investigation and follow the bank's advice for securing the account.",
@@ -45470,6 +45558,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-010-call-suspicious-number",
             optionKey: "call-suspicious-number",
             optionText: "Call the number supplied by the suspicious caller to complete the cancellation.",
             feedback: "Do not return to an unverified contact. Use a bank channel you independently know is genuine.",
@@ -45480,6 +45569,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-010-delete-evidence",
             optionKey: "delete-evidence",
             optionText: "Delete the alerts and call log after contacting the bank.",
             feedback: "Keep the original alerts and call details for the investigation and any follow-up.",
@@ -45550,7 +45640,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-011-evidence-1",
         promptTitle: "An unfamiliar postpaid bill",
         instructions: "Review the fictional account notice and decide what it establishes and what still needs verification.",
-        simulatedEvidence: "SIMULATED EMAIL: Account holder: [Your name]. Service: Postpaid mobile line ending 4821. Amount due: ₦18,600. Payment due date: 20 November. You did not apply for this service and do not recognise the number. This fictional notice does not establish that a real account exists or that your identity was misused.",
+        simulatedEvidence: [
+          {
+            label: "An unfamiliar postpaid bill",
+            simulated: true,
+            content: "SIMULATED EMAIL: Account holder: [Your name]. Service: Postpaid mobile line ending 4821. Amount due: ₦18,600. Payment due date: 20 November. You did not apply for this service and do not recognise the number. This fictional notice does not establish that a real account exists or that your identity was misused."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-011-q1",
@@ -45560,7 +45656,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-011-q1-b", text: "Independently contact the named telecom provider and ask it to verify whether the account exists and how it was opened." },
               { id: "id-protect-011-q1-c", text: "Assume the notice is genuine because it contains your name." }
             ],
-            correctOptionId: "id-protect-011-q1-b"
+            correctOptionId: "id-protect-011-q1-b",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45568,7 +45665,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-011-evidence-2",
         promptTitle: "A recovery agent asks for your NIN and a fee",
         instructions: "Identify the unsafe request in the simulated call transcript.",
-        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'I can clear this account today. Send a picture of your NIN slip on WhatsApp and transfer ₦2,000 for the correction. Do not contact the provider because that will delay the process.'",
+        simulatedEvidence: [
+          {
+            label: "A recovery agent asks for your NIN and a fee",
+            simulated: true,
+            content: "SIMULATED CALL TRANSCRIPT: The caller says, 'I can clear this account today. Send a picture of your NIN slip on WhatsApp and transfer ₦2,000 for the correction. Do not contact the provider because that will delay the process.'"
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-011-q2",
@@ -45578,7 +45681,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-011-q2-b", text: "Share an OTP only after the caller confirms your name." },
               { id: "id-protect-011-q2-c", text: "Do not send documents, codes or money; end the call and verify the matter through the provider's official channel." }
             ],
-            correctOptionId: "id-protect-011-q2-c"
+            correctOptionId: "id-protect-011-q2-c",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45586,7 +45690,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-011-evidence-3",
         promptTitle: "Prepare a formal account dispute",
         instructions: "Select the records and requests that will support a documented investigation.",
-        simulatedEvidence: "SIMULATED RECORDS: Original email saved; SMS screenshot saved; sender address and message time recorded; caller number and call time noted; no payment or identity document sent; provider has not yet confirmed the account.",
+        simulatedEvidence: [
+          {
+            label: "Prepare a formal account dispute",
+            simulated: true,
+            content: "SIMULATED RECORDS: Original email saved; SMS screenshot saved; sender address and message time recorded; caller number and call time noted; no payment or identity document sent; provider has not yet confirmed the account."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-011-q3",
@@ -45596,7 +45706,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-011-q3-b", text: "Delete the messages after making a phone call." },
               { id: "id-protect-011-q3-c", text: "Post your NIN and the bill publicly to prove the account is not yours." }
             ],
-            correctOptionId: "id-protect-011-q3-a"
+            correctOptionId: "id-protect-011-q3-a",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       }
@@ -45612,6 +45723,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-011-verify-with-provider",
             optionKey: "verify-with-provider",
             optionText: "Contact the telecom provider through an independently accessed official channel and ask it to verify the account.",
             feedback: "Correct. A notice bearing your name is not enough to prove that the contract is valid or that you opened it.",
@@ -45622,6 +45734,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-011-pay-the-bill",
             optionKey: "pay-the-bill",
             optionText: "Pay the bill immediately to avoid possible penalties.",
             feedback: "Do not pay an unfamiliar claim before independently confirming it and understanding the dispute process.",
@@ -45632,6 +45745,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
+            id: "ct-identity-protection-011-trust-the-name",
             optionKey: "trust-the-name",
             optionText: "Assume the account is yours because the notice displays your name.",
             feedback: "Names can appear on inaccurate, mistaken or fraudulent notices. Verify the account and its origin.",
@@ -45653,6 +45767,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-011-refuse-and-end-call",
             optionKey: "refuse-and-end-call",
             optionText: "Refuse to send documents, OTPs or money, end the call and continue through the provider's verified channel.",
             feedback: "Correct. The caller's identity and authority have not been established, and discouraging independent verification is a warning sign.",
@@ -45663,6 +45778,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-011-send-nin",
             optionKey: "send-nin",
             optionText: "Send the NIN image because the caller already knows about the alleged debt.",
             feedback: "Knowledge of a bill does not authenticate the caller. Do not disclose identity documents to an unverified contact.",
@@ -45673,6 +45789,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 35
           },
           {
+            id: "ct-identity-protection-011-pay-processing-fee",
             optionKey: "pay-processing-fee",
             optionText: "Pay the fee first and ask for a receipt later.",
             feedback: "Do not transfer money to an unsolicited caller. Verify the complaint and any legitimate charges directly with the provider.",
@@ -45694,6 +45811,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-011-formal-dispute",
             optionKey: "formal-dispute",
             optionText: "Submit a formal dispute, request the account-opening and verification records, ask what protective restriction can be applied during review, and retain the case reference and response.",
             feedback: "Correct. A documented dispute allows the provider to investigate the account's origin without assuming the allegation is already proven.",
@@ -45704,6 +45822,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-011-delete-notices",
             optionKey: "delete-notices",
             optionText: "Delete the notices because the provider now knows about the issue.",
             feedback: "Keep the original notices and call details. They may help establish when and how the claim reached you.",
@@ -45714,6 +45833,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 15
           },
           {
+            id: "ct-identity-protection-011-publish-nin",
             optionKey: "publish-nin",
             optionText: "Publish your NIN and the bill online to prove the account is not yours.",
             feedback: "Do not expose sensitive identity information publicly. Use the provider's documented dispute process.",
@@ -45784,7 +45904,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-012-evidence-1",
         promptTitle: "A loan you do not recognise",
         instructions: "Review the fictional repayment notice and identify what must be established before responding to the claim.",
-        simulatedEvidence: "SIMULATED SMS: PAYMENT REMINDER — Your loan account ending 7316 has an outstanding balance of ₦75,000. Pay today to avoid additional charges. You have never applied for a loan with this fictional lender. The message alone does not prove that the account exists or that your identity was used.",
+        simulatedEvidence: [
+          {
+            label: "A loan you do not recognise",
+            simulated: true,
+            content: "SIMULATED SMS: PAYMENT REMINDER — Your loan account ending 7316 has an outstanding balance of ₦75,000. Pay today to avoid additional charges. You have never applied for a loan with this fictional lender. The message alone does not prove that the account exists or that your identity was used."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-012-q1",
@@ -45794,7 +45920,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-012-q1-b", text: "Contact the lender using independently verified official details and request information to verify the alleged account." },
               { id: "id-protect-012-q1-c", text: "Reply to the SMS with your BVN so the lender can locate your record." }
             ],
-            correctOptionId: "id-protect-012-q1-b"
+            correctOptionId: "id-protect-012-q1-b",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45802,7 +45929,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-012-evidence-2",
         promptTitle: "A caller requests BVN, NIN and an OTP",
         instructions: "Assess the caller's request and choose the response that protects your identity credentials.",
-        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'We can cancel the loan if you send your BVN and NIN and read the OTP that will arrive. Use this WhatsApp number; do not visit the lender's office or call its published support line.'",
+        simulatedEvidence: [
+          {
+            label: "A caller requests BVN, NIN and an OTP",
+            simulated: true,
+            content: "SIMULATED CALL TRANSCRIPT: The caller says, 'We can cancel the loan if you send your BVN and NIN and read the OTP that will arrive. Use this WhatsApp number; do not visit the lender's office or call its published support line.'"
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-012-q2",
@@ -45812,7 +45945,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-012-q2-b", text: "Share the BVN but withhold the OTP." },
               { id: "id-protect-012-q2-c", text: "Read the OTP because the caller promised to cancel the loan." }
             ],
-            correctOptionId: "id-protect-012-q2-a"
+            correctOptionId: "id-protect-012-q2-a",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45820,7 +45954,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-012-evidence-3",
         promptTitle: "An unfamiliar entry appears in a credit report",
         instructions: "Choose the steps that create a traceable dispute with the lender and credit bureau.",
-        simulatedEvidence: "SIMULATED CREDIT REPORT EXTRACT: Creditor: Example Digital Finance. Account type: Consumer instalment credit. Status: Active. Opened: 04 October. Balance: ₦42,500. You do not recognise the creditor or account. This fictional extract is not proof of who applied for the credit.",
+        simulatedEvidence: [
+          {
+            label: "An unfamiliar entry appears in a credit report",
+            simulated: true,
+            content: "SIMULATED CREDIT REPORT EXTRACT: Creditor: Example Digital Finance. Account type: Consumer instalment credit. Status: Active. Opened: 04 October. Balance: ₦42,500. You do not recognise the creditor or account. This fictional extract is not proof of who applied for the credit."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-012-q3",
@@ -45830,7 +45970,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-012-q3-b", text: "Post the full report and your identity details publicly to find the borrower." },
               { id: "id-protect-012-q3-c", text: "Keep a copy of the report, dispute the account with the lender and contact the credit bureau through its verified channel to ask for its dispute process." }
             ],
-            correctOptionId: "id-protect-012-q3-c"
+            correctOptionId: "id-protect-012-q3-c",
+            explanation: "The correct response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       }
@@ -45846,6 +45987,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-012-verify-lender",
             optionKey: "verify-lender",
             optionText: "Contact the lender through independently verified official details and request the account and application information.",
             feedback: "Correct. Verify the claim and its origin before paying, admitting liability or sharing additional information.",
@@ -45856,6 +45998,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-012-pay-token",
             optionKey: "pay-token",
             optionText: "Pay a small amount immediately to stop the lender from escalating the matter.",
             feedback: "Do not pay an unfamiliar claim before verifying it and understanding the dispute process.",
@@ -45866,6 +46009,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
+            id: "ct-identity-protection-012-send-bvn",
             optionKey: "send-bvn",
             optionText: "Reply with your BVN so the sender can confirm your identity.",
             feedback: "Do not send sensitive identity information in response to an unsolicited message.",
@@ -45887,6 +46031,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-012-refuse-and-verify",
             optionKey: "refuse-and-verify",
             optionText: "Refuse to disclose the details or OTP, end the call and contact the lender through its independently verified channel.",
             feedback: "Correct. An OTP can authorise access or transactions, and an unsolicited caller has not established their authority.",
@@ -45897,6 +46042,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-012-share-bvn-only",
             optionKey: "share-bvn-only",
             optionText: "Share your BVN but keep the OTP private.",
             feedback: "Your BVN and other identity details are sensitive. Do not disclose them to an unverified caller.",
@@ -45907,6 +46053,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
+            id: "ct-identity-protection-012-read-otp",
             optionKey: "read-otp",
             optionText: "Read the OTP because the caller says it is needed to cancel the loan.",
             feedback: "Never disclose an OTP to an unsolicited caller. A promise to cancel an account does not make the request safe.",
@@ -45928,6 +46075,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-012-dispute-with-lender-and-bureau",
             optionKey: "dispute-with-lender-and-bureau",
             optionText: "Save the report, submit a written dispute to the lender, contact the credit bureau through its verified channel and retain both case references and responses.",
             feedback: "Correct. Challenge the entry through the organisations responsible for the account and the credit information, and keep a clear record of each step.",
@@ -45938,6 +46086,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-012-ignore-credit-entry",
             optionKey: "ignore-credit-entry",
             optionText: "Ignore the entry because you know you did not apply for the loan.",
             feedback: "An unfamiliar entry may remain on a report until it is challenged and investigated.",
@@ -45948,6 +46097,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-012-publish-credit-report",
             optionKey: "publish-credit-report",
             optionText: "Publish the full report, BVN and NIN online to identify whoever applied.",
             feedback: "Do not expose sensitive identity or financial information publicly. Use private, verified complaint channels.",
