@@ -41926,7 +41926,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     lessonId: "preserve-original-digital-evidence",
     xpReward: 125,
     evidencePrompts: [
-      {
+        {
         id: "ev-preserve-017-email",
         promptTitle: "Original compliance warning email",
         instructions: "A preserved copy of the message as received, including sender address, recipient, subject, timestamps, routing information, and full email headers.",
@@ -41939,21 +41939,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-017-q1",
             question: "What should you preserve first to retain the strongest original evidence of how the message arrived?",
             options: [
-              { id: "a", text: "The original email in the mailbox, with its full headers and attachment details" },
-              { id: "b", text: "A retyped version of the email body in a Word document" },
-              { id: "c", text: "Only a screenshot of the logo in the message" },
-              { id: "d", text: "A forwarded copy sent to several colleagues" }
+              { id: "ev-preserve-017-q1-a", text: "The original email in the mailbox, with its full headers and attachment details" },
+              { id: "ev-preserve-017-q1-b", text: "A retyped version of the email body in a Word document" },
+              { id: "ev-preserve-017-q1-c", text: "Only a screenshot of the logo in the message" },
+              { id: "ev-preserve-017-q1-d", text: "A forwarded copy sent to several colleagues" }
             ],
-            correctOptionId: "a",
+            correctOptionId: "ev-preserve-017-q1-a",
             explanation: "The original mailbox item and full headers preserve message content and transmission metadata that a retyped note or screenshot cannot reliably retain."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-017-pdf",
         promptTitle: "Attached compliance notice",
         instructions: "The PDF attachment as originally received, with its filename, file size, timestamps, and a recorded cryptographic hash.",
@@ -41966,21 +41966,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-017-q2",
             question: "How should the PDF be handled while it is being documented?",
             options: [
-              { id: "a", text: "Open it on every available device to see whether it behaves differently" },
-              { id: "b", text: "Keep the original unchanged, record its metadata and hash, and use a controlled copy for examination" },
-              { id: "c", text: "Edit the PDF to remove the payment account before saving it" },
-              { id: "d", text: "Rename it as “CAC Genuine Notice” so staff can identify it" }
+              { id: "ev-preserve-017-q2-a", text: "Open it on every available device to see whether it behaves differently" },
+              { id: "ev-preserve-017-q2-b", text: "Keep the original unchanged, record its metadata and hash, and use a controlled copy for examination" },
+              { id: "ev-preserve-017-q2-c", text: "Edit the PDF to remove the payment account before saving it" },
+              { id: "ev-preserve-017-q2-d", text: "Rename it as “CAC Genuine Notice” so staff can identify it" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-017-q2-b",
             explanation: "Preserve the received file unchanged and record identifying metadata. If examination is necessary, use a controlled working copy and follow organisational procedures."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-017-payment",
         promptTitle: "Payment demand and internal correspondence",
         instructions: "A record of the demanded amount, beneficiary and account details, deadline, and the director’s instruction, stored with access restricted to authorised personnel.",
@@ -41993,21 +41993,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-017-q3",
             question: "Which record best helps investigators reconstruct the attempted payment pressure?",
             options: [
-              { id: "a", text: "A note saying only “the email looked suspicious”" },
-              { id: "b", text: "The exact amount, beneficiary, account details, stated deadline, receipt times, and related internal instructions" },
-              { id: "c", text: "A list of staff members who dislike online payments" },
-              { id: "d", text: "A public social media post accusing the sender" }
+              { id: "ev-preserve-017-q3-a", text: "A note saying only “the email looked suspicious”" },
+              { id: "ev-preserve-017-q3-b", text: "The exact amount, beneficiary, account details, stated deadline, receipt times, and related internal instructions" },
+              { id: "ev-preserve-017-q3-c", text: "A list of staff members who dislike online payments" },
+              { id: "ev-preserve-017-q3-d", text: "A public social media post accusing the sender" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-017-q3-b",
             explanation: "Specific, time-stamped details allow the organisation and authorised investigators to understand the requested transaction and the pressure applied."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-017-register",
         promptTitle: "Evidence register and handling log",
         instructions: "A controlled log recording each item, who collected it, when it was collected, where it is stored, any hash, and every authorised transfer or access.",
@@ -42020,21 +42020,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-017-q4",
             question: "Why should every evidence handover and access be recorded?",
             options: [
-              { id: "a", text: "To make the evidence register look more detailed" },
-              { id: "b", text: "To show who handled each item, when, why, and whether its integrity was maintained" },
-              { id: "c", text: "To allow anyone in the company to download the files" },
-              { id: "d", text: "To replace the need to retain the original email" }
+              { id: "ev-preserve-017-q4-a", text: "To make the evidence register look more detailed" },
+              { id: "ev-preserve-017-q4-b", text: "To show who handled each item, when, why, and whether its integrity was maintained" },
+              { id: "ev-preserve-017-q4-c", text: "To allow anyone in the company to download the files" },
+              { id: "ev-preserve-017-q4-d", text: "To replace the need to retain the original email" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-017-q4-b",
             explanation: "A documented chain of custody helps demonstrate continuity, accountability, and whether evidence may have been altered or accessed without authorisation."
           }
-        ]
+          ]
       }
-    ],
+      ],
     stages: [
       {
         id: "ev-preserve-017-start",
@@ -42270,7 +42270,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     lessonId: "preserve-mobile-and-messaging-evidence",
     xpReward: 130,
     evidencePrompts: [
-      {
+        {
         id: "ev-preserve-018-device",
         promptTitle: "Affected phone and network-loss timeline",
         instructions: "The affected handset, visible network status, device details, and a time-stamped account of when service disappeared and what happened next.",
@@ -42283,21 +42283,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-018-q1",
             question: "What is the safest immediate evidence-preservation step for the affected handset?",
             options: [
-              { id: "a", text: "Factory-reset the phone and reinstall WhatsApp" },
-              { id: "b", text: "Keep the device in its current state, document observations and times, and follow the authorised incident handler’s evidence procedure" },
-              { id: "c", text: "Delete all old chats to make room for recovery" },
-              { id: "d", text: "Hand the unlocked phone to every staff member so they can inspect it" }
+              { id: "ev-preserve-018-q1-a", text: "Factory-reset the phone and reinstall WhatsApp" },
+              { id: "ev-preserve-018-q1-b", text: "Keep the device in its current state, document observations and times, and follow the authorised incident handler’s evidence procedure" },
+              { id: "ev-preserve-018-q1-c", text: "Delete all old chats to make room for recovery" },
+              { id: "ev-preserve-018-q1-d", text: "Hand the unlocked phone to every staff member so they can inspect it" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-018-q1-b",
             explanation: "Resetting or casually altering the device can destroy useful information. Preserve its current state, restrict access, document actions, and use an authorised procedure for any technical examination."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-018-customer",
         promptTitle: "Customer reports and fraudulent payment request",
         instructions: "Original customer-submitted messages and screenshots, collected with permission and stored with unnecessary personal and financial details restricted.",
@@ -42310,21 +42310,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-018-q2",
             question: "How should customer evidence be collected and retained?",
             options: [
-              { id: "a", text: "Ask customers to forward everything to a public group for quick review" },
-              { id: "b", text: "Obtain the customers’ permission, preserve original message details where possible, record receipt times, and restrict access to relevant data" },
-              { id: "c", text: "Ask customers to delete the messages after sending screenshots" },
-              { id: "d", text: "Collect customers’ banking passwords to confirm whether they paid" }
+              { id: "ev-preserve-018-q2-a", text: "Ask customers to forward everything to a public group for quick review" },
+              { id: "ev-preserve-018-q2-b", text: "Obtain the customers’ permission, preserve original message details where possible, record receipt times, and restrict access to relevant data" },
+              { id: "ev-preserve-018-q2-c", text: "Ask customers to delete the messages after sending screenshots" },
+              { id: "ev-preserve-018-q2-d", text: "Collect customers’ banking passwords to confirm whether they paid" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-018-q2-b",
             explanation: "Permission, original context, accurate timestamps, and data minimisation help preserve useful evidence while protecting customers’ privacy."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-018-provider",
         promptTitle: "Mobile network and account recovery records",
         instructions: "Records of authorised communications with the mobile network operator and messaging platform, including reference numbers, times, and instructions received.",
@@ -42337,21 +42337,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-018-q3",
             question: "Which details should be retained from the provider recovery process?",
             options: [
-              { id: "a", text: "Only the name of the person who answered the call" },
-              { id: "b", text: "The independently sourced contact route, date and time, case reference, account holder, and instructions received" },
-              { id: "c", text: "A staff member’s guess about which telecom employee caused the incident" },
-              { id: "d", text: "The account holder’s identity documents in an unrestricted shared folder" }
+              { id: "ev-preserve-018-q3-a", text: "Only the name of the person who answered the call" },
+              { id: "ev-preserve-018-q3-b", text: "The independently sourced contact route, date and time, case reference, account holder, and instructions received" },
+              { id: "ev-preserve-018-q3-c", text: "A staff member’s guess about which telecom employee caused the incident" },
+              { id: "ev-preserve-018-q3-d", text: "The account holder’s identity documents in an unrestricted shared folder" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-018-q3-b",
             explanation: "A precise provider-contact log supports follow-up and accountability. Sensitive identity records should be handled only through approved secure processes."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-018-register",
         promptTitle: "Incident evidence register",
         instructions: "A restricted register linking each evidence item to its source, collector, collection time, storage location, integrity checks, and authorised access history.",
@@ -42364,21 +42364,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-018-q4",
             question: "Why should the incident report distinguish confirmed facts from suspected causes?",
             options: [
-              { id: "a", text: "Because a SIM swap is already proven whenever a phone loses service" },
-              { id: "b", text: "Because accurate reporting prevents assumptions from being presented as evidence and helps investigators test competing explanations" },
-              { id: "c", text: "Because suspected causes should never be recorded" },
-              { id: "d", text: "Because the organisation should publish its theory before checking provider records" }
+              { id: "ev-preserve-018-q4-a", text: "Because a SIM swap is already proven whenever a phone loses service" },
+              { id: "ev-preserve-018-q4-b", text: "Because accurate reporting prevents assumptions from being presented as evidence and helps investigators test competing explanations" },
+              { id: "ev-preserve-018-q4-c", text: "Because suspected causes should never be recorded" },
+              { id: "ev-preserve-018-q4-d", text: "Because the organisation should publish its theory before checking provider records" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-018-q4-b",
             explanation: "Network loss and account takeover indicators justify investigation, but they do not alone prove the exact method or responsible party."
           }
-        ]
+          ]
       }
-    ],
+      ],
     stages: [
       {
         id: "ev-preserve-018-stage-start",
@@ -42614,7 +42614,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     lessonId: "preserve-ransomware-incident-evidence",
     xpReward: 140,
     evidencePrompts: [
-      {
+        {
         id: "ev-preserve-019-note",
         promptTitle: "Ransom note and affected file observations",
         instructions: "The ransom note as found, its original location and filename, visible demand, deadline, contact instructions, and a record of affected filenames and error messages.",
@@ -42627,21 +42627,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-019-q1",
             question: "What is the safest way to preserve the ransom note?",
             options: [
-              { id: "a", text: "Delete it immediately so staff do not see it" },
-              { id: "b", text: "Record its location, filename, visible contents and discovery time, and have authorised responders preserve it using approved procedures" },
-              { id: "c", text: "Edit the note to remove the payment instructions before saving it" },
-              { id: "d", text: "Upload the note to a public file-sharing site for analysis" }
+              { id: "ev-preserve-019-q1-a", text: "Delete it immediately so staff do not see it" },
+              { id: "ev-preserve-019-q1-b", text: "Record its location, filename, visible contents and discovery time, and have authorised responders preserve it using approved procedures" },
+              { id: "ev-preserve-019-q1-c", text: "Edit the note to remove the payment instructions before saving it" },
+              { id: "ev-preserve-019-q1-d", text: "Upload the note to a public file-sharing site for analysis" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-019-q1-b",
             explanation: "The note may contain useful incident indicators. Preserve its original state and document how and when it was found, using an authorised evidence-handling process."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-019-timeline",
         promptTitle: "Incident timeline and staff reports",
         instructions: "A time-stamped record of first observations, affected users, systems, shared folders, and business disruption, distinguishing reported facts from unverified assumptions.",
@@ -42654,21 +42654,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-019-q2",
             question: "Why should the incident timeline record both the time and source of each observation?",
             options: [
-              { id: "a", text: "So reports can be compared and investigators can distinguish direct observations from second-hand accounts" },
-              { id: "b", text: "So the earliest reporter can automatically be blamed" },
-              { id: "c", text: "So uncertain details can be recorded as confirmed facts" },
-              { id: "d", text: "So the organisation can avoid notifying its incident response team" }
+              { id: "ev-preserve-019-q2-a", text: "So reports can be compared and investigators can distinguish direct observations from second-hand accounts" },
+              { id: "ev-preserve-019-q2-b", text: "So the earliest reporter can automatically be blamed" },
+              { id: "ev-preserve-019-q2-c", text: "So uncertain details can be recorded as confirmed facts" },
+              { id: "ev-preserve-019-q2-d", text: "So the organisation can avoid notifying its incident response team" }
             ],
-            correctOptionId: "a",
+            correctOptionId: "ev-preserve-019-q2-a",
             explanation: "A source-attributed timeline helps responders reconstruct events and evaluate the reliability of each report without turning assumptions into facts."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-019-logs",
         promptTitle: "System and security log preservation request",
         instructions: "A record identifying potentially relevant server, endpoint, identity, network, and security logs for authorised technical staff to preserve.",
@@ -42681,21 +42681,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-019-q3",
             question: "Who should collect and preserve technical logs from affected infrastructure?",
             options: [
-              { id: "a", text: "Any employee who knows the server password" },
-              { id: "b", text: "Authorised technical responders following the organisation’s incident and evidence procedures" },
-              { id: "c", text: "An unknown online account offering free ransomware recovery" },
-              { id: "d", text: "A staff member using a personal USB drive without approval" }
+              { id: "ev-preserve-019-q3-a", text: "Any employee who knows the server password" },
+              { id: "ev-preserve-019-q3-b", text: "Authorised technical responders following the organisation’s incident and evidence procedures" },
+              { id: "ev-preserve-019-q3-c", text: "An unknown online account offering free ransomware recovery" },
+              { id: "ev-preserve-019-q3-d", text: "A staff member using a personal USB drive without approval" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-019-q3-b",
             explanation: "Infrastructure logs may be volatile, sensitive, or subject to retention limits. Authorised responders should collect them using controlled procedures."
           }
-        ]
+          ]
       },
-      {
+        {
         id: "ev-preserve-019-register",
         promptTitle: "Evidence register and containment decision log",
         instructions: "A restricted record of collected evidence, custodians, timestamps, storage locations, integrity checks, authorised containment decisions, and any evidence-handling gaps.",
@@ -42708,21 +42708,21 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
           }
         ],
         analysisQuestions: [
-          {
+            {
             id: "ev-preserve-019-q4",
             question: "What should the evidence register include when authorised responders isolate or otherwise contain affected systems?",
             options: [
-              { id: "a", text: "Only the name of the person who suggested isolation" },
-              { id: "b", text: "The decision authority, action taken, time, systems affected, reason, and any evidence-handling considerations" },
-              { id: "c", text: "A statement that all files are permanently lost" },
-              { id: "d", text: "A record that the ransom was paid, even if no payment occurred" }
+              { id: "ev-preserve-019-q4-a", text: "Only the name of the person who suggested isolation" },
+              { id: "ev-preserve-019-q4-b", text: "The decision authority, action taken, time, systems affected, reason, and any evidence-handling considerations" },
+              { id: "ev-preserve-019-q4-c", text: "A statement that all files are permanently lost" },
+              { id: "ev-preserve-019-q4-d", text: "A record that the ransom was paid, even if no payment occurred" }
             ],
-            correctOptionId: "b",
+            correctOptionId: "ev-preserve-019-q4-b",
             explanation: "Containment actions can affect system state and evidence. Recording who authorised what, when, and why helps responders understand those effects."
           }
-        ]
+          ]
       }
-    ],
+      ],
     stages: [
       {
         id: "ev-preserve-019-stage-start",
