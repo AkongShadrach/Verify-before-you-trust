@@ -117,7 +117,8 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     void startOrResume();
   }, [startOrResume]);
 
-  const saveEvent = useCallback(async (event: {
+  const eventQueueRef = useRef<Promise<unknown>>(Promise.resolve());
+  const saveEvent = useCallback((event: {
     eventType: string;
     stageId?: string | null;
     optionId?: string | null;
@@ -125,8 +126,10 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     payload?: Record<string, unknown>;
   }) => {
     const id = attemptIdRef.current;
-    if (!id) throw new Error("Your simulation attempt is not ready yet.");
-    await requestJson("/api/pi/simulations/events", {
+    if (!id) return Promise.reject(new Error("Your simulation attempt is not ready yet."));
+    // Keep event order deterministic without making the learner wait for the network
+    // before the interface responds.
+    const write = () => requestJson("/api/pi/simulations/events", {
       method: "POST",
       body: JSON.stringify({
         attemptId: id,
@@ -138,61 +141,73 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         payload: event.payload ?? {},
       }),
     });
+    const pending = eventQueueRef.current.then(write, write);
+    eventQueueRef.current = pending.catch(() => undefined);
+    return pending;
   }, []);
 
   const choose = useCallback(async (option: { id: string; nextStageId: string | null; riskDelta: number }) => {
-    if (!option.nextStageId || !current || busyRef.current || !attemptIdRef.current || attempt?.status !== "in_progress") return;
-    busyRef.current = true;
-    setSaving(true);
+    if (!option.nextStageId || !current || !attemptIdRef.current || attempt?.status !== "in_progress") return;
+    const previousStageId = currentStageId;
+    const previousRisk = riskScore;
+    const nextStage = previewStages.find((stage) => stage.id === option.nextStageId);
+    const nextRisk = nextStage?.type === "outcome" && nextStage.riskOutcomeScore !== null
+      ? nextStage.riskOutcomeScore
+      : Math.max(0, Math.min(100, riskScore + option.riskDelta));
+
+    // Optimistic navigation: the next decision appears on the same tap.
+    shouldScrollToRiskMeter.current = true;
+    setRiskScore(nextRisk);
+    setCurrentStageId(option.nextStageId);
     setError(null);
+    setSaving(true);
     try {
-      const nextStage = previewStages.find((stage) => stage.id === option.nextStageId);
-      const nextRisk = nextStage?.type === "outcome" && nextStage.riskOutcomeScore !== null
-        ? nextStage.riskOutcomeScore
-        : Math.max(0, Math.min(100, riskScore + option.riskDelta));
       await saveEvent({ eventType: "decision", stageId: current.id, optionId: option.id, riskScore: nextRisk });
-      shouldScrollToRiskMeter.current = true;
-      setRiskScore(nextRisk);
-      setCurrentStageId(option.nextStageId);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Your decision was not saved.");
+      setCurrentStageId((active) => active === option.nextStageId ? previousStageId : active);
+      setRiskScore((active) => active === nextRisk ? previousRisk : active);
+      setError(cause instanceof Error ? cause.message : "Your decision was not saved. Please retry.");
     } finally {
-      busyRef.current = false;
       setSaving(false);
     }
-  }, [attempt?.status, current, previewStages, riskScore, saveEvent]);
+  }, [attempt?.status, current, currentStageId, previewStages, riskScore, saveEvent]);
 
   const toggleEvidenceStep = useCallback(async (key: string, checked: boolean) => {
-    if (busyRef.current || attempt?.status !== "in_progress") return;
-    busyRef.current = true;
-    setSaving(true);
+    if (attempt?.status !== "in_progress") return;
+    const previous = Boolean(evidenceSteps[key]);
+    setEvidenceSteps((state) => ({ ...state, [key]: checked }));
     setError(null);
+    setSaving(true);
     try {
       await saveEvent({ eventType: "evidence_step", stageId: currentStageId, payload: { stepId: key, checked } });
-      setEvidenceSteps((previous) => ({ ...previous, [key]: checked }));
     } catch (cause) {
+      setEvidenceSteps((state) => ({ ...state, [key]: previous }));
       setError(cause instanceof Error ? cause.message : "Your evidence step was not saved.");
     } finally {
-      busyRef.current = false;
       setSaving(false);
     }
-  }, [attempt?.status, currentStageId, saveEvent]);
+  }, [attempt?.status, currentStageId, evidenceSteps, saveEvent]);
 
   const answerEvidence = useCallback(async (questionId: string, selectedOptionId: string) => {
-    if (busyRef.current || attempt?.status !== "in_progress") return;
-    busyRef.current = true;
-    setSaving(true);
+    if (attempt?.status !== "in_progress") return;
+    const previous = evidenceAnswers[questionId];
+    setEvidenceAnswers((state) => ({ ...state, [questionId]: selectedOptionId }));
     setError(null);
+    setSaving(true);
     try {
       await saveEvent({ eventType: "evidence_answer", stageId: currentStageId, payload: { questionId, selectedOptionId } });
-      setEvidenceAnswers((previous) => ({ ...previous, [questionId]: selectedOptionId }));
     } catch (cause) {
+      setEvidenceAnswers((state) => {
+        const next = { ...state };
+        if (previous === undefined) delete next[questionId];
+        else next[questionId] = previous;
+        return next;
+      });
       setError(cause instanceof Error ? cause.message : "Your evidence answer was not saved.");
     } finally {
-      busyRef.current = false;
       setSaving(false);
     }
-  }, [attempt?.status, currentStageId, saveEvent]);
+  }, [attempt?.status, currentStageId, evidenceAnswers, saveEvent]);
 
   const complete = useCallback(async () => {
     const id = attemptIdRef.current;
