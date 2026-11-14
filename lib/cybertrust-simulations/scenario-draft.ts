@@ -33,7 +33,7 @@ export type CyberTrustScenarioStageDraft = {
   isEntry: boolean;
   stageOrder: number;
   options: CyberTrustScenarioOptionDraft[];
-  /** Final remaining-risk score applied when this outcome is reached (0–100). */
+  /** Legacy authored outcome score retained for compatibility; runtime risk is calculated from the learner decision path. */
   riskOutcomeScore?: number | null;
 };
 
@@ -76,6 +76,7 @@ export type CyberTrustScenarioPreviewStage = {
   title: string | null;
   prompt: string;
   options: Array<{ id: string; text: string; nextStageId: string | null; riskDelta: number }>;
+  /** Legacy display metadata only; never overrides the shared decision-path risk calculation. */
   riskOutcomeScore: number | null;
 };
 
