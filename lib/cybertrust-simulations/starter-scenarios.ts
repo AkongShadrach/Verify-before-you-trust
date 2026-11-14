@@ -40727,4 +40727,181 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-010",
+    categoryId: "evidence-preservation",
+    slug: "preserve-cyber-harassment-and-threat-evidence",
+    title: "Threatening Messages Arrive After You Report an Online Scam",
+    summary: "A community volunteer receives threatening messages after reporting a suspected online fraud account. They must preserve the original communications and report safely without engaging, retaliating or exposing private information.",
+    scenarioBrief: "You volunteer with a community group in Calabar that teaches residents how to recognise online scams. After you warn members about a fake investment account, an unknown number begins sending WhatsApp messages threatening to visit your home and harm you. The sender also shares a screenshot of one of your public posts and claims to know where you work. A group member urges you to reply with a threat of your own and publish the sender's phone number in the community WhatsApp group. You are worried and want the messages taken seriously. Your task is to preserve the original communications and relevant context, record a clear timeline, protect your immediate safety and report through appropriate channels without escalating the situation or making public accusations that are not yet verified.",
+    learnerContext: "Online threats and harassment • Community volunteer in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve original threatening messages, sender identifiers, timestamps, attachments and relevant conversation context.",
+      "Record a factual incident timeline and distinguish direct observations from assumptions about the sender's identity or location.",
+      "Protect personal safety and report credible threats through appropriate trusted channels.",
+      "Avoid retaliatory engagement, public doxxing, editing evidence or unnecessary disclosure of sensitive personal information."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-010",
+        promptTitle: "Review the threatening messages and incident notes",
+        instructions: "Examine the fictional message record, public-post context and incident log. Identify how to preserve the original communications and what should be reported. Prioritise immediate safety if a threat appears imminent. Do not contact, threaten or attempt to identify the sender yourself.",
+        simulatedEvidence: [
+          {
+            label: "Fictional threatening message record",
+            filename: "SIMULATED_threatening_whatsapp_messages.txt",
+            content: "[SIMULATED WHATSAPP MESSAGE RECORD — FICTIONAL]\nConversation account: Community volunteer's personal WhatsApp\nSender display name: 'Concerned Investor'\nSender number: +234 800 000 0199 (fictional training number)\n14 Nov 2026, 18:42 WAT — 'You should not have posted about that investment page. We know where you work.'\n14 Nov 2026, 18:47 WAT — 'Keep quiet or we will come and deal with you.'\n14 Nov 2026, 18:51 WAT — Sender attaches screenshot of volunteer's public awareness post.\nRecipient response: No reply sent.\nTraining note: Preserve the conversation in its original context using an appropriate secure method. A display name, number or claim about location does not establish the sender's real identity or physical whereabouts.",
+            simulated: true
+          },
+          {
+            label: "Fictional public-post context",
+            filename: "SIMULATED_public_post_context.txt",
+            content: "[SIMULATED PUBLIC POST RECORD — FICTIONAL]\nPost date: 14 Nov 2026, 16:10 WAT\nPlatform: Public social-media page\nPost summary: Warning that a named investment account had not been verified and advising residents not to transfer money until independently checked.\nPost author: Community volunteer\nPublicly visible personal details: Workplace name appears in the volunteer's profile biography.\nTraining note: Preserve the post URL or identifier, publication time and relevant visible context. Review privacy settings separately; do not delete the original post before documenting it if it is relevant to the incident.",
+            simulated: true
+          },
+          {
+            label: "Fictional community group suggestion",
+            filename: "SIMULATED_retaliation_suggestion.txt",
+            content: "[SIMULATED GROUP CHAT — FICTIONAL]\n14 Nov 2026, 19:02 WAT\nGroup member: 'Reply that you will find them too. Then post the number and their photo everywhere so people can deal with them.'\nVolunteer: Has not replied or published the number.\nTraining clue: Retaliation and public disclosure can escalate danger, expose unrelated people or undermine an investigation. Preserve the suggestion only if it is relevant to the incident record; do not amplify private information.",
+            simulated: true
+          },
+          {
+            label: "Fictional incident and safety log",
+            filename: "SIMULATED_online_threat_incident_log.txt",
+            content: "[SIMULATED INCIDENT LOG — FICTIONAL]\nIncident reference: OTH-INC-2026-010\nFirst threatening message: 14 Nov 2026, 18:42 WAT\nLast message in supplied record: 14 Nov 2026, 18:51 WAT\nEvidence source: Recipient's WhatsApp conversation and public post\nOriginal conversation retained: Yes, according to recipient\nImmediate physical approach observed: None reported in this record\nSafety concern: Sender claims knowledge of workplace\nPreservation actions: Collector, capture time, secure storage and access history pending\nReporting: Appropriate trusted reporting channel to be identified\nCaution: Do not infer the sender's identity, address or actual ability to carry out the threat from the messages alone.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-010-q1",
+            question: "What is the best way to preserve the threatening communications?",
+            options: [
+              { id: "ev-preserve-010-q1-a", text: "Retain the original conversation and preserve relevant messages, sender details, timestamps and attachments in context using a secure, documented method" },
+              { id: "ev-preserve-010-q1-b", text: "Copy the threatening sentences into a new note and delete the original conversation" },
+              { id: "ev-preserve-010-q1-c", text: "Edit the screenshots to highlight the sender's number and remove messages that seem unimportant" }
+            ],
+            correctOptionId: "ev-preserve-010-q1-a",
+            explanation: "Original messages and surrounding context are more useful than edited extracts. Record how and when copies were made, keep them secure and do not alter the original conversation."
+          },
+          {
+            id: "ev-preserve-010-q2",
+            question: "The sender says they know the volunteer's workplace. What should the volunteer conclude?",
+            options: [
+              { id: "ev-preserve-010-q2-a", text: "The sender's identity and physical location are confirmed" },
+              { id: "ev-preserve-010-q2-b", text: "The statement is a relevant threat claim to preserve and assess, but it does not independently prove the sender's identity or location" },
+              { id: "ev-preserve-010-q3-c", text: "The sender must be an employee at the workplace" }
+            ],
+            correctOptionId: "ev-preserve-010-q2-b",
+            explanation: "Preserve what the sender said, but distinguish the statement from verified facts. Do not attempt to identify or confront the sender yourself."
+          },
+          {
+            id: "ev-preserve-010-q3",
+            question: "What should the volunteer do if they believe the threat may be imminent?",
+            options: [
+              { id: "ev-preserve-010-q3-a", text: "Prioritise immediate safety, move to a safe place if necessary and contact trusted local emergency or law-enforcement assistance; preserve evidence when safe to do so" },
+              { id: "ev-preserve-010-q3-b", text: "Stay alone at the stated workplace to see whether the sender appears" },
+              { id: "ev-preserve-010-q3-c", text: "Arrange a private meeting with the sender to settle the matter" }
+            ],
+            correctOptionId: "ev-preserve-010-q3-a",
+            explanation: "Physical safety comes first. Do not delay urgent help to collect screenshots or continue a conversation. Preserve records when it is safe and appropriate."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-010-1",
+        stageKey: "threatening-message-received",
+        type: "decision",
+        title: "A message threatens to come to your workplace",
+        prompt: "An unknown number says it knows where you work and threatens to harm you. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-010-1a", optionKey: "assess-safety-and-preserve-message", optionText: "Assess whether there is an immediate physical danger. If the threat may be imminent, move to safety and seek trusted urgent assistance; when safe, preserve the original message and its context.", feedback: "Correct. Safety takes priority over evidence collection. Preserve the communication when safe and do not engage with the sender.", consequence: "The volunteer reduces immediate risk while retaining the original threat for appropriate reporting.", nextStageId: "ev-preserve-010-2a", sortOrder: 1, isCorrect: true, riskDelta: -13 },
+          { id: "ev-preserve-010-1b", optionKey: "challenge-the-sender", optionText: "Reply with a threat of your own and challenge the sender to come to the workplace.", feedback: "Incorrect. Retaliation can escalate danger and may complicate later reporting. Do not confront the sender.", consequence: "The exchange may escalate and create additional safety risks.", nextStageId: "ev-preserve-010-risk", sortOrder: 2, isCorrect: false, riskDelta: 28 }
+        ]
+      },
+      {
+        id: "ev-preserve-010-2a",
+        stageKey: "preserve-original-communications",
+        type: "decision",
+        title: "The original WhatsApp conversation is still available",
+        prompt: "You are safe for now and need to preserve the messages. Which approach is most reliable?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-010-2a1", optionKey: "retain-original-context-securely", optionText: "Retain the original conversation and capture relevant messages, sender details, timestamps and attachments in context using a secure method. Record the collector and capture time.", feedback: "Correct. Preserve the original record and its context, and document how any additional copy was made and stored.", consequence: "The communications remain available with a traceable preservation record.", nextStageId: "ev-preserve-010-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-010-2a2", optionKey: "delete-original-after-copying-text", optionText: "Copy the threatening sentences into a new note, then delete the conversation to avoid seeing it again.", feedback: "Deleting the original may remove context, timestamps or attachments. Preserve the record securely and use platform safety controls or support where appropriate.", consequence: "The strongest available copy of the communication may be lost.", nextStageId: "ev-preserve-010-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-010-3a",
+        stageKey: "document-and-report",
+        type: "decision",
+        title: "The threat must be reported without speculation",
+        prompt: "The sender claims to know your workplace, but you do not know who they are. What should your incident report say?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-010-3a1", optionKey: "report-observed-facts-and-uncertainty", optionText: "Quote or accurately describe the threatening statements, record their timestamps and source, preserve the related public-post context, and clearly state that the sender's identity and location are unverified.", feedback: "Correct. A factual report preserves the threat while separating the sender's claims from independently established information.", consequence: "The report gives authorised responders useful context without unsupported attribution.", nextStageId: "ev-preserve-010-4a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-010-3a2", optionKey: "publish-number-and-accusation", optionText: "Publish the phone number and accuse a person you suspect of sending the threats.", feedback: "Do not publicly expose or accuse someone based on an unverified number or display name. Preserve the information securely and report it through appropriate channels.", consequence: "An innocent person may be targeted and the situation may escalate.", nextStageId: "ev-preserve-010-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-010-4a",
+        stageKey: "secure-evidence-and-handover",
+        type: "decision",
+        title: "Prepare a safe evidence handover",
+        prompt: "You have retained the original messages and written a factual timeline. How should you handle the evidence next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-010-4a1", optionKey: "restricted-storage-and-authorised-report", optionText: "Store copies in a restricted location, record who can access them, retain the original conversation and provide relevant material to appropriate trusted authorities or platform reporting channels.", feedback: "Correct. Keep sensitive material access-controlled and share only what is relevant with appropriate recipients. Continue to prioritise safety.", consequence: "The evidence is preserved with controlled access and a documented reporting path.", nextStageId: "ev-preserve-010-success", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-010-4a2", optionKey: "send-to-public-groups", optionText: "Forward the full conversation, phone number and personal details to several public groups so members can identify the sender.", feedback: "Public circulation can expose private information, lead to mistaken identification and escalate the threat. Keep the evidence restricted and report it appropriately.", consequence: "The evidence and personal information may spread beyond your control.", nextStageId: "ev-preserve-010-caution", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ev-preserve-010-success",
+        stageKey: "threat-preserved-and-reported",
+        type: "outcome",
+        riskOutcomeScore: 7,
+        title: "The threat is documented and safely reported",
+        prompt: "The volunteer prioritised personal safety, retained the original communications and relevant public-post context, recorded a factual timeline and restricted access to the evidence. The report distinguishes the sender's claims from verified facts and is shared through appropriate trusted channels. No retaliatory contact or public doxxing occurred.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-010-caution",
+        stageKey: "preservation-or-privacy-gaps",
+        type: "outcome",
+        riskOutcomeScore: 57,
+        title: "Evidence or privacy safeguards need improvement",
+        prompt: "The original conversation may have been deleted or sensitive details may have been shared too widely. Preserve any remaining original records, document exactly what was copied or disclosed and when, restrict further access and seek appropriate reporting support. Do not invent missing details or attempt to confront the sender.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-010-risk",
+        stageKey: "escalated-personal-safety-risk",
+        type: "outcome",
+        riskOutcomeScore: 98,
+        title: "The threat may have escalated",
+        prompt: "Retaliatory contact or public exposure may increase danger or target the wrong person. Stop engaging and do not publish further personal information. If there may be immediate danger, move to safety and seek urgent assistance from trusted local emergency or law-enforcement services. Preserve remaining records when safe and document actions already taken.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
