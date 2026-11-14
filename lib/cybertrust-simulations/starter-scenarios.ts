@@ -39625,4 +39625,145 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ev-preserve-002-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 92, title: "Evidence integrity or device safety may be at risk", prompt: "Stop interacting with the suspicious attachment or link and notify the authorised security team. Preserve remaining records and document any unsafe handling or evidence changes honestly. Do not fabricate missing messages, distribute suspicious files through personal accounts or claim that secondary records are originals. Follow the organisation's incident-response and evidence-handling procedures.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-evidence-preservation-003",
+    categoryId: "evidence-preservation",
+    slug: "preserve-cctv-footage-before-overwrite",
+    title: "The CCTV Footage Is About to Be Overwritten",
+    summary: "A shop reports a suspicious POS incident, but its CCTV system automatically overwrites older recordings. The manager must preserve the relevant footage without altering the original.",
+    scenarioBrief: "You supervise a mini-mart in Calabar. A customer reports that someone distracted the cashier while another person handled the shop's POS terminal. The transaction records show an unfamiliar activity, and the manager wants to review the camera footage. The DVR keeps only a limited number of days and is scheduled to overwrite the relevant recording soon. The shop's clock is also seven minutes ahead of the time shown on the bank transaction alert. You have access to the shop's authorised CCTV administrator, but staff suggest recording the monitor with a phone and trimming the clip before sending it to the bank.",
+    learnerContext: "CCTV and physical-business incident evidence • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise the urgency of preserving CCTV footage before automatic overwrite.",
+      "Preserve a relevant recording in its original exported format and document its source and handling.",
+      "Record camera time differences and maintain separate, clearly labelled working copies."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-003",
+        promptTitle: "Review the CCTV preservation request",
+        instructions: "Examine the fictional incident details. Identify the correct footage window, the time discrepancy and the actions needed to preserve the recording reliably.",
+        simulatedEvidence: [
+          {
+            label: "Fictional POS incident report",
+            filename: "SIMULATED_pos_incident_report.txt",
+            content: "[SIMULATED INCIDENT REPORT — FICTIONAL]\nBusiness: Example Mini-Mart, Calabar\nIncident date: 13 Nov 2026\nReported by: Shop supervisor\nObserved concern: An unfamiliar person appeared to distract the cashier while another person handled the POS terminal.\nBank alert time: 16:42 WAT\nTransaction reference: EXAMPLE-POS-003\nRequested camera: Counter camera 02\nRelevant review window requested: 16:25–16:55 WAT\nTraining note: This is a fictional incident. The bank alert time is not automatically the same as the exact time of the activity visible on CCTV.",
+            simulated: true
+          },
+          {
+            label: "Fictional DVR system note",
+            filename: "SIMULATED_dvr_status.txt",
+            content: "[SIMULATED DVR STATUS — FICTIONAL]\nRecorder: Shop DVR unit 01\nRetention: Automatic overwrite after 7 days\nRelevant recording date: 13 Nov 2026\nDVR clock at check: 7 minutes ahead of the trusted phone time\nStorage warning: Retention window approaching; footage may be overwritten during the next recording cycle.\nExport options shown: Native DVR export and MP4 export\nAdministrator: Authorised CCTV administrator available\nTraining clues: document the time offset; preserve the full relevant interval; use an authorised export procedure; do not delay.",
+            simulated: true
+          },
+          {
+            label: "Fictional evidence handling record",
+            filename: "SIMULATED_cctv_evidence_log.txt",
+            content: "[SIMULATED EVIDENCE LOG — FICTIONAL]\nEvidence reference: CCTV-INC-2026-003\nCamera: Counter camera 02\nRecorder: Shop DVR unit 01\nCollection date/time: Pending\nCollected by: Pending\nExport format: Pending\nTime offset: DVR clock is 7 minutes ahead of trusted phone time\nOriginal export filename: Pending\nIntegrity check: Pending under approved procedure\nStorage location and access record: Pending\nTraining note: Complete this log during the authorised collection process. Do not invent a checksum or claim an integrity check was performed if it was not.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-003-q1",
+            question: "What is the safest way to preserve the CCTV recording?",
+            options: [
+              { id: "ev-preserve-003-q1-a", text: "Use the authorised administrator to export the full relevant interval in the recorder's native format where possible, retain an unchanged original and document the export details" },
+              { id: "ev-preserve-003-q1-b", text: "Play the footage on the monitor, record only a few seconds with a phone and delete the DVR copy" },
+              { id: "ev-preserve-003-q1-c", text: "Trim the only exported copy to show the person the manager suspects" }
+            ],
+            correctOptionId: "ev-preserve-003-q1-a",
+            explanation: "An authorised export helps retain the recording and its available context. Keep the original unchanged, document how it was obtained and create a separate working copy if review or clipping is necessary."
+          },
+          {
+            id: "ev-preserve-003-q2",
+            question: "How should the seven-minute DVR clock difference be handled?",
+            options: [
+              { id: "ev-preserve-003-q2-a", text: "Change the DVR clock before exporting so it matches the bank alert" },
+              { id: "ev-preserve-003-q2-b", text: "Record the observed seven-minute offset and the reference clock used, then explain the difference when documenting the footage timeline" },
+              { id: "ev-preserve-003-q2-c", text: "Ignore the difference because the camera recording is still a video" }
+            ],
+            correctOptionId: "ev-preserve-003-q2-b",
+            explanation: "Do not alter the recorder's time settings as part of evidence collection. Record the observed offset and reference source so reviewers can interpret the timestamps accurately."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-003-1",
+        stageKey: "urgent-overwrite-warning",
+        type: "decision",
+        title: "The recording may soon be overwritten",
+        prompt: "The DVR is approaching its seven-day overwrite limit. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-003-1a", optionKey: "request-authorised-preservation", optionText: "Contact the authorised CCTV administrator immediately and request preservation of the full relevant recording interval before the system overwrites it.", feedback: "Correct. The immediate priority is to prevent loss of potentially relevant footage using an authorised preservation process.", consequence: "The recording is prioritised for preservation before the retention cycle removes it.", nextStageId: "ev-preserve-003-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-003-1b", optionKey: "wait-for-bank-response", optionText: "Wait for the bank to request the footage formally before doing anything.", feedback: "Waiting may allow the DVR to overwrite the recording. Preserve relevant footage promptly under the business's authorised process while keeping a record of the request and actions.", consequence: "Potentially useful footage may be lost before it can be reviewed.", nextStageId: "ev-preserve-003-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-003-2a",
+        stageKey: "select-preservation-method",
+        type: "decision",
+        title: "The administrator is ready to export the footage",
+        prompt: "The DVR offers a native export and an MP4 export. Which approach best preserves the source recording?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-003-2a1", optionKey: "retain-native-original", optionText: "Use the authorised export procedure to preserve the full relevant interval in the native format where possible, including any associated player or metadata required to view it. Keep an unchanged original and create a separate viewing copy if needed.", feedback: "Correct. Retaining the native export and relevant viewing information can preserve context that may not survive conversion. Keep any converted or clipped version separate from the original.", consequence: "The business retains the source export and can prepare a separate copy for review.", nextStageId: "ev-preserve-003-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-003-2a2", optionKey: "overwrite-with-trimmed-mp4", optionText: "Export a short MP4 clip, trim it to the suspected moment and use it as the only saved copy.", feedback: "A short edited clip may omit context and should not replace the original. Preserve the full relevant interval and keep any working clip separately labelled.", consequence: "The original context may be lost or the evidence may be incomplete.", nextStageId: "ev-preserve-003-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-003-2b",
+        stageKey: "footage-overwritten",
+        type: "decision",
+        title: "The DVR has already overwritten the relevant footage",
+        prompt: "You discover the recording is no longer available on the DVR. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-003-2b1", optionKey: "document-loss-and-check-existing-exports", optionText: "Document when the footage was found missing, preserve any genuine earlier exports or authorised backups, and ask the administrator to check approved system logs or other available camera records.", feedback: "Correct. Record the evidence gap accurately and check legitimate existing copies or system records. Do not recreate or claim to have footage that no longer exists.", consequence: "The incident record accurately describes what remains available and what has been lost.", nextStageId: "ev-preserve-003-3b", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-003-2b2", optionKey: "create-replacement-video", optionText: "Stage a similar scene and record it so the bank can see what probably happened.", feedback: "A staged recording is not the original incident footage and must never be presented as such. Preserve genuine records and clearly label any later reconstruction as an illustrative exercise only.", consequence: "A misleading recording could compromise the incident report.", nextStageId: "ev-preserve-003-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-003-3a",
+        stageKey: "record-clock-offset-and-handling",
+        type: "decision",
+        title: "The footage has been exported",
+        prompt: "The DVR clock is seven minutes ahead of the trusted phone time. What should be recorded in the evidence log?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-003-3a1", optionKey: "document-time-offset-and-collection", optionText: "Record the observed seven-minute offset, the reference clock and when it was checked, plus the camera, recorder, export filename, collector, collection time and storage details. Use the organisation's approved integrity-check procedure and record its actual result.", feedback: "Correct. Document the time difference and collection details without changing the original recorder settings or inventing integrity results.", consequence: "Reviewers can interpret the camera timestamps and trace the exported evidence.", nextStageId: "ev-preserve-003-safe", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-003-3a2", optionKey: "change-dvr-clock-and-hide-offset", optionText: "Change the DVR clock to match the phone and leave the original time difference out of the report.", feedback: "Do not alter the source clock as part of evidence preservation or hide a known discrepancy. Record the observed offset so the timeline can be assessed transparently.", consequence: "The recording's timestamp context may become unclear or misleading.", nextStageId: "ev-preserve-003-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-003-3b",
+        stageKey: "report-missing-footage",
+        type: "decision",
+        title: "The original recording is unavailable",
+        prompt: "No original recording or prior export has been found. What should you provide in the incident report?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-003-3b1", optionKey: "report-evidence-gap-honestly", optionText: "Provide the POS incident details and any genuine remaining records, document the DVR retention and discovery of the missing footage, and state clearly that the original video was not recovered.", feedback: "Correct. An honest evidence gap is better than a fabricated or misleading substitute. Preserve other relevant records and report promptly.", consequence: "The report remains accurate about the evidence that is and is not available.", nextStageId: "ev-preserve-003-caution", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-003-3b2", optionKey: "claim-footage-exists", optionText: "Tell the bank the footage was preserved and will be sent later, even though no copy exists.", feedback: "Do not claim evidence exists when it has not been recovered. Record the facts and explain the limitation accurately.", consequence: "The report may mislead the recipient and undermine confidence in the incident record.", nextStageId: "ev-preserve-003-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      { id: "ev-preserve-003-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "The CCTV recording is preserved with its timeline context", prompt: "You preserved the relevant footage through an authorised export, retained the source version, documented the DVR clock offset and completed the evidence handling record. Store the original in approved restricted storage, maintain access records and use separately labelled working copies for review. Provide footage only through appropriate reporting channels.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ev-preserve-003-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The footage or its context is incomplete", prompt: "Preserve any genuine recording or related records that remain, document the missing footage or any conversion and editing history, and explain known timestamp discrepancies. Do not alter the source recording or describe a working copy as an unchanged original.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ev-preserve-003-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 94, title: "Potentially important footage may be lost or misrepresented", prompt: "Stop editing, replacing or recreating recordings. Preserve any remaining genuine exports and system records, document what happened and when, and involve the authorised CCTV administrator and incident lead. Report the evidence gap honestly and follow the organisation's approved process for secure storage, access and disclosure.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
