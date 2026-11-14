@@ -42951,4 +42951,273 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-identity-protection-002",
+    categoryId: "identity-protection",
+    slug: "unexpected-bank-account-opened-using-your-identity",
+    title: "You Receive an Alert About a Bank Account You Never Opened",
+    summary: "A message from a bank you do not use says an account has been opened with your personal details. You must establish whether the alert is genuine, protect your identity information, and document possible misuse.",
+    scenarioBrief: "You live in Calabar and receive an SMS claiming that a new account has been opened in your name at a bank where you have never banked. The message includes part of your name and says you should call a number immediately if you did not authorise the account. Later, a relative tells you that someone claiming to be a bank verification officer has called asking for your NIN, BVN and a selfie holding your identification document. You are concerned that your identity details may have been exposed, but you do not know whether the SMS or the phone call is genuine.",
+    learnerContext: "You are the person whose identity may have been misused. Your task is to pause contact with unverified senders, establish the facts through independently obtained official channels, protect accounts and identity credentials, and preserve relevant records. Do not disclose your BVN, NIN, OTP, PIN, password, card details or identity-document images to an unsolicited caller. Do not assume the account exists solely because an SMS says so.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise warning signs of identity misuse and impersonation involving NIN, BVN and bank-account opening",
+      "Verify an alleged account or identity alert through independently obtained official bank channels",
+      "Protect sensitive identity information and avoid sending identity documents or verification codes to unsolicited contacts",
+      "Preserve messages, call details, dates, reference numbers and other relevant records without altering originals",
+      "Escalate suspected identity misuse to the relevant financial institution and appropriate official reporting channels"
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "respond-to-possible-identity-misuse",
+    xpReward: 130,
+    evidencePrompts: [
+      {
+        id: "id-protect-002-alert",
+        promptTitle: "Unexpected account-opening alert",
+        instructions: "Review the fictional SMS and record the sender information, date and time received, wording, claimed institution, and any contact details supplied. Do not call the number in the message.",
+        simulatedEvidence: [
+          {
+            label: "Fictional account alert SMS",
+            simulated: true,
+            content: "[SIMULATED SMS]\nSender: BANK-ALERT\nReceived: 14 November 2026, 11:18 WAT\nMessage: A new account has been opened using your personal details. If you did not request this account, call 0800 555 0199 immediately.\nTraining clues: unexpected account-opening claim; urgent instruction; contact number supplied inside the message. The sender label alone does not authenticate the message."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-002-q1",
+            question: "What is the safest way to check whether the account-opening alert is genuine?",
+            options: [
+              { id: "a", text: "Call the number in the SMS because it appears to be a bank alert" },
+              { id: "b", text: "Contact the bank through contact details independently obtained from its official website, app or trusted documents" },
+              { id: "c", text: "Reply with your BVN so the sender can locate the account" },
+              { id: "d", text: "Post the complete message and your personal details publicly" }
+            ],
+            correctOptionId: "b",
+            explanation: "Sender names and message branding can be imitated. Independent contact details help you verify the claim without relying on a channel supplied by the suspicious message."
+          }
+        ]
+      },
+      {
+        id: "id-protect-002-caller",
+        promptTitle: "Caller requesting identity documents",
+        instructions: "Review the fictional call report. Identify the sensitive information requested and preserve the call details without returning the call or sharing documents.",
+        simulatedEvidence: [
+          {
+            label: "Fictional call report",
+            simulated: true,
+            content: "Call received: 11:42 WAT\nCaller claim: Bank identity-verification officer\nRequested information: NIN, BVN, OTP and a selfie holding an identity document\nCaller pressure: Says the account will become active unless verification is completed immediately\nCallback number: Not independently verified."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-002-q2",
+            question: "Which response best protects the person's identity information?",
+            options: [
+              { id: "a", text: "Send the requested details because the caller knows your name" },
+              { id: "b", text: "Read out an OTP but refuse to send the selfie" },
+              { id: "c", text: "End the unsolicited interaction, share no sensitive details, and verify directly with the bank through an official channel" },
+              { id: "d", text: "Send a photograph of your NIN slip with the number partly covered" }
+            ],
+            correctOptionId: "c",
+            explanation: "An unsolicited caller's knowledge of your name does not prove their identity. Do not disclose authentication secrets or identity documents; verify independently."
+          }
+        ]
+      },
+      {
+        id: "id-protect-002-record",
+        promptTitle: "Identity-misuse incident record",
+        instructions: "Prepare a factual record of what happened, when it happened, which channels were used, what information was requested, and which institution was contacted independently. Separate confirmed facts from suspicions.",
+        simulatedEvidence: [
+          {
+            label: "Fictional incident notes",
+            simulated: true,
+            content: "Incident reference: VBVT-ID-2026-002\nSMS received: 11:18 WAT\nUnsolicited call: 11:42 WAT\nInformation requested: NIN, BVN, OTP and identity-document selfie\nInformation disclosed: None\nBank contacted using independently sourced official contact details: Pending\nAccount existence: Not yet confirmed\nEvidence custodian: Account holder."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-002-q3",
+            question: "Why should the incident record state that the account has not yet been confirmed?",
+            options: [
+              { id: "a", text: "Because an SMS alone does not establish that an account was actually opened" },
+              { id: "b", text: "Because the account holder should ignore all future bank alerts" },
+              { id: "c", text: "Because suspected identity misuse should never be reported" },
+              { id: "d", text: "Because the caller's claim is automatically correct if they know the person's name" }
+            ],
+            correctOptionId: "a",
+            explanation: "Good incident records distinguish observed messages and calls from facts independently confirmed by the institution."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-002-stage-start",
+        stageKey: "start",
+        type: "decision",
+        title: "An account you never opened",
+        prompt: "You receive an SMS claiming that a bank account has been opened in your name. It tells you to call a number immediately if you did not authorise it. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "id-protect-002-stage-start-a",
+            optionKey: "call-sms-number",
+            optionText: "Call the number in the message and provide your details so the account can be cancelled.",
+            feedback: "The number was supplied by an unverified message. Calling it and sharing personal information could expose you to further identity theft.",
+            consequence: "You may disclose sensitive information to the person behind the message.",
+            nextStageId: "id-protect-002-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-002-stage-start-b",
+            optionKey: "preserve-and-verify",
+            optionText: "Keep the message, record when it arrived, and contact the named bank using independently obtained official contact details.",
+            feedback: "Correct. Preserve the alert and verify the claim through a channel that the message sender does not control.",
+            consequence: "You retain the original alert and begin a safer verification process.",
+            nextStageId: "id-protect-002-stage-call",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-002-stage-start-c",
+            optionKey: "delete-message",
+            optionText: "Delete the SMS immediately and assume it was harmless spam.",
+            feedback: "Deleting the message removes a potentially useful record. Preserve it while avoiding links and numbers it contains.",
+            consequence: "You lose an original record that could help verify or report the incident.",
+            nextStageId: "id-protect-002-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 10
+          }
+        ]
+      },
+      {
+        id: "id-protect-002-stage-call",
+        stageKey: "unsolicited-identity-call",
+        type: "decision",
+        title: "A caller asks for your NIN and BVN",
+        prompt: "A person claiming to be a bank verification officer calls. They know your name and ask for your NIN, BVN, an OTP and a selfie holding your identity document to stop the alleged account from becoming active. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "id-protect-002-stage-call-a",
+            optionKey: "send-identity-details",
+            optionText: "Send the requested information because the caller already knows your name.",
+            feedback: "Knowing your name does not authenticate a caller. Sharing identity details and an OTP can enable account access or further impersonation.",
+            consequence: "Your identity and account security may be seriously compromised.",
+            nextStageId: "id-protect-002-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 30
+          },
+          {
+            id: "id-protect-002-stage-call-b",
+            optionKey: "refuse-and-verify",
+            optionText: "End the unsolicited call, share nothing, record the call details, and contact the bank through its independently verified channel.",
+            feedback: "Correct. Do not disclose authentication secrets or identity documents to an unsolicited caller. Verify the request independently.",
+            consequence: "You avoid disclosing sensitive information and retain details for the bank's investigation.",
+            nextStageId: "id-protect-002-stage-confirm",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-002-stage-call-c",
+            optionKey: "share-partial-details",
+            optionText: "Give the caller your BVN but refuse to provide the OTP.",
+            feedback: "A BVN is sensitive personal information. Do not disclose it to an unverified caller merely because you withhold an OTP.",
+            consequence: "You still expose personal information that could support impersonation attempts.",
+            nextStageId: "id-protect-002-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-002-stage-confirm",
+        stageKey: "independent-bank-verification",
+        type: "decision",
+        title: "The bank checks its records",
+        prompt: "You contact the bank using its independently obtained official contact details. The staff member asks you to explain the alert and the unsolicited call. What should you do next?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "id-protect-002-stage-confirm-a",
+            optionKey: "document-bank-case",
+            optionText: "Explain what happened, ask the bank to check for any account or application associated with your identity, and record the case reference and instructions.",
+            feedback: "Correct. Ask the institution to check its records and provide a reference for follow-up. Do not assume the account exists until the bank confirms it.",
+            consequence: "The concern is formally raised and the institution's response can be tracked.",
+            nextStageId: "id-protect-002-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-002-stage-confirm-b",
+            optionKey: "public-accusation",
+            optionText: "Publish the caller's number and accuse a named person of opening the account.",
+            feedback: "Do not make unsupported accusations or publish personal information. Preserve the details and share them through appropriate reporting channels.",
+            consequence: "You risk exposing personal data and making an unverified accusation.",
+            nextStageId: "id-protect-002-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          },
+          {
+            id: "id-protect-002-stage-confirm-c",
+            optionKey: "ignore-concern",
+            optionText: "End the enquiry without recording anything because you have not yet seen proof of an account.",
+            feedback: "The account may be unconfirmed, but the alert and identity-information request still warrant a documented enquiry.",
+            consequence: "You lose a useful opportunity to create a traceable record and obtain advice.",
+            nextStageId: "id-protect-002-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 10
+          }
+        ]
+      },
+      {
+        id: "id-protect-002-stage-success",
+        stageKey: "success-outcome",
+        type: "outcome",
+        title: "Your identity information is protected and the alert is documented",
+        prompt: "You preserve the original SMS and call details, disclose no NIN, BVN, OTP or identity-document image to the unsolicited caller, and contact the bank through independently obtained official details. You ask the bank to check for any account or application associated with your identity and record its case reference and instructions. The alleged account remains unconfirmed until the bank establishes the facts.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-002-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "Some identity-protection steps are still missing",
+        prompt: "You have avoided the most serious disclosure, but some evidence or follow-up is incomplete. Preserve the original message and call details, document any information already shared, and contact the bank through an independently verified channel. If sensitive information was disclosed, tell the institution exactly what was shared so it can advise on protective steps.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-002-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information may be exposed",
+        prompt: "You shared sensitive identity information or relied on an unverified contact route. Stop further communication, do not share any more codes or documents, and contact the relevant bank through independently verified official channels. Explain exactly what was disclosed, request protective checks, preserve the original messages and call records, and follow the institution's guidance for reporting suspected identity misuse.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
