@@ -39907,4 +39907,145 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ev-preserve-004-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 96, title: "The investigation may be compromised by destructive or undocumented actions", prompt: "Do not continue resetting, deleting, cleaning or repeatedly restarting the device. Notify the incident-response lead, document the actions already taken honestly and preserve any remaining genuine records. Do not fabricate findings or claim the device is unchanged.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-evidence-preservation-005",
+    categoryId: "evidence-preservation",
+    slug: "preserve-crypto-wallet-transaction-evidence",
+    title: "The Crypto Recovery Agent Wants Your Seed Phrase",
+    summary: "After a suspicious crypto transfer, a supposed recovery specialist offers to trace the funds but demands the wallet's recovery phrase. The learner must preserve transaction evidence without exposing wallet secrets.",
+    scenarioBrief: "You are helping a friend in Nigeria who believes that tokens have been transferred from their self-custody wallet without permission after they used a suspicious token-claim website. A person claiming to be a blockchain recovery specialist contacts them on Telegram and says they can trace and reverse the transfer if the friend sends the wallet's 12-word recovery phrase and connects the wallet to a recovery page. Your friend has a transaction hash, the receiving wallet address, screenshots of the website and chat, and a browser history entry. They are worried that deleting the wallet app will destroy the evidence. You must help preserve useful records while protecting credentials and avoiding further interaction with the suspicious service.",
+    learnerContext: "Cryptocurrency incident evidence • Self-custody wallet user",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Identify the public transaction and incident details that should be preserved after a suspicious crypto transfer.",
+      "Distinguish transaction evidence from highly sensitive wallet secrets such as recovery phrases and private keys.",
+      "Preserve original records and document the chain, timestamps, addresses and evidence sources without making further risky wallet connections."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-005",
+        promptTitle: "Review the suspicious wallet transfer",
+        instructions: "Inspect the fictional transaction and contact records. Identify which details can help an authorised investigation and which information must never be disclosed to a supposed recovery agent.",
+        simulatedEvidence: [
+          {
+            label: "Fictional wallet transaction note",
+            filename: "SIMULATED_wallet_transaction.txt",
+            content: "[SIMULATED TRANSACTION NOTE — FICTIONAL]\nIncident reference: CRYPTO-2026-005\nNetwork: Example EVM-compatible test network\nAsset: Example Token (TEST)\nTransaction hash: 0xEXAMPLE005TRANSACTIONHASH\nSender wallet: 0xEXAMPLE_SENDER_ADDRESS\nReceiving wallet: 0xEXAMPLE_RECEIVER_ADDRESS\nApproximate event time: 13 Nov 2026, 18:32 WAT\nReported concern: User did not knowingly approve the transfer.\nImportant: All addresses, hashes and asset names in this exercise are fictional placeholders and are not live transaction identifiers.",
+            simulated: true
+          },
+          {
+            label: "Fictional recovery-agent chat",
+            filename: "SIMULATED_recovery_agent_chat.txt",
+            content: "[SIMULATED CHAT — FICTIONAL]\n18:46 WAT — Account: 'Blockchain Recovery Desk': 'We can reverse the transfer. Send your 12-word recovery phrase so our engineer can restore access.'\n18:48 WAT — Account: 'Connect your wallet to our recovery portal and approve the verification request.'\n18:51 WAT — User: 'I have the transaction hash and screenshots. Can you work with those?'\n18:52 WAT — Account: 'No. We need the recovery phrase first.'\nTraining clue: A recovery phrase or private key grants control over the wallet. Do not send it to anyone or enter it into a link supplied by an unsolicited contact.",
+            simulated: true
+          },
+          {
+            label: "Fictional evidence inventory",
+            filename: "SIMULATED_crypto_evidence_inventory.txt",
+            content: "[SIMULATED EVIDENCE INVENTORY — FICTIONAL]\nIncident reference: CRYPTO-2026-005\nTransaction hash: Preserved in incident note\nNetwork/chain: Example EVM-compatible test network\nSender and receiving addresses: Recorded in incident note\nToken name and contract address: Contract address not yet confirmed\nWallet app and version: Pending\nSuspicious website URL: Pending exact capture\nChat screenshots/export: Available; original chat remains on device\nBrowser history: Entry visible; not yet exported\nRecovery phrase/private key: NOT TO BE COLLECTED OR SHARED\nCollector, date/time, storage and access log: Pending\nTraining note: Record unknown details as pending. Never request, copy or store a recovery phrase as part of this evidence inventory.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-005-q1",
+            question: "Which information should be preserved for a legitimate transaction investigation?",
+            options: [
+              { id: "ev-preserve-005-q1-a", text: "Transaction hash, network or chain, wallet addresses, token and contract details where confirmed, timestamps, original messages, suspicious URL and relevant screenshots" },
+              { id: "ev-preserve-005-q1-b", text: "The wallet's 12-word recovery phrase and private key, so the investigator can access the funds" },
+              { id: "ev-preserve-005-q1-c", text: "Only a cropped screenshot of the wallet balance, with the transaction details removed" }
+            ],
+            correctOptionId: "ev-preserve-005-q1-a",
+            explanation: "Transaction identifiers and contextual records can support tracing and reporting. Recovery phrases and private keys are secrets that grant control of the wallet and must not be shared as evidence."
+          },
+          {
+            id: "ev-preserve-005-q2",
+            question: "What should the user do with the recovery agent's request?",
+            options: [
+              { id: "ev-preserve-005-q2-a", text: "Send the phrase privately because the agent promises to reverse the transfer" },
+              { id: "ev-preserve-005-q2-b", text: "Do not share the phrase or connect to the supplied portal; preserve the chat and report through independently verified wallet, exchange or law-enforcement channels as appropriate" },
+              { id: "ev-preserve-005-q2-c", text: "Enter the phrase into the portal using a different browser so the original wallet remains safe" }
+            ],
+            correctOptionId: "ev-preserve-005-q2-b",
+            explanation: "A recovery phrase provides wallet control. Preserve the demand as evidence, avoid the supplied portal and use independently verified reporting channels."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-005-1",
+        stageKey: "recovery-phrase-demand",
+        type: "decision",
+        title: "The recovery agent asks for the 12-word phrase",
+        prompt: "A stranger claims they can reverse the transfer but insists on receiving the wallet recovery phrase. What do you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-005-1a", optionKey: "refuse-and-preserve-demand", optionText: "Do not share the phrase or private key. Preserve the message and stop interacting with the unsolicited recovery contact.", feedback: "Correct. A recovery phrase is a wallet secret, not an incident record to hand over. The demand itself is relevant evidence.", consequence: "The wallet secret remains protected and the suspicious contact's request is documented.", nextStageId: "ev-preserve-005-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-005-1b", optionKey: "share-secret-for-recovery", optionText: "Send the phrase because the agent says it is needed to trace and reverse the transfer.", feedback: "Never disclose a recovery phrase or private key. Anyone who obtains it may take control of the wallet and its assets.", consequence: "The wallet may be exposed to further unauthorised access or loss.", nextStageId: "ev-preserve-005-risk", sortOrder: 2, isCorrect: false, riskDelta: 28 }
+        ]
+      },
+      {
+        id: "ev-preserve-005-2a",
+        stageKey: "preserve-transaction-identifiers",
+        type: "decision",
+        title: "You begin assembling the transaction evidence",
+        prompt: "Which records should be captured and preserved first?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-005-2a1", optionKey: "capture-public-transaction-context", optionText: "Record the transaction hash, network or chain, sender and receiving addresses, asset and confirmed contract address, approximate time and source of each detail. Preserve original chat and screenshots separately.", feedback: "Correct. These details help distinguish one transaction from another and retain the context of the report. Mark unconfirmed details as pending.", consequence: "The incident record contains useful identifiers without exposing wallet credentials.", nextStageId: "ev-preserve-005-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-005-2a2", optionKey: "collect-wallet-secrets", optionText: "Add the recovery phrase and private key to the evidence file so investigators can reproduce the transfer.", feedback: "Do not collect or store wallet secrets. Investigators do not need a recovery phrase to examine a public transaction identifier, and storing it creates another exposure.", consequence: "Sensitive credentials may be exposed through the evidence file.", nextStageId: "ev-preserve-005-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-005-2b",
+        stageKey: "portal-already-opened",
+        type: "decision",
+        title: "The user has already opened the recovery portal",
+        prompt: "Your friend says they opened the link but cannot remember whether they approved anything. What should happen next?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-005-2b1", optionKey: "stop-interaction-and-document", optionText: "Stop using the portal, do not enter secrets or approve further requests, preserve the URL and messages, and record what was clicked or approved to the best of the user's knowledge.", feedback: "Correct. Stop further exposure and document actions accurately. If a wallet connection or approval may have occurred, seek guidance through independently verified wallet or platform support.", consequence: "The suspicious interaction and uncertainty are recorded without further engagement.", nextStageId: "ev-preserve-005-3b", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-005-2b2", optionKey: "continue-to-see-what-happens", optionText: "Reconnect and continue through the portal to see whether it displays more information about the transfer.", feedback: "Do not continue interacting with a suspicious recovery portal. Further connections or approvals may increase risk and alter the incident context.", consequence: "The wallet may be exposed to additional malicious requests.", nextStageId: "ev-preserve-005-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-005-3a",
+        stageKey: "preserve-original-digital-records",
+        type: "decision",
+        title: "The transaction details and messages are recorded",
+        prompt: "How should the original supporting records be preserved?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-005-3a1", optionKey: "retain-originals-and-document-handling", optionText: "Retain original chat records and unedited screenshots, capture the exact suspicious URL and relevant browser history through safe approved methods, and log who collected each item, when and where it is stored.", feedback: "Correct. Keep original records unchanged, distinguish copies from originals and document the collection and storage process.", consequence: "The evidence remains traceable and its source is clear.", nextStageId: "ev-preserve-005-safe", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-005-3a2", optionKey: "crop-and-delete-originals", optionText: "Crop screenshots to remove confusing details, delete the original chat and keep only the edited images.", feedback: "Do not destroy originals or remove relevant context. If a redacted copy is needed for sharing, keep it separate and retain the unchanged original securely.", consequence: "Important context and provenance may be lost.", nextStageId: "ev-preserve-005-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-005-3b",
+        stageKey: "record-possible-wallet-interaction",
+        type: "decision",
+        title: "It is unclear whether a wallet approval occurred",
+        prompt: "The user cannot confirm whether they approved a wallet request. How should the uncertainty be documented?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-005-3b1", optionKey: "record-uncertainty-and-verified-facts", optionText: "Record the portal URL, approximate visit time, actions the user remembers and what remains uncertain. Preserve any genuine wallet notifications or transaction records without guessing.", feedback: "Correct. Separate observed facts from recollection and uncertainty. Do not claim an approval occurred unless there is evidence for it.", consequence: "Responders receive a truthful account and can assess available records.", nextStageId: "ev-preserve-005-caution", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-005-3b2", optionKey: "assume-no-approval", optionText: "Write that no approval occurred because the user does not remember approving anything.", feedback: "Lack of recollection is not proof that an approval did not happen. Record the uncertainty and let verified records inform the assessment.", consequence: "The incident report may contain an unsupported conclusion.", nextStageId: "ev-preserve-005-risk", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      { id: "ev-preserve-005-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 8, title: "Transaction evidence is preserved without exposing wallet secrets", prompt: "You preserved the transaction hash, network, relevant addresses, timestamps and original supporting records. You refused to share the recovery phrase or use the unsolicited portal. Keep the evidence securely stored, maintain a handling log and report through independently verified channels. Never include a seed phrase or private key in an incident report.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ev-preserve-005-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 54, title: "Some supporting context may be incomplete", prompt: "Preserve whatever original records remain, clearly identify edited copies and record gaps or uncertain actions. Do not invent transaction details or infer that an approval did or did not occur without supporting records. Keep wallet secrets out of the evidence collection.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ev-preserve-005-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 97, title: "Wallet access or evidence integrity may be at risk", prompt: "Stop sharing secrets and stop interacting with the recovery portal. If a recovery phrase or private key has already been exposed, treat the wallet as potentially compromised and seek help through independently verified wallet or platform guidance; do not reuse the exposed secret. Preserve the original messages, transaction identifiers and an honest record of actions taken. Never claim funds can be recovered solely because an online contact promises it.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
