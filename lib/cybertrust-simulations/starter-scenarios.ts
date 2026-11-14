@@ -42284,7 +42284,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ],
     stages: [
       {
-        id: "ev-preserve-018-start",
+        id: "ev-preserve-018-stage-start",
         stageKey: "start",
         stageOrder: 1,
         stageType: "decision",
@@ -42297,26 +42297,26 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             label: "Reset the handset immediately and reinstall the messaging app",
             consequence: "The reset may remove locally available evidence before the incident has been documented.",
             riskDelta: 20,
-            nextStageId: "ev-preserve-018-risk"
+            nextStageId: "ev-preserve-018-stage-risk"
           },
           {
             id: "b",
             label: "Record the timeline, preserve the handset’s current state, and alert the authorised incident handler",
             consequence: "The organisation begins a controlled response while retaining the device and incident details for examination.",
             riskDelta: -10,
-            nextStageId: "ev-preserve-018-device"
+            nextStageId: "ev-preserve-018-stage-device"
           },
           {
             id: "c",
             label: "Reply from a colleague’s phone pretending to be the attacker",
             consequence: "Uncontrolled engagement may alert the suspected attacker and create additional risks for staff and customers.",
             riskDelta: 15,
-            nextStageId: "ev-preserve-018-caution"
+            nextStageId: "ev-preserve-018-stage-caution"
           }
         ]
       },
       {
-        id: "ev-preserve-018-device",
+        id: "ev-preserve-018-stage-device",
         stageKey: "preserve-device",
         stageOrder: 2,
         stageType: "decision",
@@ -42329,26 +42329,26 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             label: "Keep it unchanged, restrict access, document visible details, and follow the authorised evidence procedure",
             consequence: "The device and its current state remain available for an appropriately authorised examination.",
             riskDelta: -10,
-            nextStageId: "ev-preserve-018-customers"
+            nextStageId: "ev-preserve-018-stage-customers"
           },
           {
             id: "b",
             label: "Remove the SIM, discard it, and use a replacement without recording anything",
             consequence: "You may lose or complicate evidence relating to the affected line and its handling.",
             riskDelta: 15,
-            nextStageId: "ev-preserve-018-caution"
+            nextStageId: "ev-preserve-018-stage-caution"
           },
           {
             id: "c",
             label: "Delete the WhatsApp installation so the attacker cannot access it",
             consequence: "Deleting the app can alter or remove locally available records and does not reliably contain an account takeover.",
             riskDelta: 20,
-            nextStageId: "ev-preserve-018-risk"
+            nextStageId: "ev-preserve-018-stage-risk"
           }
         ]
       },
       {
-        id: "ev-preserve-018-customers",
+        id: "ev-preserve-018-stage-customers",
         stageKey: "collect-customer-reports",
         stageOrder: 3,
         stageType: "decision",
@@ -42361,26 +42361,26 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             label: "Ask for permission, preserve the message context and timestamps, and limit collection to relevant information",
             consequence: "The organisation retains useful customer evidence while respecting privacy and minimising unnecessary data.",
             riskDelta: -10,
-            nextStageId: "ev-preserve-018-provider"
+            nextStageId: "ev-preserve-018-stage-provider"
           },
           {
             id: "b",
             label: "Ask customers to post their complete chats and bank statements publicly",
             consequence: "Sensitive customer information may be exposed and the evidence may be altered or spread beyond authorised responders.",
             riskDelta: 20,
-            nextStageId: "ev-preserve-018-risk"
+            nextStageId: "ev-preserve-018-stage-risk"
           },
           {
             id: "c",
             label: "Tell customers to delete the suspicious conversation after taking one cropped screenshot",
             consequence: "Deleting the original conversation may remove context and details that could be useful during investigation.",
             riskDelta: 15,
-            nextStageId: "ev-preserve-018-caution"
+            nextStageId: "ev-preserve-018-stage-caution"
           }
         ]
       },
       {
-        id: "ev-preserve-018-provider",
+        id: "ev-preserve-018-stage-provider",
         stageKey: "provider-escalation",
         stageOrder: 4,
         stageType: "decision",
@@ -42393,26 +42393,26 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             label: "Use independently obtained official provider channels, record case references, and follow the account holder’s identity-verification process",
             consequence: "Recovery is coordinated through a trusted route, with a documented record of provider instructions and actions.",
             riskDelta: -10,
-            nextStageId: "ev-preserve-018-success"
+            nextStageId: "ev-preserve-018-stage-success"
           },
           {
             id: "b",
             label: "Call the number in the fraudulent message and share the account holder’s details",
             consequence: "You may disclose sensitive information directly to the person behind the suspicious activity.",
             riskDelta: 25,
-            nextStageId: "ev-preserve-018-risk"
+            nextStageId: "ev-preserve-018-stage-risk"
           },
           {
             id: "c",
             label: "Assume the SIM was definitely swapped and publicly accuse a telecom employee",
             consequence: "The cause and responsible party have not been established; unsupported accusations can harm others and undermine a sound investigation.",
             riskDelta: 15,
-            nextStageId: "ev-preserve-018-caution"
+            nextStageId: "ev-preserve-018-stage-caution"
           }
         ]
       },
       {
-        id: "ev-preserve-018-success",
+        id: "ev-preserve-018-stage-success",
         stageKey: "success-outcome",
         stageOrder: 5,
         stageType: "outcome",
@@ -42423,7 +42423,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         isTerminal: true
       },
       {
-        id: "ev-preserve-018-caution",
+        id: "ev-preserve-018-stage-caution",
         stageKey: "caution-outcome",
         stageOrder: 6,
         stageType: "outcome",
@@ -42434,7 +42434,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         isTerminal: true
       },
       {
-        id: "ev-preserve-018-risk",
+        id: "ev-preserve-018-stage-risk",
         stageKey: "risk-outcome",
         stageOrder: 7,
         stageType: "outcome",
