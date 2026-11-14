@@ -44563,5 +44563,4 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         riskOutcomeScore: 90
       }
     ]
-  },
-]];
+  },];
