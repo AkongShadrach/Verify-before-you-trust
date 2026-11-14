@@ -45760,4 +45760,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-012",
+    categoryId: "identity-protection",
+    slug: "identity-used-for-unauthorised-loan-or-bnpl-credit",
+    title: "Someone Uses Your Identity to Obtain a Loan or Buy-Now-Pay-Later Credit Without Your Consent",
+    summary: "A lender or credit report shows a loan or instalment purchase you never requested. Verify the record, dispute it with the lender and relevant credit bureau, and protect your identity information.",
+    scenarioBrief: "You receive a repayment reminder from a fictional digital lender for a ₦75,000 loan. You have never borrowed from the company. A few days later, you notice an unfamiliar buy-now-pay-later instalment account in a credit report you obtained. A caller claiming to be from the lender says the fastest way to clear the matter is to send your BVN, NIN and an OTP to a WhatsApp number. You are worried that someone may have used your identity, but you have not yet confirmed whether the loan or instalment account is genuine, mistaken or fraudulent.",
+    learnerContext: "Do not assume that a reminder or unfamiliar credit entry proves identity theft; first verify the record. Contact the lender through independently accessed official channels and request the application, disbursement or purchase details, account identifiers, dates and the process for disputing an account you did not open. Do not disclose your BVN, NIN, password, PIN or OTP to an unsolicited caller or send identity documents to an unverified number. Submit a written dispute and retain its reference. If the entry appears in a credit report, contact the credit bureau through its independently verified channel and ask how to dispute inaccurate information. Preserve the original notices, report, correspondence and case references. Do not pay an alleged debt or agree to a repayment plan before the claim has been verified and the dispute process explained.",
+    difficulty: "advanced",
+    estimatedMinutes: 12,
+    learningObjectives: [
+      "Recognise unfamiliar loan and buy-now-pay-later entries as signals requiring verification.",
+      "Verify an alleged credit account directly with the lender using independently accessed channels.",
+      "Protect BVN, NIN and one-time passcodes from unsolicited callers.",
+      "Dispute inaccurate credit information with the lender and relevant credit bureau while preserving evidence."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 165,
+    evidencePrompts: [
+      {
+        id: "id-protect-012-evidence-1",
+        promptTitle: "A loan you do not recognise",
+        instructions: "Review the fictional repayment notice and identify what must be established before responding to the claim.",
+        simulatedEvidence: "SIMULATED SMS: PAYMENT REMINDER — Your loan account ending 7316 has an outstanding balance of ₦75,000. Pay today to avoid additional charges. You have never applied for a loan with this fictional lender. The message alone does not prove that the account exists or that your identity was used.",
+        analysisQuestions: [
+          {
+            id: "id-protect-012-q1",
+            question: "What is the safest first action?",
+            options: [
+              { id: "id-protect-012-q1-a", text: "Pay a small amount to show willingness to cooperate." },
+              { id: "id-protect-012-q1-b", text: "Contact the lender using independently verified official details and request information to verify the alleged account." },
+              { id: "id-protect-012-q1-c", text: "Reply to the SMS with your BVN so the lender can locate your record." }
+            ],
+            correctOptionId: "id-protect-012-q1-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-012-evidence-2",
+        promptTitle: "A caller requests BVN, NIN and an OTP",
+        instructions: "Assess the caller's request and choose the response that protects your identity credentials.",
+        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'We can cancel the loan if you send your BVN and NIN and read the OTP that will arrive. Use this WhatsApp number; do not visit the lender's office or call its published support line.'",
+        analysisQuestions: [
+          {
+            id: "id-protect-012-q2",
+            question: "Which response is safest?",
+            options: [
+              { id: "id-protect-012-q2-a", text: "Do not share the details or OTP; end the call and contact the lender through an independently verified channel." },
+              { id: "id-protect-012-q2-b", text: "Share the BVN but withhold the OTP." },
+              { id: "id-protect-012-q2-c", text: "Read the OTP because the caller promised to cancel the loan." }
+            ],
+            correctOptionId: "id-protect-012-q2-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-012-evidence-3",
+        promptTitle: "An unfamiliar entry appears in a credit report",
+        instructions: "Choose the steps that create a traceable dispute with the lender and credit bureau.",
+        simulatedEvidence: "SIMULATED CREDIT REPORT EXTRACT: Creditor: Example Digital Finance. Account type: Consumer instalment credit. Status: Active. Opened: 04 October. Balance: ₦42,500. You do not recognise the creditor or account. This fictional extract is not proof of who applied for the credit.",
+        analysisQuestions: [
+          {
+            id: "id-protect-012-q3",
+            question: "What should you do about the unfamiliar credit entry?",
+            options: [
+              { id: "id-protect-012-q3-a", text: "Ignore it because you did not apply for the account." },
+              { id: "id-protect-012-q3-b", text: "Post the full report and your identity details publicly to find the borrower." },
+              { id: "id-protect-012-q3-c", text: "Keep a copy of the report, dispute the account with the lender and contact the credit bureau through its verified channel to ask for its dispute process." }
+            ],
+            correctOptionId: "id-protect-012-q3-c"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-012-stage-1",
+        stageKey: "verify-unfamiliar-credit-account",
+        type: "decision",
+        title: "A repayment reminder for a loan you never took",
+        prompt: "You receive a repayment reminder for a loan you do not recognise. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "verify-lender",
+            optionText: "Contact the lender through independently verified official details and request the account and application information.",
+            feedback: "Correct. Verify the claim and its origin before paying, admitting liability or sharing additional information.",
+            consequence: "You begin a traceable inquiry into whether the account is genuine, mistaken or fraudulent.",
+            nextStageId: "id-protect-012-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "pay-token",
+            optionText: "Pay a small amount immediately to stop the lender from escalating the matter.",
+            feedback: "Do not pay an unfamiliar claim before verifying it and understanding the dispute process.",
+            consequence: "You may lose money or complicate the handling of a disputed account.",
+            nextStageId: "id-protect-012-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            optionKey: "send-bvn",
+            optionText: "Reply with your BVN so the sender can confirm your identity.",
+            feedback: "Do not send sensitive identity information in response to an unsolicited message.",
+            consequence: "Your personal information may be exposed to misuse.",
+            nextStageId: "id-protect-012-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-012-stage-2",
+        stageKey: "protect-identity-credentials",
+        type: "decision",
+        title: "The caller asks for an OTP",
+        prompt: "A caller offers to cancel the alleged loan if you provide your BVN, NIN and an OTP. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-and-verify",
+            optionText: "Refuse to disclose the details or OTP, end the call and contact the lender through its independently verified channel.",
+            feedback: "Correct. An OTP can authorise access or transactions, and an unsolicited caller has not established their authority.",
+            consequence: "You avoid handing over credentials and keep the investigation on a trusted channel.",
+            nextStageId: "id-protect-012-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "share-bvn-only",
+            optionText: "Share your BVN but keep the OTP private.",
+            feedback: "Your BVN and other identity details are sensitive. Do not disclose them to an unverified caller.",
+            consequence: "You expose personal information that could support further impersonation attempts.",
+            nextStageId: "id-protect-012-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            optionKey: "read-otp",
+            optionText: "Read the OTP because the caller says it is needed to cancel the loan.",
+            feedback: "Never disclose an OTP to an unsolicited caller. A promise to cancel an account does not make the request safe.",
+            consequence: "The caller may use the code to authorise an action.",
+            nextStageId: "id-protect-012-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 40
+          }
+        ]
+      },
+      {
+        id: "id-protect-012-stage-3",
+        stageKey: "dispute-credit-record",
+        type: "decision",
+        title: "An unfamiliar account appears in your credit report",
+        prompt: "You obtain a credit report and find an unfamiliar loan or instalment account. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "dispute-with-lender-and-bureau",
+            optionText: "Save the report, submit a written dispute to the lender, contact the credit bureau through its verified channel and retain both case references and responses.",
+            feedback: "Correct. Challenge the entry through the organisations responsible for the account and the credit information, and keep a clear record of each step.",
+            consequence: "The disputed account can be investigated through documented channels.",
+            nextStageId: "id-protect-012-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "ignore-credit-entry",
+            optionText: "Ignore the entry because you know you did not apply for the loan.",
+            feedback: "An unfamiliar entry may remain on a report until it is challenged and investigated.",
+            consequence: "Potentially inaccurate credit information may remain unresolved.",
+            nextStageId: "id-protect-012-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "publish-credit-report",
+            optionText: "Publish the full report, BVN and NIN online to identify whoever applied.",
+            feedback: "Do not expose sensitive identity or financial information publicly. Use private, verified complaint channels.",
+            consequence: "Your information may be exposed to additional misuse.",
+            nextStageId: "id-protect-012-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 40
+          }
+        ]
+      },
+      {
+        id: "id-protect-012-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "Your credit dispute is properly documented",
+        prompt: "You verified the claim with the lender, refused to disclose credentials, disputed the unfamiliar account and contacted the credit bureau through a verified channel. You retained the report, correspondence and case references for follow-up.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 90
+      },
+      {
+        id: "id-protect-012-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The unfamiliar credit entry remains unchallenged",
+        prompt: "You avoided sharing credentials but did not dispute the unfamiliar entry. Keep the report and submit a written dispute to the lender and relevant credit bureau, then retain the references and responses.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 55
+      },
+      {
+        id: "id-protect-012-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information is more exposed",
+        prompt: "Publishing your report and identity details creates an additional privacy risk. Remove the post if possible, report the exposure to the platform and continue the credit dispute privately through verified channels.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 20
+      }
+    ]
+  },
 ];
