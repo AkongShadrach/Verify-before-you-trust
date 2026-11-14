@@ -40373,4 +40373,181 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-008",
+    categoryId: "evidence-preservation",
+    slug: "preserve-sim-swap-mobile-money-evidence",
+    title: "Your Phone Suddenly Loses Network and Your Mobile Money Is Drained",
+    summary: "After an unexpected loss of mobile service and unauthorised mobile-money transactions, a customer must preserve phone and provider records without deleting messages, resetting the device or exposing verification codes.",
+    scenarioBrief: "You run a small provisions shop in Ugep, Cross River State. During the afternoon, your phone suddenly displays 'No service'. A few minutes later, a neighbour tells you that your mobile-money wallet appears to have sent funds to an unfamiliar number. You regain network service after contacting your network provider from another phone. You then notice a message about a SIM replacement that you did not request, an unfamiliar service notification and missed calls around the time the network disappeared. A friend suggests deleting the messages and resetting the phone before visiting the provider. You need to preserve the available records, report the suspected SIM-swap and unauthorised transactions through verified channels, and avoid making unsupported claims about who was responsible.",
+    learnerContext: "Suspected SIM-swap and mobile-money fraud • Small business owner in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve original SMS notifications, call records, transaction references and provider communications relevant to a suspected SIM-swap.",
+      "Record a reliable incident timeline, including the period of network loss and the time each record was collected.",
+      "Request preservation of relevant network and wallet records through verified provider channels.",
+      "Protect credentials and verification codes while avoiding unnecessary changes to the phone that may alter evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-008",
+        promptTitle: "Review the suspected SIM-swap and wallet incident",
+        instructions: "Examine the fictional phone notifications, transaction alert and incident notes. Identify which records should be preserved, what should be requested from the providers and which conclusions cannot yet be drawn. Never share an OTP, PIN or password as part of evidence collection.",
+        simulatedEvidence: [
+          {
+            label: "Fictional SIM replacement notification",
+            filename: "SIMULATED_sim_replacement_sms.txt",
+            content: "[SIMULATED SMS — FICTIONAL]\nReceived: 14 Nov 2026, 14:06 WAT (message displayed after service returned)\nSender: Network service notification\nText: 'Your SIM replacement request has been processed. If you did not request this, contact customer care.'\nCustomer statement: No replacement was requested or authorised by the customer.\nTraining note: Preserve the original message and available sender/time details. The notification alone does not identify who requested the replacement.",
+            simulated: true
+          },
+          {
+            label: "Fictional mobile-money transaction alert",
+            filename: "SIMULATED_wallet_debit_alert.txt",
+            content: "[SIMULATED WALLET ALERT — FICTIONAL]\nAlert displayed: 14 Nov 2026, 14:11 WAT\nTransaction reference: MM-REF-884201 (fictional)\nTransaction type: Wallet transfer\nAmount: ₦86,500\nRecipient: Unfamiliar wallet identifier ending 7314\nCustomer statement: Transfer was not authorised by the customer.\nTraining note: Preserve the alert and transaction reference. Obtain the provider's official transaction record through a verified channel.",
+            simulated: true
+          },
+          {
+            label: "Fictional phone incident notes",
+            filename: "SIMULATED_phone_network_timeline.txt",
+            content: "[SIMULATED CUSTOMER NOTES — FICTIONAL]\n13:52 WAT — Phone displayed 'No service' while customer was at the shop.\n14:02 WAT — Neighbour reported that a wallet transfer alert appeared on the customer's business number.\n14:06 WAT — SIM replacement notification became visible after network service returned.\n14:11 WAT — Wallet debit alert displayed.\n14:18 WAT — Customer called network provider using a relative's phone.\nDevice: Customer's usual Android handset.\nDevice reset or messages deleted: No, according to customer.\nTraining note: These are customer-recorded observations, not independently verified network timestamps.",
+            simulated: true
+          },
+          {
+            label: "Fictional provider contact record",
+            filename: "SIMULATED_provider_contact_log.txt",
+            content: "[SIMULATED PROVIDER CONTACT LOG — FICTIONAL]\nIncident reference: TEL-MM-2026-008\n14 Nov 2026, 14:18 WAT — Customer contacted network provider using a different phone.\nRequest: Investigate an unrecognised SIM replacement and preserve relevant SIM-change, account-access and network service records.\nWallet provider: Not yet contacted.\nProvider case number: Pending confirmation.\nCustomer was advised: Do not disclose PINs, passwords or one-time codes to callers or chat contacts.\nOutstanding: Obtain official case references and request wallet transaction records through independently verified provider channels.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-008-q1",
+            question: "Which evidence should the customer preserve immediately?",
+            options: [
+              { id: "ev-preserve-008-q1-a", text: "Original SMS notifications, wallet alerts and transaction references, call records, provider case details and a timeline of observed events" },
+              { id: "ev-preserve-008-q1-b", text: "Only screenshots of the current phone screen after deleting older messages" },
+              { id: "ev-preserve-008-q1-c", text: "The wallet PIN and any OTP received during the incident" }
+            ],
+            correctOptionId: "ev-preserve-008-q1-a",
+            explanation: "Preserve the original records and their available context, plus a factual timeline and provider case references. PINs and OTPs are secrets and must never be collected or shared as evidence."
+          },
+          {
+            id: "ev-preserve-008-q2",
+            question: "What is the best way to preserve records held by the mobile network and wallet providers?",
+            options: [
+              { id: "ev-preserve-008-q2-a", text: "Contact each provider through a verified channel, report the incident, record the case reference and request preservation of relevant SIM-change, access and transaction records" },
+              { id: "ev-preserve-008-q2-b", text: "Ask an unknown caller who claims to be an investigator to retrieve the records" },
+              { id: "ev-preserve-008-q2-c", text: "Assume the SMS notifications contain every record needed and make no provider report" }
+            ],
+            correctOptionId: "ev-preserve-008-q2-a",
+            explanation: "Providers may hold records not visible on the handset. Contact them through independently verified channels, keep case references and make a clear preservation request."
+          },
+          {
+            id: "ev-preserve-008-q3",
+            question: "What can be concluded from the SIM replacement notification and wallet debit alert alone?",
+            options: [
+              { id: "ev-preserve-008-q3-a", text: "They establish the identity of the person who arranged the SIM change and received the funds" },
+              { id: "ev-preserve-008-q3-b", text: "They are relevant indicators that should be preserved and investigated, but do not by themselves identify the person responsible" },
+              { id: "ev-preserve-008-q3-c", text: "They prove the handset itself was physically stolen" }
+            ],
+            correctOptionId: "ev-preserve-008-q3-b",
+            explanation: "Alerts are useful leads, not conclusive attribution. Preserve them and seek corroborating provider records before drawing conclusions about who acted."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-008-1",
+        stageKey: "network-loss-and-alerts",
+        type: "decision",
+        title: "Your phone suddenly loses network service",
+        prompt: "You discover a SIM replacement notification and an unfamiliar wallet debit alert. What should you do first to protect the evidence?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-008-1a", optionKey: "preserve-original-phone-records", optionText: "Keep the original notifications and call records, note the times and circumstances of the network loss, and avoid deleting messages or resetting the handset.", feedback: "Correct. Preserve the records as they exist and start a factual timeline. A reset or deletion could remove useful information.", consequence: "The handset retains relevant records while the incident timeline is documented.", nextStageId: "ev-preserve-008-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-008-1b", optionKey: "reset-phone-immediately", optionText: "Factory-reset the phone to remove anything the suspected attacker may have changed.", feedback: "Incorrect. A reset can destroy locally available records and does not reverse an unauthorised SIM change or wallet transfer.", consequence: "Potential evidence on the handset may be lost before it is documented.", nextStageId: "ev-preserve-008-risk", sortOrder: 2, isCorrect: false, riskDelta: 26 }
+        ]
+      },
+      {
+        id: "ev-preserve-008-2a",
+        stageKey: "document-the-timeline",
+        type: "decision",
+        title: "The incident timeline needs to be reliable",
+        prompt: "Your notes include the time the phone lost service, when the alerts appeared and when you called the provider. How should you record these details?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-008-2a1", optionKey: "record-source-and-time", optionText: "Record each event with its observed time, source and whether it is your observation, a third-party report or a provider-confirmed fact. Keep original alerts unchanged.", feedback: "Correct. A useful timeline distinguishes direct observations from information supplied by others and from facts confirmed by a provider.", consequence: "The incident chronology is clear about both evidence and uncertainty.", nextStageId: "ev-preserve-008-3a", sortOrder: 1, isCorrect: true, riskDelta: -9 },
+          { id: "ev-preserve-008-2a2", optionKey: "state-estimates-as-facts", optionText: "Adjust the times to make the events appear in a neat sequence and present them all as confirmed facts.", feedback: "Do not alter timestamps or upgrade estimates into verified facts. Record uncertainty transparently and preserve the original records.", consequence: "The timeline becomes unreliable and may conflict with provider records.", nextStageId: "ev-preserve-008-caution", sortOrder: 2, isCorrect: false, riskDelta: 16 }
+        ]
+      },
+      {
+        id: "ev-preserve-008-3a",
+        stageKey: "contact-providers",
+        type: "decision",
+        title: "Provider records may hold crucial details",
+        prompt: "You need information about the SIM replacement and the unauthorised wallet transfer. How should you proceed?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-008-3a1", optionKey: "verified-provider-preservation-request", optionText: "Use independently verified contact details to report the incidents to both providers, obtain case references and request preservation of relevant SIM-change, account-access and transaction records.", feedback: "Correct. Provider-held records may add detail that is not present on the handset. Keep the case references and note the request and response times.", consequence: "Both providers are formally notified and relevant records can be identified for review.", nextStageId: "ev-preserve-008-4a", sortOrder: 1, isCorrect: true, riskDelta: -11 },
+          { id: "ev-preserve-008-3a2", optionKey: "trust-unsolicited-investigator", optionText: "Send your SIM details, wallet PIN and OTP to a caller who promises to retrieve the records.", feedback: "Incorrect. An unsolicited caller is not a verified provider channel. Never disclose PINs or OTPs; use contact details independently confirmed from the provider.", consequence: "The caller may gain further access to the phone number or wallet.", nextStageId: "ev-preserve-008-risk", sortOrder: 2, isCorrect: false, riskDelta: 30 }
+        ]
+      },
+      {
+        id: "ev-preserve-008-4a",
+        stageKey: "secure-and-handover-records",
+        type: "decision",
+        title: "Prepare the evidence for an authorised review",
+        prompt: "You have preserved the handset records and obtained provider case references. What should your evidence handover contain?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-008-4a1", optionKey: "document-evidence-and-handover", optionText: "List each original alert and record, note how and when it was collected, retain transaction and case references, record who handled the handset and provide the material securely to an authorised investigator.", feedback: "Correct. Document the source and handling of each item, protect private information and keep the original records available for authorised examination.", consequence: "The evidence package has a traceable history and can be reviewed alongside provider records.", nextStageId: "ev-preserve-008-success", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-008-4a2", optionKey: "forward-everything-to-public-groups", optionText: "Forward all alerts, phone numbers and account details to public social-media groups to find the suspect.", feedback: "Avoid public disclosure of private customer and account information. Preserve records securely and share them only with appropriate authorised parties.", consequence: "Private information may be exposed and the investigation may be disrupted.", nextStageId: "ev-preserve-008-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-008-success",
+        stageKey: "evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The phone and provider evidence is preserved",
+        prompt: "The original phone notifications and call records remain available, the incident timeline distinguishes observations from confirmed facts, and both providers have been contacted through verified channels. Case references and preservation requests are recorded. The customer has not shared PINs or OTPs, and the evidence is ready for authorised review.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-008-caution",
+        stageKey: "evidence-gaps",
+        type: "outcome",
+        riskOutcomeScore: 55,
+        title: "Important evidence or privacy safeguards need attention",
+        prompt: "The incident can still be documented, but some records may be incomplete or private information may have been exposed unnecessarily. Stop further deletion or public sharing, record exactly what happened, preserve remaining original alerts and contact the providers through verified channels to request relevant records.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-008-risk",
+        stageKey: "account-and-evidence-risk",
+        type: "outcome",
+        riskOutcomeScore: 97,
+        title: "Further account exposure or evidence loss is possible",
+        prompt: "A reset, disclosure of secrets or interaction with an unverified caller may have increased the harm or removed useful records. Stop sharing codes and credentials, contact the network and wallet providers through independently verified channels, document all actions already taken and preserve any remaining original alerts and transaction references. Follow the providers' official account-protection and dispute processes.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
