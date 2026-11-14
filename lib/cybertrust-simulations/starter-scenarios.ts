@@ -38732,5 +38732,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "tender-award-046-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The alleged award remains unverified", prompt: "You have not established that the sender is authorised or that the award and fee are genuine. Keep all payments blocked, obtain written confirmation through the institution's established procurement channel and preserve the suspicious communication for review.", isEntry: false, stageOrder: 6, options: [] },
       { id: "tender-award-046-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been lost to a fake tender award", prompt: "Do not send any further money. Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Notify company management and the institution being impersonated. Preserve the award letter, sender details, messages, account information, transfer receipt and application records. Review whether other employees received similar notices and report the incident through appropriate organisational and official channels.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-electricity-disconnection-047",
+    categoryId: "business-protection",
+    slug: "fake-electricity-disconnection-business-payment-demand",
+    title: "A Fake Electricity Disconnection Notice Targets Your Business",
+    summary: "A person claiming to represent the electricity distribution company threatens to disconnect a business unless an urgent arrears payment is sent to an unfamiliar account.",
+    scenarioBrief: "You manage a small cold-room and food distribution business in Nigeria. Shortly before closing time, a person claiming to be from the electricity distribution company sends a WhatsApp message saying your premises will be disconnected within 30 minutes because of an outstanding bill. The message includes a photograph of a meter and a document showing your business address, but the account number and amount do not match the latest bill in your records. The sender demands ₦185,000 through a personal bank account and says the payment will be reflected later. A colleague reports that someone wearing a utility-style vest is waiting outside and offering to settle the matter immediately. Your business relies on refrigeration, so an interruption could cause losses. You must decide how to verify the claimed arrears, handle the person at the premises and protect the business from an urgent payment scam without ignoring a genuine electricity account issue.",
+    learnerContext: "Utility impersonation • Electricity billing fraud • On-site social engineering • Nigerian business continuity",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise warning signs in urgent electricity disconnection and arrears payment demands.",
+      "Verify account balances, meter details and disconnection notices using independently sourced distribution-company channels.",
+      "Avoid making payments to personal accounts or relying on unofficial agents and uniforms as proof of authority.",
+      "Preserve evidence, protect staff and escalate suspected impersonation or attempted fraud."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-electricity-disconnection-047",
+        promptTitle: "Inspect the electricity disconnection demand",
+        instructions: "Review the fictional WhatsApp notice and field-visit report. Identify inconsistencies and decide which facts must be confirmed before paying or allowing access.",
+        simulatedEvidence: [
+          {
+            label: "Fictional electricity disconnection WhatsApp notice",
+            filename: "SIMULATED_electricity_disconnection_notice.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nYour business premises will be disconnected in 30 minutes for unpaid arrears of ₦185,000. Pay now to the account below and send your receipt here so we can stop the disconnection. The official system will update later.\nTraining clues: extreme urgency; unfamiliar beneficiary; no independently verified bill or notice; request to send receipt to the sender.",
+            simulated: true
+          },
+          {
+            label: "Fictional business account comparison note",
+            filename: "SIMULATED_electricity_account_check.txt",
+            content: "[SIMULATED INTERNAL NOTE — FICTIONAL]\nLatest bill on file: Different amount and account reference from the message.\nSender's demand: ₦185,000 to a personal account.\nField visit: An unknown person in a utility-style vest is waiting outside and offers to collect payment.\nTraining clues: account mismatch; unverified collector; clothing is not proof of employment or authority.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-electricity-disconnection-047-q1",
+            question: "Which detail is the strongest reason to stop and verify the demand?",
+            options: [
+              { id: "fake-electricity-disconnection-047-q1-a", text: "The business depends on electricity for refrigeration" },
+              { id: "fake-electricity-disconnection-047-q1-b", text: "The amount and account reference conflict with the bill on file, and payment is demanded into a personal account under an extreme deadline" },
+              { id: "fake-electricity-disconnection-047-q1-c", text: "The sender knows the business address" }
+            ],
+            correctOptionId: "fake-electricity-disconnection-047-q1-b",
+            explanation: "The mismatch and unusual beneficiary are significant warning signs. A business address or meter photograph does not prove that the sender is authorised."
+          },
+          {
+            id: "fake-electricity-disconnection-047-q2",
+            question: "What is the safest way to confirm whether disconnection is genuinely scheduled?",
+            options: [
+              { id: "fake-electricity-disconnection-047-q2-a", text: "Call the number in the WhatsApp message and pay if the person repeats the account details" },
+              { id: "fake-electricity-disconnection-047-q2-b", text: "Pay the person outside because the vest shows that they work for the utility" },
+              { id: "fake-electricity-disconnection-047-q2-c", text: "Use the contact details on a previous verified bill or the distribution company's independently located official channel to check the account and notice" }
+            ],
+            correctOptionId: "fake-electricity-disconnection-047-q2-c",
+            explanation: "Use contact information already known to be genuine. Do not rely on a phone number or payment instruction supplied by the person making the demand."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "electricity-disconnection-047-1",
+        stageKey: "urgent-disconnection-warning",
+        type: "decision",
+        title: "A message threatens disconnection within 30 minutes",
+        prompt: "The sender demands ₦185,000 into a personal account, but the amount does not match the bill on file. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "electricity-disconnection-047-1a", optionKey: "verify-account-with-utility", optionText: "Do not transfer the money. Check the account and disconnection status through the distribution company's independently verified customer service channel or the contact details on a previous genuine bill.", feedback: "Correct. Verify the actual account balance and notice before acting on an urgent message.", consequence: "The business avoids paying an unverified collector.", nextStageId: "electricity-disconnection-047-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "electricity-disconnection-047-1b", optionKey: "pay-to-prevent-outage", optionText: "Pay immediately because losing electricity could spoil the business's refrigerated stock.", feedback: "The risk of an outage is real, but it does not authenticate a personal bank account or an inconsistent bill. Verify the demand urgently through a trusted channel.", consequence: "Company funds may be diverted to an impersonator.", nextStageId: "electricity-disconnection-047-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "electricity-disconnection-047-2a",
+        stageKey: "official-account-check",
+        type: "decision",
+        title: "The verified customer service channel cannot match the demand",
+        prompt: "The distribution company's verified customer service channel finds no matching disconnection notice for the amount quoted. The WhatsApp sender insists that the system is delayed. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "electricity-disconnection-047-2a1", optionKey: "request-official-account-confirmation", optionText: "Keep the payment blocked, request confirmation of the account status through the verified channel and ask for any genuine outstanding bill or notice to be issued through the established process.", feedback: "Correct. Do not let the sender's claim override the account information obtained independently.", consequence: "The business can address any genuine arrears without paying an unverified person.", nextStageId: "electricity-disconnection-047-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "electricity-disconnection-047-2a2", optionKey: "trust-system-delay-claim", optionText: "Pay the sender because the official system may not yet show a newly issued disconnection instruction.", feedback: "A claimed system delay is not proof of authority. Keep using the distribution company's independently verified process.", consequence: "The business may pay a fraudster while its real account remains unresolved.", nextStageId: "electricity-disconnection-047-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "electricity-disconnection-047-2b",
+        stageKey: "payment-or-access-risk",
+        type: "decision",
+        title: "The unknown collector is waiting outside",
+        prompt: "A colleague says the person in the utility-style vest is asking to enter the meter area and collect the payment. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "electricity-disconnection-047-2b1", optionKey: "deny-unverified-access-and-escalate", optionText: "Do not hand over cash, transfer funds or allow unsupervised access. Keep staff safe, ask the visitor to wait in a public area and verify their identity and work order through the distribution company's established channel.", feedback: "Correct. A uniform or identification card can be imitated. Verify the person's assignment before granting access or making payment.", consequence: "The business reduces both payment fraud and unauthorised access risk.", nextStageId: "electricity-disconnection-047-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "electricity-disconnection-047-2b2", optionKey: "allow-entry-and-settle", optionText: "Let the visitor enter and settle the matter directly because they appear to be a utility worker.", feedback: "Appearance alone does not establish identity or authority. Unverified access can expose staff, equipment and business premises to further risk.", consequence: "An impersonator may gain access or pressure staff into handing over money.", nextStageId: "electricity-disconnection-047-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "electricity-disconnection-047-3a",
+        stageKey: "report-utility-impersonation",
+        type: "decision",
+        title: "The distribution company says it did not send the demand",
+        prompt: "The verified customer service team confirms that the WhatsApp number and personal-account demand are not part of its authorised process. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "electricity-disconnection-047-3a1", optionKey: "preserve-and-report-utility-scam", optionText: "Preserve the message, phone number, payment details and visitor description. Report the impersonation to the distribution company and business management, and warn staff not to pay or grant access based on the message.", feedback: "Correct. Preserve evidence and alert the organisation so the attempt can be investigated and other staff protected.", consequence: "The business documents the attempt and reduces the chance of another employee being deceived.", nextStageId: "electricity-disconnection-047-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "electricity-disconnection-047-3a2", optionKey: "delete-message-and-ignore", optionText: "Delete the message and ignore the incident because the official account has no matching notice.", feedback: "The impersonation attempt may target other employees or nearby businesses. Preserve and report the evidence.", consequence: "Other staff may still act on the same fraudulent demand.", nextStageId: "electricity-disconnection-047-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "electricity-disconnection-047-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped an electricity payment impersonation attempt", prompt: "You checked the account through a verified channel, refused the personal-account demand and reported the suspicious visitor and message. Keep genuine bills and account references accessible, verify field staff and work orders before granting access, and use established payment channels for any confirmed charges.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "electricity-disconnection-047-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The demand has not been fully resolved", prompt: "You have not fully established whether there is a genuine account issue or reported the impersonation. Keep the disputed payment blocked, confirm the account balance through the distribution company's verified channel, preserve the message and report the suspicious contact to management and the utility.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "electricity-disconnection-047-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business may have paid or admitted an impersonator", prompt: "Stop further payments and prevent additional unauthorised access. If money was transferred, contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Notify business management and the distribution company through verified contacts. Preserve the messages, phone number, visitor description, payment receipt, account records and any available CCTV. Warn staff and review access procedures for utility workers and contractors.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
