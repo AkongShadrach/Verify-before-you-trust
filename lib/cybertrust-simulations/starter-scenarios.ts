@@ -45115,7 +45115,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "id": "id-protect-010-e1",
         "promptTitle": "Review the card and contact-change alert",
         "instructions": "Identify the reported changes and what still needs confirmation.",
-        "simulatedEvidence": "Bank notification: A replacement debit card request has been received. Your registered mobile number was also updated. If you did not request these changes, contact us using our official channels. The notification has not yet been independently checked.",
+        "simulatedEvidence": [
+          {
+            "label": "Review the card and contact-change alert",
+            "simulated": true,
+            "content": "Bank notification: A replacement debit card request has been received. Your registered mobile number was also updated. If you did not request these changes, contact us using our official channels. The notification has not yet been independently checked."
+          }
+        ],
         "analysisQuestions": [
           {
             "id": "id-protect-010-e1-q",
@@ -45134,7 +45140,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
                 "text": "It can be ignored because no money has left the account."
               }
             ],
-            "correctOptionId": "id-protect-010-e1-q-2"
+            "correctOptionId": "id-protect-010-e1-q-2",
+            "explanation": "The safest response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45142,7 +45149,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "id": "id-protect-010-e2",
         "promptTitle": "Evaluate the caller's reversal procedure",
         "instructions": "Identify the credentials the caller must not receive.",
-        "simulatedEvidence": "Caller: I can cancel the new card and restore your old phone number. Confirm your card PIN and read the OTP that has just arrived. Do not block the card yourself.",
+        "simulatedEvidence": [
+          {
+            "label": "Evaluate the caller's reversal procedure",
+            "simulated": true,
+            "content": "Caller: I can cancel the new card and restore your old phone number. Confirm your card PIN and read the OTP that has just arrived. Do not block the card yourself."
+          }
+        ],
         "analysisQuestions": [
           {
             "id": "id-protect-010-e2-q",
@@ -45161,7 +45174,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
                 "text": "Share neither credential; end the call and contact the bank independently."
               }
             ],
-            "correctOptionId": "id-protect-010-e2-q-3"
+            "correctOptionId": "id-protect-010-e2-q-3",
+            "explanation": "The safest response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       },
@@ -45169,7 +45183,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "id": "id-protect-010-e3",
         "promptTitle": "Prepare an account-security report",
         "instructions": "Choose the response that protects the account and preserves evidence.",
-        "simulatedEvidence": "You saved the alert and noted the call time. You can use the bank's official app, visit a branch or use the customer-care number printed on your bank card.",
+        "simulatedEvidence": [
+          {
+            "label": "Prepare an account-security report",
+            "simulated": true,
+            "content": "You saved the alert and noted the call time. You can use the bank's official app, visit a branch or use the customer-care number printed on your bank card."
+          }
+        ],
         "analysisQuestions": [
           {
             "id": "id-protect-010-e3-q",
@@ -45188,7 +45208,8 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
                 "text": "A verbal assurance from the caller without a formal report."
               }
             ],
-            "correctOptionId": "id-protect-010-e3-q-1"
+            "correctOptionId": "id-protect-010-e3-q-1",
+            "explanation": "The safest response verifies the claim through an independently obtained official channel, protects sensitive information and authentication codes, and preserves evidence for a documented follow-up.",
           }
         ]
       }
@@ -45204,6 +45225,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "stageOrder": 1,
         "options": [
           {
+            "id": "ct-identity-protection-010-independent-bank-contact",
             "optionKey": "independent-bank-contact",
             "optionText": "Use the bank's independently verified app, branch or official contact details to report the requests.",
             "feedback": "Correct. Verify the activity through a trusted channel you locate independently.",
@@ -45214,6 +45236,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "riskDelta": -15
           },
           {
+            "id": "ct-identity-protection-010-call-alert-number",
             "optionKey": "call-alert-number",
             "optionText": "Call the number in the unexpected alert and provide your account details.",
             "feedback": "A number in an unexpected message may not belong to the bank.",
@@ -45224,6 +45247,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "riskDelta": 20
           },
           {
+            "id": "ct-identity-protection-010-wait-for-card",
             "optionKey": "wait-for-card",
             "optionText": "Wait for the replacement card to arrive before acting.",
             "feedback": "Waiting may give an unauthorised change time to take effect.",
@@ -45245,6 +45269,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "stageOrder": 2,
         "options": [
           {
+            "id": "ct-identity-protection-010-refuse-credentials",
             "optionKey": "refuse-credentials",
             "optionText": "Refuse to disclose the PIN or OTP, end the call and report the request to the bank.",
             "feedback": "Correct. Never disclose authentication credentials to an unsolicited caller.",
@@ -45255,6 +45280,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "riskDelta": -15
           },
           {
+            "id": "ct-identity-protection-010-share-pin",
             "optionKey": "share-pin",
             "optionText": "Give the caller your PIN because they claim to be restoring your details.",
             "feedback": "A bank representative should not need you to disclose your PIN.",
@@ -45265,6 +45291,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "riskDelta": 40
           },
           {
+            "id": "ct-identity-protection-010-share-otp",
             "optionKey": "share-otp",
             "optionText": "Keep your PIN private but read the OTP to the caller.",
             "feedback": "An OTP is also a security credential and must not be shared.",
@@ -45286,6 +45313,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         "stageOrder": 3,
         "options": [
           {
+            "id": "ct-identity-protection-010-secure-review-report",
             "optionKey": "secure-review-report",
             "optionText": "Ask the bank to review and stop unauthorised pending changes where possible, secure the account, check recent activity and issue a complaint reference.",
             "feedback": "Correct. Request practical safeguards and a documented investigation.",
@@ -45296,6 +45324,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "riskDelta": -15
           },
           {
+            "id": "ct-identity-protection-010-only-request-new-card",
             "optionKey": "only-request-new-card",
             "optionText": "Ask only for another card without mentioning the changed phone number or caller.",
             "feedback": "The contact change and impersonation attempt may be part of the same incident.",
@@ -45306,6 +45335,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             "riskDelta": 15
           },
           {
+            "id": "ct-identity-protection-010-send-details-to-caller",
             "optionKey": "send-details-to-caller",
             "optionText": "Send card details and an identity document to the caller to complete the reversal.",
             "feedback": "Do not send credentials or identity documents to an unverified caller.",
