@@ -41070,4 +41070,170 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-012",
+    categoryId: "evidence-preservation",
+    slug: "pos-debit-dispute-preserve-transaction-and-cctv-records",
+    title: "The Customer Was Debited but the POS Shop Was Not Credited",
+    summary: "A customer presents a debit alert after a POS transaction, but the agent's settlement record does not show the expected credit. Preserve transaction evidence and time-sensitive CCTV without altering the terminal or exposing customer secrets.",
+    scenarioBrief: "You supervise a small POS outlet in Ugep, Cross River State. At 14:26 WAT, a customer says their bank account was debited for a ₦45,000 transaction, but your POS terminal displayed a failed or uncertain result and your outlet's settlement balance has not increased. The customer shows a bank alert on their phone. Your agent remembers that the terminal briefly displayed a response code, but the paper receipt is faint. The shop's CCTV system automatically overwrites older footage after a short retention period. The customer is upset and wants you to restart the terminal and try the transaction again. Your task is to preserve the records that genuinely exist, document the disagreement between sources, protect customer information and request relevant provider records through authorised channels.",
+    learnerContext: "POS transaction dispute • Small business in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve POS transaction references, terminal records, receipts and settlement information without changing the source device.",
+      "Secure relevant CCTV footage before routine overwrite and document who collected and handled it.",
+      "Record customer-provided evidence as a copy or observation rather than treating it as a verified bank record.",
+      "Maintain a factual timeline and evidence register while protecting PINs, OTPs and other sensitive customer data."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-012",
+        promptTitle: "Review the disputed POS transaction records",
+        instructions: "Compare the fictional customer alert, terminal note, settlement extract and CCTV retention notice. Identify what each item can establish, what remains unconfirmed and what should be preserved first.",
+        simulatedEvidence: [
+          {
+            label: "Customer-provided debit alert",
+            filename: "SIMULATED_customer_alert.txt",
+            content: "[SIMULATED CUSTOMER-PROVIDED ALERT — FICTIONAL]\nDisplayed time: 14 Nov 2026, 14:26 WAT\nAmount: NGN 45,000.00\nNarration: POS purchase\nDisplayed status: Debit alert received\nTransaction reference: Customer has not yet supplied a complete bank reference\nCollection note: Staff viewed the alert on the customer's phone; no copy has yet been collected with the customer's consent. This display alone does not establish settlement to the merchant.",
+            simulated: true
+          },
+          {
+            label: "POS terminal shift note",
+            filename: "SIMULATED_pos_shift_note.txt",
+            content: "[SIMULATED TERMINAL NOTE — FICTIONAL]\nOutlet: Ugep Main Market POS Desk\nTerminal ID: TERM-UGP-204 (fictional)\nApproximate transaction time: 14:26 WAT\nAmount entered: NGN 45,000.00\nOperator note: Screen briefly showed 'PROCESSING' then 'PLEASE CHECK STATUS'; no clear customer receipt printed\nRetrieval status: Original terminal journal not yet exported\nCaution: Do not restart, reset or run another charge merely to recreate the event.",
+            simulated: true
+          },
+          {
+            label: "Merchant settlement extract",
+            filename: "SIMULATED_settlement_extract.txt",
+            content: "[SIMULATED SETTLEMENT EXTRACT — FICTIONAL]\nSettlement window: 14 Nov 2026, 00:00–15:00 WAT\nMerchant account: ****4821 (masked fictional account)\nTransaction amount expected: NGN 45,000.00\nMatching credit: Not visible in the extract reviewed at 15:02 WAT\nExtract source: Merchant portal export; collector and export time to be recorded\nCaution: Absence from this extract does not alone prove the customer's bank debit failed or identify where funds are held.",
+            simulated: true
+          },
+          {
+            label: "CCTV retention notice",
+            filename: "SIMULATED_cctv_retention_notice.txt",
+            content: "[SIMULATED CCTV NOTICE — FICTIONAL]\nCamera: Counter-02\nRelevant period: 14 Nov 2026, 14:15–14:40 WAT\nSystem notice: Routine overwrite may occur in approximately 36 hours\nExport status: Not yet preserved\nAuthorised custodian: Shop manager\nCaution: Preserve only relevant footage using the approved export process; retain the original system record where possible and record any clock offset or export conversion.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-012-q1",
+            question: "Which evidence should receive urgent preservation attention because it may be overwritten?",
+            options: [
+              { id: "ev-preserve-012-q1-a", text: "Relevant CCTV footage, exported through the authorised process with its time range, collector and export details recorded" },
+              { id: "ev-preserve-012-q1-b", text: "Only a handwritten summary of what the camera probably recorded" },
+              { id: "ev-preserve-012-q1-c", text: "A new video recorded on a staff member's phone after the incident" }
+            ],
+            correctOptionId: "ev-preserve-012-q1-a",
+            explanation: "The CCTV system may overwrite the relevant period. Preserve the actual available footage promptly through an authorised process and document how the export was obtained."
+          },
+          {
+            id: "ev-preserve-012-q2",
+            question: "What does the missing merchant credit establish by itself?",
+            options: [
+              { id: "ev-preserve-012-q2-a", text: "It proves the customer was never debited" },
+              { id: "ev-preserve-012-q2-b", text: "It proves the POS operator deliberately took the money" },
+              { id: "ev-preserve-012-q2-c", text: "Only that the reviewed settlement extract did not show a matching credit at the time it was checked" }
+            ],
+            correctOptionId: "ev-preserve-012-q2-c",
+            explanation: "A single record has limits. Preserve the extract and request the relevant bank or payment-provider records before drawing conclusions about the transaction's final status."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-012-1",
+        stageKey: "uncertain-pos-result",
+        type: "decision",
+        title: "The customer shows a debit alert",
+        prompt: "The customer says ₦45,000 has left their account, but your terminal result is unclear and the merchant credit is not visible. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-012-1a", optionKey: "pause-and-preserve-existing-records", optionText: "Pause further transactions on this dispute, record the time and terminal ID, preserve the alert only with the customer's consent, and avoid restarting or resetting the terminal.", feedback: "Correct. Preserve the state and records that already exist. A repeat charge or reset could create a second transaction or destroy useful terminal information.", consequence: "The original incident remains documented without introducing avoidable changes.", nextStageId: "ev-preserve-012-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-012-1b", optionKey: "restart-and-repeat-payment", optionText: "Restart the terminal and immediately charge the customer again to see whether the first payment went through.", feedback: "Do not create a possible duplicate debit or alter the terminal before its available records are preserved. Follow the provider's approved transaction-status process.", consequence: "The customer may be charged again and original terminal information may be lost.", nextStageId: "ev-preserve-012-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-012-2a",
+        stageKey: "preserve-pos-source-records",
+        type: "decision",
+        title: "Preserve the terminal and merchant records",
+        prompt: "The terminal may contain a transaction journal, and the merchant portal has a settlement extract. How should you preserve them?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-012-2a1", optionKey: "authorised-export-and-register", optionText: "Ask the authorised terminal or provider administrator to preserve the relevant journal and reference through approved procedures; retain the settlement extract in its original exported form and record collector, time and source.", feedback: "Correct. Use authorised exports and retain source details. Do not alter the terminal or present a manually recreated record as an original.", consequence: "The terminal and merchant records can be compared later with their provenance documented.", nextStageId: "ev-preserve-012-3a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-012-2a2", optionKey: "rewrite-terminal-record", optionText: "Write a new terminal log from memory and label it as the original transaction journal.", feedback: "A memory-based note can be useful if clearly labelled as a witness note, but it is not the original terminal journal. Never misrepresent a reconstruction.", consequence: "Investigators may be misled about the source and reliability of the record.", nextStageId: "ev-preserve-012-caution", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ev-preserve-012-3a",
+        stageKey: "preserve-cctv-before-overwrite",
+        type: "decision",
+        title: "The CCTV may be overwritten",
+        prompt: "The relevant footage may be overwritten in about 36 hours. What is the best preservation action?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-012-3a1", optionKey: "authorised-cctv-export", optionText: "Have the authorised custodian export the relevant time window promptly, preserve the original recording where possible, and record the camera, time range, export method, collector and any known clock difference.", feedback: "Correct. Time-sensitive footage should be preserved before routine overwrite, with enough handling information to explain its origin and any timing limitations.", consequence: "Relevant CCTV is retained with its source and handling history documented.", nextStageId: "ev-preserve-012-4a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-012-3a2", optionKey: "wait-for-provider-response", optionText: "Wait several days for the bank to respond before doing anything with the CCTV.", feedback: "The retention notice gives a clear overwrite risk. Preserve relevant footage now through the authorised custodian while the payment provider investigation proceeds.", consequence: "The footage may be overwritten before anyone secures it.", nextStageId: "ev-preserve-012-caution", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-012-4a",
+        stageKey: "document-disputed-accounts-and-handover",
+        type: "decision",
+        title: "Prepare the evidence handover",
+        prompt: "The customer alert, terminal journal, settlement extract and CCTV are being collected. How should the incident record be completed?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-012-4a1", optionKey: "factual-timeline-and-controlled-handover", optionText: "Create a time-stamped factual timeline, label customer-viewed material as customer-provided, record each evidence item's source and handler, mask unnecessary personal data, and request the bank or payment provider's transaction status through official channels.", feedback: "Correct. Distinguish what each record actually shows from what remains unconfirmed. Keep access controlled and never request or record the customer's PIN or OTP.", consequence: "The dispute can be investigated using traceable evidence without exposing customer secrets or making premature accusations.", nextStageId: "ev-preserve-012-success", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-012-4a2", optionKey: "accuse-and-share-customer-alert", optionText: "Post the customer's alert and account details in a public group and accuse the bank or POS agent of stealing the money.", feedback: "Do not publish financial information or make unsupported accusations. Keep evidence restricted and use the bank, acquirer or payment provider's official dispute process.", consequence: "Customer privacy is breached and an unresolved transaction is misrepresented as proven wrongdoing.", nextStageId: "ev-preserve-012-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-012-success",
+        stageKey: "pos-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The POS dispute is documented and preserved",
+        prompt: "You avoided a repeat charge and did not reset the terminal. The available terminal and settlement records were preserved through authorised processes, the relevant CCTV was secured before overwrite, and the customer-provided alert was clearly labelled. The timeline and evidence register identify sources, collectors, times and handling history. The payment's final status remains subject to confirmation by the bank or payment provider.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-012-caution",
+        stageKey: "pos-evidence-gaps",
+        type: "outcome",
+        riskOutcomeScore: 58,
+        title: "Important evidence may be incomplete",
+        prompt: "Some source records may not have been preserved or may have been inaccurately described. Stop further changes, secure any remaining terminal, settlement and CCTV records through authorised procedures, label witness notes and copies accurately, and document what is missing and why. Do not claim that an original record exists if it was not retrieved.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-012-risk",
+        stageKey: "pos-dispute-escalated",
+        type: "outcome",
+        riskOutcomeScore: 96,
+        title: "The response created additional risk",
+        prompt: "A repeat charge, device reset or public disclosure may have complicated the dispute and exposed customer information. Stop further transactions related to the incident, preserve remaining records and document every action already taken. Contact the relevant bank or payment provider through official channels, protect the customer's privacy and avoid unsupported accusations.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
