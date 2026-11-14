@@ -43220,4 +43220,273 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-identity-protection-003",
+    categoryId: "identity-protection",
+    slug: "unknown-sim-card-registered-using-your-identity",
+    title: "You Discover an Unknown SIM Card Registered Using Your Identity",
+    summary: "While checking your mobile registration details through an official provider channel, you discover a phone number you do not recognise associated with your identity. You must verify the record, protect your information and report possible misuse.",
+    scenarioBrief: "You live in Ugep, Cross River State. You visit an authorised service centre for help with a routine mobile-line issue. During the enquiry, the provider's staff explain that their records show another mobile number associated with your identity details. You do not recognise the number and have never requested that SIM. You remember submitting an identity document during an earlier registration exercise, but you do not know whether a copy was mishandled or whether the record is an administrative error. You are concerned that someone could use the unknown line to impersonate you, receive calls or attempt to access services linked to your identity.",
+    learnerContext: "This is a suspected unauthorised SIM registration, not automatically a confirmed SIM swap or proof that a criminal has accessed your accounts. Establish what the provider's records actually show. Use an authorised provider channel, ask for the appropriate investigation and correction process, protect identity documents and account credentials, and preserve reference numbers and communications. Do not confront a suspected person, publish the unknown number with personal details, or share OTPs, NIN, BVN or identity-document images with unsolicited contacts.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise the difference between unauthorised SIM registration and a SIM-swap incident",
+      "Verify an unfamiliar number associated with an identity record through an authorised mobile-network provider channel",
+      "Request investigation and appropriate correction or disassociation of an unauthorised registration",
+      "Protect NIN details, identity documents and accounts that could be targeted through impersonation",
+      "Preserve provider references, dates, messages and factual incident notes for follow-up"
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "respond-to-unauthorised-sim-registration",
+    xpReward: 135,
+    evidencePrompts: [
+      {
+        id: "id-protect-003-provider-record",
+        promptTitle: "Unfamiliar number in a provider record",
+        instructions: "Review the fictional provider enquiry note. Identify what the provider has confirmed, what remains unknown, and which reference details should be preserved.",
+        simulatedEvidence: [
+          {
+            label: "Fictional provider enquiry note",
+            simulated: true,
+            content: "[SIMULATED PROVIDER ENQUIRY — FICTIONAL]\nDate: 14 November 2026\nCustomer: Training participant\nEnquiry: Customer does not recognise one number appearing in the provider's identity-registration records.\nKnown number: 0803 000 1122\nUnfamiliar number: 0908 000 7744\nProvider case reference: TEL-ID-2026-003\nStatus: Record referred for investigation; unauthorised registration not yet confirmed.\nTraining clue: A provider record requires investigation; it is not proof by itself of who created the record or how."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-003-q1",
+            question: "What can you safely conclude from this provider enquiry note?",
+            options: [
+              { id: "id-protect-003-a1", text: "A named individual definitely committed identity theft" },
+              { id: "id-protect-003-b1", text: "The provider record contains a number the customer does not recognise and the matter needs investigation" },
+              { id: "id-protect-003-c1", text: "The customer's bank account has definitely been taken over" },
+              { id: "id-protect-003-d1", text: "The unfamiliar number must belong to a SIM-swap attacker" }
+            ],
+            correctOptionId: "id-protect-003-b1",
+            explanation: "The record establishes an inconsistency that needs investigation. It does not identify who submitted the registration or prove that another account has been accessed."
+          }
+        ]
+      },
+      {
+        id: "id-protect-003-registration-request",
+        promptTitle: "A request to resend identity documents",
+        instructions: "Review the fictional follow-up message. Identify why the requested channel is unsafe and what an appropriate verification route would look like.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp message",
+            simulated: true,
+            content: "[SIMULATED MESSAGE]\nHello, we can remove the unknown SIM from your identity record quickly. Send your NIN slip, BVN and a selfie holding your ID to this WhatsApp number. Do not visit the service centre because the process will take too long.\nTraining clues: unsolicited helper; request for highly sensitive identity information; discouragement of independent provider verification."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-003-q2",
+            question: "Which response is safest?",
+            options: [
+              { id: "id-protect-003-a2", text: "Send the documents because the sender says they can remove the unknown number" },
+              { id: "id-protect-003-b2", text: "Send only the NIN slip and keep the BVN private" },
+              { id: "id-protect-003-c2", text: "Do not send documents; continue through the provider's authorised service centre or independently verified official support channel" },
+              { id: "id-protect-003-d2", text: "Post the message and your NIN publicly to warn others" }
+            ],
+            correctOptionId: "id-protect-003-c2",
+            explanation: "A person offering quick removal through an unsolicited chat has not established authority. Keep identity documents and financial identifiers private and use the provider's verified process."
+          }
+        ]
+      },
+      {
+        id: "id-protect-003-incident-log",
+        promptTitle: "Record of suspected unauthorised registration",
+        instructions: "Review the fictional incident log. Check whether it separates verified provider information from assumptions and preserves a useful follow-up reference.",
+        simulatedEvidence: [
+          {
+            label: "Fictional identity-protection incident log",
+            simulated: true,
+            content: "Incident reference: VBVT-ID-2026-003\nDate discovered: 14 November 2026\nDiscovery channel: Authorised provider service centre\nIssue: One unfamiliar number appears in the provider's identity-registration record\nProvider case reference: TEL-ID-2026-003\nInvestigation status: Pending\nIdentity documents sent to unsolicited WhatsApp contact: No\nSuspected person's identity: Unknown\nNext step: Follow up with the provider using the case reference and retain written responses."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-003-q3",
+            question: "Why is it important to record the investigation status as pending?",
+            options: [
+              { id: "id-protect-003-a3", text: "It distinguishes the provider's current finding from conclusions that have not yet been established" },
+              { id: "id-protect-003-b3", text: "It means the customer should stop following up" },
+              { id: "id-protect-003-c3", text: "It proves that the unknown number is harmless" },
+              { id: "id-protect-003-d3", text: "It allows the customer to accuse whoever owns the number" }
+            ],
+            correctOptionId: "id-protect-003-a3",
+            explanation: "Accurate incident records distinguish confirmed observations, pending enquiries and assumptions. This helps the provider investigate without unsupported accusations."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-003-stage-discovery",
+        stageKey: "discovery",
+        type: "decision",
+        title: "A number you do not recognise",
+        prompt: "The authorised provider service centre tells you that another phone number appears in its identity-registration records under your details. You have never used or requested that number. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "id-protect-003-discovery-a",
+            optionKey: "confirm-record",
+            optionText: "Ask the provider to explain the record, confirm the unfamiliar number and open an investigation using its official process. Request a case reference.",
+            feedback: "Correct. Establish exactly what the provider's record shows and obtain a traceable reference. Do not assume who caused the mismatch.",
+            consequence: "The issue is documented through an authorised provider channel.",
+            nextStageId: "id-protect-003-stage-message",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-003-discovery-b",
+            optionKey: "accuse-owner",
+            optionText: "Search social media for the owner of the unfamiliar number and publicly accuse that person of stealing your identity.",
+            feedback: "The record does not identify who submitted the registration. Public accusations can harm an innocent person and expose more personal information.",
+            consequence: "You risk spreading unverified claims instead of resolving the provider record.",
+            nextStageId: "id-protect-003-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          },
+          {
+            id: "id-protect-003-discovery-c",
+            optionKey: "ignore-record",
+            optionText: "Ignore the unfamiliar number because it is not the SIM currently inside your phone.",
+            feedback: "An unfamiliar registration associated with your identity deserves a documented enquiry even if your own SIM still works.",
+            consequence: "A possible identity-record problem remains unresolved.",
+            nextStageId: "id-protect-003-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "id-protect-003-stage-message",
+        stageKey: "unofficial-removal-offer",
+        type: "decision",
+        title: "Someone offers to remove the number",
+        prompt: "A WhatsApp contact claims they can remove the unfamiliar number quickly. They ask you to send your NIN slip, BVN and a selfie holding your identity document. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "id-protect-003-message-a",
+            optionKey: "send-documents",
+            optionText: "Send the documents because the person promises to resolve the issue faster than the provider.",
+            feedback: "An unsolicited helper has not established authority to process your identity record. Sending documents can create another identity-exposure risk.",
+            consequence: "Your identity information may be copied or misused.",
+            nextStageId: "id-protect-003-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 28
+          },
+          {
+            id: "id-protect-003-message-b",
+            optionKey: "use-official-channel",
+            optionText: "Do not send anything. Keep the message and continue the investigation through the provider's authorised service centre or independently verified official support channel.",
+            feedback: "Correct. Preserve the unsolicited request as a record, but do not share identity documents or financial identifiers with the sender.",
+            consequence: "You avoid a second identity-disclosure risk and retain useful evidence.",
+            nextStageId: "id-protect-003-stage-followup",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-003-message-c",
+            optionKey: "send-partial-details",
+            optionText: "Send a partly covered NIN slip so the person can identify the record.",
+            feedback: "A partly covered identity document can still reveal personal information and should not be sent to an unverified contact.",
+            consequence: "You disclose identity information outside the provider's authorised process.",
+            nextStageId: "id-protect-003-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 16
+          }
+        ]
+      },
+      {
+        id: "id-protect-003-stage-followup",
+        stageKey: "provider-investigation-followup",
+        type: "decision",
+        title: "The provider opens an investigation",
+        prompt: "The provider gives you a case reference and says the unfamiliar registration is being investigated. What should you do while waiting for the outcome?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "id-protect-003-followup-a",
+            optionKey: "document-and-follow-up",
+            optionText: "Keep the case reference, record dates and staff instructions, request the provider's official correction or disassociation process, and follow up through verified channels.",
+            feedback: "Correct. Keep a factual record and use the provider's documented process. Ask what steps are available to correct a registration that is confirmed to be unauthorised.",
+            consequence: "You maintain a traceable record while the provider investigates.",
+            nextStageId: "id-protect-003-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-003-followup-b",
+            optionKey: "publish-full-record",
+            optionText: "Publish your full identity details and both phone numbers online so the public can help investigate.",
+            feedback: "Publishing identity details can expose you to further misuse. Share relevant information only with authorised parties through appropriate channels.",
+            consequence: "Your personal information becomes more widely exposed.",
+            nextStageId: "id-protect-003-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-003-followup-c",
+            optionKey: "assume-resolved",
+            optionText: "Assume the number has been removed because the provider opened a case, and keep no records.",
+            feedback: "Opening a case is not the same as resolving it. Retain the reference and confirm the outcome before treating the matter as closed.",
+            consequence: "You may lose the ability to follow up on an unresolved identity-record issue.",
+            nextStageId: "id-protect-003-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "id-protect-003-stage-success",
+        stageKey: "success-outcome",
+        type: "outcome",
+        title: "The unfamiliar registration is under documented review",
+        prompt: "You verified the unfamiliar record through an authorised provider channel, obtained a case reference, refused to send identity documents to an unsolicited contact and kept a factual incident log. You will follow the provider's official investigation and correction process. The registration is not described as confirmed fraud until the provider establishes the facts.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-003-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The identity-record concern still needs follow-up",
+        prompt: "You have not fully documented or resolved the unfamiliar registration. Return to the provider through an authorised channel, preserve the case reference and any messages, avoid sharing identity documents with unofficial contacts, and ask how to confirm the final investigation outcome.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 48
+      },
+      {
+        id: "id-protect-003-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information may face further exposure",
+        prompt: "You ignored the unfamiliar registration or disclosed sensitive information to an unverified helper. Stop further disclosure, preserve the messages and call details, contact the provider through its official channel and explain exactly what happened. If identity documents or financial details were shared, tell the relevant institution and follow its protective guidance. Keep the provider case reference and do not make unsupported public accusations.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
