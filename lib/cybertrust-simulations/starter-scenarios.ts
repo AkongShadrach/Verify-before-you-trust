@@ -42989,10 +42989,10 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             id: "id-protect-002-q1",
             question: "What is the safest way to check whether the account-opening alert is genuine?",
             options: [
-              { id: "a", text: "Call the number in the SMS because it appears to be a bank alert" },
-              { id: "b", text: "Contact the bank through contact details independently obtained from its official website, app or trusted documents" },
-              { id: "c", text: "Reply with your BVN so the sender can locate the account" },
-              { id: "d", text: "Post the complete message and your personal details publicly" }
+              { id: "id-protect-002-evidence-option-1", text: "Call the number in the SMS because it appears to be a bank alert" },
+              { id: "id-protect-002-evidence-option-2", text: "Contact the bank through contact details independently obtained from its official website, app or trusted documents" },
+              { id: "id-protect-002-evidence-option-3", text: "Reply with your BVN so the sender can locate the account" },
+              { id: "id-protect-002-evidence-option-4", text: "Post the complete message and your personal details publicly" }
             ],
             correctOptionId: "b",
             explanation: "Sender names and message branding can be imitated. Independent contact details help you verify the claim without relying on a channel supplied by the suspicious message."
@@ -43015,10 +43015,10 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             id: "id-protect-002-q2",
             question: "Which response best protects the person's identity information?",
             options: [
-              { id: "a", text: "Send the requested details because the caller knows your name" },
-              { id: "b", text: "Read out an OTP but refuse to send the selfie" },
-              { id: "c", text: "End the unsolicited interaction, share no sensitive details, and verify directly with the bank through an official channel" },
-              { id: "d", text: "Send a photograph of your NIN slip with the number partly covered" }
+              { id: "id-protect-002-evidence-option-5", text: "Send the requested details because the caller knows your name" },
+              { id: "id-protect-002-evidence-option-6", text: "Read out an OTP but refuse to send the selfie" },
+              { id: "id-protect-002-evidence-option-7", text: "End the unsolicited interaction, share no sensitive details, and verify directly with the bank through an official channel" },
+              { id: "id-protect-002-evidence-option-8", text: "Send a photograph of your NIN slip with the number partly covered" }
             ],
             correctOptionId: "c",
             explanation: "An unsolicited caller's knowledge of your name does not prove their identity. Do not disclose authentication secrets or identity documents; verify independently."
@@ -43041,10 +43041,10 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             id: "id-protect-002-q3",
             question: "Why should the incident record state that the account has not yet been confirmed?",
             options: [
-              { id: "a", text: "Because an SMS alone does not establish that an account was actually opened" },
-              { id: "b", text: "Because the account holder should ignore all future bank alerts" },
-              { id: "c", text: "Because suspected identity misuse should never be reported" },
-              { id: "d", text: "Because the caller's claim is automatically correct if they know the person's name" }
+              { id: "id-protect-002-evidence-option-9", text: "Because an SMS alone does not establish that an account was actually opened" },
+              { id: "id-protect-002-evidence-option-10", text: "Because the account holder should ignore all future bank alerts" },
+              { id: "id-protect-002-evidence-option-11", text: "Because suspected identity misuse should never be reported" },
+              { id: "id-protect-002-evidence-option-12", text: "Because the caller's claim is automatically correct if they know the person's name" }
             ],
             correctOptionId: "a",
             explanation: "Good incident records distinguish observed messages and calls from facts independently confirmed by the institution."
