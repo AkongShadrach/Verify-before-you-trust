@@ -736,7 +736,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
 },
 {
   "id": "ct-sim-swap-001",
-  "categoryId": "account-security-and-hijacking",
+  "categoryId": "identity-protection",
   "slug": "sim-swap-sudden-network-loss",
   "title": "Your Phone Suddenly Loses Network Signal",
   "summary": "Your SIM stops connecting and password-reset messages begin arriving for accounts linked to your number.",
