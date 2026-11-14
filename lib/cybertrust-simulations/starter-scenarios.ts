@@ -40048,4 +40048,151 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ev-preserve-005-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 97, title: "Wallet access or evidence integrity may be at risk", prompt: "Stop sharing secrets and stop interacting with the recovery portal. If a recovery phrase or private key has already been exposed, treat the wallet as potentially compromised and seek help through independently verified wallet or platform guidance; do not reuse the exposed secret. Preserve the original messages, transaction identifiers and an honest record of actions taken. Never claim funds can be recovered solely because an online contact promises it.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-evidence-preservation-006",
+    categoryId: "evidence-preservation",
+    slug: "preserve-social-account-takeover-evidence",
+    title: "Your Social Media Account Starts Sending Messages You Did Not Write",
+    summary: "After suspicious login alerts and messages sent from a business social account, the owner must preserve evidence while securing the account through trusted recovery channels.",
+    scenarioBrief: "You help run a small fashion business in Port Harcourt. Customers begin calling to ask why the business Instagram account is requesting urgent transfers to a new bank account. You did not send those messages. You receive an email security alert showing a login from an unfamiliar device and a message from the platform asking whether the login was yours. A person claiming to be platform support then contacts you and asks for the one-time verification code to 'freeze the hacker'. You still have access to the account on one trusted device. You need to preserve the incident records, limit further harm and avoid destroying useful evidence.",
+    learnerContext: "Social media account incident • Small business in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Preserve authentic login alerts, account notifications, unauthorised messages and customer reports.",
+      "Record incident times, account identifiers, suspicious sessions and actions taken without exposing passwords or one-time codes.",
+      "Secure a compromised account through independently verified platform recovery and document evidence handling."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-006",
+        promptTitle: "Examine the suspected social media account takeover",
+        instructions: "Review the fictional account alerts and customer reports. Separate original platform records from claims made by an unsolicited contact, and identify what should be preserved before and during account recovery.",
+        simulatedEvidence: [
+          {
+            label: "Fictional platform security alert",
+            filename: "SIMULATED_social_login_alert.txt",
+            content: "[SIMULATED PLATFORM ALERT — FICTIONAL]\nAccount: @example_fashion_store\nAlert received: 14 Nov 2026, 08:12 WAT\nAlert type: New login detected\nDevice: Unknown Android device\nApproximate location shown: Unrecognised location\nAccount owner response: Login not recognised\nTraining note: Preserve the original alert and its delivery details. A displayed location may be approximate and should not be treated as conclusive attribution.",
+            simulated: true
+          },
+          {
+            label: "Fictional unauthorised direct message report",
+            filename: "SIMULATED_customer_message_report.txt",
+            content: "[SIMULATED CUSTOMER REPORT — FICTIONAL]\n14 Nov 2026, 08:19 WAT — Customer A reports receiving a message from @example_fashion_store requesting ₦45,000 to a new personal account for a 'limited stock reservation'.\n14 Nov 2026, 08:23 WAT — Customer B reports receiving the same message.\nMessage status: Still visible in customer chat at time of report.\nTraining clue: Record who supplied each report and when. Do not assume a customer screenshot alone proves the complete account activity.",
+            simulated: true
+          },
+          {
+            label: "Fictional support impersonation message",
+            filename: "SIMULATED_fake_platform_support.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nSender display name: Platform Account Recovery Team\nMessage received: 14 Nov 2026, 08:25 WAT\nText: 'We detected the hacker. Send us the six-digit code that has just arrived so we can freeze the account immediately.'\nTraining clue: An unsolicited contact asking for a one-time code is not a trusted recovery process. Preserve the message; never disclose the code.",
+            simulated: true
+          },
+          {
+            label: "Fictional evidence handling log",
+            filename: "SIMULATED_social_account_evidence_log.txt",
+            content: "[SIMULATED EVIDENCE LOG — FICTIONAL]\nIncident reference: SOC-INC-2026-006\nAccount identifier: @example_fashion_store\nAccount owner: Business operator\nFirst known alert: 14 Nov 2026, 08:12 WAT\nCustomer reports: Two reports received at 08:19 and 08:23 WAT\nOriginal platform alert and message records: To be preserved\nCollector and collection times: Pending\nRecovery actions and authorisation: Pending\nStorage location and access history: Pending\nSecrets such as password, recovery phrase and one-time code: Do not collect in this log.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-006-q1",
+            question: "Which records are most useful to preserve for the account-takeover report?",
+            options: [
+              { id: "ev-preserve-006-q1-a", text: "Original platform security alerts, account activity records available through the platform, unauthorised messages, suspicious URLs, customer reports and a timeline of actions" },
+              { id: "ev-preserve-006-q1-b", text: "Only the password and the one-time login code" },
+              { id: "ev-preserve-006-q1-c", text: "A newly typed summary that replaces all original alerts and messages" }
+            ],
+            correctOptionId: "ev-preserve-006-q1-a",
+            explanation: "Preserve authentic alerts and message records, plus reports from affected customers and a factual timeline. Passwords and one-time codes are credentials, not evidence to collect or share."
+          },
+          {
+            id: "ev-preserve-006-q2",
+            question: "How should the owner respond to the person requesting the six-digit code?",
+            options: [
+              { id: "ev-preserve-006-q2-a", text: "Send the code because the sender claims to be platform support" },
+              { id: "ev-preserve-006-q2-b", text: "Do not share the code. Preserve the request and use the platform's independently accessed official recovery process" },
+              { id: "ev-preserve-006-q2-c", text: "Post the code publicly so other users can confirm whether it is genuine" }
+            ],
+            correctOptionId: "ev-preserve-006-q2-b",
+            explanation: "A one-time code can authorise account access or changes. Never disclose it to an unsolicited contact. Preserve the demand and access recovery from the platform directly."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-006-1",
+        stageKey: "unexpected-account-activity",
+        type: "decision",
+        title: "Customers report messages you did not send",
+        prompt: "Two customers say your business account is requesting transfers to a new personal account. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-006-1a", optionKey: "record-and-preserve-alerts", optionText: "Preserve the original security alert and available unauthorised message records, record when each customer reported the issue, and begin an incident timeline.", feedback: "Correct. Preserve the original records and record the source and time of each report before relying on summaries or assumptions.", consequence: "The incident has an initial evidence record that can be updated as more information is verified.", nextStageId: "ev-preserve-006-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-006-1b", optionKey: "delete-all-suspicious-messages", optionText: "Delete the suspicious messages immediately so customers will not see them again.", feedback: "Removing harmful messages may be necessary through an authorised platform process, but first preserve relevant records where safely possible and document any removal action. Do not destroy the only evidence.", consequence: "Important message context may be lost if records are deleted without preservation.", nextStageId: "ev-preserve-006-caution", sortOrder: 2, isCorrect: false, riskDelta: 16 }
+        ]
+      },
+      {
+        id: "ev-preserve-006-2a",
+        stageKey: "one-time-code-demand",
+        type: "decision",
+        title: "A supposed support agent requests your code",
+        prompt: "A stranger says they can freeze the hacker if you send the six-digit code that just arrived. What do you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-006-2a1", optionKey: "refuse-code-preserve-message", optionText: "Do not share the code. Preserve the request and access the platform's recovery process independently through its official app or website.", feedback: "Correct. A one-time code can grant access or authorise changes. The request itself can be retained as evidence of a support impersonation attempt.", consequence: "You avoid giving the stranger a means to access or change the account.", nextStageId: "ev-preserve-006-3a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-006-2a2", optionKey: "send-code-to-support", optionText: "Send the code because the person knows about the suspicious login.", feedback: "Knowledge of an alert does not prove the sender is platform support. Never disclose one-time codes to unsolicited contacts.", consequence: "The stranger may use the code to access or alter the account.", nextStageId: "ev-preserve-006-risk", sortOrder: 2, isCorrect: false, riskDelta: 28 }
+        ]
+      },
+      {
+        id: "ev-preserve-006-2b",
+        stageKey: "account-access-lost",
+        type: "decision",
+        title: "You can no longer access the account",
+        prompt: "The password has been changed and your trusted device is signed out. What should you do next?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-006-2b1", optionKey: "preserve-existing-alerts-and-use-official-recovery", optionText: "Keep the original security emails and customer reports, record when access was lost, and start account recovery through the platform's independently accessed official process.", feedback: "Correct. Preserve what remains available and document the loss of access. Use the platform's genuine recovery route rather than contacts sent by the suspected attacker.", consequence: "The recovery attempt is documented and the evidence is not replaced with unverified claims.", nextStageId: "ev-preserve-006-3b", sortOrder: 1, isCorrect: true, riskDelta: -6 },
+          { id: "ev-preserve-006-2b2", optionKey: "pay-recovery-contact", optionText: "Pay an online recovery agent who promises to restore the account immediately.", feedback: "Unsolicited recovery agents may be scammers. Do not provide credentials or money to them; use the platform's independently verified recovery process.", consequence: "You may lose money or expose more account information.", nextStageId: "ev-preserve-006-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-006-3a",
+        stageKey: "secure-account-and-log-actions",
+        type: "decision",
+        title: "You still have access on one trusted device",
+        prompt: "The platform's official security settings show an unfamiliar active session. What should you do while preserving a record of the incident?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-006-3a1", optionKey: "capture-session-details-then-secure", optionText: "Record the visible session details and time through the approved process, then use the platform's official security controls to secure the account and revoke unfamiliar sessions. Log each action and its time.", feedback: "Correct. Capture relevant available details first where safe, then take protective action through the trusted platform interface and document what changed.", consequence: "The account is secured while the response record shows the observed session and subsequent actions.", nextStageId: "ev-preserve-006-safe", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-006-3a2", optionKey: "leave-session-active-for-proof", optionText: "Leave the unfamiliar session active for several days so you can collect more evidence.", feedback: "Do not leave a suspected attacker with continued access merely to gather more evidence. Preserve available details promptly, then secure the account through official controls.", consequence: "The attacker may continue messaging customers or changing account settings.", nextStageId: "ev-preserve-006-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-006-3b",
+        stageKey: "document-recovery-and-evidence-gap",
+        type: "decision",
+        title: "The account is not yet recovered",
+        prompt: "You have saved the security emails and customer reports, but cannot access the account's activity page. How should you document the evidence gap?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-006-3b1", optionKey: "label-available-records-and-limitations", optionText: "Record which alerts and customer reports are available, who supplied them and when, and state that the platform activity page has not yet been accessed.", feedback: "Correct. Clearly distinguish available evidence from records that are not yet accessible. Update the report if official recovery later provides additional records.", consequence: "The incident report remains accurate despite the loss of account access.", nextStageId: "ev-preserve-006-caution", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-006-3b2", optionKey: "invent-session-details", optionText: "Estimate the attacker's device and location and record the estimates as confirmed platform findings.", feedback: "Do not invent technical findings. Record only what the platform alert actually shows and label any uncertainty or estimate clearly.", consequence: "The incident record may mislead reviewers and compromise its reliability.", nextStageId: "ev-preserve-006-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      { id: "ev-preserve-006-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 9, title: "The account is secured and the evidence is traceable", prompt: "You preserved the original security alert, customer reports and available account-session details, refused to disclose the one-time code and secured the account through official controls. Keep the records in approved restricted storage, log recovery and session-revocation actions, notify affected customers through a verified channel and report the incident to the platform as appropriate.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ev-preserve-006-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 53, title: "Some account records remain unavailable", prompt: "Keep the original alerts and customer reports unchanged, document the loss of account access and identify which platform records remain unavailable. Continue recovery through independently verified official channels and update the evidence record when genuine additional information becomes available.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ev-preserve-006-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 96, title: "The account or its evidence may be further compromised", prompt: "Stop sharing codes or credentials and stop engaging with unsolicited recovery contacts. Use the platform's independently accessed recovery process, preserve remaining genuine alerts and reports, and document any code disclosure, session change or other action honestly. Warn customers through a verified alternative channel and do not fabricate account activity or attribution.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
