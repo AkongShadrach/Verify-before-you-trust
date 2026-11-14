@@ -42175,4 +42175,275 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-evidence-preservation-018",
+    categoryId: "evidence-preservation",
+    slug: "whatsapp-account-takeover-after-sim-swap",
+    title: "A SIM Swap Locks You Out of the Business WhatsApp Account",
+    summary: "A staff member suddenly loses mobile network service and discovers that the business WhatsApp account has been registered on another device. Customers report receiving urgent requests to transfer money. The learner must preserve account, message, telecom, and customer evidence while coordinating safe containment.",
+    scenarioBrief: "You manage customer enquiries for a small electronics distributor in Port Harcourt. At 10:15 a.m., your phone displays “No service” even though nearby colleagues have network coverage. Minutes later, a customer calls the office to confirm a WhatsApp message asking them to pay ₦240,000 to a new account to complete an order. Another customer reports receiving the same request. You can no longer access the business WhatsApp account, and the profile still displays the company logo. Your manager asks you to help preserve evidence and coordinate a response without destroying chat history or exposing more customers.",
+    learnerContext: "You are assisting the organisation’s authorised incident handler. You can access the affected phone, the company’s email and order records, reports from customers, and the business mobile line’s account information through authorised channels. Preserve what is available, record times and actions, and coordinate with the mobile network operator and WhatsApp through independently accessed official support routes. Do not confront the suspected attacker or ask customers to send money to test the account.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Preserve the affected device, available chat records, screenshots, and account alerts without resetting or wiping the phone",
+      "Create a time-stamped record of network loss, account takeover indicators, customer reports, and response actions",
+      "Collect customer-provided evidence safely while minimising unnecessary disclosure of personal and financial information",
+      "Coordinate SIM and account recovery through independently accessed official provider channels",
+      "Maintain an evidence register and distinguish observed facts from assumptions about how the takeover occurred"
+    ],
+    moduleSlug: "evidence-preservation",
+    lessonId: "preserve-mobile-and-messaging-evidence",
+    xpReward: 130,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-018-device",
+        title: "Affected phone and network-loss timeline",
+        description: "The affected handset, visible network status, device details, and a time-stamped account of when service disappeared and what happened next.",
+        evidenceType: "device-record",
+        simulatedContent: "Device: Android handset used by the customer service manager\nBusiness line: +234 80X XXX 4412\nFirst observed network loss: 14 November 2026, 10:15 WAT\nNearby colleagues: network service available\nWhatsApp access: business account no longer accessible on the original handset\nDevice status: powered on; not factory-reset; no forensic extraction performed.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-018-q1",
+            question: "What is the safest immediate evidence-preservation step for the affected handset?",
+            options: [
+              { id: "a", text: "Factory-reset the phone and reinstall WhatsApp" },
+              { id: "b", text: "Keep the device in its current state, document observations and times, and follow the authorised incident handler’s evidence procedure" },
+              { id: "c", text: "Delete all old chats to make room for recovery" },
+              { id: "d", text: "Hand the unlocked phone to every staff member so they can inspect it" }
+            ],
+            correctOptionId: "b",
+            explanation: "Resetting or casually altering the device can destroy useful information. Preserve its current state, restrict access, document actions, and use an authorised procedure for any technical examination."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-customer",
+        title: "Customer reports and fraudulent payment request",
+        description: "Original customer-submitted messages and screenshots, collected with permission and stored with unnecessary personal and financial details restricted.",
+        evidenceType: "customer-report",
+        simulatedContent: "Customer A report received: 10:27 WAT\nMessage shown: “Our payment account has changed. Transfer ₦240,000 now to avoid delaying your order.”\nCustomer B report received: 10:34 WAT\nMessage shown: “Please complete payment today. Do not call the office; our lines are busy.”\nReported beneficiary: Bright Star Ventures\nAccount details: partially redacted in this training record\nBoth customers state that the messages came from the company’s familiar WhatsApp profile.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-018-q2",
+            question: "How should customer evidence be collected and retained?",
+            options: [
+              { id: "a", text: "Ask customers to forward everything to a public group for quick review" },
+              { id: "b", text: "Obtain the customers’ permission, preserve original message details where possible, record receipt times, and restrict access to relevant data" },
+              { id: "c", text: "Ask customers to delete the messages after sending screenshots" },
+              { id: "d", text: "Collect customers’ banking passwords to confirm whether they paid" }
+            ],
+            correctOptionId: "b",
+            explanation: "Permission, original context, accurate timestamps, and data minimisation help preserve useful evidence while protecting customers’ privacy."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-provider",
+        title: "Mobile network and account recovery records",
+        description: "Records of authorised communications with the mobile network operator and messaging platform, including reference numbers, times, and instructions received.",
+        evidenceType: "provider-record",
+        simulatedContent: "Network issue reported through the operator’s independently obtained customer-care channel: 10:42 WAT\nProvider reference: SIM-CASE-2026-11482\nCustomer-care instruction: account holder must complete identity verification before SIM replacement\nWhatsApp account recovery request: not yet submitted\nNo staff member has contacted the number supplied in the suspicious customer messages.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-018-q3",
+            question: "Which details should be retained from the provider recovery process?",
+            options: [
+              { id: "a", text: "Only the name of the person who answered the call" },
+              { id: "b", text: "The independently sourced contact route, date and time, case reference, account holder, and instructions received" },
+              { id: "c", text: "A staff member’s guess about which telecom employee caused the incident" },
+              { id: "d", text: "The account holder’s identity documents in an unrestricted shared folder" }
+            ],
+            correctOptionId: "b",
+            explanation: "A precise provider-contact log supports follow-up and accountability. Sensitive identity records should be handled only through approved secure processes."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-register",
+        title: "Incident evidence register",
+        description: "A restricted register linking each evidence item to its source, collector, collection time, storage location, integrity checks, and authorised access history.",
+        evidenceType: "incident-record",
+        simulatedContent: "Incident reference: VBVT-2026-1114-018\nEvidence items: affected handset observation log; customer A report; customer B report; mobile operator case reference; order and payment-change records\nIncident coordinator: authorised operations manager\nCollection window: 10:15–11:05 WAT\nStorage: restricted incident folder\nKnown gaps: no confirmed technical cause; no confirmed payment loss at time of initial report.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-018-q4",
+            question: "Why should the incident report distinguish confirmed facts from suspected causes?",
+            options: [
+              { id: "a", text: "Because a SIM swap is already proven whenever a phone loses service" },
+              { id: "b", text: "Because accurate reporting prevents assumptions from being presented as evidence and helps investigators test competing explanations" },
+              { id: "c", text: "Because suspected causes should never be recorded" },
+              { id: "d", text: "Because the organisation should publish its theory before checking provider records" }
+            ],
+            correctOptionId: "b",
+            explanation: "Network loss and account takeover indicators justify investigation, but they do not alone prove the exact method or responsible party."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-018-start",
+        stageKey: "start",
+        stageOrder: 1,
+        stageType: "decision",
+        title: "Customers report urgent payment requests",
+        narrative: "Your phone has lost network service, and two customers say the company’s WhatsApp profile is requesting payment to a new account. The manager wants to know whether to reset the phone and warn customers.",
+        decisionPrompt: "What should you do first?",
+        choices: [
+          {
+            id: "a",
+            label: "Reset the handset immediately and reinstall the messaging app",
+            consequence: "The reset may remove locally available evidence before the incident has been documented.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-018-risk"
+          },
+          {
+            id: "b",
+            label: "Record the timeline, preserve the handset’s current state, and alert the authorised incident handler",
+            consequence: "The organisation begins a controlled response while retaining the device and incident details for examination.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-018-device"
+          },
+          {
+            id: "c",
+            label: "Reply from a colleague’s phone pretending to be the attacker",
+            consequence: "Uncontrolled engagement may alert the suspected attacker and create additional risks for staff and customers.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-018-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-device",
+        stageKey: "preserve-device",
+        stageOrder: 2,
+        stageType: "decision",
+        title: "Preserve the affected phone",
+        narrative: "The handset remains powered on. You can see the time of network loss, but you do not yet know why the line stopped working.",
+        decisionPrompt: "How should you handle the handset?",
+        choices: [
+          {
+            id: "a",
+            label: "Keep it unchanged, restrict access, document visible details, and follow the authorised evidence procedure",
+            consequence: "The device and its current state remain available for an appropriately authorised examination.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-018-customers"
+          },
+          {
+            id: "b",
+            label: "Remove the SIM, discard it, and use a replacement without recording anything",
+            consequence: "You may lose or complicate evidence relating to the affected line and its handling.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-018-caution"
+          },
+          {
+            id: "c",
+            label: "Delete the WhatsApp installation so the attacker cannot access it",
+            consequence: "Deleting the app can alter or remove locally available records and does not reliably contain an account takeover.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-018-risk"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-customers",
+        stageKey: "collect-customer-reports",
+        stageOrder: 3,
+        stageType: "decision",
+        title: "Collect customer evidence safely",
+        narrative: "Two customers are willing to help. One has a screenshot; the other can still see the suspicious conversation in their chat history.",
+        decisionPrompt: "What is the best way to collect their reports?",
+        choices: [
+          {
+            id: "a",
+            label: "Ask for permission, preserve the message context and timestamps, and limit collection to relevant information",
+            consequence: "The organisation retains useful customer evidence while respecting privacy and minimising unnecessary data.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-018-provider"
+          },
+          {
+            id: "b",
+            label: "Ask customers to post their complete chats and bank statements publicly",
+            consequence: "Sensitive customer information may be exposed and the evidence may be altered or spread beyond authorised responders.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-018-risk"
+          },
+          {
+            id: "c",
+            label: "Tell customers to delete the suspicious conversation after taking one cropped screenshot",
+            consequence: "Deleting the original conversation may remove context and details that could be useful during investigation.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-018-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-provider",
+        stageKey: "provider-escalation",
+        stageOrder: 4,
+        stageType: "decision",
+        title: "Escalate through trusted provider channels",
+        narrative: "The company needs to secure the mobile line and recover the messaging account. The suspicious messages include a phone number, but the organisation also has the mobile operator’s established customer-care details.",
+        decisionPrompt: "Which route should you use?",
+        choices: [
+          {
+            id: "a",
+            label: "Use independently obtained official provider channels, record case references, and follow the account holder’s identity-verification process",
+            consequence: "Recovery is coordinated through a trusted route, with a documented record of provider instructions and actions.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-018-success"
+          },
+          {
+            id: "b",
+            label: "Call the number in the fraudulent message and share the account holder’s details",
+            consequence: "You may disclose sensitive information directly to the person behind the suspicious activity.",
+            riskDelta: 25,
+            nextStageId: "ev-preserve-018-risk"
+          },
+          {
+            id: "c",
+            label: "Assume the SIM was definitely swapped and publicly accuse a telecom employee",
+            consequence: "The cause and responsible party have not been established; unsupported accusations can harm others and undermine a sound investigation.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-018-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-018-success",
+        stageKey: "success-outcome",
+        stageOrder: 5,
+        stageType: "outcome",
+        outcome: "success",
+        title: "The takeover is documented and safely escalated",
+        narrative: "You preserve the affected handset’s current state, record the network-loss and account-access timeline, collect customer reports with permission, and log the mobile operator’s case reference. The organisation warns customers through trusted channels not to act on payment-change messages, coordinates account recovery through independently obtained provider channels, and maintains a restricted evidence register. The suspected SIM-swap method remains a hypothesis until supported by provider and technical records.",
+        riskDelta: -20,
+        isTerminal: true
+      },
+      {
+        id: "ev-preserve-018-caution",
+        stageKey: "caution-outcome",
+        stageOrder: 6,
+        stageType: "outcome",
+        outcome: "caution",
+        title: "The response needs stronger evidence controls",
+        narrative: "Some records may be incomplete, or staff have made assumptions before the provider investigation is complete. Pause further handling, preserve remaining material, document every action already taken, and ask the authorised incident handler to close the evidence gaps and coordinate recovery.",
+        riskDelta: 5,
+        isTerminal: true
+      },
+      {
+        id: "ev-preserve-018-risk",
+        stageKey: "risk-outcome",
+        stageOrder: 7,
+        stageType: "outcome",
+        outcome: "risk",
+        title: "Evidence and customer safety may have been compromised",
+        narrative: "Resetting the handset, deleting conversations, sharing sensitive customer information, or contacting an unverified number can weaken the evidence trail and increase harm. Stop unauthorised actions, preserve remaining records, notify the incident handler, and coordinate urgent line and account protection through independently verified provider channels.",
+        riskDelta: 25,
+        isTerminal: true
+      }
+    ]
+  },
 ];
