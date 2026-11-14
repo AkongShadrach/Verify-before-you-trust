@@ -16,6 +16,7 @@ const categories = [
   { id: "crypto-wallet-and-pi-network-safety", label: "Crypto and Pi Network" },
   { id: "social-engineering", label: "Social engineering" },
   { id: "business-protection", label: "Business protection" },
+  { id: "identity-protection", label: "Identity protection" },
   { id: "evidence-preservation", label: "Evidence preservation" },
 ];
 
@@ -25,7 +26,19 @@ export default function CyberTrustSimulationCentrePage() {
   const [scrollToLibrary, setScrollToLibrary] = useState(false);
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
-    () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => category === "all" || scenario.categoryId === category),
+    () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => {
+      // Keep the canonical SIM-swap scenario in Identity Protection only.
+      if (scenario.slug === "sim-swap-sudden-network-loss") {
+        return category === "all" || category === "identity-protection";
+      }
+      // This older duplicate draft remains in the master source but is not learner-facing.
+      if (scenario.slug === "your-phone-suddenly-loses-mobile-service") return false;
+      // Evidence-preservation scenario is restricted to its owning domain.
+      if (scenario.slug === "preserve-evidence-after-online-scam") {
+        return category === "all" || category === "evidence-preservation";
+      }
+      return category === "all" || scenario.categoryId === category;
+    }),
     [category],
   );
   const active = visible.find((scenario) => scenario.id === activeId) ?? null;
