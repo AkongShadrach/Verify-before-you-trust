@@ -40796,7 +40796,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             options: [
               { id: "ev-preserve-010-q2-a", text: "The sender's identity and physical location are confirmed" },
               { id: "ev-preserve-010-q2-b", text: "The statement is a relevant threat claim to preserve and assess, but it does not independently prove the sender's identity or location" },
-              { id: "ev-preserve-010-q3-c", text: "The sender must be an employee at the workplace" }
+              { id: "ev-preserve-010-q2-c", text: "The sender must be an employee at the workplace" }
             ],
             correctOptionId: "ev-preserve-010-q2-b",
             explanation: "Preserve what the sender said, but distinguish the statement from verified facts. Do not attempt to identify or confront the sender yourself."
