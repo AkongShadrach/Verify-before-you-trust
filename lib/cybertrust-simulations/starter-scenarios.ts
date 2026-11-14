@@ -39343,4 +39343,145 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "data-auditor-051-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer information may have been disclosed without authority", prompt: "Escalate immediately to the authorised privacy, legal and security leads and company management. Restrict further access to the shared destination where possible without destroying evidence, preserve upload records, access logs and communications, and assess exactly what personal information was exposed and who may have accessed it. Follow the organisation's incident response and applicable legal notification process based on the facts and advice of the responsible team. Warn affected internal teams and take appropriate steps to protect customers. Do not assume deleting a local file removes an external copy.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-evidence-preservation-001",
+    categoryId: "evidence-preservation",
+    slug: "preserve-evidence-after-online-payment-scam",
+    title: "The Scammer Tells You to Delete the Chat",
+    summary: "After an online payment scam, the person who received your money asks you to delete the WhatsApp conversation and says the transfer will be refunded.",
+    scenarioBrief: "You run a small business in Ugep. You paid ₦85,000 to a supplier after receiving a WhatsApp message with new bank details. The supplier later confirms that the message did not come from them. You still have the conversation, the transfer receipt and the account details. Then the unknown number messages you again, claiming the issue will be resolved if you delete the chat and stop contacting the bank.",
+    learnerContext: "Digital evidence handling • Nigeria",
+    difficulty: "beginner",
+    estimatedMinutes: 7,
+    learningObjectives: [
+      "Recognise why original messages, transaction records and timestamps matter after suspected fraud.",
+      "Preserve relevant digital evidence without editing, deleting or unnecessarily redistributing it.",
+      "Record a clear incident timeline and provide evidence through appropriate official reporting channels."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-001",
+        promptTitle: "Review the records from the suspected payment diversion",
+        instructions: "Examine the fictional records. Identify what should be preserved, what details should be recorded and which actions could weaken the evidence.",
+        simulatedEvidence: [
+          {
+            label: "Fictional WhatsApp conversation",
+            filename: "SIMULATED_whatsapp_chat_excerpt.txt",
+            content: "[SIMULATED CHAT — FICTIONAL TRAINING EVIDENCE]\n12 Nov 2026, 10:14 — Unknown number: Good morning. Our company account has changed. Please send today's ₦85,000 payment to the new account below.\n12 Nov 2026, 10:16 — Unknown number: Account name: A. Example. Account number: 0000000000. Bank: Example Bank.\n12 Nov 2026, 10:22 — You: Transfer completed.\n12 Nov 2026, 10:24 — Unknown number: Thank you.\n13 Nov 2026, 08:41 — Genuine supplier, contacted using a previously saved number: We did not send new bank details. Please contact your bank.\n13 Nov 2026, 08:49 — Unknown number: Delete our chat and I will arrange your refund. Do not report this; it will delay the process.\nTraining clues: changed beneficiary details; sender identity not independently confirmed; later deletion request; pressure not to report.",
+            simulated: true
+          },
+          {
+            label: "Fictional bank transfer record",
+            filename: "SIMULATED_transfer_receipt.txt",
+            content: "[SIMULATED BANK RECORD — FICTIONAL]\nAmount: ₦85,000.00\nTransaction date: 12 Nov 2026\nTransaction time: 10:22 (local time shown in the fictional receipt)\nBeneficiary: A. Example\nBeneficiary account: 0000000000\nTransaction reference: EXAMPLE-TRX-001\nStatus shown: Successful\nTraining note: This is a fictional record. In a real incident, retain the original receipt or obtain an official transaction record from your bank; do not rely only on a cropped screenshot.",
+            simulated: true
+          },
+          {
+            label: "Fictional incident notes",
+            filename: "SIMULATED_incident_timeline.txt",
+            content: "[SIMULATED INCIDENT NOTES — FICTIONAL]\n12 Nov 2026, 10:14 — New bank details received on WhatsApp.\n12 Nov 2026, 10:22 — ₦85,000 transfer made.\n13 Nov 2026, 08:41 — Genuine supplier contacted through a previously saved number; supplier denies sending the change.\n13 Nov 2026, 08:49 — Unknown number asks that the chat be deleted and reporting be stopped.\nOutstanding: preserve original records; record the exact source and time each item was collected; contact the bank through its official channel; report the suspected impersonation.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-001-q1",
+            question: "Which action best protects the usefulness of the digital evidence?",
+            options: [
+              { id: "a", text: "Delete the WhatsApp chat after taking one cropped screenshot" },
+              { id: "b", text: "Keep the original conversation and transaction record, make a separate working copy if needed, and record when and how each item was obtained" },
+              { id: "c", text: "Edit the screenshots to remove irrelevant messages before sending them to the bank" }
+            ],
+            correctOptionId: "b",
+            explanation: "Keep original records intact. Screenshots can help explain an incident, but they should not replace available original messages or official transaction records. Record the source and collection details, and avoid editing the originals."
+          },
+          {
+            id: "ev-preserve-001-q2",
+            question: "What should you do with the request to delete the chat and avoid reporting the transfer?",
+            options: [
+              { id: "a", text: "Follow the request because the sender has promised a refund" },
+              { id: "b", text: "Forward the entire conversation publicly so others can identify the sender" },
+              { id: "c", text: "Do not delete or alter the records; contact your bank promptly through its official channel and provide relevant evidence through appropriate reporting channels" }
+            ],
+            correctOptionId: "c",
+            explanation: "A promise of a refund does not justify destroying records or delaying a report. Preserve evidence and share it only with appropriate, verified recipients."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-001-1",
+        stageKey: "preserve-original-records",
+        type: "decision",
+        title: "The unknown number asks you to delete the chat",
+        prompt: "Your genuine supplier has denied sending the new bank details. The unknown number now promises a refund if you delete the conversation. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-001-1a", optionKey: "retain-originals", optionText: "Keep the original WhatsApp conversation and bank transfer record intact. Do not delete, edit or overwrite them.", feedback: "Correct. Preserve the original records before taking further action. Do not let the suspected sender control what evidence remains.", consequence: "The original records remain available for review and reporting.", nextStageId: "ev-preserve-001-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-001-1b", optionKey: "delete-chat-for-refund", optionText: "Delete the conversation because the sender has promised to return the money.", feedback: "A refund promise is not proof. Deleting the conversation may remove useful context, sender details and timestamps.", consequence: "Important evidence may be lost before the incident is reviewed.", nextStageId: "ev-preserve-001-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-001-2a",
+        stageKey: "document-and-secure-evidence",
+        type: "decision",
+        title: "You have retained the original records",
+        prompt: "You still have the original chat and transaction receipt. How should you prepare them for a bank report?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-001-2a1", optionKey: "record-timeline-and-source", optionText: "Record a factual timeline with dates, times, amounts, sender details and the transaction reference. Keep the originals unchanged and make clearly labelled copies for sharing when needed.", feedback: "Correct. A clear timeline and preserved originals help reviewers understand the sequence without confusing working copies with source records.", consequence: "The incident can be described consistently and the source records remain intact.", nextStageId: "ev-preserve-001-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ev-preserve-001-2a2", optionKey: "edit-original-screenshots", optionText: "Crop, annotate and overwrite the only copies of the screenshots so the bank sees only the important parts.", feedback: "Do not alter the only copies or replace original records with edited images. If annotations are useful, create separate working copies and label them clearly.", consequence: "The original context may become difficult to establish.", nextStageId: "ev-preserve-001-caution", sortOrder: 2, isCorrect: false, riskDelta: 14 }
+        ]
+      },
+      {
+        id: "ev-preserve-001-2b",
+        stageKey: "chat-deleted",
+        type: "decision",
+        title: "You deleted the conversation",
+        prompt: "You deleted the chat before reporting the incident, but the bank receipt and some notification previews remain. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-001-2b1", optionKey: "preserve-remaining-records", optionText: "Do not attempt to recreate or fabricate messages. Preserve the remaining original records, note honestly that the chat was deleted and when, and ask the bank or platform about any legitimate recovery or record-request options.", feedback: "Correct. Be transparent about what was deleted. Preserve what remains and use legitimate recovery or record-request routes rather than reconstructing evidence as if it were original.", consequence: "The remaining evidence and the evidence gap are documented accurately.", nextStageId: "ev-preserve-001-3b", sortOrder: 1, isCorrect: true, riskDelta: -4 },
+          { id: "ev-preserve-001-2b2", optionKey: "recreate-fake-chat", optionText: "Create a new chat with copied text and present it as the original conversation.", feedback: "Never fabricate or misrepresent evidence. A recreated note may be recorded separately as your recollection, but it must not be presented as an original message.", consequence: "The report may become misleading and the integrity of the evidence may be questioned.", nextStageId: "ev-preserve-001-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-001-3a",
+        stageKey: "report-through-official-channels",
+        type: "decision",
+        title: "The evidence is organised",
+        prompt: "You have recorded the timeline and kept the original records unchanged. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-001-3a1", optionKey: "bank-and-official-report", optionText: "Contact your bank promptly using its official app, website, card or independently verified phone number. Provide the transaction reference and relevant evidence, and follow its reporting instructions.", feedback: "Correct. Promptly notify the bank through a verified channel. Keep a record of the report reference and any instructions received.", consequence: "The bank receives a clear report while the evidence remains available.", nextStageId: "ev-preserve-001-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ev-preserve-001-3a2", optionKey: "send-evidence-to-stranger", optionText: "Send all records, including personal banking details, to the unknown number so the sender can arrange the refund.", feedback: "Do not send evidence or sensitive information to the suspected sender. Use verified reporting channels and share only what is relevant.", consequence: "The suspected fraudster may obtain more information and continue manipulating you.", nextStageId: "ev-preserve-001-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ev-preserve-001-3b",
+        stageKey: "report-after-evidence-loss",
+        type: "decision",
+        title: "You have documented the missing chat",
+        prompt: "The original chat is no longer on your phone, but the transfer record remains. What should you do now?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-001-3b1", optionKey: "report-with-remaining-evidence", optionText: "Report promptly using the remaining original transaction record and any other genuine records. Explain exactly what was deleted and when, and ask the bank about available record-request steps.", feedback: "Correct. Do not delay a report simply because one evidence item is missing. Clearly distinguish original records from your own recollection.", consequence: "The incident is reported with an honest account of the available evidence.", nextStageId: "ev-preserve-001-caution", sortOrder: 1, isCorrect: true, riskDelta: -6 },
+          { id: "ev-preserve-001-3b2", optionKey: "wait-for-perfect-evidence", optionText: "Wait until you can recover every message before contacting the bank.", feedback: "Do not delay reporting a suspected fraudulent transfer while trying to recover deleted messages. Contact the bank promptly and explain what evidence is available.", consequence: "Time-sensitive reporting and response options may be missed.", nextStageId: "ev-preserve-001-risk", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      { id: "ev-preserve-001-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You preserved the evidence and reported the incident", prompt: "You kept original records intact, documented a factual timeline and contacted your bank through a verified channel. Store evidence securely, limit access to people handling the report, retain report references and provide copies only through appropriate channels. Do not post unredacted financial or personal information publicly.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ev-preserve-001-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "Some evidence is incomplete or its handling needs clarification", prompt: "You have some useful records, but the evidence set or its handling is incomplete. Preserve what remains, document any deletion or alteration honestly, avoid further changes and report promptly using verified channels. Do not fabricate missing records or delay the report while trying to make the evidence look complete.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ev-preserve-001-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 92, title: "Evidence may have been lost or exposed", prompt: "Stop sending information to the unknown number. Preserve any remaining original records, note what was deleted, changed or disclosed and when, and contact your bank promptly through its official channel. Share relevant evidence only with appropriate reporting contacts. Never fabricate a missing conversation or rely on a stranger's promise to recover your money.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
