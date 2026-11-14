@@ -105,7 +105,13 @@ export async function POST(request: NextRequest) {
       p_metadata: { source: "simulation_centre" },
     });
     if (error) throw error;
-    return NextResponse.json({ attempt: data }, { status: 201, headers: { "Cache-Control": "no-store" } });
+    // The RPC returns { attempt: <row> }; unwrap it here so the API
+    // response matches the shape consumed by ScenarioDraftPreview.
+    const attempt = data && typeof data === "object" && "attempt" in data ? data.attempt : data;
+    if (!attempt || typeof attempt !== "object" || !("id" in attempt) || !("status" in attempt)) {
+      throw new Error("Simulation attempt response was incomplete.");
+    }
+    return NextResponse.json({ attempt }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Simulations] Attempt start failed:", cause);
     return fail("We could not start this simulation. Please try again.", 503);
