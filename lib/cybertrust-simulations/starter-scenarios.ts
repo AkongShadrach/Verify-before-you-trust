@@ -39766,4 +39766,145 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ev-preserve-003-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 94, title: "Potentially important footage may be lost or misrepresented", prompt: "Stop editing, replacing or recreating recordings. Preserve any remaining genuine exports and system records, document what happened and when, and involve the authorised CCTV administrator and incident lead. Report the evidence gap honestly and follow the organisation's approved process for secure storage, access and disclosure.", isEntry: false, stageOrder: 7, options: [] }
     ]
   }
+,
+  {
+    id: "ct-evidence-preservation-004",
+    categoryId: "evidence-preservation",
+    slug: "preserve-compromised-workstation-before-reset",
+    title: "The IT Assistant Wants to Factory-Reset the Office Laptop",
+    summary: "A staff laptop displays a suspected malware warning after an unusual login. The team must protect the network and preserve useful evidence before anyone wipes or changes the device.",
+    scenarioBrief: "You help manage a small accounting office in Uyo. An employee reports that their work laptop suddenly displayed a ransom-style message and several files have unfamiliar extensions. The employee has not yet confirmed whether any files were accessed or copied. A well-meaning IT assistant suggests factory-resetting the laptop immediately so work can continue. The office manager asks you to preserve what happened and report the incident. The laptop is still powered on and connected to the office network. Your organisation has an incident-response contact who can advise on isolation and forensic collection.",
+    learnerContext: "Workstation incident evidence • Small-business environment in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise why a factory reset or casual troubleshooting can destroy useful incident evidence.",
+      "Follow an authorised containment process while preserving the device's current state.",
+      "Document device identifiers, observed symptoms, actions, times and evidence handovers accurately."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-004",
+        promptTitle: "Assess the suspected compromised laptop",
+        instructions: "Review the fictional incident notes. Decide how to protect other systems while avoiding unnecessary changes to the suspected device and its evidence.",
+        simulatedEvidence: [
+          {
+            label: "Fictional employee incident report",
+            filename: "SIMULATED_laptop_incident_report.txt",
+            content: "[SIMULATED INCIDENT REPORT — FICTIONAL]\nOrganisation: Example Accounts Office, Uyo\nReport date: 14 Nov 2026\nDevice user: Staff member A\nDevice asset tag: ACC-LT-014\nObserved symptoms: Ransom-style message displayed; several files show unfamiliar extensions; user reports no intentional software installation.\nFirst noticed: Approximately 09:18 WAT\nNetwork status when reported: Connected to office Wi-Fi\nActions already taken: Employee stopped using the laptop and informed the manager. No reset or cleanup has been performed.\nTraining note: The message alone does not establish the full scope or cause of the incident.",
+            simulated: true
+          },
+          {
+            label: "Fictional IT assistant message",
+            filename: "SIMULATED_it_assistant_message.txt",
+            content: "[SIMULATED INTERNAL MESSAGE — FICTIONAL]\n09:24 WAT — IT assistant: 'I can reset the laptop now and reinstall Windows. That should clear the problem. We can investigate later if anything remains.'\n09:27 WAT — Office manager: 'Please preserve what happened and tell us the safe next step before anything is wiped.'\nTraining clue: Resetting, deleting files, running cleanup tools or repeatedly restarting may alter or destroy information needed for an investigation.",
+            simulated: true
+          },
+          {
+            label: "Fictional device handling log",
+            filename: "SIMULATED_device_evidence_log.txt",
+            content: "[SIMULATED DEVICE EVIDENCE LOG — FICTIONAL]\nIncident reference: IR-2026-014\nDevice asset tag: ACC-LT-014\nMake/model and serial number: Pending authorised recording\nAssigned user: Staff member A\nFirst reported time: 09:18 WAT, 14 Nov 2026\nObserved state at report: Powered on; connected to office Wi-Fi; ransom-style message visible\nContainment instruction and authorising person: Pending\nActions taken, by whom and when: Pending\nCollection/transfer details: Pending\nStorage location and access record: Pending\nTraining note: Record only facts observed or confirmed. Do not invent forensic findings, hashes or collection steps.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-004-q1",
+            question: "What should you do about the proposed factory reset?",
+            options: [
+              { id: "ev-preserve-004-q1-a", text: "Pause the reset and cleanup. Contact the authorised incident-response lead and follow their evidence-preserving containment and collection instructions." },
+              { id: "ev-preserve-004-q1-b", text: "Reset immediately because removing the warning is more important than preserving the device state." },
+              { id: "ev-preserve-004-q1-c", text: "Ask the employee to delete unfamiliar files and run several antivirus tools before reporting." }
+            ],
+            correctOptionId: "ev-preserve-004-q1-a",
+            explanation: "A reset or cleanup can destroy information needed to understand the incident. Preserve the device state and let the authorised response team direct containment and any specialist collection."
+          },
+          {
+            id: "ev-preserve-004-q2",
+            question: "How should the laptop's network connection be handled?",
+            options: [
+              { id: "ev-preserve-004-q2-a", text: "Follow the organisation's incident-response instructions for containment, recording who authorised it and exactly when and how it was performed." },
+              { id: "ev-preserve-004-q2-b", text: "Keep it connected indefinitely so the employee can continue working." },
+              { id: "ev-preserve-004-q2-c", text: "Unplug cables, remove the battery, power-cycle it and change settings without recording any action." }
+            ],
+            correctOptionId: "ev-preserve-004-q2-a",
+            explanation: "Containment is important, but the correct action depends on the incident and response plan. Follow authorised instructions and document each action; do not improvise steps that may alter evidence."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-004-1",
+        stageKey: "factory-reset-proposal",
+        type: "decision",
+        title: "The assistant is ready to reset the laptop",
+        prompt: "The suspected compromised laptop is still powered on. The IT assistant says a factory reset will solve the problem. What do you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-004-1a", optionKey: "pause-reset-and-escalate", optionText: "Stop the reset and any cleanup. Notify the authorised incident-response contact and ask for evidence-preserving instructions.", feedback: "Correct. Avoid changing the device before the response lead determines how to preserve and investigate it.", consequence: "The device remains available for an authorised assessment instead of being wiped prematurely.", nextStageId: "ev-preserve-004-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-004-1b", optionKey: "factory-reset-now", optionText: "Approve the reset so the employee can resume work as quickly as possible.", feedback: "A reset can erase files, logs and other information that may help establish what happened. Do not wipe the device before the authorised response process.", consequence: "Potentially important incident evidence may be destroyed.", nextStageId: "ev-preserve-004-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-004-2a",
+        stageKey: "authorised-containment",
+        type: "decision",
+        title: "The response contact asks about network containment",
+        prompt: "The laptop is connected to office Wi-Fi. What is the appropriate next action?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-004-2a1", optionKey: "follow-containment-plan", optionText: "Follow the incident-response lead's containment instruction, using the approved method and recording who authorised it, who performed it and the exact time.", feedback: "Correct. Containment should reduce further exposure while preserving a traceable record of every action.", consequence: "The device's network status is handled under an authorised and documented process.", nextStageId: "ev-preserve-004-3a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-004-2a2", optionKey: "improvise-device-changes", optionText: "Power the laptop off, remove its battery and repeatedly restart it until the warning disappears.", feedback: "Do not improvise device handling. Power changes and repeated restarts may affect evidence. Obtain and follow specialist instructions.", consequence: "Unrecorded changes may compromise the device state and investigation.", nextStageId: "ev-preserve-004-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-004-2b",
+        stageKey: "reset-already-started",
+        type: "decision",
+        title: "The reset has already started",
+        prompt: "You arrive and discover that the IT assistant has begun a reset. What should happen next?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-004-2b1", optionKey: "record-actions-and-escalate", optionText: "Do not conceal or misdescribe the action. Notify the incident-response lead immediately and record who started the reset, when it began and what was observed.", feedback: "Correct. Prompt, truthful documentation helps responders understand what may have changed and what evidence could remain.", consequence: "The response team receives an accurate account of the device's handling history.", nextStageId: "ev-preserve-004-3b", sortOrder: 1, isCorrect: true, riskDelta: -4 },
+          { id: "ev-preserve-004-2b2", optionKey: "hide-reset-action", optionText: "Leave the reset out of the incident notes so the office does not get blamed.", feedback: "Never conceal evidence-handling actions. An incomplete or false record can mislead investigators and weaken the response.", consequence: "The investigation may proceed on an inaccurate account of the device's condition.", nextStageId: "ev-preserve-004-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-004-3a",
+        stageKey: "record-device-details",
+        type: "decision",
+        title: "The laptop is contained under the response plan",
+        prompt: "What information should be entered into the device evidence log?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-004-3a1", optionKey: "document-device-and-handling", optionText: "Record the asset tag, make and serial number where available, assigned user, observed screen state, times, network status, authorisation and every person who handles or transfers the device.", feedback: "Correct. Detailed, factual records establish which device was involved and how it was handled.", consequence: "The device's identity, condition and handling history can be traced.", nextStageId: "ev-preserve-004-safe", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-004-3a2", optionKey: "write-assumed-details", optionText: "Write down what probably happened and estimate missing serial numbers or action times.", feedback: "Record confirmed facts and clearly identify anything unknown. Never invent device details, times or findings.", consequence: "The evidence log could contain misleading information.", nextStageId: "ev-preserve-004-caution", sortOrder: 2, isCorrect: false, riskDelta: 16 }
+        ]
+      },
+      {
+        id: "ev-preserve-004-3b",
+        stageKey: "record-reset-impact",
+        type: "decision",
+        title: "The response lead asks what happened during the reset",
+        prompt: "The reset may have changed or removed information. How should you document this?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-004-3b1", optionKey: "document-known-changes", optionText: "Record the exact known actions and times, preserve any remaining genuine records and let the response team assess what may still be recoverable.", feedback: "Correct. Describe what is known without guessing about what was erased or claiming that evidence remains intact.", consequence: "The incident record transparently identifies possible evidence changes.", nextStageId: "ev-preserve-004-caution", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ev-preserve-004-3b2", optionKey: "claim-no-impact", optionText: "State that the reset did not affect evidence because the laptop still turns on.", feedback: "A device starting successfully does not prove that its evidence is intact. Report the reset and leave technical conclusions to the authorised responders.", consequence: "Unsupported claims may mislead the investigation.", nextStageId: "ev-preserve-004-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      { id: "ev-preserve-004-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 9, title: "The device is protected and its handling is traceable", prompt: "You paused destructive troubleshooting, followed the authorised containment plan and recorded the laptop's identity, observed state, timestamps and handlers. Keep the device in the approved secure location with access restricted. Leave forensic collection to trained responders and preserve all related incident records.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ev-preserve-004-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 55, title: "Some device evidence may have been changed", prompt: "Stop further troubleshooting and document all known changes, including who performed them and when. Preserve remaining genuine records, avoid unsupported conclusions and ask the authorised response team to assess the device and any available backups or logs.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ev-preserve-004-risk", stageKey: "risk-outcome", type: "outcome", riskOutcomeScore: 96, title: "The investigation may be compromised by destructive or undocumented actions", prompt: "Do not continue resetting, deleting, cleaning or repeatedly restarting the device. Notify the incident-response lead, document the actions already taken honestly and preserve any remaining genuine records. Do not fabricate findings or claim the device is unchanged.", isEntry: false, stageOrder: 7, options: [] }
+    ]
+  }
 ];
