@@ -46696,4 +46696,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
-];
+  {
+    id: "ct-identity-protection-016",
+    categoryId: "identity-protection",
+    slug: "identity-used-to-claim-government-benefit-or-grant",
+    title: "Someone Uses Your Identity to Claim a Government Grant or Benefit Without Your Consent",
+    summary: "You receive a notice that your identity details may have been used to register for or collect a public grant, subsidy or social intervention benefit. Verify the claim through the responsible agency, protect your identity information and preserve evidence before taking action.",
+    scenarioBrief: "A neighbour forwards you a message saying that your name has appeared on a list of beneficiaries for a government support programme. You did not apply for the programme. Later, you receive a call from someone claiming to be a verification officer who says a payment has already been approved in your name but is being held because your identity needs to be reconfirmed. The caller asks you to send your NIN, bank verification details, a photograph of your identity card and the one-time password (OTP) sent to your phone. A separate message threatens that you will be blacklisted from future government support if you do not act immediately. You do not know whether the beneficiary list is genuine, whether anyone has used your details, or whether the messages are simply an impersonation attempt.",
+    learnerContext: "Do not treat a forwarded list, unsolicited call or social media message as proof that a benefit was registered or paid in your name. Do not disclose your NIN, BVN, bank login, card details, PIN or OTP to a caller or message sender. Do not pay a registration, release or clearance fee to an intermediary. Independently identify the public agency responsible for the specific programme and use contact details obtained from its verified official website or office—not links or numbers supplied in the message—to ask whether a record exists and what formal dispute process applies. Preserve the original messages, caller details, dates, screenshots and any transaction alerts. If an agency confirms a record, request the relevant application or beneficiary reference and ask how to dispute an application or payment you did not authorise. If money has moved through your bank account, contact your bank promptly through its official channel. Report suspected identity misuse to the appropriate authorities and retain complaint references. Avoid posting other people's personal information or making unsupported public accusations.",
+    difficulty: "advanced",
+    estimatedMinutes: 12,
+    learningObjectives: [
+      "Distinguish an unverified beneficiary-list message from confirmed evidence that identity details were used.",
+      "Recognise requests for NIN, BVN, banking credentials, OTPs and advance fees as serious warning signs.",
+      "Verify a public benefit or grant record through the responsible agency's independently accessed official channels.",
+      "Preserve evidence, dispute an unauthorised application or payment and protect linked financial accounts."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 170,
+    evidencePrompts: [
+      {
+        id: "id-protect-016-evidence-1",
+        promptTitle: "Your name appears on a forwarded beneficiary list",
+        instructions: "Examine the fictional message and decide what it proves—and what still needs independent confirmation.",
+        simulatedEvidence: "SIMULATED WHATSAPP FORWARD: 'Congratulations! Your name is on the 2026 Community Support Beneficiary List. Your grant is ready. Contact the verification officer on this number.' The message contains a cropped list with several names but no verifiable programme reference, official publication source or agency contact details.",
+        analysisQuestions: [
+          {
+            id: "id-protect-016-q1",
+            question: "What is the most reliable first step?",
+            options: [
+              { id: "id-protect-016-q1-a", text: "Treat the forwarded list as unverified, preserve the message and check the programme directly with the responsible agency using independently obtained official contact details." },
+              { id: "id-protect-016-q1-b", text: "Call the number in the forward and provide your NIN so the officer can search for your record." },
+              { id: "id-protect-016-q1-c", text: "Share the list publicly and ask strangers to confirm whether it is genuine." }
+            ],
+            correctOptionId: "id-protect-016-q1-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-016-evidence-2",
+        promptTitle: "A caller demands an OTP to release your grant",
+        instructions: "Identify the information the caller is trying to obtain and the safest response.",
+        simulatedEvidence: "SIMULATED CALL FOLLOW-UP: 'Your grant has been approved, but the payment is frozen. Read out the six-digit code just sent to your phone and send your BVN and ID card photograph. You must pay ₦3,500 for final validation or your name will be blacklisted.'",
+        analysisQuestions: [
+          {
+            id: "id-protect-016-q2",
+            question: "How should you respond?",
+            options: [
+              { id: "id-protect-016-q2-a", text: "Provide the OTP but refuse to pay the fee." },
+              { id: "id-protect-016-q2-b", text: "Send only the front of your ID card because the caller already knows your name." },
+              { id: "id-protect-016-q2-c", text: "End the call, do not share credentials or pay, preserve the caller's details and verify the programme independently." }
+            ],
+            correctOptionId: "id-protect-016-q2-c"
+          }
+        ]
+      },
+      {
+        id: "id-protect-016-evidence-3",
+        promptTitle: "An agency confirms an application record you did not submit",
+        instructions: "Review the incident notes and choose the best documented response.",
+        simulatedEvidence: "SIMULATED INCIDENT NOTES: The responsible agency has independently confirmed that an application record exists under your name. It has not yet confirmed who submitted it or whether a payment was made. You saved the original forwarded message, the caller's number, call date and a screenshot of the alleged beneficiary list. No OTP or payment was provided.",
+        analysisQuestions: [
+          {
+            id: "id-protect-016-q3",
+            question: "What should your next formal step include?",
+            options: [
+              { id: "id-protect-016-q3-a", text: "Ask the caller privately to delete the application and remove all evidence from your phone." },
+              { id: "id-protect-016-q3-b", text: "Submit a factual dispute through the agency's official process, request the application and payment status and reference, and retain copies of the evidence and complaint." },
+              { id: "id-protect-016-q3-c", text: "Assume the agency has identified the offender and publicly name the person you suspect." }
+            ],
+            correctOptionId: "id-protect-016-q3-b"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-016-stage-1",
+        stageKey: "verify-beneficiary-list",
+        type: "decision",
+        title: "Your name appears on an unfamiliar benefit list",
+        prompt: "A forwarded message says you have been selected for a public support payment, but you never applied. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "independently-verify-programme",
+            optionText: "Preserve the message and independently contact the agency responsible for the named programme using verified official contact details.",
+            feedback: "Correct. A forwarded list is not proof of a valid application or payment. Verify the programme and record with the responsible agency.",
+            consequence: "You avoid relying on an unknown sender and begin building a reliable record of what happened.",
+            nextStageId: "id-protect-016-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "trust-forwarded-list",
+            optionText: "Assume the list is genuine and follow the contact instructions in the forward.",
+            feedback: "A forwarded message can be altered or fabricated. Its phone number and claims must not be treated as official.",
+            consequence: "You may be drawn into an impersonation attempt and disclose information to an unverified person.",
+            nextStageId: "id-protect-016-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "ignore-everything",
+            optionText: "Delete the message immediately and take no further action, even if your name is being used.",
+            feedback: "Do not assume misuse has occurred, but preserve suspicious communications and verify a credible concern before dismissing it.",
+            consequence: "Potentially useful evidence may be lost and an unauthorised record, if one exists, may remain undisputed.",
+            nextStageId: "id-protect-016-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-016-stage-2",
+        stageKey: "protect-identity-and-bank-credentials",
+        type: "decision",
+        title: "The caller asks for your OTP and BVN",
+        prompt: "A caller claims your payment is approved and demands an OTP, identity documents and a validation fee. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-secrets-and-fee",
+            optionText: "Do not disclose an OTP, BVN, PIN, password or banking details, and do not pay. Preserve the call and message details.",
+            feedback: "Correct. An OTP can authorise access or a transaction. A caller's claim of being a verification officer does not make the request legitimate.",
+            consequence: "You prevent the caller from using your authentication details and retain evidence for verification or reporting.",
+            nextStageId: "id-protect-016-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            optionKey: "share-otp-only",
+            optionText: "Read out the OTP but refuse to send your BVN or pay the fee.",
+            feedback: "An OTP is a secret authentication code. Sharing it can allow an account action or transaction to be completed.",
+            consequence: "Your account or a service linked to your phone may be exposed to unauthorised access.",
+            nextStageId: "id-protect-016-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 40
+          },
+          {
+            optionKey: "pay-validation-fee",
+            optionText: "Pay the small validation fee first and send your ID photograph to avoid being blacklisted.",
+            feedback: "Threats and urgency are pressure tactics. Confirm any legitimate requirement directly with the responsible agency.",
+            consequence: "You may lose money and expose identity documents without resolving any genuine application record.",
+            nextStageId: "id-protect-016-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 30
+          }
+        ]
+      },
+      {
+        id: "id-protect-016-stage-3",
+        stageKey: "dispute-unauthorised-benefit-record",
+        type: "decision",
+        title: "The agency confirms an application in your name",
+        prompt: "The responsible agency confirms that an application record exists but has not established who submitted it or whether payment was made. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-agency-dispute",
+            optionText: "Submit a factual dispute through the agency's official process, request the application and payment status and reference, and retain copies of all evidence and correspondence.",
+            feedback: "Correct. A documented complaint lets the agency investigate the record without you making unsupported assumptions about who is responsible.",
+            consequence: "You create a traceable dispute and can follow up using an official reference.",
+            nextStageId: "id-protect-016-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -20
+          },
+          {
+            optionKey: "private-caller-resolution",
+            optionText: "Ask the caller to remove the application privately and send them any documents they request.",
+            feedback: "The caller's identity and authority remain unverified. Do not give them more personal information or rely on an informal promise.",
+            consequence: "Your identity information may be exposed further while the agency record remains unresolved.",
+            nextStageId: "id-protect-016-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 35
+          },
+          {
+            optionKey: "publicly-accuse-suspect",
+            optionText: "Publish the suspected person's name and accuse them of collecting your grant before the agency completes its checks.",
+            feedback: "The existence of an application does not identify who submitted it or prove that a payment was collected. Keep the complaint factual.",
+            consequence: "You may create reputational or legal problems and distract from the official investigation.",
+            nextStageId: "id-protect-016-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
+          }
+        ]
+      },
+      {
+        id: "id-protect-016-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "Your identity-benefit dispute is formally documented",
+        prompt: "You verified the programme independently, refused to disclose authentication details or pay an unverified fee, and submitted a factual dispute through the responsible agency's official process. You retained the complaint reference and supporting evidence. Follow up through verified channels. If a bank account or payment instrument may have been affected, contact your financial provider promptly through its official channel.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 90
+      },
+      {
+        id: "id-protect-016-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The suspected identity misuse still needs a formal review",
+        prompt: "You have not yet completed a clear, documented dispute or the agency's investigation is still pending. Preserve the original messages and available records, submit or follow up on the complaint through the official process, and keep its reference. Do not identify or accuse anyone without evidence.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 55
+      },
+      {
+        id: "id-protect-016-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information may have been exposed",
+        prompt: "If you shared an OTP, banking credential, identity document or money with an unverified caller, stop further contact and preserve the messages, call details and transaction records. Contact your bank or affected service provider immediately through its official channel to secure the account and report any unauthorised activity. Also submit a report to the responsible agency and retain all reference numbers.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 20
+      }
+    ]
+  },
+ ];
