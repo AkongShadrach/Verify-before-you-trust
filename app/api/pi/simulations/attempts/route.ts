@@ -56,14 +56,15 @@ export async function GET(request: NextRequest) {
     if (profileError) throw profileError;
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
-    const { data, error } = await client.from("cybertrust_pi_simulation_attempts")
+    let historyQuery = client.from("cybertrust_pi_simulation_attempts")
       .select("id,scenario_id,scenario_slug,scenario_title,scenario_category,attempt_number,status,risk_score,current_stage_id,xp_awarded,started_at,last_activity_at,completed_at")
-      .eq("pi_uid", session.uid)
+      .eq("pi_uid", session.uid);
+    if (scenarioId !== null) historyQuery = historyQuery.eq("scenario_id", scenarioId);
+    const { data, error } = await historyQuery
       .order("started_at", { ascending: false })
       .limit(limit);
-    const filtered = scenarioId === null ? data ?? [] : (data ?? []).filter((attempt) => attempt.scenario_id === scenarioId);
     if (error) throw error;
-    return NextResponse.json({ attempts: filtered }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ attempts: data ?? [] }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Simulations] History read failed:", cause);
     return fail("We could not load your simulation history. Please try again.", 503);
