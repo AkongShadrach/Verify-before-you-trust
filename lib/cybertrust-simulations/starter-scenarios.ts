@@ -37878,5 +37878,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "ceo-039-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You delayed the payment but left a control gap", prompt: "You did not fully verify the instruction or report the attempted impersonation. Confirm the request through a known executive contact, alert finance management, preserve the chat and review whether other staff received similar messages. Do not transfer funds to the unfamiliar account.", isEntry: false, stageOrder: 6, options: [] },
       { id: "ceo-039-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been transferred to an impostor", prompt: "Stop all further transfers. Contact the sending bank immediately through its official fraud channel with the amount, beneficiary, time and transaction reference; ask what urgent recall or tracing steps are available. Notify the CEO and finance leadership through trusted channels, preserve the full WhatsApp conversation, phone number, profile details and payment records, and follow the organisation's incident response and reporting procedures. Warn relevant staff about the impersonation attempt. Do not confront the suspected fraudster or make unsupported promises that funds will be recovered.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-ransomware-infected-office-network-040",
+    categoryId: "business-protection",
+    slug: "business-ransomware-office-network",
+    title: "A Ransomware Message Locks Your Business Files",
+    summary: "A small business discovers that shared files have been encrypted and a ransom note demands payment in cryptocurrency to restore access.",
+    scenarioBrief: "You are the operations manager of a small distribution company in Port Harcourt. On Monday morning, staff report that they cannot open shared invoices, stock records or customer orders. Several computers display a message claiming that company files have been encrypted and will be permanently deleted unless the business pays the equivalent of ₦4,000,000 in cryptocurrency within 48 hours. The note includes a contact address and warns staff not to restart computers or contact outside support. A staff member says they opened an unexpected delivery document attachment late on Friday. The business has a backup drive, but nobody knows whether it is connected to the affected network or when it was last checked. You must coordinate a safe response without making the incident worse.",
+    learnerContext: "Ransomware • Business continuity • Incident response • Nigerian SMEs",
+    difficulty: "intermediate",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Recognise common signs of ransomware and business-wide file encryption.",
+      "Take safe containment steps without destroying evidence or spreading the infection.",
+      "Avoid rushing into ransom payment or communicating through an unverified ransom channel.",
+      "Activate incident response, assess backups safely and notify appropriate technical, management and reporting contacts."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-business-ransomware-040",
+        promptTitle: "Examine the ransomware note and incident observations",
+        instructions: "Review the fictional ransom note and staff report. Identify immediate containment priorities and what must be preserved for investigation.",
+        simulatedEvidence: [
+          {
+            label: "Fictional ransomware note",
+            filename: "SIMULATED_ransomware_note.txt",
+            content: "[SIMULATED RANSOM NOTE — FICTIONAL]\nYour company files have been encrypted. Pay the equivalent of ₦4,000,000 in cryptocurrency within 48 hours to receive a decryption key. If you contact outside support or attempt recovery, your files will be deleted.\nTraining clues: extortion demand; cryptocurrency payment; artificial deadline; threat intended to prevent independent response.",
+            simulated: true
+          },
+          {
+            label: "Fictional staff incident report",
+            filename: "SIMULATED_staff_ransomware_report.txt",
+            content: "[SIMULATED INCIDENT REPORT — FICTIONAL]\nAffected resources: Shared invoices, stock records and customer order folders are inaccessible.\nPossible initial event: Staff member opened an unexpected delivery document attachment late Friday.\nBackup status: External backup drive exists; connection and last successful backup are not yet confirmed.\nTraining clues: multiple systems affected; possible malicious attachment; backup exposure unknown; preserve logs and affected devices for responders.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "business-ransomware-040-q1",
+            question: "What is the safest immediate response when ransomware is suspected across business computers?",
+            options: [
+              { id: "business-ransomware-040-q1-a", text: "Pay immediately so the attacker does not delete the files" },
+              { id: "business-ransomware-040-q1-b", text: "Follow the organisation's incident plan, isolate affected systems from networks where safe, preserve evidence and contact qualified incident responders" },
+              { id: "business-ransomware-040-q1-c", text: "Connect every backup drive and shared computer to check which files still open" }
+            ],
+            correctOptionId: "business-ransomware-040-q1-b",
+            explanation: "Prompt containment can limit spread. Follow a prepared incident response plan, preserve evidence and get qualified assistance. Avoid connecting potentially vulnerable backups or making rushed decisions."
+          },
+          {
+            id: "business-ransomware-040-q2",
+            question: "How should the business approach its backup drive?",
+            options: [
+              { id: "business-ransomware-040-q2-a", text: "Connect it to an affected computer immediately and start restoring all files" },
+              { id: "business-ransomware-040-q2-b", text: "Delete the ransom note and format every affected device before checking backups" },
+              { id: "business-ransomware-040-q2-c", text: "Keep backups protected from affected systems and have qualified responders assess their integrity before planning a controlled restoration" }
+            ],
+            correctOptionId: "business-ransomware-040-q2-c",
+            explanation: "A connected backup may also be exposed. Verify that backups are clean and usable, then restore in a controlled way after containment and investigation."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ransomware-040-1",
+        stageKey: "ransomware-discovery",
+        type: "decision",
+        title: "Your shared business files suddenly become inaccessible",
+        prompt: "Several staff computers show a ransom note demanding cryptocurrency. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ransomware-040-1a", optionKey: "activate-incident-response", optionText: "Activate the incident response plan, alert the designated IT/security lead and safely isolate affected systems from the network according to the plan.", feedback: "Correct. Coordinated containment helps reduce spread while preserving the opportunity for investigation.", consequence: "The business begins a controlled response instead of reacting to the attacker’s deadline.", nextStageId: "ransomware-040-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ransomware-040-1b", optionKey: "connect-backups-and-restore", optionText: "Connect the backup drive to an affected computer and immediately copy files back to the shared folders.", feedback: "Do not connect backups to potentially compromised systems before they have been assessed. The backup could be exposed to the same malware.", consequence: "The infection may reach backup data and cause further loss.", nextStageId: "ransomware-040-2b", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ransomware-040-2a",
+        stageKey: "preserve-evidence-and-assess",
+        type: "decision",
+        title: "The ransom note threatens deletion within 48 hours",
+        prompt: "The attacker says you must not contact outside support. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ransomware-040-2a1", optionKey: "preserve-and-contact-responders", optionText: "Do not follow the attacker's instructions. Preserve the ransom note and relevant logs, record affected systems and contact qualified incident responders through trusted channels.", feedback: "Good. The attacker’s instructions are not a trustworthy incident-response guide. Preserve evidence and obtain independent technical support.", consequence: "The response team can assess the scope and likely entry point.", nextStageId: "ransomware-040-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ransomware-040-2a2", optionKey: "obey-attacker-and-hide-incident", optionText: "Keep the incident secret and communicate only through the contact address in the ransom note.", feedback: "The attacker is trying to isolate the business. Notify authorised management and use trusted support channels, not just the ransom contact.", consequence: "The business loses time and independent help while the incident continues.", nextStageId: "ransomware-040-caution", sortOrder: 2, isCorrect: false, riskDelta: 14 }
+        ]
+      },
+      {
+        id: "ransomware-040-2b",
+        stageKey: "backup-exposure",
+        type: "decision",
+        title: "The backup drive may have been connected to an affected computer",
+        prompt: "A staff member says the backup drive was connected to the network last week. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ransomware-040-2b1", optionKey: "protect-backup-and-escalate", optionText: "Stop further connection or restoration attempts. Inform the incident responders about the backup's connection history and let them assess it safely.", feedback: "Correct. The backup needs to be checked for exposure and integrity before it is used.", consequence: "You reduce the risk of contaminating recovery data.", nextStageId: "ransomware-040-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "ransomware-040-2b2", optionKey: "restore-from-possibly-exposed-backup", optionText: "Start restoring from the drive because it is the quickest way to reopen the business.", feedback: "A backup that was connected to affected systems may also be compromised. Have it assessed before restoration.", consequence: "The business may restore infected or encrypted files and extend the incident.", nextStageId: "ransomware-040-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ransomware-040-3a",
+        stageKey: "controlled-recovery-and-reporting",
+        type: "decision",
+        title: "The response team confirms that clean backups may be available",
+        prompt: "Qualified responders have contained the affected systems and are assessing the backup. What should management do before reopening operations?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ransomware-040-3a1", optionKey: "restore-and-review-controls", optionText: "Approve a controlled restoration from verified clean backups, reset affected credentials as advised, monitor systems and document the incident and lessons learned.", feedback: "Correct. Recovery should follow containment and verification, with monitoring and improvements to prevent recurrence.", consequence: "The business resumes operations in a controlled and documented way.", nextStageId: "ransomware-040-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "ransomware-040-3a2", optionKey: "reconnect-everything-immediately", optionText: "Reconnect all computers and shared drives as soon as a few files open again.", feedback: "Do not rush reconnection. Confirm eradication, clean restoration and security checks before returning systems to service.", consequence: "The business may reintroduce malware or expose systems again.", nextStageId: "ransomware-040-caution", sortOrder: 2, isCorrect: false, riskDelta: 10 }
+        ]
+      },
+      { id: "ransomware-040-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You contained the incident and restored operations carefully", prompt: "You activated incident response, isolated affected systems, preserved evidence and restored only from backups verified as clean. Keep tested offline or otherwise protected backups, patch systems, train staff to recognise malicious attachments, use multifactor authentication where available and rehearse the recovery plan. Report the incident through appropriate organisational and official channels where required.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "ransomware-040-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You slowed the attack but recovery controls remain incomplete", prompt: "The business has not fully confirmed containment or backup integrity. Keep affected systems isolated as advised, preserve evidence, involve qualified responders and do not reconnect systems or restore files until they have been checked.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "ransomware-040-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The infection may have spread to recovery data", prompt: "Stop further restoration attempts and contact qualified incident responders immediately. Keep potentially affected backup media protected and do not connect it to compromised systems. Preserve the ransom note, logs, suspicious attachment, affected-device details and timeline. Notify management, assess whether customer or employee information may have been exposed, and follow applicable legal, contractual and reporting obligations. Do not assume that paying the ransom will restore files or prevent disclosure.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
