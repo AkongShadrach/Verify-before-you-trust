@@ -240,6 +240,8 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       setEvidenceAnswers({});
       setEvidenceSteps({});
       setXpAwarded(null);
+      // A restart begins a fresh investigation at the top of the page.
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We could not restart this simulation.");
     } finally {
@@ -315,7 +317,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                   const checked = Boolean(evidenceSteps[key]);
                   return (
                     <button type="button" className={"ct-sim-investigation-step" + (checked ? " completed" : "")} key={key} aria-pressed={checked}
-                      disabled={loading || saving || attempt?.status !== "in_progress"}
+                      disabled={loading || attempt?.status !== "in_progress"}
                       onClick={() => void toggleEvidenceStep(key, !checked)}>
                       <span className="ct-sim-investigation-check">{checked ? "✓" : ""}</span>
                       <span><strong>{step.title}</strong><small>{step.detail}</small></span>
@@ -336,7 +338,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                     <div className="ct-sim-evidence-question-options">
                       {question.options.map((option, index) => (
                         <button key={option.id} type="button" className={selected === option.id ? "selected" : ""}
-                          disabled={submitted || loading || saving || attempt?.status !== "in_progress"}
+                          disabled={submitted || loading || attempt?.status !== "in_progress"}
                           onClick={() => void answerEvidence(question.id, option.id)}>
                           <span>{String.fromCharCode(65 + index)}</span>{option.text}
                         </button>
@@ -397,7 +399,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           ) : (
             <div className="ct-sim-preview-options">
               {current.options.map((option, index) => (
-                <button key={option.id} type="button" onClick={() => void choose(option)} disabled={!option.nextStageId || loading || saving || attempt?.status !== "in_progress"}>
+                <button key={option.id} type="button" onClick={() => void choose(option)} disabled={!option.nextStageId || loading || attempt?.status !== "in_progress"}>
                   <span>{String.fromCharCode(65 + index)}</span>{option.text}
                 </button>
               ))}
