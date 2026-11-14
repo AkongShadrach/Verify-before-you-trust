@@ -41902,7 +41902,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         options: []
       }
     ]
-  }
+  },
 
 
   {
