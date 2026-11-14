@@ -29,13 +29,13 @@ export default function CyberTrustSimulationCentrePage() {
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => {
       // Keep the canonical SIM-swap scenario in Identity Protection only.
       if (scenario.slug === "sim-swap-sudden-network-loss") {
-        return category === "all" || category === "identity-protection";
+        return category === "identity-protection";
       }
       // This older duplicate draft remains in the master source but is not learner-facing.
       if (scenario.slug === "your-phone-suddenly-loses-mobile-service") return false;
       // Evidence-preservation scenario is restricted to its owning domain.
       if (scenario.slug === "preserve-evidence-after-online-scam") {
-        return category === "all" || category === "evidence-preservation";
+        return category === "evidence-preservation";
       }
       return category === "all" || scenario.categoryId === category;
     }),
