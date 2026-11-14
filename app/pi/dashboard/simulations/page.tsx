@@ -15,7 +15,7 @@ const categories = [
   { id: "banking-payments-and-pos-safety", label: "Banking and POS" },
   { id: "crypto-wallet-and-pi-network-safety", label: "Crypto and Pi Network" },
   { id: "social-engineering", label: "Social engineering" },
-  { id: "business-and-workplace-security", label: "Business protection" },
+  { id: "business-protection", label: "Business protection" },
   { id: "evidence-preservation", label: "Evidence preservation" },
 ];
 
