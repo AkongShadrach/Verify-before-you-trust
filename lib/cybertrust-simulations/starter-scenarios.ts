@@ -40904,4 +40904,170 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-011",
+    categoryId: "evidence-preservation",
+    slug: "preserve-phishing-email-original-headers",
+    title: "The Fake Bank Email Disappears After You Report It",
+    summary: "An employee receives a convincing bank-alert email that leads to a credential-harvesting page. The message later disappears from the inbox, and the learner must preserve remaining email evidence and report it without forwarding unsafe content.",
+    scenarioBrief: "You support the finance team of a small business in Port Harcourt. An employee receives an email that appears to come from the company's bank, warning that business online banking will be suspended unless the account is verified. The employee clicks the link but says they did not enter their password. They report the message to you. Before you can inspect it, the email is no longer visible in the inbox; the employee says they may have moved it to trash or the mail system may have quarantined it. A browser history entry remains, and the employee has a notification screenshot. Your task is to preserve the available evidence, request the original message and mail-system records through an authorised administrator, and avoid reopening the suspicious page or forwarding the link to colleagues.",
+    learnerContext: "Business email phishing incident • Finance team in Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve available phishing email details, including sender, subject, timestamps, URLs and original message headers where retrievable.",
+      "Request quarantined or deleted message records through authorised mail-administration procedures.",
+      "Preserve browser and security records without revisiting the malicious link or spreading it.",
+      "Document what is available, what is missing and the steps taken to retrieve original evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-011",
+        promptTitle: "Investigate the missing bank-alert email",
+        instructions: "Review the fictional notification, browser record and mail-administrator note. Identify how to preserve the remaining evidence and request the original email safely. Do not open the suspicious URL or send it to other staff.",
+        simulatedEvidence: [
+          {
+            label: "Fictional email notification",
+            filename: "SIMULATED_bank_email_notification.txt",
+            content: "[SIMULATED EMAIL NOTIFICATION — FICTIONAL]\nReceived: 14 Nov 2026, 08:41 WAT\nDisplayed sender: Business Banking Security <security-alert@example-bank.invalid>\nSubject: Urgent: Verify business account to avoid suspension\nPreview: 'Confirm your business profile immediately...'\nMailbox status: Message no longer visible in inbox\nEmployee statement: Link was clicked; employee says no password or OTP was entered\nTraining note: The displayed sender name and address are not proof of authenticity. Preserve the original message if recoverable, including full headers.",
+            simulated: true
+          },
+          {
+            label: "Fictional browser history extract",
+            filename: "SIMULATED_browser_history_extract.txt",
+            content: "[SIMULATED BROWSER HISTORY — FICTIONAL]\n14 Nov 2026, 08:44 WAT — Visited URL displayed as hxxps://business-verify.example.invalid/session\nPage title: Business Account Verification\nNavigation result: Page loaded; subsequent activity not established\nTraining note: This is a defanged fictional URL. Do not visit it. Preserve the original browser record through an authorised safe process and do not infer that credentials were submitted.",
+            simulated: true
+          },
+          {
+            label: "Fictional mail administrator note",
+            filename: "SIMULATED_mail_admin_note.txt",
+            content: "[SIMULATED MAIL ADMIN NOTE — FICTIONAL]\nIncident reference: MAIL-INC-2026-011\nMailbox: finance.staff@example.org (fictional)\nMessage reported: 14 Nov 2026, 08:52 WAT\nPossible locations: Deleted Items or security quarantine\nAvailable records: Mail gateway logs may retain sender, routing and delivery metadata\nOriginal message export: Not yet retrieved\nAdministrator: Authorised mail administrator assigned\nTraining note: Use approved administrative search and export procedures. Preserve original message format and headers where available; document any retention limitation.",
+            simulated: true
+          },
+          {
+            label: "Fictional evidence handling register",
+            filename: "SIMULATED_email_evidence_register.txt",
+            content: "[SIMULATED EVIDENCE REGISTER — FICTIONAL]\nEvidence ID: MAIL-011-A\nNotification screenshot: Available; collector and collection time to be recorded\nBrowser history entry: Available; safe authorised export pending\nOriginal email and full headers: Pending retrieval from mailbox or quarantine\nMail gateway logs: Preservation request pending\nEmployee statement: To be recorded with date/time\nStorage and access history: Pending\nCaution: Do not describe the screenshot as the original email or claim headers were preserved until an actual export is obtained.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-011-q1",
+            question: "What should you do because the email is no longer visible in the inbox?",
+            options: [
+              { id: "ev-preserve-011-q1-a", text: "Preserve the screenshot and browser record, then ask the authorised mail administrator to check approved deleted-item, quarantine and gateway records for the original message and headers" },
+              { id: "ev-preserve-011-q1-b", text: "Recreate the email from memory and label it as the original" },
+              { id: "ev-preserve-011-q1-c", text: "Ask the employee to reopen the suspicious link so the email can be found again" }
+            ],
+            correctOptionId: "ev-preserve-011-q1-a",
+            explanation: "Preserve what is genuinely available and request original records through authorised systems. A screenshot or recollection is not a substitute for the original message and its headers."
+          },
+          {
+            id: "ev-preserve-011-q2",
+            question: "How should the suspicious URL be handled?",
+            options: [
+              { id: "ev-preserve-011-q2-a", text: "Open it on another employee's computer to see whether it still works" },
+              { id: "ev-preserve-011-q2-b", text: "Preserve the URL as evidence in a safe, defanged or restricted form and do not revisit or circulate it" },
+              { id: "ev-preserve-011-q2-c", text: "Post the live link in the staff group and ask everyone to check it" }
+            ],
+            correctOptionId: "ev-preserve-011-q2-b",
+            explanation: "Do not expose more people or devices to a suspected phishing page. Retain the indicator safely and let authorised security personnel analyse it using approved methods."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-011-1",
+        stageKey: "phishing-email-reported",
+        type: "decision",
+        title: "The suspicious bank email is missing",
+        prompt: "The employee says the email has disappeared from the inbox. What is your first step?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-011-1a", optionKey: "preserve-remaining-records", optionText: "Preserve the notification screenshot and browser history details, record the employee's account and timeline, and avoid reopening the suspicious link.", feedback: "Correct. Preserve the records that still exist and record their source. Do not create new exposure by revisiting the suspected phishing page.", consequence: "The available evidence is secured while the original message is sought through authorised channels.", nextStageId: "ev-preserve-011-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-011-1b", optionKey: "revisit-suspicious-page", optionText: "Open the suspicious URL again to see whether the same message appears.", feedback: "Do not revisit a suspected credential-harvesting page on an ordinary device. Preserve the existing URL record and use authorised security procedures.", consequence: "The employee or another device may be exposed to further malicious activity.", nextStageId: "ev-preserve-011-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-011-2a",
+        stageKey: "retrieve-original-email",
+        type: "decision",
+        title: "The mail administrator can investigate",
+        prompt: "Which request should you make to the authorised mail administrator?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-011-2a1", optionKey: "request-original-and-header-records", optionText: "Ask them to check approved deleted-item, quarantine and gateway records, preserve the original message and full headers where available, and document the export method and time.", feedback: "Correct. The original message and headers can provide routing and authentication details that a screenshot does not contain.", consequence: "The investigation can work from authentic mail-system records where retention permits.", nextStageId: "ev-preserve-011-3a", sortOrder: 1, isCorrect: true, riskDelta: -11 },
+          { id: "ev-preserve-011-2a2", optionKey: "rebuild-original-from-screenshot", optionText: "Create a new email with the same wording and sender display name and save it as the original.", feedback: "A recreated message is not the original email and cannot reproduce its authentic headers or routing history. Clearly label any reconstruction as a note, never as source evidence.", consequence: "The evidence record may falsely represent a recreated item as original.", nextStageId: "ev-preserve-011-caution", sortOrder: 2, isCorrect: false, riskDelta: 18 }
+        ]
+      },
+      {
+        id: "ev-preserve-011-3a",
+        stageKey: "preserve-url-and-browser-context",
+        type: "decision",
+        title: "The browser history still contains the link",
+        prompt: "How should the URL and browser record be preserved?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-011-3a1", optionKey: "safe-preservation-of-url", optionText: "Record the exact URL in restricted evidence storage using a defanged display in reports, preserve the browser record through an approved method and note that the page was clicked but credential entry is not established.", feedback: "Correct. Preserve the indicator without making it clickable or exposing others, and distinguish a page visit from confirmed credential submission.", consequence: "The URL and browsing context are documented without further interaction with the page.", nextStageId: "ev-preserve-011-4a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "ev-preserve-011-3a2", optionKey: "forward-live-link", optionText: "Forward the live URL to the finance team so they can confirm whether the page is genuine.", feedback: "Do not circulate a suspected phishing link. Use a safe defanged indicator and approved security-analysis process.", consequence: "Other employees may click the malicious link.", nextStageId: "ev-preserve-011-risk", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-011-4a",
+        stageKey: "complete-evidence-register",
+        type: "decision",
+        title: "The available records are ready for handover",
+        prompt: "How should the evidence register describe the screenshot and the missing original email?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-011-4a1", optionKey: "label-evidence-and-gaps-accurately", optionText: "List the screenshot and browser record as available copies, identify the original email and headers as pending or unavailable, and record each collector, collection time and storage location.", feedback: "Correct. The register must distinguish original records from screenshots and clearly identify any evidence that has not been recovered.", consequence: "The handover is transparent about evidence sources and outstanding gaps.", nextStageId: "ev-preserve-011-success", sortOrder: 1, isCorrect: true, riskDelta: -11 },
+          { id: "ev-preserve-011-4a2", optionKey: "claim-headers-were-preserved", optionText: "Mark the original email and headers as preserved even though the administrator has not retrieved them.", feedback: "Never claim that evidence was collected when it was not. Mark it pending and update the register only after an actual authorised retrieval.", consequence: "The evidence register becomes inaccurate and may mislead investigators.", nextStageId: "ev-preserve-011-caution", sortOrder: 2, isCorrect: false, riskDelta: 19 }
+        ]
+      },
+      {
+        id: "ev-preserve-011-success",
+        stageKey: "email-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The phishing evidence is preserved accurately",
+        prompt: "You retained the available notification and browser records, requested the original email and headers through the authorised mail administrator, safely recorded the suspicious URL and documented what remains unavailable. You did not revisit or circulate the phishing link, and the evidence register distinguishes original records from copies.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-011-caution",
+        stageKey: "evidence-gaps",
+        type: "outcome",
+        riskOutcomeScore: 55,
+        title: "The evidence register contains gaps or inaccurate labels",
+        prompt: "Correct the register to distinguish screenshots, notes and original mail-system records. Record any reconstruction or missing item honestly, request remaining records through the authorised administrator and avoid claiming that full headers or the original message were preserved unless they were actually retrieved.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-011-risk",
+        stageKey: "further-phishing-exposure",
+        type: "outcome",
+        riskOutcomeScore: 96,
+        title: "The response may have exposed more people or devices",
+        prompt: "Stop opening or forwarding the suspected phishing URL. Notify the authorised security contact, preserve the remaining browser and message records, document who interacted with the page and when, and follow the organisation's approved account-protection and incident-reporting procedures.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
