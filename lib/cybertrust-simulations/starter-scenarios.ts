@@ -38488,5 +38488,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "tax-portal-044-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete the response", prompt: "You avoided some immediate risk but have not fully reported or documented the phishing attempt. Preserve the email and link, alert finance and IT staff, and confirm all tax obligations through the authority's independently verified service.", isEntry: false, stageOrder: 6, options: [] },
       { id: "tax-portal-044-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company credentials may have been exposed", prompt: "Contact the relevant service through its official channel and follow verified steps to secure the account, reset affected credentials, revoke suspicious sessions and review recent activity. Alert authorised IT and finance management, preserve the email, link, sign-in alerts and relevant logs, and assess whether tax or company information was accessed. Report the phishing page through appropriate channels and warn staff. Do not reuse or send exposed passwords or OTPs to anyone claiming to provide recovery assistance.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-customs-release-fee-045",
+    categoryId: "business-protection",
+    slug: "fake-customs-clearing-agent-port-release-fee",
+    title: "A Fake Customs Clearing Agent Demands an Urgent Port Release Fee",
+    summary: "A Nigerian importer receives an urgent payment demand from someone claiming to be the company's clearing agent, but the new beneficiary and unofficial instructions cannot be independently verified.",
+    scenarioBrief: "You manage operations for a small Nigerian business importing electrical components through a seaport. A person using the name and profile photo of your usual clearing agent sends a WhatsApp message saying the shipment will not be released unless an additional port processing fee is paid within one hour. The message includes a document with a shipment reference and asks you to transfer ₦680,000 to a personal bank account. Your regular agent is reportedly unavailable, and the sender warns that asking questions could cause storage charges to increase. The finance officer notices that the account name differs from the clearing company's name and that the payment request is not reflected in the paperwork already received. You must determine whether the demand is genuine, verify the shipment status and protect company funds without ignoring legitimate charges.",
+    learnerContext: "Business email and messaging impersonation • Import and logistics fraud • Payment beneficiary verification • Nigerian SME protection",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise impersonation and urgency tactics in port, customs and clearing-related payment demands.",
+      "Verify shipment status, assessed charges and payment instructions through independently sourced official or established business channels.",
+      "Apply dual approval and beneficiary verification before making high-value business transfers.",
+      "Respond to suspected payment fraud by preserving evidence, alerting management and contacting the bank promptly if funds were sent."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-customs-release-045",
+        promptTitle: "Review the port release payment demand",
+        instructions: "Inspect the fictional WhatsApp message and payment note. Identify the inconsistencies and decide what must be verified before any transfer.",
+        simulatedEvidence: [
+          {
+            label: "Fictional clearing-agent WhatsApp message",
+            filename: "SIMULATED_port_release_whatsapp.txt",
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nYour container is being held. Pay ₦680,000 within one hour to this personal account or the release process will stop. I am using this number temporarily. Do not delay by calling the office.\nTraining clues: new number; urgent deadline; discourages independent contact; payment to an individual account.",
+            simulated: true
+          },
+          {
+            label: "Fictional additional-fee payment note",
+            filename: "SIMULATED_port_fee_payment_note.txt",
+            content: "[SIMULATED DOCUMENT — FICTIONAL]\nShipment reference: NG-TRAIN-2045\nRequested beneficiary: Personal account not listed in the company's approved vendor records\nSupporting assessment or official payment reference: Not supplied\nTraining clues: beneficiary mismatch; missing independently verifiable assessment; no confirmed change to the established payment process.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-customs-release-045-q1",
+            question: "Which combination is the strongest reason to pause this payment?",
+            options: [
+              { id: "fake-customs-release-045-q1-a", text: "The message mentions a shipment and a port" },
+              { id: "fake-customs-release-045-q1-b", text: "The demand comes from a new number, discourages verification and directs a large payment to an unapproved personal account without a verifiable assessment" },
+              { id: "fake-customs-release-045-q1-c", text: "The business wants its imported goods released quickly" }
+            ],
+            correctOptionId: "fake-customs-release-045-q1-b",
+            explanation: "The new contact route, pressure, beneficiary mismatch and missing supporting assessment are material warning signs. Verify the demand independently before paying."
+          },
+          {
+            id: "fake-customs-release-045-q2",
+            question: "How should the business verify whether the additional charge is genuine?",
+            options: [
+              { id: "fake-customs-release-045-q2-a", text: "Call the number in the message and accept the explanation" },
+              { id: "fake-customs-release-045-q2-b", text: "Pay a small amount first to test whether the shipment moves" },
+              { id: "fake-customs-release-045-q2-c", text: "Contact the established clearing company using previously verified details and confirm the shipment and any assessed charge through independently sourced official or authorised channels" }
+            ],
+            correctOptionId: "fake-customs-release-045-q2-c",
+            explanation: "Use trusted contact details already on file and independently verify the shipment and charge. Do not rely on numbers, links or documents supplied only in the suspicious message."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "customs-release-045-1",
+        stageKey: "urgent-port-release-demand",
+        type: "decision",
+        title: "A new number demands an urgent port release payment",
+        prompt: "The sender claims to be your clearing agent and asks for ₦680,000 within one hour. The beneficiary is a personal account. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "customs-release-045-1a", optionKey: "pause-and-verify-demand", optionText: "Pause the transfer. Contact the established clearing company using a previously verified number and ask it to confirm the shipment status, charge and approved beneficiary.", feedback: "Correct. A familiar profile photo or shipment reference does not authenticate a new number or payment instruction.", consequence: "The business avoids sending funds before verifying the demand.", nextStageId: "customs-release-045-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "customs-release-045-1b", optionKey: "pay-before-deadline", optionText: "Transfer the money immediately because port delays could become expensive.", feedback: "Urgency is not proof that a demand is genuine. A transfer to an unverified personal account may be difficult to recover.", consequence: "Company funds may be diverted to a fraudster.", nextStageId: "customs-release-045-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "customs-release-045-2a",
+        stageKey: "clearing-company-verification",
+        type: "decision",
+        title: "The established clearing office cannot confirm the new instruction",
+        prompt: "The office says it has not authorised a change of number or beneficiary. The WhatsApp sender insists the office is mistaken. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "customs-release-045-2a1", optionKey: "confirm-through-independent-records", optionText: "Keep the payment on hold and request written confirmation from the established agent. Verify the shipment reference and any assessed charge through independently sourced authorised channels.", feedback: "Correct. Confirm both the charge and the payment route using sources independent of the suspicious sender.", consequence: "The company can distinguish a legitimate charge from an impersonation attempt.", nextStageId: "customs-release-045-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "customs-release-045-2a2", optionKey: "trust-shipment-reference", optionText: "Accept the demand because the sender knows the shipment reference and container details.", feedback: "Shipment information can be obtained or copied. Knowing operational details does not prove authority to collect money.", consequence: "A fraudster may exploit leaked shipment information to obtain payment.", nextStageId: "customs-release-045-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "customs-release-045-2b",
+        stageKey: "payment-already-sent",
+        type: "decision",
+        title: "The transfer has already been made",
+        prompt: "After sending the money, you learn that the clearing company did not issue the request. What is the most urgent response?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "customs-release-045-2b1", optionKey: "contact-bank-and-escalate", optionText: "Contact your bank immediately through its official channel, report the suspected fraudulent transfer and provide the transaction details. Alert company management and preserve all messages and payment records.", feedback: "Correct. Promptly alerting the bank and the organisation gives them the information needed to assess urgent response options.", consequence: "The business can pursue available bank response steps and preserve evidence.", nextStageId: "customs-release-045-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "customs-release-045-2b2", optionKey: "negotiate-with-sender", optionText: "Ask the WhatsApp sender to refund the money and wait for a response before contacting the bank.", feedback: "Do not delay reporting while negotiating with a suspected fraudster. Contact the bank and your organisation immediately.", consequence: "Delay may reduce the opportunity to take timely action.", nextStageId: "customs-release-045-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "customs-release-045-3a",
+        stageKey: "report-impersonation",
+        type: "decision",
+        title: "The clearing company confirms that the message is fraudulent",
+        prompt: "The established agent confirms that no such payment request was issued. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "customs-release-045-3a1", optionKey: "preserve-and-report-evidence", optionText: "Save the message, phone number, payment details and attached document. Report the impersonation to company management and the clearing company, and warn relevant finance and operations staff.", feedback: "Correct. Preserve evidence and alert the people who could otherwise act on the same fraudulent instruction.", consequence: "The organisation can investigate and reduce the chance of another employee being deceived.", nextStageId: "customs-release-045-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "customs-release-045-3a2", optionKey: "delete-and-move-on", optionText: "Delete the message because the company has confirmed the shipment is safe.", feedback: "Deleting the only copy removes useful evidence and leaves other staff unaware of the impersonation attempt.", consequence: "The same attacker may target another employee or repeat the demand.", nextStageId: "customs-release-045-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "customs-release-045-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You stopped a fraudulent port payment demand", prompt: "You paused the transfer, checked the instruction through established contacts and independently verified channels, and reported the impersonation. Maintain an approved beneficiary register, dual approval for significant payments and a rule that changes to agent contact details or payment instructions must be confirmed through a separate trusted channel.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "customs-release-045-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The payment demand remains insufficiently verified", prompt: "You have not established that the sender is authorised or that the charge and beneficiary are genuine. Keep the transfer blocked, confirm the shipment and charge through independently sourced authorised channels, and preserve the suspicious message for review.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "customs-release-045-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been sent to an impersonator", prompt: "Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; do not assume the transfer can be recovered. Notify company management, finance and the established clearing company. Preserve the message, sender details, beneficiary information, transfer receipt and shipment records. Review whether other staff received similar instructions and reinforce independent verification of payment changes.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
