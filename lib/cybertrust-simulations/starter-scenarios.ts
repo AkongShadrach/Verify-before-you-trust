@@ -37634,5 +37634,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "qr-037-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You contained one code but left other copies at risk", prompt: "The first suspect code was addressed, but other printed or distributed copies may remain active. Coordinate a full recall, warn customers through trusted channels and review payment reports before declaring the incident contained.", isEntry: false, stageOrder: 6, options: [] },
       { id: "qr-037-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer payments may have been diverted", prompt: "Treat this as a payment-redirection incident. Stop use of all suspect QR codes and preserve the original materials, photographs, delivery details, messages and transaction records. Notify business management and the business's bank through official channels. Advise affected customers to contact their own banks promptly through official channels and retain transfer references and beneficiary details. Reconcile business receipts against customer reports, warn customers using trusted communication channels and follow the organisation's incident and reporting procedures. Do not promise recovery or make unverified claims about who received the funds.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-regulatory-inspection-038",
+    categoryId: "business-protection",
+    slug: "fake-regulatory-inspection-and-fine",
+    title: "A Fake Inspector Threatens to Seal Your Business Unless You Pay",
+    summary: "A person impersonating a regulatory inspector threatens to close a small business unless the owner makes an immediate payment into a personal account.",
+    scenarioBrief: "You manage a small food-processing business in Aba. A person arrives wearing an official-looking vest and carrying a clipboard. They claim to be part of a government inspection team and say your business has failed a compliance inspection. They show a photograph of a notice on their phone but do not provide a verifiable inspection reference or formal written document. They threaten to seal the premises before the end of the day unless you transfer ₦120,000 as an on-the-spot settlement to a personal bank account. They warn you not to call the agency's public office because doing so will delay the matter and increase the penalty. Your staff are worried that the business may be shut down, and customers are waiting outside. You must protect the business while responding lawfully to any genuine regulatory concern.",
+    learnerContext: "Regulatory impersonation • Business extortion • Fake compliance penalties • Nigerian SMEs",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise impersonation of regulators and inspection officers targeting businesses.",
+      "Identify unofficial personal-account payments, threats and refusal to provide verifiable documents as warning signs.",
+      "Verify inspection authority, notices and alleged penalties through independently located agency channels.",
+      "Preserve evidence, protect staff and customers, and respond lawfully to genuine regulatory instructions."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-inspector-038",
+        promptTitle: "Examine the alleged inspection and settlement demand",
+        instructions: "Review the fictional inspection note and payment demand. Identify what the business should verify before making a payment or allowing access to sensitive records.",
+        simulatedEvidence: [
+          {
+            label: "Fictional inspection warning",
+            filename: "SIMULATED_inspection_warning.txt",
+            content: "[SIMULATED INSPECTION WARNING — FICTIONAL]\nClaim: Business failed a compliance inspection.\nThreat: Premises will be sealed today unless a settlement is paid immediately.\nDocumentation: Photograph of an unsigned notice; no verifiable reference number supplied.\nTraining clues: unverified officer; pressure to act immediately; no independently confirmed notice or procedure.",
+            simulated: true
+          },
+          {
+            label: "Fictional settlement payment demand",
+            filename: "SIMULATED_inspection_settlement_demand.txt",
+            content: "[SIMULATED PAYMENT DEMAND — FICTIONAL]\nAmount requested: ₦120,000.\nBeneficiary: Personal bank account supplied by the visitor.\nInstruction: Do not contact the agency's public office or ask for written confirmation.\nTraining clues: personal payment destination; secrecy; threat of closure; no official invoice or verified payment channel.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-inspector-038-q1",
+            question: "Which detail is the strongest warning sign in the visitor's demand?",
+            options: [
+              { id: "fake-inspector-038-q1-a", text: "The visitor says the business may need to meet regulatory requirements" },
+              { id: "fake-inspector-038-q1-b", text: "The visitor threatens immediate closure and demands money into a personal account while discouraging independent contact with the agency" },
+              { id: "fake-inspector-038-q1-c", text: "The visitor carries a clipboard and wears an official-looking vest" }
+            ],
+            correctOptionId: "fake-inspector-038-q1-b",
+            explanation: "Appearance does not establish authority. A personal-account settlement demand combined with threats and secrecy must be treated as suspicious and independently verified."
+          },
+          {
+            id: "fake-inspector-038-q2",
+            question: "How should the business verify the alleged inspection and penalty?",
+            options: [
+              { id: "fake-inspector-038-q2-a", text: "Transfer the money and request a receipt later" },
+              { id: "fake-inspector-038-q2-b", text: "Use the phone number supplied by the visitor to confirm the payment details" },
+              { id: "fake-inspector-038-q2-c", text: "Record the claimed agency and reference details, then contact the agency through independently located official channels to confirm the officer, notice and lawful payment procedure" }
+            ],
+            correctOptionId: "fake-inspector-038-q2-c",
+            explanation: "Locate the regulator's official contact details independently. Ask it to confirm the officer, inspection record, notice, appeal process and approved payment channels before taking action."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "inspector-038-1",
+        stageKey: "unexpected-inspection-demand",
+        type: "decision",
+        title: "A visitor threatens to seal your business",
+        prompt: "A person claiming to be a regulator demands ₦120,000 into a personal account or says your premises will be sealed today. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "inspector-038-1a", optionKey: "pause-and-verify-authority", optionText: "Stay calm, do not pay or obstruct anyone, ask for the officer's identification and written notice, and independently verify the visit with the relevant agency.", feedback: "Correct. Verify the person's authority and the alleged notice through a separate official channel. Do not let threats force an unofficial payment.", consequence: "You protect the business from an immediate extortion payment while keeping a lawful response open.", nextStageId: "inspector-038-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "inspector-038-1b", optionKey: "pay-to-avoid-closure", optionText: "Transfer the money immediately because closure would cause the business to lose customers and income.", feedback: "A threat does not authenticate an officer or payment destination. Verify the claim and approved procedure before paying.", consequence: "Business funds may be transferred to an impersonator.", nextStageId: "inspector-038-2b", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "inspector-038-2a",
+        stageKey: "verify-inspection-record",
+        type: "decision",
+        title: "The visitor refuses to provide a verifiable reference",
+        prompt: "The visitor says the notice is confidential and insists you must not call the agency. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "inspector-038-2a1", optionKey: "contact-agency-independently", optionText: "Do not rely on the visitor's number. Contact the regulator using independently located official contact details and ask it to verify the officer and inspection record.", feedback: "Good. An official-looking document or vest can be copied. Verification must come from a trusted agency channel.", consequence: "You can establish whether the visit and notice are genuine.", nextStageId: "inspector-038-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "inspector-038-2a2", optionKey: "obey-no-contact-instruction", optionText: "Keep the matter secret and negotiate with the visitor because they say contacting the agency will increase the penalty.", feedback: "Secrecy and discouraging independent checks are coercive warning signs. You can verify the claim and seek qualified advice.", consequence: "The visitor retains control over the business's decisions.", nextStageId: "inspector-038-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "inspector-038-2b",
+        stageKey: "additional-settlement-demand",
+        type: "decision",
+        title: "The visitor asks for another payment",
+        prompt: "After receiving the first transfer, the visitor says a second ₦60,000 payment is needed to issue a clearance certificate. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "inspector-038-2b1", optionKey: "stop-and-escalate-payment", optionText: "Do not transfer more money. Notify business management, contact the bank through its official channel and preserve the visitor's details and transaction records.", feedback: "Correct. Stop further payments and escalate the suspected extortion promptly.", consequence: "You limit further loss and preserve evidence for investigation.", nextStageId: "inspector-038-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "inspector-038-2b2", optionKey: "pay-clearance-certificate-fee", optionText: "Pay the second amount because the visitor says it is the final step before the business can reopen.", feedback: "Repeated personal-account demands are a major warning sign. Do not send more money without independent confirmation.", consequence: "The business may suffer additional financial loss.", nextStageId: "inspector-038-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "inspector-038-3a",
+        stageKey: "report-regulatory-impersonation",
+        type: "decision",
+        title: "The agency cannot confirm the visitor's authority",
+        prompt: "The agency's independently located office says it cannot match the visitor or notice to an authorised inspection. What should the business do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "inspector-038-3a1", optionKey: "preserve-and-report-inspector", optionText: "Preserve the notice photograph, visitor description, messages, CCTV where lawfully available and payment details. Report the suspected impersonation through the agency's official channel and follow appropriate legal advice.", feedback: "Correct. Preserve evidence and report the impersonation while maintaining a lawful and safe workplace.", consequence: "The business supports investigation and helps prevent repeat targeting.", nextStageId: "inspector-038-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "inspector-038-3a2", optionKey: "delete-records-and-ignore", optionText: "Delete the messages and discard the notice because the agency could not confirm the visitor.", feedback: "Preserve the available records. They may help the agency investigate the impersonation and protect other businesses.", consequence: "Useful evidence may be lost.", nextStageId: "inspector-038-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "inspector-038-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the inspection and refused an unofficial payment", prompt: "You independently checked the visitor's authority, refused the personal-account demand and preserved evidence. Maintain a written procedure for receiving inspectors, verifying credentials and notices, recording visits and paying only through officially confirmed channels. Cooperate lawfully with genuine regulators and seek qualified advice if a formal notice is issued.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "inspector-038-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 50, title: "You paused but did not complete the verification", prompt: "You avoided some immediate risk but have not fully confirmed the visitor's authority or reported the suspected impersonation. Contact the regulator through independently located official details, preserve all available records and seek qualified advice if a genuine compliance notice is presented.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "inspector-038-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Business funds may have been paid to an impersonator", prompt: "Stop all further transfers. Notify business management and contact the bank immediately through its official channel with the amount, beneficiary, time and transaction reference. Preserve messages, photographs, notices, visitor details and CCTV where lawfully available. Report the suspected impersonation to the relevant regulator through independently verified channels and follow the organisation's incident procedures. Do not confront the visitor or make unsupported public accusations.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
