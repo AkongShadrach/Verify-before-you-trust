@@ -412,7 +412,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
             </button>
           ) : (
             <button className="ct-sim-preview-reset" type="button" onClick={() => void restartAttempt()} disabled={loading || saving}>
-              <RotateCcw size={15}/> Restart · save as new attempt
+              <RotateCcw size={16}/> Save as new attempt and restart
             </button>
           )}
         </div>
