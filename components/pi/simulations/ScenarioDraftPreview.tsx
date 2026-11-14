@@ -104,27 +104,22 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       completionStartedRef.current = false;
     };
     try {
-      // Resume saved work when history is available. If history or its detail
-      // endpoint is temporarily unavailable, start a fresh attempt automatically
-      // so learners are not left with disabled controls waiting for a manual restart.
-      let matching: (Attempt & { id: string; scenario_id: string }) | undefined;
-      try {
-        const history = await requestJson("/api/pi/simulations/attempts?limit=50");
-        matching = (history.attempts ?? []).find((item: Attempt & { scenario_id: string }) =>
-          item.status === "in_progress" && item.scenario_id === (draft.id ?? draft.slug));
-      } catch {
-        matching = undefined;
-      }
+      // Load only this scenario's history. Resume the newest unfinished attempt,
+      // or reopen the newest completed attempt after refresh. Never create a new
+      // attempt merely because history/detail retrieval failed.
+      const history = await requestJson(
+        "/api/pi/simulations/attempts?limit=100&scenarioId=" + encodeURIComponent(draft.id ?? draft.slug),
+      );
+      const matching = (history.attempts ?? []).find((item: Attempt & { scenario_id: string }) =>
+        item.scenario_id === (draft.id ?? draft.slug) &&
+        (item.status === "in_progress" || item.status === "completed"));
       if (matching) {
-        try {
-          const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
-          if (saved.attempt?.id && saved.attempt.status === "in_progress") {
-            await restore(saved.attempt, saved.events ?? []);
-            return;
-          }
-        } catch {
-          // Fall through to a new attempt; previous history remains preserved.
+        const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
+        if (!saved.attempt?.id || !["in_progress", "completed"].includes(saved.attempt.status)) {
+          throw new Error("Your saved simulation could not be restored. Your history is preserved; please retry.");
         }
+        await restore(saved.attempt, saved.events ?? []);
+        return;
       }
       await createFreshAttempt();
     } catch (cause) {
@@ -318,7 +313,10 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         <ShieldCheck size={17}/>
         <span>{loading ? "Preparing your simulation…" : attempt?.status === "completed" ? "Simulation completed. Your attempt is saved in your history." : "Your decisions and evidence exercises are saved as you progress. You can safely leave and resume later."}</span>
       </div>
-      {error && <div className="ct-sim-preview-error" role="alert">{error}</div>}
+      {error && <div className="ct-sim-preview-error" role="alert">
+        {error}
+        {!attemptIdRef.current && <button type="button" onClick={() => void startOrResume()} disabled={loading}>Retry loading saved progress</button>}
+      </div>}
       {saving && <p role="status" aria-live="polite">Saving your progress…</p>}
 
       {draft.evidencePrompts.length > 0 && (
