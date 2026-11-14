@@ -46018,7 +46018,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-013-evidence-1",
         promptTitle: "A profile using your name and photograph",
         instructions: "Inspect the fictional profile report and identify the appropriate first response.",
-        simulatedEvidence: "SIMULATED PROFILE REPORT: Display name: Your Name. Profile photo: a photograph previously shared publicly by you. Username: @yourname_helpdesk. Bio: 'New account — message me for urgent assistance.' Friends report that this account is asking for emergency transfers. This evidence suggests impersonation but does not identify who created the account or prove your own account was accessed.",
+        simulatedEvidence: [
+          {
+            label: "A profile using your name and photograph",
+            simulated: true,
+            content: "SIMULATED PROFILE REPORT: Display name: Your Name. Profile photo: a photograph previously shared publicly by you. Username: @yourname_helpdesk. Bio: 'New account — message me for urgent assistance.' Friends report that this account is asking for emergency transfers. This evidence suggests impersonation but does not identify who created the account or prove your own account was accessed."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-013-q1",
@@ -46029,6 +46035,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-013-q1-c", text: "Assume your own account has definitely been hacked and delete it immediately." }
             ],
             correctOptionId: "id-protect-013-q1-a"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46036,7 +46043,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-013-evidence-2",
         promptTitle: "Friends receive requests for emergency transfers",
         instructions: "Review the simulated message and decide how to protect contacts without spreading more personal information.",
-        simulatedEvidence: "SIMULATED DIRECT MESSAGE: 'Please send ₦25,000 to this wallet now. I lost access to my normal number. Do not call me; I will explain later.' A friend confirms that the message came from the copied profile, not your known account.",
+        simulatedEvidence: [
+          {
+            label: "Friends receive requests for emergency transfers",
+            simulated: true,
+            content: "SIMULATED DIRECT MESSAGE: 'Please send ₦25,000 to this wallet now. I lost access to my normal number. Do not call me; I will explain later.' A friend confirms that the message came from the copied profile, not your known account."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-013-q2",
@@ -46047,6 +46060,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-013-q2-c", text: "Ask friends to send money to you first to confirm which account is genuine." }
             ],
             correctOptionId: "id-protect-013-q2-b"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46054,7 +46068,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-013-evidence-3",
         promptTitle: "A friend has already transferred money",
         instructions: "Choose the steps that preserve evidence and give the affected person the best chance of getting timely assistance.",
-        simulatedEvidence: "SIMULATED REPORT FROM FRIEND: Transfer amount: ₦25,000. Date and time: 14:32. Destination: wallet identifier ending 9082. Transaction reference: TXN-EXAMPLE-441. The friend has a bank debit alert and a screenshot of the impersonating account's payment request.",
+        simulatedEvidence: [
+          {
+            label: "A friend has already transferred money",
+            simulated: true,
+            content: "SIMULATED REPORT FROM FRIEND: Transfer amount: ₦25,000. Date and time: 14:32. Destination: wallet identifier ending 9082. Transaction reference: TXN-EXAMPLE-441. The friend has a bank debit alert and a screenshot of the impersonating account's payment request."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-013-q3",
@@ -46065,6 +46085,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-013-q3-c", text: "Contact their bank or payment provider immediately through an official channel, report the transfer and preserve the transaction reference and messages." }
             ],
             correctOptionId: "id-protect-013-q3-c"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       }
@@ -46080,6 +46101,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-013-preserve-and-report",
             optionKey: "preserve-and-report",
             optionText: "Save the profile URL, username, screenshots and timestamps, then report the account through the platform's official impersonation process.",
             feedback: "Correct. Preserve identifying evidence before reporting so the platform and any later investigation have useful details.",
@@ -46090,6 +46112,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-013-confront-impersonator",
             optionKey: "confront-impersonator",
             optionText: "Send threats to the fake account and try to force the operator to reveal their identity.",
             feedback: "Confrontation may escalate the situation and does not reliably identify the operator.",
@@ -46100,6 +46123,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-013-delete-own-account",
             optionKey: "delete-own-account",
             optionText: "Delete your real social media account immediately because the fake profile proves it was hacked.",
             feedback: "A copied profile does not by itself prove your own account was compromised. Check its security activity separately.",
@@ -46121,6 +46145,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-013-warn-through-known-channel",
             optionKey: "warn-through-known-channel",
             optionText: "Warn contacts through a channel they already know is yours, ask them not to transfer money and encourage them to report the fake profile. Separately check your own account's login activity and security settings.",
             feedback: "Correct. A trusted warning helps limit harm, while a separate security check determines whether your real account also needs protection.",
@@ -46131,6 +46156,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-013-publish-private-documents",
             optionKey: "publish-private-documents",
             optionText: "Publish your NIN, home address and private documents so friends can identify the real you.",
             feedback: "Do not expose sensitive identity information publicly. Use a known channel and a simple warning instead.",
@@ -46141,6 +46167,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 35
           },
           {
+            id: "ct-identity-protection-013-ignore-messages",
             optionKey: "ignore-messages",
             optionText: "Ignore the reports because the fake profile is not your real account.",
             feedback: "Even if your own account is secure, the impersonator may still defraud your contacts.",
@@ -46162,6 +46189,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-013-report-transfer-immediately",
             optionKey: "report-transfer-immediately",
             optionText: "Contact their bank or payment provider immediately through an official channel, report the transfer and preserve the debit alert, transaction reference and messages.",
             feedback: "Correct. Prompt reporting gives the financial provider a chance to assess what action may still be possible. A recovery is not guaranteed.",
@@ -46172,6 +46200,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-013-pay-recovery-agent",
             optionKey: "pay-recovery-agent",
             optionText: "Pay an online recovery agent who guarantees the money will be returned.",
             feedback: "Guaranteed recovery offers from unknown agents can be a second scam. Use the bank or payment provider's official fraud process.",
@@ -46182,6 +46211,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 35
           },
           {
+            id: "ct-identity-protection-013-wait-for-refund",
             optionKey: "wait-for-refund",
             optionText: "Wait for the impersonator to refund the transfer before contacting the bank.",
             feedback: "Do not delay reporting. The provider can explain available steps and preserve a timely record of the complaint.",
@@ -46252,7 +46282,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-014-evidence-1",
         promptTitle: "A bank account you did not open",
         instructions: "Review the fictional account notifications and decide what needs to be verified.",
-        simulatedEvidence: "SIMULATED SMS: Welcome to Example Bank. Your savings account ending 6042 has been opened successfully. SIMULATED EMAIL: Digital banking activation completed. You did not visit the bank or submit an account application. These fictional messages do not independently prove that an account exists or establish who initiated the request.",
+        simulatedEvidence: [
+          {
+            label: "A bank account you did not open",
+            simulated: true,
+            content: "SIMULATED SMS: Welcome to Example Bank. Your savings account ending 6042 has been opened successfully. SIMULATED EMAIL: Digital banking activation completed. You did not visit the bank or submit an account application. These fictional messages do not independently prove that an account exists or establish who initiated the request."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-014-q1",
@@ -46263,6 +46299,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-014-q1-c", text: "Reply with your BVN and NIN to ask the sender to identify the account." }
             ],
             correctOptionId: "id-protect-014-q1-b"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46270,7 +46307,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-014-evidence-2",
         promptTitle: "A caller offers to close the account",
         instructions: "Identify the security risk in the caller's proposed account-closure process.",
-        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'I am from the bank's account protection unit. I can close the account immediately. Read the OTP that has just arrived and confirm your BVN and NIN. Do not call the branch because this is an internal process.'",
+        simulatedEvidence: [
+          {
+            label: "A caller offers to close the account",
+            simulated: true,
+            content: "SIMULATED CALL TRANSCRIPT: The caller says, 'I am from the bank's account protection unit. I can close the account immediately. Read the OTP that has just arrived and confirm your BVN and NIN. Do not call the branch because this is an internal process.'"
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-014-q2",
@@ -46281,6 +46324,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-014-q2-c", text: "Provide your PIN instead of the OTP." }
             ],
             correctOptionId: "id-protect-014-q2-a"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46288,7 +46332,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-014-evidence-3",
         promptTitle: "Prepare a formal identity-misuse complaint",
         instructions: "Select the information and requests that will help the bank investigate and protect the account.",
-        simulatedEvidence: "SIMULATED INCIDENT LOG: Welcome SMS saved; activation email retained; call number and time recorded; no OTP shared; account not yet confirmed through the bank; no complaint reference received.",
+        simulatedEvidence: [
+          {
+            label: "Prepare a formal identity-misuse complaint",
+            simulated: true,
+            content: "SIMULATED INCIDENT LOG: Welcome SMS saved; activation email retained; call number and time recorded; no OTP shared; account not yet confirmed through the bank; no complaint reference received."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-014-q3",
@@ -46299,6 +46349,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-014-q3-c", text: "Request account verification, the application and identity-check records, appropriate protective restrictions, a formal investigation and a case reference." }
             ],
             correctOptionId: "id-protect-014-q3-c"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       }
@@ -46314,6 +46365,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-014-contact-bank-independently",
             optionKey: "contact-bank-independently",
             optionText: "Contact the bank through independently verified official details and ask it to confirm the account and the application process used.",
             feedback: "Correct. Verify the account and its origin directly with the bank rather than relying on the message or an incoming caller.",
@@ -46324,6 +46376,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-014-ignore-notice",
             optionKey: "ignore-notice",
             optionText: "Ignore the messages because you did not apply for an account.",
             feedback: "An unexpected account notice deserves prompt verification even if you did not initiate it.",
@@ -46334,6 +46387,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-014-reply-with-details",
             optionKey: "reply-with-details",
             optionText: "Reply to the message with your BVN and NIN to help the sender locate the account.",
             feedback: "Do not send sensitive identity details in response to an unsolicited message. Use the bank's verified contact route.",
@@ -46355,6 +46409,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-014-refuse-and-call-bank",
             optionKey: "refuse-and-call-bank",
             optionText: "Refuse to disclose the OTP or identity details, end the call and contact the bank through a verified channel.",
             feedback: "Correct. An OTP is a security credential. An unsolicited caller's claim to work for the bank does not authenticate the request.",
@@ -46365,6 +46420,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-014-share-otp",
             optionKey: "share-otp",
             optionText: "Read the OTP because the caller promises to close the account.",
             feedback: "Never disclose an OTP to an unsolicited caller, even when they claim to be resolving an account problem.",
@@ -46375,6 +46431,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 40
           },
           {
+            id: "ct-identity-protection-014-share-pin",
             optionKey: "share-pin",
             optionText: "Withhold the OTP but provide your bank PIN for identity confirmation.",
             feedback: "Your PIN is also confidential and must not be disclosed to a caller.",
@@ -46396,6 +46453,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-014-formal-investigation-and-safeguards",
             optionKey: "formal-investigation-and-safeguards",
             optionText: "Submit a formal dispute, request the account-opening and identity-verification records, ask for appropriate restrictions while the matter is investigated, and retain the case reference.",
             feedback: "Correct. A documented investigation and proportionate safeguards help the bank examine the account without assuming the facts are already established.",
@@ -46406,6 +46464,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-014-trust-incoming-caller",
             optionKey: "trust-incoming-caller",
             optionText: "Call the number supplied by the person who offered to close the account.",
             feedback: "Do not rely on contact details supplied by an unsolicited caller. Use details you independently verified.",
@@ -46416,6 +46475,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
+            id: "ct-identity-protection-014-delete-records",
             optionKey: "delete-records",
             optionText: "Delete the welcome message and activation email once you have spoken to someone.",
             feedback: "Keep the original notifications and call details. They may help establish the timeline of the incident.",
@@ -46486,7 +46546,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-015-evidence-1",
         promptTitle: "Your name appears in an unfamiliar company record",
         instructions: "Review the fictional company-search result and decide what it establishes and what still needs confirmation.",
-        simulatedEvidence: "SIMULATED CAC SEARCH EXTRACT: Company name: Greenfield Atlantic Services Ltd. RC number: RC-EXAMPLE-2026. Role displayed: Director. Appointment date: 12 September. You have never been involved with this company. The fictional extract is an alert for investigation; it does not establish who submitted the filing or whether the entry is accurate.",
+        simulatedEvidence: [
+          {
+            label: "Your name appears in an unfamiliar company record",
+            simulated: true,
+            content: "SIMULATED CAC SEARCH EXTRACT: Company name: Greenfield Atlantic Services Ltd. RC number: RC-EXAMPLE-2026. Role displayed: Director. Appointment date: 12 September. You have never been involved with this company. The fictional extract is an alert for investigation; it does not establish who submitted the filing or whether the entry is accurate."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-015-q1",
@@ -46497,6 +46563,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-015-q1-c", text: "Ignore the record because you did not sign any documents." }
             ],
             correctOptionId: "id-protect-015-q1-a"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46504,7 +46571,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-015-evidence-2",
         promptTitle: "An agent offers to remove your name for a fee",
         instructions: "Identify the unsafe elements in the agent's message.",
-        simulatedEvidence: "SIMULATED WHATSAPP MESSAGE: 'I know the CAC officers handling this company. Send your NIN slip, a selfie holding it and ₦15,000. I will remove your name today. Do not submit a complaint yourself or the process will become complicated.'",
+        simulatedEvidence: [
+          {
+            label: "An agent offers to remove your name for a fee",
+            simulated: true,
+            content: "SIMULATED WHATSAPP MESSAGE: 'I know the CAC officers handling this company. Send your NIN slip, a selfie holding it and ₦15,000. I will remove your name today. Do not submit a complaint yourself or the process will become complicated.'"
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-015-q2",
@@ -46515,6 +46588,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-015-q2-c", text: "Send an OTP to prove that you are the person named in the record." }
             ],
             correctOptionId: "id-protect-015-q2-b"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46522,7 +46596,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-015-evidence-3",
         promptTitle: "Prepare a formal corporate-record dispute",
         instructions: "Choose the evidence and requests that will help the Commission investigate the disputed appointment.",
-        simulatedEvidence: "SIMULATED INCIDENT FILE: Company name and RC number saved; CAC search extract downloaded; date and time of discovery recorded; unsolicited agent's WhatsApp number and messages preserved; no documents or money sent; no formal complaint submitted yet.",
+        simulatedEvidence: [
+          {
+            label: "Prepare a formal corporate-record dispute",
+            simulated: true,
+            content: "SIMULATED INCIDENT FILE: Company name and RC number saved; CAC search extract downloaded; date and time of discovery recorded; unsolicited agent's WhatsApp number and messages preserved; no documents or money sent; no formal complaint submitted yet."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-015-q3",
@@ -46533,6 +46613,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-015-q3-c", text: "The company identifiers, preserved search result, a clear statement that you did not authorise the appointment, a request for relevant filing records and the official correction or investigation process." }
             ],
             correctOptionId: "id-protect-015-q3-c"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       }
@@ -46548,6 +46629,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-015-preserve-and-contact-cac",
             optionKey: "preserve-and-contact-cac",
             optionText: "Preserve the company name, RC number and search result, then contact the CAC through independently accessed official channels to verify the record and complaint process.",
             feedback: "Correct. Preserve the identifiers and verify the record with the authority responsible for the corporate register.",
@@ -46558,6 +46640,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-015-ignore-company-record",
             optionKey: "ignore-company-record",
             optionText: "Ignore the record because you never signed company documents.",
             feedback: "An unfamiliar corporate appointment should be checked and formally disputed; ignoring it may leave inaccurate records uncorrected.",
@@ -46568,6 +46651,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-015-publicly-accuse",
             optionKey: "publicly-accuse",
             optionText: "Publicly accuse the company contact of forging your identity before investigating the filing.",
             feedback: "Do not make unsupported public accusations. Verify the record and preserve evidence first.",
@@ -46589,6 +46673,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-015-refuse-and-use-official-channel",
             optionKey: "refuse-and-use-official-channel",
             optionText: "Do not send documents, OTPs or money. Preserve the message and use the CAC's independently verified official complaint process.",
             feedback: "Correct. An unsolicited agent's claim does not establish authority to alter corporate records.",
@@ -46599,6 +46684,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-015-send-nin-to-agent",
             optionKey: "send-nin-to-agent",
             optionText: "Send your NIN slip and selfie because the agent says they know CAC staff.",
             feedback: "A claim of official connections is not verification. Do not send sensitive identity documents to an unverified person.",
@@ -46609,6 +46695,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 35
           },
           {
+            id: "ct-identity-protection-015-pay-agent",
             optionKey: "pay-agent",
             optionText: "Pay the ₦15,000 fee first and ask the agent for proof after the removal.",
             feedback: "Do not pay an unsolicited intermediary. Confirm any legitimate fees and procedures directly with the CAC.",
@@ -46630,6 +46717,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-015-formal-cac-complaint",
             optionKey: "formal-cac-complaint",
             optionText: "Submit the company name and RC number, the preserved search result, a factual statement that you did not authorise the appointment, and a request for the relevant filing records and official correction or investigation process.",
             feedback: "Correct. A factual, documented complaint gives the Commission specific information to investigate.",
@@ -46640,6 +46728,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-015-send-complaint-to-agent",
             optionKey: "send-complaint-to-agent",
             optionText: "Send all your documents to the WhatsApp agent and ask them to handle the complaint privately.",
             feedback: "Do not route sensitive documents through an unverified intermediary. Use the official process and retain your own copies.",
@@ -46650,6 +46739,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 25
           },
           {
+            id: "ct-identity-protection-015-delete-evidence",
             optionKey: "delete-evidence",
             optionText: "Delete the search extract and messages because the CAC has now been contacted.",
             feedback: "Keep the original search result and all relevant correspondence until the matter is resolved.",
@@ -46720,7 +46810,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-016-evidence-1",
         promptTitle: "Your name appears on a forwarded beneficiary list",
         instructions: "Examine the fictional message and decide what it proves—and what still needs independent confirmation.",
-        simulatedEvidence: "SIMULATED WHATSAPP FORWARD: 'Congratulations! Your name is on the 2026 Community Support Beneficiary List. Your grant is ready. Contact the verification officer on this number.' The message contains a cropped list with several names but no verifiable programme reference, official publication source or agency contact details.",
+        simulatedEvidence: [
+          {
+            label: "Your name appears on a forwarded beneficiary list",
+            simulated: true,
+            content: "SIMULATED WHATSAPP FORWARD: 'Congratulations! Your name is on the 2026 Community Support Beneficiary List. Your grant is ready. Contact the verification officer on this number.' The message contains a cropped list with several names but no verifiable programme reference, official publication source or agency contact details."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-016-q1",
@@ -46731,6 +46827,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-016-q1-c", text: "Share the list publicly and ask strangers to confirm whether it is genuine." }
             ],
             correctOptionId: "id-protect-016-q1-a"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46738,7 +46835,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-016-evidence-2",
         promptTitle: "A caller demands an OTP to release your grant",
         instructions: "Identify the information the caller is trying to obtain and the safest response.",
-        simulatedEvidence: "SIMULATED CALL FOLLOW-UP: 'Your grant has been approved, but the payment is frozen. Read out the six-digit code just sent to your phone and send your BVN and ID card photograph. You must pay ₦3,500 for final validation or your name will be blacklisted.'",
+        simulatedEvidence: [
+          {
+            label: "A caller demands an OTP to release your grant",
+            simulated: true,
+            content: "SIMULATED CALL FOLLOW-UP: 'Your grant has been approved, but the payment is frozen. Read out the six-digit code just sent to your phone and send your BVN and ID card photograph. You must pay ₦3,500 for final validation or your name will be blacklisted.'"
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-016-q2",
@@ -46749,6 +46852,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-016-q2-c", text: "End the call, do not share credentials or pay, preserve the caller's details and verify the programme independently." }
             ],
             correctOptionId: "id-protect-016-q2-c"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       },
@@ -46756,7 +46860,13 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         id: "id-protect-016-evidence-3",
         promptTitle: "An agency confirms an application record you did not submit",
         instructions: "Review the incident notes and choose the best documented response.",
-        simulatedEvidence: "SIMULATED INCIDENT NOTES: The responsible agency has independently confirmed that an application record exists under your name. It has not yet confirmed who submitted it or whether a payment was made. You saved the original forwarded message, the caller's number, call date and a screenshot of the alleged beneficiary list. No OTP or payment was provided.",
+        simulatedEvidence: [
+          {
+            label: "An agency confirms an application record you did not submit",
+            simulated: true,
+            content: "SIMULATED INCIDENT NOTES: The responsible agency has independently confirmed that an application record exists under your name. It has not yet confirmed who submitted it or whether a payment was made. You saved the original forwarded message, the caller's number, call date and a screenshot of the alleged beneficiary list. No OTP or payment was provided."
+          }
+        ],
         analysisQuestions: [
           {
             id: "id-protect-016-q3",
@@ -46767,6 +46877,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-016-q3-c", text: "Assume the agency has identified the offender and publicly name the person you suspect." }
             ],
             correctOptionId: "id-protect-016-q3-b"
+            explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
       }
@@ -46782,6 +46893,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 1,
         options: [
           {
+            id: "ct-identity-protection-016-independently-verify-programme",
             optionKey: "independently-verify-programme",
             optionText: "Preserve the message and independently contact the agency responsible for the named programme using verified official contact details.",
             feedback: "Correct. A forwarded list is not proof of a valid application or payment. Verify the programme and record with the responsible agency.",
@@ -46792,6 +46904,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -15
           },
           {
+            id: "ct-identity-protection-016-trust-forwarded-list",
             optionKey: "trust-forwarded-list",
             optionText: "Assume the list is genuine and follow the contact instructions in the forward.",
             feedback: "A forwarded message can be altered or fabricated. Its phone number and claims must not be treated as official.",
@@ -46802,6 +46915,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 20
           },
           {
+            id: "ct-identity-protection-016-ignore-everything",
             optionKey: "ignore-everything",
             optionText: "Delete the message immediately and take no further action, even if your name is being used.",
             feedback: "Do not assume misuse has occurred, but preserve suspicious communications and verify a credible concern before dismissing it.",
@@ -46823,6 +46937,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 2,
         options: [
           {
+            id: "ct-identity-protection-016-refuse-secrets-and-fee",
             optionKey: "refuse-secrets-and-fee",
             optionText: "Do not disclose an OTP, BVN, PIN, password or banking details, and do not pay. Preserve the call and message details.",
             feedback: "Correct. An OTP can authorise access or a transaction. A caller's claim of being a verification officer does not make the request legitimate.",
@@ -46833,6 +46948,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -20
           },
           {
+            id: "ct-identity-protection-016-share-otp-only",
             optionKey: "share-otp-only",
             optionText: "Read out the OTP but refuse to send your BVN or pay the fee.",
             feedback: "An OTP is a secret authentication code. Sharing it can allow an account action or transaction to be completed.",
