@@ -39220,5 +39220,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "business-loan-050-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The loan offer remains unverified", prompt: "You have not established that the lender, agent or payment request is genuine. Keep the payment blocked and do not send sensitive company records until the organisation confirms the offer and the person's authority through independently sourced official channels.", isEntry: false, stageOrder: 6, options: [] },
       { id: "business-loan-050-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds or confidential business records may be exposed", prompt: "Stop all further payments and document submissions. Contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Notify company management, preserve the messages, offer letter, sender details, beneficiary information and transaction receipts, and assess whether business documents or identity information were shared. If records were exposed, identify affected accounts and take appropriate steps to secure them. Report the impersonation through relevant official channels and do not rely on the sender's refund or recovery promises.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-customer-data-export-051",
+    categoryId: "business-protection",
+    slug: "fake-customer-data-export-request",
+    title: "A Fake Data Protection Auditor Requests Your Customer Database",
+    summary: "A person claiming to be an authorised compliance auditor pressures a Nigerian business to export its full customer database to an unfamiliar email address before an alleged inspection deadline.",
+    scenarioBrief: "You are the operations manager of a Nigerian online retail business. A person contacts the company using a professional-looking email signature and claims to be part of a data protection audit team assigned to review the business's customer records. The message says the company must submit its complete customer database, including names, phone numbers, delivery addresses and order histories, before 3 p.m. to avoid penalties. The sender attaches a spreadsheet template and asks you to upload the export to a file-sharing link. The sender knows the name of the company's data protection contact and refers to a recent privacy notice published on the website. However, the business has not received an audit notification through its established compliance channel, and the data protection contact has not authorised any export. You must verify the request, protect customer information and respond appropriately to a possible impersonation attempt without obstructing a genuine lawful audit.",
+    learnerContext: "Customer data protection • Compliance impersonation • Data exfiltration • Nigerian business security",
+    difficulty: "advanced",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Recognise impersonation tactics used to obtain sensitive business and customer information.",
+      "Verify audit requests and the identity and authority of external reviewers through independently sourced official channels.",
+      "Apply data minimisation, access approval and secure transfer controls before disclosing customer records.",
+      "Respond to suspected data theft by preserving evidence, notifying responsible personnel and assessing possible exposure."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-data-auditor-051",
+        promptTitle: "Inspect the customer database export request",
+        instructions: "Review the fictional audit email and internal data-handling note. Identify what makes the request sensitive and what must be verified before any customer information is shared.",
+        simulatedEvidence: [
+          {
+            label: "Fictional external audit request",
+            filename: "SIMULATED_customer_data_audit_request.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nSubject: ACTION REQUIRED — Customer Data Submission Before 3 p.m.\nWe have been assigned to review your organisation's customer records. Export your complete customer database, including names, phone numbers, delivery addresses and order histories, and upload it using the link provided. Failure to submit today may result in penalties.\nTraining clues: unverified sender and authority; broad data request; deadline pressure; external file-sharing link.",
+            simulated: true
+          },
+          {
+            label: "Fictional internal data-handling note",
+            filename: "SIMULATED_customer_data_release_controls.txt",
+            content: "[SIMULATED INTERNAL NOTE — FICTIONAL]\nEstablished compliance contact: Has not received or approved this request.\nRequested data: Full customer export containing personal and transaction information.\nDestination: Unfamiliar external file-sharing link and email address.\nTraining clues: no internal authorisation; excessive data scope; unverified destination; sensitive personal information.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-data-auditor-051-q1",
+            question: "What is the most important reason not to upload the customer database immediately?",
+            options: [
+              { id: "fake-data-auditor-051-q1-a", text: "The spreadsheet template may take time to complete" },
+              { id: "fake-data-auditor-051-q1-b", text: "The request is unverified, seeks a large amount of personal data and directs it to an unfamiliar external destination without internal approval" },
+              { id: "fake-data-auditor-051-q1-c", text: "The company has a privacy notice on its website" }
+            ],
+            correctOptionId: "fake-data-auditor-051-q1-b",
+            explanation: "The sender's identity and authority have not been established, and the requested export is broader than should be shared without a verified purpose, approval and secure transfer process."
+          },
+          {
+            id: "fake-data-auditor-051-q2",
+            question: "What is the safest way to handle a genuine external audit request for customer information?",
+            options: [
+              { id: "fake-data-auditor-051-q2-a", text: "Send the complete database to the address in the request to avoid delaying the audit" },
+              { id: "fake-data-auditor-051-q2-b", text: "Ask the sender to promise in writing not to share the records" },
+              { id: "fake-data-auditor-051-q2-c", text: "Verify the request and authority independently, involve the authorised privacy or legal lead, confirm the lawful scope and share only approved data through an authorised secure channel" }
+            ],
+            correctOptionId: "fake-data-auditor-051-q2-c",
+            explanation: "A genuine request still needs proper verification, internal review, an appropriate data scope and an approved secure disclosure method."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "data-auditor-051-1",
+        stageKey: "unexpected-customer-data-request",
+        type: "decision",
+        title: "An alleged auditor demands your full customer database",
+        prompt: "The sender requests names, phone numbers, addresses and order histories through an unfamiliar upload link before 3 p.m. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "data-auditor-051-1a", optionKey: "hold-export-and-verify-auditor", optionText: "Do not export or upload customer records. Preserve the request and verify the sender's identity and authority through independently sourced official channels, involving the company's authorised privacy or compliance lead.", feedback: "Correct. Customer information must not be disclosed to an unverified requester or destination.", consequence: "The business prevents unauthorised disclosure while checking whether the request is genuine.", nextStageId: "data-auditor-051-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "data-auditor-051-1b", optionKey: "upload-before-deadline", optionText: "Export the full database and upload it because the sender mentions penalties and knows details about the business.", feedback: "Knowledge of public business information does not prove authority. Uploading the full database could expose customers to fraud and privacy harm.", consequence: "Sensitive customer information may be transferred to an attacker.", nextStageId: "data-auditor-051-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "data-auditor-051-2a",
+        stageKey: "independent-audit-verification",
+        type: "decision",
+        title: "The established compliance contact cannot confirm the audit",
+        prompt: "Your authorised compliance contact has no record of the audit. The sender replies that the request is confidential and says you must not involve other staff. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "data-auditor-051-2a1", optionKey: "confirm-through-authorised-channel", optionText: "Keep the export blocked and ask the relevant organisation to confirm the request through an independently verified official channel. Have the privacy or legal lead review the authority, purpose, scope and approved transfer method.", feedback: "Correct. Confidentiality pressure does not remove the need to verify authority and follow internal data-protection controls.", consequence: "The business can assess a genuine request without exposing unnecessary customer records.", nextStageId: "data-auditor-051-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "data-auditor-051-2a2", optionKey: "obey-confidentiality-instruction", optionText: "Keep the request secret and upload the database because the sender says involving colleagues could breach the audit.", feedback: "An unverified sender cannot override the organisation's approval process. Secrecy pressure is a warning sign, especially when sensitive data is requested.", consequence: "The sender may obtain customer information without oversight.", nextStageId: "data-auditor-051-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "data-auditor-051-2b",
+        stageKey: "customer-data-already-uploaded",
+        type: "decision",
+        title: "The customer database has already been uploaded",
+        prompt: "You discover that the upload link was not controlled by the claimed audit team. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "data-auditor-051-2b1", optionKey: "contain-and-escalate-data-exposure", optionText: "Notify the authorised privacy or security lead and management immediately. Ask the relevant IT team to assess and restrict further access where possible, preserve access logs and evidence, and begin an incident assessment of the data shared.", feedback: "Correct. Treat the upload as a potential data exposure. Contain further access, preserve evidence and follow the organisation's incident and notification process.", consequence: "The business can assess the scope of exposure and take appropriate protective steps.", nextStageId: "data-auditor-051-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "data-auditor-051-2b2", optionKey: "delete-local-export-only", optionText: "Delete the spreadsheet from your computer and assume the information is no longer accessible.", feedback: "Deleting a local copy does not remove data already uploaded to an external destination. Escalate the exposure and assess access to the shared file.", consequence: "Customer information may remain accessible to an unauthorised party.", nextStageId: "data-auditor-051-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "data-auditor-051-3a",
+        stageKey: "report-fake-audit-request",
+        type: "decision",
+        title: "The claimed audit organisation cannot verify the request",
+        prompt: "The organisation contacted through its independently verified channel confirms that it did not assign the sender or request the database. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "data-auditor-051-3a1", optionKey: "preserve-and-report-data-phishing", optionText: "Preserve the email, sender details, upload link and attachments. Report the impersonation to the organisation and the company's privacy or security lead, and warn staff not to share customer records in response to the request.", feedback: "Correct. Preserve evidence, report the impersonation and alert staff who handle customer information.", consequence: "The company documents the attempt and reduces the risk of another unauthorised disclosure.", nextStageId: "data-auditor-051-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "data-auditor-051-3a2", optionKey: "delete-request-and-close", optionText: "Delete the request because no customer data was uploaded and no further action is needed.", feedback: "The request may be useful evidence and other employees could still receive it. Preserve and report the impersonation attempt.", consequence: "The same attacker may target another employee with the same request.", nextStageId: "data-auditor-051-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "data-auditor-051-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected customer information from an unverified disclosure", prompt: "You held the export, checked the request through independently sourced channels and reported the impersonation. Maintain a process requiring privacy or legal review, documented authority, data minimisation, approved recipients and secure transfer methods before customer information is disclosed externally.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "data-auditor-051-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The data request remains unresolved", prompt: "You have not fully verified the sender or completed the reporting process. Keep customer records from being shared, involve the authorised privacy or compliance lead, preserve the request and obtain confirmation through independently sourced official channels.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "data-auditor-051-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Customer information may have been disclosed without authority", prompt: "Escalate immediately to the authorised privacy, legal and security leads and company management. Restrict further access to the shared destination where possible without destroying evidence, preserve upload records, access logs and communications, and assess exactly what personal information was exposed and who may have accessed it. Follow the organisation's incident response and applicable legal notification process based on the facts and advice of the responsible team. Warn affected internal teams and take appropriate steps to protect customers. Do not assume deleting a local file removes an external copy.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
