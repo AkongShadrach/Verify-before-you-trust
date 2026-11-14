@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
+import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -98,6 +99,7 @@ export async function POST(request: NextRequest) {
     const entry = scenario.stages.find((stage) => stage.isEntry);
     if (!entry) return fail("This simulation has no valid entry stage.", 409);
     let currentStageId: string = entry.id;
+    let finalRiskScore = SIMULATION_STARTING_RISK;
     for (const event of events ?? []) {
       if (event.event_type !== "decision") continue;
       if (event.stage_id !== currentStageId || !event.option_id) {
@@ -108,6 +110,10 @@ export async function POST(request: NextRequest) {
       if (!stage || stage.type !== "decision" || !option?.nextStageId) {
         return fail("The saved decision path contains an invalid choice.", 409);
       }
+      const delta = typeof option.riskDelta === "number"
+        ? option.riskDelta
+        : option.isCorrect ? -12 : 18;
+      finalRiskScore = applySimulationRiskDelta(finalRiskScore, delta);
       currentStageId = option.nextStageId;
     }
     const finalStage = scenario.stages.find((stage) => stage.id === currentStageId);
@@ -116,10 +122,6 @@ export async function POST(request: NextRequest) {
     }
 
     const xpReward = rewardFor(scenario);
-    const finalRiskScore = typeof finalStage.riskOutcomeScore === "number"
-      ? Math.max(0, Math.min(100, finalStage.riskOutcomeScore))
-      : attempt.risk_score;
-
     const { data: completed, error: completionError } = await client.rpc("complete_cybertrust_pi_simulation_attempt", {
       p_pi_uid: session.uid,
       p_attempt_id: attempt.id,
