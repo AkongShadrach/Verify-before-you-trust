@@ -41236,4 +41236,171 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-013",
+    categoryId: "evidence-preservation",
+    slug: "missing-office-laptop-after-customer-data-export",
+    title: "The Office Laptop Goes Missing After a Customer Data Export",
+    summary: "A staff laptop containing business records cannot be found after a customer-data export. Preserve access logs, asset records and time-sensitive CCTV while avoiding premature accusations or actions that destroy evidence.",
+    scenarioBrief: "You are the operations supervisor at a small service company in Port Harcourt, Rivers State. On Monday morning, a staff member reports that their assigned office laptop is missing. The asset register shows that the laptop was last signed out on Friday. A colleague says they saw the staff member export a customer contact list late that afternoon, but nobody knows whether the file was copied to a USB drive, uploaded to an approved business system or simply saved locally. The office CCTV system retains footage for only seven days, and the cloud administrator can see recent account activity. Management is asking you to name the person responsible and remotely wipe the laptop immediately. Your task is to preserve relevant records through authorised channels, document what is known and unknown, protect customer information and avoid destroying evidence or making unsupported accusations.",
+    learnerContext: "Missing business device and possible data exposure • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve asset assignment records, access logs and relevant cloud audit records through authorised custodians.",
+      "Secure relevant CCTV footage before routine retention limits remove it.",
+      "Document a reported data export without assuming that a breach or unauthorised transfer has been proven.",
+      "Understand why remote wipe, account changes and device actions should be coordinated with incident responders and evidence custodians.",
+      "Maintain a factual timeline, controlled access and a clear record of evidence provenance."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-013",
+        promptTitle: "Examine the missing laptop incident records",
+        instructions: "Review the fictional asset register, CCTV retention note, cloud audit summary and staff account. Separate confirmed records from reports that still need verification. Identify evidence that may be lost through routine retention or an uncoordinated device action.",
+        simulatedEvidence: [
+          {
+            label: "Fictional asset register extract",
+            filename: "SIMULATED_asset_register.txt",
+            content: "[SIMULATED ASSET REGISTER — FICTIONAL]\nAsset tag: ICT-LT-044\nDevice: Company laptop, serial number recorded in restricted inventory\nAssigned user: Staff member ID OPS-017\nLast signed-out entry: Friday, 13 Nov 2026, 16:42 WAT\nReturn status: Not recorded\nLast physical sighting: Not independently confirmed\nCustodian: Operations and IT asset officer\nTraining note: The assignment record identifies responsibility for the asset; it does not prove who removed it or why it is missing.",
+            simulated: true
+          },
+          {
+            label: "Fictional CCTV retention notice",
+            filename: "SIMULATED_cctv_retention.txt",
+            content: "[SIMULATED CCTV RETENTION NOTICE — FICTIONAL]\nRelevant area: Office exit and equipment store\nPotential period: Friday, 13 Nov 2026, 15:30–18:30 WAT\nSystem retention: Seven days, with routine overwrite\nExport status: Not yet requested\nAuthorised custodian: Facilities manager\nClock note: Camera clock may be approximately four minutes ahead of the reception clock; offset has not yet been verified\nTraining note: Preserve the native export and document the camera, time range, export method and known clock limitation.",
+            simulated: true
+          },
+          {
+            label: "Fictional cloud audit summary",
+            filename: "SIMULATED_cloud_audit_summary.txt",
+            content: "[SIMULATED CLOUD AUDIT SUMMARY — FICTIONAL]\nAccount: ops.staff@example.org (fictional)\nEvent: Customer-contact file export recorded\nDate and time: Friday, 13 Nov 2026, 17:06 WAT\nFile label: customer_contacts_Q4.csv\nEvent detail: Download event recorded by business cloud service\nDestination: Not established by this summary\nAdministrator note: Detailed audit records and retention status require authorised preservation\nTraining note: A download event does not by itself establish that data was sent to an unauthorised person or copied to removable media.",
+            simulated: true
+          },
+          {
+            label: "Fictional staff incident statement",
+            filename: "SIMULATED_staff_statement.txt",
+            content: "[SIMULATED STAFF STATEMENT — FICTIONAL]\nStatement received: Monday, 16 Nov 2026, 08:35 WAT\nStaff member: OPS-017\nAccount: 'I used the laptop on Friday and believed I returned it to the equipment area. I cannot confirm who collected it afterwards.'\nColleague report: A colleague recalls seeing a customer-list export late Friday but has not yet provided a signed statement\nStatus: Accounts are unverified and may need clarification\nTraining note: Preserve statements in the form received and distinguish first-hand observations from recollections or hearsay.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-013-q1",
+            question: "Which record should be urgently preserved because routine retention may remove it?",
+            options: [
+              { id: "ev-preserve-013-q1-a", text: "Relevant CCTV footage, through the authorised custodian, with the time range and camera-clock offset documented" },
+              { id: "ev-preserve-013-q1-b", text: "A manager's memory of what the footage probably shows" },
+              { id: "ev-preserve-013-q1-c", text: "A newly created video reenacting the staff member leaving the office" }
+            ],
+            correctOptionId: "ev-preserve-013-q1-a",
+            explanation: "The retention notice identifies a risk of overwrite. Preserve the actual available footage promptly and document its source, export process and known clock limitations."
+          },
+          {
+            id: "ev-preserve-013-q2",
+            question: "What does the cloud download event prove on its own?",
+            options: [
+              { id: "ev-preserve-013-q2-a", text: "That the staff member sold the customer list" },
+              { id: "ev-preserve-013-q2-b", text: "That a download event was recorded for the named file and account at the stated time; destination and purpose remain unconfirmed" },
+              { id: "ev-preserve-013-q2-c", text: "That the missing laptop was definitely used to make the download" }
+            ],
+            correctOptionId: "ev-preserve-013-q2-b",
+            explanation: "A log entry should be described within its limits. Preserve detailed audit records and investigate through authorised procedures before attributing the event or concluding that data was disclosed."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-013-1",
+        stageKey: "missing-device-reported",
+        type: "decision",
+        title: "The assigned laptop cannot be found",
+        prompt: "The asset register shows the laptop was signed out on Friday, but it is missing on Monday. Management wants an immediate remote wipe and asks you to identify who took it. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-013-1a", optionKey: "open-incident-and-preserve-records", optionText: "Open an incident record, note when and by whom the loss was reported, preserve the asset assignment and return records, and notify the authorised IT and security leads before device actions are taken.", feedback: "Correct. Establish a factual record and coordinate response actions with the people responsible for evidence and device management.", consequence: "The initial facts and asset history are retained while responders assess the safest next steps.", nextStageId: "ev-preserve-013-2a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-013-1b", optionKey: "wipe-and-accuse", optionText: "Immediately wipe the laptop and announce that the assigned staff member stole it.", feedback: "A wipe may destroy recoverable evidence, and an asset assignment does not prove who removed the device or whether a crime occurred. Coordinate containment and preservation with authorised responders.", consequence: "Potentially useful device evidence may be lost and an individual may be wrongly accused.", nextStageId: "ev-preserve-013-risk", sortOrder: 2, isCorrect: false, riskDelta: 26 }
+        ]
+      },
+      {
+        id: "ev-preserve-013-2a",
+        stageKey: "preserve-cctv-and-asset-history",
+        type: "decision",
+        title: "CCTV retention is limited",
+        prompt: "The facilities manager confirms that relevant CCTV may be overwritten within the seven-day retention period. What should happen next?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-013-2a1", optionKey: "secure-authorised-cctv-export", optionText: "Ask the authorised custodian to preserve the relevant native footage promptly, including the exit and equipment-store time window, and record the camera ID, export time, collector and known clock offset.", feedback: "Correct. Preserve the source footage before routine overwrite and document the camera's timing limitation rather than silently adjusting timestamps.", consequence: "The available footage and its provenance are retained for later review.", nextStageId: "ev-preserve-013-3a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-013-2a2", optionKey: "wait-for-management-decision", optionText: "Wait until management has decided who is responsible before asking anyone to preserve the footage.", feedback: "Preservation should not wait for blame or a final conclusion. The retention deadline creates an immediate risk of losing potentially relevant records.", consequence: "The relevant footage may be overwritten before it is secured.", nextStageId: "ev-preserve-013-caution", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "ev-preserve-013-3a",
+        stageKey: "preserve-cloud-and-account-logs",
+        type: "decision",
+        title: "A customer-list download appears in the audit log",
+        prompt: "The cloud administrator confirms a download event for a customer-contact file at 17:06 on Friday. What is the appropriate evidence request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-013-3a1", optionKey: "preserve-authorised-audit-records", optionText: "Ask the authorised administrator to preserve the relevant detailed audit records, account sign-in events and available file activity using approved export procedures, recording the query period, export time and custodian.", feedback: "Correct. Preserve the detailed source records and their collection context. The summary event does not establish the destination or purpose of the download.", consequence: "Investigators can review the available account and file events without relying on an incomplete summary.", nextStageId: "ev-preserve-013-4a", sortOrder: 1, isCorrect: true, riskDelta: -12 },
+          { id: "ev-preserve-013-3a2", optionKey: "edit-or-delete-cloud-records", optionText: "Ask the administrator to delete the download event so the staff member is not embarrassed while the facts are unclear.", feedback: "Never delete or alter relevant audit records. Preserve them according to approved retention and access controls, even when the event's meaning is uncertain.", consequence: "The audit trail may be damaged and the investigation obstructed.", nextStageId: "ev-preserve-013-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-013-4a",
+        stageKey: "document-uncertainty-and-controlled-handover",
+        type: "decision",
+        title: "Management asks for a conclusion",
+        prompt: "You have the asset register, CCTV export, cloud audit records and two accounts of Friday's events. How should you prepare the handover?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-013-4a1", optionKey: "factual-register-and-restricted-handover", optionText: "Create a timeline that labels each item by source, collector and collection time; distinguish first-hand observations from recollections; record what remains unknown; restrict access to customer data; and let authorised responders decide on containment or remote wipe.", feedback: "Correct. A reliable handover preserves provenance, protects personal information and does not turn an unverified account into a finding of guilt.", consequence: "The incident can be investigated using traceable evidence while privacy and due process are respected.", nextStageId: "ev-preserve-013-success", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-013-4a2", optionKey: "publish-staff-name-and-data", optionText: "Share the staff member's name, customer list and screenshots in the company WhatsApp group so everyone can decide what happened.", feedback: "Do not circulate personal or customer information broadly or invite an informal public accusation. Use restricted, authorised reporting channels.", consequence: "Customer data and staff information may be exposed, and rumours may compromise the investigation.", nextStageId: "ev-preserve-013-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-013-success",
+        stageKey: "missing-device-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The missing-device incident is documented responsibly",
+        prompt: "You preserved the asset history, secured relevant CCTV before overwrite, requested detailed cloud audit and account records through authorised administrators, and documented each item's source and handling. The timeline distinguishes first-hand observations from recollections and does not claim that a data breach, theft or unauthorised transfer has been proven. Customer information remains access-controlled, and any remote wipe or containment action is coordinated with authorised responders.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-013-caution",
+        stageKey: "evidence-retention-gap",
+        type: "outcome",
+        riskOutcomeScore: 58,
+        title: "A time-sensitive evidence gap remains",
+        prompt: "Some records may not have been secured before routine retention or may lack collection details. Preserve any remaining source records, document the gap and the reason it occurred, request authorised audit exports and clearly label witness recollections. Do not reconstruct missing footage or describe an unavailable record as preserved.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-013-risk",
+        stageKey: "evidence-and-privacy-compromised",
+        type: "outcome",
+        riskOutcomeScore: 97,
+        title: "The response may have damaged evidence or privacy",
+        prompt: "An uncoordinated wipe, altered audit record or broad disclosure may have destroyed useful evidence or exposed customer information. Stop further unauthorised changes and sharing, notify the authorised incident lead, document exactly what actions occurred and when, preserve remaining records and follow the organisation's approved incident and privacy-reporting procedures.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
