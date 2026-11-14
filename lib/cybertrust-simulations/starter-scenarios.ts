@@ -45292,4 +45292,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-010",
+    categoryId: "identity-protection",
+    slug: "unauthorised-bank-card-replacement-and-contact-change",
+    title: "Someone Requests a Replacement Bank Card or Changes Your Account Details Without Your Consent",
+    summary: "You receive alerts about a replacement card and changed contact details you did not request. Verify the activity with your bank, secure your account and preserve evidence.",
+    scenarioBrief: "You are in Port Harcourt when your phone receives an SMS saying that your bank has accepted a request to replace your debit card. A second alert says the phone number registered to your account has been changed. You did not make either request. A caller then claims to be a bank security officer and asks you to confirm an OTP to cancel the changes. You are unsure whether the alerts are genuine, but you are concerned someone may be trying to take control of your account.",
+    learnerContext: "Do not share OTPs, PINs, passwords or card security details with an unsolicited caller. Contact the bank immediately using the number on your card, its independently accessed official app or its verified website. Ask the bank to check card replacement requests, registered contact changes and recent account activity, and to block or restrict affected services where appropriate. Preserve original alerts, call details, timestamps and the bank's case reference. If you suspect money has moved, report the transaction promptly through the bank's official fraud channel.",
+    difficulty: "intermediate",
+    estimatedMinutes: 10,
+    learningObjectives: [
+      "Recognise unauthorised bank card replacement and account contact-change alerts.",
+      "Protect OTPs, PINs and card security information from social engineering.",
+      "Contact a bank through independently verified channels and request urgent account protection.",
+      "Preserve alerts, call records, transaction details and complaint references."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 155,
+    evidencePrompts: [
+      {
+        id: "id-protect-010-evidence-1",
+        promptTitle: "Unexpected card replacement alert",
+        instructions: "Review the fictional bank alerts. Identify which actions need immediate verification.",
+        simulatedEvidence: "SIMULATED SMS: Your debit card replacement request has been received. Delivery destination: address ending 14. SIMULATED SMS 2: Your registered mobile number has been updated. You did not request either change. These messages are fictional and do not establish that a bank system was accessed.",
+        analysisQuestions: [
+          {
+            id: "id-protect-010-q1",
+            question: "What is the safest immediate response?",
+            options: [
+              { id: "id-protect-010-q1-a", text: "Ignore the alerts because no money has left the account." },
+              { id: "id-protect-010-q1-b", text: "Contact the bank immediately through an independently verified channel and ask it to check and secure the card and contact changes." },
+              { id: "id-protect-010-q1-c", text: "Reply to the SMS with your PIN to cancel the request." }
+            ],
+            correctOptionId: "id-protect-010-q1-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-010-evidence-2",
+        promptTitle: "The caller requests an OTP",
+        instructions: "Read the caller's request and identify the credential-theft warning sign.",
+        simulatedEvidence: "SIMULATED CALL TRANSCRIPT: The caller says, 'I can reverse the card replacement and restore your phone number. Read me the six-digit code that has just arrived. Do not call the bank's normal line because this is a special security process.'",
+        analysisQuestions: [
+          {
+            id: "id-protect-010-q2",
+            question: "Which detail makes this request unsafe?",
+            options: [
+              { id: "id-protect-010-q2-a", text: "The caller asks for an OTP and discourages independent contact with the bank." },
+              { id: "id-protect-010-q2-b", text: "The caller mentions a debit card." },
+              { id: "id-protect-010-q2-c", text: "The caller says there is a security issue." }
+            ],
+            correctOptionId: "id-protect-010-q2-a"
+          }
+        ]
+      },
+      {
+        id: "id-protect-010-evidence-3",
+        promptTitle: "Preserve the incident record",
+        instructions: "Select the records that will help the bank investigate the suspected unauthorised changes.",
+        simulatedEvidence: "SIMULATED INCIDENT NOTES: Original SMS alerts saved; caller number recorded; call time noted; no OTP shared; bank not yet contacted; transaction history not yet reviewed.",
+        analysisQuestions: [
+          {
+            id: "id-protect-010-q3",
+            question: "What should you preserve and request?",
+            options: [
+              { id: "id-protect-010-q3-a", text: "Keep the alerts and call details, contact the bank through verified channels, request a review of card and contact changes, and retain the case reference." },
+              { id: "id-protect-010-q3-b", text: "Delete the alerts once you have called the suspicious number." },
+              { id: "id-protect-010-q3-c", text: "Post your card number and alerts publicly to get help." }
+            ],
+            correctOptionId: "id-protect-010-q3-a"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-010-stage-1",
+        stageKey: "verify-card-change-alert",
+        type: "decision",
+        title: "A replacement card you never requested",
+        prompt: "You receive an alert that a replacement card has been requested and your registered phone number changed. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "contact-bank",
+            optionText: "Contact the bank immediately using independently verified details and ask it to check the requests and secure affected services.",
+            feedback: "Correct. Treat unexpected card and contact changes as urgent, and use a trusted channel to reach the bank.",
+            consequence: "The bank can review the requests and apply appropriate protective measures.",
+            nextStageId: "id-protect-010-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "wait-for-card",
+            optionText: "Wait until the replacement card arrives before taking action.",
+            feedback: "Waiting may give an unauthorised person time to receive or use a replacement card or control account notifications.",
+            consequence: "Potential account misuse may continue unchecked.",
+            nextStageId: "id-protect-010-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "reply-sms",
+            optionText: "Reply to the alert with your card PIN to cancel the request.",
+            feedback: "Never send a PIN by SMS or to an unsolicited contact.",
+            consequence: "Your card credentials may be exposed.",
+            nextStageId: "id-protect-010-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-010-stage-2",
+        stageKey: "refuse-otp-request",
+        type: "decision",
+        title: "The caller asks for a verification code",
+        prompt: "A caller says an OTP is needed to reverse the changes. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-code",
+            optionText: "Do not disclose the OTP. End the call and continue with the bank through its independently verified channel.",
+            feedback: "Correct. An OTP can authorise access or transactions. Do not disclose it to an unsolicited caller.",
+            consequence: "You avoid giving the caller a security credential.",
+            nextStageId: "id-protect-010-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "read-code",
+            optionText: "Read the OTP because the caller knows about the card replacement.",
+            feedback: "Knowledge of an alert does not prove the caller works for the bank.",
+            consequence: "The caller may use the code to authorise an action.",
+            nextStageId: "id-protect-010-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 40
+          },
+          {
+            optionKey: "share-pin",
+            optionText: "Refuse the OTP but provide your PIN for identity confirmation.",
+            feedback: "A PIN is also a secret credential. Do not disclose it to an unsolicited caller.",
+            consequence: "Your card or account may be exposed to further misuse.",
+            nextStageId: "id-protect-010-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-010-stage-3",
+        stageKey: "report-and-secure-account",
+        type: "decision",
+        title: "Report the unauthorised changes",
+        prompt: "You have refused to share the OTP. What should you ask the bank to do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-bank-report",
+            optionText: "Ask the bank to investigate the card replacement and contact changes, secure or block affected services as appropriate, review recent transactions and give you a case reference.",
+            feedback: "Correct. Request a documented investigation and follow the bank's advice for securing the account.",
+            consequence: "The incident is reported and the bank can investigate the unauthorised activity.",
+            nextStageId: "id-protect-010-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "call-suspicious-number",
+            optionText: "Call the number supplied by the suspicious caller to complete the cancellation.",
+            feedback: "Do not return to an unverified contact. Use a bank channel you independently know is genuine.",
+            consequence: "You may be drawn further into the attempted social engineering.",
+            nextStageId: "id-protect-010-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
+          },
+          {
+            optionKey: "delete-evidence",
+            optionText: "Delete the alerts and call log after contacting the bank.",
+            feedback: "Keep the original alerts and call details for the investigation and any follow-up.",
+            consequence: "Useful evidence may be lost.",
+            nextStageId: "id-protect-010-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-010-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "Your bank has a traceable report",
+        prompt: "You contacted the bank through an independently verified channel, refused to disclose credentials, requested a review of the card and contact changes, and asked for appropriate protective action. You preserved the alerts and call details and retained the complaint reference. Continue to monitor account activity using official bank channels.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-010-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The card and contact changes still need review",
+        prompt: "The incident is not fully documented or resolved. Preserve the alerts and call details, contact the bank through verified channels, request an investigation and retain the case reference.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-010-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your banking credentials may have been exposed",
+        prompt: "If you disclosed an OTP or PIN, contact the bank immediately through an independently verified channel, explain exactly what was shared and request urgent account and card protection. Preserve messages, call records and any transaction alerts.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
