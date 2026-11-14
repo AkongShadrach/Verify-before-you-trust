@@ -118,6 +118,16 @@ export async function POST(request: NextRequest) {
       if (message.includes("not in progress")) return fail("This simulation attempt is no longer active.", 409);
       throw completionError;
     }
+
+    // The atomic completion RPC owns XP/progress updates. Persist the terminal
+    // stage separately so completed attempts reopen on their actual outcome.
+    const { error: stageUpdateError } = await client.from("cybertrust_pi_simulation_attempts")
+      .update({ current_stage_id: finalStage.id })
+      .eq("id", attempt.id)
+      .eq("pi_uid", session.uid)
+      .eq("status", "completed");
+    if (stageUpdateError) throw stageUpdateError;
+
     return NextResponse.json({ completed: true, result: completed, xpAwarded: xpReward }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Simulations] Completion failed:", cause);
