@@ -46,6 +46,8 @@ export async function GET(request: NextRequest) {
   if (!session) return fail("Your CyberTrust session has expired. Sign in with Pi again.", 401);
   const limitValue = Number(request.nextUrl.searchParams.get("limit") ?? "30");
   const limit = Number.isInteger(limitValue) ? Math.max(1, Math.min(100, limitValue)) : 30;
+  const scenarioId = request.nextUrl.searchParams.get("scenarioId");
+  if (scenarioId !== null && (scenarioId.trim().length === 0 || scenarioId.length > 180)) return fail("The simulation identifier is invalid.", 400);
 
   try {
     const client = admin();
@@ -59,8 +61,9 @@ export async function GET(request: NextRequest) {
       .eq("pi_uid", session.uid)
       .order("started_at", { ascending: false })
       .limit(limit);
+    const filtered = scenarioId === null ? data ?? [] : (data ?? []).filter((attempt) => attempt.scenario_id === scenarioId);
     if (error) throw error;
-    return NextResponse.json({ attempts: data ?? [] }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ attempts: filtered }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Simulations] History read failed:", cause);
     return fail("We could not load your simulation history. Please try again.", 503);
