@@ -41928,10 +41928,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     evidencePrompts: [
       {
         id: "ev-preserve-017-email",
-        title: "Original compliance warning email",
-        description: "A preserved copy of the message as received, including sender address, recipient, subject, timestamps, routing information, and full email headers.",
-        evidenceType: "email",
-        simulatedContent: "From: CAC Compliance Desk <cac-compliance-review@business-registry-alerts.example>\nTo: admin@samplebusiness.example\nSubject: FINAL CAC COMPLIANCE WARNING — PAY TODAY\nReceived: 14 November 2026, 09:12 WAT\nBody excerpt: “Your company RC number is flagged for an outstanding compliance filing. Pay ₦185,000 to the account below before 3:00 p.m. today to prevent suspension. Call 0803 555 0194 for urgent confirmation.”\nAttachment: CAC_Compliance_Notice_RC-XXXXXX.pdf",
+        promptTitle: "Original compliance warning email",
+        instructions: "A preserved copy of the message as received, including sender address, recipient, subject, timestamps, routing information, and full email headers.",
+        simulatedEvidence: [
+          {
+            label: "Original compliance warning email",
+            filename: "SIMULATED_evidence-017-email.txt",
+            content: "From: CAC Compliance Desk <cac-compliance-review@business-registry-alerts.example>\nTo: admin@samplebusiness.example\nSubject: FINAL CAC COMPLIANCE WARNING — PAY TODAY\nReceived: 14 November 2026, 09:12 WAT\nBody excerpt: “Your company RC number is flagged for an outstanding compliance filing. Pay ₦185,000 to the account below before 3:00 p.m. today to prevent suspension. Call 0803 555 0194 for urgent confirmation.”\nAttachment: CAC_Compliance_Notice_RC-XXXXXX.pdf",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-017-q1",
@@ -41949,10 +41955,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-017-pdf",
-        title: "Attached compliance notice",
-        description: "The PDF attachment as originally received, with its filename, file size, timestamps, and a recorded cryptographic hash.",
-        evidenceType: "document",
-        simulatedContent: "Filename: CAC_Compliance_Notice_RC-XXXXXX.pdf\nClaim: Outstanding filing penalty of ₦185,000\nDeadline: 3:00 p.m., 14 November 2026\nBeneficiary: Registry Compliance Services\nBank: Example Commercial Bank\nAccount number: 0123456789\nContact: 0803 555 0194\nVisible features: copied CAC-style crest, company RC number, no independently confirmed case reference.",
+        promptTitle: "Attached compliance notice",
+        instructions: "The PDF attachment as originally received, with its filename, file size, timestamps, and a recorded cryptographic hash.",
+        simulatedEvidence: [
+          {
+            label: "Attached compliance notice",
+            filename: "SIMULATED_evidence-017-pdf.txt",
+            content: "Filename: CAC_Compliance_Notice_RC-XXXXXX.pdf\nClaim: Outstanding filing penalty of ₦185,000\nDeadline: 3:00 p.m., 14 November 2026\nBeneficiary: Registry Compliance Services\nBank: Example Commercial Bank\nAccount number: 0123456789\nContact: 0803 555 0194\nVisible features: copied CAC-style crest, company RC number, no independently confirmed case reference.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-017-q2",
@@ -41970,10 +41982,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-017-payment",
-        title: "Payment demand and internal correspondence",
-        description: "A record of the demanded amount, beneficiary and account details, deadline, and the director’s instruction, stored with access restricted to authorised personnel.",
-        evidenceType: "business-record",
-        simulatedContent: "Demanded amount: ₦185,000\nBeneficiary: Registry Compliance Services\nAccount: 0123456789\nDeadline stated: 3:00 p.m. WAT\nInternal note: Director forwarded the email to administration at 09:26 WAT and asked whether payment should be made. No payment has been authorised.",
+        promptTitle: "Payment demand and internal correspondence",
+        instructions: "A record of the demanded amount, beneficiary and account details, deadline, and the director’s instruction, stored with access restricted to authorised personnel.",
+        simulatedEvidence: [
+          {
+            label: "Payment demand and internal correspondence",
+            filename: "SIMULATED_evidence-017-payment.txt",
+            content: "Demanded amount: ₦185,000\nBeneficiary: Registry Compliance Services\nAccount: 0123456789\nDeadline stated: 3:00 p.m. WAT\nInternal note: Director forwarded the email to administration at 09:26 WAT and asked whether payment should be made. No payment has been authorised.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-017-q3",
@@ -41991,10 +42009,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-017-register",
-        title: "Evidence register and handling log",
-        description: "A controlled log recording each item, who collected it, when it was collected, where it is stored, any hash, and every authorised transfer or access.",
-        evidenceType: "incident-record",
-        simulatedContent: "Incident reference: VBVT-2026-1114-017\nCollector: Administration Officer\nCollection time: 14 November 2026, 09:40 WAT\nItems: original email, PDF attachment, screenshot of payment details, internal forwarding note\nStorage: restricted incident folder\nHash status: pending for original attachment\nAccess: director and authorised incident handler only.",
+        promptTitle: "Evidence register and handling log",
+        instructions: "A controlled log recording each item, who collected it, when it was collected, where it is stored, any hash, and every authorised transfer or access.",
+        simulatedEvidence: [
+          {
+            label: "Evidence register and handling log",
+            filename: "SIMULATED_evidence-017-register.txt",
+            content: "Incident reference: VBVT-2026-1114-017\nCollector: Administration Officer\nCollection time: 14 November 2026, 09:40 WAT\nItems: original email, PDF attachment, screenshot of payment details, internal forwarding note\nStorage: restricted incident folder\nHash status: pending for original attachment\nAccess: director and authorised incident handler only.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-017-q4",
@@ -42015,165 +42039,214 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       {
         id: "ev-preserve-017-start",
         stageKey: "start",
-        stageOrder: 1,
-        stageType: "decision",
+        type: "decision",
         title: "The director asks whether to pay",
-        narrative: "The deadline is only a few hours away. A colleague insists that the correct RC number proves the notice is genuine. The director wants an immediate answer.",
-        decisionPrompt: "What is the safest first response?",
-        choices: [
+        prompt: "The deadline is only a few hours away. A colleague insists that the correct RC number proves the notice is genuine. The director wants an immediate answer.\\n\\nWhat is the safest first response?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
           {
             id: "a",
-            label: "Recommend paying before the deadline to avoid possible suspension",
+            optionKey: "a",
+            optionText: "Recommend paying before the deadline to avoid possible suspension",
+            feedback: "The organisation may transfer funds to an unverified beneficiary and destroy the opportunity to assess the demand calmly.",
             consequence: "The organisation may transfer funds to an unverified beneficiary and destroy the opportunity to assess the demand calmly.",
-            riskDelta: 25,
-            nextStageId: "ev-preserve-017-risk"
+            nextStageId: "ev-preserve-017-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
           },
           {
             id: "b",
-            label: "Ask staff not to pay or contact the sender, and preserve the original message for review",
+            optionKey: "b",
+            optionText: "Ask staff not to pay or contact the sender, and preserve the original message for review",
+            feedback: "You prevent an impulsive transaction while retaining the material needed for a controlled assessment.",
             consequence: "You prevent an impulsive transaction while retaining the material needed for a controlled assessment.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-017-preserve"
+            nextStageId: "ev-preserve-017-preserve",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "c",
-            label: "Delete the email and tell the director it is probably spam",
+            optionKey: "c",
+            optionText: "Delete the email and tell the director it is probably spam",
+            feedback: "Potentially important evidence is lost before the organisation can document or investigate the incident.",
             consequence: "Potentially important evidence is lost before the organisation can document or investigate the incident.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-017-caution"
+            nextStageId: "ev-preserve-017-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
           }
         ]
       },
       {
         id: "ev-preserve-017-preserve",
         stageKey: "preserve-original",
-        stageOrder: 2,
-        stageType: "decision",
+        type: "decision",
         title: "Preserve the original message",
-        narrative: "The email is still available in the administrator’s mailbox. The PDF has also been downloaded, but no one has examined it.",
-        decisionPrompt: "What should you capture before further analysis?",
-        choices: [
+        prompt: "The email is still available in the administrator’s mailbox. The PDF has also been downloaded, but no one has examined it.\\n\\nWhat should you capture before further analysis?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
           {
             id: "a",
-            label: "Forward the email to your personal account and work from that copy",
+            optionKey: "a",
+            optionText: "Forward the email to your personal account and work from that copy",
+            feedback: "Forwarding may alter or omit useful header context and exposes business information to an unauthorised mailbox.",
             consequence: "Forwarding may alter or omit useful header context and exposes business information to an unauthorised mailbox.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-017-caution"
+            nextStageId: "ev-preserve-017-caution",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 15
           },
           {
             id: "b",
-            label: "Retain the original mailbox item, export full headers, and record attachment metadata",
+            optionKey: "b",
+            optionText: "Retain the original mailbox item, export full headers, and record attachment metadata",
+            feedback: "The organisation preserves the received message and the technical context needed for later review.",
             consequence: "The organisation preserves the received message and the technical context needed for later review.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-017-document"
+            nextStageId: "ev-preserve-017-document",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "c",
-            label: "Copy only the visible text into the incident report",
+            optionKey: "c",
+            optionText: "Copy only the visible text into the incident report",
+            feedback: "The report omits important delivery and attachment details that may help establish the message’s origin and handling.",
             consequence: "The report omits important delivery and attachment details that may help establish the message’s origin and handling.",
-            riskDelta: 10,
-            nextStageId: "ev-preserve-017-caution"
+            nextStageId: "ev-preserve-017-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 10
           }
         ]
       },
       {
         id: "ev-preserve-017-document",
         stageKey: "document-demand",
-        stageOrder: 3,
-        stageType: "decision",
+        type: "decision",
         title: "Record the payment details",
-        narrative: "The notice demands ₦185,000 and names a beneficiary unfamiliar to the company. It also gives a phone number and a same-day deadline.",
-        decisionPrompt: "How should these details be recorded?",
-        choices: [
+        prompt: "The notice demands ₦185,000 and names a beneficiary unfamiliar to the company. It also gives a phone number and a same-day deadline.\\n\\nHow should these details be recorded?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
           {
             id: "a",
-            label: "Record the exact amount, beneficiary, account, deadline, sender, phone number, and receipt times",
+            optionKey: "a",
+            optionText: "Record the exact amount, beneficiary, account, deadline, sender, phone number, and receipt times",
+            feedback: "The incident record captures the specific payment pressure and gives authorised reviewers facts to verify independently.",
             consequence: "The incident record captures the specific payment pressure and gives authorised reviewers facts to verify independently.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-017-verify"
+            nextStageId: "ev-preserve-017-verify",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Call the number in the notice and ask the person to confirm the account",
+            optionKey: "b",
+            optionText: "Call the number in the notice and ask the person to confirm the account",
+            feedback: "The caller is relying on a contact channel supplied by the unverified message and may disclose information to the sender.",
             consequence: "The caller is relying on a contact channel supplied by the unverified message and may disclose information to the sender.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-017-risk"
+            nextStageId: "ev-preserve-017-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "c",
-            label: "Post the PDF and account number in a public business group to ask whether it is genuine",
+            optionKey: "c",
+            optionText: "Post the PDF and account number in a public business group to ask whether it is genuine",
+            feedback: "Public sharing can expose sensitive business details, spread the fraudulent notice, and compromise the investigation.",
             consequence: "Public sharing can expose sensitive business details, spread the fraudulent notice, and compromise the investigation.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-017-caution"
+            nextStageId: "ev-preserve-017-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
           }
         ]
       },
       {
         id: "ev-preserve-017-verify",
         stageKey: "independent-verification",
-        stageOrder: 4,
-        stageType: "decision",
+        type: "decision",
         title: "Verify through an independent channel",
-        narrative: "The company’s authorised adviser has a contact record from previous legitimate filings. The notice itself supplies a different phone number and an unfamiliar payment beneficiary.",
-        decisionPrompt: "What is the appropriate verification route?",
-        choices: [
+        prompt: "The company’s authorised adviser has a contact record from previous legitimate filings. The notice itself supplies a different phone number and an unfamiliar payment beneficiary.\\n\\nWhat is the appropriate verification route?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
           {
             id: "a",
-            label: "Use contact details independently obtained from an official CAC source or the company’s established authorised adviser",
+            optionKey: "a",
+            optionText: "Use contact details independently obtained from an official CAC source or the company’s established authorised adviser",
+            feedback: "The organisation checks the claim through a channel not supplied by the suspicious email and keeps a record of the enquiry.",
             consequence: "The organisation checks the claim through a channel not supplied by the suspicious email and keeps a record of the enquiry.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-017-success"
+            nextStageId: "ev-preserve-017-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Trust the logo and RC number because both match the company’s records",
+            optionKey: "b",
+            optionText: "Trust the logo and RC number because both match the company’s records",
+            feedback: "Copied public identifiers and graphics are treated as authentication even though they can be reused by an impersonator.",
             consequence: "Copied public identifiers and graphics are treated as authentication even though they can be reused by an impersonator.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-017-risk"
+            nextStageId: "ev-preserve-017-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "c",
-            label: "Reply to the email asking the sender to provide another copy of the notice",
+            optionKey: "c",
+            optionText: "Reply to the email asking the sender to provide another copy of the notice",
+            feedback: "The organisation continues engaging through an unverified channel and may alert the sender to its response process.",
             consequence: "The organisation continues engaging through an unverified channel and may alert the sender to its response process.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-017-caution"
+            nextStageId: "ev-preserve-017-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
           }
         ]
       },
       {
         id: "ev-preserve-017-success",
         stageKey: "success-outcome",
-        stageOrder: 5,
-        stageType: "outcome",
-        outcome: "success",
+        type: "outcome",
         title: "Evidence preserved and payment pressure contained",
-        narrative: "You retain the original email and PDF, record the full headers and file metadata, document the payment details and internal timeline, and restrict access through an evidence register. The director is advised not to pay or use the notice’s contact details. The claim is referred for independent verification through an established official channel. The organisation preserves the evidence and avoids treating the copied RC number or logo as proof.",
-        riskDelta: -20,
-        isTerminal: true
+        prompt: "You retain the original email and PDF, record the full headers and file metadata, document the payment details and internal timeline, and restrict access through an evidence register. The director is advised not to pay or use the notice’s contact details. The claim is referred for independent verification through an established official channel. The organisation preserves the evidence and avoids treating the copied RC number or logo as proof.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 8
       },
       {
         id: "ev-preserve-017-caution",
         stageKey: "caution-outcome",
-        stageOrder: 6,
-        stageType: "outcome",
-        outcome: "caution",
+        type: "outcome",
         title: "Some evidence or verification safeguards are missing",
-        narrative: "The organisation has not paid, but the evidence record is incomplete or staff have used an untrusted communication channel. Stop further interaction, preserve whatever original material remains, document the handling gap honestly, and escalate to the authorised incident handler for controlled recovery and verification.",
-        riskDelta: 5,
-        isTerminal: true
+        prompt: "The organisation has not paid, but the evidence record is incomplete or staff have used an untrusted communication channel. Stop further interaction, preserve whatever original material remains, document the handling gap honestly, and escalate to the authorised incident handler for controlled recovery and verification.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 55
       },
       {
         id: "ev-preserve-017-risk",
         stageKey: "risk-outcome",
-        stageOrder: 7,
-        stageType: "outcome",
-        outcome: "risk",
+        type: "outcome",
         title: "The organisation risks financial loss and evidence contamination",
-        narrative: "Paying an unverified account, deleting the original email, or trusting contact details supplied by the notice can cause financial loss and weaken the evidence trail. Stop any pending transaction through the organisation’s authorised bank contact if possible, preserve remaining records, and escalate immediately. Do not attempt to confront or investigate the sender personally.",
-        riskDelta: 25,
-        isTerminal: true
+        prompt: "Paying an unverified account, deleting the original email, or trusting contact details supplied by the notice can cause financial loss and weaken the evidence trail. Stop any pending transaction through the organisation’s authorised bank contact if possible, preserve remaining records, and escalate immediately. Do not attempt to confront or investigate the sender personally.",
+        isEntry: false,
+        stageOrder: 7,
+        options: [],
+        riskOutcomeScore: 95
       }
     ]
+  }
   },
 
   {
@@ -42199,10 +42272,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     evidencePrompts: [
       {
         id: "ev-preserve-018-device",
-        title: "Affected phone and network-loss timeline",
-        description: "The affected handset, visible network status, device details, and a time-stamped account of when service disappeared and what happened next.",
-        evidenceType: "device-record",
-        simulatedContent: "Device: Android handset used by the customer service manager\nBusiness line: +234 80X XXX 4412\nFirst observed network loss: 14 November 2026, 10:15 WAT\nNearby colleagues: network service available\nWhatsApp access: business account no longer accessible on the original handset\nDevice status: powered on; not factory-reset; no forensic extraction performed.",
+        promptTitle: "Affected phone and network-loss timeline",
+        instructions: "The affected handset, visible network status, device details, and a time-stamped account of when service disappeared and what happened next.",
+        simulatedEvidence: [
+          {
+            label: "Affected phone and network-loss timeline",
+            filename: "SIMULATED_evidence-018-device.txt",
+            content: "Device: Android handset used by the customer service manager\nBusiness line: +234 80X XXX 4412\nFirst observed network loss: 14 November 2026, 10:15 WAT\nNearby colleagues: network service available\nWhatsApp access: business account no longer accessible on the original handset\nDevice status: powered on; not factory-reset; no forensic extraction performed.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-018-q1",
@@ -42220,10 +42299,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-018-customer",
-        title: "Customer reports and fraudulent payment request",
-        description: "Original customer-submitted messages and screenshots, collected with permission and stored with unnecessary personal and financial details restricted.",
-        evidenceType: "customer-report",
-        simulatedContent: "Customer A report received: 10:27 WAT\nMessage shown: “Our payment account has changed. Transfer ₦240,000 now to avoid delaying your order.”\nCustomer B report received: 10:34 WAT\nMessage shown: “Please complete payment today. Do not call the office; our lines are busy.”\nReported beneficiary: Bright Star Ventures\nAccount details: partially redacted in this training record\nBoth customers state that the messages came from the company’s familiar WhatsApp profile.",
+        promptTitle: "Customer reports and fraudulent payment request",
+        instructions: "Original customer-submitted messages and screenshots, collected with permission and stored with unnecessary personal and financial details restricted.",
+        simulatedEvidence: [
+          {
+            label: "Customer reports and fraudulent payment request",
+            filename: "SIMULATED_evidence-018-customer.txt",
+            content: "Customer A report received: 10:27 WAT\nMessage shown: “Our payment account has changed. Transfer ₦240,000 now to avoid delaying your order.”\nCustomer B report received: 10:34 WAT\nMessage shown: “Please complete payment today. Do not call the office; our lines are busy.”\nReported beneficiary: Bright Star Ventures\nAccount details: partially redacted in this training record\nBoth customers state that the messages came from the company’s familiar WhatsApp profile.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-018-q2",
@@ -42241,10 +42326,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-018-provider",
-        title: "Mobile network and account recovery records",
-        description: "Records of authorised communications with the mobile network operator and messaging platform, including reference numbers, times, and instructions received.",
-        evidenceType: "provider-record",
-        simulatedContent: "Network issue reported through the operator’s independently obtained customer-care channel: 10:42 WAT\nProvider reference: SIM-CASE-2026-11482\nCustomer-care instruction: account holder must complete identity verification before SIM replacement\nWhatsApp account recovery request: not yet submitted\nNo staff member has contacted the number supplied in the suspicious customer messages.",
+        promptTitle: "Mobile network and account recovery records",
+        instructions: "Records of authorised communications with the mobile network operator and messaging platform, including reference numbers, times, and instructions received.",
+        simulatedEvidence: [
+          {
+            label: "Mobile network and account recovery records",
+            filename: "SIMULATED_evidence-018-provider.txt",
+            content: "Network issue reported through the operator’s independently obtained customer-care channel: 10:42 WAT\nProvider reference: SIM-CASE-2026-11482\nCustomer-care instruction: account holder must complete identity verification before SIM replacement\nWhatsApp account recovery request: not yet submitted\nNo staff member has contacted the number supplied in the suspicious customer messages.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-018-q3",
@@ -42262,10 +42353,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-018-register",
-        title: "Incident evidence register",
-        description: "A restricted register linking each evidence item to its source, collector, collection time, storage location, integrity checks, and authorised access history.",
-        evidenceType: "incident-record",
-        simulatedContent: "Incident reference: VBVT-2026-1114-018\nEvidence items: affected handset observation log; customer A report; customer B report; mobile operator case reference; order and payment-change records\nIncident coordinator: authorised operations manager\nCollection window: 10:15–11:05 WAT\nStorage: restricted incident folder\nKnown gaps: no confirmed technical cause; no confirmed payment loss at time of initial report.",
+        promptTitle: "Incident evidence register",
+        instructions: "A restricted register linking each evidence item to its source, collector, collection time, storage location, integrity checks, and authorised access history.",
+        simulatedEvidence: [
+          {
+            label: "Incident evidence register",
+            filename: "SIMULATED_evidence-018-register.txt",
+            content: "Incident reference: VBVT-2026-1114-018\nEvidence items: affected handset observation log; customer A report; customer B report; mobile operator case reference; order and payment-change records\nIncident coordinator: authorised operations manager\nCollection window: 10:15–11:05 WAT\nStorage: restricted incident folder\nKnown gaps: no confirmed technical cause; no confirmed payment loss at time of initial report.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-018-q4",
@@ -42286,165 +42383,214 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       {
         id: "ev-preserve-018-stage-start",
         stageKey: "start",
-        stageOrder: 1,
-        stageType: "decision",
+        type: "decision",
         title: "Customers report urgent payment requests",
-        narrative: "Your phone has lost network service, and two customers say the company’s WhatsApp profile is requesting payment to a new account. The manager wants to know whether to reset the phone and warn customers.",
-        decisionPrompt: "What should you do first?",
-        choices: [
+        prompt: "Your phone has lost network service, and two customers say the company’s WhatsApp profile is requesting payment to a new account. The manager wants to know whether to reset the phone and warn customers.\\n\\nWhat should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
           {
             id: "a",
-            label: "Reset the handset immediately and reinstall the messaging app",
+            optionKey: "a",
+            optionText: "Reset the handset immediately and reinstall the messaging app",
+            feedback: "The reset may remove locally available evidence before the incident has been documented.",
             consequence: "The reset may remove locally available evidence before the incident has been documented.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-018-stage-risk"
+            nextStageId: "ev-preserve-018-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "b",
-            label: "Record the timeline, preserve the handset’s current state, and alert the authorised incident handler",
+            optionKey: "b",
+            optionText: "Record the timeline, preserve the handset’s current state, and alert the authorised incident handler",
+            feedback: "The organisation begins a controlled response while retaining the device and incident details for examination.",
             consequence: "The organisation begins a controlled response while retaining the device and incident details for examination.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-018-stage-device"
+            nextStageId: "ev-preserve-018-stage-device",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "c",
-            label: "Reply from a colleague’s phone pretending to be the attacker",
+            optionKey: "c",
+            optionText: "Reply from a colleague’s phone pretending to be the attacker",
+            feedback: "Uncontrolled engagement may alert the suspected attacker and create additional risks for staff and customers.",
             consequence: "Uncontrolled engagement may alert the suspected attacker and create additional risks for staff and customers.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-018-stage-caution"
+            nextStageId: "ev-preserve-018-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
           }
         ]
       },
       {
         id: "ev-preserve-018-stage-device",
         stageKey: "preserve-device",
-        stageOrder: 2,
-        stageType: "decision",
+        type: "decision",
         title: "Preserve the affected phone",
-        narrative: "The handset remains powered on. You can see the time of network loss, but you do not yet know why the line stopped working.",
-        decisionPrompt: "How should you handle the handset?",
-        choices: [
+        prompt: "The handset remains powered on. You can see the time of network loss, but you do not yet know why the line stopped working.\\n\\nHow should you handle the handset?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
           {
             id: "a",
-            label: "Keep it unchanged, restrict access, document visible details, and follow the authorised evidence procedure",
+            optionKey: "a",
+            optionText: "Keep it unchanged, restrict access, document visible details, and follow the authorised evidence procedure",
+            feedback: "The device and its current state remain available for an appropriately authorised examination.",
             consequence: "The device and its current state remain available for an appropriately authorised examination.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-018-stage-customers"
+            nextStageId: "ev-preserve-018-stage-customers",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Remove the SIM, discard it, and use a replacement without recording anything",
+            optionKey: "b",
+            optionText: "Remove the SIM, discard it, and use a replacement without recording anything",
+            feedback: "You may lose or complicate evidence relating to the affected line and its handling.",
             consequence: "You may lose or complicate evidence relating to the affected line and its handling.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-018-stage-caution"
+            nextStageId: "ev-preserve-018-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
           },
           {
             id: "c",
-            label: "Delete the WhatsApp installation so the attacker cannot access it",
+            optionKey: "c",
+            optionText: "Delete the WhatsApp installation so the attacker cannot access it",
+            feedback: "Deleting the app can alter or remove locally available records and does not reliably contain an account takeover.",
             consequence: "Deleting the app can alter or remove locally available records and does not reliably contain an account takeover.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-018-stage-risk"
+            nextStageId: "ev-preserve-018-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
           }
         ]
       },
       {
         id: "ev-preserve-018-stage-customers",
         stageKey: "collect-customer-reports",
-        stageOrder: 3,
-        stageType: "decision",
+        type: "decision",
         title: "Collect customer evidence safely",
-        narrative: "Two customers are willing to help. One has a screenshot; the other can still see the suspicious conversation in their chat history.",
-        decisionPrompt: "What is the best way to collect their reports?",
-        choices: [
+        prompt: "Two customers are willing to help. One has a screenshot; the other can still see the suspicious conversation in their chat history.\\n\\nWhat is the best way to collect their reports?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
           {
             id: "a",
-            label: "Ask for permission, preserve the message context and timestamps, and limit collection to relevant information",
+            optionKey: "a",
+            optionText: "Ask for permission, preserve the message context and timestamps, and limit collection to relevant information",
+            feedback: "The organisation retains useful customer evidence while respecting privacy and minimising unnecessary data.",
             consequence: "The organisation retains useful customer evidence while respecting privacy and minimising unnecessary data.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-018-stage-provider"
+            nextStageId: "ev-preserve-018-stage-provider",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Ask customers to post their complete chats and bank statements publicly",
+            optionKey: "b",
+            optionText: "Ask customers to post their complete chats and bank statements publicly",
+            feedback: "Sensitive customer information may be exposed and the evidence may be altered or spread beyond authorised responders.",
             consequence: "Sensitive customer information may be exposed and the evidence may be altered or spread beyond authorised responders.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-018-stage-risk"
+            nextStageId: "ev-preserve-018-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "c",
-            label: "Tell customers to delete the suspicious conversation after taking one cropped screenshot",
+            optionKey: "c",
+            optionText: "Tell customers to delete the suspicious conversation after taking one cropped screenshot",
+            feedback: "Deleting the original conversation may remove context and details that could be useful during investigation.",
             consequence: "Deleting the original conversation may remove context and details that could be useful during investigation.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-018-stage-caution"
+            nextStageId: "ev-preserve-018-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
           }
         ]
       },
       {
         id: "ev-preserve-018-stage-provider",
         stageKey: "provider-escalation",
-        stageOrder: 4,
-        stageType: "decision",
+        type: "decision",
         title: "Escalate through trusted provider channels",
-        narrative: "The company needs to secure the mobile line and recover the messaging account. The suspicious messages include a phone number, but the organisation also has the mobile operator’s established customer-care details.",
-        decisionPrompt: "Which route should you use?",
-        choices: [
+        prompt: "The company needs to secure the mobile line and recover the messaging account. The suspicious messages include a phone number, but the organisation also has the mobile operator’s established customer-care details.\\n\\nWhich route should you use?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
           {
             id: "a",
-            label: "Use independently obtained official provider channels, record case references, and follow the account holder’s identity-verification process",
+            optionKey: "a",
+            optionText: "Use independently obtained official provider channels, record case references, and follow the account holder’s identity-verification process",
+            feedback: "Recovery is coordinated through a trusted route, with a documented record of provider instructions and actions.",
             consequence: "Recovery is coordinated through a trusted route, with a documented record of provider instructions and actions.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-018-stage-success"
+            nextStageId: "ev-preserve-018-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Call the number in the fraudulent message and share the account holder’s details",
+            optionKey: "b",
+            optionText: "Call the number in the fraudulent message and share the account holder’s details",
+            feedback: "You may disclose sensitive information directly to the person behind the suspicious activity.",
             consequence: "You may disclose sensitive information directly to the person behind the suspicious activity.",
-            riskDelta: 25,
-            nextStageId: "ev-preserve-018-stage-risk"
+            nextStageId: "ev-preserve-018-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
           },
           {
             id: "c",
-            label: "Assume the SIM was definitely swapped and publicly accuse a telecom employee",
+            optionKey: "c",
+            optionText: "Assume the SIM was definitely swapped and publicly accuse a telecom employee",
+            feedback: "The cause and responsible party have not been established; unsupported accusations can harm others and undermine a sound investigation.",
             consequence: "The cause and responsible party have not been established; unsupported accusations can harm others and undermine a sound investigation.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-018-stage-caution"
+            nextStageId: "ev-preserve-018-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
           }
         ]
       },
       {
         id: "ev-preserve-018-stage-success",
         stageKey: "success-outcome",
-        stageOrder: 5,
-        stageType: "outcome",
-        outcome: "success",
+        type: "outcome",
         title: "The takeover is documented and safely escalated",
-        narrative: "You preserve the affected handset’s current state, record the network-loss and account-access timeline, collect customer reports with permission, and log the mobile operator’s case reference. The organisation warns customers through trusted channels not to act on payment-change messages, coordinates account recovery through independently obtained provider channels, and maintains a restricted evidence register. The suspected SIM-swap method remains a hypothesis until supported by provider and technical records.",
-        riskDelta: -20,
-        isTerminal: true
+        prompt: "You preserve the affected handset’s current state, record the network-loss and account-access timeline, collect customer reports with permission, and log the mobile operator’s case reference. The organisation warns customers through trusted channels not to act on payment-change messages, coordinates account recovery through independently obtained provider channels, and maintains a restricted evidence register. The suspected SIM-swap method remains a hypothesis until supported by provider and technical records.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 8
       },
       {
         id: "ev-preserve-018-stage-caution",
         stageKey: "caution-outcome",
-        stageOrder: 6,
-        stageType: "outcome",
-        outcome: "caution",
+        type: "outcome",
         title: "The response needs stronger evidence controls",
-        narrative: "Some records may be incomplete, or staff have made assumptions before the provider investigation is complete. Pause further handling, preserve remaining material, document every action already taken, and ask the authorised incident handler to close the evidence gaps and coordinate recovery.",
-        riskDelta: 5,
-        isTerminal: true
+        prompt: "Some records may be incomplete, or staff have made assumptions before the provider investigation is complete. Pause further handling, preserve remaining material, document every action already taken, and ask the authorised incident handler to close the evidence gaps and coordinate recovery.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 55
       },
       {
         id: "ev-preserve-018-stage-risk",
         stageKey: "risk-outcome",
-        stageOrder: 7,
-        stageType: "outcome",
-        outcome: "risk",
+        type: "outcome",
         title: "Evidence and customer safety may have been compromised",
-        narrative: "Resetting the handset, deleting conversations, sharing sensitive customer information, or contacting an unverified number can weaken the evidence trail and increase harm. Stop unauthorised actions, preserve remaining records, notify the incident handler, and coordinate urgent line and account protection through independently verified provider channels.",
-        riskDelta: 25,
-        isTerminal: true
+        prompt: "Resetting the handset, deleting conversations, sharing sensitive customer information, or contacting an unverified number can weaken the evidence trail and increase harm. Stop unauthorised actions, preserve remaining records, notify the incident handler, and coordinate urgent line and account protection through independently verified provider channels.",
+        isEntry: false,
+        stageOrder: 7,
+        options: [],
+        riskOutcomeScore: 95
       }
     ]
+  }
   },
 
   {
@@ -42470,10 +42616,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     evidencePrompts: [
       {
         id: "ev-preserve-019-note",
-        title: "Ransom note and affected file observations",
-        description: "The ransom note as found, its original location and filename, visible demand, deadline, contact instructions, and a record of affected filenames and error messages.",
-        evidenceType: "incident-artifact",
-        simulatedContent: "Discovery time: 14 November 2026, 08:40 WAT\nLocation: Shared drive /Operations/\nNote filename: READ_ME_RECOVERY.txt\nDemand: cryptocurrency payment within 48 hours\nClaim: attacker will provide a decryption key after payment\nContact: encrypted email address and messaging handle shown in note\nObserved impact: multiple shared documents will not open; several filenames have unfamiliar extensions\nNo payment or contact has been made.",
+        promptTitle: "Ransom note and affected file observations",
+        instructions: "The ransom note as found, its original location and filename, visible demand, deadline, contact instructions, and a record of affected filenames and error messages.",
+        simulatedEvidence: [
+          {
+            label: "Ransom note and affected file observations",
+            filename: "SIMULATED_evidence-019-note.txt",
+            content: "Discovery time: 14 November 2026, 08:40 WAT\nLocation: Shared drive /Operations/\nNote filename: READ_ME_RECOVERY.txt\nDemand: cryptocurrency payment within 48 hours\nClaim: attacker will provide a decryption key after payment\nContact: encrypted email address and messaging handle shown in note\nObserved impact: multiple shared documents will not open; several filenames have unfamiliar extensions\nNo payment or contact has been made.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-019-q1",
@@ -42491,10 +42643,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-019-timeline",
-        title: "Incident timeline and staff reports",
-        description: "A time-stamped record of first observations, affected users, systems, shared folders, and business disruption, distinguishing reported facts from unverified assumptions.",
-        evidenceType: "incident-record",
-        simulatedContent: "08:40 WAT: first staff report that shared files will not open\n08:46 WAT: second staff member reports unfamiliar filename extensions\n08:52 WAT: ransom note located in shared Operations folder\n09:00 WAT: IT support officer notified\n09:06 WAT: management informed\nAffected resources reported: shared Operations folder and client project folder\nBusiness impact: invoice processing and two client deliverables delayed\nTechnical cause: not yet confirmed by authorised responders.",
+        promptTitle: "Incident timeline and staff reports",
+        instructions: "A time-stamped record of first observations, affected users, systems, shared folders, and business disruption, distinguishing reported facts from unverified assumptions.",
+        simulatedEvidence: [
+          {
+            label: "Incident timeline and staff reports",
+            filename: "SIMULATED_evidence-019-timeline.txt",
+            content: "08:40 WAT: first staff report that shared files will not open\n08:46 WAT: second staff member reports unfamiliar filename extensions\n08:52 WAT: ransom note located in shared Operations folder\n09:00 WAT: IT support officer notified\n09:06 WAT: management informed\nAffected resources reported: shared Operations folder and client project folder\nBusiness impact: invoice processing and two client deliverables delayed\nTechnical cause: not yet confirmed by authorised responders.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-019-q2",
@@ -42512,10 +42670,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-019-logs",
-        title: "System and security log preservation request",
-        description: "A record identifying potentially relevant server, endpoint, identity, network, and security logs for authorised technical staff to preserve.",
-        evidenceType: "technical-record",
-        simulatedContent: "Potential sources identified for authorised responders: file-server event logs; endpoint detection alerts; identity sign-in and authentication logs; backup job history; network security alerts; file-access audit records where enabled\nLog collection status: requested from IT support\nCollection owner: authorised incident response lead\nTime range requested: period before first reported file-access failure through containment\nNo logs have been altered or exported by administration staff.",
+        promptTitle: "System and security log preservation request",
+        instructions: "A record identifying potentially relevant server, endpoint, identity, network, and security logs for authorised technical staff to preserve.",
+        simulatedEvidence: [
+          {
+            label: "System and security log preservation request",
+            filename: "SIMULATED_evidence-019-logs.txt",
+            content: "Potential sources identified for authorised responders: file-server event logs; endpoint detection alerts; identity sign-in and authentication logs; backup job history; network security alerts; file-access audit records where enabled\nLog collection status: requested from IT support\nCollection owner: authorised incident response lead\nTime range requested: period before first reported file-access failure through containment\nNo logs have been altered or exported by administration staff.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-019-q3",
@@ -42533,10 +42697,16 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       },
       {
         id: "ev-preserve-019-register",
-        title: "Evidence register and containment decision log",
-        description: "A restricted record of collected evidence, custodians, timestamps, storage locations, integrity checks, authorised containment decisions, and any evidence-handling gaps.",
-        evidenceType: "incident-record",
-        simulatedContent: "Incident reference: VBVT-2026-1114-019\nEvidence items: ransom note observation; affected filename list; staff incident reports; system log preservation request; backup status report\nEvidence custodian: assigned incident response lead\nAdministrative report prepared: 09:20 WAT\nContainment: awaiting authorised technical direction\nIntegrity checks: to be recorded by the team collecting each item\nOutstanding question: extent and initial access method not yet established.",
+        promptTitle: "Evidence register and containment decision log",
+        instructions: "A restricted record of collected evidence, custodians, timestamps, storage locations, integrity checks, authorised containment decisions, and any evidence-handling gaps.",
+        simulatedEvidence: [
+          {
+            label: "Evidence register and containment decision log",
+            filename: "SIMULATED_evidence-019-register.txt",
+            content: "Incident reference: VBVT-2026-1114-019\nEvidence items: ransom note observation; affected filename list; staff incident reports; system log preservation request; backup status report\nEvidence custodian: assigned incident response lead\nAdministrative report prepared: 09:20 WAT\nContainment: awaiting authorised technical direction\nIntegrity checks: to be recorded by the team collecting each item\nOutstanding question: extent and initial access method not yet established.",
+            simulated: true
+          }
+        ],
         analysisQuestions: [
           {
             id: "ev-preserve-019-q4",
@@ -42557,164 +42727,213 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       {
         id: "ev-preserve-019-stage-start",
         stageKey: "start",
-        stageOrder: 1,
-        stageType: "decision",
+        type: "decision",
         title: "Shared files become inaccessible",
-        narrative: "Staff report that shared documents will not open, unfamiliar filename extensions have appeared, and a ransom note demands cryptocurrency. A colleague suggests restarting the server and deleting the note.",
-        decisionPrompt: "What should you do first?",
-        choices: [
+        prompt: "Staff report that shared documents will not open, unfamiliar filename extensions have appeared, and a ransom note demands cryptocurrency. A colleague suggests restarting the server and deleting the note.\\n\\nWhat should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
           {
             id: "a",
-            label: "Restart the server and delete the ransom note before management sees it",
+            optionKey: "a",
+            optionText: "Restart the server and delete the ransom note before management sees it",
+            feedback: "Unauthorised changes may alter system state and remove an important incident artifact.",
             consequence: "Unauthorised changes may alter system state and remove an important incident artifact.",
-            riskDelta: 25,
-            nextStageId: "ev-preserve-019-stage-risk"
+            nextStageId: "ev-preserve-019-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
           },
           {
             id: "b",
-            label: "Notify authorised IT and incident responders, document what is visible, and avoid changing affected systems",
+            optionKey: "b",
+            optionText: "Notify authorised IT and incident responders, document what is visible, and avoid changing affected systems",
+            feedback: "The incident is escalated while the visible evidence and current system state are protected from unnecessary changes.",
             consequence: "The incident is escalated while the visible evidence and current system state are protected from unnecessary changes.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-019-stage-note"
+            nextStageId: "ev-preserve-019-stage-note",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "c",
-            label: "Download a random decryption utility and test it on the shared drive",
+            optionKey: "c",
+            optionText: "Download a random decryption utility and test it on the shared drive",
+            feedback: "An untrusted tool may worsen the incident, alter evidence, or introduce additional malicious software.",
             consequence: "An untrusted tool may worsen the incident, alter evidence, or introduce additional malicious software.",
-            riskDelta: 25,
-            nextStageId: "ev-preserve-019-stage-risk"
+            nextStageId: "ev-preserve-019-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 25
           }
         ]
       },
       {
         id: "ev-preserve-019-stage-note",
         stageKey: "preserve-ransom-note",
-        stageOrder: 2,
-        stageType: "decision",
+        type: "decision",
         title: "Preserve the ransom note",
-        narrative: "The note remains in the shared folder. It contains a cryptocurrency address, a deadline, and instructions to contact an unknown account.",
-        decisionPrompt: "How should you handle the note?",
-        choices: [
+        prompt: "The note remains in the shared folder. It contains a cryptocurrency address, a deadline, and instructions to contact an unknown account.\\n\\nHow should you handle the note?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
           {
             id: "a",
-            label: "Record its exact location, filename, discovery time, and visible contents, then refer preservation to authorised responders",
+            optionKey: "a",
+            optionText: "Record its exact location, filename, discovery time, and visible contents, then refer preservation to authorised responders",
+            feedback: "The organisation documents the artifact without editing or deleting it.",
             consequence: "The organisation documents the artifact without editing or deleting it.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-019-stage-timeline"
+            nextStageId: "ev-preserve-019-stage-timeline",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Rename and edit the note so the payment instructions disappear",
+            optionKey: "b",
+            optionText: "Rename and edit the note so the payment instructions disappear",
+            feedback: "The original artifact is changed, reducing confidence in the evidence record.",
             consequence: "The original artifact is changed, reducing confidence in the evidence record.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-019-stage-caution"
+            nextStageId: "ev-preserve-019-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "c",
-            label: "Message the attacker to ask for proof that files can be recovered",
+            optionKey: "c",
+            optionText: "Message the attacker to ask for proof that files can be recovered",
+            feedback: "Unauthorised negotiation can create additional risks and distract from evidence preservation and containment.",
             consequence: "Unauthorised negotiation can create additional risks and distract from evidence preservation and containment.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-019-stage-risk"
+            nextStageId: "ev-preserve-019-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
           }
         ]
       },
       {
         id: "ev-preserve-019-stage-timeline",
         stageKey: "document-timeline",
-        stageOrder: 3,
-        stageType: "decision",
+        type: "decision",
         title: "Build a reliable incident timeline",
-        narrative: "Several employees have reported problems at different times. Some saw files fail to open; others only heard about the ransom note from colleagues.",
-        decisionPrompt: "Which timeline entry is most useful?",
-        choices: [
+        prompt: "Several employees have reported problems at different times. Some saw files fail to open; others only heard about the ransom note from colleagues.\\n\\nWhich timeline entry is most useful?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
           {
             id: "a",
-            label: "Record each report’s time, source, affected resource, and whether it was directly observed or reported by someone else",
+            optionKey: "a",
+            optionText: "Record each report’s time, source, affected resource, and whether it was directly observed or reported by someone else",
+            feedback: "Responders can compare accounts and distinguish observations from second-hand information.",
             consequence: "Responders can compare accounts and distinguish observations from second-hand information.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-019-stage-logs"
+            nextStageId: "ev-preserve-019-stage-logs",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Write that the first employee who noticed the issue caused the attack",
+            optionKey: "b",
+            optionText: "Write that the first employee who noticed the issue caused the attack",
+            feedback: "An unsupported accusation is substituted for evidence and may misdirect the investigation.",
             consequence: "An unsupported accusation is substituted for evidence and may misdirect the investigation.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-019-stage-caution"
+            nextStageId: "ev-preserve-019-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "c",
-            label: "Wait until the incident ends before recording any times",
+            optionKey: "c",
+            optionText: "Wait until the incident ends before recording any times",
+            feedback: "Important details may be forgotten or become difficult to verify.",
             consequence: "Important details may be forgotten or become difficult to verify.",
-            riskDelta: 15,
-            nextStageId: "ev-preserve-019-stage-caution"
+            nextStageId: "ev-preserve-019-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
           }
         ]
       },
       {
         id: "ev-preserve-019-stage-logs",
         stageKey: "preserve-technical-logs",
-        stageOrder: 4,
-        stageType: "decision",
+        type: "decision",
         title: "Protect technical records and backups",
-        narrative: "The IT support officer asks which records may help determine what happened. Staff are also asking whether they should restore the shared folders from backup immediately.",
-        decisionPrompt: "What is the safest instruction?",
-        choices: [
+        prompt: "The IT support officer asks which records may help determine what happened. Staff are also asking whether they should restore the shared folders from backup immediately.\\n\\nWhat is the safest instruction?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
           {
             id: "a",
-            label: "Ask authorised responders to preserve relevant logs and assess backup integrity before any restoration",
+            optionKey: "a",
+            optionText: "Ask authorised responders to preserve relevant logs and assess backup integrity before any restoration",
+            feedback: "Potentially useful records are identified, and restoration is coordinated so it does not overwrite evidence or reintroduce compromised data.",
             consequence: "Potentially useful records are identified, and restoration is coordinated so it does not overwrite evidence or reintroduce compromised data.",
-            riskDelta: -10,
-            nextStageId: "ev-preserve-019-stage-success"
+            nextStageId: "ev-preserve-019-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
           },
           {
             id: "b",
-            label: "Restore every backup immediately without checking its integrity or recording the action",
+            optionKey: "b",
+            optionText: "Restore every backup immediately without checking its integrity or recording the action",
+            feedback: "An uncontrolled restoration may overwrite evidence or restore compromised files and configurations.",
             consequence: "An uncontrolled restoration may overwrite evidence or restore compromised files and configurations.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-019-stage-risk"
+            nextStageId: "ev-preserve-019-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 20
           },
           {
             id: "c",
-            label: "Ask staff to copy server logs and files to personal USB drives",
+            optionKey: "c",
+            optionText: "Ask staff to copy server logs and files to personal USB drives",
+            feedback: "Uncontrolled copying can spread malicious files, expose sensitive information, and weaken evidence handling.",
             consequence: "Uncontrolled copying can spread malicious files, expose sensitive information, and weaken evidence handling.",
-            riskDelta: 20,
-            nextStageId: "ev-preserve-019-stage-caution"
+            nextStageId: "ev-preserve-019-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 20
           }
         ]
       },
       {
         id: "ev-preserve-019-stage-success",
         stageKey: "success-outcome",
-        stageOrder: 5,
-        stageType: "outcome",
-        outcome: "success",
+        type: "outcome",
         title: "Ransomware evidence is preserved and response is coordinated",
-        narrative: "You preserve the ransom note’s details, record affected filenames and error messages, build a source-attributed timeline, and promptly involve authorised incident responders. Relevant logs and backup records are identified for controlled preservation. Any isolation, forensic collection, and recovery decisions are made by authorised personnel and documented. No one pays, negotiates, wipes systems, or runs untrusted recovery tools as an improvised response.",
-        riskDelta: -20,
-        isTerminal: true
+        prompt: "You preserve the ransom note’s details, record affected filenames and error messages, build a source-attributed timeline, and promptly involve authorised incident responders. Relevant logs and backup records are identified for controlled preservation. Any isolation, forensic collection, and recovery decisions are made by authorised personnel and documented. No one pays, negotiates, wipes systems, or runs untrusted recovery tools as an improvised response.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 8
       },
       {
         id: "ev-preserve-019-stage-caution",
         stageKey: "caution-outcome",
-        stageOrder: 6,
-        stageType: "outcome",
-        outcome: "caution",
+        type: "outcome",
         title: "The evidence record needs improvement",
-        narrative: "Some observations may have been delayed, incompletely attributed, or handled outside the approved process. Stop further unauthorised changes, document what has already happened, preserve remaining records, and let the incident response lead decide how to close the gaps safely.",
-        riskDelta: 5,
-        isTerminal: true
+        prompt: "Some observations may have been delayed, incompletely attributed, or handled outside the approved process. Stop further unauthorised changes, document what has already happened, preserve remaining records, and let the incident response lead decide how to close the gaps safely.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 55
       },
       {
         id: "ev-preserve-019-stage-risk",
         stageKey: "risk-outcome",
-        stageOrder: 7,
-        stageType: "outcome",
-        outcome: "risk",
+        type: "outcome",
         title: "Uncontrolled actions may have worsened the incident",
-        narrative: "Restarting or wiping systems, deleting the ransom note, running untrusted tools, or restoring backups without assessment can destroy evidence and complicate recovery. Stop further changes, notify the authorised incident response lead immediately, record every action already taken, and preserve remaining evidence under their direction.",
-        riskDelta: 25,
-        isTerminal: true
+        prompt: "Restarting or wiping systems, deleting the ransom note, running untrusted tools, or restoring backups without assessment can destroy evidence and complicate recovery. Stop further changes, notify the authorised incident response lead immediately, record every action already taken, and preserve remaining evidence under their direction.",
+        isEntry: false,
+        stageOrder: 7,
+        options: [],
+        riskOutcomeScore: 95
       }
     ]
+  }
   },
 ];
