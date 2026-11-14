@@ -43489,4 +43489,273 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-identity-protection-004",
+    categoryId: "identity-protection",
+    slug: "loan-taken-out-using-your-identity-without-consent",
+    title: "A Lender Says You Owe Money for a Loan You Never Took",
+    summary: "You receive a repayment demand for a digital loan you never requested. The learner must verify the lender's claim, protect identity and financial information, dispute possible impersonation and preserve a clear record.",
+    scenarioBrief: "You live in Port Harcourt and receive repeated calls from a digital lending company demanding repayment of a loan you do not recognise. The caller quotes your full name and part of your phone number and says an application was approved using your identity details. You have never used the lender's service. A message then arrives with a payment link and a warning that your details will be sent to debt collectors if you do not pay that day. You are worried that someone may have used stolen personal information to apply for credit in your name, but you do not yet know whether the loan record is genuine or whether the caller is connected to the lender.",
+    learnerContext: "A repayment demand is not proof that you took the loan, and an unfamiliar loan record is not by itself proof of who submitted the application. Do not pay through an unsolicited link, disclose an OTP, PIN, password, BVN or NIN to a caller, or download an app they recommend. Independently identify the lender and contact its official complaints or fraud channel. Request the application details, account reference, disbursement information and the process for formally disputing an application you did not authorise. Preserve the demand and all communications. If the lender confirms a record exists, ask how to place the account under investigation and how to obtain written findings. Consider checking your credit information through an authorised credit bureau channel and dispute inaccurate information through its stated process.",
+    difficulty: "advanced",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise possible identity-based loan fraud without treating an unverified repayment demand as proof",
+      "Verify a lender and a disputed loan through independently obtained official contact channels",
+      "Request relevant application, account and disbursement information using a formal dispute process",
+      "Protect NIN, BVN, OTPs, passwords and other personal or financial information from unsolicited callers",
+      "Preserve repayment messages, call records, case references and written responses for follow-up"
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "respond-to-loan-identity-fraud",
+    xpReward: 140,
+    evidencePrompts: [
+      {
+        id: "id-protect-004-demand",
+        promptTitle: "Unrecognised loan repayment demand",
+        instructions: "Review the fictional repayment message. Record the claimed lender, amount, date, reference and contact method. Identify which claims still need independent confirmation.",
+        simulatedEvidence: [
+          {
+            label: "Fictional repayment demand",
+            simulated: true,
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nSender: QuickCash Collections\nReceived: 14 November 2026, 09:16 WAT\nMessage: Your loan balance of ₦185,000 is overdue. Pay today using this link to avoid escalation. Loan reference: QC-441902.\nTraining clues: The recipient does not recognise the loan; a payment link is supplied in the message; the sender and debt have not yet been independently verified."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-004-q1",
+            question: "What does this repayment message establish?",
+            options: [
+              { id: "id-protect-004-a1", text: "It proves the recipient applied for and received the loan" },
+              { id: "id-protect-004-b1", text: "It establishes that a repayment demand was received, but the lender, account and alleged debt still need independent verification" },
+              { id: "id-protect-004-c1", text: "It proves that the recipient's NIN was used by a named criminal" },
+              { id: "id-protect-004-d1", text: "It means the recipient must pay immediately to protect their identity" }
+            ],
+            correctOptionId: "id-protect-004-b1",
+            explanation: "A message is evidence that a demand was made, not proof that the recipient authorised the loan. Verify the lender and request the underlying account information through an independently confirmed channel."
+          }
+        ]
+      },
+      {
+        id: "id-protect-004-caller",
+        promptTitle: "Debt collector requests an OTP",
+        instructions: "Review the fictional call record. Identify the sensitive information requested and preserve the caller's claims without disclosing credentials or returning the call through an unverified number.",
+        simulatedEvidence: [
+          {
+            label: "Fictional call record",
+            simulated: true,
+            content: "Call time: 09:34 WAT\nCaller claim: Collections and identity-verification officer\nClaim: The loan application was approved using the customer's details\nRequested information: BVN, NIN and an OTP allegedly needed to stop further collection calls\nCaller pressure: Payment or verification must be completed immediately\nCaller authority: Not independently verified."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-004-q2",
+            question: "How should you respond to the request for an OTP and identity details?",
+            options: [
+              { id: "id-protect-004-a2", text: "Provide the OTP because the caller says it will stop the loan" },
+              { id: "id-protect-004-b2", text: "Share the BVN but not the OTP" },
+              { id: "id-protect-004-c2", text: "End the unsolicited interaction, disclose nothing, preserve the call details and contact the lender through independently verified official channels" },
+              { id: "id-protect-004-d2", text: "Send a photograph of your NIN slip so the caller can check the application" }
+            ],
+            correctOptionId: "id-protect-004-c2",
+            explanation: "An OTP is an authentication secret and should not be disclosed to a caller. Verify the alleged loan and the caller's authority through a separate official channel."
+          }
+        ]
+      },
+      {
+        id: "id-protect-004-dispute",
+        promptTitle: "Formal loan identity-misuse dispute",
+        instructions: "Review the fictional complaint record. Check whether it captures the disputed loan reference, the fact that the customer denies authorising it, the evidence retained and the official follow-up route.",
+        simulatedEvidence: [
+          {
+            label: "Fictional dispute record",
+            simulated: true,
+            content: "Incident reference: VBVT-ID-2026-004\nClaimed lender: QuickCash Collections (not yet independently authenticated)\nLoan reference quoted: QC-441902\nAmount demanded: ₦185,000\nCustomer position: Denies applying for or receiving the loan\nPayment made: None\nOTP or identity details disclosed to caller: None\nOfficial lender complaint: To be submitted after independent verification\nCredit information: No conclusion reached; any relevant record must be checked through an authorised channel."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-004-q3",
+            question: "Which record is most useful when disputing a loan that you did not authorise?",
+            options: [
+              { id: "id-protect-004-a3", text: "A factual complaint containing the loan reference, demand details, dates, the customer's denial of authorisation, preserved messages and the lender's official case reference" },
+              { id: "id-protect-004-b3", text: "A public post naming a suspected borrower without evidence" },
+              { id: "id-protect-004-c3", text: "A record stating that the loan is fraudulent before the lender has investigated" },
+              { id: "id-protect-004-d3", text: "A screenshot of the payment link with no date, sender or context" }
+            ],
+            correctOptionId: "id-protect-004-a3",
+            explanation: "A clear, dated and evidence-backed dispute helps the lender investigate the application and document its findings. Separate confirmed facts from suspicions."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-004-stage-demand",
+        stageKey: "unexpected-loan-demand",
+        type: "decision",
+        title: "A loan you never requested",
+        prompt: "A digital lender's message says you owe ₦185,000 for a loan you never applied for. It includes a payment link and threatens immediate escalation. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "id-protect-004-demand-a",
+            optionKey: "pay-link",
+            optionText: "Pay through the link immediately so the debt collectors stop calling.",
+            feedback: "The message and payment link have not been independently verified. Paying may send money to an impostor and will not establish whether the loan record is genuine.",
+            consequence: "You may lose money without resolving the identity-misuse concern.",
+            nextStageId: "id-protect-004-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-004-demand-b",
+            optionKey: "preserve-verify",
+            optionText: "Preserve the message and reference number, avoid its payment link, and independently verify the lender using official contact details.",
+            feedback: "Correct. Preserve the demand and establish whether the lender and account are genuine before taking further action.",
+            consequence: "You retain evidence and begin a safer verification process.",
+            nextStageId: "id-protect-004-stage-caller",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-004-demand-c",
+            optionKey: "ignore-delete",
+            optionText: "Delete every message and ignore the calls because you did not apply for a loan.",
+            feedback: "The loan may be unauthorised, but deleting the records makes it harder to dispute and investigate the demand.",
+            consequence: "Useful evidence and reference details may be lost.",
+            nextStageId: "id-protect-004-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 12
+          }
+        ]
+      },
+      {
+        id: "id-protect-004-stage-caller",
+        stageKey: "caller-requests-otp",
+        type: "decision",
+        title: "The caller wants your BVN and OTP",
+        prompt: "A caller claiming to be from the lender says they can stop the collection process if you provide your BVN, NIN and an OTP sent to your phone. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "id-protect-004-caller-a",
+            optionKey: "share-otp",
+            optionText: "Read out the OTP because the caller says it is needed to cancel the loan.",
+            feedback: "Never disclose an OTP to an unsolicited caller. It may authorise access or a transaction rather than cancel a loan.",
+            consequence: "Your account or identity security may be compromised.",
+            nextStageId: "id-protect-004-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 30
+          },
+          {
+            id: "id-protect-004-caller-b",
+            optionKey: "refuse-verify",
+            optionText: "Share no codes or identity details, end the call, preserve the call information and contact the lender through an independently verified official channel.",
+            feedback: "Correct. An unsolicited caller does not need your OTP to receive a formal identity-fraud complaint.",
+            consequence: "You protect authentication secrets and retain a record of the suspicious request.",
+            nextStageId: "id-protect-004-stage-dispute",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-004-caller-c",
+            optionKey: "share-bvn",
+            optionText: "Provide your BVN but refuse to disclose the OTP.",
+            feedback: "Your BVN is sensitive personal information. Do not disclose it to an unverified caller.",
+            consequence: "You expose identity information outside a verified complaint process.",
+            nextStageId: "id-protect-004-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-004-stage-dispute",
+        stageKey: "formal-dispute",
+        type: "decision",
+        title: "Dispute the loan through official channels",
+        prompt: "You independently verify the lender's official contact route. The lender confirms that a loan record with the quoted reference exists, but the application details have not yet been reviewed. What should you request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "id-protect-004-dispute-a",
+            optionKey: "formal-investigation",
+            optionText: "Submit a formal unauthorised-loan dispute, request the application and disbursement details that can be lawfully provided, obtain a case reference and ask how the account will be handled during investigation.",
+            feedback: "Correct. Ask for a documented investigation and the lender's formal dispute procedure. Keep a record of what the lender confirms and what remains under review.",
+            consequence: "The disputed loan is placed into a traceable complaint process.",
+            nextStageId: "id-protect-004-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-004-dispute-b",
+            optionKey: "public-accusation",
+            optionText: "Publish the lender's staff names and accuse them of stealing your identity.",
+            feedback: "Do not make unsupported accusations or publish personal information. Use the lender's complaint process and appropriate official reporting channels.",
+            consequence: "You may expose private information and complicate the dispute.",
+            nextStageId: "id-protect-004-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          },
+          {
+            id: "id-protect-004-dispute-c",
+            optionKey: "accept-debt",
+            optionText: "Accept responsibility for the loan so the lender will stop contacting you, even though you did not apply.",
+            feedback: "Do not falsely accept a debt you dispute. Ask for the formal investigation and keep the complaint reference.",
+            consequence: "You may make it harder to challenge the disputed account later.",
+            nextStageId: "id-protect-004-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "id-protect-004-stage-success",
+        stageKey: "success-outcome",
+        type: "outcome",
+        title: "The disputed loan is formally documented",
+        prompt: "You preserved the demand, avoided the unverified payment link, disclosed no OTP or identity details to the caller and contacted the lender through an independently verified channel. You submitted a formal dispute, requested the available application and disbursement information, recorded the case reference and asked how the account will be handled during investigation. You will separately check and dispute any inaccurate credit information through authorised channels if necessary.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-004-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The identity-fraud concern needs further documentation",
+        prompt: "You have not completed all the recommended verification or evidence-preservation steps. Keep the original messages and call details, contact the lender through independently verified channels, request a formal dispute route and record the case reference. If you shared any information, tell the relevant institution exactly what was disclosed.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 48
+      },
+      {
+        id: "id-protect-004-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "You may have paid or exposed information to an unverified party",
+        prompt: "You may have paid an unverified demand, disclosed sensitive information or accepted a loan you did not authorise. Stop further disclosure, preserve all messages, receipts and call details, contact the lender through independently verified official channels and explain exactly what happened. If you disclosed authentication information or made a payment, contact the relevant financial institution promptly and follow its protective and reporting procedures.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
