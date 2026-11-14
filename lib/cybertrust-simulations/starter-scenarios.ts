@@ -46959,6 +46959,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 40
           },
           {
+            id: "ct-identity-protection-016-pay-validation-fee",
             optionKey: "pay-validation-fee",
             optionText: "Pay the small validation fee first and send your ID photograph to avoid being blacklisted.",
             feedback: "Threats and urgency are pressure tactics. Confirm any legitimate requirement directly with the responsible agency.",
@@ -46980,6 +46981,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
         stageOrder: 3,
         options: [
           {
+            id: "ct-identity-protection-016-formal-agency-dispute",
             optionKey: "formal-agency-dispute",
             optionText: "Submit a factual dispute through the agency's official process, request the application and payment status and reference, and retain copies of all evidence and correspondence.",
             feedback: "Correct. A documented complaint lets the agency investigate the record without you making unsupported assumptions about who is responsible.",
@@ -46990,6 +46992,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: -20
           },
           {
+            id: "ct-identity-protection-016-private-caller-resolution",
             optionKey: "private-caller-resolution",
             optionText: "Ask the caller to remove the application privately and send them any documents they request.",
             feedback: "The caller's identity and authority remain unverified. Do not give them more personal information or rely on an informal promise.",
@@ -47000,6 +47003,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
             riskDelta: 35
           },
           {
+            id: "ct-identity-protection-016-publicly-accuse-suspect",
             optionKey: "publicly-accuse-suspect",
             optionText: "Publish the suspected person's name and accuse them of collecting your grant before the agency completes its checks.",
             feedback: "The existence of an application does not identify who submitted it or prove that a payment was collected. Keep the complaint factual.",
