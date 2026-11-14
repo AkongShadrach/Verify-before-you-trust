@@ -41904,4 +41904,275 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+
+  {
+    id: "ct-evidence-preservation-017",
+    categoryId: "evidence-preservation",
+    slug: "fake-cac-compliance-notice-demands-immediate-payment",
+    title: "A Fake CAC Compliance Notice Demands Immediate Payment",
+    summary: "A small business receives an urgent email claiming its CAC registration will be suspended unless it pays a compliance penalty through an unfamiliar account. The sender uses official-sounding language and a copied company name, but the payment demand and message origin are suspicious.",
+    scenarioBrief: "You support administration at a growing business in Calabar. The director forwards an email with the subject “FINAL CAC COMPLIANCE WARNING — PAY TODAY”. It says the company has an outstanding filing penalty and must transfer ₦185,000 before 3:00 p.m. to avoid suspension. The email includes a PDF notice, a bank account name that does not match the company’s known professional-service provider, and a phone number for “urgent verification”. A colleague says the message looks genuine because it contains the company’s correct RC number and a logo. The director asks you to preserve the evidence and help determine what happened before anyone responds or pays.",
+    learnerContext: "You are the designated staff member responsible for documenting the suspicious message and escalating it to the director and the organisation’s authorised legal or compliance adviser. You have access to the original mailbox, the downloaded PDF, and the company’s routine records. You must preserve the material without making unauthorised contact, altering the original message, or treating a copied logo or registration number as proof of authenticity.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Preserve a suspicious compliance email in its original mailbox state, including full headers and attachment metadata",
+      "Record the payment demand, beneficiary details, deadlines, sender information, and related contact details without interacting with the sender",
+      "Distinguish a copied company identifier or logo from independently verified evidence of authenticity",
+      "Maintain a clear chain-of-custody record for the email, PDF notice, screenshots, and related business records",
+      "Escalate through independently obtained official channels and avoid paying or forwarding the notice as if it were genuine"
+    ],
+    moduleSlug: "evidence-preservation",
+    lessonId: "preserve-original-digital-evidence",
+    xpReward: 125,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-017-email",
+        title: "Original compliance warning email",
+        description: "A preserved copy of the message as received, including sender address, recipient, subject, timestamps, routing information, and full email headers.",
+        evidenceType: "email",
+        simulatedContent: "From: CAC Compliance Desk <cac-compliance-review@business-registry-alerts.example>\nTo: admin@samplebusiness.example\nSubject: FINAL CAC COMPLIANCE WARNING — PAY TODAY\nReceived: 14 November 2026, 09:12 WAT\nBody excerpt: “Your company RC number is flagged for an outstanding compliance filing. Pay ₦185,000 to the account below before 3:00 p.m. today to prevent suspension. Call 0803 555 0194 for urgent confirmation.”\nAttachment: CAC_Compliance_Notice_RC-XXXXXX.pdf",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-017-q1",
+            question: "What should you preserve first to retain the strongest original evidence of how the message arrived?",
+            options: [
+              { id: "a", text: "The original email in the mailbox, with its full headers and attachment details" },
+              { id: "b", text: "A retyped version of the email body in a Word document" },
+              { id: "c", text: "Only a screenshot of the logo in the message" },
+              { id: "d", text: "A forwarded copy sent to several colleagues" }
+            ],
+            correctOptionId: "a",
+            explanation: "The original mailbox item and full headers preserve message content and transmission metadata that a retyped note or screenshot cannot reliably retain."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-pdf",
+        title: "Attached compliance notice",
+        description: "The PDF attachment as originally received, with its filename, file size, timestamps, and a recorded cryptographic hash.",
+        evidenceType: "document",
+        simulatedContent: "Filename: CAC_Compliance_Notice_RC-XXXXXX.pdf\nClaim: Outstanding filing penalty of ₦185,000\nDeadline: 3:00 p.m., 14 November 2026\nBeneficiary: Registry Compliance Services\nBank: Example Commercial Bank\nAccount number: 0123456789\nContact: 0803 555 0194\nVisible features: copied CAC-style crest, company RC number, no independently confirmed case reference.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-017-q2",
+            question: "How should the PDF be handled while it is being documented?",
+            options: [
+              { id: "a", text: "Open it on every available device to see whether it behaves differently" },
+              { id: "b", text: "Keep the original unchanged, record its metadata and hash, and use a controlled copy for examination" },
+              { id: "c", text: "Edit the PDF to remove the payment account before saving it" },
+              { id: "d", text: "Rename it as “CAC Genuine Notice” so staff can identify it" }
+            ],
+            correctOptionId: "b",
+            explanation: "Preserve the received file unchanged and record identifying metadata. If examination is necessary, use a controlled working copy and follow organisational procedures."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-payment",
+        title: "Payment demand and internal correspondence",
+        description: "A record of the demanded amount, beneficiary and account details, deadline, and the director’s instruction, stored with access restricted to authorised personnel.",
+        evidenceType: "business-record",
+        simulatedContent: "Demanded amount: ₦185,000\nBeneficiary: Registry Compliance Services\nAccount: 0123456789\nDeadline stated: 3:00 p.m. WAT\nInternal note: Director forwarded the email to administration at 09:26 WAT and asked whether payment should be made. No payment has been authorised.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-017-q3",
+            question: "Which record best helps investigators reconstruct the attempted payment pressure?",
+            options: [
+              { id: "a", text: "A note saying only “the email looked suspicious”" },
+              { id: "b", text: "The exact amount, beneficiary, account details, stated deadline, receipt times, and related internal instructions" },
+              { id: "c", text: "A list of staff members who dislike online payments" },
+              { id: "d", text: "A public social media post accusing the sender" }
+            ],
+            correctOptionId: "b",
+            explanation: "Specific, time-stamped details allow the organisation and authorised investigators to understand the requested transaction and the pressure applied."
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-register",
+        title: "Evidence register and handling log",
+        description: "A controlled log recording each item, who collected it, when it was collected, where it is stored, any hash, and every authorised transfer or access.",
+        evidenceType: "incident-record",
+        simulatedContent: "Incident reference: VBVT-2026-1114-017\nCollector: Administration Officer\nCollection time: 14 November 2026, 09:40 WAT\nItems: original email, PDF attachment, screenshot of payment details, internal forwarding note\nStorage: restricted incident folder\nHash status: pending for original attachment\nAccess: director and authorised incident handler only.",
+        analysisQuestions: [
+          {
+            id: "ev-preserve-017-q4",
+            question: "Why should every evidence handover and access be recorded?",
+            options: [
+              { id: "a", text: "To make the evidence register look more detailed" },
+              { id: "b", text: "To show who handled each item, when, why, and whether its integrity was maintained" },
+              { id: "c", text: "To allow anyone in the company to download the files" },
+              { id: "d", text: "To replace the need to retain the original email" }
+            ],
+            correctOptionId: "b",
+            explanation: "A documented chain of custody helps demonstrate continuity, accountability, and whether evidence may have been altered or accessed without authorisation."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-017-start",
+        stageKey: "start",
+        stageOrder: 1,
+        stageType: "decision",
+        title: "The director asks whether to pay",
+        narrative: "The deadline is only a few hours away. A colleague insists that the correct RC number proves the notice is genuine. The director wants an immediate answer.",
+        decisionPrompt: "What is the safest first response?",
+        choices: [
+          {
+            id: "a",
+            label: "Recommend paying before the deadline to avoid possible suspension",
+            consequence: "The organisation may transfer funds to an unverified beneficiary and destroy the opportunity to assess the demand calmly.",
+            riskDelta: 25,
+            nextStageId: "ev-preserve-017-risk"
+          },
+          {
+            id: "b",
+            label: "Ask staff not to pay or contact the sender, and preserve the original message for review",
+            consequence: "You prevent an impulsive transaction while retaining the material needed for a controlled assessment.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-017-preserve"
+          },
+          {
+            id: "c",
+            label: "Delete the email and tell the director it is probably spam",
+            consequence: "Potentially important evidence is lost before the organisation can document or investigate the incident.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-017-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-preserve",
+        stageKey: "preserve-original",
+        stageOrder: 2,
+        stageType: "decision",
+        title: "Preserve the original message",
+        narrative: "The email is still available in the administrator’s mailbox. The PDF has also been downloaded, but no one has examined it.",
+        decisionPrompt: "What should you capture before further analysis?",
+        choices: [
+          {
+            id: "a",
+            label: "Forward the email to your personal account and work from that copy",
+            consequence: "Forwarding may alter or omit useful header context and exposes business information to an unauthorised mailbox.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-017-caution"
+          },
+          {
+            id: "b",
+            label: "Retain the original mailbox item, export full headers, and record attachment metadata",
+            consequence: "The organisation preserves the received message and the technical context needed for later review.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-017-document"
+          },
+          {
+            id: "c",
+            label: "Copy only the visible text into the incident report",
+            consequence: "The report omits important delivery and attachment details that may help establish the message’s origin and handling.",
+            riskDelta: 10,
+            nextStageId: "ev-preserve-017-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-document",
+        stageKey: "document-demand",
+        stageOrder: 3,
+        stageType: "decision",
+        title: "Record the payment details",
+        narrative: "The notice demands ₦185,000 and names a beneficiary unfamiliar to the company. It also gives a phone number and a same-day deadline.",
+        decisionPrompt: "How should these details be recorded?",
+        choices: [
+          {
+            id: "a",
+            label: "Record the exact amount, beneficiary, account, deadline, sender, phone number, and receipt times",
+            consequence: "The incident record captures the specific payment pressure and gives authorised reviewers facts to verify independently.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-017-verify"
+          },
+          {
+            id: "b",
+            label: "Call the number in the notice and ask the person to confirm the account",
+            consequence: "The caller is relying on a contact channel supplied by the unverified message and may disclose information to the sender.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-017-risk"
+          },
+          {
+            id: "c",
+            label: "Post the PDF and account number in a public business group to ask whether it is genuine",
+            consequence: "Public sharing can expose sensitive business details, spread the fraudulent notice, and compromise the investigation.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-017-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-verify",
+        stageKey: "independent-verification",
+        stageOrder: 4,
+        stageType: "decision",
+        title: "Verify through an independent channel",
+        narrative: "The company’s authorised adviser has a contact record from previous legitimate filings. The notice itself supplies a different phone number and an unfamiliar payment beneficiary.",
+        decisionPrompt: "What is the appropriate verification route?",
+        choices: [
+          {
+            id: "a",
+            label: "Use contact details independently obtained from an official CAC source or the company’s established authorised adviser",
+            consequence: "The organisation checks the claim through a channel not supplied by the suspicious email and keeps a record of the enquiry.",
+            riskDelta: -10,
+            nextStageId: "ev-preserve-017-success"
+          },
+          {
+            id: "b",
+            label: "Trust the logo and RC number because both match the company’s records",
+            consequence: "Copied public identifiers and graphics are treated as authentication even though they can be reused by an impersonator.",
+            riskDelta: 20,
+            nextStageId: "ev-preserve-017-risk"
+          },
+          {
+            id: "c",
+            label: "Reply to the email asking the sender to provide another copy of the notice",
+            consequence: "The organisation continues engaging through an unverified channel and may alert the sender to its response process.",
+            riskDelta: 15,
+            nextStageId: "ev-preserve-017-caution"
+          }
+        ]
+      },
+      {
+        id: "ev-preserve-017-success",
+        stageKey: "success-outcome",
+        stageOrder: 5,
+        stageType: "outcome",
+        outcome: "success",
+        title: "Evidence preserved and payment pressure contained",
+        narrative: "You retain the original email and PDF, record the full headers and file metadata, document the payment details and internal timeline, and restrict access through an evidence register. The director is advised not to pay or use the notice’s contact details. The claim is referred for independent verification through an established official channel. The organisation preserves the evidence and avoids treating the copied RC number or logo as proof.",
+        riskDelta: -20,
+        isTerminal: true
+      },
+      {
+        id: "ev-preserve-017-caution",
+        stageKey: "caution-outcome",
+        stageOrder: 6,
+        stageType: "outcome",
+        outcome: "caution",
+        title: "Some evidence or verification safeguards are missing",
+        narrative: "The organisation has not paid, but the evidence record is incomplete or staff have used an untrusted communication channel. Stop further interaction, preserve whatever original material remains, document the handling gap honestly, and escalate to the authorised incident handler for controlled recovery and verification.",
+        riskDelta: 5,
+        isTerminal: true
+      },
+      {
+        id: "ev-preserve-017-risk",
+        stageKey: "risk-outcome",
+        stageOrder: 7,
+        stageType: "outcome",
+        outcome: "risk",
+        title: "The organisation risks financial loss and evidence contamination",
+        narrative: "Paying an unverified account, deleting the original email, or trusting contact details supplied by the notice can cause financial loss and weaken the evidence trail. Stop any pending transaction through the organisation’s authorised bank contact if possible, preserve remaining records, and escalate immediately. Do not attempt to confront or investigate the sender personally.",
+        riskDelta: 25,
+        isTerminal: true
+      }
+    ]
+  },
 ];
