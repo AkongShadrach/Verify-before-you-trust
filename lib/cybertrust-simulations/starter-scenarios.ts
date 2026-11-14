@@ -41570,4 +41570,171 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-015",
+    categoryId: "evidence-preservation",
+    slug: "company-website-defaced-with-fake-investment-notice",
+    title: "Your Company Website Displays a Fake Investment Announcement",
+    summary: "A business website is altered to display a fraudulent investment offer. Preserve the defaced page, hosting and deployment records, and DNS history while coordinating safe containment and recovery.",
+    scenarioBrief: "You manage the website for a small cooperative in Calabar, Cross River State. A member calls to report that the cooperative's website now displays an announcement promising unusually high returns on an investment and directs visitors to contact an unfamiliar WhatsApp number. The cooperative did not approve the announcement. You capture the page on your phone, but the hosting provider's support team says some access logs are retained for only a limited period. The web developer wants to overwrite the site with a clean backup immediately, while the chairperson wants to delete every trace of the fraudulent page. Your task is to preserve the altered page and relevant technical records through authorised procedures, coordinate prompt containment so visitors are not misled, and document the recovery without assuming who made the change.",
+    learnerContext: "Website defacement and business impersonation • Nigeria",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve a defaced webpage and its context before authorised recovery changes the live site.",
+      "Request relevant hosting, web-server, deployment and DNS records before routine retention expires.",
+      "Document the source, collection time, time zone and handling of screenshots and exported records.",
+      "Coordinate prompt containment and restoration without casually destroying source evidence.",
+      "Avoid attributing the change to a person or account without corroborating evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-015",
+        promptTitle: "Inspect the altered cooperative website",
+        instructions: "Review the fictional page capture, hosting support note, deployment history and DNS change summary. Identify which records need preservation, how to limit harm to visitors and what the available records do not yet establish.",
+        simulatedEvidence: [
+          {
+            label: "Fictional defaced webpage capture",
+            filename: "SIMULATED_defaced_page_capture.txt",
+            content: "[SIMULATED WEBPAGE CAPTURE — FICTIONAL]\nWebsite: cooperative.example.invalid\nObserved: 14 Nov 2026, 10:12 WAT\nPage heading: 'Guaranteed 40% Monthly Investment Return'\nContact instruction: Message an unfamiliar WhatsApp number\nPage footer: Cooperative's usual name and logo remain visible\nCapture source: Member's phone screenshot; original page and response metadata not yet preserved\nTraining note: A screenshot records what was displayed on that device at that time. It does not by itself identify who changed the website or prove that visitors sent money.",
+            simulated: true
+          },
+          {
+            label: "Fictional hosting support note",
+            filename: "SIMULATED_hosting_support_note.txt",
+            content: "[SIMULATED HOSTING SUPPORT NOTE — FICTIONAL]\nIncident reference: HOST-COOP-015\nProvider account: Cooperative web hosting account\nSupport notification: 14 Nov 2026, 10:24 WAT\nPotential records: Web access logs, control-panel authentication events and file modification timestamps\nRetention warning: Some logs may be rotated under the provider's normal retention policy\nPreservation request: Not yet submitted by the authorised account owner\nTraining note: Ask the provider to preserve relevant records promptly through its approved process and document the requested period and response.",
+            simulated: true
+          },
+          {
+            label: "Fictional deployment history extract",
+            filename: "SIMULATED_deployment_history.txt",
+            content: "[SIMULATED DEPLOYMENT HISTORY — FICTIONAL]\nProject: Cooperative public website\nLast known approved deployment: 12 Nov 2026, 16:40 WAT\nNew deployment event: 14 Nov 2026, 09:51 WAT\nDeployment actor: Account identifier recorded; human identity and authorisation not yet confirmed\nSource revision: Not yet reviewed by authorised developer\nTraining note: A deployment event does not alone prove that the account owner personally made the change or that the deployment caused every visible alteration.",
+            simulated: true
+          },
+          {
+            label: "Fictional DNS change summary",
+            filename: "SIMULATED_dns_change_summary.txt",
+            content: "[SIMULATED DNS CHANGE SUMMARY — FICTIONAL]\nDomain: cooperative.example.invalid\nZone record review: 14 Nov 2026, 10:31 WAT\nRecent DNS modification: One record changed on 14 Nov 2026, 09:43 WAT\nRegistrar or DNS account: Account event available for authorised review\nPrevious record value: Available from provider history, not yet exported\nTraining note: Preserve the zone history and relevant account audit records. A DNS change and a website-content change are separate events until their relationship is established.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-015-q1",
+            question: "What is the best way to preserve the defaced page while limiting harm to visitors?",
+            options: [
+              { id: "ev-preserve-015-q1-a", text: "Capture and preserve the page and relevant server-side records through authorised procedures, then coordinate prompt containment or restoration and document each change" },
+              { id: "ev-preserve-015-q1-b", text: "Leave the fraudulent offer online for several days so more people can take screenshots" },
+              { id: "ev-preserve-015-q1-c", text: "Delete the entire hosting account immediately without requesting any records" }
+            ],
+            correctOptionId: "ev-preserve-015-q1-a",
+            explanation: "Preservation and containment must be coordinated. Retain the available evidence promptly, then prevent further visitor harm through authorised changes that are recorded."
+          },
+          {
+            id: "ev-preserve-015-q2",
+            question: "What does the deployment actor identifier establish on its own?",
+            options: [
+              { id: "ev-preserve-015-q2-a", text: "The named employee personally defaced the website" },
+              { id: "ev-preserve-015-q2-b", text: "A deployment event was recorded under an account identifier; who controlled the account and what caused the page change require further review" },
+              { id: "ev-preserve-015-q2-c", text: "The DNS modification and website deployment were definitely performed by the same person" }
+            ],
+            correctOptionId: "ev-preserve-015-q2-b",
+            explanation: "Account and deployment records are evidence to investigate, not automatic proof of an individual's actions. Preserve the detailed records and avoid unsupported attribution."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-015-1",
+        stageKey: "fraudulent-page-discovered",
+        type: "decision",
+        title: "The cooperative website has been altered",
+        prompt: "A member reports a fake investment announcement on the cooperative's website. The developer wants to restore a clean backup immediately. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-015-1a", optionKey: "capture-and-coordinate-containment", optionText: "Open an incident record, preserve the available page capture and page details, notify the authorised web administrator, and coordinate prompt containment and recovery while recording each action.", feedback: "Correct. Preserve what is available and coordinate a safe response. Do not leave a fraudulent offer online merely to collect more evidence, but do not erase source records casually either.", consequence: "The incident is documented and the organisation can limit visitor harm without losing sight of evidence preservation.", nextStageId: "ev-preserve-015-2a", sortOrder: 1, isCorrect: true, riskDelta: -13 },
+          { id: "ev-preserve-015-1b", optionKey: "leave-fraudulent-page-online", optionText: "Leave the page unchanged until the investigation is complete, even though visitors may continue to see the fake investment offer.", feedback: "Evidence preservation does not justify allowing ongoing harm. Coordinate prompt containment or restoration with the authorised responders and document the change.", consequence: "More visitors may be misled by the fraudulent announcement.", nextStageId: "ev-preserve-015-risk", sortOrder: 2, isCorrect: false, riskDelta: 23 }
+        ]
+      },
+      {
+        id: "ev-preserve-015-2a",
+        stageKey: "preserve-hosting-records",
+        type: "decision",
+        title: "The hosting provider warns about log retention",
+        prompt: "The provider says access and control-panel logs may be rotated soon. What should you request?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-015-2a1", optionKey: "authorised-hosting-log-preservation", optionText: "Ask the authorised account owner to submit a preservation request for relevant web access, authentication, file modification and control-panel records, specifying the incident period and recording the provider's response.", feedback: "Correct. Request the source records promptly through the provider's approved process and retain the request and response as part of the incident record.", consequence: "Time-sensitive hosting records are less likely to disappear before review.", nextStageId: "ev-preserve-015-3a", sortOrder: 1, isCorrect: true, riskDelta: -13 },
+          { id: "ev-preserve-015-2a2", optionKey: "wait-until-restoration-complete", optionText: "Wait until the website has been restored and the incident is forgotten before contacting the hosting provider.", feedback: "Routine log rotation may remove useful records. Preserve relevant records promptly while authorised responders proceed with containment.", consequence: "Potentially useful access and modification records may be lost.", nextStageId: "ev-preserve-015-caution", sortOrder: 2, isCorrect: false, riskDelta: 21 }
+        ]
+      },
+      {
+        id: "ev-preserve-015-3a",
+        stageKey: "preserve-deployment-and-dns-history",
+        type: "decision",
+        title: "Two different change records are available",
+        prompt: "The deployment history shows a new release, and the DNS summary shows a separate record change. How should you preserve and interpret them?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-015-3a1", optionKey: "preserve-both-record-sources", optionText: "Request authorised exports of the deployment history, source revision and DNS zone/account history, recording each provider, time range, export method and custodian; keep the two event types distinct until their relationship is established.", feedback: "Correct. Preserve both sources independently. A deployment event and a DNS change may be related, but one does not prove the other caused the defacement.", consequence: "Investigators can compare separate records without confusing their meaning or provenance.", nextStageId: "ev-preserve-015-4a", sortOrder: 1, isCorrect: true, riskDelta: -13 },
+          { id: "ev-preserve-015-3a2", optionKey: "accuse-deployment-account-owner", optionText: "Name the employee associated with the deployment account as the attacker and publish the accusation.", feedback: "An account identifier does not establish who controlled it at the time or whether the action was authorised. Preserve the records and let an authorised investigation establish attribution.", consequence: "An individual may be wrongly accused and the investigation may be compromised.", nextStageId: "ev-preserve-015-risk", sortOrder: 2, isCorrect: false, riskDelta: 24 }
+        ]
+      },
+      {
+        id: "ev-preserve-015-4a",
+        stageKey: "document-recovery-and-handover",
+        type: "decision",
+        title: "The clean website has been restored",
+        prompt: "The authorised developer has restored a known-good version and documented the time of the change. How should you complete the evidence handover?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-015-4a1", optionKey: "complete-source-aware-handover", optionText: "Maintain a timeline of discovery, preservation requests, containment and restoration; label screenshots as captures and provider exports as separate source records; record custodians and storage locations; and state which attribution questions remain unresolved.", feedback: "Correct. The handover distinguishes original provider records from screenshots and clearly documents the recovery actions and remaining uncertainties.", consequence: "The evidence can be reviewed with a traceable history and without unsupported claims about who was responsible.", nextStageId: "ev-preserve-015-success", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-015-4a2", optionKey: "replace-records-with-clean-site", optionText: "Delete the screenshots, provider correspondence and old records because the clean website is back online.", feedback: "Restoration does not remove the need to retain relevant incident evidence. Store it securely according to approved retention and access rules.", consequence: "The organisation may lose the records needed to understand and report the incident.", nextStageId: "ev-preserve-015-caution", sortOrder: 2, isCorrect: false, riskDelta: 21 }
+        ]
+      },
+      {
+        id: "ev-preserve-015-success",
+        stageKey: "website-incident-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 8,
+        title: "The website incident is preserved and contained",
+        prompt: "You preserved the available defaced-page capture, requested hosting and deployment records before retention removed them, secured DNS history through the authorised account owner, and documented containment and restoration. The handover distinguishes screenshots from provider source records and does not attribute the change to a person without corroborating evidence. The fraudulent page is no longer being presented to visitors.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-015-caution",
+        stageKey: "hosting-or-change-history-gap",
+        type: "outcome",
+        riskOutcomeScore: 59,
+        title: "Some source records may be missing",
+        prompt: "The provider logs or change history may not have been preserved before retention or restoration. Request any remaining records through authorised channels, document which items are unavailable and why, retain the original incident captures and correspondence, and distinguish missing records from evidence that was never collected. Do not reconstruct provider logs or claim that a screenshot identifies the person responsible.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-015-risk",
+        stageKey: "visitor-harm-or-attribution-risk",
+        type: "outcome",
+        riskOutcomeScore: 97,
+        title: "The response may have prolonged harm or compromised the investigation",
+        prompt: "Leaving the fraudulent page online or publicly accusing an account holder may increase harm and undermine a fair investigation. Coordinate immediate authorised containment, stop public speculation, preserve remaining source records and document the actions already taken, including any delay or disclosure.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
