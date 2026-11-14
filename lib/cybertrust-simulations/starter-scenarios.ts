@@ -38366,5 +38366,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "vendor-043-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The supplier remains unverified", prompt: "You have not fully resolved the supplier's identity, references or bank beneficiary. Keep the vendor and invoice on hold, use independent sources to verify the claims and follow the company's procurement escalation process before proceeding.", isEntry: false, stageOrder: 6, options: [] },
       { id: "vendor-043-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company funds may have been sent to a fraudulent supplier", prompt: "Stop any further payment. Contact the bank immediately through its official channel with the beneficiary, amount, time and transaction reference and ask what urgent tracing or recall steps are available. Notify finance and procurement leadership, preserve the onboarding documents, invoice, messages and approval history, and follow the company's incident reporting process. Review whether the vendor record or other pending invoices need to be suspended. Do not assume a transfer can be recovered.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-tax-clearance-portal-044",
+    categoryId: "business-protection",
+    slug: "fake-tax-clearance-portal-credential-theft",
+    title: "A Fake Tax Clearance Portal Steals Your Business Login",
+    summary: "A business receives a convincing message about an urgent tax clearance requirement and is directed to a lookalike portal that captures company login credentials and sensitive tax records.",
+    scenarioBrief: "You are the administrator of a small logistics company in Nigeria. An email arrives with the subject 'Urgent: Tax Clearance Certificate Renewal Required'. It uses the name and logo of a familiar tax authority and warns that your company's tax clearance status may be suspended if you do not update its records by 5 p.m. The message links to a portal that looks similar to the service your company normally uses. It asks you to enter your business email, password, tax identification details and an OTP supposedly needed to confirm the renewal. The sender says the portal is part of a new compliance process and that the finance director has already been notified. However, the finance director knows nothing about the request, and you have not independently confirmed the notice with the tax authority. You must decide how to verify the demand and protect company credentials and records.",
+    learnerContext: "Tax authority impersonation • Lookalike portals • Credential phishing • Nigerian business compliance",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise fake tax and regulatory compliance notices used to pressure businesses.",
+      "Identify lookalike portals and requests for passwords or OTPs as credential phishing indicators.",
+      "Verify tax obligations and certificate status through independently located official channels.",
+      "Respond to exposed credentials by alerting authorised staff, securing accounts and preserving evidence."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-tax-portal-044",
+        promptTitle: "Inspect the tax clearance renewal notice and portal",
+        instructions: "Review the fictional email and portal warning. Identify the signs that the notice and login page need independent verification.",
+        simulatedEvidence: [
+          {
+            label: "Fictional tax clearance renewal email",
+            filename: "SIMULATED_tax_clearance_renewal_email.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nSubject: URGENT — Tax Clearance Certificate Renewal Required\nYour business tax clearance status may be suspended today unless you update your records by 5 p.m. Use the attached portal link to confirm your business email, password, tax identification details and OTP.\nTraining clues: urgent threat; unverified sender; link to a login page; request for authentication secrets.",
+            simulated: true
+          },
+          {
+            label: "Fictional lookalike portal inspection note",
+            filename: "SIMULATED_tax_portal_inspection.txt",
+            content: "[SIMULATED PORTAL REVIEW — FICTIONAL]\nPage appearance: Copies the branding and layout of a familiar tax service.\nRequest: Business email, password, tax identification details and one-time code.\nVerification: Destination has not been confirmed through an official agency source.\nTraining clues: copied branding; unverified destination; collection of password and OTP; no independently confirmed notice.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-tax-portal-044-q1",
+            question: "Which detail most strongly suggests that the renewal portal may be a credential-phishing page?",
+            options: [
+              { id: "fake-tax-portal-044-q1-a", text: "The email discusses a tax clearance certificate" },
+              { id: "fake-tax-portal-044-q1-b", text: "The page copies familiar branding but asks for a password and OTP through an unverified link under an urgent deadline" },
+              { id: "fake-tax-portal-044-q1-c", text: "The company has to keep tax records" }
+            ],
+            correctOptionId: "fake-tax-portal-044-q1-b",
+            explanation: "Branding can be copied. An unverified login link, pressure and requests for authentication secrets are strong phishing indicators."
+          },
+          {
+            id: "fake-tax-portal-044-q2",
+            question: "What is the safest way to check whether the tax clearance notice is genuine?",
+            options: [
+              { id: "fake-tax-portal-044-q2-a", text: "Open the link and enter the details to see whether the portal accepts them" },
+              { id: "fake-tax-portal-044-q2-b", text: "Reply to the email and ask the sender to confirm the agency name" },
+              { id: "fake-tax-portal-044-q2-c", text: "Navigate independently to the tax authority's official service or contact it using independently verified details" }
+            ],
+            correctOptionId: "fake-tax-portal-044-q2-c",
+            explanation: "Do not use the link or contact details in the suspicious message. Check the status through a trusted official route."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "tax-portal-044-1",
+        stageKey: "urgent-tax-renewal-email",
+        type: "decision",
+        title: "An urgent email warns that your tax clearance may be suspended",
+        prompt: "The email links to a familiar-looking portal and asks for your business password and OTP before 5 p.m. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "tax-portal-044-1a", optionKey: "verify-through-official-tax-channel", optionText: "Do not open the link or enter credentials. Check the tax clearance status through the authority's independently located official service or contact channel.", feedback: "Correct. Verify the notice separately and keep authentication secrets out of unverified forms.", consequence: "You avoid handing company credentials to a possible phishing page.", nextStageId: "tax-portal-044-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "tax-portal-044-1b", optionKey: "enter-login-and-otp", optionText: "Enter the password and OTP because the page looks like the familiar tax portal and the deadline is close.", feedback: "Copied branding does not prove a portal is genuine. Entering credentials and an OTP could give an attacker access.", consequence: "Your business account may be compromised.", nextStageId: "tax-portal-044-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "tax-portal-044-2a",
+        stageKey: "independent-tax-status-check",
+        type: "decision",
+        title: "The official service shows no matching renewal notice",
+        prompt: "The independently accessed tax service shows no such urgent renewal request. The email sender replies that the official service has not yet updated. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "tax-portal-044-2a1", optionKey: "confirm-with-authority-and-finance", optionText: "Contact the tax authority through its verified channel and inform the finance director before taking any action on the email.", feedback: "Good. Confirm the obligation with the authority and the company's authorised finance contact.", consequence: "The business avoids relying on an unverified sender's explanation.", nextStageId: "tax-portal-044-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "tax-portal-044-2a2", optionKey: "trust-senders-update-claim", optionText: "Use the email link anyway because the sender says the official service is delayed.", feedback: "A claimed delay does not authenticate the link. Continue using independently verified channels.", consequence: "You may expose company credentials and tax records.", nextStageId: "tax-portal-044-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "tax-portal-044-2b",
+        stageKey: "credentials-entered",
+        type: "decision",
+        title: "You entered the password and OTP",
+        prompt: "You receive an unexpected sign-in alert shortly after submitting the form. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "tax-portal-044-2b1", optionKey: "secure-account-and-alert-it", optionText: "Contact the relevant service through its official channel, alert authorised IT and finance staff, and follow verified steps to secure the account and revoke suspicious sessions.", feedback: "Correct. Treat unexpected access as a possible compromise and act through trusted channels immediately.", consequence: "The business can limit further unauthorised access and investigate exposure.", nextStageId: "tax-portal-044-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "tax-portal-044-2b2", optionKey: "wait-for-email-confirmation", optionText: "Wait for the email sender to confirm whether the login was successful before changing anything.", feedback: "Do not rely on the suspicious sender. Contact the service and your authorised security staff independently.", consequence: "An attacker may continue using the captured credentials.", nextStageId: "tax-portal-044-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "tax-portal-044-3a",
+        stageKey: "report-tax-portal-phishing",
+        type: "decision",
+        title: "The authority confirms that it did not send the notice",
+        prompt: "The authority confirms that the email and linked portal are not its approved renewal process. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "tax-portal-044-3a1", optionKey: "preserve-and-report-tax-phishing", optionText: "Preserve the email, sender details and suspicious link. Report the impersonation to the authority and the email provider, and warn relevant staff.", feedback: "Correct. Preserve evidence and report the fake portal so other employees do not submit credentials.", consequence: "The organisation can warn staff and support investigation of the phishing attempt.", nextStageId: "tax-portal-044-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "tax-portal-044-3a2", optionKey: "delete-email-without-reporting", optionText: "Delete the email and take no further action because the official service is unaffected.", feedback: "Reporting the phishing attempt helps protect other staff and may support removal of the fraudulent page.", consequence: "Other employees may still follow the same link.", nextStageId: "tax-portal-044-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "tax-portal-044-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You verified the tax notice and protected company credentials", prompt: "You checked the tax status independently, refused to enter credentials into the unverified portal and reported the impersonation. Keep a process for checking regulatory notices through official channels and teach staff never to disclose passwords or OTPs through unsolicited links.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "tax-portal-044-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "You paused but did not complete the response", prompt: "You avoided some immediate risk but have not fully reported or documented the phishing attempt. Preserve the email and link, alert finance and IT staff, and confirm all tax obligations through the authority's independently verified service.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "tax-portal-044-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Company credentials may have been exposed", prompt: "Contact the relevant service through its official channel and follow verified steps to secure the account, reset affected credentials, revoke suspicious sessions and review recent activity. Alert authorised IT and finance management, preserve the email, link, sign-in alerts and relevant logs, and assess whether tax or company information was accessed. Report the phishing page through appropriate channels and warn staff. Do not reuse or send exposed passwords or OTPs to anyone claiming to provide recovery assistance.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
