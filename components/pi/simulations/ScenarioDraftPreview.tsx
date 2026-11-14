@@ -165,7 +165,10 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       }),
     });
     const pending = eventQueueRef.current.then(write, write);
-    eventQueueRef.current = pending.catch(() => undefined);
+    // Preserve the latest write failure so completion cannot race ahead and
+    // claim success while the final decision is still unsaved. A later event
+    // can still recover the queue through the rejection handler above.
+    eventQueueRef.current = pending;
     return pending;
   }, []);
 
@@ -236,6 +239,9 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     setSaving(true);
     setError(null);
     try {
+      // Wait until every decision/evidence write already triggered by the
+      // learner has settled before the server validates and completes the path.
+      await eventQueueRef.current;
       const result = await requestJson("/api/pi/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
       setAttempt((previous) => previous ? { ...previous, status: "completed", xp_awarded: typeof result.xpAwarded === "number" ? result.xpAwarded : previous.xp_awarded } : previous);
       setXpAwarded(typeof result.xpAwarded === "number" ? result.xpAwarded : null);
