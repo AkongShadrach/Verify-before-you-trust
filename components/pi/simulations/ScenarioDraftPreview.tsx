@@ -6,7 +6,7 @@ import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scena
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
 
 type Props = { draft: CyberTrustScenarioDraft };
-type Attempt = { id: string; status: "in_progress" | "completed" | "abandoned"; risk_score: number; current_stage_id: string | null };
+type Attempt = { id: string; status: "in_progress" | "completed" | "abandoned"; risk_score: number; current_stage_id: string | null; xp_awarded?: number | null };
 type SavedEvent = { event_type: string; stage_id: string | null; option_id: string | null; risk_score: number | null; payload: Record<string, unknown> | null };
 
 async function requestJson(url: string, init?: RequestInit) {
@@ -61,7 +61,8 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       if (event.event_type === "evidence_answer") {
         const questionId = event.payload?.questionId;
         const selectedOptionId = event.payload?.selectedOptionId;
-        if (typeof questionId === "string" && typeof selectedOptionId === "string") answers[questionId] = selectedOptionId;
+        if (typeof questionId === "string" && event.payload?.cleared === true) delete answers[questionId];
+        else if (typeof questionId === "string" && typeof selectedOptionId === "string") answers[questionId] = selectedOptionId;
       }
       if (typeof event.risk_score === "number") score = event.risk_score;
     }
@@ -71,7 +72,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     setEvidenceSteps(steps);
     setAttempt(savedAttempt);
     attemptIdRef.current = savedAttempt.id;
-    if (savedAttempt.status === "completed") setXpAwarded(null);
+    if (savedAttempt.status === "completed") setXpAwarded(typeof savedAttempt.xp_awarded === "number" ? savedAttempt.xp_awarded : null);
   }, [entry?.id, previewStages]);
 
   const startOrResume = useCallback(async () => {
@@ -201,7 +202,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     setError(null);
     try {
       const result = await requestJson("/api/pi/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
-      setAttempt((previous) => previous ? { ...previous, status: "completed" } : previous);
+      setAttempt((previous) => previous ? { ...previous, status: "completed", xp_awarded: typeof result.xpAwarded === "number" ? result.xpAwarded : previous.xp_awarded } : previous);
       setXpAwarded(typeof result.xpAwarded === "number" ? result.xpAwarded : null);
     } catch (cause) {
       completionStartedRef.current = false;
@@ -346,9 +347,24 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                       <p>{question.explanation}</p>
                     </div>}
                     {submitted && attempt?.status === "in_progress" && (
-                      <button type="button" className="ct-sim-evidence-retry" disabled={saving} onClick={() => setEvidenceAnswers((previous) => {
-                        const next = { ...previous }; delete next[question.id]; return next;
-                      })}>Try this question again</button>
+                      <button type="button" className="ct-sim-evidence-retry" disabled={saving || loading} onClick={() => {
+                        void (async () => {
+                          busyRef.current = true;
+                          setSaving(true);
+                          setError(null);
+                          try {
+                            await saveEvent({ eventType: "evidence_answer", stageId: currentStageId, payload: { questionId: question.id, selectedOptionId: null, cleared: true } });
+                            setEvidenceAnswers((previous) => {
+                              const next = { ...previous }; delete next[question.id]; return next;
+                            });
+                          } catch (cause) {
+                            setError(cause instanceof Error ? cause.message : "We could not reset this evidence answer.");
+                          } finally {
+                            busyRef.current = false;
+                            setSaving(false);
+                          }
+                        })();
+                      }}>Try this question again</button>
                     )}
                   </div>
                 );
