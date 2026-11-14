@@ -41403,4 +41403,171 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
     ]
   }
 
+,
+  {
+    id: "ct-evidence-preservation-014",
+    categoryId: "evidence-preservation",
+    slug: "school-results-spreadsheet-shared-publicly",
+    title: "A School Results Spreadsheet Was Shared Publicly",
+    summary: "A school administrator discovers that a spreadsheet containing student results and personal details was accessible through a public link. Preserve sharing history and audit records while limiting further exposure without destroying evidence.",
+    scenarioBrief: "You are the ICT coordinator at a secondary school in Cross River State. A parent calls to report that a link shared in a class WhatsApp group opens a spreadsheet containing students' names, examination scores and some contact details. The school administrator confirms that the file is stored in the school's cloud workspace and that its sharing setting currently allows anyone with the link to view it. A staff member says the link may have been active for several days, but nobody knows who opened it or whether anyone downloaded a copy. The principal asks you to delete the spreadsheet immediately and deny that the link was public. Your task is to preserve the original file's available version and sharing records, coordinate a safe restriction of access, protect students' information and document what is known without guessing how many people viewed it.",
+    learnerContext: "School information security incident • Student data protection",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Preserve the original cloud file, version history and sharing configuration through authorised administrative procedures.",
+      "Capture relevant audit records showing link creation, access events and permission changes where available.",
+      "Coordinate access restriction while preserving evidence and recording the exact time and method of the change.",
+      "Protect student information and avoid circulating the exposed link or unnecessary copies.",
+      "Distinguish confirmed access events from unknown or unavailable viewer and download information."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-preserve-014",
+        promptTitle: "Review the exposed student-results file",
+        instructions: "Inspect the fictional cloud-sharing notice, administrator audit summary and incident timeline. Identify which records should be preserved, how to limit further exposure and what cannot yet be concluded about who accessed the file.",
+        simulatedEvidence: [
+          {
+            label: "Fictional cloud-sharing configuration",
+            filename: "SIMULATED_sharing_configuration.txt",
+            content: "[SIMULATED CLOUD-SHARING CONFIGURATION — FICTIONAL]\nFile: 2026_Term2_Student_Results.xlsx\nWorkspace: School Academic Records\nCurrent permission: Anyone with the link can view\nPermission first observed: 14 Nov 2026, 09:18 WAT\nFile owner: School Exams Office\nVersion history: Available in workspace; preservation/export not yet requested\nTraining note: The current permission confirms broad link access at the time checked. It does not establish who created the setting or who opened the file.",
+            simulated: true
+          },
+          {
+            label: "Fictional administrator audit summary",
+            filename: "SIMULATED_cloud_audit_summary.txt",
+            content: "[SIMULATED ADMINISTRATOR AUDIT SUMMARY — FICTIONAL]\nFile ID: FILE-SCH-2026-TERM2 (fictional)\nLink permission event: Public-link access enabled; timestamp shown as 11 Nov 2026, 16:32 WAT\nPermission-change actor: Account identifier available to authorised administrator; identity review pending\nAccess events: Limited summary available\nViewer identities: Not available in current summary\nDownload events: Detailed audit query pending\nLog retention: Provider retention period applies; exact expiry not yet confirmed\nTraining note: Do not infer that no one accessed or copied the file merely because viewer details are absent from this summary.",
+            simulated: true
+          },
+          {
+            label: "Fictional school incident timeline",
+            filename: "SIMULATED_school_incident_timeline.txt",
+            content: "[SIMULATED INCIDENT TIMELINE — FICTIONAL]\n14 Nov 2026, 08:55 WAT — Parent reports that the shared link opens a student-results spreadsheet\n14 Nov 2026, 09:18 WAT — ICT coordinator confirms 'anyone with the link can view' setting\n14 Nov 2026, 09:24 WAT — Principal requests immediate deletion of the file\n14 Nov 2026, 09:27 WAT — File remains in original workspace; access restriction not yet applied\n14 Nov 2026, 09:30 WAT — ICT coordinator opens incident record\nTraining note: Record actions as they occur. Do not backdate the access restriction or claim it has happened before confirmation.",
+            simulated: true
+          },
+          {
+            label: "Fictional data-handling note",
+            filename: "SIMULATED_data_handling_note.txt",
+            content: "[SIMULATED DATA-HANDLING NOTE — FICTIONAL]\nData types: Student names, examination scores and limited contact details\nSensitivity: Student personal information\nExternal copies: Unknown\nPublic link: Do not repost or circulate\nAuthorised contacts: Principal, designated data-protection lead and cloud workspace administrator\nTraining note: Use restricted evidence storage. Avoid creating unnecessary copies of student records during preservation.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "ev-preserve-014-q1",
+            question: "What should be preserved before or alongside restricting the public link?",
+            options: [
+              { id: "ev-preserve-014-q1-a", text: "The original file and available version history, current sharing settings, relevant audit records and a time-stamped record of the access change" },
+              { id: "ev-preserve-014-q1-b", text: "Only a screenshot of the spreadsheet, followed by permanent deletion of the original" },
+              { id: "ev-preserve-014-q1-c", text: "A copy of the public link posted in several groups to find out who can open it" }
+            ],
+            correctOptionId: "ev-preserve-014-q1-a",
+            explanation: "Preserve authentic source records and the permission state before or as it is changed. Record exactly when and how access was restricted; do not spread the link or destroy the original evidence."
+          },
+          {
+            id: "ev-preserve-014-q2",
+            question: "The current audit summary does not show viewer identities. What can you responsibly conclude?",
+            options: [
+              { id: "ev-preserve-014-q2-a", text: "Nobody opened the file" },
+              { id: "ev-preserve-014-q2-b", text: "Every student record was downloaded" },
+              { id: "ev-preserve-014-q2-c", text: "The available summary does not identify viewers; further authorised audit review may be needed and the extent of access remains unknown" }
+            ],
+            correctOptionId: "ev-preserve-014-q2-c",
+            explanation: "Missing viewer details are an evidence limitation, not proof that access did or did not occur. Record the limitation and request available detailed logs through the authorised administrator."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "ev-preserve-014-1",
+        stageKey: "public-link-discovered",
+        type: "decision",
+        title: "The student-results link is public",
+        prompt: "You confirm that anyone with the link can view the spreadsheet. The principal tells you to delete the file immediately. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "ev-preserve-014-1a", optionKey: "open-incident-preserve-source", optionText: "Open an incident record, preserve the current sharing configuration and available file/version information through authorised procedures, then coordinate prompt access restriction with the workspace administrator.", feedback: "Correct. Preserve the source and relevant permission state, then limit further exposure in a controlled and documented way. Do not leave sensitive student data publicly accessible while waiting for a lengthy investigation.", consequence: "The incident has a traceable starting record and the exposure can be restricted without casually destroying the original.", nextStageId: "ev-preserve-014-2a", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-014-1b", optionKey: "delete-original-immediately", optionText: "Permanently delete the spreadsheet and its version history before recording anything.", feedback: "Deleting the source may destroy the original file and useful history. Preserve relevant records and coordinate a documented restriction of access instead of erasing the evidence.", consequence: "The school may lose the original record and important information about the exposure.", nextStageId: "ev-preserve-014-caution", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "ev-preserve-014-2a",
+        stageKey: "restrict-link-with-audit-trail",
+        type: "decision",
+        title: "Limit further access safely",
+        prompt: "The cloud administrator is ready to change the link permission. How should this action be handled?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "ev-preserve-014-2a1", optionKey: "authorised-restriction-and-time-record", optionText: "Have the authorised administrator change the link to the school's approved restricted setting, record the exact time and account that made the change, and preserve the before-and-after permission records.", feedback: "Correct. Containment should be prompt but documented. The record should show the original exposure setting and the time it was restricted.", consequence: "Further public access is limited while the permission change remains auditable.", nextStageId: "ev-preserve-014-3a", sortOrder: 1, isCorrect: true, riskDelta: -13 },
+          { id: "ev-preserve-014-2a2", optionKey: "silently-change-permission", optionText: "Change the permission using a colleague's account and avoid recording the change so the school does not look responsible.", feedback: "Do not conceal administrative actions. Use an authorised account and preserve an accurate record of who changed the setting and when.", consequence: "The permission history and accountability record may become unreliable.", nextStageId: "ev-preserve-014-risk", sortOrder: 2, isCorrect: false, riskDelta: 23 }
+        ]
+      },
+      {
+        id: "ev-preserve-014-3a",
+        stageKey: "preserve-cloud-audit-and-version-history",
+        type: "decision",
+        title: "The administrator can retrieve more records",
+        prompt: "The summary does not identify viewers, and detailed audit records may have a limited retention period. What should you request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "ev-preserve-014-3a1", optionKey: "preserve-detailed-audit-and-file-history", optionText: "Request authorised preservation of relevant link-creation and permission-change events, available access and download logs, the original file and version history; record the query period, export method, custodian and any unavailable fields.", feedback: "Correct. Preserve detailed records before provider retention removes them, and document limitations rather than treating missing viewer data as proof of no access.", consequence: "The school retains the best available record of file changes and possible access.", nextStageId: "ev-preserve-014-4a", sortOrder: 1, isCorrect: true, riskDelta: -13 },
+          { id: "ev-preserve-014-3a2", optionKey: "assume-no-viewers", optionText: "Assume nobody opened the file because the current summary does not list viewer names.", feedback: "An incomplete summary cannot establish that no one viewed or downloaded the file. Request available detailed logs and state the uncertainty clearly.", consequence: "The incident report may understate the exposure based on missing information.", nextStageId: "ev-preserve-014-caution", sortOrder: 2, isCorrect: false, riskDelta: 19 }
+        ]
+      },
+      {
+        id: "ev-preserve-014-4a",
+        stageKey: "restricted-evidence-and-privacy-handover",
+        type: "decision",
+        title: "Prepare a privacy-conscious handover",
+        prompt: "You have preserved the file history and available audit records, and the public link has been restricted. How should you share the evidence?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "ev-preserve-014-4a1", optionKey: "restricted-handover-and-factual-report", optionText: "Store evidence in an access-controlled location, share only relevant material with the principal and designated data-protection or incident leads, document what is confirmed and unknown, and follow the school's approved privacy-incident reporting process.", feedback: "Correct. Student information should not be circulated broadly. A factual, restricted handover protects privacy and supports an accountable review.", consequence: "The incident is escalated to appropriate school roles with the evidence and uncertainty clearly described.", nextStageId: "ev-preserve-014-success", sortOrder: 1, isCorrect: true, riskDelta: -14 },
+          { id: "ev-preserve-014-4a2", optionKey: "forward-spreadsheet-to-groups", optionText: "Forward the spreadsheet and its public link to parent and staff WhatsApp groups so everyone can check whether their details are included.", feedback: "Do not expand the exposure by redistributing student records or the public link. Use authorised, restricted channels and provide affected people with appropriate information through the school's approved process.", consequence: "More people may gain access to sensitive student information.", nextStageId: "ev-preserve-014-risk", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "ev-preserve-014-success",
+        stageKey: "student-data-evidence-preserved",
+        type: "outcome",
+        riskOutcomeScore: 7,
+        title: "The exposure is restricted and the evidence is preserved",
+        prompt: "You preserved the original file and available version history, documented the public-link setting, coordinated a prompt and authorised restriction, and requested detailed audit records before retention limits remove them. The evidence is stored with restricted access, and the report states that viewer identities and the extent of any copying remain unknown unless further records establish them. Student information was not circulated to additional groups.",
+        isEntry: false,
+        stageOrder: 5,
+        options: []
+      },
+      {
+        id: "ev-preserve-014-caution",
+        stageKey: "source-history-or-audit-gap",
+        type: "outcome",
+        riskOutcomeScore: 59,
+        title: "The evidence record has a preservation gap",
+        prompt: "The original file or its history may have been deleted, or the report may overstate what the audit summary establishes. Preserve any remaining source records through authorised procedures, document exactly what was removed or unavailable and when, request the provider's available logs, and correct unsupported statements. Do not recreate missing audit records or claim that no one accessed the file without evidence.",
+        isEntry: false,
+        stageOrder: 6,
+        options: []
+      },
+      {
+        id: "ev-preserve-014-risk",
+        stageKey: "student-data-exposure-worsened",
+        type: "outcome",
+        riskOutcomeScore: 98,
+        title: "The response may have widened the exposure",
+        prompt: "Deleting source records without preservation, concealing permission changes or forwarding the spreadsheet may have damaged the evidence or exposed more students. Stop further sharing and unauthorised changes, notify the designated school incident and data-protection leads, preserve remaining records, document actions already taken and follow the school's approved privacy-incident response process.",
+        isEntry: false,
+        stageOrder: 7,
+        options: []
+      }
+    ]
+  }
+
 ];
