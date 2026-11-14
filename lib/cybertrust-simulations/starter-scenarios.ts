@@ -38854,5 +38854,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "electricity-disconnection-047-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The demand has not been fully resolved", prompt: "You have not fully established whether there is a genuine account issue or reported the impersonation. Keep the disputed payment blocked, confirm the account balance through the distribution company's verified channel, preserve the message and report the suspicious contact to management and the utility.", isEntry: false, stageOrder: 6, options: [] },
       { id: "electricity-disconnection-047-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business may have paid or admitted an impersonator", prompt: "Stop further payments and prevent additional unauthorised access. If money was transferred, contact the bank immediately through its official channel and ask what urgent tracing, recall or fraud-reporting steps may be available; recovery is not guaranteed. Notify business management and the distribution company through verified contacts. Preserve the messages, phone number, visitor description, payment receipt, account records and any available CCTV. Warn staff and review access procedures for utility workers and contractors.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-domain-renewal-invoice-048",
+    categoryId: "business-protection",
+    slug: "fake-domain-hosting-renewal-invoice",
+    title: "A Fake Domain Renewal Invoice Threatens Your Business Website",
+    summary: "A business receives a convincing domain or hosting renewal warning demanding urgent payment through an unfamiliar link, risking loss of funds or compromise of its website account.",
+    scenarioBrief: "You are responsible for the website of a Nigerian travel and logistics company. An email arrives claiming that the company's domain name and hosting subscription will expire that afternoon. It warns that the website, business email and customer enquiry forms may stop working unless an invoice of ₦96,500 is paid immediately. The message uses the name of a familiar technology provider and includes the company's domain name, but the sender address is unfamiliar and the payment button leads to a page you have never used. The finance assistant says the company normally renews through a saved provider account and that the current renewal date is still several weeks away. The email also warns that the domain may be released to another buyer if payment is delayed. You must determine whether the notice is genuine, protect access to the domain and hosting accounts, and ensure that a legitimate renewal is not missed.",
+    learnerContext: "Domain and hosting impersonation • Business email fraud • Website continuity • Nigerian SME protection",
+    difficulty: "intermediate",
+    estimatedMinutes: 9,
+    learningObjectives: [
+      "Recognise fake domain, hosting and website renewal notices that use expiry threats to pressure businesses.",
+      "Verify domain registration and hosting status through the provider account and independently sourced support channels.",
+      "Avoid entering provider credentials or making payments through unverified renewal links.",
+      "Protect business website continuity and respond appropriately if account credentials or payment details have been exposed."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-domain-renewal-048",
+        promptTitle: "Inspect the domain renewal warning",
+        instructions: "Review the fictional renewal email and provider-account note. Identify inconsistencies and determine how to verify the domain's actual status.",
+        simulatedEvidence: [
+          {
+            label: "Fictional domain renewal email",
+            filename: "SIMULATED_domain_renewal_warning.txt",
+            content: "[SIMULATED EMAIL — FICTIONAL]\nSubject: FINAL NOTICE — Your Business Domain Expires Today\nYour website and business email will be suspended unless you pay ₦96,500 immediately. Use the renewal button below to prevent the domain from being released.\nTraining clues: unexpected deadline; unfamiliar sender; payment link not known to the business; threat to website and email availability.",
+            simulated: true
+          },
+          {
+            label: "Fictional domain account status note",
+            filename: "SIMULATED_domain_provider_account_check.txt",
+            content: "[SIMULATED INTERNAL NOTE — FICTIONAL]\nSaved provider account: No matching urgent invoice displayed.\nKnown renewal date: Several weeks away according to the latest account record.\nEmail sender: Not recognised by the staff member who manages renewals.\nTraining clues: conflict with the provider account; unfamiliar payment route; independently check renewal status before acting.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-domain-renewal-048-q1",
+            question: "Which detail most strongly suggests that the renewal email may be fraudulent?",
+            options: [
+              { id: "fake-domain-renewal-048-q1-a", text: "The email mentions the company's real domain name" },
+              { id: "fake-domain-renewal-048-q1-b", text: "The email uses an unfamiliar sender and urgent payment link while the saved provider account shows no matching invoice and a later renewal date" },
+              { id: "fake-domain-renewal-048-q1-c", text: "The company depends on its website and business email" }
+            ],
+            correctOptionId: "fake-domain-renewal-048-q1-b",
+            explanation: "A real domain name can be included in a fraudulent message. The conflicting account status, unfamiliar sender and unverified payment route require independent confirmation."
+          },
+          {
+            id: "fake-domain-renewal-048-q2",
+            question: "What is the safest way to check whether the domain actually needs renewal?",
+            options: [
+              { id: "fake-domain-renewal-048-q2-a", text: "Open the email button and sign in to see whether the invoice appears" },
+              { id: "fake-domain-renewal-048-q2-b", text: "Reply to the sender and ask them to confirm the company's account number" },
+              { id: "fake-domain-renewal-048-q2-c", text: "Sign in using the provider's saved official address or app, and contact support through independently verified details if clarification is needed" }
+            ],
+            correctOptionId: "fake-domain-renewal-048-q2-c",
+            explanation: "Navigate to the provider independently rather than using the email link. Confirm the domain, renewal date and any outstanding invoice inside the established account."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "domain-renewal-048-1",
+        stageKey: "urgent-domain-expiry-email",
+        type: "decision",
+        title: "An email says your business domain expires today",
+        prompt: "The email demands ₦96,500 through an unfamiliar payment link, but the saved provider account shows a later renewal date. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "domain-renewal-048-1a", optionKey: "check-saved-provider-account", optionText: "Do not use the email link. Access the provider through its saved official address or app and check the domain status, renewal date and invoices.", feedback: "Correct. The established provider account is a safer starting point than a payment link in an unexpected message.", consequence: "You avoid paying through an unverified renewal page.", nextStageId: "domain-renewal-048-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "domain-renewal-048-1b", optionKey: "pay-before-domain-release", optionText: "Pay immediately because losing the domain could interrupt the website and business email.", feedback: "A continuity threat does not authenticate the sender or payment page. Verify the account before paying.", consequence: "Company funds or payment details may be exposed to a fraudulent renewal service.", nextStageId: "domain-renewal-048-2b", sortOrder: 2, isCorrect: false, riskDelta: 22 }
+        ]
+      },
+      {
+        id: "domain-renewal-048-2a",
+        stageKey: "provider-account-conflict",
+        type: "decision",
+        title: "The provider account shows no urgent renewal invoice",
+        prompt: "The account confirms that the domain is not due for renewal today. The email sender replies that the account dashboard is delayed and asks you to use the payment link anyway. What should you do?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "domain-renewal-048-2a1", optionKey: "confirm-with-provider-support", optionText: "Keep the payment blocked and contact the provider using support details from its independently accessed website or account. Ask it to confirm the domain status and whether the email is genuine.", feedback: "Correct. Verify the discrepancy with the actual provider, not the sender who supplied the payment link.", consequence: "The business can confirm its renewal position without exposing payment or login details.", nextStageId: "domain-renewal-048-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "domain-renewal-048-2a2", optionKey: "trust-dashboard-delay-claim", optionText: "Use the email link because the sender says the dashboard has not updated yet.", feedback: "A claim that the dashboard is delayed is not independent evidence. Continue through the established provider account and support route.", consequence: "You may disclose provider credentials or payment details to an attacker.", nextStageId: "domain-renewal-048-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "domain-renewal-048-2b",
+        stageKey: "credentials-or-payment-submitted",
+        type: "decision",
+        title: "You submitted details through the renewal link",
+        prompt: "After using the link, you realise the page was not the provider's genuine site. You may have entered account credentials or payment information. What should you do immediately?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "domain-renewal-048-2b1", optionKey: "secure-provider-and-payment-accounts", optionText: "Contact the real provider through its official channel, secure the affected account, change exposed credentials from a trusted device and revoke suspicious sessions. Contact the bank or card provider promptly if payment details were submitted.", feedback: "Correct. Treat submitted credentials and payment details as potentially compromised and act through trusted channels immediately.", consequence: "The business can reduce the risk of account takeover, unauthorised changes or further payments.", nextStageId: "domain-renewal-048-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "domain-renewal-048-2b2", optionKey: "wait-for-renewal-confirmation", optionText: "Wait for the renewal confirmation email before changing anything or contacting the provider.", feedback: "Waiting gives an attacker more time to use captured credentials or payment information. Contact the genuine provider and financial institution promptly.", consequence: "The attacker may access domain settings, business email or payment facilities.", nextStageId: "domain-renewal-048-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "domain-renewal-048-3a",
+        stageKey: "report-fake-renewal-notice",
+        type: "decision",
+        title: "The provider confirms that it did not send the renewal notice",
+        prompt: "The genuine provider confirms that the email and payment page are not part of its renewal process. What should you do next?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "domain-renewal-048-3a1", optionKey: "preserve-and-report-domain-phishing", optionText: "Preserve the email, sender details, link and screenshots. Report the impersonation to the provider and your organisation's IT or security contact, and warn staff who manage website and email services.", feedback: "Correct. Evidence and internal warnings help protect the organisation and support investigation of the fake renewal page.", consequence: "The company can document the attempt and reduce the chance of another employee using the link.", nextStageId: "domain-renewal-048-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "domain-renewal-048-3a2", optionKey: "delete-message-only", optionText: "Delete the email because the provider has confirmed that the domain is not expiring.", feedback: "The phishing attempt may target other staff or other domains. Preserve the message and report the impersonation.", consequence: "Other employees may still follow the fraudulent link.", nextStageId: "domain-renewal-048-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "domain-renewal-048-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You protected the business domain and avoided a fake renewal payment", prompt: "You checked the renewal date in the established provider account, confirmed the notice independently and reported the fake payment page. Maintain a record of domain ownership, renewal dates, authorised administrators and approved payment methods. Enable multi-factor authentication where available and keep recovery contacts current.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "domain-renewal-048-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 52, title: "The renewal notice has not been fully resolved", prompt: "You have not fully confirmed the sender or completed the reporting process. Keep the payment blocked, verify the domain status through the provider's independently accessed account and support channel, and preserve the suspicious email and link.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "domain-renewal-048-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "Your provider credentials or payment details may be exposed", prompt: "Contact the genuine domain or hosting provider through its official channel. Change exposed credentials from a trusted device, revoke suspicious sessions, review account administrators and domain settings, and enable multi-factor authentication where available. If payment information was submitted, contact the bank or card provider immediately through its official channel. Preserve the phishing email, URL, screenshots, alerts and transaction details, and assess whether website, DNS or business email settings were changed. Do not assume a payment can be recovered or a domain account is safe until the provider confirms it.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
