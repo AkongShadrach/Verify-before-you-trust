@@ -1,11 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Eye, RotateCcw, ShieldCheck } from "lucide-react";
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
 
 type Props = { draft: CyberTrustScenarioDraft };
+type Attempt = { id: string; status: "in_progress" | "completed" | "abandoned"; risk_score: number; current_stage_id: string | null };
+type SavedEvent = { event_type: string; stage_id: string | null; option_id: string | null; risk_score: number | null; payload: Record<string, unknown> | null };
+
+async function requestJson(url: string, init?: RequestInit) {
+  const response = await fetch(url, { ...init, credentials: "same-origin", headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) } });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof body.error === "string" ? body.error : "Your simulation could not be saved. Please try again.");
+  return body;
+}
 
 export default function ScenarioDraftPreview({ draft }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
@@ -16,26 +25,228 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const shouldScrollToRiskMeter = useRef(false);
   const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
   const [evidenceSteps, setEvidenceSteps] = useState<Record<string, boolean>>({});
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const attemptIdRef = useRef<string | null>(null);
+  const busyRef = useRef(false);
+  const completionStartedRef = useRef(false);
+  const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [xpAwarded, setXpAwarded] = useState<number | null>(null);
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
-  function choose(option: { nextStageId: string | null; riskDelta: number }) {
-    if (option.nextStageId) {
-      shouldScrollToRiskMeter.current = true;
+  const restore = useCallback(async (savedAttempt: Attempt, events: SavedEvent[]) => {
+    let stageId = entry?.id ?? null;
+    let score = 30;
+    const answers: Record<string, string> = {};
+    const steps: Record<string, boolean> = {};
+    for (const event of events) {
+      if (event.event_type === "decision" && event.stage_id === stageId && event.option_id) {
+        const stage = previewStages.find((item) => item.id === stageId);
+        const option = stage?.options.find((item) => item.id === event.option_id);
+        if (option?.nextStageId) {
+          const next = previewStages.find((item) => item.id === option.nextStageId);
+          score = next?.type === "outcome" && next.riskOutcomeScore !== null
+            ? next.riskOutcomeScore
+            : Math.max(0, Math.min(100, score + option.riskDelta));
+          stageId = option.nextStageId;
+        }
+      }
+      if (event.event_type === "evidence_step") {
+        const stepId = event.payload?.stepId;
+        if (typeof stepId === "string") steps[stepId] = event.payload?.checked === true;
+      }
+      if (event.event_type === "evidence_answer") {
+        const questionId = event.payload?.questionId;
+        const selectedOptionId = event.payload?.selectedOptionId;
+        if (typeof questionId === "string" && typeof selectedOptionId === "string") answers[questionId] = selectedOptionId;
+      }
+      if (typeof event.risk_score === "number") score = event.risk_score;
+    }
+    setCurrentStageId(savedAttempt.status === "completed" ? (savedAttempt.current_stage_id ?? stageId) : stageId);
+    setRiskScore(savedAttempt.risk_score ?? score);
+    setEvidenceAnswers(answers);
+    setEvidenceSteps(steps);
+    setAttempt(savedAttempt);
+    attemptIdRef.current = savedAttempt.id;
+    if (savedAttempt.status === "completed") setXpAwarded(null);
+  }, [entry?.id, previewStages]);
+
+  const startOrResume = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const history = await requestJson("/api/pi/simulations/attempts?limit=50");
+      const matching = (history.attempts ?? []).find((item: Attempt & { scenario_id: string }) =>
+        item.status === "in_progress" && item.scenario_id === (draft.id ?? draft.slug));
+      if (matching) {
+        const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
+        await restore(saved.attempt, saved.events ?? []);
+        return;
+      }
+      const started = await requestJson("/api/pi/simulations/attempts", {
+        method: "POST",
+        body: JSON.stringify({
+          scenarioId: draft.id ?? draft.slug,
+          scenarioSlug: draft.slug,
+          scenarioTitle: draft.title,
+          scenarioCategory: draft.categoryId,
+        }),
+      });
+      setAttempt(started.attempt);
+      attemptIdRef.current = started.attempt.id;
+      setCurrentStageId(entry?.id ?? null);
+      setRiskScore(30);
+      setEvidenceAnswers({});
+      setEvidenceSteps({});
+      setXpAwarded(null);
+      completionStartedRef.current = false;
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "We could not start this simulation.");
+    } finally {
+      setLoading(false);
+    }
+  }, [draft.id, draft.slug, draft.title, draft.categoryId, entry?.id, restore]);
+
+  useEffect(() => {
+    void startOrResume();
+  }, [startOrResume]);
+
+  const saveEvent = useCallback(async (event: {
+    eventType: string;
+    stageId?: string | null;
+    optionId?: string | null;
+    riskScore?: number | null;
+    payload?: Record<string, unknown>;
+  }) => {
+    const id = attemptIdRef.current;
+    if (!id) throw new Error("Your simulation attempt is not ready yet.");
+    await requestJson("/api/pi/simulations/events", {
+      method: "POST",
+      body: JSON.stringify({
+        attemptId: id,
+        eventKey: crypto.randomUUID(),
+        eventType: event.eventType,
+        stageId: event.stageId ?? null,
+        optionId: event.optionId ?? null,
+        riskScore: event.riskScore ?? null,
+        payload: event.payload ?? {},
+      }),
+    });
+  }, []);
+
+  const choose = useCallback(async (option: { id: string; nextStageId: string | null; riskDelta: number }) => {
+    if (!option.nextStageId || !current || busyRef.current || !attemptIdRef.current || attempt?.status !== "in_progress") return;
+    busyRef.current = true;
+    setSaving(true);
+    setError(null);
+    try {
       const nextStage = previewStages.find((stage) => stage.id === option.nextStageId);
-      setRiskScore((score) => nextStage?.type === "outcome" && nextStage.riskOutcomeScore !== null
+      const nextRisk = nextStage?.type === "outcome" && nextStage.riskOutcomeScore !== null
         ? nextStage.riskOutcomeScore
-        : Math.max(0, Math.min(100, score + option.riskDelta)));
+        : Math.max(0, Math.min(100, riskScore + option.riskDelta));
+      await saveEvent({ eventType: "decision", stageId: current.id, optionId: option.id, riskScore: nextRisk });
+      shouldScrollToRiskMeter.current = true;
+      setRiskScore(nextRisk);
       setCurrentStageId(option.nextStageId);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Your decision was not saved.");
+    } finally {
+      busyRef.current = false;
+      setSaving(false);
+    }
+  }, [attempt?.status, current, previewStages, riskScore, saveEvent]);
+
+  const toggleEvidenceStep = useCallback(async (key: string, checked: boolean) => {
+    if (busyRef.current || attempt?.status !== "in_progress") return;
+    busyRef.current = true;
+    setSaving(true);
+    setError(null);
+    try {
+      await saveEvent({ eventType: "evidence_step", stageId: currentStageId, payload: { stepId: key, checked } });
+      setEvidenceSteps((previous) => ({ ...previous, [key]: checked }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Your evidence step was not saved.");
+    } finally {
+      busyRef.current = false;
+      setSaving(false);
+    }
+  }, [attempt?.status, currentStageId, saveEvent]);
+
+  const answerEvidence = useCallback(async (questionId: string, selectedOptionId: string) => {
+    if (busyRef.current || attempt?.status !== "in_progress") return;
+    busyRef.current = true;
+    setSaving(true);
+    setError(null);
+    try {
+      await saveEvent({ eventType: "evidence_answer", stageId: currentStageId, payload: { questionId, selectedOptionId } });
+      setEvidenceAnswers((previous) => ({ ...previous, [questionId]: selectedOptionId }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Your evidence answer was not saved.");
+    } finally {
+      busyRef.current = false;
+      setSaving(false);
+    }
+  }, [attempt?.status, currentStageId, saveEvent]);
+
+  const complete = useCallback(async () => {
+    const id = attemptIdRef.current;
+    if (!id || completionStartedRef.current || attempt?.status !== "in_progress") return;
+    completionStartedRef.current = true;
+    setSaving(true);
+    setError(null);
+    try {
+      const result = await requestJson("/api/pi/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
+      setAttempt((previous) => previous ? { ...previous, status: "completed" } : previous);
+      setXpAwarded(typeof result.xpAwarded === "number" ? result.xpAwarded : null);
+    } catch (cause) {
+      completionStartedRef.current = false;
+      setError(cause instanceof Error ? cause.message : "We could not complete this simulation yet.");
+    } finally {
+      setSaving(false);
+    }
+  }, [attempt?.status]);
+
+  useEffect(() => {
+    if (isTerminal && attempt?.status === "in_progress" && !loading) void complete();
+  }, [isTerminal, attempt?.status, loading, complete]);
+
+  async function restartAttempt() {
+    if (saving || loading) return;
+    setLoading(true);
+    setError(null);
+    attemptIdRef.current = null;
+    setAttempt(null);
+    completionStartedRef.current = false;
+    try {
+      const started = await requestJson("/api/pi/simulations/attempts", {
+        method: "POST",
+        body: JSON.stringify({
+          scenarioId: draft.id ?? draft.slug,
+          scenarioSlug: draft.slug,
+          scenarioTitle: draft.title,
+          scenarioCategory: draft.categoryId,
+        }),
+      });
+      setAttempt(started.attempt);
+      attemptIdRef.current = started.attempt.id;
+      setCurrentStageId(entry?.id ?? null);
+      setRiskScore(30);
+      setEvidenceAnswers({});
+      setEvidenceSteps({});
+      setXpAwarded(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "We could not restart this simulation.");
+    } finally {
+      setLoading(false);
     }
   }
 
   useEffect(() => {
     if (!shouldScrollToRiskMeter.current) return;
     shouldScrollToRiskMeter.current = false;
-    requestAnimationFrame(() => {
-      riskMeterRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    requestAnimationFrame(() => riskMeterRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, [currentStageId, riskScore]);
 
   const riskLevel = riskScore < 35 ? "low" : riskScore < 70 ? "elevated" : "critical";
@@ -47,19 +258,21 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       : "The situation is now highly dangerous. Immediate protective action is needed.";
 
   return (
-    <section className="ct-sim-preview" aria-label="Scenario learner preview">
+    <section className="ct-sim-preview" aria-label="Scenario learner experience">
       <div className="ct-sim-preview-header">
         <div>
-          <span className="ct-sim-preview-eyebrow"><Eye size={14}/> LEARNER PREVIEW</span>
+          <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION</span>
           <h2>{draft.title || "Untitled scenario"}</h2>
-          <p>{draft.summary || "Add a short scenario summary to see it here."}</p>
+          <p>{draft.summary || "Scenario practice"}</p>
         </div>
         <span className="ct-sim-preview-difficulty">{draft.difficulty}</span>
       </div>
       <div className="ct-sim-preview-notice">
         <ShieldCheck size={17}/>
-        <span>Preview only. Choices do not save responses, award XP or publish this scenario.</span>
+        <span>{loading ? "Preparing your simulation…" : attempt?.status === "completed" ? "Simulation completed. Your attempt is saved in your history." : "Your decisions and evidence exercises are saved as you progress. You can safely leave and resume later."}</span>
       </div>
+      {error && <div className="ct-sim-preview-error" role="alert">{error}</div>}
+      {saving && <p role="status" aria-live="polite">Saving your progress…</p>}
 
       {draft.evidencePrompts.length > 0 && (
         <section className="ct-sim-evidence" aria-label="Simulated evidence exercise">
@@ -97,22 +310,16 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                   const key = prompt.id + ":" + step.id;
                   const checked = Boolean(evidenceSteps[key]);
                   return (
-                    <button
-                      type="button"
-                      className={"ct-sim-investigation-step" + (checked ? " completed" : "")}
-                      key={key}
-                      aria-pressed={checked}
-                      onClick={() => setEvidenceSteps((previous) => ({ ...previous, [key]: !previous[key] }))}
-                    >
+                    <button type="button" className={"ct-sim-investigation-step" + (checked ? " completed" : "")} key={key} aria-pressed={checked}
+                      disabled={loading || saving || attempt?.status !== "in_progress"}
+                      onClick={() => void toggleEvidenceStep(key, !checked)}>
                       <span className="ct-sim-investigation-check">{checked ? "✓" : ""}</span>
                       <span><strong>{step.title}</strong><small>{step.detail}</small></span>
                     </button>
                   );
                 })}
                 <p className="ct-sim-investigation-progress">
-                  {[
-                    "secure", "preserve", "record", "protect", "report"
-                  ].filter((step) => evidenceSteps[prompt.id + ":" + step]).length} of 5 investigation steps completed
+                  {["secure", "preserve", "record", "protect", "report"].filter((step) => evidenceSteps[prompt.id + ":" + step]).length} of 5 investigation steps completed
                 </p>
               </div>
               {prompt.analysisQuestions?.map((question) => {
@@ -124,28 +331,20 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                     <h4>{question.question}</h4>
                     <div className="ct-sim-evidence-question-options">
                       {question.options.map((option, index) => (
-                        <button
-                          key={option.id}
-                          type="button"
-                          className={selected === option.id ? "selected" : ""}
-                          disabled={submitted}
-                          onClick={() => setEvidenceAnswers((previous) => ({ ...previous, [question.id]: option.id }))}
-                        >
+                        <button key={option.id} type="button" className={selected === option.id ? "selected" : ""}
+                          disabled={submitted || loading || saving || attempt?.status !== "in_progress"}
+                          onClick={() => void answerEvidence(question.id, option.id)}>
                           <span>{String.fromCharCode(65 + index)}</span>{option.text}
                         </button>
                       ))}
                     </div>
-                    {submitted && (
-                      <div className={"ct-sim-evidence-feedback " + (correct ? "correct" : "incorrect")} role="status">
-                        <strong>{correct ? "Correct identification" : "Not quite. Review the evidence"}</strong>
-                        <p>{question.explanation}</p>
-                      </div>
-                    )}
-                    {submitted && (
-                      <button type="button" className="ct-sim-evidence-retry" onClick={() => setEvidenceAnswers((previous) => {
-                        const next = { ...previous };
-                        delete next[question.id];
-                        return next;
+                    {submitted && <div className={"ct-sim-evidence-feedback " + (correct ? "correct" : "incorrect")} role="status">
+                      <strong>{correct ? "Correct identification" : "Not quite. Review the evidence"}</strong>
+                      <p>{question.explanation}</p>
+                    </div>}
+                    {submitted && attempt?.status === "in_progress" && (
+                      <button type="button" className="ct-sim-evidence-retry" disabled={saving} onClick={() => setEvidenceAnswers((previous) => {
+                        const next = { ...previous }; delete next[question.id]; return next;
                       })}>Try this question again</button>
                     )}
                   </div>
@@ -155,7 +354,9 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           ))}
         </section>
       )}
-      {current ? (
+      {loading ? (
+        <div className="ct-sim-preview-empty">Loading your saved simulation…</div>
+      ) : current ? (
         <div className="ct-sim-preview-stage">
           <div ref={riskMeterRef} className={"ct-sim-risk-meter " + riskLevel} role="status" aria-live="polite">
             <div className="ct-sim-risk-meter-top"><span>SIMULATED THREAT LEVEL</span><strong>{riskLabel}</strong></div>
@@ -170,25 +371,32 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           <p className="ct-sim-preview-prompt">{current.prompt}</p>
           {isTerminal ? (
             <div className="ct-sim-preview-terminal">
-              <strong>End of this preview path</strong>
-              <p>Return to the beginning to explore another branch.</p>
+              <strong>{attempt?.status === "completed" ? "Mission accomplished" : "Scenario outcome reached"}</strong>
+              <p>{attempt?.status === "completed" ? "Your completion has been recorded." : "Your result is being securely recorded."}</p>
+              {attempt?.status === "completed" && typeof xpAwarded === "number" && <p><strong>+{xpAwarded} XP</strong> awarded for this attempt.</p>}
             </div>
           ) : (
             <div className="ct-sim-preview-options">
               {current.options.map((option, index) => (
-                <button key={option.id} type="button" onClick={() => choose(option)} disabled={!option.nextStageId}>
+                <button key={option.id} type="button" onClick={() => void choose(option)} disabled={!option.nextStageId || loading || saving || attempt?.status !== "in_progress"}>
                   <span>{String.fromCharCode(65 + index)}</span>{option.text}
                 </button>
               ))}
               {current.options.length === 0 && <p>This decision has no options yet.</p>}
             </div>
           )}
-          <button className="ct-sim-preview-reset" type="button" onClick={() => { setCurrentStageId(entry?.id ?? null); setRiskScore(30); setEvidenceAnswers({}); setEvidenceSteps({}); }}>
-            <RotateCcw size={15}/> Restart preview
-          </button>
+          {attempt?.status === "completed" ? (
+            <button className="ct-sim-preview-reset" type="button" onClick={() => void restartAttempt()} disabled={loading || saving}>
+              <RotateCcw size={15}/> Try again · new attempt
+            </button>
+          ) : (
+            <button className="ct-sim-preview-reset" type="button" onClick={() => void restartAttempt()} disabled={loading || saving}>
+              <RotateCcw size={15}/> Restart · save as new attempt
+            </button>
+          )}
         </div>
       ) : (
-        <div className="ct-sim-preview-empty">Add exactly one entry stage to begin the learner preview.</div>
+        <div className="ct-sim-preview-empty">Add exactly one entry stage to begin the learner experience.</div>
       )}
     </section>
   );
