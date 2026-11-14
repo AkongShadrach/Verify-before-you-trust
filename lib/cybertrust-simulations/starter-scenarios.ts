@@ -44027,4 +44027,273 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+
+  {
+    id: "ct-identity-protection-006",
+    categoryId: "identity-protection",
+    slug: "identity-documents-used-for-unauthorised-employment",
+    title: "You Discover Someone Used Your Identity Documents to Get a Job",
+    summary: "A company contacts you about employment records and benefits for a job you never applied for. You must verify the report, protect your identity information, dispute inaccurate records and preserve evidence.",
+    scenarioBrief: "You live in Port Harcourt and receive an email from a company HR department asking you to confirm details for an employee benefits enrolment. You have never applied to work for the company. The email contains your full name and a staff reference you do not recognise. A relative later tells you that someone has been claiming to work at the company using your name and a copy of an identity document you once submitted for an unrelated service. You do not know whether the email is genuine, whether an employment record exists or how your document may have been obtained.",
+    learnerContext: "Treat the message as an unverified claim until the organisation is independently authenticated. Do not open unexpected attachments, follow links in the email or send another copy of your identity document to the sender. Contact the company through independently obtained official contact details and ask its HR or privacy team to verify whether a record exists and explain its formal correction or identity-misuse process. Preserve the original email, sender details, headers where available, staff reference and related communications. Record what is confirmed and what remains suspected. If the organisation confirms misuse, request a written case reference and ask how the inaccurate record will be restricted, investigated and corrected. Do not publicly accuse a named person without evidence.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise possible employment-related identity misuse involving copied identity documents",
+      "Verify unexpected HR or employee-benefit communications through independently obtained official channels",
+      "Protect identity documents and avoid sending additional personal information to unverified contacts",
+      "Preserve emails, sender details, staff references, dates and written responses",
+      "Request investigation and correction of inaccurate employment or benefit records through the organisation's formal process"
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "respond-to-employment-identity-misuse",
+    xpReward: 140,
+    evidencePrompts: [
+      {
+        id: "id-protect-006-email",
+        promptTitle: "Unexpected employee benefits email",
+        instructions: "Review the fictional email. Record the sender address, date, subject, staff reference and requested action. Do not open attachments or follow links while the sender is unverified.",
+        simulatedEvidence: [
+          {
+            label: "Fictional HR email",
+            simulated: true,
+            content: "[SIMULATED EMAIL — FICTIONAL]\nFrom: benefits@hr-example.invalid\nReceived: 14 November 2026, 10:12 WAT\nSubject: Confirm your employee benefits enrolment\nMessage: Please confirm your personal details for staff benefits reference EMP-77421.\nTraining clues: The recipient does not recognise the employer or staff reference. The sender address and claim require independent verification."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-006-q1",
+            question: "What does the unexpected email prove?",
+            options: [
+              { id: "id-protect-006-a1", text: "It proves that the recipient is employed by the company" },
+              { id: "id-protect-006-b1", text: "It proves that a named relative submitted the identity document" },
+              { id: "id-protect-006-c1", text: "It proves only that an email was received; the sender, employment record and identity use still need verification" },
+              { id: "id-protect-006-d1", text: "It means the recipient must send another identity document immediately" }
+            ],
+            correctOptionId: "id-protect-006-c1",
+            explanation: "An unexpected email is not proof of employment or identity theft. Verify the organisation and record independently before sharing information or drawing conclusions."
+          }
+        ]
+      },
+      {
+        id: "id-protect-006-record",
+        promptTitle: "Unrecognised employment reference",
+        instructions: "Review the fictional incident note. Separate confirmed observations from assumptions and record what needs to be checked with the organisation.",
+        simulatedEvidence: [
+          {
+            label: "Fictional incident note",
+            simulated: true,
+            content: "Incident reference: VBVT-ID-2026-006\nEmail received: 10:12 WAT\nStaff reference quoted: EMP-77421\nRecipient's position: Has never applied to the company\nEmployment record: Not independently confirmed\nIdentity document misuse: Suspected, not established\nAttachments opened: No\nOfficial company contact: To be independently sourced."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-006-q2",
+            question: "Why should the incident note describe document misuse as suspected rather than confirmed?",
+            options: [
+              { id: "id-protect-006-a2", text: "Because the email alone does not establish how the record was created or whose document was used" },
+              { id: "id-protect-006-b2", text: "Because employment records can never be investigated" },
+              { id: "id-protect-006-c2", text: "Because the recipient should ignore the email" },
+              { id: "id-protect-006-d2", text: "Because the sender's wording is automatically accurate" }
+            ],
+            correctOptionId: "id-protect-006-a2",
+            explanation: "Good incident records distinguish observed facts from unverified explanations. The organisation's investigation may establish whether a record exists and how it was created."
+          }
+        ]
+      },
+      {
+        id: "id-protect-006-complaint",
+        promptTitle: "Formal identity-misuse enquiry",
+        instructions: "Review the fictional response checklist. Identify the information to provide through the verified company channel and the records to retain.",
+        simulatedEvidence: [
+          {
+            label: "Fictional enquiry checklist",
+            simulated: true,
+            content: "Organisation contacted through independently sourced official channel: Pending\nStaff reference supplied for checking: EMP-77421\nRequest: Confirm whether an employment or benefits record exists and explain the formal dispute and correction process\nEvidence retained: Original email and sender details\nWritten case reference: Pending\nIdentity document re-sent to unverified sender: No."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-006-q3",
+            question: "Which action is the safest way to address a confirmed inaccurate employment record?",
+            options: [
+              { id: "id-protect-006-a3", text: "Use the organisation's verified HR or privacy complaint process, request investigation and correction, and retain the case reference and written response" },
+              { id: "id-protect-006-b3", text: "Send identity documents to the email address in the unexpected message" },
+              { id: "id-protect-006-c3", text: "Publish an accusation against a suspected employee without evidence" },
+              { id: "id-protect-006-d3", text: "Delete the email and make no record of the contact" }
+            ],
+            correctOptionId: "id-protect-006-a3",
+            explanation: "An independently verified organisational channel provides a traceable route to investigate and correct inaccurate records while protecting personal information."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-006-stage-email",
+        stageKey: "unexpected-hr-email",
+        type: "decision",
+        title: "An employer you do not recognise",
+        prompt: "You receive an email asking you to confirm employee benefits for a company you have never worked for. It includes your name and an unfamiliar staff reference. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "id-protect-006-email-a",
+            optionKey: "send-document",
+            optionText: "Reply with a fresh photograph of your NIN slip so HR can check the record.",
+            feedback: "Do not send identity documents to an unverified sender. First establish whether the organisation and message are genuine through an independent channel.",
+            consequence: "You may disclose more sensitive information to an unknown recipient.",
+            nextStageId: "id-protect-006-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-006-email-b",
+            optionKey: "preserve-verify",
+            optionText: "Preserve the email and sender details, avoid its links and attachments, and contact the company using independently obtained official details.",
+            feedback: "Correct. Preserve the original message and verify the organisation and record through a separate trusted channel.",
+            consequence: "You retain evidence and begin a safer enquiry.",
+            nextStageId: "id-protect-006-stage-record",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-006-email-c",
+            optionKey: "public-accusation",
+            optionText: "Post the staff reference online and accuse a named person of stealing your identity.",
+            feedback: "The staff reference does not identify who created the record. Avoid public accusations and preserve the information for a formal enquiry.",
+            consequence: "You may spread an unsupported allegation and expose personal information.",
+            nextStageId: "id-protect-006-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-006-stage-record",
+        stageKey: "verify-employment-record",
+        type: "decision",
+        title: "The company checks its records",
+        prompt: "You contact the company through independently obtained official details. The HR team confirms that a staff reference exists but has not yet established whether the record belongs to you. What should you request?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "id-protect-006-record-a",
+            optionKey: "formal-investigation",
+            optionText: "Ask the company to investigate the record, explain its identity-misuse and correction process, and provide a case reference and written instructions.",
+            feedback: "Correct. Request a documented investigation and a clear route to correct any inaccurate record.",
+            consequence: "The concern becomes a traceable organisational enquiry.",
+            nextStageId: "id-protect-006-stage-report",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-006-record-b",
+            optionKey: "accept-record",
+            optionText: "Accept the employment record as yours because the company has a staff reference.",
+            feedback: "A staff reference does not prove that you applied for or accepted employment. Ask for the record to be investigated.",
+            consequence: "An inaccurate record may remain unchallenged.",
+            nextStageId: "id-protect-006-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          },
+          {
+            id: "id-protect-006-record-c",
+            optionKey: "send-unverified",
+            optionText: "Send your identity document to the original email sender to speed up the investigation.",
+            feedback: "Continue only through the independently verified company channel and follow its documented privacy and identity-check procedure.",
+            consequence: "You may expose identity documents to an unverified recipient.",
+            nextStageId: "id-protect-006-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 25
+          }
+        ]
+      },
+      {
+        id: "id-protect-006-stage-report",
+        stageKey: "document-and-follow-up",
+        type: "decision",
+        title: "Document the enquiry and follow up",
+        prompt: "The company has opened an investigation. What should you do to keep the matter properly documented?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "id-protect-006-report-a",
+            optionKey: "retain-case-record",
+            optionText: "Keep the original email, staff reference, dates, official case reference and written responses, and follow the company's formal correction process.",
+            feedback: "Correct. Preserve the original evidence and maintain a factual record of the organisation's investigation and any correction.",
+            consequence: "You have a traceable record for follow-up and dispute resolution.",
+            nextStageId: "id-protect-006-stage-success",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-006-report-b",
+            optionKey: "delete-records",
+            optionText: "Delete the original email and all case details once HR says it will investigate.",
+            feedback: "Keep the original records and written updates until the issue is resolved and any relevant retention period has been considered.",
+            consequence: "You may lose useful evidence for follow-up.",
+            nextStageId: "id-protect-006-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 12
+          },
+          {
+            id: "id-protect-006-report-c",
+            optionKey: "guess-operator",
+            optionText: "Name a former colleague as the person responsible even though the investigation has not identified anyone.",
+            feedback: "Do not make unsupported accusations. Share relevant facts through the official investigation process.",
+            consequence: "You risk harming an innocent person and distracting from the evidence.",
+            nextStageId: "id-protect-006-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-006-stage-success",
+        stageKey: "success-outcome",
+        type: "outcome",
+        title: "The employment identity concern is formally documented",
+        prompt: "You preserved the original email and sender details, verified the company through independently obtained contact information, requested an investigation and correction process, and retained the case reference and written responses. You have not assumed who created the record or sent further identity documents to an unverified address. The organisation's findings remain pending until its investigation is complete.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-006-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The employment record needs further verification",
+        prompt: "Some verification or evidence-preservation steps remain incomplete. Keep the original email and staff reference, contact the organisation through independently verified official channels, request a formal investigation and retain the case reference and written response.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-006-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity documents may have been exposed",
+        prompt: "You may have sent sensitive documents to an unverified sender. Stop further disclosure, preserve the email and all communications, contact the organisation through independently verified channels, explain exactly what was shared and request its guidance on protecting and correcting any affected records.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
