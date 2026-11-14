@@ -44797,4 +44797,238 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
+  {
+    id: "ct-identity-protection-009",
+    categoryId: "identity-protection",
+    slug: "business-bank-account-opened-using-your-identity",
+    title: "Someone Uses Your Identity to Open a Business Bank Account Without Your Knowledge",
+    summary: "You receive a banking notification about a business account you never opened. Verify the account, protect your identity details and make a formal report.",
+    scenarioBrief: "You live in Nigeria and receive an email notification from a bank saying that a business account application linked to your personal details has been approved. The message names a small trading company you have never heard of and lists you as a director or authorised signatory. A caller claiming to be a bank relationship officer says the account can be cancelled quickly if you send a photograph of your identity document and confirm a code sent to your phone. You have never authorised this account and do not know whether the email or caller is genuine.",
+    learnerContext: "An unexpected account notification may be genuine, spoofed or based on inaccurate information. Do not assume the account exists until the bank confirms it through independently verified channels. Never disclose an OTP, PIN, password or full identity documents to an unsolicited caller. Preserve the notification and request a traceable investigation into any account or mandate associated with your identity.",
+    difficulty: "advanced",
+    estimatedMinutes: 13,
+    learningObjectives: [
+      "Identify warning signs in unexpected business banking notifications.",
+      "Avoid disclosing OTPs and identity documents to unsolicited callers.",
+      "Verify an alleged business account through independently obtained bank contact channels.",
+      "Request a formal investigation and preserve records of the bank's response."
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "protect-your-identity",
+    xpReward: 150,
+    evidencePrompts: [
+      {
+        id: "id-protect-009-evidence-1",
+        promptTitle: "Review the business account notification",
+        instructions: "Examine the notification and identify which details need independent confirmation.",
+        simulatedEvidence: "Email subject: Business account application approved. Message: \"Your business account for Northgate Supplies has been activated. You are listed as an authorised signatory. If you did not submit this application, contact the bank immediately.\" The email displays the bank's logo and a sender name that resembles the bank's name, but its authenticity has not been checked.",
+        analysisQuestions: [
+          {
+            id: "id-protect-009-q1",
+            question: "What does the email establish on its own?",
+            options: [
+              { id: "id-protect-009-q1-a", text: "It proves that the bank opened an account using your identity." },
+              { id: "id-protect-009-q1-b", text: "It is an alert that needs independent verification; the logo and sender display name do not prove authenticity." },
+              { id: "id-protect-009-q1-c", text: "It proves that the named company committed identity fraud." }
+            ],
+            correctOptionId: "id-protect-009-q1-b"
+          }
+        ]
+      },
+      {
+        id: "id-protect-009-evidence-2",
+        promptTitle: "Assess the relationship officer's request",
+        instructions: "Read the caller's message and identify the unsafe requests.",
+        simulatedEvidence: "Caller: \"I am handling the account cancellation. Send your NIN slip and a selfie holding it. I will also send a six-digit verification code; read it to me so I can remove your name from the account. Do not visit a branch because that will delay the cancellation.\"",
+        analysisQuestions: [
+          {
+            id: "id-protect-009-q2",
+            question: "Which response best protects your identity?",
+            options: [
+              { id: "id-protect-009-q2-a", text: "Send the documents but keep the OTP private." },
+              { id: "id-protect-009-q2-b", text: "Read the OTP because the caller already knows the company name." },
+              { id: "id-protect-009-q2-c", text: "Share neither documents nor OTP; end the call and verify the matter through the bank's independently sourced official channels." }
+            ],
+            correctOptionId: "id-protect-009-q2-c"
+          }
+        ]
+      },
+      {
+        id: "id-protect-009-evidence-3",
+        promptTitle: "Prepare a formal identity-misuse report",
+        instructions: "Choose the evidence and details that will help the bank investigate.",
+        simulatedEvidence: "You still have the original email with its full headers, the caller's phone number, the call time and a screenshot of the account notification. You have not yet contacted the bank using a verified channel.",
+        analysisQuestions: [
+          {
+            id: "id-protect-009-q3",
+            question: "What is the most useful next step?",
+            options: [
+              { id: "id-protect-009-q3-a", text: "Preserve the original email and call details, then ask the bank through verified channels to check for any account or mandate linked to your identity and provide a case reference." },
+              { id: "id-protect-009-q3-b", text: "Delete the email and call log to prevent further contact." },
+              { id: "id-protect-009-q3-c", text: "Post the account notification and your identity details on social media." }
+            ],
+            correctOptionId: "id-protect-009-q3-a"
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-009-stage-1",
+        stageKey: "verify-bank-alert",
+        type: "decision",
+        title: "A business account you never authorised",
+        prompt: "You receive an alert naming you as an authorised signatory on an unfamiliar business account. What do you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            optionKey: "preserve-verify",
+            optionText: "Preserve the original notification and verify it using the bank's official contact details obtained independently.",
+            feedback: "Correct. The alert needs to be checked without relying on links or phone numbers in the unexpected message.",
+            consequence: "You retain evidence and establish a safe route to confirm whether a record exists.",
+            nextStageId: "id-protect-009-stage-2",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            optionKey: "click-email-link",
+            optionText: "Click the link in the email and enter your identity details to view the account.",
+            feedback: "An unexpected email link may lead to a credential or identity-harvesting page.",
+            consequence: "You may expose sensitive information to an unverified site.",
+            nextStageId: "id-protect-009-stage-2",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            optionKey: "assume-bank-error",
+            optionText: "Assume it is a harmless bank error and take no action.",
+            feedback: "It may be an error or a fake message, but ignoring it leaves the claim unverified.",
+            consequence: "A genuine unauthorised account record could remain unresolved.",
+            nextStageId: "id-protect-009-stage-2",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-009-stage-2",
+        stageKey: "protect-identity-credentials",
+        type: "decision",
+        title: "The caller asks for documents and an OTP",
+        prompt: "A caller claims to be cancelling the account and requests your NIN slip, selfie and OTP. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            optionKey: "refuse-verify",
+            optionText: "Refuse to share the documents or OTP, end the call and contact the bank independently.",
+            feedback: "Correct. An unsolicited caller must not receive your security codes or identity documents.",
+            consequence: "You avoid giving an unverified person material that could enable account access or further identity misuse.",
+            nextStageId: "id-protect-009-stage-3",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "send-id",
+            optionText: "Send the NIN slip and selfie because the caller says they are required for cancellation.",
+            feedback: "Do not send identity documents to an unverified caller or channel.",
+            consequence: "Your identity documents may be used in further fraudulent applications.",
+            nextStageId: "id-protect-009-stage-3",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 30
+          },
+          {
+            optionKey: "read-otp",
+            optionText: "Read out the OTP but refuse to send the documents.",
+            feedback: "An OTP is a security credential. Never disclose it to an unsolicited caller.",
+            consequence: "The code may authorise access or an action you did not request.",
+            nextStageId: "id-protect-009-stage-3",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 35
+          }
+        ]
+      },
+      {
+        id: "id-protect-009-stage-3",
+        stageKey: "report-business-account",
+        type: "decision",
+        title: "You need the bank to investigate",
+        prompt: "You have ended the call and retained the alert. What should your formal report request?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            optionKey: "formal-bank-investigation",
+            optionText: "Ask the bank through verified channels to check for accounts, signatory mandates or applications linked to your identity, secure any confirmed unauthorised account and provide a case reference.",
+            feedback: "Correct. Request a documented investigation and follow the bank's formal dispute process.",
+            consequence: "The bank receives a factual report and can review relevant records while you retain a traceable case.",
+            nextStageId: "id-protect-009-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -15
+          },
+          {
+            optionKey: "confront-company",
+            optionText: "Contact the unfamiliar company using the number in the email and demand that it remove your name.",
+            feedback: "The company details and contact information in the message are not yet verified.",
+            consequence: "You may disclose more information to the same unverified source.",
+            nextStageId: "id-protect-009-stage-caution",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 15
+          },
+          {
+            optionKey: "public-post",
+            optionText: "Publish your NIN details and the account alert online to prove that you did not open the account.",
+            feedback: "Never publish sensitive identity information. A private, documented report is safer.",
+            consequence: "Your identity information becomes exposed to a much wider audience.",
+            nextStageId: "id-protect-009-stage-risk",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 40
+          }
+        ]
+      },
+      {
+        id: "id-protect-009-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You have initiated a traceable bank investigation",
+        prompt: "You preserved the original notification and call details, refused to disclose identity documents or OTPs, and contacted the bank through independently verified channels. You asked it to check for accounts, applications or signatory mandates linked to your identity and to secure any confirmed unauthorised record. You retained the case reference and written responses. The bank's investigation must establish what happened before conclusions are drawn.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-009-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "The account claim remains unverified",
+        prompt: "You have not yet established whether the business account or company contact is genuine. Preserve the notification and call details, avoid sharing further information and contact the bank using independently verified official channels. Request written confirmation and a case reference.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-009-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information may have been exposed",
+        prompt: "You published sensitive identity information or disclosed it through an unverified channel. Remove public exposure where possible, preserve records of what was shared and when, and contact the bank through independently verified channels. Explain what was disclosed and request guidance on securing any affected records.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
 ];
