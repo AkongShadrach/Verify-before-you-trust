@@ -37390,5 +37390,127 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       { id: "fake-update-035-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You avoided installation but missed an important escalation", prompt: "The immediate download may have been avoided, but the suspicious prompt and reports from other staff were not fully escalated. Notify IT/security, preserve relevant details and have affected devices checked before dismissing the incident.", isEntry: false, stageOrder: 6, options: [] },
       { id: "fake-update-035-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The finance workstation or accounting account may be compromised", prompt: "Treat this as a potential malware and credential-compromise incident. Notify IT/security and finance leadership immediately. Stop interacting with the suspicious page and follow the incident team's instructions for isolating and examining the affected device. From a clean trusted device, reset exposed credentials, revoke active sessions and review multi-factor authentication and account recovery settings. Check accounting audit logs, privileged users, bank-payment instructions and recent financial changes for unauthorised activity. Preserve the original message, page details, installer filename, timestamps and security alerts. Do not use the suspicious support contact or run unapproved cleanup tools.", isEntry: false, stageOrder: 7, options: [] }
     ]
+  },
+  {
+    id: "ct-business-fake-payment-proof-036",
+    categoryId: "business-protection",
+    slug: "fake-bank-transfer-payment-proof",
+    title: "A Customer Sends a Fake Transfer Screenshot to Collect Goods",
+    summary: "A fraudster presents an edited bank-transfer screenshot and pressures a shop employee to release goods before the payment appears in the business account.",
+    scenarioBrief: "You work at the dispatch counter of an electronics and household-appliance shop in Port Harcourt. A customer orders a generator and other items worth ₦485,000 and says they have transferred the full amount to the company's bank account. They show you a screenshot displaying the shop's name, amount, date and a transaction reference. The customer is in a hurry and says their banking app has already debited the money. Your phone has received no bank credit alert, and the shop's authorised account balance has not changed. The customer insists that network delays are common and offers to send the screenshot to your WhatsApp number. A delivery rider is waiting, and the customer threatens to cancel the order if you delay. You must decide whether the screenshot is enough proof to release the goods.",
+    learnerContext: "Fake payment alerts • Edited transfer receipts • Retail fraud • Nigerian businesses",
+    difficulty: "beginner",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise that screenshots and transfer receipts can be fabricated or altered.",
+      "Verify payment by checking the business account through its official banking channel.",
+      "Avoid releasing goods or services based solely on a customer's claim or payment notification image.",
+      "Preserve transaction evidence and follow a consistent payment-confirmation procedure."
+    ],
+    moduleSlug: null,
+    lessonId: null,
+    xpReward: null,
+    evidencePrompts: [
+      {
+        id: "ev-fake-payment-036",
+        promptTitle: "Examine the customer's proof of payment",
+        instructions: "Review the fictional transfer screenshot description and the shop's payment-release procedure. Identify what evidence actually confirms that the business has received the money.",
+        simulatedEvidence: [
+          {
+            label: "Fictional bank transfer screenshot description",
+            filename: "SIMULATED_transfer_receipt_description.txt",
+            content: "[SIMULATED PAYMENT IMAGE DESCRIPTION — FICTIONAL]\nDisplayed amount: ₦485,000\nDisplayed beneficiary: The shop's trading name\nDisplayed status: Transfer successful\nDisplayed reference: TRX-EXAMPLE-485000\nCustomer explanation: The banking app has debited the sender, but the shop's phone has not received an alert.\nIndependent confirmation: No matching credit appears in the business account balance or transaction history checked through the authorised banking channel.\nTraining clues: screenshot is customer-supplied; no matching incoming credit; pressure to release goods; a displayed receipt is not settlement confirmation.",
+            simulated: true
+          },
+          {
+            label: "Fictional shop payment-release procedure",
+            filename: "SIMULATED_retail_payment_release_policy.txt",
+            content: "[SIMULATED INTERNAL PROCEDURE — FICTIONAL]\nGoods may be released only after an authorised staff member confirms the incoming payment in the business's official bank account or approved payment-provider dashboard. Customer screenshots, SMS forwards and verbal claims are not sufficient proof of credit. If a transfer is pending or delayed, staff must explain the hold and follow the approved escalation process. Record relevant order and transaction details without collecting customer passwords, PINs or one-time codes.\nTraining clues: verify the receiving account; do not rely on screenshots; document the order; never request customer credentials.",
+            simulated: true
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "fake-payment-036-q1",
+            question: "What should determine whether the shop releases the goods?",
+            options: [
+              { id: "fake-payment-036-q1-a", text: "The screenshot looks genuine and displays the correct shop name and amount" },
+              { id: "fake-payment-036-q1-b", text: "An authorised staff member confirms the credit in the business's official account or approved payment dashboard" },
+              { id: "fake-payment-036-q1-c", text: "The customer says their account has been debited and promises to return if the transfer fails" }
+            ],
+            correctOptionId: "fake-payment-036-q1-b",
+            explanation: "A screenshot can be edited or reused and does not prove that the receiving business account has been credited. Confirm the funds through the business's authorised banking channel."
+          },
+          {
+            id: "fake-payment-036-q2",
+            question: "What is the safest response if the customer insists that a network delay explains the missing credit?",
+            options: [
+              { id: "fake-payment-036-q2-a", text: "Release the goods and check the account later" },
+              { id: "fake-payment-036-q2-b", text: "Ask the customer for their banking password or OTP to investigate" },
+              { id: "fake-payment-036-q2-c", text: "Keep the goods on hold, explain the payment policy and recheck through the authorised bank or payment-provider channel" }
+            ],
+            correctOptionId: "fake-payment-036-q2-c",
+            explanation: "A transfer may genuinely be delayed, but that does not mean the business has received the funds. Never request a customer's credentials; wait for confirmed credit and use approved support channels."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "payment-036-1",
+        stageKey: "customer-shows-transfer-screenshot",
+        type: "decision",
+        title: "A customer presents a transfer screenshot",
+        prompt: "The customer shows a screenshot for ₦485,000, but no credit appears in the shop's official account. They want the goods released immediately. What should you do?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          { id: "payment-036-1a", optionKey: "verify-account-before-release", optionText: "Keep the goods on hold and check the business account or approved payment dashboard through the authorised channel before releasing anything.", feedback: "Correct. Only confirmed credit in the receiving business account or approved provider system establishes that the payment has arrived.", consequence: "The shop avoids releasing stock based only on an image that may be fabricated.", nextStageId: "payment-036-2a", sortOrder: 1, isCorrect: true, riskDelta: -10 },
+          { id: "payment-036-1b", optionKey: "release-on-screenshot", optionText: "Release the goods because the screenshot shows the correct amount and beneficiary name.", feedback: "A displayed receipt can be edited or reused. The receiving account has not confirmed the funds.", consequence: "The customer may leave with goods without making a successful payment.", nextStageId: "payment-036-2b", sortOrder: 2, isCorrect: false, riskDelta: 25 }
+        ]
+      },
+      {
+        id: "payment-036-2a",
+        stageKey: "no-credit-found",
+        type: "decision",
+        title: "The account still shows no incoming payment",
+        prompt: "You refresh the authorised banking channel and find no matching credit. The customer says the sender's account has been debited and asks you to wait just five minutes. What is the safest response?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          { id: "payment-036-2a1", optionKey: "hold-and-follow-payment-process", optionText: "Keep the goods secured, explain that release requires confirmed credit and follow the shop's approved process for checking a delayed transfer.", feedback: "Correct. The customer's debit claim does not confirm receipt by the shop. A consistent payment rule protects staff from pressure.", consequence: "The shop avoids an unverified release and can resolve a genuine delay through proper channels.", nextStageId: "payment-036-3a", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "payment-036-2a2", optionKey: "accept-promise-of-later-credit", optionText: "Release the goods because the customer promises to return if the money does not arrive.", feedback: "Do not exchange stock for a promise. Wait until the payment is confirmed in the receiving account.", consequence: "The business may lose the goods and be left pursuing an unverified customer.", nextStageId: "payment-036-caution", sortOrder: 2, isCorrect: false, riskDelta: 12 }
+        ]
+      },
+      {
+        id: "payment-036-2b",
+        stageKey: "goods-released-before-confirmation",
+        type: "decision",
+        title: "The goods have already left the shop",
+        prompt: "You released the goods based on the screenshot. Later, the finance officer confirms that no ₦485,000 credit was received. What should you do now?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          { id: "payment-036-2b1", optionKey: "report-and-preserve-transaction-evidence", optionText: "Notify the manager and finance team immediately, preserve the order record, screenshot, customer communications and available CCTV or dispatch details, and follow the business's incident and reporting procedures.", feedback: "Correct. Prompt reporting and evidence preservation support investigation and any appropriate recovery or reporting steps.", consequence: "The business can investigate the loss and identify how its payment-release control failed.", nextStageId: "payment-036-risk", sortOrder: 1, isCorrect: true, riskDelta: -5 },
+          { id: "payment-036-2b2", optionKey: "delete-screenshot-and-hide-error", optionText: "Delete the screenshot and avoid telling the manager because the customer may still pay later.", feedback: "Do not conceal the incident or destroy evidence. The business needs accurate records to investigate and respond.", consequence: "The loss may go unreported and useful evidence may disappear.", nextStageId: "payment-036-risk", sortOrder: 2, isCorrect: false, riskDelta: 20 }
+        ]
+      },
+      {
+        id: "payment-036-3a",
+        stageKey: "strengthen-payment-controls",
+        type: "decision",
+        title: "The shop reviews its payment-release process",
+        prompt: "The manager wants to prevent similar incidents across the sales and dispatch teams. Which control is strongest?",
+        isEntry: false,
+        stageOrder: 4,
+        options: [
+          { id: "payment-036-3a1", optionKey: "require-authorised-credit-confirmation", optionText: "Require staff to verify incoming funds in the official business account or approved payment dashboard and record the confirmation before goods are released.", feedback: "Correct. A consistent, documented verification step removes reliance on screenshots, forwarded alerts or customer pressure.", consequence: "The business reduces fake-payment losses and improves transaction accountability.", nextStageId: "payment-036-safe", sortOrder: 1, isCorrect: true, riskDelta: -8 },
+          { id: "payment-036-3a2", optionKey: "trust-branded-receipts", optionText: "Train staff to accept screenshots if the bank logo, amount and transaction reference look correct.", feedback: "Logos and references can be copied or fabricated. Confirm the incoming credit through the receiving account or approved provider.", consequence: "Fraudsters can continue using edited or reused transfer receipts.", nextStageId: "payment-036-caution", sortOrder: 2, isCorrect: false, riskDelta: 8 }
+        ]
+      },
+      { id: "payment-036-safe", stageKey: "safe-outcome", type: "outcome", riskOutcomeScore: 10, title: "You prevented a fake-payment loss", prompt: "You kept the goods on hold until the business account or approved payment dashboard confirmed the credit. Maintain a consistent payment-release rule, document authorised confirmation and never rely on customer screenshots or verbal assurances as proof of receipt.", isEntry: false, stageOrder: 5, options: [] },
+      { id: "payment-036-caution", stageKey: "caution-outcome", type: "outcome", riskOutcomeScore: 48, title: "You delayed the release but left a control weakness", prompt: "You did not immediately release the goods, but you considered relying on a promise or unverified receipt. Keep the goods secured until confirmed credit appears, use only approved banking channels and record the transaction outcome.", isEntry: false, stageOrder: 6, options: [] },
+      { id: "payment-036-risk", stageKey: "high-risk-outcome", type: "outcome", riskOutcomeScore: 95, title: "The business may have lost goods to a fake transfer", prompt: "Notify management and finance promptly. Preserve the original customer communications, screenshot, order and dispatch records, CCTV where lawfully available, and the bank-account check showing no matching credit. Follow the organisation's incident and reporting procedures and contact the bank through its official channel if there is a relevant transaction to trace. Review the payment-release process and do not threaten, publicly expose or confront a suspected fraudster. If the customer has been identified, let authorised management handle any further contact and lawful recovery steps.", isEntry: false, stageOrder: 7, options: [] }
+    ]
   }
 ];
