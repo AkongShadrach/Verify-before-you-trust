@@ -46034,7 +46034,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-013-q1-b", text: "Message the profile and threaten whoever replies." },
               { id: "id-protect-013-q1-c", text: "Assume your own account has definitely been hacked and delete it immediately." }
             ],
-            correctOptionId: "id-protect-013-q1-a"
+            correctOptionId: "id-protect-013-q1-a",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46059,7 +46059,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-013-q2-b", text: "Use a known, trusted channel to state that the profile is fake, ask contacts not to transfer money and encourage them to report it." },
               { id: "id-protect-013-q2-c", text: "Ask friends to send money to you first to confirm which account is genuine." }
             ],
-            correctOptionId: "id-protect-013-q2-b"
+            correctOptionId: "id-protect-013-q2-b",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46084,7 +46084,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-013-q3-b", text: "Pay a recovery agent who promises a guaranteed refund." },
               { id: "id-protect-013-q3-c", text: "Contact their bank or payment provider immediately through an official channel, report the transfer and preserve the transaction reference and messages." }
             ],
-            correctOptionId: "id-protect-013-q3-c"
+            correctOptionId: "id-protect-013-q3-c",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46298,7 +46298,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-014-q1-b", text: "Contact the bank using independently verified official details and ask it to confirm whether the account exists and how it was opened." },
               { id: "id-protect-014-q1-c", text: "Reply with your BVN and NIN to ask the sender to identify the account." }
             ],
-            correctOptionId: "id-protect-014-q1-b"
+            correctOptionId: "id-protect-014-q1-b",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46323,7 +46323,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-014-q2-b", text: "Share the OTP because the caller says they can close the account." },
               { id: "id-protect-014-q2-c", text: "Provide your PIN instead of the OTP." }
             ],
-            correctOptionId: "id-protect-014-q2-a"
+            correctOptionId: "id-protect-014-q2-a",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46348,7 +46348,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-014-q3-b", text: "Delete the notifications after making an informal phone call." },
               { id: "id-protect-014-q3-c", text: "Request account verification, the application and identity-check records, appropriate protective restrictions, a formal investigation and a case reference." }
             ],
-            correctOptionId: "id-protect-014-q3-c"
+            correctOptionId: "id-protect-014-q3-c",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46562,7 +46562,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-015-q1-b", text: "Immediately accuse the first listed company contact of identity theft on social media." },
               { id: "id-protect-015-q1-c", text: "Ignore the record because you did not sign any documents." }
             ],
-            correctOptionId: "id-protect-015-q1-a"
+            correctOptionId: "id-protect-015-q1-a",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46587,7 +46587,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-015-q2-b", text: "Do not send documents or money; preserve the message and contact the CAC through its independently verified official channels." },
               { id: "id-protect-015-q2-c", text: "Send an OTP to prove that you are the person named in the record." }
             ],
-            correctOptionId: "id-protect-015-q2-b"
+            correctOptionId: "id-protect-015-q2-b",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46612,7 +46612,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-015-q3-b", text: "A payment to the agent in exchange for a verbal promise." },
               { id: "id-protect-015-q3-c", text: "The company identifiers, preserved search result, a clear statement that you did not authorise the appointment, a request for relevant filing records and the official correction or investigation process." }
             ],
-            correctOptionId: "id-protect-015-q3-c"
+            correctOptionId: "id-protect-015-q3-c",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46826,7 +46826,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-016-q1-b", text: "Call the number in the forward and provide your NIN so the officer can search for your record." },
               { id: "id-protect-016-q1-c", text: "Share the list publicly and ask strangers to confirm whether it is genuine." }
             ],
-            correctOptionId: "id-protect-016-q1-a"
+            correctOptionId: "id-protect-016-q1-a",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46851,7 +46851,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-016-q2-b", text: "Send only the front of your ID card because the caller already knows your name." },
               { id: "id-protect-016-q2-c", text: "End the call, do not share credentials or pay, preserve the caller's details and verify the programme independently." }
             ],
-            correctOptionId: "id-protect-016-q2-c"
+            correctOptionId: "id-protect-016-q2-c",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
@@ -46876,7 +46876,7 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
               { id: "id-protect-016-q3-b", text: "Submit a factual dispute through the agency's official process, request the application and payment status and reference, and retain copies of the evidence and complaint." },
               { id: "id-protect-016-q3-c", text: "Assume the agency has identified the offender and publicly name the person you suspect." }
             ],
-            correctOptionId: "id-protect-016-q3-b"
+            correctOptionId: "id-protect-016-q3-b",
             explanation: "Choose the option that verifies the claim through an independently accessed official channel, protects sensitive information and credentials, and preserves a clear record for follow-up.",
           }
         ]
