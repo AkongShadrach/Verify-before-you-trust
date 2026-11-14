@@ -44296,4 +44296,272 @@ export const CYBERTRUST_STARTER_SCENARIOS: CyberTrustScenarioDraft[] = [
       }
     ]
   },
-];
+  {
+    id: "ct-identity-protection-007",
+    categoryId: "identity-protection",
+    slug: "company-registered-using-your-identity-without-consent",
+    title: "You Discover a Company Was Registered Using Your Identity Without Your Consent",
+    summary: "A business record appears to contain your personal details, although you never agreed to become a company director, shareholder or business owner. Verify the record, protect your identity and request a formal investigation.",
+    scenarioBrief: "You live in Nigeria and receive an unexpected message from someone claiming to be a supplier who says your name appears as a director of a newly registered company. You search the Corporate Affairs Commission (CAC) public company information service using the company name supplied and find a record with a similar name and personal details. You have never agreed to register or manage this business. You do not yet know whether the record is genuine, whether the person is actually you or whether the information has been misunderstood.",
+    learnerContext: "Treat the report and any apparent match as a lead to verify, not proof of who submitted the registration. Independently access the official CAC website and use its current company search or enquiry channels; do not rely on links, phone numbers or agents supplied in the unexpected message. Compare only the information necessary to establish whether the record may relate to you. Do not publish accusations or pay an unofficial intermediary to remove the record. Preserve the search details, date, company name or registration number, correspondence and any official response. If a record appears to use your identity without consent, contact CAC through its independently verified official channels and request its formal process for reporting suspected identity misuse and correcting or disputing inaccurate information. Keep a case reference and written responses. Protect copies of your NIN, passport, signatures and other identity documents, and do not send additional documents to unverified contacts.",
+    difficulty: "intermediate",
+    estimatedMinutes: 8,
+    learningObjectives: [
+      "Recognise possible misuse of personal identity details in company registration records",
+      "Verify an unexpected company record through independently accessed official CAC channels",
+      "Distinguish a possible identity match from confirmed unauthorised registration",
+      "Preserve company search details, correspondence and official case references",
+      "Request formal investigation and correction while avoiding unofficial agents and public accusations"
+    ],
+    moduleSlug: "identity-protection",
+    lessonId: "respond-to-unauthorised-company-registration",
+    xpReward: 140,
+    evidencePrompts: [
+      {
+        id: "id-protect-007-search",
+        promptTitle: "Unexpected company search result",
+        instructions: "Review the fictional search note. Record the company name, registration number, date and the details that appear to match. Do not treat a similar name as conclusive proof of identity misuse.",
+        simulatedEvidence: [
+          {
+            label: "Fictional company search note",
+            simulated: true,
+            content: "[SIMULATED RECORD — FICTIONAL]\nCompany name: Rivergate Supplies Limited\nRegistration number: RC-TRAINING-77421\nSearch date: 14 November 2026\nDisplayed role: Director\nName displayed: Similar to the learner's name\nIdentity match: Not independently confirmed\nTraining note: This fictional record is not a real CAC record."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-007-q1",
+            question: "What does a similar name in a company search result establish?",
+            options: [
+              { id: "id-protect-007-a1", text: "It proves the learner committed company-registration fraud" },
+              { id: "id-protect-007-b1", text: "It is a lead that needs careful identity and record verification through official channels" },
+              { id: "id-protect-007-c1", text: "It proves the supplier who sent the message is responsible" },
+              { id: "id-protect-007-d1", text: "It means the learner should immediately pay an agent" }
+            ],
+            correctOptionId: "id-protect-007-b1",
+            explanation: "A similar name or incomplete public record is not enough to establish that the record belongs to the learner or who submitted it. Verify through official channels and distinguish facts from assumptions."
+          }
+        ]
+      },
+      {
+        id: "id-protect-007-message",
+        promptTitle: "Message from an unfamiliar supplier",
+        instructions: "Review the fictional message and identify why the sender's claims and contact details should be independently checked.",
+        simulatedEvidence: [
+          {
+            label: "Fictional supplier message",
+            simulated: true,
+            content: "[SIMULATED MESSAGE — FICTIONAL]\nSender: Unknown number\nMessage: Your name is listed as a director of Rivergate Supplies Limited. I can help remove it today. Send your NIN slip and pay a processing fee to this personal account.\nVerification status: Sender and offer are unverified."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-007-q2",
+            question: "What is the safest response to the sender offering to remove the record for a fee?",
+            options: [
+              { id: "id-protect-007-a2", text: "Send the NIN slip and pay quickly to prevent further problems" },
+              { id: "id-protect-007-b2", text: "Ask the sender to log in to your CAC account" },
+              { id: "id-protect-007-c2", text: "Do not share documents or pay; independently contact CAC through its official channels" },
+              { id: "id-protect-007-d2", text: "Post the sender's phone number publicly and accuse them of the registration" }
+            ],
+            correctOptionId: "id-protect-007-c2",
+            explanation: "An unsolicited removal offer and request for identity documents or payment are unverified. Use official CAC contact routes and preserve the message as evidence."
+          }
+        ]
+      },
+      {
+        id: "id-protect-007-case",
+        promptTitle: "Formal report and evidence log",
+        instructions: "Review the fictional incident log. Identify the records and follow-up details that should be retained when reporting a suspected inaccurate company record.",
+        simulatedEvidence: [
+          {
+            label: "Fictional incident log",
+            simulated: true,
+            content: "Company name and registration number recorded: Yes\nSearch date and result saved: Yes\nOriginal supplier message preserved: Yes\nOfficial CAC channel independently located: Pending\nFormal report submitted: Pending\nCase reference: Pending\nWritten response: Pending\nIdentity documents sent to unknown sender: No."
+          }
+        ],
+        analysisQuestions: [
+          {
+            id: "id-protect-007-q3",
+            question: "Which action best supports a responsible dispute of a suspected unauthorised company record?",
+            options: [
+              { id: "id-protect-007-a3", text: "Contact CAC through independently verified official channels, submit the relevant evidence through its stated process and retain the case reference and written response" },
+              { id: "id-protect-007-b3", text: "Delete the search result and all messages so nobody can see them" },
+              { id: "id-protect-007-c3", text: "Accuse a person publicly before the registration history is investigated" },
+              { id: "id-protect-007-d3", text: "Send identity documents to whichever agent promises the fastest result" }
+            ],
+            correctOptionId: "id-protect-007-a3",
+            explanation: "A formal report through a verified official channel creates a traceable route for investigation. Preserve the supporting records and avoid unsupported accusations or disclosure to unverified agents."
+          }
+        ]
+      }
+    ],
+    stages: [
+      {
+        id: "id-protect-007-stage-discovery",
+        stageKey: "unexpected-company-record",
+        type: "decision",
+        title: "A company record you do not recognise",
+        prompt: "An unfamiliar supplier says you are listed as a director of a company you never joined. A search result shows a similar name. What should you do first?",
+        isEntry: true,
+        stageOrder: 1,
+        options: [
+          {
+            id: "id-protect-007-discovery-a",
+            optionKey: "trust-message",
+            optionText: "Accept the supplier's explanation and send your NIN slip so they can check the record.",
+            feedback: "Do not disclose identity documents to an unverified sender. The message and the apparent record both need independent checking.",
+            consequence: "You may expose more personal information to someone whose identity and intentions are unknown.",
+            nextStageId: "id-protect-007-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-007-discovery-b",
+            optionKey: "verify-official",
+            optionText: "Save the search details and independently access CAC's official channels to verify whether the record relates to you.",
+            feedback: "Correct. Use independently obtained official channels and treat the apparent match as unconfirmed until checked.",
+            consequence: "You preserve the lead while avoiding further disclosure and unsupported conclusions.",
+            nextStageId: "id-protect-007-stage-verify",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-007-discovery-c",
+            optionKey: "public-accusation",
+            optionText: "Post the company name and accuse a former colleague of stealing your identity.",
+            feedback: "An apparent match does not establish who submitted the registration. Avoid public accusations before the facts are investigated.",
+            consequence: "You risk spreading an unsupported allegation and complicating a proper investigation.",
+            nextStageId: "id-protect-007-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-007-stage-verify",
+        stageKey: "verify-company-record",
+        type: "decision",
+        title: "Verify the record safely",
+        prompt: "You have saved the company name and registration number. The supplier now offers to handle the removal if you pay a fee and send your identity documents. What is the safest next step?",
+        isEntry: false,
+        stageOrder: 2,
+        options: [
+          {
+            id: "id-protect-007-verify-a",
+            optionKey: "pay-agent",
+            optionText: "Pay the supplier and send the requested documents because they already know about the company.",
+            feedback: "Knowing a company name does not authenticate the sender or their authority. Do not pay or share documents with an unverified intermediary.",
+            consequence: "Your money and identity information may be exposed without resolving the record.",
+            nextStageId: "id-protect-007-stage-risk",
+            sortOrder: 1,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-007-verify-b",
+            optionKey: "official-enquiry",
+            optionText: "Ignore the supplier's offer and contact CAC through independently verified official channels to ask how to confirm and dispute the record.",
+            feedback: "Correct. Follow the official enquiry and dispute process, and provide only information requested through the verified channel.",
+            consequence: "You establish a traceable route to confirm the record and learn the proper correction process.",
+            nextStageId: "id-protect-007-stage-safe",
+            sortOrder: 2,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-007-verify-c",
+            optionKey: "delete-evidence",
+            optionText: "Delete the messages and search details because the situation is confusing.",
+            feedback: "Deleting the records may remove useful information needed for verification or a formal report.",
+            consequence: "You lose details that could help an official investigation.",
+            nextStageId: "id-protect-007-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 10
+          }
+        ]
+      },
+      {
+        id: "id-protect-007-stage-report",
+        stageKey: "report-and-preserve",
+        type: "decision",
+        title: "The record appears to match your identity",
+        prompt: "After using an official CAC channel, you are advised that the record may relate to your personal details and that a formal report is appropriate. What should you do?",
+        isEntry: false,
+        stageOrder: 3,
+        options: [
+          {
+            id: "id-protect-007-report-a",
+            optionKey: "formal-report",
+            optionText: "Submit a factual report through the stated official process, attach relevant evidence securely and retain the case reference and written responses.",
+            feedback: "Correct. Keep the report factual, use the official process and retain a clear evidence trail.",
+            consequence: "The concern can be reviewed through a traceable process without unnecessary disclosure.",
+            nextStageId: "id-protect-007-stage-safe",
+            sortOrder: 1,
+            isCorrect: true,
+            riskDelta: -10
+          },
+          {
+            id: "id-protect-007-report-b",
+            optionKey: "send-everything",
+            optionText: "Send copies of every identity document you own to the supplier and all company contacts.",
+            feedback: "Share only what the verified official process requires, and only through its secure channel.",
+            consequence: "Unnecessary distribution increases the exposure of sensitive identity information.",
+            nextStageId: "id-protect-007-stage-risk",
+            sortOrder: 2,
+            isCorrect: false,
+            riskDelta: 25
+          },
+          {
+            id: "id-protect-007-report-c",
+            optionKey: "assume-guilt",
+            optionText: "Name a suspected person publicly and demand that they confess.",
+            feedback: "Do not identify or accuse someone without reliable evidence. Allow the formal process to establish what happened.",
+            consequence: "An unsupported accusation may harm others and distract from correcting the record.",
+            nextStageId: "id-protect-007-stage-caution",
+            sortOrder: 3,
+            isCorrect: false,
+            riskDelta: 15
+          }
+        ]
+      },
+      {
+        id: "id-protect-007-stage-safe",
+        stageKey: "safe-outcome",
+        type: "outcome",
+        title: "You have started a traceable official review",
+        prompt: "You independently verified the relevant CAC contact route, preserved the company search details and original messages, and submitted a factual report through the stated process. You retained the case reference and written responses, shared no documents with the unverified supplier and have not assumed who created the record. Any correction remains subject to the official review.",
+        isEntry: false,
+        stageOrder: 4,
+        options: [],
+        riskOutcomeScore: 5
+      },
+      {
+        id: "id-protect-007-stage-caution",
+        stageKey: "caution-outcome",
+        type: "outcome",
+        title: "Some verification or evidence steps remain incomplete",
+        prompt: "You have not yet established whether the company record belongs to you or who submitted it. Preserve the original search details and messages, avoid public accusations and contact CAC through independently verified official channels to ask about its formal enquiry and dispute process.",
+        isEntry: false,
+        stageOrder: 5,
+        options: [],
+        riskOutcomeScore: 45
+      },
+      {
+        id: "id-protect-007-stage-risk",
+        stageKey: "risk-outcome",
+        type: "outcome",
+        title: "Your identity information may be at greater risk",
+        prompt: "You shared or were about to share sensitive information with an unverified intermediary, or acted on an unconfirmed claim. Stop further disclosure or payment, preserve all messages and transaction details, and contact CAC through independently verified official channels. Explain what was shared and request guidance on the formal review process.",
+        isEntry: false,
+        stageOrder: 6,
+        options: [],
+        riskOutcomeScore: 90
+      }
+    ]
+  },
+];\n
