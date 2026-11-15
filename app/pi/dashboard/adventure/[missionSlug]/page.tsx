@@ -42,6 +42,7 @@ export default function CyberTrustAdventureEpisodePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [complete, setComplete] = useState<Record<string, unknown> | null>(null);
+  const [investigationScore, setInvestigationScore] = useState<Record<string, unknown> | null>(null);
   const [restored, setRestored] = useState(false);
 
   const answeredCount = Object.keys(answers).length;
@@ -158,6 +159,7 @@ export default function CyberTrustAdventureEpisodePage() {
       });
       const result = await readJson(response);
       setComplete(result);
+      setInvestigationScore(result.investigationScore || null);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The episode could not be completed.");
     } finally { setBusy(false); }
@@ -206,6 +208,14 @@ export default function CyberTrustAdventureEpisodePage() {
               <h2>You completed this episode.</h2>
               <p>Your decisions have been recorded. Your reward is part of your unified Pioneer progression.</p>
               <div className={styles.xpAward}><Zap size={20}/><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP AWARDED</span></div>
+              {investigationScore && <section className={styles.debriefScore}>
+                <span className={styles.kicker}>INVESTIGATION PERFORMANCE</span>
+                <div className={styles.scoreHeadline}><strong>{String(investigationScore.total ?? 0)}<small>/100</small></strong><span>{String(investigationScore.grade ?? "Completed")}</span></div>
+                <p>Your score reflects decision quality, evidence collection, investigation discipline and risk containment.</p>
+                <div className={styles.scoreRows}>
+                  {Object.entries((investigationScore.breakdown || {}) as Record<string, Record<string, unknown>>).map(([key, item]) => <div key={key}><span>{key === "decisionQuality" ? "Decision quality" : key === "evidenceCollection" ? "Evidence collection" : key === "investigationDiscipline" ? "Investigation discipline" : "Risk containment"}</span><b>{String(item.score ?? 0)} / {String(item.max ?? 0)}</b></div>)}
+                </div>
+              </section>}
               <Link href="/pi/dashboard/adventure">Return to Adventure library <ArrowRight size={16}/></Link>
             </section>
           ) : (
