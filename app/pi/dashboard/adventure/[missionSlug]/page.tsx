@@ -50,6 +50,10 @@ export default function CyberTrustAdventureEpisodePage() {
   const [incidentReview, setIncidentReview] = useState<Record<string, unknown> | null>(null);
   const [restored, setRestored] = useState(false);
   const [pioneerProgress, setPioneerProgress] = useState<PioneerProgress | null>(null);
+  const [showOpening, setShowOpening] = useState(true);
+  const [openingStage, setOpeningStage] = useState<"identity" | "story">("identity");
+  const [avatarId, setAvatarId] = useState("akong");
+  const [storyStep, setStoryStep] = useState(0);
 
   const refreshPioneerProgress = useCallback(async () => {
     try {
@@ -153,6 +157,7 @@ export default function CyberTrustAdventureEpisodePage() {
           const report = await readJson(reportResponse);
           if (!active) return;
           setComplete(report);
+          setShowOpening(false);
           setInvestigationScore(report.investigationScore || null);
           setIncidentReview(report.incidentReview || null);
           await refreshPioneerProgress();
@@ -216,6 +221,18 @@ export default function CyberTrustAdventureEpisodePage() {
 
   const savedAnswer = challenge ? answers[challenge.id] : undefined;
   const isLast = current === challenges.length - 1;
+  const avatars = [
+    { id: "akong", name: "Akong", role: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg" },
+    { id: "alex", name: "Alex", role: "The Scam Spotter", motto: "Every red flag tells a story.", image: "/character/alex.jpg" },
+    { id: "julia", name: "Julia", role: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "/character/julia.jpg" },
+  ];
+  const selectedAvatar = avatars.find((avatar) => avatar.id === avatarId) || avatars[0];
+  const openingLines = [
+    mission?.briefing || "A new situation needs your attention. Slow down and establish what is really happening.",
+    challenge?.scenario_text || mission?.objective || "Examine the available details before deciding what to do.",
+    "The details matter. Inspect the scene, identify warning signs and separate evidence from assumptions.",
+    mission?.objective || "Your objective: investigate carefully, make safe decisions and protect what matters.",
+  ];
 
   if (error && !mission) return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area"><div className={styles.loadError}><h1>Adventure unavailable</h1><p>{error}</p><Link href="/pi/dashboard/adventure">Return to story library</Link></div></section></main>;
   if (!mission || !challenges.length || !restored) return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area"><div className={styles.loading}><Sparkles/><h2>Preparing your story…</h2><p>Loading your episode and restoring saved progress.</p></div></section></main>;
@@ -289,6 +306,49 @@ export default function CyberTrustAdventureEpisodePage() {
                 </div>
               </section>}
               <Link href="/pi/dashboard/adventure">Return to Adventure library <ArrowRight size={16}/></Link>
+            </section>
+          ) : showOpening ? (
+            <section className={styles.opening}>
+              {openingStage === "identity" ? (
+                <>
+                  <span className={styles.kicker}>YOUR IN-GAME IDENTITY</span>
+                  <h1>Choose your Pioneer character.</h1>
+                  <p className={styles.openingLead}>Select the character who will represent you throughout this field episode. Your Pi identity and saved progress remain unchanged.</p>
+                  <div className={styles.avatarGrid}>
+                    {avatars.map((avatar) => (
+                      <button key={avatar.id} type="button" className={avatarId === avatar.id ? styles.avatarSelected : styles.avatarCard} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
+                        <span className={styles.avatarImage} style={{ backgroundImage: `url("${avatar.image}")` }} />
+                        <strong>{avatar.name}</strong><small>{avatar.role}</small><em>“{avatar.motto}”</em>
+                        {avatarId === avatar.id && <b className={styles.avatarChosen}>SELECTED</b>}
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" className={styles.openingPrimary} onClick={() => { setOpeningStage("story"); setStoryStep(0); }}>Continue to story <ArrowRight size={17}/></button>
+                </>
+              ) : (
+                <>
+                  <div className={styles.openingSceneTop}><span className={styles.kicker}>FICTIONAL ADVENTURE · REAL-WORLD SECURITY LESSONS</span><span className={styles.openingLocation}>FIELD EPISODE</span></div>
+                  <div className={styles.openingCharacter}>
+                    <span className={styles.openingAvatar} style={{ backgroundImage: `url("${selectedAvatar.image}")` }} />
+                    <div><small>YOUR FIELD IDENTITY</small><strong>{selectedAvatar.name}</strong><span>{selectedAvatar.role}</span></div>
+                  </div>
+                  <span className={styles.kicker}>{campaignTitle.toUpperCase()} · FIELD BRIEFING</span>
+                  <h1>{storyStep === 0 ? mission?.title : storyStep === 1 ? "The situation develops." : storyStep === 2 ? "Look beyond the first impression." : "Your mission begins now."}</h1>
+                  <p className={styles.openingStory} aria-live="polite">{openingLines[storyStep]}</p>
+                  <div className={styles.storyProgress} aria-label={`Story section ${storyStep + 1} of ${openingLines.length}`}>
+                    {openingLines.map((_, index) => <span key={index} className={index <= storyStep ? styles.storyProgressActive : ""}/>)}
+                  </div>
+                  <div className={styles.openingActions}>
+                    <button type="button" className={styles.openingSecondary} onClick={() => setOpeningStage("identity")}>Change character</button>
+                    {storyStep > 0 && <button type="button" className={styles.openingSecondary} onClick={() => setStoryStep((value) => Math.max(0, value - 1))}>Back</button>}
+                    {storyStep < openingLines.length - 1 ? (
+                      <button type="button" className={styles.openingPrimary} onClick={() => setStoryStep((value) => Math.min(openingLines.length - 1, value + 1))}>Next <ArrowRight size={17}/></button>
+                    ) : (
+                      <button type="button" className={styles.openingPrimary} onClick={() => setShowOpening(false)}>Enter episode <ArrowRight size={17}/></button>
+                    )}
+                  </div>
+                </>
+              )}
             </section>
           ) : (
             <section className={styles.playArea}>
