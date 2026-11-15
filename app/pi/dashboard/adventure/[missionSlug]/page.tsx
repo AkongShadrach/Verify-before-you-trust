@@ -110,7 +110,16 @@ export default function CyberTrustAdventureEpisodePage() {
         if (!active) return;
         restoreEvents(saved.events || [], episode.challenges || []);
         if (started.attempt.status === "completed") {
-          setComplete({ alreadyCompleted: true, completion: { xpAwarded: started.attempt.xp_awarded || 0 } });
+          // Ask the server for the saved completion and reconstructed debrief.
+          // The completion endpoint is idempotent and does not award XP twice.
+          const reportResponse = await fetch(`/api/pi/adventure/attempts/${started.attempt.id}/complete`, {
+            method: "POST", credentials: "same-origin",
+          });
+          const report = await readJson(reportResponse);
+          if (!active) return;
+          setComplete(report);
+          setInvestigationScore(report.investigationScore || null);
+          setIncidentReview(report.incidentReview || null);
         }
       } catch (cause) {
         if (active) setError(cause instanceof Error ? cause.message : "The episode could not be loaded.");
