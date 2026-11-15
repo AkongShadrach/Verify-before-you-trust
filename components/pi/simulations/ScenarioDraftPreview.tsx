@@ -103,6 +103,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       setEvidenceSteps({});
       setXpAwarded(null);
       completionStartedRef.current = false;
+      setCompletionFailed(false);
     };
     try {
       // Load only this scenario's history. Resume the newest unfinished attempt,
@@ -280,6 +281,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     attemptIdRef.current = null;
     setAttempt(null);
     completionStartedRef.current = false;
+    setCompletionFailed(false);
     try {
       const started = await requestJson("/api/pi/simulations/attempts", {
         method: "POST",
