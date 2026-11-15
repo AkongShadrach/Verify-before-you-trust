@@ -192,14 +192,30 @@ export async function POST(
       return event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
         payload.mission_id === reportMission.id && typeof payload.challenge_id === "string";
     });
-    const sceneReviews = new Set(evidenceRows.map((event) => {
+    const preDecisionKeys = ["source-check", "request-check", "pressure-check"];
+    const preDecisionByChallenge = new Map<string, Set<string>>();
+    for (const event of evidenceRows) {
+      const payload = event.payload as Record<string, unknown>;
+      if (typeof payload.challenge_id !== "string" || typeof payload.step_key !== "string") continue;
+      if (preDecisionKeys.includes(payload.step_key)) {
+        const keys = preDecisionByChallenge.get(payload.challenge_id) || new Set<string>();
+        keys.add(payload.step_key);
+        preDecisionByChallenge.set(payload.challenge_id, keys);
+      }
+    }
+    const fullyInspectedChallenges = new Set([...preDecisionByChallenge.entries()]
+      .filter(([, keys]) => preDecisionKeys.every((key) => keys.has(key)))
+      .map(([challengeId]) => challengeId));
+    const legacySceneReviews = new Set(evidenceRows.map((event) => {
       const payload = event.payload as Record<string, unknown>;
       return payload.step_key === "scene-reviewed" ? payload.challenge_id as string : "";
-    }).filter(Boolean)).size;
+    }).filter(Boolean));
+    const sceneReviews = new Set([...legacySceneReviews, ...fullyInspectedChallenges]).size;
     const branchEvidence = new Set(evidenceRows.map((event) => {
       const payload = event.payload as Record<string, unknown>;
       return typeof payload.challenge_id === "string" && typeof payload.step_key === "string" &&
-        payload.step_key !== "scene-reviewed" ? `${payload.challenge_id}:${payload.step_key}` : "";
+        !["scene-reviewed", ...preDecisionKeys].includes(payload.step_key)
+        ? `${payload.challenge_id}:${payload.step_key}` : "";
     }).filter(Boolean)).size;
     const evidenceCapacity = Number.isInteger(scoreRules.evidenceCapacity)
       ? Number(scoreRules.evidenceCapacity)
