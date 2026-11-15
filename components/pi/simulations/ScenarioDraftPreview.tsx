@@ -183,7 +183,8 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   }, []);
 
   const choose = useCallback(async (option: { id: string; nextStageId: string | null; riskDelta: number }) => {
-    if (!option.nextStageId || !current || !attemptIdRef.current || attempt?.status !== "in_progress") return;
+    if (busyRef.current || !option.nextStageId || !current || !attemptIdRef.current || attempt?.status !== "in_progress") return;
+    busyRef.current = true;
     const previousStageId = currentStageId;
     const previousRisk = riskScore;
     const nextRisk = applySimulationRiskDelta(riskScore, option.riskDelta);
@@ -201,6 +202,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       setRiskScore((active) => active === nextRisk ? previousRisk : active);
       setError(cause instanceof Error ? cause.message : "Your decision was not saved. Please retry.");
     } finally {
+      busyRef.current = false;
       setSaving(false);
     }
   }, [attempt?.status, current, currentStageId, previewStages, riskScore, saveEvent]);
