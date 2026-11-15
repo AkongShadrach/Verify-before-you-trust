@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     if (!campaign) return fail("The episode campaign is not available.", 404);
 
     const { data: challengeRows, error: challengeError } = await client.from("challenge_definitions")
-      .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds")
+      .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,correct_choice_index,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds")
       .eq("mission_id", mission.id).eq("active", true)
       .order("mission_order", { ascending: true });
     if (challengeError) throw challengeError;
@@ -143,7 +143,11 @@ export async function POST(request: NextRequest) {
       resumed: Boolean(started && typeof started === "object" && "resumed" in started && started.resumed),
       campaign: savedSnapshot.campaign || campaign,
       mission: savedSnapshot.mission || mission,
-      challenges: Array.isArray(savedSnapshot.challenges) ? savedSnapshot.challenges : currentSnapshot.challenges,
+      challenges: (Array.isArray(savedSnapshot.challenges) ? savedSnapshot.challenges : currentSnapshot.challenges)
+        .map((challenge) => {
+          const { correct_choice_index: _answerKey, ...publicChallenge } = challenge as Record<string, unknown>;
+          return publicChallenge;
+        }),
     }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
     console.error("[Pi Adventure] Attempt start failed:", cause);
