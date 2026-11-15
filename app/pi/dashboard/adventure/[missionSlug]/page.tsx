@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import styles from "./episode.module.css";
+import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience, unlockGameAudio } from "./general-game-audio";
 
 
 const PRE_DECISION_EVIDENCE = [
@@ -60,6 +61,15 @@ export default function CyberTrustAdventureEpisodePage() {
   const [openingStage, setOpeningStage] = useState<"identity" | "story">("identity");
   const [avatarId, setAvatarId] = useState("akong");
   const [storyStep, setStoryStep] = useState(0);
+  const [soundOn, setSoundOn] = useState(true);
+
+  useEffect(() => {
+    setGameAudioEnabled(soundOn);
+    if (!soundOn) { stopGameAmbience(); return; }
+    playGameAmbience(showOpening ? "cinematic" : "gameplay");
+  }, [soundOn, showOpening]);
+
+  useEffect(() => () => stopGameAmbience(), []);
 
   useEffect(() => {
     try {
@@ -195,6 +205,7 @@ export default function CyberTrustAdventureEpisodePage() {
       });
       const result = await readJson(response);
       setAnswers((old) => ({ ...old, [challenge.id]: result.answer }));
+      playGameSound(result.answer?.isCorrect ? "correct" : "incorrect");
       if (Number.isInteger(result.answer?.riskScore)) setRiskScore(result.answer.riskScore);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Your answer could not be saved.");
@@ -211,6 +222,7 @@ export default function CyberTrustAdventureEpisodePage() {
       });
       await readJson(response);
       setEvidence((old) => ({ ...old, [`${challenge.id}:${stepKey}`]: true }));
+      playGameSound("unlock");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The evidence step could not be saved.");
     } finally { setBusy(false); }
@@ -225,6 +237,7 @@ export default function CyberTrustAdventureEpisodePage() {
       });
       const result = await readJson(response);
       setComplete(result);
+      playGameSound("complete");
       setInvestigationScore(result.investigationScore || null);
       setIncidentReview(result.incidentReview || null);
       await refreshPioneerProgress();
@@ -260,6 +273,7 @@ export default function CyberTrustAdventureEpisodePage() {
         <header className={styles.topbar}>
           <Link href="/pi/dashboard/adventure"><ArrowLeft size={16}/> Story library</Link>
           <span><ShieldCheck size={15}/> PIONEER ADVENTURE</span>
+          <button type="button" className={styles.soundToggle} onClick={() => { if (!soundOn) unlockGameAudio(); else setGameAudioEnabled(false); setSoundOn((value) => !value); }} aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>{soundOn ? <Volume2 size={17}/> : <VolumeX size={17}/>} {soundOn ? "Sound on" : "Sound off"}</button>
         </header>
         <div className={styles.wrap}>
           <section className={styles.briefing}>
@@ -339,7 +353,7 @@ export default function CyberTrustAdventureEpisodePage() {
                       </button>
                     ))}
                   </div>
-                  <button type="button" className={styles.openingPrimary} onClick={() => { setOpeningStage("story"); setStoryStep(0); }}>Continue to story <ArrowRight size={17}/></button>
+                  <button type="button" className={styles.openingPrimary} onClick={() => { unlockGameAudio(); playGameSound("startEpisode"); setOpeningStage("story"); setStoryStep(0); }}>Continue to story <ArrowRight size={17}/></button>
                 </>
               ) : (
                 <>
@@ -360,7 +374,7 @@ export default function CyberTrustAdventureEpisodePage() {
                     {storyStep < openingLines.length - 1 ? (
                       <button type="button" className={styles.openingPrimary} onClick={() => setStoryStep((value) => Math.min(openingLines.length - 1, value + 1))}>Next <ArrowRight size={17}/></button>
                     ) : (
-                      <button type="button" className={styles.openingPrimary} onClick={() => setShowOpening(false)}>Enter episode <ArrowRight size={17}/></button>
+                      <button type="button" className={styles.openingPrimary} onClick={() => { unlockGameAudio(); playGameSound("enterChallenge"); setShowOpening(false); }}>Enter episode <ArrowRight size={17}/></button>
                     )}
                   </div>
                 </>
