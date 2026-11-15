@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { getAdventureBranch } from "@/lib/pi-adventure/branching-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -115,7 +116,7 @@ export async function POST(
     }
 
     const { data: challenges, error: challengesError } = await client.from("challenge_definitions")
-      .select("id").eq("mission_id", mission.id).eq("active", true);
+      .select("id,slug").eq("mission_id", mission.id).eq("active", true);
     if (challengesError) throw challengesError;
     if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
 
@@ -128,11 +129,12 @@ export async function POST(
 
     const eventKeys = challenges.map((challenge) => `challenge:${challenge.id}`);
     const { data: answerEvents, error: eventsError } = await client.from("cybertrust_pi_simulation_events")
-      .select("event_key,event_type,payload")
+      .select("event_key,event_type,payload,sequence_number")
       .eq("attempt_id", attemptId)
       .eq("pi_uid", session.uid)
       .eq("event_type", "decision")
-      .in("event_key", eventKeys);
+      .in("event_key", eventKeys)
+      .order("sequence_number", { ascending: true });
     if (eventsError) throw eventsError;
 
     const answered = new Set<string>();
@@ -175,9 +177,13 @@ export async function POST(
       return typeof payload.challenge_id === "string" && typeof payload.step_key === "string" &&
         payload.step_key !== "scene-reviewed" ? `${payload.challenge_id}:${payload.step_key}` : "";
     }).filter(Boolean)).size;
-    const evidenceCapacity = challenges.length * 2;
+    const evidenceCapacity = challenges.reduce((total, challenge) => {
+      const controlled = getAdventureBranch(challenge.slug || "", true);
+      const exposed = getAdventureBranch(challenge.slug || "", false);
+      return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
+    }, 0);
     const decisionPoints = Math.round((correctDecisions / challenges.length) * 50);
-    const evidencePoints = Math.round((branchEvidence / evidenceCapacity) * 30);
+    const evidencePoints = evidenceCapacity > 0 ? Math.round((branchEvidence / evidenceCapacity) * 30) : 0;
     const inspectionPoints = Math.round((sceneReviews / challenges.length) * 10);
     const lastDecision = [...decisionRows].reverse().find((event) => {
       const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
