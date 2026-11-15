@@ -293,7 +293,11 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
   useEffect(() => {
     if (!isTerminal || attempt?.status !== "in_progress" || loading) return;
     const frame = requestAnimationFrame(() => {
-      completionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const target = completionRef.current;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const desiredTop = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+      window.scrollTo({ top: Math.max(0, desiredTop), behavior: "smooth" });
     });
     return () => cancelAnimationFrame(frame);
   }, [isTerminal, attempt?.status, loading]);
@@ -348,7 +352,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
       : "The situation is now highly dangerous. Immediate protective action is needed.";
 
   return (
-    <section className="ct-sim-preview" aria-label="Scenario learner experience">
+    <section className={"ct-sim-preview" + (isTerminal && attempt?.status === "in_progress" ? " ct-sim-calculating" : "")} aria-label="Scenario learner experience">
       <div className="ct-sim-preview-header">
         <div>
           <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION</span>
@@ -478,7 +482,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
           {current.title && <h3>{current.title}</h3>}
           <p className="ct-sim-preview-prompt">{current.prompt}</p>
           {isTerminal ? (
-            <div ref={completionRef} className="ct-sim-preview-terminal" aria-live="polite" style={{ scrollMarginTop: "124px" }}>
+            <div ref={completionRef} className="ct-sim-preview-terminal" aria-live="polite" style={{ scrollMarginTop: "0px" }}>
               {attempt?.status === "completed" ? (
                 <>
                   <strong>Mission accomplished</strong>
