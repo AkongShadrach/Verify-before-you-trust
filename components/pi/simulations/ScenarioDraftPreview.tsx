@@ -451,7 +451,11 @@ export default function ScenarioDraftPreview({ draft }: Props) {
             <div className="ct-sim-preview-terminal">
               <strong>{attempt?.status === "completed" ? "Mission accomplished" : "Scenario outcome reached"}</strong>
               <p>{attempt?.status === "completed" ? "Your completion has been recorded." : "Your result is being securely recorded."}</p>
-              {attempt?.status === "completed" && typeof xpAwarded === "number" && <p><strong>+{xpAwarded} XP</strong> awarded for this attempt.</p>}
+              {attempt?.status === "completed" && typeof xpAwarded === "number" && (
+                xpAwarded > 0
+                  ? <p><strong>+{xpAwarded} XP</strong> awarded for your first successful completion of this simulation.</p>
+                  : <p>You have already earned this simulation's XP reward. This replay is recorded without awarding duplicate XP.</p>
+              )}
             </div>
           ) : (
             <div className="ct-sim-preview-options">
