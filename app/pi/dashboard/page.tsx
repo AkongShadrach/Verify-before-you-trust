@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings, FlaskConical } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
-type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number };
+type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };
 
 const navItems = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
@@ -51,7 +51,7 @@ export default function CyberTrustDashboardPage() {
         }
         if (active) {
           setUser(data.user);
-          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0 });
+          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0 });
         }
       })
       .catch(() => {
@@ -134,7 +134,7 @@ export default function CyberTrustDashboardPage() {
           <section className="ct-home-stats" aria-label="Your CyberTrust progress">
             <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>Total experience</strong><span>Level {progress?.current_level ?? "—"}</span></div><b>{progress ? `${progress.total_xp.toLocaleString()} XP` : "—"}</b></article>
             <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Lessons completed</strong><span>{progress?.lessons_started ?? "—"} lessons started</span></div><b>{progress?.lessons_completed ?? "—"}</b></article>
-            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><ShieldCheck size={21}/></span><div><strong>Simulations completed</strong><span>{progress?.challenges_attempted ?? "—"} attempts recorded</span></div><b>{progress?.challenges_completed ?? "—"}</b></article>
+            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><FlaskConical size={21}/></span><div><strong>Simulations completed</strong><span>{progress?.simulations_started ?? "—"} unique scenarios started</span></div><b>{progress?.simulations_completed ?? "—"}</b></article>
           </section>
 
           <section className="ct-home-section">
@@ -158,7 +158,7 @@ export default function CyberTrustDashboardPage() {
             <div className="ct-home-progress-card">
               <span className="ct-eyebrow">YOUR JOURNEY</span>
               <h2>Your journey is underway</h2>
-              <p>You have completed {progress?.lessons_completed ?? 0} lessons and recorded {progress?.challenges_attempted ?? 0} security challenge attempts. Keep learning and practising to build your CyberTrust record.</p>
+              <p>You have completed {progress?.lessons_completed ?? 0} lessons and started {progress?.simulations_started ?? 0} unique simulations. Keep learning and practising to build your CyberTrust record.</p>
               <Link href="/pi/dashboard/profile">See your profile <span>→</span></Link>
             </div>
           </section>
