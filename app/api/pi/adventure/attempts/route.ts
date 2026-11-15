@@ -117,6 +117,10 @@ export async function POST(request: NextRequest) {
       challenges: challengeRows.map((challenge) => ({
         ...challenge,
         options: Array.isArray(challenge.options) ? challenge.options : [],
+        branching_content: {
+          controlled: getAdventureBranch(challenge.slug || "", true),
+          exposed: getAdventureBranch(challenge.slug || "", false),
+        },
       })),
     };
     // The unique event key makes the first snapshot immutable when an attempt is resumed.
@@ -147,6 +151,7 @@ export async function POST(request: NextRequest) {
         .map((challenge) => {
           const publicChallenge = { ...(challenge as Record<string, unknown>) };
           delete publicChallenge.correct_choice_index;
+          delete publicChallenge.branching_content;
           return publicChallenge;
         }),
     }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
