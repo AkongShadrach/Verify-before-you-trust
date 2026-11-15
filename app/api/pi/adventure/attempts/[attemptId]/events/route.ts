@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { getAdventureEvidence } from "@/lib/pi-adventure/branching-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -162,6 +163,17 @@ export async function POST(
     let payload: Record<string, unknown>;
 
     if (action === "opened") {
+      if (stepKey !== "scene-reviewed") {
+        const { data: decision, error: decisionError } = await client.from("cybertrust_pi_simulation_events")
+          .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challenge.id}`).maybeSingle();
+        if (decisionError) throw decisionError;
+        const decisionPayload = decision?.payload && typeof decision.payload === "object"
+          ? decision.payload as Record<string, unknown> : {};
+        const branchPath = decisionPayload.is_correct === true ? "controlled" : decisionPayload.is_correct === false ? "exposed" : null;
+        if (!branchPath || !getAdventureEvidence(challenge.slug || "", branchPath, stepKey as string)) {
+          return fail("That evidence is not available on this decision path.", 409);
+        }
+      }
       eventKey = `evidence-step:${challenge.id}:${stepKey}`;
       eventType = "evidence_step";
       payload = {
