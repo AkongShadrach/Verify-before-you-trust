@@ -145,7 +145,8 @@ export async function POST(request: NextRequest) {
       mission: savedSnapshot.mission || mission,
       challenges: (Array.isArray(savedSnapshot.challenges) ? savedSnapshot.challenges : currentSnapshot.challenges)
         .map((challenge) => {
-          const { correct_choice_index: _answerKey, ...publicChallenge } = challenge as Record<string, unknown>;
+          const publicChallenge = { ...(challenge as Record<string, unknown>) };
+          delete publicChallenge.correct_choice_index;
           return publicChallenge;
         }),
     }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
