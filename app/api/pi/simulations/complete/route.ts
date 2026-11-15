@@ -100,9 +100,23 @@ export async function POST(request: NextRequest) {
     if (!entry) return fail("This simulation has no valid entry stage.", 409);
     let currentStageId: string = entry.id;
     let finalRiskScore = SIMULATION_STARTING_RISK;
+    const acceptedDecisionByStage = new Map<string, string>();
     for (const event of events ?? []) {
       if (event.event_type !== "decision") continue;
-      if (event.stage_id !== currentStageId || !event.option_id) {
+      if (!event.stage_id || !event.option_id) {
+        return fail("The saved decision path contains an incomplete choice.", 409);
+      }
+
+      // Network retries or rapid repeated taps can persist the same choice twice.
+      // Treat an identical replay as idempotent; conflicting choices for one
+      // stage remain invalid and cannot manipulate the server-verified path.
+      const priorOptionId = acceptedDecisionByStage.get(event.stage_id);
+      if (priorOptionId) {
+        if (priorOptionId === event.option_id) continue;
+        return fail("The saved decision path contains conflicting choices for one stage.", 409);
+      }
+
+      if (event.stage_id !== currentStageId) {
         return fail("The saved decision path could not be verified. Resume the simulation and continue from its current stage.", 409);
       }
       const stage = scenario.stages.find((item) => item.id === currentStageId);
@@ -110,6 +124,7 @@ export async function POST(request: NextRequest) {
       if (!stage || stage.type !== "decision" || !option?.nextStageId) {
         return fail("The saved decision path contains an invalid choice.", 409);
       }
+      acceptedDecisionByStage.set(event.stage_id, event.option_id);
       const delta = typeof option.riskDelta === "number"
         ? option.riskDelta
         : option.isCorrect ? -12 : 18;
