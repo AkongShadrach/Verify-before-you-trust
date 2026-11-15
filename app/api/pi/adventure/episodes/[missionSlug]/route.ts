@@ -83,25 +83,25 @@ export async function GET(
     if (missionError) throw missionError;
     if (!mission) return fail("This episode is not available.", 404);
 
-    // Inactive episodes are visible only as read-only history to a Pioneer who completed them.
+    // A completed attempt can always be reopened as read-only history, even after content retirement.
     let completedAttempt: { id: string; status: string } | null = null;
-    if (mission.active !== true) {
-      const { data: historicalAttempts, error: historicalError } = await client
-        .from("cybertrust_pi_simulation_attempts")
-        .select("id,status,scenario_id,scenario_category,metadata")
-        .eq("pi_uid", session.uid)
-        .eq("scenario_id", `adventure:${mission.id}`)
-        .eq("scenario_category", "cybertrust_adventure")
-        .eq("status", "completed")
-        .limit(1);
-      if (historicalError) throw historicalError;
-      const ownedCompleted = (historicalAttempts || []).find((item) => {
-        const metadata = item.metadata && typeof item.metadata === "object"
-          ? item.metadata as Record<string, unknown> : {};
-        return metadata.source === "cybertrust_adventure" && metadata.mission_id === mission.id;
-      });
-      if (!ownedCompleted) return fail("This episode is no longer available.", 404);
-      completedAttempt = { id: ownedCompleted.id, status: ownedCompleted.status };
+    const { data: historicalAttempts, error: historicalError } = await client
+      .from("cybertrust_pi_simulation_attempts")
+      .select("id,status,scenario_id,scenario_category,metadata")
+      .eq("pi_uid", session.uid)
+      .eq("scenario_id", `adventure:${mission.id}`)
+      .eq("scenario_category", "cybertrust_adventure")
+      .eq("status", "completed")
+      .limit(1);
+    if (historicalError) throw historicalError;
+    const ownedCompleted = (historicalAttempts || []).find((item) => {
+      const metadata = item.metadata && typeof item.metadata === "object"
+        ? item.metadata as Record<string, unknown> : {};
+      return metadata.source === "cybertrust_adventure" && metadata.mission_id === mission.id;
+    });
+    if (ownedCompleted) completedAttempt = { id: ownedCompleted.id, status: ownedCompleted.status };
+    if (mission.active !== true && !completedAttempt) {
+      return fail("This episode is no longer available.", 404);
     }
 
     const [{ data: campaign, error: campaignError }, { data: challengeRows, error: challengesError }] =
@@ -118,12 +118,13 @@ export async function GET(
 
     if (campaignError) throw campaignError;
     if (challengesError) throw challengesError;
-    if (!campaign || (mission.active === true && campaign.active === false)) {
+    const isHistoricalView = Boolean(completedAttempt) && (mission.active !== true || campaign?.active !== true);
+    if (!campaign || (campaign.active !== true && !completedAttempt)) {
       return fail("The episode campaign is not available.", 404);
     }
-    const challenges = mission.active === true
-      ? (challengeRows || []).filter((item) => item.active === true)
-      : (challengeRows || []);
+    const challenges = isHistoricalView
+      ? (challengeRows || [])
+      : (challengeRows || []).filter((item) => item.active === true);
 
     const safeChallenges = (challenges ?? []).map((challenge) => ({
       ...challenge,
