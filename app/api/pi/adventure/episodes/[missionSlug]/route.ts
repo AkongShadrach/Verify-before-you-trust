@@ -130,14 +130,31 @@ export async function GET(
       ...challenge,
       options: Array.isArray(challenge.options) ? challenge.options : [],
     }));
+    let responseMission = mission;
+    let responseCampaign = campaign;
+    let responseChallenges = safeChallenges;
+    if (completedAttempt) {
+      const { data: snapshotEvent, error: snapshotError } = await client.from("cybertrust_pi_simulation_events")
+        .select("payload").eq("attempt_id", completedAttempt.id).eq("event_key", "episode:snapshot").maybeSingle();
+      if (snapshotError) throw snapshotError;
+      const snapshotPayload = snapshotEvent?.payload && typeof snapshotEvent.payload === "object"
+        ? snapshotEvent.payload as Record<string, unknown> : {};
+      const snapshot = snapshotPayload.snapshot && typeof snapshotPayload.snapshot === "object"
+        ? snapshotPayload.snapshot as Record<string, unknown> : null;
+      if (snapshot && snapshotPayload.source === "cybertrust_adventure" && snapshotPayload.mission_id === mission.id) {
+        if (snapshot.mission && typeof snapshot.mission === "object") responseMission = snapshot.mission as typeof mission;
+        if (snapshot.campaign && typeof snapshot.campaign === "object") responseCampaign = snapshot.campaign as typeof campaign;
+        if (Array.isArray(snapshot.challenges)) responseChallenges = snapshot.challenges as typeof safeChallenges;
+      }
+    }
 
     return NextResponse.json(
       {
         pioneer: { uid: session.uid, username: session.username },
-        campaign,
-        mission,
+        campaign: responseCampaign,
+        mission: responseMission,
         completedAttempt,
-        challenges: safeChallenges,
+        challenges: responseChallenges,
       },
       { headers: { "Cache-Control": "private, no-store" } },
     );
