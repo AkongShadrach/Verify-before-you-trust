@@ -253,11 +253,20 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     setCompletionFailed(false);
     setSaving(true);
     setError(null);
+    const completionStartedAt = Date.now();
     try {
       // Wait until every decision/evidence write already triggered by the
       // learner has settled before the server validates and completes the path.
       await eventQueueRef.current;
       const result = await requestJson("/api/pi/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
+
+      // Keep the result-processing animation visible for at least 3 seconds.
+      // If the server takes longer, show the result as soon as it responds.
+      const remainingDisplayTime = Math.max(0, 3000 - (Date.now() - completionStartedAt));
+      if (remainingDisplayTime > 0) {
+        await new Promise((resolve) => window.setTimeout(resolve, remainingDisplayTime));
+      }
+
       setAttempt((previous) => previous ? { ...previous, status: "completed", xp_awarded: typeof result.xpAwarded === "number" ? result.xpAwarded : previous.xp_awarded } : previous);
       setXpAwarded(typeof result.xpAwarded === "number" ? result.xpAwarded : null);
       setCompletionFailed(false);
