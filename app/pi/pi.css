@@ -1171,7 +1171,7 @@
 /* CyberTrust Simulation Centre — reusable learner-style draft preview */
 .ct-sim-preview{width:100%;max-width:900px;margin:0 auto;padding:24px;border:1px solid rgba(120,166,190,.22);border-radius:18px;background:linear-gradient(145deg,#102a3a,#0a1d2a);color:#eaf2f8}
 .ct-sim-preview-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
-.ct-sim-preview-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#70d6cc;font-size:.68rem;font-weight:850;letter-spacing:.13em}
+.ct-sim-preview-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#70d6cc;font-size:.68rem;font-weight:850;letter-spacing:.13em}.ct-sim-preview-eyebrow{flex-wrap:wrap;row-gap:5px}.ct-sim-preview-eyebrow>span{opacity:.65}
 .ct-sim-preview-header h2{margin:13px 0 7px;color:#fff;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.035em}
 .ct-sim-preview-header p{margin:0;color:#a9bdcb;line-height:1.65}
 .ct-sim-preview-difficulty{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(83,198,189,.3);border-radius:999px;color:#8fe0d7;font-size:.72rem;text-transform:capitalize}
