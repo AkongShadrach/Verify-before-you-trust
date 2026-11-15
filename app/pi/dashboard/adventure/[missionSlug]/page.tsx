@@ -316,7 +316,7 @@ export default function CyberTrustAdventureEpisodePage() {
                   <p className={styles.openingLead}>Select the character who will represent you throughout this field episode. Your Pi identity and saved progress remain unchanged.</p>
                   <div className={styles.avatarGrid}>
                     {avatars.map((avatar) => (
-                      <button key={avatar.id} type="button" className={avatarId === avatar.id ? styles.avatarSelected : styles.avatarCard} onClick={() => setAvatarId(avatar.id)} aria-pressed={avatarId === avatar.id}>
+                      <button key={avatar.id} type="button" className={avatarId === avatar.id ? styles.avatarSelected : styles.avatarCard} onClick={() => { setAvatarId(avatar.id); try { window.localStorage.setItem("vbyt-game-avatar-v1", avatar.id); } catch {} }} aria-pressed={avatarId === avatar.id}>
                         <span className={styles.avatarImage} style={{ backgroundImage: `url("${avatar.image}")` }} />
                         <strong>{avatar.name}</strong><small>{avatar.role}</small><em>“{avatar.motto}”</em>
                         {avatarId === avatar.id && <b className={styles.avatarChosen}>SELECTED</b>}
