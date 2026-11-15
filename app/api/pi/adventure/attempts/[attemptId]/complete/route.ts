@@ -116,7 +116,7 @@ export async function POST(
     }
 
     const { data: challenges, error: challengesError } = await client.from("challenge_definitions")
-      .select("id,slug").eq("mission_id", mission.id).eq("active", true);
+      .select("id,slug,title,options,explanation,warning_signs,mission_order").eq("mission_id", mission.id).eq("active", true).order("mission_order", { ascending: true });
     if (challengesError) throw challengesError;
     if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
 
@@ -205,6 +205,58 @@ export async function POST(
       },
     };
 
+    const incidentTimeline = challenges.map((challenge) => {
+      const event = decisionRows.find((row) => {
+        const payload = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
+        return payload.challenge_id === challenge.id;
+      });
+      const payload = event?.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
+      const selectedIndex = Number(payload.selected_index);
+      const options = Array.isArray(challenge.options) ? challenge.options : [];
+      const selectedOption = Number.isInteger(selectedIndex) ? options[selectedIndex] : null;
+      const evidenceForStage = evidenceRows.filter((row) => {
+        const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
+        return item.challenge_id === challenge.id && typeof item.step_key === "string" && item.step_key !== "scene-reviewed";
+      }).map((row) => {
+        const item = row.payload as Record<string, unknown>;
+        const branch = getAdventureBranch(challenge.slug || "", payload.is_correct === true);
+        const evidenceItem = branch?.followUpEvidence.find((candidate) => candidate.key === item.step_key);
+        return evidenceItem ? { title: evidenceItem.title, detail: evidenceItem.detail } : null;
+      }).filter((item): item is { title: string; detail: string } => Boolean(item));
+      const warnings = Array.isArray(challenge.warning_signs)
+        ? challenge.warning_signs.filter((item): item is string => typeof item === "string") : [];
+      return {
+        order: challenge.mission_order,
+        title: challenge.title,
+        answered: Boolean(event),
+        isCorrect: payload.is_correct === true,
+        selectedAnswer: typeof selectedOption === "string" ? selectedOption :
+          selectedOption && typeof selectedOption === "object" && "label" in selectedOption
+            ? String((selectedOption as { label: unknown }).label) : "No answer recorded",
+        explanation: challenge.explanation || "",
+        branchTitle: payload.branch && typeof payload.branch === "object" &&
+          typeof (payload.branch as Record<string, unknown>).title === "string"
+            ? String((payload.branch as Record<string, unknown>).title) : "",
+        consequence: typeof payload.consequence === "string" ? payload.consequence : "",
+        riskBefore: Number.isInteger(payload.risk_before) ? Number(payload.risk_before) : null,
+        riskAfter: Number.isInteger(payload.risk_after) ? Number(payload.risk_after) : null,
+        warningSigns: warnings,
+        evidence: evidenceForStage,
+      };
+    });
+    const missedWarningSigns = incidentTimeline.filter((item) => !item.isCorrect)
+      .flatMap((item) => item.warningSigns.map((warning) => ({ stage: item.title, warning })));
+    const incidentReview = {
+      summary: missedWarningSigns.length
+        ? "The incident was completed, but some decisions left warning signs insufficiently addressed. Review the timeline to see where exposure increased and how it could have been contained."
+        : "The recorded decisions followed the safer response options. Review the timeline and evidence trail to reinforce the investigation process.",
+      timeline: incidentTimeline,
+      missedWarningSigns,
+      evidenceCount: branchEvidence,
+      inspectedScenes: sceneReviews,
+      finalRisk,
+    };
+
     const missingCount = challenges.filter((challenge) => !answered.has(challenge.id)).length;
     if (missingCount > 0) {
       return NextResponse.json({
@@ -244,6 +296,7 @@ export async function POST(
       mission: { id: mission.id, slug: mission.slug, title: mission.title },
       completion,
       investigationScore,
+      incidentReview,
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
     console.error("[Pi Adventure] Episode completion failed:", cause);
