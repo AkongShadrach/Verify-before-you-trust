@@ -147,6 +147,58 @@ export async function POST(
       }
     }
 
+    const { data: investigationEvents, error: investigationError } = await client.from("cybertrust_pi_simulation_events")
+      .select("event_type,event_key,payload").eq("attempt_id", attemptId).eq("pi_uid", session.uid)
+      .in("event_type", ["decision", "evidence_step"]);
+    if (investigationError) throw investigationError;
+
+    const decisionRows = (answerEvents ?? []).filter((event) => {
+      const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
+      return payload.source === "cybertrust_adventure" && payload.mission_id === mission.id &&
+        typeof payload.challenge_id === "string" && event.event_key === `challenge:${payload.challenge_id}`;
+    });
+    const correctDecisions = decisionRows.filter((event) => {
+      const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
+      return payload.is_correct === true;
+    }).length;
+    const evidenceRows = (investigationEvents ?? []).filter((event) => {
+      const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
+      return event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
+        payload.mission_id === mission.id && typeof payload.challenge_id === "string";
+    });
+    const sceneReviews = new Set(evidenceRows.map((event) => {
+      const payload = event.payload as Record<string, unknown>;
+      return payload.step_key === "scene-reviewed" ? payload.challenge_id as string : "";
+    }).filter(Boolean)).size;
+    const branchEvidence = new Set(evidenceRows.map((event) => {
+      const payload = event.payload as Record<string, unknown>;
+      return typeof payload.challenge_id === "string" && typeof payload.step_key === "string" &&
+        payload.step_key !== "scene-reviewed" ? `${payload.challenge_id}:${payload.step_key}` : "";
+    }).filter(Boolean)).size;
+    const evidenceCapacity = challenges.length * 2;
+    const decisionPoints = Math.round((correctDecisions / challenges.length) * 50);
+    const evidencePoints = Math.round((branchEvidence / evidenceCapacity) * 30);
+    const inspectionPoints = Math.round((sceneReviews / challenges.length) * 10);
+    const lastDecision = [...decisionRows].reverse().find((event) => {
+      const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
+      return Number.isInteger(payload.risk_after);
+    });
+    const finalRisk = lastDecision?.payload && typeof lastDecision.payload === "object"
+      ? Number((lastDecision.payload as Record<string, unknown>).risk_after) : 30;
+    const containmentPoints = Math.round(Math.max(0, Math.min(100, 100 - finalRisk)) / 10);
+    const scoreTotal = decisionPoints + evidencePoints + inspectionPoints + containmentPoints;
+    const investigationScore = {
+      total: Math.max(0, Math.min(100, scoreTotal)),
+      grade: correctDecisions === challenges.length && branchEvidence >= evidenceCapacity * 0.75 && finalRisk <= 30
+        ? "Excellent" : scoreTotal >= 70 ? "Strong" : scoreTotal >= 45 ? "Developing" : "Needs practice",
+      breakdown: {
+        decisionQuality: { score: decisionPoints, max: 50, correct: correctDecisions, total: challenges.length },
+        evidenceCollection: { score: evidencePoints, max: 30, collected: branchEvidence, available: evidenceCapacity },
+        investigationDiscipline: { score: inspectionPoints, max: 10, inspected: sceneReviews, total: challenges.length },
+        riskContainment: { score: containmentPoints, max: 10, finalRisk },
+      },
+    };
+
     const missingCount = challenges.filter((challenge) => !answered.has(challenge.id)).length;
     if (missingCount > 0) {
       return NextResponse.json({
@@ -185,6 +237,7 @@ export async function POST(
       alreadyCompleted: false,
       mission: { id: mission.id, slug: mission.slug, title: mission.title },
       completion,
+      investigationScore,
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
     console.error("[Pi Adventure] Episode completion failed:", cause);
