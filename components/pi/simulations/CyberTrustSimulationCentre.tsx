@@ -121,61 +121,64 @@ export default function CyberTrustSimulationCentrePage() {
     router.push("/pi/dashboard/simulations?category=" + encodeURIComponent(category));
   }
 
-  // Restore both the selected domain and its position in the horizontal rail.
-  // Also bring the rail back into the visible phone viewport. Retry briefly
-  // while the library mounts so an early route-state render cannot consume it.
+  // Restore the selected domain from the URL, not component refs: Next.js may
+  // remount this page when returning from a scenario, which resets all refs.
+  // Explicitly set scrollLeft on the horizontal rail to avoid nested
+  // scrollIntoView behaviour being intercepted by the page/dashboard scroller.
   useEffect(() => {
-    if (routeScenarioSlug || active || !returningToLibraryRef.current) return;
-    const restoredCategory = categories.some((item) => item.id === returnCategoryRef.current)
-      ? returnCategoryRef.current!
-      : categories.some((item) => item.id === routeCategory) ? routeCategory! : category;
-
+    if (routeScenarioSlug || active || !categories.some((item) => item.id === routeCategory)) return;
+    const restoredCategory = routeCategory!;
     if (restoredCategory !== category) {
       setCategory(restoredCategory);
       return;
     }
 
-    let frame = 0;
-    let attempts = 0;
     let cancelled = false;
+    let frameA = 0;
+    let frameB = 0;
+    let frameC = 0;
+    let attempts = 0;
+
     const restoreDomainPosition = () => {
       if (cancelled) return;
       const row = categoryRowRef.current;
       const selected = row?.querySelector<HTMLButtonElement>(`button[data-category-id="${restoredCategory}"]`);
-      if (!row || !selected) {
-        if (attempts++ < 12) frame = requestAnimationFrame(restoreDomainPosition);
+      if (!row || !selected || row.clientWidth === 0) {
+        if (attempts++ < 30) frameA = requestAnimationFrame(restoreDomainPosition);
         return;
       }
 
-      // Restore the page vertically first so the domain rail is in the viewport.
-      row.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      // Bring the entire horizontal rail into the visible page viewport.
+      row.scrollIntoView({ behavior: "auto", block: "center" });
 
-      // Scroll the selected chip itself into the centre of its horizontal rail.
-      // scrollIntoView targets the actual nested overflow container, avoiding
-      // offset calculations that can be wrong after route/layout restoration.
-      requestAnimationFrame(() => {
+      const alignSelectedChip = (behavior: ScrollBehavior) => {
         if (cancelled) return;
-        selected.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        const rowRect = row.getBoundingClientRect();
+        const chipRect = selected.getBoundingClientRect();
+        const chipLeftInRail = chipRect.left - rowRect.left + row.scrollLeft;
+        const desiredLeft = chipLeftInRail - (row.clientWidth - selected.clientWidth) / 2;
+        const maxLeft = Math.max(0, row.scrollWidth - row.clientWidth);
+        const targetLeft = Math.max(0, Math.min(desiredLeft, maxLeft));
 
-        // A second alignment pass handles mobile browsers that finish layout
-        // after the first scroll request (notably after client-side navigation).
-        requestAnimationFrame(() => {
-          if (cancelled) return;
-          const rowRect = row.getBoundingClientRect();
-          const selectedRect = selected.getBoundingClientRect();
-          if (selectedRect.left < rowRect.left || selectedRect.right > rowRect.right) {
-            selected.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
-          }
-          returningToLibraryRef.current = false;
-          returnCategoryRef.current = null;
-        });
+        // Directly control the element that owns overflow-x; do not rely on
+        // scrollIntoView's browser-dependent choice of scroll container.
+        row.scrollTo({ left: targetLeft, behavior });
+        row.scrollLeft = targetLeft;
+      };
+
+      alignSelectedChip("auto");
+      frameB = requestAnimationFrame(() => {
+        alignSelectedChip("auto");
+        frameC = requestAnimationFrame(() => alignSelectedChip("smooth"));
       });
     };
 
-    frame = requestAnimationFrame(restoreDomainPosition);
+    frameA = requestAnimationFrame(restoreDomainPosition);
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(frameA);
+      cancelAnimationFrame(frameB);
+      cancelAnimationFrame(frameC);
     };
   }, [active, category, routeCategory, routeScenarioSlug]);
 
