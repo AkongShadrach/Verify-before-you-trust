@@ -167,6 +167,7 @@ export async function GET(request: NextRequest) {
       { data: activity, error: activityError },
       { data: individualLessons, error: individualLessonsError },
       { data: moduleProgress, error: moduleProgressError },
+      { data: completedSimulationAttempts, error: simulationsError },
     ] = await Promise.all([
       supabase
         .from("cybertrust_pi_progress")
@@ -192,15 +193,21 @@ export async function GET(request: NextRequest) {
         .from("cybertrust_pi_lesson_progress")
         .select("module_slug,completed_at,xp_awarded")
         .eq("pi_uid", session.uid),
+      supabase
+        .from("cybertrust_pi_simulation_attempts")
+        .select("scenario_id")
+        .eq("pi_uid", session.uid)
+        .eq("status", "completed"),
     ]);
 
-    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError) {
+    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError || simulationsError) {
       console.error("[CyberTrust Pi Auth] Profile performance data read failed:", {
         progress: progressError?.message,
         achievements: earnedError?.message,
         activity: activityError?.message,
         individualLessons: individualLessonsError?.message,
         moduleProgress: moduleProgressError?.message,
+        simulations: simulationsError?.message,
       });
       return NextResponse.json(
         { authenticated: false, error: "CyberTrust could not load your progress. Please try again." },
@@ -232,6 +239,8 @@ export async function GET(request: NextRequest) {
         lessons_started: (individualLessons ?? []).length,
         lessons_completed: (individualLessons ?? []).filter((lesson) => lesson.status === "completed").length,
         modules_completed: (moduleProgress ?? []).filter((module) => Boolean(module.completed_at)).length,
+        // Count unique scenarios, not attempts, so retries never inflate learner progress.
+        simulations_completed: new Set((completedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
       },
       achievements: earned ?? [],
       activity: activity ?? [],
