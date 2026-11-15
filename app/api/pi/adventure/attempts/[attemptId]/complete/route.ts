@@ -206,17 +206,23 @@ export async function POST(
         const evidenceItem = branch?.followUpEvidence.find((candidate) => candidate.key === item.step_key);
         return evidenceItem ? { title: evidenceItem.title, detail: evidenceItem.detail } : null;
       }).filter((item): item is { title: string; detail: string } => Boolean(item));
-      const warnings = Array.isArray(challenge.warning_signs)
-        ? challenge.warning_signs.filter((item): item is string => typeof item === "string") : [];
+      const warnings = Array.isArray(payload.warning_signs_snapshot)
+        ? payload.warning_signs_snapshot.filter((item): item is string => typeof item === "string")
+        : Array.isArray(challenge.warning_signs)
+          ? challenge.warning_signs.filter((item): item is string => typeof item === "string") : [];
       return {
         order: challenge.mission_order,
-        title: challenge.title,
+        title: typeof payload.challenge_title === "string" && payload.challenge_title
+          ? payload.challenge_title : challenge.title,
         answered: Boolean(event),
         isCorrect: payload.is_correct === true,
-        selectedAnswer: typeof selectedOption === "string" ? selectedOption :
-          selectedOption && typeof selectedOption === "object" && "label" in selectedOption
+        selectedAnswer: typeof payload.selected_answer === "string" && payload.selected_answer
+          ? payload.selected_answer
+          : typeof selectedOption === "string" ? selectedOption
+          : selectedOption && typeof selectedOption === "object" && "label" in selectedOption
             ? String((selectedOption as { label: unknown }).label) : "No answer recorded",
-        explanation: challenge.explanation || "",
+        explanation: typeof payload.explanation_snapshot === "string"
+          ? payload.explanation_snapshot : challenge.explanation || "",
         branchTitle: payload.branch && typeof payload.branch === "object" &&
           typeof (payload.branch as Record<string, unknown>).title === "string"
             ? String((payload.branch as Record<string, unknown>).title) : "",
