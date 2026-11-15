@@ -5,7 +5,7 @@ import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings, FlaskConical } from "lucide-react";
+import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Activity, Settings, FlaskConical } from "lucide-react";
 
 type Achievement = {
   earned_at: string;
@@ -38,7 +38,6 @@ const nav = [
   { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
   { label: "Security centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
   { label: "Challenges", href: "/pi/dashboard/challenges", Icon: Zap },
-  { label: "Achievements", href: "/pi/dashboard/achievements", Icon: Award },
   { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
