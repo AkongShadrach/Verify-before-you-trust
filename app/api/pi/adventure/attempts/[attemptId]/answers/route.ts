@@ -72,7 +72,7 @@ export async function POST(
   const challengeId = input.challengeId;
   const selectedIndex = input.selectedIndex;
   if (typeof challengeId !== "string" || !UUID_RE.test(challengeId) ||
-    !Number.isInteger(selectedIndex) || (selectedIndex as number) < 0 || (selectedIndex as number) > 20) {
+    typeof selectedIndex !== "number" || !Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex > 20) {
     return fail("The challenge or selected answer is invalid.", 400);
   }
 
