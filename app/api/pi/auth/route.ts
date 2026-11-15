@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -241,6 +242,7 @@ export async function GET(request: NextRequest) {
         modules_completed: (moduleProgress ?? []).filter((module) => Boolean(module.completed_at)).length,
         // Count unique scenarios, not attempts, so retries never inflate learner progress.
         simulations_completed: new Set((completedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
+        simulations_total: CYBERTRUST_STARTER_SCENARIOS.length,
       },
       achievements: earned ?? [],
       activity: activity ?? [],
