@@ -56,7 +56,7 @@ export default function CyberTrustSimulationCentrePage() {
   // Attempts are not treated as completions; only server-confirmed completed rows count.
   useEffect(() => {
     let cancelled = false;
-    void fetch("/api/pi/simulations/attempts?limit=100", {
+    void fetch("/api/pi/simulations/attempts?limit=500", {
       credentials: "same-origin",
       cache: "no-store",
     }).then(async (response) => {
