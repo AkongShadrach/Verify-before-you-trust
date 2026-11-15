@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, BadgeCheck, Clock3, ShieldCheck, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
@@ -23,8 +23,10 @@ const categories = [
 
 export default function CyberTrustSimulationCentrePage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const params = useParams<{ scenarioSlug?: string }>();
   const routeScenarioSlug = typeof params?.scenarioSlug === "string" ? params.scenarioSlug : null;
+  const routeCategory = searchParams.get("category");
   const [category, setCategory] = useState("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [scrollToLibrary, setScrollToLibrary] = useState(false);
@@ -51,6 +53,8 @@ export default function CyberTrustSimulationCentrePage() {
   // direct URL or browser refresh can reopen it even for category-restricted items.
   const scenarioKey = (scenario: (typeof CYBERTRUST_STARTER_SCENARIOS)[number]) => scenario.id || scenario.slug;
   const active = CYBERTRUST_STARTER_SCENARIOS.find((scenario) => scenarioKey(scenario) === activeId) ?? null;
+  const activeIndex = active ? visible.findIndex((scenario) => scenarioKey(scenario) === scenarioKey(active)) : -1;
+  const nextScenario = activeIndex >= 0 ? (visible[activeIndex + 1] ?? null) : null;
 
   // Pull the learner's completed scenario IDs once for the library badges.
   // Attempts are not treated as completions; only server-confirmed completed rows count.
@@ -88,9 +92,10 @@ export default function CyberTrustSimulationCentrePage() {
       setActiveId(null);
       return;
     }
-    setCategory(scenario.categoryId ?? "all");
+    const requestedCategory = categories.some((item) => item.id === routeCategory) ? routeCategory! : (scenario.categoryId ?? "all");
+    setCategory(requestedCategory);
     setActiveId(scenario.id || scenario.slug);
-  }, [routeScenarioSlug]);
+  }, [routeScenarioSlug, routeCategory]);
 
   function openScenario(scenarioId: string | null) {
     if (!scenarioId) return;
@@ -98,12 +103,11 @@ export default function CyberTrustSimulationCentrePage() {
       (item) => (item.id || item.slug) === scenarioId || item.slug === scenarioId,
     );
     if (!scenario) return;
-    if (scenario.categoryId) setCategory(scenario.categoryId);
-    router.push("/pi/dashboard/simulations/" + encodeURIComponent(scenario.slug));
+    router.push("/pi/dashboard/simulations/" + encodeURIComponent(scenario.slug) + "?category=" + encodeURIComponent(category));
   }
 
   function closeScenario() {
-    router.push("/pi/dashboard/simulations");
+    router.push("/pi/dashboard/simulations?category=" + encodeURIComponent(category));
   }
 
   useEffect(() => {
@@ -155,7 +159,13 @@ export default function CyberTrustSimulationCentrePage() {
                 <p>{active.scenarioBrief}</p>
               </div>
               <div ref={learnerPreviewRef} style={{ scrollMarginTop: "104px" }}>
-                <ScenarioDraftPreview key={scenarioKey(active)} draft={active}/>
+                <ScenarioDraftPreview
+                  key={scenarioKey(active)}
+                  draft={active}
+                  nextScenarioTitle={nextScenario?.title ?? null}
+                  onNextScenario={nextScenario ? () => openScenario(scenarioKey(nextScenario)) : undefined}
+                  onReturnToLab={closeScenario}
+                />
               </div>
               <p className="ct-sim-disclaimer">Training simulation only. Do not enter real passwords, verification codes, bank details, identity numbers or crypto recovery phrases.</p>
             </>
