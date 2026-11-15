@@ -35,6 +35,7 @@ export default function CyberTrustAdventureEpisodePage() {
   const [campaignTitle, setCampaignTitle] = useState("");
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [attemptId, setAttemptId] = useState("");
+  const [attemptStatus, setAttemptStatus] = useState<"in_progress" | "completed" | "unknown">("unknown");
   const [answers, setAnswers] = useState<Record<string, AnswerFeedback>>({});
   const [evidence, setEvidence] = useState<Record<string, boolean>>({});
   const [current, setCurrent] = useState(0);
@@ -110,9 +111,11 @@ export default function CyberTrustAdventureEpisodePage() {
         const saved = await readJson(eventResponse);
         if (!active) return;
         restoreEvents(saved.events || [], episode.challenges || []);
-        if (started.attempt.status === "completed") {
-          // Ask the server for the saved completion and reconstructed debrief.
-          // The completion endpoint is idempotent and does not award XP twice.
+        const authoritativeStatus = saved.attempt?.status === "completed" || started.attempt.status === "completed"
+          ? "completed" : "in_progress";
+        setAttemptStatus(authoritativeStatus);
+        if (authoritativeStatus === "completed") {
+          // Completed attempts are locked; retrieve their report without reopening the investigation.
           const reportResponse = await fetch(`/api/pi/adventure/attempts/${started.attempt.id}/complete`, {
             method: "POST", credentials: "same-origin",
           });
@@ -131,7 +134,7 @@ export default function CyberTrustAdventureEpisodePage() {
   }, [missionSlug, restoreEvents]);
 
   const submitAnswer = async () => {
-    if (!challenge || selected === null || !attemptId || answers[challenge.id]) return;
+    if (!challenge || selected === null || !attemptId || attemptStatus !== "in_progress" || complete || answers[challenge.id]) return;
     setBusy(true); setError("");
     try {
       const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/answers`, {
@@ -147,7 +150,7 @@ export default function CyberTrustAdventureEpisodePage() {
   };
 
   const inspectEvidence = async (stepKey: string) => {
-    if (!attemptId || !challenge || evidence[`${challenge.id}:${stepKey}`]) return;
+    if (!attemptId || !challenge || attemptStatus !== "in_progress" || complete || evidence[`${challenge.id}:${stepKey}`]) return;
     setBusy(true); setError("");
     try {
       const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/events`, {
@@ -162,7 +165,7 @@ export default function CyberTrustAdventureEpisodePage() {
   };
 
   const finishEpisode = async () => {
-    if (!attemptId) return;
+    if (!attemptId || attemptStatus !== "in_progress" || complete) return;
     setBusy(true); setError("");
     try {
       const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/complete`, {
