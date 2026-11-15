@@ -1327,3 +1327,21 @@
 
 /* Gold explanation labels remain readable on the dark evidence feedback card. */
 .ct-sim-evidence-feedback strong{color:#e8b85b}
+
+
+/* Post-completion journey controls */
+.ct-sim-completion-navigation{display:grid;gap:10px;margin-top:16px}
+.ct-sim-next-scenario,.ct-sim-return-to-lab{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:58px;padding:12px 16px;border:1px solid #3c7e80;border-radius:12px;
+  background:linear-gradient(135deg,#174a52,#123442);color:#eaf8f7;
+  font:inherit;text-align:left;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.ct-sim-next-scenario:hover,.ct-sim-return-to-lab:hover{background:#1b5960;border-color:#78dcd2;transform:translateY(-1px)}
+.ct-sim-next-scenario span{display:grid;gap:3px;min-width:0}
+.ct-sim-next-scenario strong{font-size:.92rem;font-weight:850}
+.ct-sim-next-scenario small{overflow:hidden;color:#a9c6ce;font-size:.76rem;text-overflow:ellipsis;white-space:nowrap}
+.ct-sim-next-scenario>svg{flex:0 0 auto;color:#8fe0d7}
+.ct-sim-return-to-lab{justify-content:center;min-height:50px;background:rgba(19,44,59,.72);color:#a9dcd7;font-size:.86rem;font-weight:800}
+.ct-sim-end-of-list{margin:0;padding:12px 14px;border:1px solid rgba(143,224,215,.24);border-radius:10px;background:rgba(83,198,189,.07);color:#b8d2d8;font-size:.84rem;line-height:1.5}
+.ct-sim-next-scenario:focus-visible,.ct-sim-return-to-lab:focus-visible{outline:3px solid rgba(143,224,215,.55);outline-offset:3px}
