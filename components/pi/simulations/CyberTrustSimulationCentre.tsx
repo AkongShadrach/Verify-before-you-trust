@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock3, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Clock3, ShieldCheck, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
 import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
@@ -28,6 +28,7 @@ export default function CyberTrustSimulationCentrePage() {
   const [category, setCategory] = useState("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [scrollToLibrary, setScrollToLibrary] = useState(false);
+  const [completedScenarioIds, setCompletedScenarioIds] = useState<Set<string>>(() => new Set());
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
   const learnerPreviewRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
@@ -50,6 +51,30 @@ export default function CyberTrustSimulationCentrePage() {
   // direct URL or browser refresh can reopen it even for category-restricted items.
   const scenarioKey = (scenario: (typeof CYBERTRUST_STARTER_SCENARIOS)[number]) => scenario.id || scenario.slug;
   const active = CYBERTRUST_STARTER_SCENARIOS.find((scenario) => scenarioKey(scenario) === activeId) ?? null;
+
+  // Pull the learner's completed scenario IDs once for the library badges.
+  // Attempts are not treated as completions; only server-confirmed completed rows count.
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/pi/simulations/attempts?limit=100", {
+      credentials: "same-origin",
+      cache: "no-store",
+    }).then(async (response) => {
+      if (!response.ok) return;
+      const history = await response.json();
+      const ids = new Set<string>(
+        (Array.isArray(history.attempts) ? history.attempts : [])
+          .filter((attempt: { status?: string }) => attempt.status === "completed")
+          .flatMap((attempt: { scenario_id?: string; scenario_slug?: string }) =>
+            [attempt.scenario_id, attempt.scenario_slug].filter((value): value is string => typeof value === "string"),
+          ),
+      );
+      if (!cancelled) setCompletedScenarioIds(ids);
+    }).catch(() => {
+      // Library remains usable if history is temporarily unavailable.
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     if (!routeScenarioSlug) {
@@ -158,7 +183,16 @@ export default function CyberTrustSimulationCentrePage() {
                     <h3>{scenario.title}</h3>
                     <p>{scenario.summary}</p>
                     <div className="ct-sim-card-meta"><span><Clock3 size={14}/>{scenario.estimatedMinutes} min</span><span>{scenario.stages.filter((stage) => stage.type === "decision").length} decision points</span></div>
-                    <button type="button" onClick={() => openScenario(scenarioKey(scenario))}>Start simulation <ArrowRight size={16}/></button>
+                    <div className={"ct-sim-card-completion" + (completedScenarioIds.has(scenario.id || scenario.slug) || completedScenarioIds.has(scenario.slug) ? " is-completed" : "")}>
+                      {completedScenarioIds.has(scenario.id || scenario.slug) || completedScenarioIds.has(scenario.slug) ? (
+                        <><BadgeCheck size={15}/> COMPLETED</>
+                      ) : (
+                        <><span className="ct-sim-card-completion-dot"/> NOT COMPLETED</>
+                      )}
+                    </div>
+                    <button type="button" onClick={() => openScenario(scenarioKey(scenario))}>
+                      {completedScenarioIds.has(scenario.id || scenario.slug) || completedScenarioIds.has(scenario.slug) ? "Replay simulation" : "Start simulation"} <ArrowRight size={16}/>
+                    </button>
                   </article>
                 ))}
               </div>
