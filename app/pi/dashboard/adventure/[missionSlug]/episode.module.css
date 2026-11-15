@@ -109,3 +109,77 @@
 .sceneReviewDialog .sceneEvidenceCard p{color:#e4f4ef!important;-webkit-text-fill-color:#e4f4ef!important}
 .sceneReviewDialog .inspectionPrompts ul,
 .sceneReviewDialog .inspectionPrompts li{color:#e4f4ef!important;-webkit-text-fill-color:#e4f4ef!important}
+
+
+/* Completion report: enforce readable foreground colours on every nested text node. */
+.completion .xpAward,
+.completion .xpAward strong,
+.completion .xpAward span{
+  color:#ffe5a3!important;
+  -webkit-text-fill-color:#ffe5a3!important;
+  opacity:1!important;
+}
+.completion .pioneerBalance,
+.completion .pioneerBalance span,
+.completion .pioneerBalance strong,
+.completion .pioneerBalance b{
+  color:#e6fff5!important;
+  -webkit-text-fill-color:#e6fff5!important;
+  opacity:1!important;
+}
+.completion .incidentReview,
+.completion .incidentReview p,
+.completion .incidentReview article,
+.completion .incidentReview article b,
+.completion .incidentReview article strong,
+.completion .incidentReview article small,
+.completion .incidentReview article span,
+.completion .incidentReview article li,
+.completion .incidentReview article ul{
+  color:#d9eee8!important;
+  -webkit-text-fill-color:#d9eee8!important;
+  opacity:1!important;
+}
+.completion .incidentReview .kicker,
+.completion .incidentReview .timelineGood{
+  color:#68ddbd!important;
+  -webkit-text-fill-color:#68ddbd!important;
+}
+.completion .incidentReview .timelineWarn{
+  color:#ffd08a!important;
+  -webkit-text-fill-color:#ffd08a!important;
+}
+.completion .incidentReview .timelineNumber{
+  color:#dffff3!important;
+  -webkit-text-fill-color:#dffff3!important;
+}
+.completion .incidentReview p strong,
+.completion .incidentReview article>div>b{
+  color:#f2fff9!important;
+  -webkit-text-fill-color:#f2fff9!important;
+  font-weight:800!important;
+}
+.completion .debriefScore,
+.completion .debriefScore p,
+.completion .debriefScore span,
+.completion .debriefScore strong,
+.completion .debriefScore small,
+.completion .debriefScore b,
+.completion .scoreRows>div{
+  color:#e1eee9!important;
+  -webkit-text-fill-color:#e1eee9!important;
+  opacity:1!important;
+}
+.completion .scoreHeadline strong{
+  color:#f2fff9!important;
+  -webkit-text-fill-color:#f2fff9!important;
+}
+.completion .scoreHeadline strong small{
+  color:#b9d6cd!important;
+  -webkit-text-fill-color:#b9d6cd!important;
+}
+.completion .scoreRows b{
+  color:#8ce8c2!important;
+  -webkit-text-fill-color:#8ce8c2!important;
+  font-weight:850!important;
+}
