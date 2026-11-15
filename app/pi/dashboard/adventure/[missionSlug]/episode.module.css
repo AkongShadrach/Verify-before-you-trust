@@ -75,3 +75,37 @@
 .sceneReviewConfirm{border:1px solid #4bbd99;background:#17644f;color:#f0fff8}
 .sceneReviewConfirm:disabled{opacity:.55}
 @media(max-width:520px){.sceneReviewDialog{padding:17px}.sceneReviewDialog h3{font-size:20px}.sceneReviewActions>*{width:100%}}
+
+
+/* Final mobile text-contrast overrides for nested lists and review prompts. */
+.feedbackGood ul,.feedbackWarn ul,
+.feedbackGood ul li,.feedbackWarn ul li,
+.feedbackGood ul li::marker,.feedbackWarn ul li::marker{
+  color:#d9f5e9!important;
+  -webkit-text-fill-color:#d9f5e9!important;
+}
+.feedbackGood ul li,.feedbackWarn ul li{
+  font-size:12px!important;
+  line-height:1.8!important;
+  opacity:1!important;
+}
+.sceneReviewDialog,
+.sceneReviewDialog p,
+.sceneReviewDialog li,
+.sceneReviewDialog ul,
+.sceneReviewDialog strong,
+.sceneReviewDialog span{
+  color:#e4f4ef!important;
+  -webkit-text-fill-color:#e4f4ef!important;
+  opacity:1!important;
+}
+.sceneReviewDialog .kicker,
+.sceneReviewDialog .sceneEvidenceCard>span,
+.sceneReviewDialog .inspectionPrompts>b{
+  color:#68ddbd!important;
+  -webkit-text-fill-color:#68ddbd!important;
+}
+.sceneReviewDialog .sceneReviewIntro{color:#c4ddd5!important;-webkit-text-fill-color:#c4ddd5!important}
+.sceneReviewDialog .sceneEvidenceCard p{color:#e4f4ef!important;-webkit-text-fill-color:#e4f4ef!important}
+.sceneReviewDialog .inspectionPrompts ul,
+.sceneReviewDialog .inspectionPrompts li{color:#e4f4ef!important;-webkit-text-fill-color:#e4f4ef!important}
