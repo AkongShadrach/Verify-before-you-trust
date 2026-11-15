@@ -225,6 +225,7 @@ export default function CyberTrustAdventureEpisodePage() {
                   <span className={styles.difficulty}>{challenge.difficulty}</span>
                 </div>
                 {challenge.description && <p className={styles.challengeDescription}>{challenge.description}</p>}
+                {current > 0 && answers[challenges[current - 1]?.id]?.branch && <div className={styles.branchCarry}><span className={styles.kicker}>YOUR PREVIOUS DECISION SHAPED THIS SCENE</span><p>{answers[challenges[current - 1].id].branch?.scene}</p></div>}
                 <div className={styles.scene}><span>THE SITUATION</span><p>{challenge.scenario_text}</p></div>
                 <div className={styles.evidenceBlock}>
                   <div className={styles.evidenceTitle}><Eye size={17}/><b>INVESTIGATE BEFORE YOU DECIDE</b></div>
@@ -254,7 +255,7 @@ export default function CyberTrustAdventureEpisodePage() {
                       <span className={styles.kicker}>BRANCH: {savedAnswer.branch.title}</span>
                       <p>{savedAnswer.branch.scene}</p>
                       <b>FOLLOW-UP EVIDENCE</b>
-                      <div className={styles.branchEvidenceList}>{savedAnswer.branch.followUpEvidence.map((item) => <div key={item.key}><strong>{item.title}</strong><span>{item.detail}</span></div>)}</div>
+                      <div className={styles.branchEvidenceList}>{savedAnswer.branch.followUpEvidence.map((item) => <div key={item.key}><strong>{item.title}</strong><span>{item.detail}</span><button type="button" disabled={busy || !!evidence[`${challenge.id}:${item.key}`]} onClick={() => inspectEvidence(item.key)}>{evidence[`${challenge.id}:${item.key}`] ? "Evidence recorded" : "Record evidence"}</button></div>)}</div>
                     </div>}
                     <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={busy}>
                       {isLast ? "Complete episode" : "Continue to next decision"} <ArrowRight size={16}/>
