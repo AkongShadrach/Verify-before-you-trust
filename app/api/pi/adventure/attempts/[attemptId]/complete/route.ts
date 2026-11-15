@@ -192,7 +192,7 @@ export async function POST(
       return event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
         payload.mission_id === reportMission.id && typeof payload.challenge_id === "string";
     });
-    const preDecisionKeys = ["source-check", "request-check", "pressure-check"];
+    const preDecisionKeys = ["challenge-scenario", "challenge-risk", "challenge-verification"];
     const preDecisionByChallenge = new Map<string, Set<string>>();
     for (const event of evidenceRows) {
       const payload = event.payload as Record<string, unknown>;
@@ -214,7 +214,7 @@ export async function POST(
     const branchEvidence = new Set(evidenceRows.map((event) => {
       const payload = event.payload as Record<string, unknown>;
       return typeof payload.challenge_id === "string" && typeof payload.step_key === "string" &&
-        !["scene-reviewed", ...preDecisionKeys].includes(payload.step_key)
+        !["scene-reviewed", ...preDecisionKeys, "source-check", "request-check", "pressure-check"].includes(payload.step_key)
         ? `${payload.challenge_id}:${payload.step_key}` : "";
     }).filter(Boolean)).size;
     const evidenceCapacity = Number.isInteger(scoreRules.evidenceCapacity)
