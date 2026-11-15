@@ -169,7 +169,7 @@ export async function GET(request: NextRequest) {
       { data: individualLessons, error: individualLessonsError },
       { data: moduleProgress, error: moduleProgressError },
       { data: completedSimulationAttempts, error: simulationsError },
-      { count: simulationsStartedCount, error: simulationsStartedError },
+      { data: startedSimulationAttempts, error: simulationsStartedError },
     ] = await Promise.all([
       supabase
         .from("cybertrust_pi_progress")
@@ -202,7 +202,7 @@ export async function GET(request: NextRequest) {
         .eq("status", "completed"),
       supabase
         .from("cybertrust_pi_simulation_attempts")
-        .select("id", { count: "exact", head: true })
+        .select("scenario_id")
         .eq("pi_uid", session.uid),
     ]);
 
@@ -250,7 +250,7 @@ export async function GET(request: NextRequest) {
         simulations_completed: new Set((completedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
         simulations_total: CYBERTRUST_STARTER_SCENARIOS.length,
         // Count every persisted attempt, including in-progress attempts and retries.
-        simulations_started: simulationsStartedCount ?? 0,
+        simulations_started: new Set((startedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
       },
       achievements: earned ?? [],
       activity: activity ?? [],
