@@ -96,6 +96,15 @@ export async function POST(request: NextRequest) {
     const currentSnapshot = {
       version: 1,
       capturedAt: new Date().toISOString(),
+      rules: {
+        completionXp: mission.completion_xp,
+        risk: { initial: 30, correctDelta: -8, incorrectDelta: 15, minimum: 0, maximum: 100 },
+        investigationScore: {
+          weights: { decisionQuality: 50, evidenceCollection: 30, investigationDiscipline: 10, riskContainment: 10 },
+          gradeThresholds: { strong: 70, developing: 45 },
+          excellent: { allDecisionsCorrect: true, evidenceCollectionRatio: 0.75, maximumFinalRisk: 30 },
+        },
+      },
       campaign,
       mission,
       challenges: challengeRows.map((challenge) => ({
