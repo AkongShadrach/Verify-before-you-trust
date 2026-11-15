@@ -147,16 +147,29 @@ export default function CyberTrustSimulationCentrePage() {
         return;
       }
 
-      // First restore the page's vertical position to the domain selector.
+      // Restore the page vertically first so the domain rail is in the viewport.
       row.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
 
-      // Then centre the selected domain inside the horizontally scrollable rail.
-      const selectedLeft = selected.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
-      const targetLeft = selectedLeft - (row.clientWidth - selected.clientWidth) / 2;
-      row.scrollTo({ left: Math.max(0, Math.min(targetLeft, row.scrollWidth - row.clientWidth)), behavior: "smooth" });
+      // Scroll the selected chip itself into the centre of its horizontal rail.
+      // scrollIntoView targets the actual nested overflow container, avoiding
+      // offset calculations that can be wrong after route/layout restoration.
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        selected.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
 
-      returningToLibraryRef.current = false;
-      returnCategoryRef.current = null;
+        // A second alignment pass handles mobile browsers that finish layout
+        // after the first scroll request (notably after client-side navigation).
+        requestAnimationFrame(() => {
+          if (cancelled) return;
+          const rowRect = row.getBoundingClientRect();
+          const selectedRect = selected.getBoundingClientRect();
+          if (selectedRect.left < rowRect.left || selectedRect.right > rowRect.right) {
+            selected.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
+          }
+          returningToLibraryRef.current = false;
+          returnCategoryRef.current = null;
+        });
+      });
     };
 
     frame = requestAnimationFrame(restoreDomainPosition);
