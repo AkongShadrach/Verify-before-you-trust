@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings } from "lucide-react";
+import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings, FlaskConical } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
 type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number };
@@ -143,6 +143,7 @@ export default function CyberTrustDashboardPage() {
               <Link href="/pi/dashboard/academy" className="ct-home-action-card ct-action-academy"><span className="ct-action-icon"><GraduationCap size={25}/></span><span className="ct-feature-kicker">LEARN</span><h3>Learning academy</h3><p>Build practical knowledge in Pi protection, wallet safety and cryptocurrency security.</p><span className="ct-card-link">Explore academy <b>→</b></span></Link>
               <Link href="/pi/dashboard/security" className="ct-home-action-card ct-action-security"><span className="ct-action-icon"><ShieldCheck size={25}/></span><span className="ct-feature-kicker">PROTECT</span><h3>Security centre</h3><p>Learn how to identify threats and protect your digital assets and accounts.</p><span className="ct-card-link">Explore protection <b>→</b></span></Link>
               <Link href="/pi/dashboard/challenges" className="ct-home-action-card ct-action-challenges"><span className="ct-action-icon"><Zap size={25}/></span><span className="ct-feature-kicker">PRACTISE</span><h3>Security challenges</h3><p>Practise spotting phishing, impersonation and suspicious crypto activity.</p><span className="ct-card-link">View challenges <b>→</b></span></Link>
+              <Link href="/pi/dashboard/simulations" className="ct-home-action-card ct-action-simulations"><span className="ct-action-icon"><FlaskConical size={25}/></span><span className="ct-feature-kicker">INVESTIGATE</span><h3>Simulation Lab</h3><p>Enter realistic cybersecurity scenarios, investigate threats, make decisions and practise effective incident responses.</p><span className="ct-card-link">Enter Simulation Lab <b>→</b></span></Link>
             </div>
           </section>
 
