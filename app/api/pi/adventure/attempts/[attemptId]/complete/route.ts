@@ -214,22 +214,18 @@ export async function POST(
         ? payload.warning_signs_snapshot.filter((item): item is string => typeof item === "string")
         : Array.isArray(challenge.warning_signs)
           ? challenge.warning_signs.filter((item): item is string => typeof item === "string") : [];
+      const evidenceTitleEvent = evidenceRows.find((row) => {
+        const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
+        return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
+      });
+      const evidenceTitlePayload = evidenceTitleEvent?.payload && typeof evidenceTitleEvent.payload === "object"
+        ? evidenceTitleEvent.payload as Record<string, unknown> : {};
       return {
         order: challenge.mission_order,
         title: typeof payload.challenge_title === "string" && payload.challenge_title
           ? payload.challenge_title
-          : typeof evidenceRows.find((row) => {
-              const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
-              return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
-            })?.payload === "object" && evidenceRows.find((row) => {
-              const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
-              return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
-            })?.payload
-            ? String((evidenceRows.find((row) => {
-                const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
-                return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
-              })?.payload as Record<string, unknown>).challenge_title_snapshot)
-            : challenge.title,
+          : typeof evidenceTitlePayload.challenge_title_snapshot === "string"
+            ? evidenceTitlePayload.challenge_title_snapshot : challenge.title,
         answered: Boolean(event),
         isCorrect: payload.is_correct === true,
         selectedAnswer: typeof payload.selected_answer === "string" && payload.selected_answer
