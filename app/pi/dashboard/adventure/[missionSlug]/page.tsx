@@ -21,6 +21,7 @@ type Mission = {
 type SavedEvent = { event_key: string; event_type: string; option_id: string | null; payload: Record<string, unknown> | null };
 type BranchDetail = { id: "controlled" | "exposed"; title: string; scene: string; consequence: string; followUpEvidence: { key: string; title: string; detail: string }[] };
 type AnswerFeedback = { isCorrect: boolean; explanation: string; warningSigns: string[]; selectedIndex: number | null; riskScore: number; riskDelta: number; consequence: string; path: "controlled" | "exposed"; branch?: BranchDetail | null };
+type PioneerProgress = { total_xp: number; current_level: number };
 
 async function readJson(response: Response) {
   const data = await response.json().catch(() => ({}));
@@ -47,6 +48,20 @@ export default function CyberTrustAdventureEpisodePage() {
   const [investigationScore, setInvestigationScore] = useState<Record<string, unknown> | null>(null);
   const [incidentReview, setIncidentReview] = useState<Record<string, unknown> | null>(null);
   const [restored, setRestored] = useState(false);
+  const [pioneerProgress, setPioneerProgress] = useState<PioneerProgress | null>(null);
+
+  const refreshPioneerProgress = useCallback(async () => {
+    try {
+      const response = await fetch("/api/pi/auth", { credentials: "same-origin", cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.authenticated && data.progress && Number.isFinite(data.progress.total_xp) && Number.isFinite(data.progress.current_level)) {
+        setPioneerProgress({ total_xp: data.progress.total_xp, current_level: data.progress.current_level });
+      }
+    } catch {
+      // The completed episode remains valid even if the optional progress refresh is unavailable.
+    }
+  }, []);
 
   const answeredCount = Object.keys(answers).length;
   const challenge = challenges[current];
@@ -139,6 +154,7 @@ export default function CyberTrustAdventureEpisodePage() {
           setComplete(report);
           setInvestigationScore(report.investigationScore || null);
           setIncidentReview(report.incidentReview || null);
+          await refreshPioneerProgress();
         }
       } catch (cause) {
         if (active) setError(cause instanceof Error ? cause.message : "The episode could not be loaded.");
@@ -146,7 +162,7 @@ export default function CyberTrustAdventureEpisodePage() {
     }
     if (missionSlug) load();
     return () => { active = false; };
-  }, [missionSlug, restoreEvents]);
+  }, [missionSlug, restoreEvents, refreshPioneerProgress]);
 
   const submitAnswer = async () => {
     if (!challenge || selected === null || !attemptId || attemptStatus !== "in_progress" || complete || answers[challenge.id]) return;
@@ -190,6 +206,7 @@ export default function CyberTrustAdventureEpisodePage() {
       setComplete(result);
       setInvestigationScore(result.investigationScore || null);
       setIncidentReview(result.incidentReview || null);
+      await refreshPioneerProgress();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The episode could not be completed.");
     } finally { setBusy(false); }
@@ -238,6 +255,7 @@ export default function CyberTrustAdventureEpisodePage() {
               <h2>You completed this episode.</h2>
               <p>Your decisions have been recorded. Your reward is part of your unified Pioneer progression.</p>
               <div className={styles.xpAward}><Zap size={20}/><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP AWARDED</span></div>
+              {pioneerProgress && <div className={styles.pioneerBalance}><span>UPDATED PIONEER PROGRESSION</span><strong>Level {pioneerProgress.current_level}</strong><b>{pioneerProgress.total_xp.toLocaleString()} total XP</b></div>}
               {incidentReview && <section className={styles.incidentReview}>
                 <span className={styles.kicker}>INCIDENT RECONSTRUCTION</span>
                 <p>{String(incidentReview.summary || "")}</p>
