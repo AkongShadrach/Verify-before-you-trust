@@ -118,16 +118,33 @@ export default function CyberTrustSimulationCentrePage() {
     router.push("/pi/dashboard/simulations?category=" + encodeURIComponent(category));
   }
 
-  // When returning from a scenario, bring the selected domain chip into view.
+  // Restore the active domain after the scenario route has fully returned
+  // and the library buttons have rendered. Scroll only the horizontal chip rail.
   useEffect(() => {
-    if (active || !returningToLibraryRef.current || category === "all") return;
-    const frame = requestAnimationFrame(() => {
-      const selected = categoryRowRef.current?.querySelector<HTMLButtonElement>(`button[data-category-id="${category}"]`);
-      selected?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-      returningToLibraryRef.current = false;
+    if (routeScenarioSlug || active || !returningToLibraryRef.current) return;
+    const restoredCategory = categories.some((item) => item.id === routeCategory) ? routeCategory! : category;
+    if (restoredCategory !== category) {
+      setCategory(restoredCategory);
+      return;
+    }
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const row = categoryRowRef.current;
+        const selected = row?.querySelector<HTMLButtonElement>(`button[data-category-id="${restoredCategory}"]`);
+        if (row && selected) {
+          const selectedLeft = selected.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+          const targetLeft = selectedLeft - (row.clientWidth - selected.clientWidth) / 2;
+          row.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+        returningToLibraryRef.current = false;
+      });
     });
-    return () => cancelAnimationFrame(frame);
-  }, [active, category]);
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [active, category, routeCategory, routeScenarioSlug]);
 
   useEffect(() => {
     if (!scrollToLibrary) return;
