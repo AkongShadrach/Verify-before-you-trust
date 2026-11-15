@@ -18,7 +18,8 @@ type Mission = {
   objective: string | null; challenge_count: number; completion_xp: number;
 };
 type SavedEvent = { event_key: string; event_type: string; option_id: string | null; payload: Record<string, unknown> | null };
-type AnswerFeedback = { isCorrect: boolean; explanation: string; warningSigns: string[]; selectedIndex: number | null; riskScore: number; riskDelta: number; consequence: string; path: "controlled" | "exposed" };
+type BranchDetail = { id: "controlled" | "exposed"; title: string; scene: string; consequence: string; followUpEvidence: { key: string; title: string; detail: string }[] };
+type AnswerFeedback = { isCorrect: boolean; explanation: string; warningSigns: string[]; selectedIndex: number | null; riskScore: number; riskDelta: number; consequence: string; path: "controlled" | "exposed"; branch?: BranchDetail | null };
 
 async function readJson(response: Response) {
   const data = await response.json().catch(() => ({}));
@@ -66,6 +67,7 @@ export default function CyberTrustAdventureEpisodePage() {
           riskDelta: Number.isInteger(payload.risk_delta) ? Number(payload.risk_delta) : 0,
           consequence: typeof payload.consequence === "string" ? payload.consequence : "Your saved decision has been restored.",
           path: payload.is_correct === true ? "controlled" : "exposed",
+          branch: payload.branch && typeof payload.branch === "object" ? payload.branch as BranchDetail : null,
         };
       }
       if (event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
@@ -248,6 +250,12 @@ export default function CyberTrustAdventureEpisodePage() {
                     </div>
                     <div><b>{savedAnswer.isCorrect ? "A strong decision." : "There was a safer option."}</b><span>{savedAnswer.explanation}</span></div>
                     {savedAnswer.warningSigns.length > 0 && <ul>{savedAnswer.warningSigns.map((sign) => <li key={sign}>{sign}</li>)}</ul>}
+                    {savedAnswer.branch && <div className={styles.branchEvidence}>
+                      <span className={styles.kicker}>BRANCH: {savedAnswer.branch.title}</span>
+                      <p>{savedAnswer.branch.scene}</p>
+                      <b>FOLLOW-UP EVIDENCE</b>
+                      <div className={styles.branchEvidenceList}>{savedAnswer.branch.followUpEvidence.map((item) => <div key={item.key}><strong>{item.title}</strong><span>{item.detail}</span></div>)}</div>
+                    </div>}
                     <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={busy}>
                       {isLast ? "Complete episode" : "Continue to next decision"} <ArrowRight size={16}/>
                     </button>
