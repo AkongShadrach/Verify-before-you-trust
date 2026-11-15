@@ -107,11 +107,11 @@ export async function GET(
     const [{ data: campaign, error: campaignError }, { data: challengeRows, error: challengesError }] =
       await Promise.all([
         client.from("challenge_campaigns")
-          .select("id,slug,title,theme,difficulty")
+          .select("id,slug,title,theme,difficulty,active")
           .eq("id", mission.campaign_id)
           .maybeSingle(),
         client.from("challenge_definitions")
-          .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds")
+          .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds,active")
           .eq("mission_id", mission.id)
           .order("mission_order", { ascending: true }),
       ]);
