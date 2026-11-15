@@ -211,7 +211,6 @@ export default function CyberTrustAdventureEpisodePage() {
       });
       await readJson(response);
       setEvidence((old) => ({ ...old, [`${challenge.id}:${stepKey}`]: true }));
-      if (stepKey === "scene-reviewed") setSceneReviewOpen(false);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The evidence step could not be saved.");
     } finally { setBusy(false); }
