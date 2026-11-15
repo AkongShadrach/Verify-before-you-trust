@@ -84,7 +84,7 @@ export async function POST(
     if (!profile) return fail("Your Pi profile could not be verified. Sign in again.", 403);
 
     const { data: attempt, error: attemptError } = await client.from("cybertrust_pi_simulation_attempts")
-      .select("id,pi_uid,scenario_id,scenario_category,status,metadata")
+      .select("id,pi_uid,scenario_id,scenario_category,status,metadata,risk_score")
       .eq("id", attemptId).eq("pi_uid", session.uid).maybeSingle();
     if (attemptError) throw attemptError;
     if (!attempt) return fail("This episode attempt was not found.", 404);
@@ -113,6 +113,12 @@ export async function POST(
 
     const eventKey = `challenge:${challenge.id}`;
     const isCorrect = (selectedIndex as number) === correctIndex;
+    const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : 30;
+    const riskDelta = isCorrect ? -8 : 15;
+    const nextRisk = Math.max(0, Math.min(100, previousRisk + riskDelta));
+    const consequence = isCorrect
+      ? "You used a safer response. The immediate risk is reduced, and you keep control of the situation."
+      : "That choice increases exposure. The situation can still be contained, but you must respond more carefully from here.";
     const { data: recorded, error: recordError } = await client.rpc("record_cybertrust_pi_simulation_event", {
       p_pi_uid: session.uid,
       p_attempt_id: attemptId,
@@ -120,12 +126,17 @@ export async function POST(
       p_event_type: "decision",
       p_stage_id: challenge.slug || challenge.id,
       p_option_id: String(selectedIndex),
+      p_risk_score: nextRisk,
       p_payload: {
         source: "cybertrust_adventure",
         mission_id: missionId,
         challenge_id: challenge.id,
         selected_index: selectedIndex,
         is_correct: isCorrect,
+        risk_before: previousRisk,
+        risk_after: nextRisk,
+        risk_delta: riskDelta,
+        consequence,
       },
     });
     if (recordError) {
@@ -145,6 +156,8 @@ export async function POST(
       : {};
     const savedIndex = Number(savedPayload.selected_index ?? savedEvent.option_id);
     const savedIsCorrect = savedPayload.is_correct === true;
+    const savedRisk = Number.isInteger(savedPayload.risk_after) ? Number(savedPayload.risk_after) : nextRisk;
+    const savedConsequence = typeof savedPayload.consequence === "string" ? savedPayload.consequence : consequence;
     const duplicate = Boolean(recorded && typeof recorded === "object" &&
       "duplicate" in recorded && recorded.duplicate === true);
 
@@ -155,6 +168,10 @@ export async function POST(
         challengeId: challenge.id,
         selectedIndex: Number.isInteger(savedIndex) ? savedIndex : null,
         isCorrect: savedIsCorrect,
+        riskScore: savedRisk,
+        riskDelta: Number.isInteger(savedPayload.risk_delta) ? Number(savedPayload.risk_delta) : riskDelta,
+        consequence: savedConsequence,
+        path: savedIsCorrect ? "controlled" : "exposed",
         explanation: challenge.explanation || "",
         warningSigns: Array.isArray(challenge.warning_signs) ? challenge.warning_signs : [],
       },
