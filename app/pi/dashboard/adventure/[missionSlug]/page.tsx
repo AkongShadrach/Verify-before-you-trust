@@ -43,6 +43,7 @@ export default function CyberTrustAdventureEpisodePage() {
   const [error, setError] = useState("");
   const [complete, setComplete] = useState<Record<string, unknown> | null>(null);
   const [investigationScore, setInvestigationScore] = useState<Record<string, unknown> | null>(null);
+  const [incidentReview, setIncidentReview] = useState<Record<string, unknown> | null>(null);
   const [restored, setRestored] = useState(false);
 
   const answeredCount = Object.keys(answers).length;
@@ -160,6 +161,7 @@ export default function CyberTrustAdventureEpisodePage() {
       const result = await readJson(response);
       setComplete(result);
       setInvestigationScore(result.investigationScore || null);
+      setIncidentReview(result.incidentReview || null);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The episode could not be completed.");
     } finally { setBusy(false); }
@@ -208,6 +210,28 @@ export default function CyberTrustAdventureEpisodePage() {
               <h2>You completed this episode.</h2>
               <p>Your decisions have been recorded. Your reward is part of your unified Pioneer progression.</p>
               <div className={styles.xpAward}><Zap size={20}/><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP AWARDED</span></div>
+              {incidentReview && <section className={styles.incidentReview}>
+                <span className={styles.kicker}>INCIDENT RECONSTRUCTION</span>
+                <p>{String(incidentReview.summary || "")}</p>
+                <div className={styles.incidentStats}><span>{String(incidentReview.evidenceCount ?? 0)} evidence items recorded</span><span>{String(incidentReview.inspectedScenes ?? 0)} scenes inspected</span><span>Final risk: {String(incidentReview.finalRisk ?? 0)}/100</span></div>
+                <div className={styles.incidentTimeline}>
+                  {((incidentReview.timeline || []) as Record<string, unknown>[]).map((item, index) => <article key={String(item.order ?? index)}>
+                    <span className={styles.timelineNumber}>{String(index + 1).padStart(2, "0")}</span>
+                    <div><b>{String(item.title || "Investigation step")}</b>
+                      <small className={item.isCorrect ? styles.timelineGood : styles.timelineWarn}>{item.isCorrect ? "SAFER DECISION" : "EXPOSURE INCREASED"}</small>
+                      <p><strong>Your action:</strong> {String(item.selectedAnswer || "")}</p>
+                      {item.consequence && <p><strong>Consequence:</strong> {String(item.consequence)}</p>}
+                      {item.explanation && <p><strong>Lesson:</strong> {String(item.explanation)}</p>}
+                      {Array.isArray(item.evidence) && item.evidence.length > 0 && <ul>{(item.evidence as {title:string;detail:string}[]).map((e) => <li key={e.title}><b>{e.title}:</b> {e.detail}</li>)}</ul>}
+                      {Number.isInteger(item.riskBefore) && <small>Risk movement: {String(item.riskBefore)} → {String(item.riskAfter)}</small>}
+                    </div>
+                  </article>)}
+                </div>
+                {Array.isArray(incidentReview.missedWarningSigns) && incidentReview.missedWarningSigns.length > 0 && <div className={styles.missedWarnings}>
+                  <b>WARNING SIGNS TO REVISIT</b>
+                  <ul>{(incidentReview.missedWarningSigns as {stage:string;warning:string}[]).map((item,index)=><li key={index}><strong>{item.stage}:</strong> {item.warning}</li>)}</ul>
+                </div>}
+              </section>}
               {investigationScore && <section className={styles.debriefScore}>
                 <span className={styles.kicker}>INVESTIGATION PERFORMANCE</span>
                 <div className={styles.scoreHeadline}><strong>{String(investigationScore.total ?? 0)}<small>/100</small></strong><span>{String(investigationScore.grade ?? "Completed")}</span></div>
