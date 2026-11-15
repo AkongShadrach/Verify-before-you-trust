@@ -198,6 +198,7 @@ export default function CyberTrustSimulationCentrePage() {
                 <ScenarioDraftPreview
                   key={scenarioKey(active)}
                   draft={active}
+                  categoryLabel={categories.find((item) => item.id === active.categoryId)?.label ?? "Cybersecurity"}
                   nextScenarioTitle={nextScenario?.title ?? null}
                   onNextScenario={nextScenario ? () => openScenario(scenarioKey(nextScenario)) : undefined}
                   onReturnToLab={closeScenario}
