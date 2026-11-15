@@ -160,7 +160,18 @@ export async function POST(request: NextRequest) {
       .eq("status", "completed");
     if (stageUpdateError) throw stageUpdateError;
 
-    return NextResponse.json({ completed: true, result: completed, xpAwarded: xpReward }, { headers: { "Cache-Control": "no-store" } });
+    const awardedXp = completed && typeof completed === "object" && typeof completed.xpAwarded === "number"
+      ? completed.xpAwarded
+      : xpReward;
+    const firstScenarioCompletion = completed && typeof completed === "object"
+      ? completed.firstScenarioCompletion === true
+      : true;
+    return NextResponse.json({
+      completed: true,
+      result: completed,
+      xpAwarded: awardedXp,
+      firstScenarioCompletion,
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch (cause) {
     console.error("[CyberTrust Simulations] Completion failed:", cause);
     return fail("We could not complete this simulation yet. Your saved attempt remains available; please retry.", 503);
