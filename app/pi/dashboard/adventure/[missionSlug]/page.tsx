@@ -292,14 +292,14 @@ export default function CyberTrustAdventureEpisodePage() {
                 <div className={styles.evidenceBlock}>
                   <div className={styles.evidenceTitle}><Eye size={17}/><b>INVESTIGATE BEFORE YOU DECIDE</b></div>
                   <p>Review the situation carefully. Record that you inspected the available evidence before making your decision.</p>
-                  <button disabled={busy || !!evidence[`${challenge.id}:scene-reviewed`]} onClick={() => inspectEvidence("scene-reviewed")}>
+                  <button disabled={attemptStatus !== "in_progress" || busy || !!evidence[`${challenge.id}:scene-reviewed`]} onClick={() => inspectEvidence("scene-reviewed")}>
                     {evidence[`${challenge.id}:scene-reviewed`] ? <><CheckCircle2 size={15}/> Scene reviewed</> : <><Eye size={15}/> Inspect and record scene</>}
                   </button>
                 </div>
                 <div className={styles.choiceHeading}><span>WHAT WOULD YOU DO?</span><small>Choose the safest response</small></div>
                 <div className={styles.choices}>
                   {challenge.options.map((option, index) => (
-                    <button key={index} disabled={!!savedAnswer || busy} onClick={() => setSelected(index)} className={savedAnswer?.selectedIndex === index ? styles.choiceSaved : selected === index ? styles.choiceSelected : styles.choice}>
+                    <button key={index} disabled={attemptStatus !== "in_progress" || !!savedAnswer || busy} onClick={() => setSelected(index)} className={savedAnswer?.selectedIndex === index ? styles.choiceSaved : selected === index ? styles.choiceSelected : styles.choice}>
                       <span>{String.fromCharCode(65 + index)}</span><b>{option.label}</b>{savedAnswer?.selectedIndex === index && <CheckCircle2 size={17}/>}
                     </button>
                   ))}
@@ -317,14 +317,14 @@ export default function CyberTrustAdventureEpisodePage() {
                       <span className={styles.kicker}>BRANCH: {savedAnswer.branch.title}</span>
                       <p>{savedAnswer.branch.scene}</p>
                       <b>FOLLOW-UP EVIDENCE</b>
-                      <div className={styles.branchEvidenceList}>{savedAnswer.branch.followUpEvidence.map((item) => <div key={item.key}><strong>{item.title}</strong><span>{item.detail}</span><button type="button" disabled={busy || !!evidence[`${challenge.id}:${item.key}`]} onClick={() => inspectEvidence(item.key)}>{evidence[`${challenge.id}:${item.key}`] ? "Evidence recorded" : "Record evidence"}</button></div>)}</div>
+                      <div className={styles.branchEvidenceList}>{savedAnswer.branch.followUpEvidence.map((item) => <div key={item.key}><strong>{item.title}</strong><span>{item.detail}</span><button type="button" disabled={attemptStatus !== "in_progress" || busy || !!evidence[`${challenge.id}:${item.key}`]} onClick={() => inspectEvidence(item.key)}>{evidence[`${challenge.id}:${item.key}`] ? "Evidence recorded" : "Record evidence"}</button></div>)}</div>
                     </div>}
-                    <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={busy}>
+                    <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={attemptStatus !== "in_progress" || busy}>
                       {isLast ? "Complete episode" : "Continue to next decision"} <ArrowRight size={16}/>
                     </button>
                   </div>
                 ) : (
-                  <button className={styles.submit} disabled={selected === null || busy} onClick={submitAnswer}>
+                  <button className={styles.submit} disabled={attemptStatus !== "in_progress" || selected === null || busy} onClick={submitAnswer}>
                     {busy ? "Saving your decision…" : "Confirm decision"} <ChevronRight size={17}/>
                   </button>
                 )}
