@@ -10,6 +10,7 @@ const COOKIE_NAME = "cybertrust_pi_session";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type PiSession = { uid: string; username: string; exp: number };
+type ReportChallenge = { id: string; slug: string; title: string; options: unknown; explanation?: string | null; warning_signs?: unknown; mission_order: number };
 
 function readSession(value?: string): PiSession | null {
   const secret = process.env.PI_SESSION_SECRET;
@@ -101,8 +102,8 @@ export async function POST(
       ? episodeSnapshotPayload.snapshot as Record<string, unknown> : null;
     const snapshotMission = episodeSnapshot?.mission && typeof episodeSnapshot.mission === "object"
       ? episodeSnapshot.mission as Record<string, unknown> : null;
-    const reportMission = snapshotMission && snapshotMission.id === missionId
-      ? { ...(mission || {}), ...snapshotMission } : mission;
+    const reportMission = (snapshotMission && snapshotMission.id === missionId
+      ? { ...(mission || {}), ...snapshotMission } : mission) as NonNullable<typeof mission> | null;
     if (!reportMission) return fail("The episode definition could not be found.", 404);
 
     // A frozen episode remains completable and readable even if its live definitions are edited or retired.
@@ -111,15 +112,15 @@ export async function POST(
       return fail("This episode is no longer available for completion.", 409);
     }
 
-    let reportChallenges: Array<Record<string, unknown>>;
+    let reportChallenges: ReportChallenge[];
     if (Array.isArray(episodeSnapshot?.challenges)) {
-      reportChallenges = episodeSnapshot.challenges as Array<Record<string, unknown>>;
+      reportChallenges = episodeSnapshot.challenges as ReportChallenge[];
     } else {
       const { data: challenges, error: challengesError } = await client.from("challenge_definitions")
         .select("id,slug,title,options,explanation,warning_signs,mission_order")
         .eq("mission_id", missionId).eq("active", true).order("mission_order", { ascending: true });
       if (challengesError) throw challengesError;
-      reportChallenges = (challenges || []) as Array<Record<string, unknown>>;
+      reportChallenges = (challenges || []) as ReportChallenge[];
     }
     if (!reportChallenges.length) return fail("This episode has no challenges to complete.", 409);
     const snapshotRules = episodeSnapshot?.rules && typeof episodeSnapshot.rules === "object"
