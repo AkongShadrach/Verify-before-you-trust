@@ -204,7 +204,11 @@ export async function POST(
         const item = row.payload as Record<string, unknown>;
         const branch = getAdventureBranch(challenge.slug || "", payload.is_correct === true);
         const evidenceItem = branch?.followUpEvidence.find((candidate) => candidate.key === item.step_key);
-        return evidenceItem ? { title: evidenceItem.title, detail: evidenceItem.detail } : null;
+        const savedTitle = typeof item.evidence_title_snapshot === "string" ? item.evidence_title_snapshot : "";
+        const savedDetail = typeof item.evidence_detail_snapshot === "string" ? item.evidence_detail_snapshot : "";
+        return savedTitle || savedDetail
+          ? { title: savedTitle || evidenceItem?.title || "Evidence item", detail: savedDetail || evidenceItem?.detail || "" }
+          : evidenceItem ? { title: evidenceItem.title, detail: evidenceItem.detail } : null;
       }).filter((item): item is { title: string; detail: string } => Boolean(item));
       const warnings = Array.isArray(payload.warning_signs_snapshot)
         ? payload.warning_signs_snapshot.filter((item): item is string => typeof item === "string")
@@ -213,7 +217,19 @@ export async function POST(
       return {
         order: challenge.mission_order,
         title: typeof payload.challenge_title === "string" && payload.challenge_title
-          ? payload.challenge_title : challenge.title,
+          ? payload.challenge_title
+          : typeof evidenceRows.find((row) => {
+              const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
+              return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
+            })?.payload === "object" && evidenceRows.find((row) => {
+              const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
+              return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
+            })?.payload
+            ? String((evidenceRows.find((row) => {
+                const item = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
+                return item.challenge_id === challenge.id && typeof item.challenge_title_snapshot === "string";
+              })?.payload as Record<string, unknown>).challenge_title_snapshot)
+            : challenge.title,
         answered: Boolean(event),
         isCorrect: payload.is_correct === true,
         selectedAnswer: typeof payload.selected_answer === "string" && payload.selected_answer
