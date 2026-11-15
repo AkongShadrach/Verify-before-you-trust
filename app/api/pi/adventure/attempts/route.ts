@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
       p_pi_uid: session.uid,
       p_attempt_id: String((attempt as Record<string, unknown>).id),
       p_event_key: "episode:snapshot",
-      p_event_type: "episode_snapshot",
+      p_event_type: "resume_marker",
       p_stage_id: mission.slug,
       p_option_id: null,
       p_payload: { source: "cybertrust_adventure", mission_id: mission.id, snapshot: currentSnapshot },
