@@ -1380,10 +1380,3 @@
   .ct-sim-category-row{scroll-behavior:auto}
 }
 
-
-/* Give the completion panel enough trailing scroll range to sit mid-screen on phones. */
-.ct-sim-preview.ct-sim-calculating{padding-bottom:clamp(220px,45vh,420px)}
-@media(max-width:600px){
-  .ct-sim-preview.ct-sim-calculating{padding-bottom:clamp(260px,52vh,480px)}
-  .ct-sim-category-row{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-}
