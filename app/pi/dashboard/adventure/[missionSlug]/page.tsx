@@ -821,28 +821,31 @@ export default function CyberTrustAdventureEpisodePage() {
                 {current > 0 && answers[challenges[current - 1]?.id]?.branch && <div className={styles.branchCarry}><span className={styles.kicker}>YOUR PREVIOUS DECISION SHAPED THIS SCENE</span><p>{answers[challenges[current - 1].id].branch?.scene}</p></div>}
                 <div className={styles.scene}><span>THE SITUATION</span><p>{challenge.scenario_text}</p></div>
 
-                <div className={styles.evidenceBlock}>
-                  <div className={styles.evidenceTitle}><Eye size={17}/><b>INVESTIGATE BEFORE YOU DECIDE</b></div>
-                  <p>Inspect all three clues. Each inspection is saved to your Pi-linked episode so you can return without losing progress.</p>
-                  <div className={styles.investigationProgress}>
-                    <span>{inspectedClueCount} OF {preDecisionEvidence.length} CLUES INSPECTED</span>
-                    <div><i style={{ width: `${(inspectedClueCount / preDecisionEvidence.length) * 100}%` }}/></div>
+                <section className={generalStyles.evidenceScan} aria-labelledby="evidence-scan-title">
+                  <div className={generalStyles.evidenceScanHeader}>
+                    <div>
+                      <span className={generalStyles.evidenceEyebrow}>FIELD INVESTIGATION · CHALLENGE {current + 1}</span>
+                      <h2 id="evidence-scan-title">Investigate this scenario first</h2>
+                      <p>Inspect clues tied to <strong>{challenge.title}</strong>. Each challenge has its own evidence; verify the details before making your decision.</p>
+                    </div>
+                    <span className={generalStyles.evidenceCounter}>{inspectedClueCount}/{preDecisionEvidence.length} clues</span>
                   </div>
-                  <div className={styles.preDecisionClues}>
-                    {preDecisionEvidence.map((item) => {
-                      const isInspected = !!evidence[`${challenge.id}:${item.key}`];
-                      return <article key={item.key} className={isInspected ? styles.clueInspected : styles.clueCard}>
-                        <div><span>{item.number}</span><section><strong>{item.title}</strong><small>{item.prompt}</small></section></div>
-                        {isInspected && <p>{item.detail}</p>}
-                        <button type="button" disabled={attemptStatus !== "in_progress" || busy || isInspected} onClick={() => inspectEvidence(item.key)}>
-                          {isInspected ? <><CheckCircle2 size={14}/> Inspected and saved</> : busy ? "Saving…" : "Inspect clue"}
-                        </button>
-                      </article>;
+                  <div className={generalStyles.evidenceClueGrid}>
+                    {preDecisionEvidence.map((clue) => {
+                      const inspected = !!evidence[`${challenge.id}:${clue.key}`];
+                      return <button key={clue.key} type="button" className={`${generalStyles.evidenceClue} ${inspected ? generalStyles.evidenceClueInspected : ""}`} aria-label={`${clue.title}. ${inspected ? "Evidence inspected." : "Inspect this evidence clue."}`} aria-expanded={inspected} aria-controls={`evidence-detail-${challenge.id}-${clue.key}`} onClick={() => inspectEvidence(clue.key)} disabled={attemptStatus !== "in_progress" || busy || inspected}>
+                        <span className={generalStyles.evidenceClueTop}><span className={generalStyles.evidenceNumber}>{clue.number}</span><span className={generalStyles.evidenceStatus}>{inspected ? "INSPECTED ✓" : "TAP TO INSPECT"}</span></span>
+                        <strong>{clue.title}</strong><span className={generalStyles.evidencePrompt}>{clue.prompt}</span>
+                        <span id={`evidence-detail-${challenge.id}-${clue.key}`} className={generalStyles.evidenceDetail} role="status" aria-live="polite" hidden={!inspected}>{clue.detail}</span>
+                      </button>;
                     })}
                   </div>
-                  {!preDecisionComplete && <p className={styles.investigationLock}><LockKeyhole size={14}/> Inspect all three clues to unlock your decision.</p>}
-                  {preDecisionComplete && <p className={styles.investigationReady}><CheckCircle2 size={14}/> Investigation complete. Your decision is now unlocked.</p>}
-                </div>
+                  <div className={generalStyles.evidenceProgressTrack} role="progressbar" aria-label="Evidence investigation progress" aria-valuemin={0} aria-valuemax={preDecisionEvidence.length} aria-valuenow={inspectedClueCount} aria-valuetext={`${inspectedClueCount} of ${preDecisionEvidence.length} clues inspected`}>
+                    <span style={{ width: `${(inspectedClueCount / preDecisionEvidence.length) * 100}%` }} />
+                  </div>
+                  <div className={generalStyles.evidenceProgressMeta}><span>{preDecisionComplete ? "INVESTIGATION COMPLETE" : "INVESTIGATION PROGRESS"}</span><strong>{inspectedClueCount} OF {preDecisionEvidence.length} CLUES</strong></div>
+                  <p className={generalStyles.evidenceInstruction} role="status">{preDecisionComplete ? "Evidence scan complete. You can now make your decision." : "Inspect every clue to unlock your decision."}</p>
+                </section>
                 <div className={styles.choiceHeading}><span>WHAT WOULD YOU DO?</span><small>Choose the safest response</small></div>
                 <div className={styles.choices}>
                   {challenge.options.map((option, index) => (
