@@ -35,6 +35,8 @@ export default function CyberTrustSimulationCentrePage() {
     setRouteCategory(new URLSearchParams(window.location.search).get("category"));
   }, [routeScenarioSlug]);
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
+  const categoryRowRef = useRef<HTMLDivElement | null>(null);
+  const returningToLibraryRef = useRef(false);
   const learnerPreviewRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => {
@@ -111,8 +113,21 @@ export default function CyberTrustSimulationCentrePage() {
   }
 
   function closeScenario() {
+    returningToLibraryRef.current = true;
+    setCategory(category);
     router.push("/pi/dashboard/simulations?category=" + encodeURIComponent(category));
   }
+
+  // When returning from a scenario, bring the selected domain chip into view.
+  useEffect(() => {
+    if (active || !returningToLibraryRef.current || category === "all") return;
+    const frame = requestAnimationFrame(() => {
+      const selected = categoryRowRef.current?.querySelector<HTMLButtonElement>(`button[data-category-id="${category}"]`);
+      selected?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      returningToLibraryRef.current = false;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, category]);
 
   useEffect(() => {
     if (!scrollToLibrary) return;
@@ -183,8 +198,8 @@ export default function CyberTrustSimulationCentrePage() {
                 </div>
                 <div className="ct-sim-hero-stat"><strong>{CYBERTRUST_STARTER_SCENARIOS.length.toString().padStart(2, "0")}</strong><span>STARTER SIMULATIONS</span><small>More scenarios will be added in stages.</small></div>
               </section>
-              <div className="ct-sim-category-row" role="group" aria-label="Filter simulations">
-                {categories.map((item) => <button key={item.id} type="button" className={category === item.id ? "active" : ""} onClick={() => chooseCategory(item.id)}>{item.label}</button>)}
+              <div ref={categoryRowRef} className="ct-sim-category-row" role="group" aria-label="Filter simulations">
+                {categories.map((item) => <button key={item.id} data-category-id={item.id} type="button" className={category === item.id ? "active" : ""} onClick={() => chooseCategory(item.id)}>{item.label}</button>)}
               </div>
               <div ref={scenarioLibraryRef} className="ct-sim-library-heading" style={{ scrollMarginTop: "104px" }}>
                 <div><span className="ct-eyebrow">SCENARIO LIBRARY</span><h2>Choose a situation to practise</h2></div>
