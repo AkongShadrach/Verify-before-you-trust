@@ -118,7 +118,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
         await createFreshAttempt();
         return;
       }
-      const matching = (history.attempts ?? []).find((item) =>
+      const matching = (history?.attempts ?? []).find((item) =>
         item.scenario_id === (draft.id ?? draft.slug) &&
         (item.status === "in_progress" || item.status === "completed"));
       if (matching) {
