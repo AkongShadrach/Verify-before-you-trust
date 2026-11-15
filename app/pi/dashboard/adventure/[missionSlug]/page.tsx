@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import styles from "./episode.module.css";
+import generalStyles from "./general-experience.module.css";
 import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience, unlockGameAudio } from "./general-game-audio";
 
 
@@ -251,9 +252,9 @@ export default function CyberTrustAdventureEpisodePage() {
   const preDecisionComplete = inspectedClueCount === PRE_DECISION_EVIDENCE.length;
   const isLast = current === challenges.length - 1;
   const avatars = [
-    { id: "akong", name: "Akong", role: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg" },
-    { id: "alex", name: "Alex", role: "The Scam Spotter", motto: "Every red flag tells a story.", image: "/character/alex.jpg" },
-    { id: "julia", name: "Julia", role: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "/character/julia.jpg" },
+    { id: "akong", name: "Akong", role: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg", fullBodyImage: "/character/akong-fullbody.png" },
+    { id: "alex", name: "Alex", role: "The Scam Spotter", motto: "Every red flag tells a story.", image: "/character/alex.jpg", fullBodyImage: "/character/alex-fullbody.png" },
+    { id: "julia", name: "Julia", role: "The Cyber Guardian", motto: "Stay alert. Stay secure. Stay one step ahead.", image: "/character/julia.jpg", fullBodyImage: "/character/julia-fullbody.png" },
   ];
   const selectedAvatar = avatars.find((avatar) => avatar.id === avatarId) || avatars[0];
   const openingLines = [
@@ -338,46 +339,59 @@ export default function CyberTrustAdventureEpisodePage() {
               <Link href="/pi/dashboard/adventure">Return to Adventure library <ArrowRight size={16}/></Link>
             </section>
           ) : showOpening ? (
-            <section className={styles.opening}>
+            <section className={generalStyles.stage}>
+              <div className={generalStyles.sceneGlow} aria-hidden="true" />
+              <div className={generalStyles.sceneGrid} aria-hidden="true" />
               {openingStage === "identity" ? (
-                <>
-                  <span className={styles.kicker}>YOUR IN-GAME IDENTITY</span>
-                  <h1>Choose your Pioneer character.</h1>
-                  <p className={styles.openingLead}>Select the character who will represent you throughout this field episode. Your Pi identity and saved progress remain unchanged.</p>
-                  <div className={styles.avatarGrid}>
+                <div className={generalStyles.avatarPicker}>
+                  <p className={generalStyles.kicker}>YOUR IN-GAME IDENTITY</p>
+                  <h1>Choose the face that represents you.</h1>
+                  <p className={generalStyles.avatarIntro}>Choose your cyber identity before entering this episode. Your Pi identity and saved progress remain unchanged.</p>
+                  <div className={generalStyles.avatarGrid}>
                     {avatars.map((avatar) => (
-                      <button key={avatar.id} type="button" className={avatarId === avatar.id ? styles.avatarSelected : styles.avatarCard} onClick={() => { setAvatarId(avatar.id); try { window.localStorage.setItem("vbyt-game-avatar-v1", avatar.id); } catch {} }} aria-pressed={avatarId === avatar.id}>
-                        <span className={styles.avatarImage} style={{ backgroundImage: `url("${avatar.image}")` }} />
-                        <strong>{avatar.name}</strong><small>{avatar.role}</small><em>“{avatar.motto}”</em>
-                        {avatarId === avatar.id && <b className={styles.avatarChosen}>SELECTED</b>}
+                      <button key={avatar.id} type="button" className={`${generalStyles.avatarOption} ${avatarId === avatar.id ? generalStyles.avatarOptionSelected : ""}`} onClick={() => { setAvatarId(avatar.id); try { window.localStorage.setItem("vbyt-game-avatar-v1", avatar.id); } catch {} }} aria-pressed={avatarId === avatar.id}>
+                        <span className={generalStyles.avatarPortrait} style={{ backgroundImage: `url("${avatar.image}")` }} />
+                        <span className={generalStyles.avatarName}>{avatar.name}</span><span className={generalStyles.avatarStyle}>{avatar.role}</span>
+                        <span className={generalStyles.avatarMotto}>“{avatar.motto}”</span>
+                        {avatarId === avatar.id && <span className={generalStyles.avatarChosen}>SELECTED</span>}
                       </button>
                     ))}
                   </div>
-                  <button type="button" className={styles.openingPrimary} onClick={() => { unlockGameAudio(); playGameSound("startEpisode"); setOpeningStage("story"); setStoryStep(0); }}>Continue to story <ArrowRight size={17}/></button>
-                </>
+                  <button type="button" className={generalStyles.primaryButton} onClick={() => { unlockGameAudio(); playGameSound("startEpisode"); setOpeningStage("story"); setStoryStep(0); }}>Use this character <ArrowRight size={18}/></button>
+                  <p className={generalStyles.avatarNote}>You can change your game identity later.</p>
+                </div>
               ) : (
-                <>
-                  <div className={styles.openingSceneTop}><span className={styles.kicker}>FICTIONAL ADVENTURE · REAL-WORLD SECURITY LESSONS</span><span className={styles.openingLocation}>FIELD EPISODE</span></div>
-                  <div className={styles.openingCharacter}>
-                    <span className={styles.openingAvatar} style={{ backgroundImage: `url("${selectedAvatar.image}")` }} />
-                    <div><small>YOUR FIELD IDENTITY</small><strong>{selectedAvatar.name}</strong><span>{selectedAvatar.role}</span></div>
+                <div className={generalStyles.introScene}>
+                  <div className={generalStyles.characters}>
+                    <div className={generalStyles.sceneDivider} aria-hidden="true" />
+                    <div className={generalStyles.photoPanel + " " + generalStyles.scammerPanel}>
+                      <div className={generalStyles.personPhoto + " " + generalStyles.scammerPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
+                      <span className={generalStyles.maskHood} aria-hidden="true" /><span className={generalStyles.hackerLaptop} aria-hidden="true"><span /></span>
+                      <span className={generalStyles.characterLabel}>UNKNOWN CONTACT</span><span className={generalStyles.scammerFlag}>UNVERIFIED</span>
+                    </div>
+                    <div className={generalStyles.photoDivider} aria-hidden="true" />
+                    <div className={generalStyles.photoPanel + " " + generalStyles.playerCharacterPanel}>
+                      <div className={generalStyles.personPhoto + " " + generalStyles.fullBodyPersonPhoto} style={{ backgroundImage: `url("${selectedAvatar.fullBodyImage}")` }} role="img" aria-label={`Full-body character: ${selectedAvatar.name}`} />
+                      <span className={generalStyles.characterLabel}>YOU · {selectedAvatar.name.toUpperCase()}</span><span className={generalStyles.playerIdentity}>{selectedAvatar.role}</span>
+                    </div>
                   </div>
-                  <span className={styles.kicker}>{campaignTitle.toUpperCase()} · FIELD BRIEFING</span>
-                  <h1>{storyStep === 0 ? mission?.title : storyStep === 1 ? "The situation develops." : storyStep === 2 ? "Look beyond the first impression." : "Your mission begins now."}</h1>
-                  <p className={styles.openingStory} aria-live="polite">{openingLines[storyStep]}</p>
-                  <div className={styles.storyProgress} aria-label={`Story section ${storyStep + 1} of ${openingLines.length}`}>
-                    {openingLines.map((_, index) => <span key={index} className={index <= storyStep ? styles.storyProgressActive : ""}/>)}
+                  <div className={generalStyles.storyText} aria-live="polite">
+                    <p className={generalStyles.kicker}>{campaignTitle.toUpperCase()} · FIELD BRIEFING</p>
+                    <p className={generalStyles.fictionalStoryLabel}>FICTIONAL ADVENTURE <span aria-hidden="true">·</span> REAL-WORLD SECURITY LESSONS</p>
+                    <h1>{storyStep === 0 ? mission?.title : storyStep === 1 ? "The situation develops." : storyStep === 2 ? "Look beyond the first impression." : "Your mission begins now."}</h1>
+                    <p className={generalStyles.storyLine}>{openingLines[storyStep]}</p>
+                    <div className={generalStyles.introNavigator} aria-label="Introduction navigation">
+                      <button type="button" className={generalStyles.introNavArrow} onClick={() => setStoryStep((value) => Math.max(0, value - 1))} disabled={storyStep === 0} aria-label="Previous introduction section"><ArrowLeft size={21}/><span>BACK</span></button>
+                      <div className={generalStyles.lineProgress} role="group" aria-label={`Introduction section ${storyStep + 1} of ${openingLines.length}`}>{openingLines.map((_, index) => <button key={index} type="button" className={`${generalStyles.lineSegment} ${index <= storyStep ? generalStyles.lineActive : ""}`} aria-label={`Go to introduction section ${index + 1}`} onClick={() => setStoryStep(index)} />)}</div>
+                      <button type="button" className={generalStyles.introNavArrow} onClick={() => setStoryStep((value) => Math.min(openingLines.length - 1, value + 1))} disabled={storyStep >= openingLines.length - 1} aria-label="Next introduction section"><span>NEXT</span><ArrowRight size={21}/></button>
+                    </div>
+                    <p className={generalStyles.introNavHint}>Use BACK and NEXT to move through the story, or tap a segment to jump to it.</p>
                   </div>
-                  <div className={styles.openingActions}>
-                    <button type="button" className={styles.openingSecondary} onClick={() => setOpeningStage("identity")}>Change character</button>
-                    {storyStep > 0 && <button type="button" className={styles.openingSecondary} onClick={() => setStoryStep((value) => Math.max(0, value - 1))}>Back</button>}
-                    {storyStep < openingLines.length - 1 ? (
-                      <button type="button" className={styles.openingPrimary} onClick={() => setStoryStep((value) => Math.min(openingLines.length - 1, value + 1))}>Next <ArrowRight size={17}/></button>
-                    ) : (
-                      <button type="button" className={styles.openingPrimary} onClick={() => { unlockGameAudio(); playGameSound("enterChallenge"); setShowOpening(false); }}>Enter episode <ArrowRight size={17}/></button>
-                    )}
+                  <div className={generalStyles.introActions}>
+                    <button className={generalStyles.skipButton} onClick={() => setOpeningStage("identity")}>Change identity</button>
+                    {storyStep === openingLines.length - 1 && <button className={generalStyles.primaryButton} onClick={() => { unlockGameAudio(); playGameSound("enterChallenge"); setShowOpening(false); }}>Enter episode <ArrowRight size={18}/></button>}
                   </div>
-                </>
+                </div>
               )}
             </section>
           ) : (
