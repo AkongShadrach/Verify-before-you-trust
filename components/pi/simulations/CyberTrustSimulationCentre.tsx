@@ -142,7 +142,7 @@ export default function CyberTrustSimulationCentrePage() {
       <CyberTrustNavigation />
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
-          <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Simulation Centre</strong></div>
+          <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Simulation Lab</strong></div>
           <span className="ct-sim-topbar-tag"><ShieldCheck size={15}/> CYBERTRUST PRACTICE</span>
         </header>
         <div className="ct-dashboard-content ct-sim-centre">
@@ -164,7 +164,7 @@ export default function CyberTrustSimulationCentrePage() {
               <section className="ct-sim-centre-hero">
                 <div>
                   <span className="ct-eyebrow"><Sparkles size={13}/> PRACTISE BEFORE IT HAPPENS</span>
-                  <h1>CyberTrust <span>Simulation Centre</span></h1>
+                  <h1>CyberTrust <span>Simulation Lab</span></h1>
                   <p>Make decisions in realistic situations inspired by the scams, account attacks and digital risks people face every day. Learn from each path before you meet the real thing.</p>
                 </div>
                 <div className="ct-sim-hero-stat"><strong>{CYBERTRUST_STARTER_SCENARIOS.length.toString().padStart(2, "0")}</strong><span>STARTER SIMULATIONS</span><small>More scenarios will be added in stages.</small></div>
