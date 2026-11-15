@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { getChallengeEvidence } from "@/lib/pi-adventure/evidence-content";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdventureEvidence } from "@/lib/pi-adventure/branching-content";
@@ -174,7 +175,7 @@ export async function POST(
     } else {
       // Legacy attempts without snapshots continue using their original live challenge row.
       const { data: legacyChallenge, error: challengeError } = await client.from("challenge_definitions")
-        .select("id,slug,title,scenario_text,options,active").eq("id", challengeId)
+        .select("id,slug,title,description,scenario_text,options,active").eq("id", challengeId)
         .eq("mission_id", missionId).eq("active", true).maybeSingle();
       if (challengeError) throw challengeError;
       if (!legacyChallenge) return fail("This challenge does not belong to the active episode.", 404);
@@ -196,12 +197,13 @@ export async function POST(
 
     if (action === "opened") {
       let branchPath: "controlled" | "exposed" | null = null;
-      const preDecisionEvidence = {
-        "source-check": { title: "Verify the source", detail: "A familiar name, profile, logo, phone number or account handle can be copied. Treat the identity as unverified until you confirm it through a separate channel you already trust." },
-        "request-check": { title: "Examine the request", detail: "Identify the exact action being requested: payment, transfer, login, approval, link visit, personal information, OTP, PIN, password or wallet secret. Never provide a secret or approve access just because someone asks." },
-        "pressure-check": { title: "Look for pressure and warning signs", detail: "Threats, rushed deadlines, emotional pressure and instructions to keep the request secret can interfere with careful judgement. Pause and verify the claim independently before acting." },
-      } as const;
-      const isPreDecisionEvidence = typeof stepKey === "string" && Object.prototype.hasOwnProperty.call(preDecisionEvidence, stepKey);
+      const preDecisionEvidence = getChallengeEvidence({
+        title: challengeTitle,
+        description: typeof challenge.description === "string" ? challenge.description : null,
+        scenario_text: challengeScene,
+      });
+      const isPreDecisionEvidence = typeof stepKey === "string" &&
+        preDecisionEvidence.some((item) => item.key === stepKey);
       if (stepKey !== "scene-reviewed" && !isPreDecisionEvidence) {
         const { data: decision, error: decisionError } = await client.from("cybertrust_pi_simulation_events")
           .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challengeId}`).maybeSingle();
@@ -223,7 +225,7 @@ export async function POST(
       const evidenceSnapshot = stepKey === "scene-reviewed"
         ? { title: challengeTitle || "Situation review", detail: challengeScene }
         : isPreDecisionEvidence
-          ? preDecisionEvidence[stepKey as keyof typeof preDecisionEvidence]
+          ? preDecisionEvidence.find((item) => item.key === stepKey)
           : (frozenBranching
           ? frozenBranching[branchPath as "controlled" | "exposed"] && typeof frozenBranching[branchPath as "controlled" | "exposed"] === "object"
             ? ((frozenBranching[branchPath as "controlled" | "exposed"] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
