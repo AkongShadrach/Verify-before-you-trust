@@ -75,7 +75,6 @@ export async function GET(
         client.from("challenge_missions")
           .select("id,slug,title,briefing,objective,mission_number,campaign_id,challenge_count,completion_xp,difficulty")
           .eq("slug", missionSlug)
-          .eq("active", true)
           .maybeSingle(),
       ]);
 
@@ -84,23 +83,47 @@ export async function GET(
     if (missionError) throw missionError;
     if (!mission) return fail("This episode is not available.", 404);
 
-    const [{ data: campaign, error: campaignError }, { data: challenges, error: challengesError }] =
+    // Inactive episodes are visible only as read-only history to a Pioneer who completed them.
+    let completedAttempt: { id: string; status: string } | null = null;
+    if (mission.active !== true) {
+      const { data: historicalAttempts, error: historicalError } = await client
+        .from("cybertrust_pi_simulation_attempts")
+        .select("id,status,scenario_id,scenario_category,metadata")
+        .eq("pi_uid", session.uid)
+        .eq("scenario_id", `adventure:${mission.id}`)
+        .eq("scenario_category", "cybertrust_adventure")
+        .eq("status", "completed")
+        .limit(1);
+      if (historicalError) throw historicalError;
+      const ownedCompleted = (historicalAttempts || []).find((item) => {
+        const metadata = item.metadata && typeof item.metadata === "object"
+          ? item.metadata as Record<string, unknown> : {};
+        return metadata.source === "cybertrust_adventure" && metadata.mission_id === mission.id;
+      });
+      if (!ownedCompleted) return fail("This episode is no longer available.", 404);
+      completedAttempt = { id: ownedCompleted.id, status: ownedCompleted.status };
+    }
+
+    const [{ data: campaign, error: campaignError }, { data: challengeRows, error: challengesError }] =
       await Promise.all([
         client.from("challenge_campaigns")
           .select("id,slug,title,theme,difficulty")
           .eq("id", mission.campaign_id)
-          .eq("active", true)
           .maybeSingle(),
         client.from("challenge_definitions")
           .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds")
           .eq("mission_id", mission.id)
-          .eq("active", true)
           .order("mission_order", { ascending: true }),
       ]);
 
     if (campaignError) throw campaignError;
     if (challengesError) throw challengesError;
-    if (!campaign) return fail("The episode campaign is not available.", 404);
+    if (!campaign || (mission.active === true && campaign.active === false)) {
+      return fail("The episode campaign is not available.", 404);
+    }
+    const challenges = mission.active === true
+      ? (challengeRows || []).filter((item) => item.active === true)
+      : (challengeRows || []);
 
     const safeChallenges = (challenges ?? []).map((challenge) => ({
       ...challenge,
@@ -112,6 +135,7 @@ export async function GET(
         pioneer: { uid: session.uid, username: session.username },
         campaign,
         mission,
+        completedAttempt,
         challenges: safeChallenges,
       },
       { headers: { "Cache-Control": "private, no-store" } },
