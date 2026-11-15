@@ -183,3 +183,31 @@
   -webkit-text-fill-color:#8ce8c2!important;
   font-weight:850!important;
 }
+
+.opening{margin:22px 0;padding:clamp(20px,4vw,42px);border:1px solid #2c6263;border-radius:22px;background:radial-gradient(circle at 88% 8%,rgba(72,190,157,.2),transparent 35%),linear-gradient(145deg,#0b2935,#0b202c);box-shadow:0 18px 55px rgba(0,0,0,.2);color:#edf9f4}
+.opening h1{margin:13px 0 10px;color:#f2fff9;font-size:clamp(27px,4.5vw,44px);line-height:1.08;letter-spacing:-.045em}
+.openingLead,.openingStory{max-width:760px;color:#c2d9d2;font-size:14px;line-height:1.85}
+.avatarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:25px 0}
+.avatarCard,.avatarSelected{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 12px;border:1px solid #28505a;border-radius:15px;background:#0e303b;color:#eaf8f2;text-align:center;cursor:pointer}
+.avatarSelected{border-color:#66dfb8;background:linear-gradient(155deg,#164b45,#10323a);box-shadow:0 0 0 2px rgba(102,223,184,.14)}
+.avatarImage{width:100%;max-width:150px;aspect-ratio:1/1.12;border-radius:11px;background-position:center 24%;background-size:cover;background-color:#163c46}
+.avatarCard strong,.avatarSelected strong{font-size:16px;color:#f3fff9}
+.avatarCard small,.avatarSelected small{color:#7fe0be;font-size:10px;font-weight:800}
+.avatarCard em,.avatarSelected em{color:#b6d2c9;font-size:10px;line-height:1.5}
+.avatarChosen{color:#7ce5bd;font-size:9px;letter-spacing:.13em}
+.openingPrimary,.openingSecondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:11px 16px;border:1px solid #56cda8;border-radius:10px;background:linear-gradient(100deg,#17664f,#17866a);color:#f1fff8;font-size:11px;font-weight:900;cursor:pointer}
+.openingSecondary{border-color:#42636a;background:#102f39;color:#cce0d9}
+.openingSceneTop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.openingLocation{color:#a7d9c8;font-size:9px;font-weight:900;letter-spacing:.13em}
+.openingCharacter{display:flex;align-items:center;gap:13px;margin:22px 0;padding:13px;border:1px solid #2a555c;border-radius:13px;background:rgba(4,21,29,.35)}
+.openingAvatar{width:58px;height:58px;flex:0 0 auto;border-radius:50%;background-position:center 24%;background-size:cover;border:2px solid #69dcb5}
+.openingCharacter div{display:grid;gap:4px}
+.openingCharacter small{color:#7fd9b8;font-size:8px;font-weight:900;letter-spacing:.13em}
+.openingCharacter strong{color:#f1fff8;font-size:15px}
+.openingCharacter span{color:#b2ccc4;font-size:10px}
+.openingStory{min-height:100px;margin:18px 0 22px;font-size:16px}
+.storyProgress{display:flex;gap:7px;margin:20px 0}
+.storyProgress span{height:4px;flex:1;border-radius:5px;background:#254650}
+.storyProgress .storyProgressActive{background:#68ddb5}
+.openingActions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:600px){.avatarGrid{grid-template-columns:1fr;gap:9px}.avatarCard,.avatarSelected{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;text-align:left;justify-items:start;padding:10px}.avatarImage{grid-row:1/4;width:76px}.avatarChosen{grid-column:2}.openingActions>*{flex:1}.openingStory{font-size:14px}}
