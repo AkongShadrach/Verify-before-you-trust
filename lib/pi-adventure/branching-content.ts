@@ -113,3 +113,9 @@ export function getAdventureBranch(challengeSlug: string, isCorrect: boolean): A
   const branches = BRANCHES[challengeSlug];
   return branches ? (isCorrect ? branches.controlled : branches.exposed) : null;
 }
+
+export function getAdventureEvidence(challengeSlug: string, path: "controlled" | "exposed", evidenceKey: string) {
+  const branches = BRANCHES[challengeSlug];
+  if (!branches) return null;
+  return branches[path].followUpEvidence.find((item) => item.key === evidenceKey) ?? null;
+}
