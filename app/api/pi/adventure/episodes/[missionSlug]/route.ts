@@ -92,7 +92,7 @@ export async function GET(
           .eq("active", true)
           .maybeSingle(),
         client.from("challenge_definitions")
-          .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
+          .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds")
           .eq("mission_id", mission.id)
           .eq("active", true)
           .order("mission_order", { ascending: true }),
