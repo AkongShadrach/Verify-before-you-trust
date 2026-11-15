@@ -229,3 +229,5 @@
 .investigationLock,.investigationReady{display:flex;align-items:center;gap:7px;margin:12px 0 0!important;font-size:10px!important}
 .investigationLock{color:#e6c58d!important}
 .investigationReady{color:#8ce5bb!important}
+
+.soundToggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #31545c;border-radius:999px;background:#0b2933;color:#b9d8d2;padding:9px 13px;font-size:11px;font-weight:800;cursor:pointer}.soundToggle:hover{border-color:#68ddbd;color:#68ddbd}.soundToggle:focus-visible{outline:2px solid #68ddbd;outline-offset:3px}
