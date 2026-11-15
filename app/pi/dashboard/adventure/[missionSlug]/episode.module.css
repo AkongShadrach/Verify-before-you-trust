@@ -14,3 +14,13 @@
 .branchCarry p { margin: 8px 0 0; color: var(--muted, #b8c5d8); line-height: 1.6; }
 .branchEvidenceList button { justify-self: start; margin-top: 5px; padding: 8px 11px; border: 1px solid rgba(125, 170, 255, .35); border-radius: 8px; background: rgba(60, 105, 170, .2); color: inherit; font-size: 12px; cursor: pointer; }
 .branchEvidenceList button:disabled { opacity: .65; cursor: default; }
+
+.debriefScore{width:100%;margin:20px 0;padding:18px;border:1px solid rgba(125,170,255,.25);border-radius:16px;text-align:left;background:rgba(30,55,92,.2)}
+.scoreHeadline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:12px 0}
+.scoreHeadline strong{font-size:34px;letter-spacing:-.04em}
+.scoreHeadline strong small{font-size:14px;opacity:.65}
+.scoreHeadline>span{font-weight:700}
+.debriefScore>p{color:var(--muted,#b8c5d8);line-height:1.6;font-size:13px}
+.scoreRows{display:grid;gap:9px;margin-top:14px}
+.scoreRows>div{display:flex;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid rgba(150,180,220,.13);font-size:13px}
+.scoreRows b{white-space:nowrap}
