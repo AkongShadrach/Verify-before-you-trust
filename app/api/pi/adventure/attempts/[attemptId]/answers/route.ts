@@ -159,7 +159,12 @@ export async function POST(
     const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : initialRisk;
     const riskDelta = isCorrect ? correctRiskDelta : incorrectRiskDelta;
     const nextRisk = Math.max(minimumRisk, Math.min(maximumRisk, previousRisk + riskDelta));
-    const branch = getAdventureBranch(challengeSlug, isCorrect);
+    const frozenBranching = sourceChallenge.branching_content && typeof sourceChallenge.branching_content === "object"
+      ? sourceChallenge.branching_content as Record<string, unknown> : null;
+    const frozenBranch = frozenBranching?.[isCorrect ? "controlled" : "exposed"];
+    const branch = frozenBranch && typeof frozenBranch === "object"
+      ? frozenBranch as Record<string, unknown>
+      : getAdventureBranch(challengeSlug, isCorrect);
     const consequence = branch?.consequence || (isCorrect
       ? "You used a safer response. The immediate risk is reduced, and you keep control of the situation."
       : "That choice increases exposure. The situation can still be contained, but you must respond more carefully from here.");
