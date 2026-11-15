@@ -83,6 +83,7 @@ export default function CyberTrustSimulationCentrePage() {
   useEffect(() => {
     if (!routeScenarioSlug) {
       setActiveId(null);
+      if (categories.some((item) => item.id === routeCategory)) setCategory(routeCategory!);
       return;
     }
     const scenario = CYBERTRUST_STARTER_SCENARIOS.find(
