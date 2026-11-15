@@ -290,16 +290,38 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     if (isTerminal && attempt?.status === "in_progress" && !loading) void complete();
   }, [isTerminal, attempt?.status, loading, complete]);
 
-  // On the final decision, scroll to the end of the scenario page so the
-  // calculation/result, Try again action, and safety disclaimer are all in view.
+  // Scroll every relevant scroll container to the actual end of the scenario
+  // after the final decision and again when the saved result replaces the loader.
   useEffect(() => {
-    if (!isTerminal || attempt?.status !== "in_progress" || loading) return;
-    const frame = requestAnimationFrame(() => {
+    if (!isTerminal || loading) return;
+    let frame = 0;
+    let secondFrame = 0;
+    const scrollToScenarioEnd = () => {
       const pageEnd = document.querySelector<HTMLElement>(".ct-sim-disclaimer");
-      pageEnd?.scrollIntoView({ behavior: "smooth", block: "end" });
+      if (!pageEnd) return;
+      pageEnd.scrollIntoView({ behavior: "smooth", block: "end" });
+      // Some mobile dashboard shells scroll an inner main element rather than
+      // the window. Explicitly move each scrollable ancestor to its bottom too.
+      let parent = pageEnd.parentElement;
+      while (parent) {
+        const style = window.getComputedStyle(parent);
+        const canScroll = /(auto|scroll|overlay)/.test(style.overflowY) &&
+          parent.scrollHeight > parent.clientHeight + 2;
+        if (canScroll) parent.scrollTo({ top: parent.scrollHeight, behavior: "smooth" });
+        parent = parent.parentElement;
+      }
+      const root = document.scrollingElement;
+      if (root) window.scrollTo({ top: root.scrollHeight, behavior: "smooth" });
+    };
+    frame = requestAnimationFrame(() => {
+      scrollToScenarioEnd();
+      secondFrame = requestAnimationFrame(scrollToScenarioEnd);
     });
-    return () => cancelAnimationFrame(frame);
-  }, [isTerminal, attempt?.status, loading]);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [isTerminal, attempt?.status, loading, saving, completionFailed]);
 
   async function restartAttempt() {
     if (saving || loading) return;
@@ -354,7 +376,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     <section className="ct-sim-preview" aria-label="Scenario learner experience">
       <div className="ct-sim-preview-header">
         <div>
-          <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION <span aria-hidden="true">·</span> {categoryLabel}</span>
+          <span className="ct-sim-preview-eyebrow"><Eye size={14}/><span className="ct-sim-preview-eyebrow-text">INTERACTIVE SIMULATION <span aria-hidden="true">·</span> {categoryLabel}</span></span>
           <h2>{draft.title || "Untitled scenario"}</h2>
           <p>{draft.summary || "Scenario practice"}</p>
         </div>
