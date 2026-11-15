@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { getAdventureBranch } from "@/lib/pi-adventure/branching-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -93,6 +94,11 @@ export async function POST(request: NextRequest) {
       throw new Error("Adventure attempt response was incomplete.");
     }
 
+    const evidenceCapacity = challengeRows.reduce((total, challenge) => {
+      const controlled = getAdventureBranch(challenge.slug || "", true);
+      const exposed = getAdventureBranch(challenge.slug || "", false);
+      return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
+    }, 0);
     const currentSnapshot = {
       version: 1,
       capturedAt: new Date().toISOString(),
@@ -101,6 +107,7 @@ export async function POST(request: NextRequest) {
         risk: { initial: 30, correctDelta: -8, incorrectDelta: 15, minimum: 0, maximum: 100 },
         investigationScore: {
           weights: { decisionQuality: 50, evidenceCollection: 30, investigationDiscipline: 10, riskContainment: 10 },
+          evidenceCapacity,
           gradeThresholds: { strong: 70, developing: 45 },
           excellent: { allDecisionsCorrect: true, evidenceCollectionRatio: 0.75, maximumFinalRisk: 30 },
         },
