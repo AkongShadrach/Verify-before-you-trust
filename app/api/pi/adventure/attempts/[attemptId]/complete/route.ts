@@ -115,6 +115,26 @@ export async function POST(
     if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
     const reportChallenges = Array.isArray(episodeSnapshot?.challenges)
       ? episodeSnapshot.challenges as typeof challenges : challenges;
+    const snapshotRules = episodeSnapshot?.rules && typeof episodeSnapshot.rules === "object"
+      ? episodeSnapshot.rules as Record<string, unknown> : {};
+    const scoreRules = snapshotRules.investigationScore && typeof snapshotRules.investigationScore === "object"
+      ? snapshotRules.investigationScore as Record<string, unknown> : {};
+    const weights = scoreRules.weights && typeof scoreRules.weights === "object"
+      ? scoreRules.weights as Record<string, unknown> : {};
+    const gradeThresholds = scoreRules.gradeThresholds && typeof scoreRules.gradeThresholds === "object"
+      ? scoreRules.gradeThresholds as Record<string, unknown> : {};
+    const excellentRules = scoreRules.excellent && typeof scoreRules.excellent === "object"
+      ? scoreRules.excellent as Record<string, unknown> : {};
+    const decisionWeight = Number.isInteger(weights.decisionQuality) ? Number(weights.decisionQuality) : 50;
+    const evidenceWeight = Number.isInteger(weights.evidenceCollection) ? Number(weights.evidenceCollection) : 30;
+    const inspectionWeight = Number.isInteger(weights.investigationDiscipline) ? Number(weights.investigationDiscipline) : 10;
+    const containmentWeight = Number.isInteger(weights.riskContainment) ? Number(weights.riskContainment) : 10;
+    const strongThreshold = Number.isInteger(gradeThresholds.strong) ? Number(gradeThresholds.strong) : 70;
+    const developingThreshold = Number.isInteger(gradeThresholds.developing) ? Number(gradeThresholds.developing) : 45;
+    const excellentEvidenceRatio = typeof excellentRules.evidenceCollectionRatio === "number"
+      ? excellentRules.evidenceCollectionRatio : 0.75;
+    const excellentMaximumRisk = Number.isInteger(excellentRules.maximumFinalRisk)
+      ? Number(excellentRules.maximumFinalRisk) : 30;
 
     const expectedChallengeCount = Number.isInteger(reportMission.challenge_count) && Number(reportMission.challenge_count) > 0
       ? Number(reportMission.challenge_count)
@@ -178,21 +198,23 @@ export async function POST(
       const exposed = getAdventureBranch(challenge.slug || "", false);
       return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
     }, 0);
-    const decisionPoints = Math.round((correctDecisions / reportChallenges.length) * 50);
-    const evidencePoints = evidenceCapacity > 0 ? Math.round((branchEvidence / evidenceCapacity) * 30) : 0;
-    const inspectionPoints = Math.round((sceneReviews / reportChallenges.length) * 10);
+    const decisionPoints = Math.round((correctDecisions / reportChallenges.length) * decisionWeight);
+    const evidencePoints = evidenceCapacity > 0 ? Math.round((branchEvidence / evidenceCapacity) * evidenceWeight) : 0;
+    const inspectionPoints = Math.round((sceneReviews / reportChallenges.length) * inspectionWeight);
     const lastDecision = [...decisionRows].reverse().find((event) => {
       const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
       return Number.isInteger(payload.risk_after);
     });
     const finalRisk = lastDecision?.payload && typeof lastDecision.payload === "object"
       ? Number((lastDecision.payload as Record<string, unknown>).risk_after) : 30;
-    const containmentPoints = Math.round(Math.max(0, Math.min(100, 100 - finalRisk)) / 10);
+    const containmentPoints = Math.round((Math.max(0, Math.min(100, 100 - finalRisk)) / 100) * containmentWeight);
     const scoreTotal = decisionPoints + evidencePoints + inspectionPoints + containmentPoints;
     const investigationScore = {
       total: Math.max(0, Math.min(100, scoreTotal)),
-      grade: correctDecisions === reportChallenges.length && branchEvidence >= evidenceCapacity * 0.75 && finalRisk <= 30
-        ? "Excellent" : scoreTotal >= 70 ? "Strong" : scoreTotal >= 45 ? "Developing" : "Needs practice",
+      grade: correctDecisions === reportChallenges.length &&
+        branchEvidence >= evidenceCapacity * excellentEvidenceRatio && finalRisk <= excellentMaximumRisk
+        ? "Excellent" : scoreTotal >= strongThreshold ? "Strong"
+        : scoreTotal >= developingThreshold ? "Developing" : "Needs practice",
       breakdown: {
         decisionQuality: { score: decisionPoints, max: 50, correct: correctDecisions, total: reportChallenges.length },
         evidenceCollection: { score: evidencePoints, max: 30, collected: branchEvidence, available: evidenceCapacity },
@@ -284,7 +306,8 @@ export async function POST(
       });
     }
 
-    const reward = reportMission.completion_xp;
+    const reward = Number.isInteger(snapshotRules.completionXp)
+      ? Number(snapshotRules.completionXp) : reportMission.completion_xp;
     if (!Number.isInteger(reward) || reward < 0 || reward > 500) {
       throw new Error("Episode completion reward is outside the supported range.");
     }
