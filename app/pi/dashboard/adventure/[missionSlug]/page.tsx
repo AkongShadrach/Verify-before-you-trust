@@ -55,6 +55,15 @@ export default function CyberTrustAdventureEpisodePage() {
   const [avatarId, setAvatarId] = useState("akong");
   const [storyStep, setStoryStep] = useState(0);
 
+  useEffect(() => {
+    try {
+      const savedAvatar = window.localStorage.getItem("vbyt-game-avatar-v1");
+      if (savedAvatar === "akong" || savedAvatar === "alex" || savedAvatar === "julia") setAvatarId(savedAvatar);
+    } catch {
+      // Character selection remains available when local storage is disabled.
+    }
+  }, []);
+
   const refreshPioneerProgress = useCallback(async () => {
     try {
       const response = await fetch("/api/pi/auth", { credentials: "same-origin", cache: "no-store" });
