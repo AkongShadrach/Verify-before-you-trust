@@ -193,11 +193,13 @@ export async function POST(
       return typeof payload.challenge_id === "string" && typeof payload.step_key === "string" &&
         payload.step_key !== "scene-reviewed" ? `${payload.challenge_id}:${payload.step_key}` : "";
     }).filter(Boolean)).size;
-    const evidenceCapacity = reportChallenges.reduce((total, challenge) => {
-      const controlled = getAdventureBranch(challenge.slug || "", true);
-      const exposed = getAdventureBranch(challenge.slug || "", false);
-      return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
-    }, 0);
+    const evidenceCapacity = Number.isInteger(scoreRules.evidenceCapacity)
+      ? Number(scoreRules.evidenceCapacity)
+      : reportChallenges.reduce((total, challenge) => {
+          const controlled = getAdventureBranch(challenge.slug || "", true);
+          const exposed = getAdventureBranch(challenge.slug || "", false);
+          return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
+        }, 0);
     const decisionPoints = Math.round((correctDecisions / reportChallenges.length) * decisionWeight);
     const evidencePoints = evidenceCapacity > 0 ? Math.round((branchEvidence / evidenceCapacity) * evidenceWeight) : 0;
     const inspectionPoints = Math.round((sceneReviews / reportChallenges.length) * inspectionWeight);
