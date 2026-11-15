@@ -201,7 +201,7 @@ export async function POST(
         "request-check": { title: "Examine the request", detail: "Identify the exact action being requested: payment, transfer, login, approval, link visit, personal information, OTP, PIN, password or wallet secret. Never provide a secret or approve access just because someone asks." },
         "pressure-check": { title: "Look for pressure and warning signs", detail: "Threats, rushed deadlines, emotional pressure and instructions to keep the request secret can interfere with careful judgement. Pause and verify the claim independently before acting." },
       } as const;
-      const isPreDecisionEvidence = Object.prototype.hasOwnProperty.call(preDecisionEvidence, stepKey);
+      const isPreDecisionEvidence = typeof stepKey === "string" && Object.prototype.hasOwnProperty.call(preDecisionEvidence, stepKey);
       if (stepKey !== "scene-reviewed" && !isPreDecisionEvidence) {
         const { data: decision, error: decisionError } = await client.from("cybertrust_pi_simulation_events")
           .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challengeId}`).maybeSingle();
