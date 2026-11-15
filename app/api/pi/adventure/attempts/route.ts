@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     if (!campaign) return fail("The episode campaign is not available.", 404);
 
     const { data: challengeRows, error: challengeError } = await client.from("challenge_definitions")
-      .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
+      .select("id,slug,title,description,challenge_type,difficulty,scenario_text,options,explanation,warning_signs,base_xp,bonus_xp,mission_order,time_limit_seconds")
       .eq("mission_id", mission.id).eq("active", true)
       .order("mission_order", { ascending: true });
     if (challengeError) throw challengeError;
@@ -93,15 +93,41 @@ export async function POST(request: NextRequest) {
       throw new Error("Adventure attempt response was incomplete.");
     }
 
-    return NextResponse.json({
-      attempt,
-      resumed: Boolean(started && typeof started === "object" && "resumed" in started && started.resumed),
+    const currentSnapshot = {
+      version: 1,
+      capturedAt: new Date().toISOString(),
       campaign,
       mission,
       challenges: challengeRows.map((challenge) => ({
         ...challenge,
         options: Array.isArray(challenge.options) ? challenge.options : [],
       })),
+    };
+    // The unique event key makes the first snapshot immutable when an attempt is resumed.
+    const { error: snapshotError } = await client.rpc("record_cybertrust_pi_simulation_event", {
+      p_pi_uid: session.uid,
+      p_attempt_id: String((attempt as Record<string, unknown>).id),
+      p_event_key: "episode:snapshot",
+      p_event_type: "episode_snapshot",
+      p_stage_id: mission.slug,
+      p_option_id: null,
+      p_payload: { source: "cybertrust_adventure", mission_id: mission.id, snapshot: currentSnapshot },
+    });
+    if (snapshotError) throw snapshotError;
+    const { data: snapshotEvent, error: snapshotReadError } = await client.from("cybertrust_pi_simulation_events")
+      .select("payload").eq("attempt_id", String((attempt as Record<string, unknown>).id))
+      .eq("event_key", "episode:snapshot").maybeSingle();
+    if (snapshotReadError) throw snapshotReadError;
+    const savedPayload = snapshotEvent?.payload && typeof snapshotEvent.payload === "object"
+      ? snapshotEvent.payload as Record<string, unknown> : {};
+    const savedSnapshot = savedPayload.snapshot && typeof savedPayload.snapshot === "object"
+      ? savedPayload.snapshot as Record<string, unknown> : currentSnapshot;
+    return NextResponse.json({
+      attempt,
+      resumed: Boolean(started && typeof started === "object" && "resumed" in started && started.resumed),
+      campaign: savedSnapshot.campaign || campaign,
+      mission: savedSnapshot.mission || mission,
+      challenges: Array.isArray(savedSnapshot.challenges) ? savedSnapshot.challenges : currentSnapshot.challenges,
     }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
     console.error("[Pi Adventure] Attempt start failed:", cause);
