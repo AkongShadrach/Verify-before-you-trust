@@ -46,6 +46,43 @@ function fail(message: string, status: number) {
   });
 }
 
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ attemptId: string }> },
+) {
+  const session = readSession(request.cookies.get(COOKIE_NAME)?.value);
+  if (!session) return fail("Your Pi session has expired. Sign in with Pi again.", 401);
+  const { attemptId } = await params;
+  if (!UUID_RE.test(attemptId)) return fail("The episode attempt identifier is invalid.", 400);
+  try {
+    const client = admin();
+    const { data: attempt, error: attemptError } = await client.from("cybertrust_pi_simulation_attempts")
+      .select("id,pi_uid,scenario_id,scenario_category,status,metadata")
+      .eq("id", attemptId).eq("pi_uid", session.uid).maybeSingle();
+    if (attemptError) throw attemptError;
+    if (!attempt) return fail("This episode attempt was not found.", 404);
+    const metadata = attempt.metadata && typeof attempt.metadata === "object"
+      ? attempt.metadata as Record<string, unknown> : {};
+    const missionId = metadata.mission_id;
+    if (attempt.scenario_category !== "cybertrust_adventure" ||
+      metadata.source !== "cybertrust_adventure" || typeof missionId !== "string" ||
+      attempt.scenario_id !== `adventure:${missionId}`) {
+      return fail("This is not a valid CyberTrust Adventure attempt.", 409);
+    }
+    const { data: events, error: eventsError } = await client.from("cybertrust_pi_simulation_events")
+      .select("event_key,event_type,stage_id,option_id,payload,sequence_number,created_at")
+      .eq("attempt_id", attemptId).eq("pi_uid", session.uid)
+      .order("sequence_number", { ascending: true });
+    if (eventsError) throw eventsError;
+    return NextResponse.json({ attempt: { id: attempt.id, status: attempt.status }, events: events ?? [] }, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  } catch (cause) {
+    console.error("[Pi Adventure] Investigation restore failed:", cause);
+    return fail("We could not restore this episode's progress.", 503);
+  }
+}
+
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ attemptId: string }> },
