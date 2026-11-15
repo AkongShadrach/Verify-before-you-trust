@@ -107,19 +107,34 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       // Load only this scenario's history. Resume the newest unfinished attempt,
       // or reopen the newest completed attempt after refresh. Never create a new
       // attempt merely because history/detail retrieval failed.
-      const history = await requestJson(
-        "/api/pi/simulations/attempts?limit=100&scenarioId=" + encodeURIComponent(draft.id ?? draft.slug),
-      );
-      const matching = (history.attempts ?? []).find((item: Attempt & { scenario_id: string }) =>
+      let history: { attempts?: (Attempt & { scenario_id: string })[] } | null = null;
+      try {
+        history = await requestJson(
+          "/api/pi/simulations/attempts?limit=100&scenarioId=" + encodeURIComponent(draft.id ?? draft.slug),
+        );
+      } catch {
+        // The start RPC is now idempotent: if history lookup is unavailable,
+        // it returns the existing unfinished attempt instead of duplicating it.
+        await createFreshAttempt();
+        return;
+      }
+      const matching = (history.attempts ?? []).find((item) =>
         item.scenario_id === (draft.id ?? draft.slug) &&
         (item.status === "in_progress" || item.status === "completed"));
       if (matching) {
-        const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
-        if (!saved.attempt?.id || !["in_progress", "completed"].includes(saved.attempt.status)) {
-          throw new Error("Your saved simulation could not be restored. Your history is preserved; please retry.");
+        try {
+          const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
+          if (saved.attempt?.id && ["in_progress", "completed"].includes(saved.attempt.status)) {
+            await restore(saved.attempt, saved.events ?? []);
+            return;
+          }
+        } catch {
+          // Fall back to the idempotent start endpoint, which resumes the same
+          // unfinished attempt without creating a duplicate.
+          if (matching.status === "completed") {
+            throw new Error("Your completed simulation could not be restored. Your history is preserved; please retry.");
+          }
         }
-        await restore(saved.attempt, saved.events ?? []);
-        return;
       }
       await createFreshAttempt();
     } catch (cause) {
@@ -267,6 +282,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           scenarioSlug: draft.slug,
           scenarioTitle: draft.title,
           scenarioCategory: draft.categoryId,
+          forceNew: true,
         }),
       });
       setAttempt(started.attempt);
