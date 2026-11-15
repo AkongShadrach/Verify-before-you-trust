@@ -150,15 +150,47 @@ export async function POST(
       return fail("This episode attempt is not available for investigation.", 409);
     }
 
-    const { data: challenge, error: challengeError } = await client.from("challenge_definitions")
-      .select("id,slug,title,scenario_text,options,active").eq("id", challengeId)
-      .eq("mission_id", missionId).eq("active", true).maybeSingle();
-    if (challengeError) throw challengeError;
-    if (!challenge) return fail("This challenge does not belong to the active episode.", 404);
+    const { data: snapshotEvent, error: snapshotError } = await client.from("cybertrust_pi_simulation_events")
+      .select("payload").eq("attempt_id", attemptId).eq("event_key", "episode:snapshot").maybeSingle();
+    if (snapshotError) throw snapshotError;
+    const snapshotPayload = snapshotEvent?.payload && typeof snapshotEvent.payload === "object"
+      ? snapshotEvent.payload as Record<string, unknown> : {};
+    const hasSnapshot = Boolean(snapshotEvent);
+    if (hasSnapshot && (snapshotPayload.source !== "cybertrust_adventure" ||
+      snapshotPayload.mission_id !== missionId || !snapshotPayload.snapshot ||
+      typeof snapshotPayload.snapshot !== "object")) {
+      return fail("The saved episode snapshot is invalid.", 409);
+    }
+    const snapshot = snapshotPayload.snapshot && typeof snapshotPayload.snapshot === "object"
+      ? snapshotPayload.snapshot as Record<string, unknown> : {};
+    const frozenChallenges = Array.isArray(snapshot.challenges)
+      ? snapshot.challenges as Record<string, unknown>[] : null;
+    const frozenChallenge = frozenChallenges?.find((item) => item.id === challengeId);
+
+    let challenge: Record<string, unknown>;
+    if (frozenChallenges) {
+      if (!frozenChallenge) return fail("This challenge is not part of the episode snapshot.", 404);
+      challenge = frozenChallenge;
+    } else {
+      // Legacy attempts without snapshots continue using their original live challenge row.
+      const { data: legacyChallenge, error: challengeError } = await client.from("challenge_definitions")
+        .select("id,slug,title,scenario_text,options,active").eq("id", challengeId)
+        .eq("mission_id", missionId).eq("active", true).maybeSingle();
+      if (challengeError) throw challengeError;
+      if (!legacyChallenge) return fail("This challenge does not belong to the active episode.", 404);
+      challenge = legacyChallenge as unknown as Record<string, unknown>;
+    }
+
+    const challengeSlug = typeof challenge.slug === "string" ? challenge.slug : "";
+    const challengeTitle = typeof challenge.title === "string" ? challenge.title : "";
+    const challengeScene = typeof challenge.scenario_text === "string" ? challenge.scenario_text : "";
+    const challengeOptions = Array.isArray(challenge.options) ? challenge.options : [];
+    const frozenBranching = challenge.branching_content && typeof challenge.branching_content === "object"
+      ? challenge.branching_content as Record<string, unknown> : null;
 
     let eventKey: string;
     let eventType: "evidence_step" | "evidence_answer";
-    let stageId = challenge.slug || challenge.id;
+    let stageId = challengeSlug || String(challenge.id);
     let optionId: string | null = null;
     let payload: Record<string, unknown>;
 
@@ -166,25 +198,31 @@ export async function POST(
       let branchPath: "controlled" | "exposed" | null = null;
       if (stepKey !== "scene-reviewed") {
         const { data: decision, error: decisionError } = await client.from("cybertrust_pi_simulation_events")
-          .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challenge.id}`).maybeSingle();
+          .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challengeId}`).maybeSingle();
         if (decisionError) throw decisionError;
         const decisionPayload = decision?.payload && typeof decision.payload === "object"
           ? decision.payload as Record<string, unknown> : {};
         branchPath = decisionPayload.is_correct === true ? "controlled" : decisionPayload.is_correct === false ? "exposed" : null;
-        if (!branchPath || !getAdventureEvidence(challenge.slug || "", branchPath, stepKey as string)) {
+        if (!branchPath || !(frozenBranching?.[branchPath] && typeof frozenBranching[branchPath] === "object"
+          ? ((frozenBranching[branchPath] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
+              ?.find((item) => item.key === stepKey)
+          : getAdventureEvidence(challengeSlug, branchPath, stepKey as string))) {
           return fail("That evidence is not available on this decision path.", 409);
         }
       }
-      eventKey = `evidence-step:${challenge.id}:${stepKey}`;
+      eventKey = `evidence-step:${challengeId}:${stepKey}`;
       eventType = "evidence_step";
       const evidenceSnapshot = stepKey === "scene-reviewed"
-        ? { title: challenge.title || "Situation review", detail: challenge.scenario_text || "" }
-        : getAdventureEvidence(challenge.slug || "", branchPath as "controlled" | "exposed", stepKey as string);
+        ? { title: challengeTitle || "Situation review", detail: challengeScene }
+        : (frozenBranching?.[branchPath as "controlled" | "exposed"] && typeof frozenBranching[branchPath as "controlled" | "exposed"] === "object"
+          ? ((frozenBranching[branchPath as "controlled" | "exposed"] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
+              ?.find((item) => item.key === stepKey)
+          : getAdventureEvidence(challengeSlug, branchPath as "controlled" | "exposed", stepKey as string));
       payload = {
         source: "cybertrust_adventure",
         mission_id: missionId,
-        challenge_id: challenge.id,
-        challenge_title_snapshot: challenge.title || "",
+        challenge_id: challengeId,
+        challenge_title_snapshot: challengeTitle,
         step_key: stepKey,
         evidence_title_snapshot: evidenceSnapshot?.title || "",
         evidence_detail_snapshot: evidenceSnapshot?.detail || "",
@@ -192,12 +230,12 @@ export async function POST(
         action: "opened",
       };
     } else {
-      const options = Array.isArray(challenge.options) ? challenge.options : [];
+      const options = challengeOptions;
       if ((selectedIndex as number) >= options.length) return fail("The selected evidence response is out of range.", 400);
-      eventKey = `evidence-answer:${challenge.id}`;
+      eventKey = `evidence-answer:${challengeId}`;
       eventType = "evidence_answer";
       optionId = String(selectedIndex);
-      const selectedOption = options[selectedIndex as number];
+      const selectedOption = challengeOptions[selectedIndex as number];
       payload = {
         source: "cybertrust_adventure",
         mission_id: missionId,
