@@ -151,7 +151,7 @@ export async function POST(
     }
 
     const { data: challenge, error: challengeError } = await client.from("challenge_definitions")
-      .select("id,slug,title,options,active").eq("id", challengeId)
+      .select("id,slug,title,scenario_text,options,active").eq("id", challengeId)
       .eq("mission_id", missionId).eq("active", true).maybeSingle();
     if (challengeError) throw challengeError;
     if (!challenge) return fail("This challenge does not belong to the active episode.", 404);
@@ -176,11 +176,24 @@ export async function POST(
       }
       eventKey = `evidence-step:${challenge.id}:${stepKey}`;
       eventType = "evidence_step";
+      const evidenceSnapshot = stepKey === "scene-reviewed"
+        ? { title: challenge.title || "Situation review", detail: challenge.scenario_text || "" }
+        : getAdventureEvidence(
+            challenge.slug || "",
+            (await client.from("cybertrust_pi_simulation_events").select("payload")
+              .eq("attempt_id", attemptId).eq("event_key", `challenge:${challenge.id}`).maybeSingle()).data?.payload?.is_correct === true
+              ? "controlled" : "exposed",
+            stepKey as string,
+          );
       payload = {
         source: "cybertrust_adventure",
         mission_id: missionId,
         challenge_id: challenge.id,
+        challenge_title_snapshot: challenge.title || "",
         step_key: stepKey,
+        evidence_title_snapshot: evidenceSnapshot?.title || "",
+        evidence_detail_snapshot: evidenceSnapshot?.detail || "",
+        scene_text_snapshot: stepKey === "scene-reviewed" ? challenge.scenario_text || "" : "",
         action: "opened",
       };
     } else {
@@ -189,11 +202,16 @@ export async function POST(
       eventKey = `evidence-answer:${challenge.id}`;
       eventType = "evidence_answer";
       optionId = String(selectedIndex);
+      const selectedOption = options[selectedIndex as number];
       payload = {
         source: "cybertrust_adventure",
         mission_id: missionId,
         challenge_id: challenge.id,
+        challenge_title_snapshot: challenge.title || "",
         selected_index: selectedIndex,
+        selected_answer_snapshot: typeof selectedOption === "string" ? selectedOption
+          : selectedOption && typeof selectedOption === "object" && "label" in selectedOption
+            ? String((selectedOption as { label: unknown }).label) : "",
         action: "evidence_answer",
       };
     }
