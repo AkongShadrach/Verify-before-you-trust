@@ -100,9 +100,10 @@ export default function CyberTrustAdventureEpisodePage() {
         const response = await fetch(`/api/pi/adventure/episodes/${encodeURIComponent(missionSlug)}`, { credentials: "same-origin", cache: "no-store" });
         const episode = await readJson(response);
         if (!active) return;
+        let episodeChallenges = episode.challenges || [];
         setMission(episode.mission);
         setCampaignTitle(episode.campaign?.title || "CyberTrust Adventure");
-        setChallenges(episode.challenges || []);
+        setChallenges(episodeChallenges);
         // Historical completed episodes bypass the start RPC and remain strictly read-only.
         let attempt: { id: string; status: string };
         if (episode.completedAttempt?.id && episode.completedAttempt?.status === "completed") {
@@ -115,18 +116,22 @@ export default function CyberTrustAdventureEpisodePage() {
           const started = await readJson(startResponse);
           if (!active) return;
           attempt = started.attempt;
+          episodeChallenges = started.challenges || episodeChallenges;
+          setMission(started.mission || episode.mission);
+          setCampaignTitle(started.campaign?.title || episode.campaign?.title || "CyberTrust Adventure");
+          setChallenges(episodeChallenges);
         }
         setAttemptId(attempt.id);
         const eventResponse = await fetch(`/api/pi/adventure/attempts/${attempt.id}/events`, { credentials: "same-origin", cache: "no-store" });
         const saved = await readJson(eventResponse);
         if (!active) return;
-        restoreEvents(saved.events || [], episode.challenges || []);
+        restoreEvents(saved.events || [], episodeChallenges);
         const authoritativeStatus = saved.attempt?.status === "completed" || attempt.status === "completed"
           ? "completed" : "in_progress";
         setAttemptStatus(authoritativeStatus);
         if (authoritativeStatus === "completed") {
           // Completed attempts are locked; retrieve their report without reopening the investigation.
-          const reportResponse = await fetch(`/api/pi/adventure/attempts/${started.attempt.id}/complete`, {
+          const reportResponse = await fetch(`/api/pi/adventure/attempts/${attempt.id}/complete`, {
             method: "POST", credentials: "same-origin",
           });
           const report = await readJson(reportResponse);
