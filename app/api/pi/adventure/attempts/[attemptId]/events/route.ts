@@ -163,13 +163,14 @@ export async function POST(
     let payload: Record<string, unknown>;
 
     if (action === "opened") {
+      let branchPath: "controlled" | "exposed" | null = null;
       if (stepKey !== "scene-reviewed") {
         const { data: decision, error: decisionError } = await client.from("cybertrust_pi_simulation_events")
           .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challenge.id}`).maybeSingle();
         if (decisionError) throw decisionError;
         const decisionPayload = decision?.payload && typeof decision.payload === "object"
           ? decision.payload as Record<string, unknown> : {};
-        const branchPath = decisionPayload.is_correct === true ? "controlled" : decisionPayload.is_correct === false ? "exposed" : null;
+        branchPath = decisionPayload.is_correct === true ? "controlled" : decisionPayload.is_correct === false ? "exposed" : null;
         if (!branchPath || !getAdventureEvidence(challenge.slug || "", branchPath, stepKey as string)) {
           return fail("That evidence is not available on this decision path.", 409);
         }
@@ -178,13 +179,7 @@ export async function POST(
       eventType = "evidence_step";
       const evidenceSnapshot = stepKey === "scene-reviewed"
         ? { title: challenge.title || "Situation review", detail: challenge.scenario_text || "" }
-        : getAdventureEvidence(
-            challenge.slug || "",
-            (await client.from("cybertrust_pi_simulation_events").select("payload")
-              .eq("attempt_id", attemptId).eq("event_key", `challenge:${challenge.id}`).maybeSingle()).data?.payload?.is_correct === true
-              ? "controlled" : "exposed",
-            stepKey as string,
-          );
+        : getAdventureEvidence(challenge.slug || "", branchPath as "controlled" | "exposed", stepKey as string);
       payload = {
         source: "cybertrust_adventure",
         mission_id: missionId,
