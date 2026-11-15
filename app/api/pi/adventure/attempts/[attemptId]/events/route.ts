@@ -203,9 +203,11 @@ export async function POST(
         const decisionPayload = decision?.payload && typeof decision.payload === "object"
           ? decision.payload as Record<string, unknown> : {};
         branchPath = decisionPayload.is_correct === true ? "controlled" : decisionPayload.is_correct === false ? "exposed" : null;
-        if (!branchPath || !(frozenBranching?.[branchPath] && typeof frozenBranching[branchPath] === "object"
-          ? ((frozenBranching[branchPath] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
-              ?.find((item) => item.key === stepKey)
+        if (!branchPath || !(frozenBranching
+          ? frozenBranching[branchPath] && typeof frozenBranching[branchPath] === "object"
+            ? ((frozenBranching[branchPath] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
+                ?.find((item) => item.key === stepKey)
+            : null
           : getAdventureEvidence(challengeSlug, branchPath, stepKey as string))) {
           return fail("That evidence is not available on this decision path.", 409);
         }
@@ -214,9 +216,11 @@ export async function POST(
       eventType = "evidence_step";
       const evidenceSnapshot = stepKey === "scene-reviewed"
         ? { title: challengeTitle || "Situation review", detail: challengeScene }
-        : (frozenBranching?.[branchPath as "controlled" | "exposed"] && typeof frozenBranching[branchPath as "controlled" | "exposed"] === "object"
-          ? ((frozenBranching[branchPath as "controlled" | "exposed"] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
-              ?.find((item) => item.key === stepKey)
+        : (frozenBranching
+          ? frozenBranching[branchPath as "controlled" | "exposed"] && typeof frozenBranching[branchPath as "controlled" | "exposed"] === "object"
+            ? ((frozenBranching[branchPath as "controlled" | "exposed"] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
+                ?.find((item) => item.key === stepKey)
+            : null
           : getAdventureEvidence(challengeSlug, branchPath as "controlled" | "exposed", stepKey as string));
       payload = {
         source: "cybertrust_adventure",
@@ -226,7 +230,7 @@ export async function POST(
         step_key: stepKey,
         evidence_title_snapshot: evidenceSnapshot?.title || "",
         evidence_detail_snapshot: evidenceSnapshot?.detail || "",
-        scene_text_snapshot: stepKey === "scene-reviewed" ? challenge.scenario_text || "" : "",
+        scene_text_snapshot: stepKey === "scene-reviewed" ? challengeScene : "",
         action: "opened",
       };
     } else {
@@ -239,8 +243,8 @@ export async function POST(
       payload = {
         source: "cybertrust_adventure",
         mission_id: missionId,
-        challenge_id: challenge.id,
-        challenge_title_snapshot: challenge.title || "",
+        challenge_id: challengeId,
+        challenge_title_snapshot: challengeTitle,
         selected_index: selectedIndex,
         selected_answer_snapshot: typeof selectedOption === "string" ? selectedOption
           : selectedOption && typeof selectedOption === "object" && "label" in selectedOption
