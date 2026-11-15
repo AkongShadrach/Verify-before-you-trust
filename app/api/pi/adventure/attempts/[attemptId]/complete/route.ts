@@ -88,30 +88,8 @@ export async function POST(
     if (missionError) throw missionError;
     if (!mission) return fail("The episode definition could not be found.", 404);
 
-    // A completed attempt is safe to retry: the completion RPC returns its original award.
-    if (attempt.status === "completed") {
-      const reward = mission.completion_xp;
-      if (!Number.isInteger(reward) || reward < 0 || reward > 500) {
-        throw new Error("Episode completion reward is outside the supported range.");
-      }
-      const { data: completion, error: completionError } = await client.rpc("complete_cybertrust_pi_simulation_attempt", {
-        p_pi_uid: session.uid,
-        p_attempt_id: attemptId,
-        p_xp_reward: reward,
-        p_metadata: {
-          source: "cybertrust_adventure",
-          mission_id: mission.id,
-          mission_slug: mission.slug,
-          campaign_id: mission.campaign_id,
-        },
-      });
-      if (completionError) throw completionError;
-      return NextResponse.json({ completed: true, alreadyCompleted: true, completion }, {
-        headers: { "Cache-Control": "private, no-store" },
-      });
-    }
-
-    if (attempt.status !== "in_progress" || mission.active !== true) {
+    // Completed attempts are read-only: rebuild their debrief without changing their original XP award.
+    if (attempt.status !== "completed" && (attempt.status !== "in_progress" || mission.active !== true)) {
       return fail("This episode is no longer available for completion.", 409);
     }
 
@@ -273,6 +251,31 @@ export async function POST(
     const reward = mission.completion_xp;
     if (!Number.isInteger(reward) || reward < 0 || reward > 500) {
       throw new Error("Episode completion reward is outside the supported range.");
+    }
+
+    if (attempt.status === "completed") {
+      const { data: completion, error: completionError } = await client.rpc("complete_cybertrust_pi_simulation_attempt", {
+        p_pi_uid: session.uid,
+        p_attempt_id: attemptId,
+        p_xp_reward: reward,
+        p_metadata: {
+          source: "cybertrust_adventure",
+          mission_id: mission.id,
+          mission_slug: mission.slug,
+          campaign_id: mission.campaign_id,
+          answered_challenges: answered.size,
+          total_challenges: challenges.length,
+        },
+      });
+      if (completionError) throw completionError;
+      return NextResponse.json({
+        completed: true,
+        alreadyCompleted: true,
+        mission: { id: mission.id, slug: mission.slug, title: mission.title },
+        completion,
+        investigationScore,
+        incidentReview,
+      }, { headers: { "Cache-Control": "private, no-store" } });
     }
 
     const { data: completion, error: completionError } = await client.rpc("complete_cybertrust_pi_simulation_attempt", {
