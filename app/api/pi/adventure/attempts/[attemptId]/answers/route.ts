@@ -99,6 +99,23 @@ export async function POST(
       return fail("This episode attempt is not available for answers.", 409);
     }
 
+    const { data: snapshotEvent, error: snapshotError } = await client.from("cybertrust_pi_simulation_events")
+      .select("payload").eq("attempt_id", attemptId).eq("event_key", "episode:snapshot").maybeSingle();
+    if (snapshotError) throw snapshotError;
+    const snapshotPayload = snapshotEvent?.payload && typeof snapshotEvent.payload === "object"
+      ? snapshotEvent.payload as Record<string, unknown> : {};
+    const snapshot = snapshotPayload.snapshot && typeof snapshotPayload.snapshot === "object"
+      ? snapshotPayload.snapshot as Record<string, unknown> : {};
+    const snapshotRules = snapshot.rules && typeof snapshot.rules === "object"
+      ? snapshot.rules as Record<string, unknown> : {};
+    const riskRules = snapshotRules.risk && typeof snapshotRules.risk === "object"
+      ? snapshotRules.risk as Record<string, unknown> : {};
+    const initialRisk = Number.isInteger(riskRules.initial) ? Number(riskRules.initial) : 30;
+    const correctRiskDelta = Number.isInteger(riskRules.correctDelta) ? Number(riskRules.correctDelta) : -8;
+    const incorrectRiskDelta = Number.isInteger(riskRules.incorrectDelta) ? Number(riskRules.incorrectDelta) : 15;
+    const minimumRisk = Number.isInteger(riskRules.minimum) ? Number(riskRules.minimum) : 0;
+    const maximumRisk = Number.isInteger(riskRules.maximum) ? Number(riskRules.maximum) : 100;
+
     const { data: challenge, error: challengeError } = await client.from("challenge_definitions")
       .select("id,slug,title,options,correct_choice_index,explanation,warning_signs,mission_order,active")
       .eq("id", challengeId).eq("mission_id", missionId).eq("active", true).maybeSingle();
@@ -114,9 +131,9 @@ export async function POST(
 
     const eventKey = `challenge:${challenge.id}`;
     const isCorrect = (selectedIndex as number) === correctIndex;
-    const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : 30;
-    const riskDelta = isCorrect ? -8 : 15;
-    const nextRisk = Math.max(0, Math.min(100, previousRisk + riskDelta));
+    const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : initialRisk;
+    const riskDelta = isCorrect ? correctRiskDelta : incorrectRiskDelta;
+    const nextRisk = Math.max(minimumRisk, Math.min(maximumRisk, previousRisk + riskDelta));
     const branch = getAdventureBranch(challenge.slug || "", isCorrect);
     const consequence = branch?.consequence || (isCorrect
       ? "You used a safer response. The immediate risk is reduced, and you keep control of the situation."
