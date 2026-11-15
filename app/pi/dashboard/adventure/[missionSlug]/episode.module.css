@@ -52,3 +52,26 @@
 .choice b,.choiceSelected b,.choiceSaved b{color:#e7f4f1!important;-webkit-text-fill-color:#e7f4f1}
 .loading p,.loadError p{color:#b6d1cb!important;-webkit-text-fill-color:#b6d1cb}
 .loading h2,.loadError h1{color:#effaf5!important;-webkit-text-fill-color:#effaf5}
+
+
+/* Adventure mobile contrast: mint mission labels and readable decision copy. */
+.stage b,.stageActive b,.stageDone b{color:#68ddbd!important;-webkit-text-fill-color:#68ddbd!important}
+.choice b,.choiceSelected b,.choiceSaved b{color:#e7f4f1!important;-webkit-text-fill-color:#e7f4f1!important;font-size:13px;line-height:1.55}
+.choice,.choiceSelected,.choiceSaved{min-height:62px}
+.sceneReviewOverlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(2,12,18,.82);backdrop-filter:blur(7px)}
+.sceneReviewDialog{width:min(100%,620px);max-height:min(88vh,820px);overflow:auto;padding:22px;border:1px solid #397268;border-radius:18px;background:linear-gradient(150deg,#10323b,#081f2a);box-shadow:0 24px 80px rgba(0,0,0,.5);color:#e8f4f1}
+.sceneReviewHeader{display:flex;justify-content:space-between;align-items:center}
+.sceneReviewClose{width:34px;height:34px;border:1px solid #47736e;border-radius:50%;background:#123c42;color:#e9faf4;font-size:24px;line-height:1}
+.sceneReviewDialog h3{margin:14px 0 8px;color:#f0faf7;font-size:23px;line-height:1.25}
+.sceneReviewIntro{color:#b7d0cc;font-size:12px;line-height:1.7}
+.sceneEvidenceCard{margin:16px 0;padding:16px;border-left:3px solid #68ddbd;border-radius:0 11px 11px 0;background:#143b43}
+.sceneEvidenceCard>span,.inspectionPrompts>b{color:#68ddbd;font-size:10px;font-weight:900;letter-spacing:.13em}
+.sceneEvidenceCard p{color:#e1efeb;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.inspectionPrompts{padding:14px;border:1px solid #31545a;border-radius:11px;background:#0b2934}
+.inspectionPrompts ul{margin:10px 0 0;padding-left:19px;color:#d2e5e0;font-size:12px;line-height:1.8}
+.sceneReviewActions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:18px}
+.sceneReviewSecondary,.sceneReviewConfirm{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;border-radius:9px;font-size:11px;font-weight:850}
+.sceneReviewSecondary{border:1px solid #41616a;background:#102f39;color:#c5dcd7}
+.sceneReviewConfirm{border:1px solid #4bbd99;background:#17644f;color:#f0fff8}
+.sceneReviewConfirm:disabled{opacity:.55}
+@media(max-width:520px){.sceneReviewDialog{padding:17px}.sceneReviewDialog h3{font-size:20px}.sceneReviewActions>*{width:100%}}
