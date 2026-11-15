@@ -85,6 +85,7 @@ export async function POST(request: NextRequest) {
   const scenarioSlug = input.scenarioSlug;
   const scenarioTitle = input.scenarioTitle;
   const scenarioCategory = input.scenarioCategory ?? null;
+  const forceNew = input.forceNew === true;
 
   if (!validText(scenarioId, 180) || !validText(scenarioSlug, 180) || !validText(scenarioTitle, 240)) {
     return fail("The selected simulation details are invalid.", 400);
@@ -107,6 +108,7 @@ export async function POST(request: NextRequest) {
       p_scenario_title: scenarioTitle.trim(),
       p_scenario_category: typeof scenarioCategory === "string" ? scenarioCategory.trim() : null,
       p_metadata: { source: "simulation_centre" },
+      p_force_new: forceNew,
     });
     if (error) throw error;
     // The RPC returns { attempt: <row> }; unwrap it here so the API
