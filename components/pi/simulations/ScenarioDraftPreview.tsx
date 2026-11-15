@@ -1,12 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Eye, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, FlaskConical, RotateCcw, ShieldCheck } from "lucide-react";
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
 import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
 
-type Props = { draft: CyberTrustScenarioDraft };
+type Props = {
+  draft: CyberTrustScenarioDraft;
+  nextScenarioTitle?: string | null;
+  onNextScenario?: () => void;
+  onReturnToLab?: () => void;
+};
 type Attempt = { id: string; status: "in_progress" | "completed" | "abandoned"; risk_score: number; current_stage_id: string | null; xp_awarded?: number | null };
 type SavedEvent = { event_type: string; stage_id: string | null; option_id: string | null; risk_score: number | null; payload: Record<string, unknown> | null };
 
@@ -17,12 +22,13 @@ async function requestJson(url: string, init?: RequestInit) {
   return body;
 }
 
-export default function ScenarioDraftPreview({ draft }: Props) {
+export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextScenario, onReturnToLab }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
   const [riskScore, setRiskScore] = useState(SIMULATION_STARTING_RISK);
   const riskMeterRef = useRef<HTMLDivElement | null>(null);
+  const completionRef = useRef<HTMLDivElement | null>(null);
   const shouldScrollToRiskMeter = useRef(false);
   const [evidenceAnswers, setEvidenceAnswers] = useState<Record<string, string>>({});
   const [evidenceSteps, setEvidenceSteps] = useState<Record<string, boolean>>({});
@@ -283,6 +289,15 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     if (isTerminal && attempt?.status === "in_progress" && !loading) void complete();
   }, [isTerminal, attempt?.status, loading, complete]);
 
+  // Bring the complete calculation panel into view immediately after the final decision.
+  useEffect(() => {
+    if (!isTerminal || attempt?.status !== "in_progress" || loading) return;
+    const frame = requestAnimationFrame(() => {
+      completionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isTerminal, attempt?.status, loading]);
+
   async function restartAttempt() {
     if (saving || loading) return;
     setLoading(true);
@@ -463,7 +478,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           {current.title && <h3>{current.title}</h3>}
           <p className="ct-sim-preview-prompt">{current.prompt}</p>
           {isTerminal ? (
-            <div className="ct-sim-preview-terminal" aria-live="polite">
+            <div ref={completionRef} className="ct-sim-preview-terminal" aria-live="polite" style={{ scrollMarginTop: "24px" }}>
               {attempt?.status === "completed" ? (
                 <>
                   <strong>Mission accomplished</strong>
@@ -501,6 +516,20 @@ export default function ScenarioDraftPreview({ draft }: Props) {
                 </button>
               ))}
               {current.options.length === 0 && <p>This decision has no options yet.</p>}
+            </div>
+          )}
+          {attempt?.status === "completed" && (
+            <div className="ct-sim-completion-navigation" aria-label="Continue your simulation journey">
+              {onNextScenario ? (
+                <button className="ct-sim-next-scenario" type="button" onClick={onNextScenario}>
+                  <span><strong>Next Simulation</strong><small>{nextScenarioTitle}</small></span><ArrowRight size={19}/>
+                </button>
+              ) : (
+                <p className="ct-sim-end-of-list" role="status">You've reached the end of this simulation list.</p>
+              )}
+              <button className="ct-sim-return-to-lab" type="button" onClick={onReturnToLab}>
+                <FlaskConical size={16}/> Return to Simulation Lab
+              </button>
             </div>
           )}
           {attempt?.status === "completed" ? (
