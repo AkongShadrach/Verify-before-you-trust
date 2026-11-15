@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { getAdventureBranch } from "@/lib/pi-adventure/branching-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -116,9 +117,10 @@ export async function POST(
     const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : 30;
     const riskDelta = isCorrect ? -8 : 15;
     const nextRisk = Math.max(0, Math.min(100, previousRisk + riskDelta));
-    const consequence = isCorrect
+    const branch = getAdventureBranch(challenge.slug || "", isCorrect);
+    const consequence = branch?.consequence || (isCorrect
       ? "You used a safer response. The immediate risk is reduced, and you keep control of the situation."
-      : "That choice increases exposure. The situation can still be contained, but you must respond more carefully from here.";
+      : "That choice increases exposure. The situation can still be contained, but you must respond more carefully from here.");
     const { data: recorded, error: recordError } = await client.rpc("record_cybertrust_pi_simulation_event", {
       p_pi_uid: session.uid,
       p_attempt_id: attemptId,
@@ -137,6 +139,7 @@ export async function POST(
         risk_after: nextRisk,
         risk_delta: riskDelta,
         consequence,
+        branch,
       },
     });
     if (recordError) {
@@ -158,6 +161,7 @@ export async function POST(
     const savedIsCorrect = savedPayload.is_correct === true;
     const savedRisk = Number.isInteger(savedPayload.risk_after) ? Number(savedPayload.risk_after) : nextRisk;
     const savedConsequence = typeof savedPayload.consequence === "string" ? savedPayload.consequence : consequence;
+    const savedBranch = savedPayload.branch && typeof savedPayload.branch === "object" ? savedPayload.branch : branch;
     const duplicate = Boolean(recorded && typeof recorded === "object" &&
       "duplicate" in recorded && recorded.duplicate === true);
 
@@ -171,6 +175,7 @@ export async function POST(
         riskScore: savedRisk,
         riskDelta: Number.isInteger(savedPayload.risk_delta) ? Number(savedPayload.risk_delta) : riskDelta,
         consequence: savedConsequence,
+        branch: savedBranch,
         path: savedIsCorrect ? "controlled" : "exposed",
         explanation: challenge.explanation || "",
         warningSigns: Array.isArray(challenge.warning_signs) ? challenge.warning_signs : [],
