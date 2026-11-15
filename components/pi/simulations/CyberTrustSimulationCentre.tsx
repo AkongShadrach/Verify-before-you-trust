@@ -37,6 +37,7 @@ export default function CyberTrustSimulationCentrePage() {
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
   const categoryRowRef = useRef<HTMLDivElement | null>(null);
   const returningToLibraryRef = useRef(false);
+  const returnCategoryRef = useRef<string | null>(null);
   const learnerPreviewRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => {
@@ -113,36 +114,55 @@ export default function CyberTrustSimulationCentrePage() {
   }
 
   function closeScenario() {
+    // Capture the learner's actual in-page filter before leaving the scenario.
+    // This is the source of truth on return; route query state can update later.
+    returnCategoryRef.current = category;
     returningToLibraryRef.current = true;
-    setCategory(category);
     router.push("/pi/dashboard/simulations?category=" + encodeURIComponent(category));
   }
 
-  // Restore the active domain after the scenario route has fully returned
-  // and the library buttons have rendered. Scroll only the horizontal chip rail.
+  // Restore both the selected domain and its position in the horizontal rail.
+  // Also bring the rail back into the visible phone viewport. Retry briefly
+  // while the library mounts so an early route-state render cannot consume it.
   useEffect(() => {
     if (routeScenarioSlug || active || !returningToLibraryRef.current) return;
-    const restoredCategory = categories.some((item) => item.id === routeCategory) ? routeCategory! : category;
+    const restoredCategory = categories.some((item) => item.id === returnCategoryRef.current)
+      ? returnCategoryRef.current!
+      : categories.some((item) => item.id === routeCategory) ? routeCategory! : category;
+
     if (restoredCategory !== category) {
       setCategory(restoredCategory);
       return;
     }
-    let secondFrame = 0;
-    const firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(() => {
-        const row = categoryRowRef.current;
-        const selected = row?.querySelector<HTMLButtonElement>(`button[data-category-id="${restoredCategory}"]`);
-        if (row && selected) {
-          const selectedLeft = selected.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
-          const targetLeft = selectedLeft - (row.clientWidth - selected.clientWidth) / 2;
-          row.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-        }
-        returningToLibraryRef.current = false;
-      });
-    });
+
+    let frame = 0;
+    let attempts = 0;
+    let cancelled = false;
+    const restoreDomainPosition = () => {
+      if (cancelled) return;
+      const row = categoryRowRef.current;
+      const selected = row?.querySelector<HTMLButtonElement>(`button[data-category-id="${restoredCategory}"]`);
+      if (!row || !selected) {
+        if (attempts++ < 12) frame = requestAnimationFrame(restoreDomainPosition);
+        return;
+      }
+
+      // First restore the page's vertical position to the domain selector.
+      row.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+
+      // Then centre the selected domain inside the horizontally scrollable rail.
+      const selectedLeft = selected.offsetLeft;
+      const targetLeft = selectedLeft - (row.clientWidth - selected.clientWidth) / 2;
+      row.scrollTo({ left: Math.max(0, Math.min(targetLeft, row.scrollWidth - row.clientWidth)), behavior: "smooth" });
+
+      returningToLibraryRef.current = false;
+      returnCategoryRef.current = null;
+    };
+
+    frame = requestAnimationFrame(restoreDomainPosition);
     return () => {
-      cancelAnimationFrame(firstFrame);
-      if (secondFrame) cancelAnimationFrame(secondFrame);
+      cancelled = true;
+      cancelAnimationFrame(frame);
     };
   }, [active, category, routeCategory, routeScenarioSlug]);
 
