@@ -151,7 +151,7 @@ export default function CyberTrustSimulationCentrePage() {
       row.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
 
       // Then centre the selected domain inside the horizontally scrollable rail.
-      const selectedLeft = selected.offsetLeft;
+      const selectedLeft = selected.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
       const targetLeft = selectedLeft - (row.clientWidth - selected.clientWidth) / 2;
       row.scrollTo({ left: Math.max(0, Math.min(targetLeft, row.scrollWidth - row.clientWidth)), behavior: "smooth" });
 
