@@ -18,6 +18,7 @@ type Activity = { id: string; activity_type: string; title: string; description:
 type Progress = {
   total_xp: number; current_level: number; lessons_started: number; lessons_completed: number;
   challenges_attempted: number; challenges_completed: number; correct_challenges: number;
+  simulations_completed: number;
   flags_found: number; current_streak: number; longest_streak: number; last_activity_at: string | null;
   modules_completed: number;
 };
@@ -79,7 +80,7 @@ export default function CyberTrustProfilePage() {
         progress: result.progress ?? {
           total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
           challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
-          flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null, modules_completed: 0,
+          simulations_completed: 0, flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null, modules_completed: 0,
         },
         achievements: result.achievements ?? [],
         activity: result.activity ?? [],
@@ -164,7 +165,7 @@ export default function CyberTrustProfilePage() {
 
           <section className="ct-profile-stat-grid" aria-label="CyberTrust performance statistics">
             <article className="ct-profile-stat-card stat-teal"><span className="ct-stat-icon">◎</span><strong>{progress.lessons_completed}</strong><span>LESSONS COMPLETED</span><small>{progress.lessons_started} started</small></article>
-            <article className="ct-profile-stat-card stat-violet"><span className="ct-stat-icon">⌁</span><strong>{progress.challenges_completed}</strong><span>CHALLENGES COMPLETED</span><small>{stats.challengeRate}% correct responses</small></article>
+            <article className="ct-profile-stat-card stat-violet"><span className="ct-stat-icon">⌁</span><strong>{progress.simulations_completed}</strong><span>SIMULATIONS COMPLETED</span><small>Unique scenarios completed</small></article>
             <article className="ct-profile-stat-card stat-gold"><span className="ct-stat-icon">♨</span><strong>{progress.current_streak}</strong><span>DAY STREAK</span><small>Best: {progress.longest_streak} days</small></article>
             <article className="ct-profile-stat-card stat-blue"><span className="ct-stat-icon">⚑</span><strong>{progress.flags_found}</strong><span>FLAGS FOUND</span><small>Security exercises</small></article>
           </section>
