@@ -142,7 +142,7 @@ export async function POST(
       sourceChallenge = legacyChallenge as unknown as Record<string, unknown>;
     }
 
-    const requiredInvestigationKeys = ["source-check", "request-check", "pressure-check"];
+    const requiredInvestigationKeys = ["challenge-scenario", "challenge-risk", "challenge-verification"];
     const { data: inspectedEvents, error: inspectedError } = await client.from("cybertrust_pi_simulation_events")
       .select("event_key").eq("attempt_id", attemptId).eq("pi_uid", session.uid)
       .eq("event_type", "evidence_step")
@@ -150,7 +150,7 @@ export async function POST(
     if (inspectedError) throw inspectedError;
     const inspectedKeys = new Set((inspectedEvents || []).map((event) => event.event_key));
     if (requiredInvestigationKeys.some((key) => !inspectedKeys.has(`evidence-step:${challengeId}:${key}`))) {
-      return fail("Inspect and save all three investigation clues before making this decision.", 409);
+      return fail("Inspect and save all three scenario investigation clues before making this decision.", 409);
     }
 
     const challengeIdFromSnapshot = sourceChallenge.id;
