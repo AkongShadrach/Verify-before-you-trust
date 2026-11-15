@@ -74,7 +74,8 @@ export default function CyberTrustAdventureEpisodePage() {
       }
     }
     setAnswers(restoredAnswers);
-    const lastSavedDecision = events.filter((event) => event.event_type === "decision" && event.payload?.source === "cybertrust_adventure").at(-1);
+    const savedDecisions = events.filter((event) => event.event_type === "decision" && event.payload?.source === "cybertrust_adventure");
+    const lastSavedDecision = savedDecisions[savedDecisions.length - 1];
     const savedRisk = Number(lastSavedDecision?.payload?.risk_after);
     setRiskScore(Number.isInteger(savedRisk) ? Math.max(0, Math.min(100, savedRisk)) : 30);
     setEvidence(restoredEvidence);
