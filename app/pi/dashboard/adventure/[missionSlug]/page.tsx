@@ -7,6 +7,13 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyho
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import styles from "./episode.module.css";
 
+
+const PRE_DECISION_EVIDENCE = [
+  { key: "source-check", number: "01", title: "Verify the source", prompt: "Who is behind this request?", detail: "A familiar name, profile, logo, phone number or account handle can be copied. Treat the identity as unverified until you confirm it through a separate channel you already trust." },
+  { key: "request-check", number: "02", title: "Examine the request", prompt: "What are they asking you to do?", detail: "Identify the exact action being requested: payment, transfer, login, approval, link visit, personal information, OTP, PIN, password or wallet secret. Never provide a secret or approve access just because someone asks." },
+  { key: "pressure-check", number: "03", title: "Look for pressure and warning signs", prompt: "Are urgency, secrecy or fear being used?", detail: "Threats, rushed deadlines, emotional pressure and instructions to keep the request secret can interfere with careful judgement. Pause and verify the claim independently before acting." },
+] as const;
+
 type Choice = string | { label: string };
 type Challenge = {
   id: string; slug: string; title: string; description: string | null;
@@ -39,7 +46,6 @@ export default function CyberTrustAdventureEpisodePage() {
   const [attemptStatus, setAttemptStatus] = useState<"in_progress" | "completed" | "unknown">("unknown");
   const [answers, setAnswers] = useState<Record<string, AnswerFeedback>>({});
   const [evidence, setEvidence] = useState<Record<string, boolean>>({});
-  const [sceneReviewOpen, setSceneReviewOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const [riskScore, setRiskScore] = useState(30);
   const [selected, setSelected] = useState<number | null>(null);
@@ -229,6 +235,8 @@ export default function CyberTrustAdventureEpisodePage() {
   };
 
   const savedAnswer = challenge ? answers[challenge.id] : undefined;
+  const inspectedClueCount = challenge ? PRE_DECISION_EVIDENCE.filter((item) => evidence[`${challenge.id}:${item.key}`]).length : 0;
+  const preDecisionComplete = inspectedClueCount === PRE_DECISION_EVIDENCE.length;
   const isLast = current === challenges.length - 1;
   const avatars = [
     { id: "akong", name: "Akong", role: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg" },
@@ -378,48 +386,33 @@ export default function CyberTrustAdventureEpisodePage() {
                 {challenge.description && <p className={styles.challengeDescription}>{challenge.description}</p>}
                 {current > 0 && answers[challenges[current - 1]?.id]?.branch && <div className={styles.branchCarry}><span className={styles.kicker}>YOUR PREVIOUS DECISION SHAPED THIS SCENE</span><p>{answers[challenges[current - 1].id].branch?.scene}</p></div>}
                 <div className={styles.scene}><span>THE SITUATION</span><p>{challenge.scenario_text}</p></div>
-                {sceneReviewOpen && (
-                  <div className={styles.sceneReviewOverlay} role="presentation">
-                    <section className={styles.sceneReviewDialog} role="dialog" aria-modal="true" aria-labelledby="scene-review-title">
-                      <div className={styles.sceneReviewHeader}>
-                        <span className={styles.kicker}>FIELD INVESTIGATION</span>
-                        <button type="button" className={styles.sceneReviewClose} onClick={() => setSceneReviewOpen(false)} aria-label="Close scene inspection">×</button>
-                      </div>
-                      <h3 id="scene-review-title">Inspect the scene before deciding</h3>
-                      <p className={styles.sceneReviewIntro}>Read the situation again and examine the details. Use these prompts to guide your investigation; no decision has been submitted yet.</p>
-                      <div className={styles.sceneEvidenceCard}>
-                        <span>SCENE DETAILS</span>
-                        {challenge.description && <p>{challenge.description}</p>}
-                        <p>{challenge.scenario_text}</p>
-                      </div>
-                      <div className={styles.inspectionPrompts}>
-                        <b>WHAT SHOULD YOU LOOK FOR?</b>
-                        <ul>
-                          <li>Who is contacting you, and can their identity be independently verified?</li>
-                          <li>What action, information or payment are they asking you to provide?</li>
-                          <li>Are there urgency, secrecy or other pressure tactics in the situation?</li>
-                        </ul>
-                      </div>
-                      <div className={styles.sceneReviewActions}>
-                        <button type="button" className={styles.sceneReviewSecondary} onClick={() => setSceneReviewOpen(false)}>Continue examining</button>
-                        <button type="button" className={styles.sceneReviewConfirm} disabled={busy || evidence[`${challenge.id}:scene-reviewed`]} onClick={() => inspectEvidence("scene-reviewed")}>
-                          <CheckCircle2 size={16}/> {busy ? "Saving review…" : "I've reviewed the scene"}
-                        </button>
-                      </div>
-                    </section>
-                  </div>
-                )}
+
                 <div className={styles.evidenceBlock}>
                   <div className={styles.evidenceTitle}><Eye size={17}/><b>INVESTIGATE BEFORE YOU DECIDE</b></div>
-                  <p>Review the situation carefully. Record that you inspected the available evidence before making your decision.</p>
-                  <button disabled={attemptStatus !== "in_progress" || busy || !!evidence[`${challenge.id}:scene-reviewed`]} onClick={() => setSceneReviewOpen(true)}>
-                    {evidence[`${challenge.id}:scene-reviewed`] ? <><CheckCircle2 size={15}/> Scene reviewed</> : <><Eye size={15}/> Open scene inspection</>}
-                  </button>
+                  <p>Inspect all three clues. Each inspection is saved to your Pi-linked episode so you can return without losing progress.</p>
+                  <div className={styles.investigationProgress}>
+                    <span>{inspectedClueCount} OF {PRE_DECISION_EVIDENCE.length} CLUES INSPECTED</span>
+                    <div><i style={{ width: `${(inspectedClueCount / PRE_DECISION_EVIDENCE.length) * 100}%` }}/></div>
+                  </div>
+                  <div className={styles.preDecisionClues}>
+                    {PRE_DECISION_EVIDENCE.map((item) => {
+                      const isInspected = !!evidence[`${challenge.id}:${item.key}`];
+                      return <article key={item.key} className={isInspected ? styles.clueInspected : styles.clueCard}>
+                        <div><span>{item.number}</span><section><strong>{item.title}</strong><small>{item.prompt}</small></section></div>
+                        {isInspected && <p>{item.detail}</p>}
+                        <button type="button" disabled={attemptStatus !== "in_progress" || busy || isInspected} onClick={() => inspectEvidence(item.key)}>
+                          {isInspected ? <><CheckCircle2 size={14}/> Inspected and saved</> : busy ? "Saving…" : "Inspect clue"}
+                        </button>
+                      </article>;
+                    })}
+                  </div>
+                  {!preDecisionComplete && <p className={styles.investigationLock}><LockKeyhole size={14}/> Inspect all three clues to unlock your decision.</p>}
+                  {preDecisionComplete && <p className={styles.investigationReady}><CheckCircle2 size={14}/> Investigation complete. Your decision is now unlocked.</p>}
                 </div>
                 <div className={styles.choiceHeading}><span>WHAT WOULD YOU DO?</span><small>Choose the safest response</small></div>
                 <div className={styles.choices}>
                   {challenge.options.map((option, index) => (
-                    <button key={index} disabled={attemptStatus !== "in_progress" || !!savedAnswer || busy} onClick={() => setSelected(index)} className={savedAnswer?.selectedIndex === index ? styles.choiceSaved : selected === index ? styles.choiceSelected : styles.choice}>
+                    <button key={index} disabled={attemptStatus !== "in_progress" || !!savedAnswer || busy || !preDecisionComplete} onClick={() => setSelected(index)} className={savedAnswer?.selectedIndex === index ? styles.choiceSaved : selected === index ? styles.choiceSelected : styles.choice}>
                       <span>{String.fromCharCode(65 + index)}</span><b>{typeof option === "string" ? option : option.label}</b>{savedAnswer?.selectedIndex === index && <CheckCircle2 size={17}/>}
                     </button>
                   ))}
@@ -444,7 +437,7 @@ export default function CyberTrustAdventureEpisodePage() {
                     </button>
                   </div>
                 ) : (
-                  <button className={styles.submit} disabled={attemptStatus !== "in_progress" || selected === null || busy} onClick={submitAnswer}>
+                  <button className={styles.submit} disabled={attemptStatus !== "in_progress" || selected === null || busy || !preDecisionComplete} onClick={submitAnswer}>
                     {busy ? "Saving your decision…" : "Confirm decision"} <ChevronRight size={17}/>
                   </button>
                 )}
