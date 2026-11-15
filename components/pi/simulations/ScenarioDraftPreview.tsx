@@ -293,7 +293,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
   useEffect(() => {
     if (!isTerminal || attempt?.status !== "in_progress" || loading) return;
     const frame = requestAnimationFrame(() => {
-      completionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      completionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return () => cancelAnimationFrame(frame);
   }, [isTerminal, attempt?.status, loading]);
@@ -478,7 +478,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
           {current.title && <h3>{current.title}</h3>}
           <p className="ct-sim-preview-prompt">{current.prompt}</p>
           {isTerminal ? (
-            <div ref={completionRef} className="ct-sim-preview-terminal" aria-live="polite" style={{ scrollMarginTop: "24px" }}>
+            <div ref={completionRef} className="ct-sim-preview-terminal" aria-live="polite" style={{ scrollMarginTop: "124px" }}>
               {attempt?.status === "completed" ? (
                 <>
                   <strong>Mission accomplished</strong>
@@ -525,7 +525,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
                   <span><strong>Next Simulation</strong><small>{nextScenarioTitle}</small></span><ArrowRight size={19}/>
                 </button>
               ) : (
-                <p className="ct-sim-end-of-list" role="status">You've reached the end of this simulation list.</p>
+                <div className="ct-sim-end-of-list" role="status"><span className="ct-sim-end-of-list-icon"><Sparkles size={19}/></span><span>You've reached the end of this simulation list.</span></div>
               )}
               <button className="ct-sim-return-to-lab" type="button" onClick={onReturnToLab}>
                 <FlaskConical size={16}/> Return to Simulation Lab
