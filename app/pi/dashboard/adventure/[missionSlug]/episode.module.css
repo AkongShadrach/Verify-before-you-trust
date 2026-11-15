@@ -9,3 +9,8 @@
 .branchEvidenceList > div { display: grid; gap: 5px; padding: 12px; border-radius: 10px; background: rgba(8, 18, 34, .42); }
 .branchEvidenceList strong { font-size: 13px; }
 .branchEvidenceList span { color: var(--muted, #b8c5d8); font-size: 13px; line-height: 1.55; }
+
+.branchCarry { margin: 0 0 14px; padding: 14px 16px; border-left: 3px solid #6ea7ff; border-radius: 10px; background: rgba(58, 105, 170, .13); }
+.branchCarry p { margin: 8px 0 0; color: var(--muted, #b8c5d8); line-height: 1.6; }
+.branchEvidenceList button { justify-self: start; margin-top: 5px; padding: 8px 11px; border: 1px solid rgba(125, 170, 255, .35); border-radius: 8px; background: rgba(60, 105, 170, .2); color: inherit; font-size: 12px; cursor: pointer; }
+.branchEvidenceList button:disabled { opacity: .65; cursor: default; }
