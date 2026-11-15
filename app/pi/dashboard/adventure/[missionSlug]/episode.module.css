@@ -44,3 +44,11 @@
 .missedWarnings li{margin-top:6px;font-size:12px;line-height:1.5}
 
 .pioneerBalance{display:grid;gap:5px;width:min(100%,360px);margin:0 auto 22px;padding:13px 16px;border:1px solid rgba(104,221,189,.25);border-radius:12px;background:rgba(10,58,54,.35)}.pioneerBalance span{color:#78cbb0;font-size:9px;font-weight:900;letter-spacing:.12em}.pioneerBalance strong{color:#effaf5;font-size:17px}.pioneerBalance b{color:#a9d8c8;font-size:12px}
+
+
+/* High-contrast text safeguards for mobile browsers and inherited dashboard styles. */
+.stage b,.stageActive b,.stageDone b{color:#e5f4f1!important;-webkit-text-fill-color:#e5f4f1}
+.evidenceTitle{color:#c9f5e8!important;-webkit-text-fill-color:#c9f5e8}
+.choice b,.choiceSelected b,.choiceSaved b{color:#e7f4f1!important;-webkit-text-fill-color:#e7f4f1}
+.loading p,.loadError p{color:#b6d1cb!important;-webkit-text-fill-color:#b6d1cb}
+.loading h2,.loadError h1{color:#effaf5!important;-webkit-text-fill-color:#effaf5}
