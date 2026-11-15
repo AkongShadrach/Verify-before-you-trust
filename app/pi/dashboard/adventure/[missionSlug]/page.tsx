@@ -1,0 +1,250 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, Zap } from "lucide-react";
+import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import styles from "./episode.module.css";
+
+type Choice = { label: string };
+type Challenge = {
+  id: string; slug: string; title: string; description: string | null;
+  challenge_type: string; difficulty: string; scenario_text: string;
+  options: Choice[]; mission_order: number; time_limit_seconds: number | null;
+};
+type Mission = {
+  id: string; slug: string; title: string; briefing: string | null;
+  objective: string | null; challenge_count: number; completion_xp: number;
+};
+type SavedEvent = { event_key: string; event_type: string; option_id: string | null; payload: Record<string, unknown> | null };
+type AnswerFeedback = { isCorrect: boolean; explanation: string; warningSigns: string[]; selectedIndex: number | null };
+
+async function readJson(response: Response) {
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
+}
+
+export default function CyberTrustAdventureEpisodePage() {
+  const params = useParams<{ missionSlug: string }>();
+  const missionSlug = params.missionSlug;
+  const [mission, setMission] = useState<Mission | null>(null);
+  const [campaignTitle, setCampaignTitle] = useState("");
+  const [challenges, setChallenges] = useState<Challenge[]>([]);
+  const [attemptId, setAttemptId] = useState("");
+  const [answers, setAnswers] = useState<Record<string, AnswerFeedback>>({});
+  const [evidence, setEvidence] = useState<Record<string, boolean>>({});
+  const [current, setCurrent] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [complete, setComplete] = useState<Record<string, unknown> | null>(null);
+  const [restored, setRestored] = useState(false);
+
+  const answeredCount = Object.keys(answers).length;
+  const challenge = challenges[current];
+  const progress = challenges.length ? Math.round((answeredCount / challenges.length) * 100) : 0;
+
+  const restoreEvents = useCallback((events: SavedEvent[], rows: Challenge[]) => {
+    const restoredAnswers: Record<string, AnswerFeedback> = {};
+    const restoredEvidence: Record<string, boolean> = {};
+    for (const event of events) {
+      const payload = event.payload || {};
+      const challengeId = typeof payload.challenge_id === "string" ? payload.challenge_id : "";
+      if (!challengeId) continue;
+      if (event.event_type === "decision" && payload.source === "cybertrust_adventure") {
+        const index = Number(payload.selected_index ?? event.option_id);
+        const row = rows.find((item) => item.id === challengeId);
+        if (row) restoredAnswers[challengeId] = {
+          isCorrect: payload.is_correct === true,
+          explanation: "Your previously saved decision is restored.",
+          warningSigns: [],
+          selectedIndex: Number.isInteger(index) ? index : null,
+        };
+      }
+      if (event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
+        typeof payload.step_key === "string") {
+        restoredEvidence[`${challengeId}:${payload.step_key}`] = true;
+      }
+    }
+    setAnswers(restoredAnswers);
+    setEvidence(restoredEvidence);
+    const firstUnanswered = rows.findIndex((row) => !restoredAnswers[row.id]);
+    setCurrent(firstUnanswered === -1 ? Math.max(0, rows.length - 1) : firstUnanswered);
+    setRestored(true);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const response = await fetch(`/api/pi/adventure/episodes/${encodeURIComponent(missionSlug)}`, { credentials: "same-origin", cache: "no-store" });
+        const episode = await readJson(response);
+        if (!active) return;
+        setMission(episode.mission);
+        setCampaignTitle(episode.campaign?.title || "CyberTrust Adventure");
+        setChallenges(episode.challenges || []);
+        const startResponse = await fetch("/api/pi/adventure/attempts", {
+          method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ missionSlug }),
+        });
+        const started = await readJson(startResponse);
+        if (!active) return;
+        setAttemptId(started.attempt.id);
+        const eventResponse = await fetch(`/api/pi/adventure/attempts/${started.attempt.id}/events`, { credentials: "same-origin", cache: "no-store" });
+        const saved = await readJson(eventResponse);
+        if (!active) return;
+        restoreEvents(saved.events || [], episode.challenges || []);
+        if (started.attempt.status === "completed") {
+          setComplete({ alreadyCompleted: true, completion: { xpAwarded: started.attempt.xp_awarded || 0 } });
+        }
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : "The episode could not be loaded.");
+      }
+    }
+    if (missionSlug) load();
+    return () => { active = false; };
+  }, [missionSlug, restoreEvents]);
+
+  const submitAnswer = async () => {
+    if (!challenge || selected === null || !attemptId || answers[challenge.id]) return;
+    setBusy(true); setError("");
+    try {
+      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/answers`, {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ challengeId: challenge.id, selectedIndex: selected }),
+      });
+      const result = await readJson(response);
+      setAnswers((old) => ({ ...old, [challenge.id]: result.answer }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Your answer could not be saved.");
+    } finally { setBusy(false); }
+  };
+
+  const inspectEvidence = async (stepKey: string) => {
+    if (!attemptId || !challenge || evidence[`${challenge.id}:${stepKey}`]) return;
+    setBusy(true); setError("");
+    try {
+      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/events`, {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ challengeId: challenge.id, action: "opened", stepKey }),
+      });
+      await readJson(response);
+      setEvidence((old) => ({ ...old, [`${challenge.id}:${stepKey}`]: true }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The evidence step could not be saved.");
+    } finally { setBusy(false); }
+  };
+
+  const finishEpisode = async () => {
+    if (!attemptId) return;
+    setBusy(true); setError("");
+    try {
+      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/complete`, {
+        method: "POST", credentials: "same-origin",
+      });
+      const result = await readJson(response);
+      setComplete(result);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The episode could not be completed.");
+    } finally { setBusy(false); }
+  };
+
+  const savedAnswer = challenge ? answers[challenge.id] : undefined;
+  const isLast = current === challenges.length - 1;
+
+  if (error && !mission) return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area"><div className={styles.loadError}><h1>Adventure unavailable</h1><p>{error}</p><Link href="/pi/dashboard/adventure">Return to story library</Link></div></section></main>;
+  if (!mission || !challenges.length || !restored) return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area"><div className={styles.loading}><Sparkles/><h2>Preparing your story…</h2><p>Loading your episode and restoring saved progress.</p></div></section></main>;
+
+  return (
+    <main className="ct-dashboard-app">
+      <CyberTrustNavigation/>
+      <section className="ct-main-area">
+        <header className={styles.topbar}>
+          <Link href="/pi/dashboard/adventure"><ArrowLeft size={16}/> Story library</Link>
+          <span><ShieldCheck size={15}/> PIONEER ADVENTURE</span>
+        </header>
+        <div className={styles.wrap}>
+          <section className={styles.briefing}>
+            <div className={styles.briefingCopy}>
+              <span className={styles.kicker}>{campaignTitle.toUpperCase()} · FIELD EPISODE</span>
+              <h1>{mission.title}</h1>
+              <p>{mission.briefing || mission.objective}</p>
+              <div className={styles.objective}><Flag size={17}/><div><b>YOUR OBJECTIVE</b><span>{mission.objective || "Investigate carefully, make safe decisions and protect what matters."}</span></div></div>
+            </div>
+            <div className={styles.briefingMark}><div><ShieldCheck size={48}/></div><span>STOP · VERIFY · STAY SAFE</span></div>
+          </section>
+
+          <section className={styles.progressPanel}>
+            <div><span>EPISODE PROGRESS</span><strong>{answeredCount} / {challenges.length} decisions</strong></div>
+            <div className={styles.progressTrack}><span style={{ width: `${progress}%` }}/></div>
+            <small>{progress}% complete · Your decisions are saved to your Pi Pioneer profile</small>
+          </section>
+
+          {complete ? (
+            <section className={styles.completion}>
+              <div className={styles.completeIcon}><CheckCircle2 size={42}/></div>
+              <span className={styles.kicker}>MISSION ACCOMPLISHED</span>
+              <h2>You completed this episode.</h2>
+              <p>Your decisions have been recorded. Your reward is part of your unified Pioneer progression.</p>
+              <div className={styles.xpAward}><Zap size={20}/><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP AWARDED</span></div>
+              <Link href="/pi/dashboard/adventure">Return to Adventure library <ArrowRight size={16}/></Link>
+            </section>
+          ) : (
+            <section className={styles.playArea}>
+              <aside className={styles.stageRail}>
+                <span className={styles.kicker}>MISSION PATH</span>
+                {challenges.map((item, index) => (
+                  <button key={item.id} className={index === current ? styles.stageActive : answers[item.id] ? styles.stageDone : styles.stage} onClick={() => { setCurrent(index); setSelected(null); }}>
+                    <span>{answers[item.id] ? <CheckCircle2 size={16}/> : String(index + 1).padStart(2, "0")}</span><b>{item.title}</b>
+                  </button>
+                ))}
+                <div className={styles.railHint}><LockKeyhole size={14}/> Your progress is linked to your Pi identity.</div>
+              </aside>
+              <article className={styles.challengePanel}>
+                <div className={styles.challengeHeader}>
+                  <div><span className={styles.kicker}>DECISION {String(current + 1).padStart(2, "0")} / {String(challenges.length).padStart(2, "0")}</span><h2>{challenge.title}</h2></div>
+                  <span className={styles.difficulty}>{challenge.difficulty}</span>
+                </div>
+                {challenge.description && <p className={styles.challengeDescription}>{challenge.description}</p>}
+                <div className={styles.scene}><span>THE SITUATION</span><p>{challenge.scenario_text}</p></div>
+                <div className={styles.evidenceBlock}>
+                  <div className={styles.evidenceTitle}><Eye size={17}/><b>INVESTIGATE BEFORE YOU DECIDE</b></div>
+                  <p>Review the situation carefully. Record that you inspected the available evidence before making your decision.</p>
+                  <button disabled={busy || !!evidence[`${challenge.id}:scene-reviewed`]} onClick={() => inspectEvidence("scene-reviewed")}>
+                    {evidence[`${challenge.id}:scene-reviewed`] ? <><CheckCircle2 size={15}/> Scene reviewed</> : <><Eye size={15}/> Inspect and record scene</>}
+                  </button>
+                </div>
+                <div className={styles.choiceHeading}><span>WHAT WOULD YOU DO?</span><small>Choose the safest response</small></div>
+                <div className={styles.choices}>
+                  {challenge.options.map((option, index) => (
+                    <button key={index} disabled={!!savedAnswer || busy} onClick={() => setSelected(index)} className={savedAnswer?.selectedIndex === index ? styles.choiceSaved : selected === index ? styles.choiceSelected : styles.choice}>
+                      <span>{String.fromCharCode(65 + index)}</span><b>{option.label}</b>{savedAnswer?.selectedIndex === index && <CheckCircle2 size={17}/>}
+                    </button>
+                  ))}
+                </div>
+                {savedAnswer ? (
+                  <div className={savedAnswer.isCorrect ? styles.feedbackGood : styles.feedbackWarn}>
+                    <div><b>{savedAnswer.isCorrect ? "A strong decision." : "There was a safer option."}</b><span>{savedAnswer.explanation}</span></div>
+                    {savedAnswer.warningSigns.length > 0 && <ul>{savedAnswer.warningSigns.map((sign) => <li key={sign}>{sign}</li>)}</ul>}
+                    <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={busy}>
+                      {isLast ? "Complete episode" : "Continue to next decision"} <ArrowRight size={16}/>
+                    </button>
+                  </div>
+                ) : (
+                  <button className={styles.submit} disabled={selected === null || busy} onClick={submitAnswer}>
+                    {busy ? "Saving your decision…" : "Confirm decision"} <ChevronRight size={17}/>
+                  </button>
+                )}
+                {error && <p className={styles.inlineError} role="alert">{error}</p>}
+                <div className={styles.challengeFoot}><Volume2 size={14}/> Take your time. Verify before you trust.</div>
+              </article>
+            </section>
+          )}
+          <footer className={styles.footer}>CYBERTRUST ADVENTURE <span>STOP. VERIFY. STAY SAFE.</span></footer>
+        </div>
+      </section>
+    </main>
+  );
+}
