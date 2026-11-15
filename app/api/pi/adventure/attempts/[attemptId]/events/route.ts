@@ -196,7 +196,13 @@ export async function POST(
 
     if (action === "opened") {
       let branchPath: "controlled" | "exposed" | null = null;
-      if (stepKey !== "scene-reviewed") {
+      const preDecisionEvidence = {
+        "source-check": { title: "Verify the source", detail: "A familiar name, profile, logo, phone number or account handle can be copied. Treat the identity as unverified until you confirm it through a separate channel you already trust." },
+        "request-check": { title: "Examine the request", detail: "Identify the exact action being requested: payment, transfer, login, approval, link visit, personal information, OTP, PIN, password or wallet secret. Never provide a secret or approve access just because someone asks." },
+        "pressure-check": { title: "Look for pressure and warning signs", detail: "Threats, rushed deadlines, emotional pressure and instructions to keep the request secret can interfere with careful judgement. Pause and verify the claim independently before acting." },
+      } as const;
+      const isPreDecisionEvidence = Object.prototype.hasOwnProperty.call(preDecisionEvidence, stepKey);
+      if (stepKey !== "scene-reviewed" && !isPreDecisionEvidence) {
         const { data: decision, error: decisionError } = await client.from("cybertrust_pi_simulation_events")
           .select("payload").eq("attempt_id", attemptId).eq("event_key", `challenge:${challengeId}`).maybeSingle();
         if (decisionError) throw decisionError;
@@ -216,7 +222,9 @@ export async function POST(
       eventType = "evidence_step";
       const evidenceSnapshot = stepKey === "scene-reviewed"
         ? { title: challengeTitle || "Situation review", detail: challengeScene }
-        : (frozenBranching
+        : isPreDecisionEvidence
+          ? preDecisionEvidence[stepKey as keyof typeof preDecisionEvidence]
+          : (frozenBranching
           ? frozenBranching[branchPath as "controlled" | "exposed"] && typeof frozenBranching[branchPath as "controlled" | "exposed"] === "object"
             ? ((frozenBranching[branchPath as "controlled" | "exposed"] as Record<string, unknown>).followUpEvidence as Array<Record<string, unknown>> | undefined)
                 ?.find((item) => item.key === stepKey)
@@ -231,6 +239,7 @@ export async function POST(
         evidence_title_snapshot: evidenceSnapshot?.title || "",
         evidence_detail_snapshot: evidenceSnapshot?.detail || "",
         scene_text_snapshot: stepKey === "scene-reviewed" ? challengeScene : "",
+        investigation_phase: isPreDecisionEvidence ? "pre_decision" : stepKey === "scene-reviewed" ? "scene_review" : "branch_follow_up",
         action: "opened",
       };
     } else {
