@@ -855,23 +855,48 @@ export default function CyberTrustAdventureEpisodePage() {
                   ))}
                 </div>
                 {savedAnswer ? (
-                  <div className={savedAnswer.isCorrect ? styles.feedbackGood : styles.feedbackWarn}>
-                    <div className={styles.branchOutcome}>
-                      <span>{savedAnswer.isCorrect ? "CONTROLLED PATH" : "EXPOSURE PATH"}</span>
-                      <b>{savedAnswer.consequence}</b>
-                      <small>Risk {savedAnswer.riskDelta > 0 ? "+" : ""}{savedAnswer.riskDelta} · Current risk {savedAnswer.riskScore}/100</small>
+                  <div className={generalStyles.outcomeScene}>
+                    <div className={generalStyles.outcomeAtmosphere} aria-hidden="true"><span /><span /><span /><i /><i /><b /><b /><b /></div>
+                    <div className={generalStyles.outcomeHUD} aria-hidden="true">
+                      <span className={generalStyles.hudRadar}>◉</span>
+                      <span>THREAT ANALYSIS <small>LIVE DEBRIEF</small></span>
+                      <span className={savedAnswer.isCorrect ? generalStyles.hudSafe : generalStyles.hudRisk}>● {savedAnswer.isCorrect ? "RISK CONTAINED" : "RISK DETECTED"}</span>
+                      <span className={generalStyles.hudSweep} />
                     </div>
-                    <div><b>{savedAnswer.isCorrect ? "A strong decision." : "There was a safer option."}</b><span>{savedAnswer.explanation}</span></div>
-                    {savedAnswer.warningSigns.length > 0 && <ul>{savedAnswer.warningSigns.map((sign) => <li key={sign}>{sign}</li>)}</ul>}
+                    <section className={`${generalStyles.decisionFeedback} ${savedAnswer.isCorrect ? generalStyles.feedbackCorrect : generalStyles.feedbackRisk}`} aria-live="polite" aria-atomic="true">
+                      <span className={generalStyles.feedbackSignal}>{savedAnswer.isCorrect ? "✓" : "!"}</span>
+                      <div className={generalStyles.feedbackCopy}>
+                        <span>{savedAnswer.isCorrect ? "DECISION CONFIRMED" : "SECURITY REVIEW"}</span>
+                        <strong>{savedAnswer.isCorrect ? "You spotted the safer move." : "Review the signal you missed."}</strong>
+                        <small>{savedAnswer.selectedIndex !== null && challenge.options[savedAnswer.selectedIndex] ? `Your choice: ${typeof challenge.options[savedAnswer.selectedIndex] === "string" ? challenge.options[savedAnswer.selectedIndex] : challenge.options[savedAnswer.selectedIndex].label}` : "Your response has been recorded."}</small>
+                      </div>
+                      <div className={generalStyles.feedbackXp}><span>RISK</span><strong>{savedAnswer.riskScore}/100</strong></div>
+                    </section>
+                    <div className={`${generalStyles.outcomeIcon} ${savedAnswer.isCorrect ? generalStyles.outcomeSafe : generalStyles.outcomeWarning}`}>{savedAnswer.isCorrect ? <CheckCircle2 size={32}/> : <Flag size={32}/>}</div>
+                    <p className={generalStyles.kicker}>{savedAnswer.isCorrect ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
+                    <h1>{savedAnswer.isCorrect ? "You made the safer decision." : "That decision created risk."}</h1>
+                    <div className={generalStyles.lessonCard}><div className={generalStyles.lessonLabel}>SECURITY INSIGHT</div><p>{savedAnswer.explanation}</p></div>
+                    <section className={generalStyles.evidenceRecap} aria-label="Evidence reviewed for this challenge">
+                      <div className={generalStyles.evidenceRecapHeading}><span>CHALLENGE INVESTIGATION RECAP</span><strong><CheckCircle2 size={15}/> {preDecisionEvidence.length} CLUES REVIEWED</strong></div>
+                      <h2>Evidence relevant to this decision</h2>
+                      <ul>{preDecisionEvidence.map((clue) => <li key={clue.key}><span aria-hidden="true">{clue.number}</span><div><strong>{clue.title}</strong><small>{clue.prompt}</small><p>{clue.detail}</p></div></li>)}</ul>
+                    </section>
+                    <section className={`${generalStyles.branchConsequence} ${savedAnswer.isCorrect ? generalStyles.branchSafer : generalStyles.branchRisky}`} aria-live="polite" aria-label="Story consequence">
+                      <span className={generalStyles.branchEyebrow}>YOUR CHOICE · STORY CONSEQUENCE</span>
+                      <h2>{savedAnswer.branch?.title || (savedAnswer.isCorrect ? "Controlled path" : "Exposure path")}</h2>
+                      <p>{savedAnswer.branch?.scene || savedAnswer.consequence}</p>
+                      <small>{savedAnswer.isCorrect ? "SAFER PATH" : "RISK PATH"} · Risk {savedAnswer.riskDelta > 0 ? "+" : ""}{savedAnswer.riskDelta} · Current risk {savedAnswer.riskScore}/100</small>
+                    </section>
+                    {savedAnswer.warningSigns.length > 0 && <div className={generalStyles.localDebrief}><span>WARNING SIGNS TO REMEMBER</span><ul>{savedAnswer.warningSigns.map((sign) => <li key={sign}>{sign}</li>)}</ul></div>}
                     {savedAnswer.branch && <div className={styles.branchEvidence}>
                       <span className={styles.kicker}>BRANCH: {savedAnswer.branch.title}</span>
                       <p>{savedAnswer.branch.scene}</p>
                       <b>FOLLOW-UP EVIDENCE</b>
                       <div className={styles.branchEvidenceList}>{savedAnswer.branch.followUpEvidence.map((item) => <div key={item.key}><strong>{item.title}</strong><span>{item.detail}</span><button type="button" disabled={attemptStatus !== "in_progress" || busy || !!evidence[`${challenge.id}:${item.key}`]} onClick={() => inspectEvidence(item.key)}>{evidence[`${challenge.id}:${item.key}`] ? "Evidence recorded" : "Record evidence"}</button></div>)}</div>
                     </div>}
-                    <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={attemptStatus !== "in_progress" || busy}>
-                      {isLast ? "Complete episode" : "Continue to next decision"} <ArrowRight size={16}/>
-                    </button>
+                    <div className={generalStyles.outcomeActions}><button className={generalStyles.primaryButton} onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={attemptStatus !== "in_progress" || busy}>
+                      {isLast ? "Complete episode" : "Continue challenge"} <ArrowRight size={18}/>
+                    </button></div>
                   </div>
                 ) : (
                   <button className={styles.submit} disabled={attemptStatus !== "in_progress" || selected === null || busy || !preDecisionComplete} onClick={submitAnswer}>
