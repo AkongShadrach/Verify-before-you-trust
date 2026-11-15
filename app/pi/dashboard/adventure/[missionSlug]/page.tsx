@@ -100,18 +100,25 @@ export default function CyberTrustAdventureEpisodePage() {
         setMission(episode.mission);
         setCampaignTitle(episode.campaign?.title || "CyberTrust Adventure");
         setChallenges(episode.challenges || []);
-        const startResponse = await fetch("/api/pi/adventure/attempts", {
-          method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ missionSlug }),
-        });
-        const started = await readJson(startResponse);
-        if (!active) return;
-        setAttemptId(started.attempt.id);
-        const eventResponse = await fetch(`/api/pi/adventure/attempts/${started.attempt.id}/events`, { credentials: "same-origin", cache: "no-store" });
+        // Historical completed episodes bypass the start RPC and remain strictly read-only.
+        let attempt: { id: string; status: string };
+        if (episode.completedAttempt?.id && episode.completedAttempt?.status === "completed") {
+          attempt = episode.completedAttempt;
+        } else {
+          const startResponse = await fetch("/api/pi/adventure/attempts", {
+            method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ missionSlug }),
+          });
+          const started = await readJson(startResponse);
+          if (!active) return;
+          attempt = started.attempt;
+        }
+        setAttemptId(attempt.id);
+        const eventResponse = await fetch(`/api/pi/adventure/attempts/${attempt.id}/events`, { credentials: "same-origin", cache: "no-store" });
         const saved = await readJson(eventResponse);
         if (!active) return;
         restoreEvents(saved.events || [], episode.challenges || []);
-        const authoritativeStatus = saved.attempt?.status === "completed" || started.attempt.status === "completed"
+        const authoritativeStatus = saved.attempt?.status === "completed" || attempt.status === "completed"
           ? "completed" : "in_progress";
         setAttemptStatus(authoritativeStatus);
         if (authoritativeStatus === "completed") {
