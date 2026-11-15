@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
   const session = sessionFrom(request);
   if (!session) return fail("Your CyberTrust session has expired. Sign in with Pi again.", 401);
   const limitValue = Number(request.nextUrl.searchParams.get("limit") ?? "30");
-  const limit = Number.isInteger(limitValue) ? Math.max(1, Math.min(100, limitValue)) : 30;
+  const limit = Number.isInteger(limitValue) ? Math.max(1, Math.min(500, limitValue)) : 30;
   const scenarioId = request.nextUrl.searchParams.get("scenarioId");
   if (scenarioId !== null && (scenarioId.trim().length === 0 || scenarioId.length > 180)) return fail("The simulation identifier is invalid.", 400);
 
