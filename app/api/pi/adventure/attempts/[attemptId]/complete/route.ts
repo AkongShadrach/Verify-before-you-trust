@@ -87,6 +87,17 @@ export async function POST(
       .eq("id", missionId).maybeSingle();
     if (missionError) throw missionError;
     if (!mission) return fail("The episode definition could not be found.", 404);
+    const { data: episodeSnapshotEvent, error: episodeSnapshotError } = await client.from("cybertrust_pi_simulation_events")
+      .select("payload").eq("attempt_id", attemptId).eq("event_key", "episode:snapshot").maybeSingle();
+    if (episodeSnapshotError) throw episodeSnapshotError;
+    const episodeSnapshotPayload = episodeSnapshotEvent?.payload && typeof episodeSnapshotEvent.payload === "object"
+      ? episodeSnapshotEvent.payload as Record<string, unknown> : {};
+    const episodeSnapshot = episodeSnapshotPayload.snapshot && typeof episodeSnapshotPayload.snapshot === "object"
+      ? episodeSnapshotPayload.snapshot as Record<string, unknown> : null;
+    const snapshotMission = episodeSnapshot?.mission && typeof episodeSnapshot.mission === "object"
+      ? episodeSnapshot.mission as Record<string, unknown> : null;
+    const reportMission = snapshotMission && snapshotMission.id === mission.id
+      ? { ...mission, ...snapshotMission } : mission;
 
     // Completed attempts are read-only: rebuild their debrief without changing their original XP award.
     if (attempt.status !== "completed" && (attempt.status !== "in_progress" || mission.active !== true)) {
@@ -102,15 +113,17 @@ export async function POST(
       .order("mission_order", { ascending: true });
     if (challengesError) throw challengesError;
     if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
+    const reportChallenges = Array.isArray(episodeSnapshot?.challenges)
+      ? episodeSnapshot.challenges as typeof challenges : challenges;
 
-    const expectedChallengeCount = Number.isInteger(mission.challenge_count) && mission.challenge_count > 0
-      ? mission.challenge_count
-      : challenges.length;
-    if (challenges.length !== expectedChallengeCount) {
-      return fail("This episode's challenge setup is incomplete. Completion is temporarily unavailable.", 409);
+    const expectedChallengeCount = Number.isInteger(reportMission.challenge_count) && Number(reportMission.challenge_count) > 0
+      ? Number(reportMission.challenge_count)
+      : reportChallenges.length;
+    if (reportChallenges.length !== expectedChallengeCount) {
+      return fail("This episode's saved challenge snapshot is incomplete. Completion is temporarily unavailable.", 409);
     }
 
-    const eventKeys = challenges.map((challenge) => `challenge:${challenge.id}`);
+    const eventKeys = reportChallenges.map((challenge) => `challenge:${challenge.id}`);
     const { data: answerEvents, error: eventsError } = await client.from("cybertrust_pi_simulation_events")
       .select("event_key,event_type,payload,sequence_number")
       .eq("attempt_id", attemptId)
@@ -126,7 +139,7 @@ export async function POST(
         ? event.payload as Record<string, unknown>
         : {};
       const challengeId = payload.challenge_id;
-      if (payload.source === "cybertrust_adventure" && payload.mission_id === mission.id &&
+      if (payload.source === "cybertrust_adventure" && payload.mission_id === reportMission.id &&
         typeof challengeId === "string" && event.event_key === `challenge:${challengeId}`) {
         answered.add(challengeId);
       }
@@ -139,7 +152,7 @@ export async function POST(
 
     const decisionRows = (answerEvents ?? []).filter((event) => {
       const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
-      return payload.source === "cybertrust_adventure" && payload.mission_id === mission.id &&
+      return payload.source === "cybertrust_adventure" && payload.mission_id === reportMission.id &&
         typeof payload.challenge_id === "string" && event.event_key === `challenge:${payload.challenge_id}`;
     });
     const correctDecisions = decisionRows.filter((event) => {
@@ -149,7 +162,7 @@ export async function POST(
     const evidenceRows = (investigationEvents ?? []).filter((event) => {
       const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
       return event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
-        payload.mission_id === mission.id && typeof payload.challenge_id === "string";
+        payload.mission_id === reportMission.id && typeof payload.challenge_id === "string";
     });
     const sceneReviews = new Set(evidenceRows.map((event) => {
       const payload = event.payload as Record<string, unknown>;
@@ -160,14 +173,14 @@ export async function POST(
       return typeof payload.challenge_id === "string" && typeof payload.step_key === "string" &&
         payload.step_key !== "scene-reviewed" ? `${payload.challenge_id}:${payload.step_key}` : "";
     }).filter(Boolean)).size;
-    const evidenceCapacity = challenges.reduce((total, challenge) => {
+    const evidenceCapacity = reportChallenges.reduce((total, challenge) => {
       const controlled = getAdventureBranch(challenge.slug || "", true);
       const exposed = getAdventureBranch(challenge.slug || "", false);
       return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
     }, 0);
-    const decisionPoints = Math.round((correctDecisions / challenges.length) * 50);
+    const decisionPoints = Math.round((correctDecisions / reportChallenges.length) * 50);
     const evidencePoints = evidenceCapacity > 0 ? Math.round((branchEvidence / evidenceCapacity) * 30) : 0;
-    const inspectionPoints = Math.round((sceneReviews / challenges.length) * 10);
+    const inspectionPoints = Math.round((sceneReviews / reportChallenges.length) * 10);
     const lastDecision = [...decisionRows].reverse().find((event) => {
       const payload = event.payload && typeof event.payload === "object" ? event.payload as Record<string, unknown> : {};
       return Number.isInteger(payload.risk_after);
@@ -178,17 +191,17 @@ export async function POST(
     const scoreTotal = decisionPoints + evidencePoints + inspectionPoints + containmentPoints;
     const investigationScore = {
       total: Math.max(0, Math.min(100, scoreTotal)),
-      grade: correctDecisions === challenges.length && branchEvidence >= evidenceCapacity * 0.75 && finalRisk <= 30
+      grade: correctDecisions === reportChallenges.length && branchEvidence >= evidenceCapacity * 0.75 && finalRisk <= 30
         ? "Excellent" : scoreTotal >= 70 ? "Strong" : scoreTotal >= 45 ? "Developing" : "Needs practice",
       breakdown: {
-        decisionQuality: { score: decisionPoints, max: 50, correct: correctDecisions, total: challenges.length },
+        decisionQuality: { score: decisionPoints, max: 50, correct: correctDecisions, total: reportChallenges.length },
         evidenceCollection: { score: evidencePoints, max: 30, collected: branchEvidence, available: evidenceCapacity },
-        investigationDiscipline: { score: inspectionPoints, max: 10, inspected: sceneReviews, total: challenges.length },
+        investigationDiscipline: { score: inspectionPoints, max: 10, inspected: sceneReviews, total: reportChallenges.length },
         riskContainment: { score: containmentPoints, max: 10, finalRisk },
       },
     };
 
-    const incidentTimeline = challenges.map((challenge) => {
+    const incidentTimeline = reportChallenges.map((challenge) => {
       const event = decisionRows.find((row) => {
         const payload = row.payload && typeof row.payload === "object" ? row.payload as Record<string, unknown> : {};
         return payload.challenge_id === challenge.id;
@@ -258,20 +271,20 @@ export async function POST(
       finalRisk,
     };
 
-    const missingCount = challenges.filter((challenge) => !answered.has(challenge.id)).length;
+    const missingCount = reportChallenges.filter((challenge) => !answered.has(challenge.id)).length;
     if (missingCount > 0) {
       return NextResponse.json({
         error: "Complete every challenge before finishing this episode.",
         remainingChallenges: missingCount,
         completedChallenges: answered.size,
-        totalChallenges: challenges.length,
+        totalChallenges: reportChallenges.length,
       }, {
         status: 409,
         headers: { "Cache-Control": "no-store" },
       });
     }
 
-    const reward = mission.completion_xp;
+    const reward = reportMission.completion_xp;
     if (!Number.isInteger(reward) || reward < 0 || reward > 500) {
       throw new Error("Episode completion reward is outside the supported range.");
     }
@@ -283,18 +296,18 @@ export async function POST(
         p_xp_reward: reward,
         p_metadata: {
           source: "cybertrust_adventure",
-          mission_id: mission.id,
-          mission_slug: mission.slug,
-          campaign_id: mission.campaign_id,
+          mission_id: reportMission.id,
+          mission_slug: reportMission.slug,
+          campaign_id: reportMission.campaign_id,
           answered_challenges: answered.size,
-          total_challenges: challenges.length,
+          total_challenges: reportChallenges.length,
         },
       });
       if (completionError) throw completionError;
       return NextResponse.json({
         completed: true,
         alreadyCompleted: true,
-        mission: { id: mission.id, slug: mission.slug, title: mission.title },
+        mission: { id: reportMission.id, slug: reportMission.slug, title: reportMission.title },
         completion,
         investigationScore,
         incidentReview,
@@ -307,11 +320,11 @@ export async function POST(
       p_xp_reward: reward,
       p_metadata: {
         source: "cybertrust_adventure",
-        mission_id: mission.id,
-        mission_slug: mission.slug,
-        campaign_id: mission.campaign_id,
+        mission_id: reportMission.id,
+        mission_slug: reportMission.slug,
+        campaign_id: reportMission.campaign_id,
         answered_challenges: answered.size,
-        total_challenges: challenges.length,
+        total_challenges: reportChallenges.length,
       },
     });
     if (completionError) throw completionError;
@@ -319,7 +332,7 @@ export async function POST(
     return NextResponse.json({
       completed: true,
       alreadyCompleted: false,
-      mission: { id: mission.id, slug: mission.slug, title: mission.title },
+      mission: { id: reportMission.id, slug: reportMission.slug, title: reportMission.title },
       completion,
       investigationScore,
       incidentReview,
