@@ -352,7 +352,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
       : "The situation is now highly dangerous. Immediate protective action is needed.";
 
   return (
-    <section className={"ct-sim-preview" + (isTerminal && attempt?.status === "in_progress" ? " ct-sim-calculating" : "")} aria-label="Scenario learner experience">
+    <section className={"ct-sim-preview" + (isTerminal ? " ct-sim-calculating" : "")} aria-label="Scenario learner experience">
       <div className="ct-sim-preview-header">
         <div>
           <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION</span>
