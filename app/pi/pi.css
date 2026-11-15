@@ -1380,3 +1380,15 @@
   .ct-sim-category-row{scroll-behavior:auto}
 }
 
+/* Refined loading mark: reduce the animated shield by ~35% without changing the message or motion. */
+.ct-dashboard-loading .ct-loading-mark {
+  width: 81px !important;
+  height: 81px !important;
+}
+.ct-dashboard-loading .ct-loading-mark::before {
+  inset: -6px;
+}
+.ct-dashboard-loading .ct-loading-mark img {
+  width: 65px !important;
+  height: 65px !important;
+}
