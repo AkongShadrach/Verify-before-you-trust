@@ -93,8 +93,13 @@ export async function POST(
       return fail("This episode is no longer available for completion.", 409);
     }
 
-    const { data: challenges, error: challengesError } = await client.from("challenge_definitions")
-      .select("id,slug,title,options,explanation,warning_signs,mission_order").eq("mission_id", mission.id).eq("active", true).order("mission_order", { ascending: true });
+    let challengesQuery = client.from("challenge_definitions")
+      .select("id,slug,title,options,explanation,warning_signs,mission_order")
+      .eq("mission_id", mission.id);
+    // Historical reports must use the original full challenge set, even if content is retired.
+    if (attempt.status !== "completed") challengesQuery = challengesQuery.eq("active", true);
+    const { data: challenges, error: challengesError } = await challengesQuery
+      .order("mission_order", { ascending: true });
     if (challengesError) throw challengesError;
     if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
 
