@@ -14496,3 +14496,78 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
     min-height:54px!important;
   }
 }
+
+
+/* Pi CyberTrust simulations: visible completion processing and library status */
+.ct-sim-completion-progress{
+  position:relative;
+  width:100%;
+  height:9px;
+  margin:18px 0 10px;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(111,157,174,.20);
+}
+.ct-sim-completion-progress span{
+  position:absolute;
+  top:0;
+  left:-38%;
+  width:38%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#42c6b7,#8ce5d8);
+  box-shadow:0 0 14px rgba(66,198,183,.38);
+  animation:ct-sim-completion-indeterminate 1.15s ease-in-out infinite;
+}
+@keyframes ct-sim-completion-indeterminate{
+  0%{left:-38%}
+  100%{left:100%}
+}
+.ct-sim-completion-status{
+  display:block;
+  color:#76d9cd;
+  font-size:.68rem;
+  font-weight:850;
+  letter-spacing:.12em;
+}
+.ct-sim-completion-retry{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  margin-top:12px;
+  padding:10px 16px;
+  border:1px solid rgba(98,209,199,.55);
+  border-radius:12px;
+  background:rgba(98,209,199,.12);
+  color:#8ce5d8;
+  font-weight:800;
+}
+.ct-sim-completion-retry:disabled{opacity:.55;cursor:wait}
+.ct-sim-card-completion{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:34px;
+  margin:12px 0;
+  padding:7px 10px;
+  border:1px solid rgba(164,183,197,.20);
+  border-radius:9px;
+  background:rgba(13,31,48,.55);
+  color:#aab9c7;
+  font-size:.7rem;
+  font-weight:850;
+  letter-spacing:.09em;
+}
+.ct-sim-card-completion-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#8294a4;
+}
+.ct-sim-card-completion.is-completed{
+  border-color:rgba(70,234,182,.34);
+  background:rgba(16,93,79,.22);
+  color:#65dfbd;
+}
+.ct-sim-card-completion.is-completed svg{color:#65dfbd}
