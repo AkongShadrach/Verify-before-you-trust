@@ -1,0 +1,166 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const COOKIE_NAME = "cybertrust_pi_session";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+type PiSession = { uid: string; username: string; exp: number };
+
+function readSession(value?: string): PiSession | null {
+  const secret = process.env.PI_SESSION_SECRET;
+  if (!value || !secret || secret.length < 32) return null;
+  try {
+    const [encoded, signature] = value.split(".");
+    if (!encoded || !signature) return null;
+    const expected = createHmac("sha256", secret).update(encoded).digest("base64url");
+    const actual = Buffer.from(signature);
+    const wanted = Buffer.from(expected);
+    if (actual.length !== wanted.length || !timingSafeEqual(actual, wanted)) return null;
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as PiSession;
+    if (typeof payload.uid !== "string" || typeof payload.username !== "string" ||
+      typeof payload.exp !== "number" || payload.exp <= Math.floor(Date.now() / 1000)) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+function admin() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("Pi Adventure storage is not configured.");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+function fail(message: string, status: number) {
+  return NextResponse.json({ error: message }, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ attemptId: string }> },
+) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) return fail("Request origin was not accepted.", 403);
+
+  const session = readSession(request.cookies.get(COOKIE_NAME)?.value);
+  if (!session) return fail("Your Pi session has expired. Sign in with Pi again.", 401);
+
+  const { attemptId } = await params;
+  if (!UUID_RE.test(attemptId)) return fail("The episode attempt identifier is invalid.", 400);
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return fail("Provide a valid answer submission.", 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return fail("Provide a valid answer submission.", 400);
+  }
+
+  const input = body as Record<string, unknown>;
+  const challengeId = input.challengeId;
+  const selectedIndex = input.selectedIndex;
+  if (typeof challengeId !== "string" || !UUID_RE.test(challengeId) ||
+    !Number.isInteger(selectedIndex) || (selectedIndex as number) < 0 || (selectedIndex as number) > 20) {
+    return fail("The challenge or selected answer is invalid.", 400);
+  }
+
+  try {
+    const client = admin();
+    const { data: profile, error: profileError } = await client.from("cybertrust_pi_profiles")
+      .select("pi_uid").eq("pi_uid", session.uid).maybeSingle();
+    if (profileError) throw profileError;
+    if (!profile) return fail("Your Pi profile could not be verified. Sign in again.", 403);
+
+    const { data: attempt, error: attemptError } = await client.from("cybertrust_pi_simulation_attempts")
+      .select("id,pi_uid,scenario_id,scenario_category,status,metadata")
+      .eq("id", attemptId).eq("pi_uid", session.uid).maybeSingle();
+    if (attemptError) throw attemptError;
+    if (!attempt) return fail("This episode attempt was not found.", 404);
+    const metadata = attempt.metadata && typeof attempt.metadata === "object"
+      ? attempt.metadata as Record<string, unknown>
+      : {};
+    const missionId = metadata.mission_id;
+    if (attempt.status !== "in_progress" || attempt.scenario_category !== "cybertrust_adventure" ||
+      metadata.source !== "cybertrust_adventure" || typeof missionId !== "string" ||
+      attempt.scenario_id !== `adventure:${missionId}`) {
+      return fail("This episode attempt is not available for answers.", 409);
+    }
+
+    const { data: challenge, error: challengeError } = await client.from("challenge_definitions")
+      .select("id,slug,title,options,correct_choice_index,explanation,warning_signs,mission_order,active")
+      .eq("id", challengeId).eq("mission_id", missionId).eq("active", true).maybeSingle();
+    if (challengeError) throw challengeError;
+    if (!challenge) return fail("This challenge does not belong to the active episode.", 404);
+
+    const options = Array.isArray(challenge.options) ? challenge.options : [];
+    if ((selectedIndex as number) >= options.length) return fail("The selected answer is out of range.", 400);
+    const correctIndex = challenge.correct_choice_index;
+    if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
+      throw new Error("Challenge answer key is not configured correctly.");
+    }
+
+    const eventKey = `challenge:${challenge.id}`;
+    const isCorrect = (selectedIndex as number) === correctIndex;
+    const { data: recorded, error: recordError } = await client.rpc("record_cybertrust_pi_simulation_event", {
+      p_pi_uid: session.uid,
+      p_attempt_id: attemptId,
+      p_event_key: eventKey,
+      p_event_type: "decision",
+      p_stage_id: challenge.slug || challenge.id,
+      p_option_id: String(selectedIndex),
+      p_payload: {
+        source: "cybertrust_adventure",
+        mission_id: missionId,
+        challenge_id: challenge.id,
+        selected_index: selectedIndex,
+        is_correct: isCorrect,
+      },
+    });
+    if (recordError) {
+      const message = String(recordError.message || "");
+      if (/not in progress|not found|not owned/i.test(message)) return fail("This episode attempt is no longer active.", 409);
+      throw recordError;
+    }
+
+    // Read the persisted event so retries always return the original submitted answer.
+    const { data: savedEvent, error: savedEventError } = await client.from("cybertrust_pi_simulation_events")
+      .select("option_id,payload").eq("attempt_id", attemptId).eq("event_key", eventKey).maybeSingle();
+    if (savedEventError) throw savedEventError;
+    if (!savedEvent) throw new Error("The saved answer event could not be confirmed.");
+
+    const savedPayload = savedEvent.payload && typeof savedEvent.payload === "object"
+      ? savedEvent.payload as Record<string, unknown>
+      : {};
+    const savedIndex = Number(savedPayload.selected_index ?? savedEvent.option_id);
+    const savedIsCorrect = savedPayload.is_correct === true;
+    const duplicate = Boolean(recorded && typeof recorded === "object" &&
+      "duplicate" in recorded && recorded.duplicate === true);
+
+    return NextResponse.json({
+      saved: true,
+      duplicate,
+      answer: {
+        challengeId: challenge.id,
+        selectedIndex: Number.isInteger(savedIndex) ? savedIndex : null,
+        isCorrect: savedIsCorrect,
+        explanation: challenge.explanation || "",
+        warningSigns: Array.isArray(challenge.warning_signs) ? challenge.warning_signs : [],
+      },
+    }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (cause) {
+    console.error("[Pi Adventure] Answer submission failed:", cause);
+    return fail("We could not save this answer. Please try again.", 503);
+  }
+}
