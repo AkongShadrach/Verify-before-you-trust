@@ -365,7 +365,7 @@ export default function CyberTrustAdventureEpisodePage() {
                   <div className={generalStyles.photoScene}>
                     <div className={generalStyles.sceneDivider} aria-hidden="true" />
                     <div className={generalStyles.photoPanel + " " + generalStyles.scammerPanel}>
-                      <div className={generalStyles.personPhoto + " " + generalStyles.scammerPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
+                      <div className={generalStyles.personPhoto} style={{ backgroundImage: "url(https://images.unsplash.com/photo-1674049405160-9b800f5645f5?auto=format&fit=crop&fm=jpg&q=85&w=1200)" }} role="img" aria-label="Hooded anonymous figure representing an unverified contact" />
                       <span className={generalStyles.maskHood} aria-hidden="true" /><span className={generalStyles.hackerLaptop} aria-hidden="true"><span /></span>
                       <span className={generalStyles.characterLabel}>UNKNOWN CONTACT</span><span className={generalStyles.scammerFlag}>UNVERIFIED</span>
                     </div>
