@@ -38,6 +38,7 @@ export default function CyberTrustSimulationCentrePage() {
   const categoryRowRef = useRef<HTMLDivElement | null>(null);
   const returningToLibraryRef = useRef(false);
   const returnCategoryRef = useRef<string | null>(null);
+  const restoredRouteCategoryRef = useRef<string | null>(null);
   const learnerPreviewRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
     () => CYBERTRUST_STARTER_SCENARIOS.filter((scenario) => {
@@ -126,12 +127,25 @@ export default function CyberTrustSimulationCentrePage() {
   // Explicitly set scrollLeft on the horizontal rail to avoid nested
   // scrollIntoView behaviour being intercepted by the page/dashboard scroller.
   useEffect(() => {
-    if (routeScenarioSlug || active || !categories.some((item) => item.id === routeCategory)) return;
+    // Entering a scenario starts a new return cycle. On the way back, restore
+    // the URL's domain once; do not keep enforcing it after learner interaction.
+    if (routeScenarioSlug) {
+      restoredRouteCategoryRef.current = null;
+      return;
+    }
+    if (active || !categories.some((item) => item.id === routeCategory)) return;
+
     const restoredCategory = routeCategory!;
+    if (restoredRouteCategoryRef.current === restoredCategory) return;
+
     if (restoredCategory !== category) {
       setCategory(restoredCategory);
       return;
     }
+
+    // Mark this return as handled before scheduling scroll work. A subsequent
+    // category selection must never be reset to the old query-string value.
+    restoredRouteCategoryRef.current = restoredCategory;
 
     let cancelled = false;
     let frameA = 0;
@@ -148,7 +162,6 @@ export default function CyberTrustSimulationCentrePage() {
         return;
       }
 
-      // Bring the entire horizontal rail into the visible page viewport.
       row.scrollIntoView({ behavior: "auto", block: "center" });
 
       const alignSelectedChip = (behavior: ScrollBehavior) => {
@@ -159,9 +172,6 @@ export default function CyberTrustSimulationCentrePage() {
         const desiredLeft = chipLeftInRail - (row.clientWidth - selected.clientWidth) / 2;
         const maxLeft = Math.max(0, row.scrollWidth - row.clientWidth);
         const targetLeft = Math.max(0, Math.min(desiredLeft, maxLeft));
-
-        // Directly control the element that owns overflow-x; do not rely on
-        // scrollIntoView's browser-dependent choice of scroll container.
         row.scrollTo({ left: targetLeft, behavior });
         row.scrollLeft = targetLeft;
       };
