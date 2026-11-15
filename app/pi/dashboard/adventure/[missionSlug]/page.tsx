@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { getChallengeEvidence } from "@/lib/pi-adventure/evidence-content";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
@@ -406,11 +407,6 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
 };
 
 
-const PRE_DECISION_EVIDENCE = [
-  { key: "source-check", number: "01", title: "Verify the source", prompt: "Who is behind this request?", detail: "A familiar name, profile, logo, phone number or account handle can be copied. Treat the identity as unverified until you confirm it through a separate channel you already trust." },
-  { key: "request-check", number: "02", title: "Examine the request", prompt: "What are they asking you to do?", detail: "Identify the exact action being requested: payment, transfer, login, approval, link visit, personal information, OTP, PIN, password or wallet secret. Never provide a secret or approve access just because someone asks." },
-  { key: "pressure-check", number: "03", title: "Look for pressure and warning signs", prompt: "Are urgency, secrecy or fear being used?", detail: "Threats, rushed deadlines, emotional pressure and instructions to keep the request secret can interfere with careful judgement. Pause and verify the claim independently before acting." },
-] as const;
 
 type Choice = string | { label: string };
 type Challenge = {
@@ -492,6 +488,7 @@ export default function CyberTrustAdventureEpisodePage() {
 
   const answeredCount = Object.keys(answers).length;
   const challenge = challenges[current];
+  const preDecisionEvidence = getChallengeEvidence(challenge || null);
   const progress = challenges.length ? Math.round((answeredCount / challenges.length) * 100) : 0;
 
   const restoreEvents = useCallback((events: SavedEvent[], rows: Challenge[]) => {
@@ -644,8 +641,8 @@ export default function CyberTrustAdventureEpisodePage() {
   };
 
   const savedAnswer = challenge ? answers[challenge.id] : undefined;
-  const inspectedClueCount = challenge ? PRE_DECISION_EVIDENCE.filter((item) => evidence[`${challenge.id}:${item.key}`]).length : 0;
-  const preDecisionComplete = inspectedClueCount === PRE_DECISION_EVIDENCE.length;
+  const inspectedClueCount = challenge ? preDecisionEvidence.filter((item) => evidence[`${challenge.id}:${item.key}`]).length : 0;
+  const preDecisionComplete = inspectedClueCount === preDecisionEvidence.length;
   const isLast = current === challenges.length - 1;
   const avatars = [
     { id: "akong", name: "Akong", role: "The Scam Defender", motto: "Spot the deception. Protect what matters.", image: "/character/akong.jpg", fullBodyImage: "/character/akong-fullbody.png" },
@@ -828,11 +825,11 @@ export default function CyberTrustAdventureEpisodePage() {
                   <div className={styles.evidenceTitle}><Eye size={17}/><b>INVESTIGATE BEFORE YOU DECIDE</b></div>
                   <p>Inspect all three clues. Each inspection is saved to your Pi-linked episode so you can return without losing progress.</p>
                   <div className={styles.investigationProgress}>
-                    <span>{inspectedClueCount} OF {PRE_DECISION_EVIDENCE.length} CLUES INSPECTED</span>
-                    <div><i style={{ width: `${(inspectedClueCount / PRE_DECISION_EVIDENCE.length) * 100}%` }}/></div>
+                    <span>{inspectedClueCount} OF {preDecisionEvidence.length} CLUES INSPECTED</span>
+                    <div><i style={{ width: `${(inspectedClueCount / preDecisionEvidence.length) * 100}%` }}/></div>
                   </div>
                   <div className={styles.preDecisionClues}>
-                    {PRE_DECISION_EVIDENCE.map((item) => {
+                    {preDecisionEvidence.map((item) => {
                       const isInspected = !!evidence[`${challenge.id}:${item.key}`];
                       return <article key={item.key} className={isInspected ? styles.clueInspected : styles.clueCard}>
                         <div><span>{item.number}</span><section><strong>{item.title}</strong><small>{item.prompt}</small></section></div>
