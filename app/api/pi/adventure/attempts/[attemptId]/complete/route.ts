@@ -1,0 +1,193 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const COOKIE_NAME = "cybertrust_pi_session";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+type PiSession = { uid: string; username: string; exp: number };
+
+function readSession(value?: string): PiSession | null {
+  const secret = process.env.PI_SESSION_SECRET;
+  if (!value || !secret || secret.length < 32) return null;
+  try {
+    const [encoded, signature] = value.split(".");
+    if (!encoded || !signature) return null;
+    const expected = createHmac("sha256", secret).update(encoded).digest("base64url");
+    const actual = Buffer.from(signature);
+    const wanted = Buffer.from(expected);
+    if (actual.length !== wanted.length || !timingSafeEqual(actual, wanted)) return null;
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as PiSession;
+    if (typeof payload.uid !== "string" || typeof payload.username !== "string" ||
+      typeof payload.exp !== "number" || payload.exp <= Math.floor(Date.now() / 1000)) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+function admin() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("Pi Adventure storage is not configured.");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+function fail(message: string, status: number) {
+  return NextResponse.json({ error: message }, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ attemptId: string }> },
+) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) return fail("Request origin was not accepted.", 403);
+
+  const session = readSession(request.cookies.get(COOKIE_NAME)?.value);
+  if (!session) return fail("Your Pi session has expired. Sign in with Pi again.", 401);
+
+  const { attemptId } = await params;
+  if (!UUID_RE.test(attemptId)) return fail("The episode attempt identifier is invalid.", 400);
+
+  try {
+    const client = admin();
+    const { data: profile, error: profileError } = await client.from("cybertrust_pi_profiles")
+      .select("pi_uid").eq("pi_uid", session.uid).maybeSingle();
+    if (profileError) throw profileError;
+    if (!profile) return fail("Your Pi profile could not be verified. Sign in again.", 403);
+
+    const { data: attempt, error: attemptError } = await client.from("cybertrust_pi_simulation_attempts")
+      .select("id,pi_uid,scenario_id,scenario_slug,scenario_title,scenario_category,status,metadata,xp_awarded")
+      .eq("id", attemptId).eq("pi_uid", session.uid).maybeSingle();
+    if (attemptError) throw attemptError;
+    if (!attempt) return fail("This episode attempt was not found.", 404);
+
+    const metadata = attempt.metadata && typeof attempt.metadata === "object"
+      ? attempt.metadata as Record<string, unknown>
+      : {};
+    const missionId = metadata.mission_id;
+    if (attempt.scenario_category !== "cybertrust_adventure" ||
+      metadata.source !== "cybertrust_adventure" || typeof missionId !== "string" ||
+      !UUID_RE.test(missionId) || attempt.scenario_id !== `adventure:${missionId}`) {
+      return fail("This is not a valid CyberTrust Adventure attempt.", 409);
+    }
+
+    const { data: mission, error: missionError } = await client.from("challenge_missions")
+      .select("id,slug,title,campaign_id,challenge_count,completion_xp,active")
+      .eq("id", missionId).maybeSingle();
+    if (missionError) throw missionError;
+    if (!mission) return fail("The episode definition could not be found.", 404);
+
+    // A completed attempt is safe to retry: the completion RPC returns its original award.
+    if (attempt.status === "completed") {
+      const reward = mission.completion_xp;
+      if (!Number.isInteger(reward) || reward < 0 || reward > 500) {
+        throw new Error("Episode completion reward is outside the supported range.");
+      }
+      const { data: completion, error: completionError } = await client.rpc("complete_cybertrust_pi_simulation_attempt", {
+        p_pi_uid: session.uid,
+        p_attempt_id: attemptId,
+        p_xp_reward: reward,
+        p_metadata: {
+          source: "cybertrust_adventure",
+          mission_id: mission.id,
+          mission_slug: mission.slug,
+          campaign_id: mission.campaign_id,
+        },
+      });
+      if (completionError) throw completionError;
+      return NextResponse.json({ completed: true, alreadyCompleted: true, completion }, {
+        headers: { "Cache-Control": "private, no-store" },
+      });
+    }
+
+    if (attempt.status !== "in_progress" || mission.active !== true) {
+      return fail("This episode is no longer available for completion.", 409);
+    }
+
+    const { data: challenges, error: challengesError } = await client.from("challenge_definitions")
+      .select("id").eq("mission_id", mission.id).eq("active", true);
+    if (challengesError) throw challengesError;
+    if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
+
+    const expectedChallengeCount = Number.isInteger(mission.challenge_count) && mission.challenge_count > 0
+      ? mission.challenge_count
+      : challenges.length;
+    if (challenges.length !== expectedChallengeCount) {
+      return fail("This episode's challenge setup is incomplete. Completion is temporarily unavailable.", 409);
+    }
+
+    const eventKeys = challenges.map((challenge) => `challenge:${challenge.id}`);
+    const { data: answerEvents, error: eventsError } = await client.from("cybertrust_pi_simulation_events")
+      .select("event_key,event_type,payload")
+      .eq("attempt_id", attemptId)
+      .eq("pi_uid", session.uid)
+      .eq("event_type", "decision")
+      .in("event_key", eventKeys);
+    if (eventsError) throw eventsError;
+
+    const answered = new Set<string>();
+    for (const event of answerEvents ?? []) {
+      const payload = event.payload && typeof event.payload === "object"
+        ? event.payload as Record<string, unknown>
+        : {};
+      const challengeId = payload.challenge_id;
+      if (payload.source === "cybertrust_adventure" && payload.mission_id === mission.id &&
+        typeof challengeId === "string" && event.event_key === `challenge:${challengeId}`) {
+        answered.add(challengeId);
+      }
+    }
+
+    const missingCount = challenges.filter((challenge) => !answered.has(challenge.id)).length;
+    if (missingCount > 0) {
+      return NextResponse.json({
+        error: "Complete every challenge before finishing this episode.",
+        remainingChallenges: missingCount,
+        completedChallenges: answered.size,
+        totalChallenges: challenges.length,
+      }, {
+        status: 409,
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
+
+    const reward = mission.completion_xp;
+    if (!Number.isInteger(reward) || reward < 0 || reward > 500) {
+      throw new Error("Episode completion reward is outside the supported range.");
+    }
+
+    const { data: completion, error: completionError } = await client.rpc("complete_cybertrust_pi_simulation_attempt", {
+      p_pi_uid: session.uid,
+      p_attempt_id: attemptId,
+      p_xp_reward: reward,
+      p_metadata: {
+        source: "cybertrust_adventure",
+        mission_id: mission.id,
+        mission_slug: mission.slug,
+        campaign_id: mission.campaign_id,
+        answered_challenges: answered.size,
+        total_challenges: challenges.length,
+      },
+    });
+    if (completionError) throw completionError;
+
+    return NextResponse.json({
+      completed: true,
+      alreadyCompleted: false,
+      mission: { id: mission.id, slug: mission.slug, title: mission.title },
+      completion,
+    }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (cause) {
+    console.error("[Pi Adventure] Episode completion failed:", cause);
+    return fail("We could not complete this episode. Please try again.", 503);
+  }
+}
