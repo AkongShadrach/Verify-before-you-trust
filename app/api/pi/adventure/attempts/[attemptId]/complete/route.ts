@@ -86,35 +86,42 @@ export async function POST(
       .select("id,slug,title,campaign_id,challenge_count,completion_xp,active")
       .eq("id", missionId).maybeSingle();
     if (missionError) throw missionError;
-    if (!mission) return fail("The episode definition could not be found.", 404);
     const { data: episodeSnapshotEvent, error: episodeSnapshotError } = await client.from("cybertrust_pi_simulation_events")
       .select("payload").eq("attempt_id", attemptId).eq("event_key", "episode:snapshot").maybeSingle();
     if (episodeSnapshotError) throw episodeSnapshotError;
     const episodeSnapshotPayload = episodeSnapshotEvent?.payload && typeof episodeSnapshotEvent.payload === "object"
       ? episodeSnapshotEvent.payload as Record<string, unknown> : {};
+    const hasEpisodeSnapshot = Boolean(episodeSnapshotEvent);
+    if (hasEpisodeSnapshot && (episodeSnapshotPayload.source !== "cybertrust_adventure" ||
+      episodeSnapshotPayload.mission_id !== missionId || !episodeSnapshotPayload.snapshot ||
+      typeof episodeSnapshotPayload.snapshot !== "object")) {
+      return fail("The saved episode snapshot is invalid.", 409);
+    }
     const episodeSnapshot = episodeSnapshotPayload.snapshot && typeof episodeSnapshotPayload.snapshot === "object"
       ? episodeSnapshotPayload.snapshot as Record<string, unknown> : null;
     const snapshotMission = episodeSnapshot?.mission && typeof episodeSnapshot.mission === "object"
       ? episodeSnapshot.mission as Record<string, unknown> : null;
-    const reportMission = snapshotMission && snapshotMission.id === mission.id
-      ? { ...mission, ...snapshotMission } : mission;
+    const reportMission = snapshotMission && snapshotMission.id === missionId
+      ? { ...(mission || {}), ...snapshotMission } : mission;
+    if (!reportMission) return fail("The episode definition could not be found.", 404);
 
-    // Completed attempts are read-only: rebuild their debrief without changing their original XP award.
-    if (attempt.status !== "completed" && (attempt.status !== "in_progress" || mission.active !== true)) {
+    // A frozen episode remains completable and readable even if its live definitions are edited or retired.
+    if (attempt.status !== "completed" && (attempt.status !== "in_progress" ||
+      (!hasEpisodeSnapshot && mission?.active !== true))) {
       return fail("This episode is no longer available for completion.", 409);
     }
 
-    let challengesQuery = client.from("challenge_definitions")
-      .select("id,slug,title,options,explanation,warning_signs,mission_order")
-      .eq("mission_id", mission.id);
-    // Historical reports must use the original full challenge set, even if content is retired.
-    if (attempt.status !== "completed") challengesQuery = challengesQuery.eq("active", true);
-    const { data: challenges, error: challengesError } = await challengesQuery
-      .order("mission_order", { ascending: true });
-    if (challengesError) throw challengesError;
-    if (!challenges?.length) return fail("This episode has no active challenges to complete.", 409);
-    const reportChallenges = Array.isArray(episodeSnapshot?.challenges)
-      ? episodeSnapshot.challenges as typeof challenges : challenges;
+    let reportChallenges: Array<Record<string, unknown>>;
+    if (Array.isArray(episodeSnapshot?.challenges)) {
+      reportChallenges = episodeSnapshot.challenges as Array<Record<string, unknown>>;
+    } else {
+      const { data: challenges, error: challengesError } = await client.from("challenge_definitions")
+        .select("id,slug,title,options,explanation,warning_signs,mission_order")
+        .eq("mission_id", missionId).eq("active", true).order("mission_order", { ascending: true });
+      if (challengesError) throw challengesError;
+      reportChallenges = (challenges || []) as Array<Record<string, unknown>>;
+    }
+    if (!reportChallenges.length) return fail("This episode has no challenges to complete.", 409);
     const snapshotRules = episodeSnapshot?.rules && typeof episodeSnapshot.rules === "object"
       ? episodeSnapshot.rules as Record<string, unknown> : {};
     const scoreRules = snapshotRules.investigationScore && typeof snapshotRules.investigationScore === "object"
