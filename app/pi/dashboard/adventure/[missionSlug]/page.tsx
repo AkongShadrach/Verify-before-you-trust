@@ -64,8 +64,11 @@ export default function CyberTrustAdventureEpisodePage() {
         const row = rows.find((item) => item.id === challengeId);
         if (row) restoredAnswers[challengeId] = {
           isCorrect: payload.is_correct === true,
-          explanation: row.explanation || "Your previously saved decision is restored.",
-          warningSigns: Array.isArray(row.warning_signs) ? row.warning_signs : [],
+          explanation: typeof payload.explanation_snapshot === "string"
+            ? payload.explanation_snapshot : row.explanation || "Your previously saved decision is restored.",
+          warningSigns: Array.isArray(payload.warning_signs_snapshot)
+            ? payload.warning_signs_snapshot.filter((item): item is string => typeof item === "string")
+            : Array.isArray(row.warning_signs) ? row.warning_signs : [],
           selectedIndex: Number.isInteger(index) ? index : null,
           riskScore: Number.isInteger(payload.risk_after) ? Number(payload.risk_after) : 30,
           riskDelta: Number.isInteger(payload.risk_delta) ? Number(payload.risk_delta) : 0,
