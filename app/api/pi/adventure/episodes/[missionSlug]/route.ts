@@ -73,7 +73,7 @@ export async function GET(
           .eq("pi_uid", session.uid)
           .maybeSingle(),
         client.from("challenge_missions")
-          .select("id,slug,title,briefing,objective,mission_number,campaign_id,challenge_count,completion_xp,difficulty")
+          .select("id,slug,title,briefing,objective,mission_number,campaign_id,challenge_count,completion_xp,difficulty,active")
           .eq("slug", missionSlug)
           .maybeSingle(),
       ]);
