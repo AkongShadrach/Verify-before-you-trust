@@ -266,8 +266,8 @@ export default function CyberTrustAdventureEpisodePage() {
                     <div><b>{String(item.title || "Investigation step")}</b>
                       <small className={item.isCorrect ? styles.timelineGood : styles.timelineWarn}>{item.isCorrect ? "SAFER DECISION" : "EXPOSURE INCREASED"}</small>
                       <p><strong>Your action:</strong> {String(item.selectedAnswer || "")}</p>
-                      {item.consequence && <p><strong>Consequence:</strong> {String(item.consequence)}</p>}
-                      {item.explanation && <p><strong>Lesson:</strong> {String(item.explanation)}</p>}
+                      {typeof item.consequence === "string" && <p><strong>Consequence:</strong> {item.consequence}</p>}
+                      {typeof item.explanation === "string" && <p><strong>Lesson:</strong> {item.explanation}</p>}
                       {Array.isArray(item.evidence) && item.evidence.length > 0 && <ul>{(item.evidence as {title:string;detail:string}[]).map((e) => <li key={e.title}><b>{e.title}:</b> {e.detail}</li>)}</ul>}
                       {Number.isInteger(item.riskBefore) && <small>Risk movement: {String(item.riskBefore)} → {String(item.riskAfter)}</small>}
                     </div>
