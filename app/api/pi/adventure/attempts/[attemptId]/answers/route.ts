@@ -104,6 +104,12 @@ export async function POST(
     if (snapshotError) throw snapshotError;
     const snapshotPayload = snapshotEvent?.payload && typeof snapshotEvent.payload === "object"
       ? snapshotEvent.payload as Record<string, unknown> : {};
+    const hasSnapshot = Boolean(snapshotEvent);
+    if (hasSnapshot && (snapshotPayload.source !== "cybertrust_adventure" ||
+      snapshotPayload.mission_id !== missionId || !snapshotPayload.snapshot ||
+      typeof snapshotPayload.snapshot !== "object")) {
+      return fail("The saved episode snapshot is invalid.", 409);
+    }
     const snapshot = snapshotPayload.snapshot && typeof snapshotPayload.snapshot === "object"
       ? snapshotPayload.snapshot as Record<string, unknown> : {};
     const snapshotRules = snapshot.rules && typeof snapshot.rules === "object"
@@ -116,25 +122,44 @@ export async function POST(
     const minimumRisk = Number.isInteger(riskRules.minimum) ? Number(riskRules.minimum) : 0;
     const maximumRisk = Number.isInteger(riskRules.maximum) ? Number(riskRules.maximum) : 100;
 
-    const { data: challenge, error: challengeError } = await client.from("challenge_definitions")
-      .select("id,slug,title,options,correct_choice_index,explanation,warning_signs,mission_order,active")
-      .eq("id", challengeId).eq("mission_id", missionId).eq("active", true).maybeSingle();
-    if (challengeError) throw challengeError;
-    if (!challenge) return fail("This challenge does not belong to the active episode.", 404);
-
-    const options = Array.isArray(challenge.options) ? challenge.options : [];
-    if ((selectedIndex as number) >= options.length) return fail("The selected answer is out of range.", 400);
-    const correctIndex = challenge.correct_choice_index;
-    if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
-      throw new Error("Challenge answer key is not configured correctly.");
+    const frozenChallenges = Array.isArray(snapshot.challenges)
+      ? snapshot.challenges as Record<string, unknown>[] : null;
+    const frozenChallenge = frozenChallenges?.find((item) => item.id === challengeId);
+    if (frozenChallenges && !frozenChallenge) {
+      return fail("This challenge is not part of the episode snapshot.", 404);
     }
 
-    const eventKey = `challenge:${challenge.id}`;
-    const isCorrect = (selectedIndex as number) === correctIndex;
+    let sourceChallenge: Record<string, unknown>;
+    if (frozenChallenge) {
+      sourceChallenge = frozenChallenge;
+    } else {
+      // Legacy attempts created before episode snapshots retain their original live-row behavior.
+      const { data: legacyChallenge, error: challengeError } = await client.from("challenge_definitions")
+        .select("id,slug,title,options,correct_choice_index,explanation,warning_signs,mission_order,active")
+        .eq("id", challengeId).eq("mission_id", missionId).eq("active", true).maybeSingle();
+      if (challengeError) throw challengeError;
+      if (!legacyChallenge) return fail("This challenge does not belong to the active episode.", 404);
+      sourceChallenge = legacyChallenge as unknown as Record<string, unknown>;
+    }
+
+    const challengeIdFromSnapshot = sourceChallenge.id;
+    const options = Array.isArray(sourceChallenge.options) ? sourceChallenge.options : [];
+    if ((selectedIndex as number) >= options.length) return fail("The selected answer is out of range.", 400);
+    const correctIndex = sourceChallenge.correct_choice_index;
+    if (!Number.isInteger(correctIndex) || Number(correctIndex) < 0 || Number(correctIndex) >= options.length) {
+      throw new Error("Challenge answer key is not configured correctly.");
+    }
+    const challengeSlug = typeof sourceChallenge.slug === "string" ? sourceChallenge.slug : "";
+    const challengeTitle = typeof sourceChallenge.title === "string" ? sourceChallenge.title : "";
+    const challengeExplanation = typeof sourceChallenge.explanation === "string" ? sourceChallenge.explanation : "";
+    const challengeWarnings = Array.isArray(sourceChallenge.warning_signs) ? sourceChallenge.warning_signs : [];
+
+    const eventKey = `challenge:${challengeIdFromSnapshot}`;
+    const isCorrect = (selectedIndex as number) === Number(correctIndex);
     const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : initialRisk;
     const riskDelta = isCorrect ? correctRiskDelta : incorrectRiskDelta;
     const nextRisk = Math.max(minimumRisk, Math.min(maximumRisk, previousRisk + riskDelta));
-    const branch = getAdventureBranch(challenge.slug || "", isCorrect);
+    const branch = getAdventureBranch(challengeSlug, isCorrect);
     const consequence = branch?.consequence || (isCorrect
       ? "You used a safer response. The immediate risk is reduced, and you keep control of the situation."
       : "That choice increases exposure. The situation can still be contained, but you must respond more carefully from here.");
@@ -143,13 +168,13 @@ export async function POST(
       p_attempt_id: attemptId,
       p_event_key: eventKey,
       p_event_type: "decision",
-      p_stage_id: challenge.slug || challenge.id,
+      p_stage_id: challengeSlug || String(challengeIdFromSnapshot),
       p_option_id: String(selectedIndex),
       p_risk_score: nextRisk,
       p_payload: {
         source: "cybertrust_adventure",
         mission_id: missionId,
-        challenge_id: challenge.id,
+        challenge_id: challengeIdFromSnapshot,
         selected_index: selectedIndex,
         // Snapshot submitted content so historical records survive later challenge edits.
         selected_answer: typeof options[selectedIndex as number] === "string"
@@ -158,11 +183,9 @@ export async function POST(
             "label" in options[selectedIndex as number]
             ? String((options[selectedIndex as number] as { label: unknown }).label)
             : "",
-        challenge_title: challenge.title || "",
-        explanation_snapshot: challenge.explanation || "",
-        warning_signs_snapshot: Array.isArray(challenge.warning_signs)
-          ? challenge.warning_signs.filter((item: unknown): item is string => typeof item === "string")
-          : [],
+        challenge_title: challengeTitle,
+        explanation_snapshot: challengeExplanation,
+        warning_signs_snapshot: challengeWarnings.filter((item: unknown): item is string => typeof item === "string"),
         is_correct: isCorrect,
         risk_before: previousRisk,
         risk_after: nextRisk,
@@ -198,7 +221,7 @@ export async function POST(
       saved: true,
       duplicate,
       answer: {
-        challengeId: challenge.id,
+        challengeId: String(challengeIdFromSnapshot),
         selectedIndex: Number.isInteger(savedIndex) ? savedIndex : null,
         isCorrect: savedIsCorrect,
         riskScore: savedRisk,
@@ -207,10 +230,10 @@ export async function POST(
         branch: savedBranch,
         path: savedIsCorrect ? "controlled" : "exposed",
         explanation: typeof savedPayload.explanation_snapshot === "string"
-          ? savedPayload.explanation_snapshot : challenge.explanation || "",
+          ? savedPayload.explanation_snapshot : challengeExplanation,
         warningSigns: Array.isArray(savedPayload.warning_signs_snapshot)
           ? savedPayload.warning_signs_snapshot.filter((item): item is string => typeof item === "string")
-          : Array.isArray(challenge.warning_signs) ? challenge.warning_signs : [],
+          : challengeWarnings,
       },
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
