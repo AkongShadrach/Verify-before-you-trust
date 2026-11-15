@@ -134,6 +134,18 @@ export async function POST(
         mission_id: missionId,
         challenge_id: challenge.id,
         selected_index: selectedIndex,
+        // Snapshot submitted content so historical records survive later challenge edits.
+        selected_answer: typeof options[selectedIndex as number] === "string"
+          ? options[selectedIndex as number]
+          : options[selectedIndex as number] && typeof options[selectedIndex as number] === "object" &&
+            "label" in options[selectedIndex as number]
+            ? String((options[selectedIndex as number] as { label: unknown }).label)
+            : "",
+        challenge_title: challenge.title || "",
+        explanation_snapshot: challenge.explanation || "",
+        warning_signs_snapshot: Array.isArray(challenge.warning_signs)
+          ? challenge.warning_signs.filter((item: unknown): item is string => typeof item === "string")
+          : [],
         is_correct: isCorrect,
         risk_before: previousRisk,
         risk_after: nextRisk,
@@ -177,8 +189,11 @@ export async function POST(
         consequence: savedConsequence,
         branch: savedBranch,
         path: savedIsCorrect ? "controlled" : "exposed",
-        explanation: challenge.explanation || "",
-        warningSigns: Array.isArray(challenge.warning_signs) ? challenge.warning_signs : [],
+        explanation: typeof savedPayload.explanation_snapshot === "string"
+          ? savedPayload.explanation_snapshot : challenge.explanation || "",
+        warningSigns: Array.isArray(savedPayload.warning_signs_snapshot)
+          ? savedPayload.warning_signs_snapshot.filter((item): item is string => typeof item === "string")
+          : Array.isArray(challenge.warning_signs) ? challenge.warning_signs : [],
       },
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
