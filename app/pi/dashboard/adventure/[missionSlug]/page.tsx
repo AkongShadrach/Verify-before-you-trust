@@ -11,7 +11,8 @@ type Choice = { label: string };
 type Challenge = {
   id: string; slug: string; title: string; description: string | null;
   challenge_type: string; difficulty: string; scenario_text: string;
-  options: Choice[]; mission_order: number; time_limit_seconds: number | null;
+  options: Choice[]; explanation?: string | null; warning_signs?: string[] | null;
+  mission_order: number; time_limit_seconds: number | null;
 };
 type Mission = {
   id: string; slug: string; title: string; briefing: string | null;
@@ -62,8 +63,8 @@ export default function CyberTrustAdventureEpisodePage() {
         const row = rows.find((item) => item.id === challengeId);
         if (row) restoredAnswers[challengeId] = {
           isCorrect: payload.is_correct === true,
-          explanation: "Your previously saved decision is restored.",
-          warningSigns: [],
+          explanation: row.explanation || "Your previously saved decision is restored.",
+          warningSigns: Array.isArray(row.warning_signs) ? row.warning_signs : [],
           selectedIndex: Number.isInteger(index) ? index : null,
           riskScore: Number.isInteger(payload.risk_after) ? Number(payload.risk_after) : 30,
           riskDelta: Number.isInteger(payload.risk_delta) ? Number(payload.risk_delta) : 0,
