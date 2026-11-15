@@ -75,7 +75,7 @@ export async function GET(
       .eq("attempt_id", attemptId).eq("pi_uid", session.uid)
       .order("sequence_number", { ascending: true });
     if (eventsError) throw eventsError;
-    return NextResponse.json({ attempt: { id: attempt.id, status: attempt.status }, events: events ?? [] }, {
+    return NextResponse.json({ attempt: { id: attempt.id, status: attempt.status }, events: (events ?? []).filter((event) => event.event_key !== "episode:snapshot") }, {
       headers: { "Cache-Control": "private, no-store" },
     });
   } catch (cause) {
