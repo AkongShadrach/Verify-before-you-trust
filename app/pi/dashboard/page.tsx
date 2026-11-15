@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings, FlaskConical } from "lucide-react";
+import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Activity, Settings, FlaskConical } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
 type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };
@@ -16,7 +16,6 @@ const navItems = [
   { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
   { label: "Security centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
   { label: "Challenges", href: "/pi/dashboard/challenges", Icon: Zap },
-  { label: "Achievements", href: "/pi/dashboard/achievements", Icon: Award },
   { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
