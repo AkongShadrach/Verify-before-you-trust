@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, BadgeCheck, Clock3, ShieldCheck, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
@@ -23,14 +23,17 @@ const categories = [
 
 export default function CyberTrustSimulationCentrePage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const params = useParams<{ scenarioSlug?: string }>();
   const routeScenarioSlug = typeof params?.scenarioSlug === "string" ? params.scenarioSlug : null;
-  const routeCategory = searchParams.get("category");
+  const [routeCategory, setRouteCategory] = useState<string | null>(null);
   const [category, setCategory] = useState("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [scrollToLibrary, setScrollToLibrary] = useState(false);
   const [completedScenarioIds, setCompletedScenarioIds] = useState<Set<string>>(() => new Set());
+
+  useEffect(() => {
+    setRouteCategory(new URLSearchParams(window.location.search).get("category"));
+  }, [routeScenarioSlug]);
   const scenarioLibraryRef = useRef<HTMLDivElement | null>(null);
   const learnerPreviewRef = useRef<HTMLDivElement | null>(null);
   const visible = useMemo(
