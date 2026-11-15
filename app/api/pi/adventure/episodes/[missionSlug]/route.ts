@@ -126,10 +126,12 @@ export async function GET(
       ? (challengeRows || [])
       : (challengeRows || []).filter((item) => item.active === true);
 
-    const safeChallenges = (challenges ?? []).map((challenge) => ({
-      ...challenge,
-      options: Array.isArray(challenge.options) ? challenge.options : [],
-    }));
+    const safeChallenges = (challenges ?? []).map((challenge) => {
+      const safeChallenge = { ...challenge, options: Array.isArray(challenge.options) ? challenge.options : [] } as Record<string, unknown>;
+      delete safeChallenge.correct_choice_index;
+      delete safeChallenge.branching_content;
+      return safeChallenge;
+    });
     let responseMission = mission;
     let responseCampaign = campaign;
     let responseChallenges = safeChallenges;
@@ -144,7 +146,14 @@ export async function GET(
       if (snapshot && snapshotPayload.source === "cybertrust_adventure" && snapshotPayload.mission_id === mission.id) {
         if (snapshot.mission && typeof snapshot.mission === "object") responseMission = snapshot.mission as typeof mission;
         if (snapshot.campaign && typeof snapshot.campaign === "object") responseCampaign = snapshot.campaign as typeof campaign;
-        if (Array.isArray(snapshot.challenges)) responseChallenges = snapshot.challenges as typeof safeChallenges;
+        if (Array.isArray(snapshot.challenges)) {
+          responseChallenges = snapshot.challenges.map((challenge) => {
+            const safeChallenge = { ...(challenge as Record<string, unknown>) };
+            delete safeChallenge.correct_choice_index;
+            delete safeChallenge.branching_content;
+            return safeChallenge;
+          }) as typeof safeChallenges;
+        }
       }
     }
 
