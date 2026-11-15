@@ -8,6 +8,7 @@ import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybert
 
 type Props = {
   draft: CyberTrustScenarioDraft;
+  categoryLabel: string;
   nextScenarioTitle?: string | null;
   onNextScenario?: () => void;
   onReturnToLab?: () => void;
@@ -22,7 +23,7 @@ async function requestJson(url: string, init?: RequestInit) {
   return body;
 }
 
-export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextScenario, onReturnToLab }: Props) {
+export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenarioTitle, onNextScenario, onReturnToLab }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
   const [currentStageId, setCurrentStageId] = useState<string | null>(entry?.id ?? null);
@@ -355,7 +356,7 @@ export default function ScenarioDraftPreview({ draft, nextScenarioTitle, onNextS
     <section className={"ct-sim-preview" + (isTerminal ? " ct-sim-calculating" : "")} aria-label="Scenario learner experience">
       <div className="ct-sim-preview-header">
         <div>
-          <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION</span>
+          <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION <span aria-hidden="true">·</span> {categoryLabel}</span>
           <h2>{draft.title || "Untitled scenario"}</h2>
           <p>{draft.summary || "Scenario practice"}</p>
         </div>
