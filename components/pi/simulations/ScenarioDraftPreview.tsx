@@ -290,15 +290,13 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     if (isTerminal && attempt?.status === "in_progress" && !loading) void complete();
   }, [isTerminal, attempt?.status, loading, complete]);
 
-  // Bring the complete calculation panel into view immediately after the final decision.
+  // On the final decision, scroll to the end of the scenario page so the
+  // calculation/result, Try again action, and safety disclaimer are all in view.
   useEffect(() => {
     if (!isTerminal || attempt?.status !== "in_progress" || loading) return;
     const frame = requestAnimationFrame(() => {
-      const target = completionRef.current;
-      if (!target) return;
-      const rect = target.getBoundingClientRect();
-      const desiredTop = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
-      window.scrollTo({ top: Math.max(0, desiredTop), behavior: "smooth" });
+      const pageEnd = document.querySelector<HTMLElement>(".ct-sim-disclaimer");
+      pageEnd?.scrollIntoView({ behavior: "smooth", block: "end" });
     });
     return () => cancelAnimationFrame(frame);
   }, [isTerminal, attempt?.status, loading]);
@@ -353,7 +351,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       : "The situation is now highly dangerous. Immediate protective action is needed.";
 
   return (
-    <section className={"ct-sim-preview" + (isTerminal ? " ct-sim-calculating" : "")} aria-label="Scenario learner experience">
+    <section className="ct-sim-preview" aria-label="Scenario learner experience">
       <div className="ct-sim-preview-header">
         <div>
           <span className="ct-sim-preview-eyebrow"><Eye size={14}/> INTERACTIVE SIMULATION <span aria-hidden="true">·</span> {categoryLabel}</span>
