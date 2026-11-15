@@ -35,6 +35,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [xpAwarded, setXpAwarded] = useState<number | null>(null);
+  const [completionFailed, setCompletionFailed] = useState(false);
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
@@ -248,6 +249,7 @@ export default function ScenarioDraftPreview({ draft }: Props) {
     const id = attemptIdRef.current;
     if (!id || completionStartedRef.current || attempt?.status !== "in_progress") return;
     completionStartedRef.current = true;
+    setCompletionFailed(false);
     setSaving(true);
     setError(null);
     try {
@@ -257,8 +259,10 @@ export default function ScenarioDraftPreview({ draft }: Props) {
       const result = await requestJson("/api/pi/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
       setAttempt((previous) => previous ? { ...previous, status: "completed", xp_awarded: typeof result.xpAwarded === "number" ? result.xpAwarded : previous.xp_awarded } : previous);
       setXpAwarded(typeof result.xpAwarded === "number" ? result.xpAwarded : null);
+      setCompletionFailed(false);
     } catch (cause) {
       completionStartedRef.current = false;
+      setCompletionFailed(true);
       setError(cause instanceof Error ? cause.message : "We could not complete this simulation yet.");
     } finally {
       setSaving(false);
@@ -448,13 +452,34 @@ export default function ScenarioDraftPreview({ draft }: Props) {
           {current.title && <h3>{current.title}</h3>}
           <p className="ct-sim-preview-prompt">{current.prompt}</p>
           {isTerminal ? (
-            <div className="ct-sim-preview-terminal">
-              <strong>{attempt?.status === "completed" ? "Mission accomplished" : "Scenario outcome reached"}</strong>
-              <p>{attempt?.status === "completed" ? "Your completion has been recorded." : "Your result is being securely recorded."}</p>
-              {attempt?.status === "completed" && typeof xpAwarded === "number" && (
-                xpAwarded > 0
-                  ? <p><strong>+{xpAwarded} XP</strong> awarded for your first successful completion of this simulation.</p>
-                  : <p>You have already earned this simulation's XP reward. This replay is recorded without awarding duplicate XP.</p>
+            <div className="ct-sim-preview-terminal" aria-live="polite">
+              {attempt?.status === "completed" ? (
+                <>
+                  <strong>Mission accomplished</strong>
+                  <p>Your completion has been recorded.</p>
+                  {typeof xpAwarded === "number" && (
+                    xpAwarded > 0
+                      ? <p><strong>+{xpAwarded} XP</strong> awarded for your first successful completion of this simulation.</p>
+                      : <p>You have already earned this simulation's XP reward. This replay is recorded without awarding duplicate XP.</p>
+                  )}
+                </>
+              ) : completionFailed ? (
+                <>
+                  <strong>We couldn't finish recording your result</strong>
+                  <p>Your decisions and evidence remain saved. Retry completion below; you do not need to repeat the simulation.</p>
+                  <button type="button" className="ct-sim-completion-retry" onClick={() => void complete()} disabled={saving}>
+                    Retry recording completion
+                  </button>
+                </>
+              ) : (
+                <>
+                  <strong>Calculating your result…</strong>
+                  <p>We're checking your decisions and securely recording your achievement. Please keep this page open for a moment.</p>
+                  <div className="ct-sim-completion-progress" role="progressbar" aria-label="Recording simulation result" aria-valuetext="Calculating and saving your result">
+                    <span />
+                  </div>
+                  <small className="ct-sim-completion-status">VERIFYING DECISIONS · SAVING YOUR REWARD</small>
+                </>
               )}
             </div>
           ) : (
