@@ -169,6 +169,7 @@ export async function GET(request: NextRequest) {
       { data: individualLessons, error: individualLessonsError },
       { data: moduleProgress, error: moduleProgressError },
       { data: completedSimulationAttempts, error: simulationsError },
+      { count: simulationsStartedCount, error: simulationsStartedError },
     ] = await Promise.all([
       supabase
         .from("cybertrust_pi_progress")
@@ -199,9 +200,13 @@ export async function GET(request: NextRequest) {
         .select("scenario_id")
         .eq("pi_uid", session.uid)
         .eq("status", "completed"),
+      supabase
+        .from("cybertrust_pi_simulation_attempts")
+        .select("id", { count: "exact", head: true })
+        .eq("pi_uid", session.uid),
     ]);
 
-    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError || simulationsError) {
+    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError || simulationsError || simulationsStartedError) {
       console.error("[CyberTrust Pi Auth] Profile performance data read failed:", {
         progress: progressError?.message,
         achievements: earnedError?.message,
@@ -209,6 +214,7 @@ export async function GET(request: NextRequest) {
         individualLessons: individualLessonsError?.message,
         moduleProgress: moduleProgressError?.message,
         simulations: simulationsError?.message,
+        simulationsStarted: simulationsStartedError?.message,
       });
       return NextResponse.json(
         { authenticated: false, error: "CyberTrust could not load your progress. Please try again." },
@@ -243,6 +249,8 @@ export async function GET(request: NextRequest) {
         // Count unique scenarios, not attempts, so retries never inflate learner progress.
         simulations_completed: new Set((completedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
         simulations_total: CYBERTRUST_STARTER_SCENARIOS.length,
+        // Count every persisted attempt, including in-progress attempts and retries.
+        simulations_started: simulationsStartedCount ?? 0,
       },
       achievements: earned ?? [],
       activity: activity ?? [],
