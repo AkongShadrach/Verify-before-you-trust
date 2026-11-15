@@ -18,7 +18,7 @@ type Mission = {
   objective: string | null; challenge_count: number; completion_xp: number;
 };
 type SavedEvent = { event_key: string; event_type: string; option_id: string | null; payload: Record<string, unknown> | null };
-type AnswerFeedback = { isCorrect: boolean; explanation: string; warningSigns: string[]; selectedIndex: number | null };
+type AnswerFeedback = { isCorrect: boolean; explanation: string; warningSigns: string[]; selectedIndex: number | null; riskScore: number; riskDelta: number; consequence: string; path: "controlled" | "exposed" };
 
 async function readJson(response: Response) {
   const data = await response.json().catch(() => ({}));
@@ -36,6 +36,7 @@ export default function CyberTrustAdventureEpisodePage() {
   const [answers, setAnswers] = useState<Record<string, AnswerFeedback>>({});
   const [evidence, setEvidence] = useState<Record<string, boolean>>({});
   const [current, setCurrent] = useState(0);
+  const [riskScore, setRiskScore] = useState(30);
   const [selected, setSelected] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -61,6 +62,10 @@ export default function CyberTrustAdventureEpisodePage() {
           explanation: "Your previously saved decision is restored.",
           warningSigns: [],
           selectedIndex: Number.isInteger(index) ? index : null,
+          riskScore: Number.isInteger(payload.risk_after) ? Number(payload.risk_after) : 30,
+          riskDelta: Number.isInteger(payload.risk_delta) ? Number(payload.risk_delta) : 0,
+          consequence: typeof payload.consequence === "string" ? payload.consequence : "Your saved decision has been restored.",
+          path: payload.is_correct === true ? "controlled" : "exposed",
         };
       }
       if (event.event_type === "evidence_step" && payload.source === "cybertrust_adventure" &&
@@ -69,6 +74,9 @@ export default function CyberTrustAdventureEpisodePage() {
       }
     }
     setAnswers(restoredAnswers);
+    const lastSavedDecision = events.filter((event) => event.event_type === "decision" && event.payload?.source === "cybertrust_adventure").at(-1);
+    const savedRisk = Number(lastSavedDecision?.payload?.risk_after);
+    setRiskScore(Number.isInteger(savedRisk) ? Math.max(0, Math.min(100, savedRisk)) : 30);
     setEvidence(restoredEvidence);
     const firstUnanswered = rows.findIndex((row) => !restoredAnswers[row.id]);
     setCurrent(firstUnanswered === -1 ? Math.max(0, rows.length - 1) : firstUnanswered);
@@ -117,6 +125,7 @@ export default function CyberTrustAdventureEpisodePage() {
       });
       const result = await readJson(response);
       setAnswers((old) => ({ ...old, [challenge.id]: result.answer }));
+      if (Number.isInteger(result.answer?.riskScore)) setRiskScore(result.answer.riskScore);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Your answer could not be saved.");
     } finally { setBusy(false); }
@@ -176,6 +185,11 @@ export default function CyberTrustAdventureEpisodePage() {
             <div className={styles.briefingMark}><div><ShieldCheck size={48}/></div><span>STOP · VERIFY · STAY SAFE</span></div>
           </section>
 
+          <section className={styles.riskPanel}>
+            <div><span>LIVE SITUATION RISK</span><strong>{riskScore} / 100</strong></div>
+            <div className={styles.riskTrack}><span style={{ width: `${riskScore}%` }} /></div>
+            <small>{riskScore < 30 ? "Risk is being contained. Keep verifying." : riskScore < 60 ? "Some exposure remains. Choose carefully." : "Elevated exposure. Prioritise containment and trusted recovery."}</small>
+          </section>
           <section className={styles.progressPanel}>
             <div><span>EPISODE PROGRESS</span><strong>{answeredCount} / {challenges.length} decisions</strong></div>
             <div className={styles.progressTrack}><span style={{ width: `${progress}%` }}/></div>
@@ -226,6 +240,11 @@ export default function CyberTrustAdventureEpisodePage() {
                 </div>
                 {savedAnswer ? (
                   <div className={savedAnswer.isCorrect ? styles.feedbackGood : styles.feedbackWarn}>
+                    <div className={styles.branchOutcome}>
+                      <span>{savedAnswer.isCorrect ? "CONTROLLED PATH" : "EXPOSURE PATH"}</span>
+                      <b>{savedAnswer.consequence}</b>
+                      <small>Risk {savedAnswer.riskDelta > 0 ? "+" : ""}{savedAnswer.riskDelta} · Current risk {savedAnswer.riskScore}/100</small>
+                    </div>
                     <div><b>{savedAnswer.isCorrect ? "A strong decision." : "There was a safer option."}</b><span>{savedAnswer.explanation}</span></div>
                     {savedAnswer.warningSigns.length > 0 && <ul>{savedAnswer.warningSigns.map((sign) => <li key={sign}>{sign}</li>)}</ul>}
                     <button onClick={() => { if (isLast) finishEpisode(); else { setCurrent((value) => value + 1); setSelected(null); } }} disabled={busy}>
