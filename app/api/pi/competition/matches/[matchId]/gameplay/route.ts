@@ -33,7 +33,7 @@ async function loadContext(req: NextRequest, matchId: string) {
   if (!session) return { error: fail("Sign in with Pi to access this competition.", 401) } as const;
   const client = db();
   const { data: match, error } = await client.from("cybertrust_pi_competition_matches")
-    .select("id,player_one_pi_uid,player_two_pi_uid,status,challenge_path_id,starts_at,ends_at")
+    .select("id,player_one_pi_uid,player_two_pi_uid,status,challenge_path_id,starts_at,ends_at,player_one_score,player_two_score,winner_pi_uid,completed_reason")
     .eq("id", matchId).maybeSingle();
   if (error) throw error;
   if (!match) return { error: fail("Competition match not found.", 404) } as const;
@@ -87,10 +87,26 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ matc
       total.correct += attempt.is_correct ? 1 : 0;
       total.answered += 1;
     }
+    if (match.status === "completed" && match.completed_reason !== "cancelled") {
+      const firstScore = totals[match.player_one_pi_uid]?.points ?? 0;
+      const secondScore = totals[match.player_two_pi_uid]?.points ?? 0;
+      const winner = firstScore === secondScore ? null : firstScore > secondScore ? match.player_one_pi_uid : match.player_two_pi_uid;
+      const { error: resultError } = await client.from("cybertrust_pi_competition_matches").update({
+        player_one_score: firstScore,
+        player_two_score: secondScore,
+        winner_pi_uid: winner,
+        completed_reason: match.completed_reason || "time_expired",
+      }).eq("id", match.id).eq("status", "completed");
+      if (resultError) throw resultError;
+      match.player_one_score = firstScore;
+      match.player_two_score = secondScore;
+      match.winner_pi_uid = winner;
+      match.completed_reason = match.completed_reason || "time_expired";
+    }
     const opponentUid = session.uid === match.player_one_pi_uid ? match.player_two_pi_uid : match.player_one_pi_uid;
     const { data: opponent } = await client.from("cybertrust_pi_profiles").select("pi_username").eq("pi_uid", opponentUid).maybeSingle();
     return NextResponse.json({
-      match: { id: match.id, status: match.status, starts_at: match.starts_at, ends_at: match.ends_at, server_time: new Date().toISOString() },
+      match: { id: match.id, status: match.status, starts_at: match.starts_at, ends_at: match.ends_at, server_time: new Date().toISOString(), winner_pi_uid: match.winner_pi_uid, player_one_score: match.player_one_score, player_two_score: match.player_two_score, completed_reason: match.completed_reason },
       opponent_username: opponent?.pi_username || "CyberTrust Pioneer",
       current_pi_uid: session.uid,
       challenges,
