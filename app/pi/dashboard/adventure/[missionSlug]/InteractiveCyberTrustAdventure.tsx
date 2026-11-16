@@ -1250,32 +1250,45 @@ export default function InteractiveExperiencePage() {
   const currentActionChecklist = getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length);
   const evidenceClueCount = currentEvidence.length;
 
-  const inspectEvidence = async (clueId: string) => {
-    if (inspectedEvidence.has(clueId) || !attemptId || !currentChallenge || starting || submitting) return;
-    setStarting(true);
+  const inspectEvidence = (clueId: string) => {
+    if (inspectedEvidence.has(clueId) || !attemptId || !currentChallenge || submitting) return;
+
+    // Reveal the clue immediately. Persist it in the background so a slow
+    // mobile connection never holds the investigation screen behind a request.
+    const challengeId = currentChallenge.id;
+    const savedAttemptId = attemptId;
+    const next = new Set(inspectedEvidence);
+    next.add(clueId);
+    setInspectedEvidence(next);
     setError("");
-    try {
-      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/events`, {
-        method: "POST", credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ challengeId: currentChallenge.id, action: "opened", stepKey: clueId }),
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error ?? "Unable to save this investigation step.");
-      const next = new Set(inspectedEvidence);
-      next.add(clueId);
-      setInspectedEvidence(next);
-      if (next.size >= evidenceClueCount) {
-        setInvestigationComplete(true);
-        playGameSound("complete");
-      } else {
-        playGameSound("unlock");
-      }
-    } catch (inspectionError) {
-      setError(inspectionError instanceof Error ? inspectionError.message : "Unable to save this investigation step.");
-    } finally {
-      setStarting(false);
+    if (next.size >= evidenceClueCount) {
+      setInvestigationComplete(true);
+      playGameSound("complete");
+    } else {
+      playGameSound("unlock");
     }
+
+    void fetch(`/api/pi/adventure/attempts/${savedAttemptId}/events`, {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ challengeId, action: "opened", stepKey: clueId }),
+    }).then(async (response) => {
+      if (response.ok) return;
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(payload.error ?? "Unable to save this investigation step.");
+    }).catch((inspectionError) => {
+      // Do not silently treat an unsaved clue as persisted. Restore its state
+      // only while the player is still investigating the same challenge.
+      if (currentChallenge?.id === challengeId) {
+        setInspectedEvidence((previous) => {
+          const restored = new Set(previous);
+          restored.delete(clueId);
+          return restored;
+        });
+        setInvestigationComplete(false);
+      }
+      setError(inspectionError instanceof Error ? inspectionError.message : "Unable to save this investigation step.");
+    });
   };
 
   const chooseAvatar = (id: string) => {
