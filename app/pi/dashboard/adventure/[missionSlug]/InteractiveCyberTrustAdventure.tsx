@@ -1503,7 +1503,7 @@ export default function InteractiveExperiencePage() {
   return (
     <main className={styles.page}>
       <header className={styles.topbar}>
-        <Link href="/missions" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
+        <Link href="/pi/dashboard/adventure" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
         <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>VERIFY BEFORE YOU TRUST<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
         <button className={styles.soundButton} onClick={() => { if (!soundOn) unlockGameAudio(); else setGameAudioEnabled(false); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
       </header>
@@ -1513,7 +1513,7 @@ export default function InteractiveExperiencePage() {
         <div className={styles.sceneGrid} aria-hidden="true" />
         <div className={styles.missionTag}><span className={styles.liveDot} /> SEASON {String(seasonNumber).padStart(2, "0")} · {seasonTitle.toUpperCase()} <b>EPISODE {missionNumberLabel}</b></div>
 
-        {error && !mission && <div className={styles.completeScene}><p className={styles.kicker}>MISSION UNAVAILABLE</p><h1>We could not load the mission.</h1><p className={styles.completeLead}>{error}</p><Link href="/missions" className={styles.primaryButton}>Return to Mission Center <ArrowRight size={18}/></Link></div>}
+        {error && !mission && <div className={styles.completeScene}><p className={styles.kicker}>MISSION UNAVAILABLE</p><h1>We could not load the mission.</h1><p className={styles.completeLead}>{error}</p><Link href="/pi/dashboard/adventure" className={styles.primaryButton}>Return to Mission Center <ArrowRight size={18}/></Link></div>}
 
         {mission && stage === "avatar" && (
           <div className={styles.avatarPicker}>
@@ -1574,7 +1574,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
             <h1>Sign in to enter Episode {missionNumberLabel}.</h1>
             <p className={styles.completeLead}>Sign in with Pi Network to save your investigation, decisions, and CyberTrust progression.</p>
-            <div className={styles.outcomeActions}><Link href={`/login?next=${encodeURIComponent(`/missions/experience?mission=${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
+            <div className={styles.outcomeActions}><Link href={`/pi?next=${encodeURIComponent(`/pi/dashboard/adventure/${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
           </div>
         )}
 
@@ -1696,11 +1696,11 @@ export default function InteractiveExperiencePage() {
                 <strong>{allAnswered ? "Return to Mission Center" : "Strengthen your field skills"}</strong>
                 <p>{allAnswered ? "See your current episode status and continue with the next episode available to your profile. Season unlock rules still apply." : "Retry the challenges you missed, review the security takeaway, and improve your result."}</p>
               </div>
-              {allAnswered && <Link href="/missions" className={styles.nextObjectiveLink} aria-label="Open Mission Center to continue your adventure">OPEN <ArrowRight size={16}/></Link>}
+              {allAnswered && <Link href="/pi/dashboard/adventure" className={styles.nextObjectiveLink} aria-label="Open Mission Center to continue your adventure">OPEN <ArrowRight size={16}/></Link>}
             </section>
             <div className={styles.outcomeActions}>
               {allAnswered && <button type="button" className={styles.primaryButton} onClick={() => void startPiReplay()} disabled={starting}>{starting ? "Starting fresh replay..." : "Replay episode"} <ArrowRight size={18}/></button>}
-              <Link href="/security-hub" className={styles.secondaryButton}>Security Hub</Link>
+              <Link href="/pi/dashboard" className={styles.secondaryButton}>Security Hub</Link>
             </div>
             <p className={styles.prototypeNote}>Your decisions and episode reward are recorded against your Pi identity. Your selected game identity is stored on this device.</p>
           </div>
