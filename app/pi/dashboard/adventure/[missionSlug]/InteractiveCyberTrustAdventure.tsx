@@ -1394,9 +1394,9 @@ export default function InteractiveExperiencePage() {
       const result: Outcome = {
         correct: answer.isCorrect === true,
         timed_out: answer.timedOut === true,
-        // Pi XP is awarded by the Pi completion/progression service, never by
-        // the normal-user challenge XP endpoint.
-        xp_earned: 0,
+        // Show the challenge reward from the saved episode snapshot. Actual
+        // Pi XP credit remains controlled by the existing completion RPC.
+        xp_earned: Number.isInteger(answer.xpEarned) ? Math.max(0, answer.xpEarned) : 0,
         mission_completion_xp: 0,
         explanation: typeof answer.explanation === "string" ? answer.explanation : null,
         current_level: 1,
@@ -1659,7 +1659,7 @@ export default function InteractiveExperiencePage() {
             <section className={`${styles.decisionFeedback} ${outcome.correct ? styles.feedbackCorrect : styles.feedbackRisk}`} aria-live="polite" aria-atomic="true">
               <span className={styles.feedbackSignal}>{outcome.correct ? "✓" : "!"}</span>
               <div className={styles.feedbackCopy}><span>{outcome.correct ? "DECISION CONFIRMED" : outcome.timed_out ? "DECISION WINDOW CLOSED" : "SECURITY REVIEW"}</span><strong>{outcome.correct ? "You spotted the safer move." : "Review the signal you missed."}</strong><small>{selectedIndex !== null && currentOptions[selectedIndex] ? `Your choice: ${optionText(currentOptions[selectedIndex])}` : "Your response has been recorded."}</small></div>
-              <div className={styles.feedbackXp}><span>EPISODE XP</span><strong>At finish</strong></div>
+              <div className={styles.feedbackXp}><span>CHALLENGE XP</span><strong>+{outcome.xp_earned}</strong></div>
             </section>
             <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
@@ -1684,7 +1684,7 @@ export default function InteractiveExperiencePage() {
               <small>{outcome.correct ? "SAFER DECISION" : "RISK TO REVIEW"} · Feedback reflects this challenge's recorded result.</small>
             </section>}
             {currentActionChecklist && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{currentActionChecklist.title}</h2><ol>{currentActionChecklist.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
-            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "Episode reward pending"}</strong><small>Challenge {currentIndex + 1} of {challenges.length} · Pi XP is credited after the full episode is completed · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
+            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.xp_earned > 0 ? "✦" : "◈"}</span><div><strong>{outcome.xp_earned > 0 ? `+${outcome.xp_earned} challenge XP` : "No challenge XP earned"}</strong><small>Challenge {currentIndex + 1} of {challenges.length} · This is the reward assigned to this challenge. Pi XP is credited through the existing episode-completion process · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
         )}
