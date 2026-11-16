@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
     }
     if (request.nextUrl.searchParams.get("history") === "1") {
       const { data: events, error: historyError } = await auth.db!.from("cybertrust_pi_community_moderation_audit")
-        .select("id,moderator_pi_uid,action,topic_id,reply_id,report_id,details,created_at")
+        .select("id,moderator_pi_uid,action,topic_id,reply_id,report_id,target_moderator_pi_uid,details,created_at")
         .order("created_at", { ascending: false }).limit(100);
       if (historyError) throw historyError;
       const moderatorIds = [...new Set((events || []).map(event => event.moderator_pi_uid))];
