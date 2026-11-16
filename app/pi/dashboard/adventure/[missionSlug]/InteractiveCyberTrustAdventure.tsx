@@ -1712,6 +1712,7 @@ export default function InteractiveExperiencePage() {
               {allAnswered && <Link href="/pi/dashboard/adventure" className={styles.nextObjectiveLink} aria-label="Open Mission Center to continue your adventure">OPEN <ArrowRight size={16}/></Link>}
             </section>
             <div className={styles.outcomeActions}>
+              {allAnswered && !allCorrect && <button type="button" className={styles.secondaryButton} onClick={retryMission} disabled={submitting || starting}><RotateCcw size={16}/> Retry missed challenges</button>}
               {allAnswered && <button type="button" className={styles.primaryButton} onClick={() => void startPiReplay()} disabled={starting}>{starting ? "Starting fresh replay..." : "Replay episode"} <ArrowRight size={18}/></button>}
               <Link href="/pi/dashboard" className={styles.secondaryButton}>Security Hub</Link>
             </div>
