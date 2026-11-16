@@ -1763,7 +1763,7 @@ export default function InteractiveExperiencePage() {
               <div className={styles.nextObjectiveIcon}>{allAnswered ? <ArrowRight size={21}/> : <Target size={21}/>}</div>
               <div className={styles.nextObjectiveCopy}>
                 <span>{allAnswered ? "NEXT OBJECTIVE" : "RECOMMENDED NEXT STEP"}</span>
-                <strong>{allAnswered ? "Return to Mission Center" : "Strengthen your field skills"}</strong>
+                <strong>{allAnswered ? "Return to Adventure Center" : "Strengthen your field skills"}</strong>
                 <p>{allAnswered ? "See your current episode status and continue with the next episode available to your profile. Season unlock rules still apply." : "Retry the challenges you missed, review the security takeaway, and improve your result."}</p>
               </div>
               {allAnswered && <Link href="/pi/dashboard/adventure" className={styles.nextObjectiveLink} aria-label="Open Mission Center to continue your adventure">OPEN <ArrowRight size={16}/></Link>}
@@ -1771,7 +1771,6 @@ export default function InteractiveExperiencePage() {
             <div className={styles.outcomeActions}>
               {allAnswered && !allCorrect && <button type="button" className={styles.secondaryButton} onClick={retryMission} disabled={submitting || starting}><RotateCcw size={16}/> Retry missed challenges</button>}
               {allAnswered && <button type="button" className={styles.primaryButton} onClick={() => void startPiReplay()} disabled={starting}>{starting ? "Starting fresh replay..." : "Replay episode"} <ArrowRight size={18}/></button>}
-              <Link href="/pi/dashboard" className={styles.secondaryButton}>Security Hub</Link>
             </div>
             <p className={styles.prototypeNote}>Your decisions and episode reward are recorded against your Pi identity. Your selected game identity is stored on this device.</p>
           </div>
