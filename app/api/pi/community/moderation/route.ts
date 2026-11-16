@@ -50,6 +50,9 @@ export async function GET(request: NextRequest) {
   try {
     const auth = await moderator(request);
     if (auth.response) return auth.response;
+    if (request.nextUrl.searchParams.get("access") === "1") {
+      return NextResponse.json({ authorized: true }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     const status = request.nextUrl.searchParams.get("status") || "open";
     if (!["open", "reviewing", "resolved", "dismissed", "all"].includes(status))
       return fail("Choose a valid report status.", 400);
