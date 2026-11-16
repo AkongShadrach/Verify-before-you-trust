@@ -46,7 +46,10 @@ export async function POST(request: NextRequest) {
   let body: unknown;
   try { body = await request.json(); } catch { return fail("Provide a valid episode request.", 400); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return fail("Provide a valid episode request.", 400);
-  const missionSlug = (body as Record<string, unknown>).missionSlug;
+  const input = body as Record<string, unknown>;
+  const missionSlug = input.missionSlug;
+  const retry = input.retry === true;
+  if (input.retry !== undefined && typeof input.retry !== "boolean") return fail("The retry flag is invalid.", 400);
   if (typeof missionSlug !== "string" || !/^[a-z0-9-]{1,180}$/.test(missionSlug)) {
     return fail("The episode identifier is invalid.", 400);
   }
@@ -78,6 +81,19 @@ export async function POST(request: NextRequest) {
     if (!challengeRows?.length) return fail("This episode is not ready to play yet.", 409);
 
     const scenarioId = `adventure:${mission.id}`;
+    if (retry) {
+      const { data: completedAttempt, error: completedError } = await client.from("cybertrust_pi_simulation_attempts")
+        .select("id,status,attempt_number").eq("pi_uid", session.uid).eq("scenario_id", scenarioId)
+        .eq("scenario_category", "cybertrust_adventure").eq("status", "completed")
+        .order("attempt_number", { ascending: false }).limit(1).maybeSingle();
+      if (completedError) throw completedError;
+      if (!completedAttempt) return fail("Complete this episode once before starting a replay.", 409);
+      const { data: activeAttempt, error: activeError } = await client.from("cybertrust_pi_simulation_attempts")
+        .select("id").eq("pi_uid", session.uid).eq("scenario_id", scenarioId)
+        .eq("scenario_category", "cybertrust_adventure").eq("status", "in_progress").limit(1).maybeSingle();
+      if (activeError) throw activeError;
+      if (activeAttempt) return fail("An unfinished attempt already exists. Resume it before starting a replay.", 409);
+    }
     const { data: started, error: startError } = await client.rpc("start_cybertrust_pi_simulation_attempt", {
       p_pi_uid: session.uid,
       p_scenario_id: scenarioId,
@@ -85,7 +101,7 @@ export async function POST(request: NextRequest) {
       p_scenario_title: mission.title,
       p_scenario_category: "cybertrust_adventure",
       p_metadata: { source: "cybertrust_adventure", mission_id: mission.id, mission_slug: mission.slug, campaign_id: campaign.id },
-      p_force_new: false,
+      p_force_new: retry,
     });
     if (startError) throw startError;
 
