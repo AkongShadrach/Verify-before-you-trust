@@ -863,7 +863,7 @@ export default function CyberTrustAdventureEpisodePage() {
                       <span className={savedAnswer.isCorrect ? generalStyles.hudSafe : generalStyles.hudRisk}>● {savedAnswer.isCorrect ? "RISK CONTAINED" : "RISK DETECTED"}</span>
                       <span className={generalStyles.hudSweep} />
                     </div>
-                    <section className={`${generalStyles.decisionFeedback} ${savedAnswer.isCorrect ? generalStyles.feedbackCorrect : generalStyles.feedbackRisk}`} aria-live="polite" aria-atomic="true">
+                    <section className={`${generalStyles.decisionFeedback} ${savedAnswer.isCorrect ? "" : generalStyles.feedbackRisk}`} aria-live="polite" aria-atomic="true">
                       <span className={generalStyles.feedbackSignal}>{savedAnswer.isCorrect ? "✓" : "!"}</span>
                       <div className={generalStyles.feedbackCopy}>
                         <span>{savedAnswer.isCorrect ? "DECISION CONFIRMED" : "SECURITY REVIEW"}</span>
