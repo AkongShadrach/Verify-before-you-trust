@@ -90,7 +90,11 @@ export default function PioneerCommunityModerationPage() {
       ? "Remove this reported content from the Pioneer Community? This is a soft removal and can be reviewed later."
       : action === "lock_topic"
         ? "Lock this discussion? Members will no longer be able to add replies."
-        : "Unlock this discussion and allow replies again?";
+        : action === "unlock_topic"
+          ? "Unlock this discussion and allow replies again?"
+          : action === "pin_topic"
+            ? "Pin this discussion to the top of the community feed?"
+            : "Unpin this discussion?";
     if (!window.confirm(prompt) || busy) return;
     setBusy(reportId); setError(""); setNotice("");
     try {
