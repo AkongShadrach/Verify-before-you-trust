@@ -12,6 +12,7 @@ type Leader = { rank: number; pi_uid: string; username: string; total_xp: number
 const competitionAreas = [
   { title: "Challenge a Friend", description: "Find another CyberTrust pioneer, send a competition invitation and compete head-to-head.", href: "/pi/dashboard/competition/invitations", label: "Find a competitor", Icon: Swords, tag: "INDIVIDUAL" },
   { title: "My Competitions", description: "Open your preparation rooms, check match readiness, follow active matches and review final results.", href: "/pi/dashboard/competition/matches", label: "View my matches", Icon: Trophy, tag: "MATCH CENTRE" },
+  { title: "Competition Record", description: "Review your wins, losses, draws, competition XP, answer accuracy and completed match history.", href: "/pi/dashboard/competition/history", label: "View performance", Icon: ChartNoAxesCombined, tag: "PERFORMANCE" },
   { title: "Community Competitions", description: "Create or join a school, organisation or group, organise events and follow community standings.", href: "/pi/dashboard/competition/communities", label: "Explore communities", Icon: Users, tag: "TEAM COMPETITION" },
   { title: "Inter-Community", description: "Connect communities, challenge other teams, manage rosters and compete in organised team matches.", href: "/pi/dashboard/competition/intercommunity", label: "Open team challenges", Icon: Medal, tag: "COMMUNITY VS COMMUNITY" },
 ];
