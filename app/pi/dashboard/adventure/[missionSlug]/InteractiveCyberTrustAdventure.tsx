@@ -1472,24 +1472,31 @@ export default function InteractiveExperiencePage() {
   }
 
   async function retryMission() {
-    const firstUnpassed = challenges.findIndex((item) => !correctIds.has(item.id));
-    if (firstUnpassed < 0) {
-      setStage("complete");
+    const missedChallengeIds = challenges.filter((item) => !correctIds.has(item.id)).map((item) => item.id);
+    if (!missionSlug || missedChallengeIds.length === 0 || starting || submitting) {
+      if (missedChallengeIds.length === 0) setStage("complete");
       return;
     }
 
-    setRetryMode(true);
-    setCurrentIndex(firstUnpassed);
-    setChallengeStartedAt(null);
-    setSecondsRemaining(null);
-    setSelectedIndex(null);
-    setInspectedEvidence(new Set());
-    setInvestigationComplete(false);
-    setOutcome(null);
-    setLastResult(null);
+    // A completed episode attempt cannot accept new investigation events.
+    // Create a separate retry-only attempt containing just missed challenges.
+    // Its frozen completion reward is zero; the completion RPC also prevents
+    // duplicate XP because this scenario already has a completed first attempt.
+    setStarting(true);
     setError("");
-    setStage("investigation");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      const response = await fetch("/api/pi/adventure/attempts", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ missionSlug, retry: true, retryChallengeIds: missedChallengeIds }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to start the missed-challenge retry.");
+      window.location.reload();
+    } catch (retryError) {
+      setError(retryError instanceof Error ? retryError.message : "Unable to start the missed-challenge retry.");
+      setStarting(false);
+    }
   }
 
   function restartStory() {
