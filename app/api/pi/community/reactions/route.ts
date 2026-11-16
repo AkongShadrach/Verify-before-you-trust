@@ -65,8 +65,11 @@ export async function GET(request:NextRequest) {
     const counts={helpful:0,insightful:0};
     const mine:Reaction[]=[];
     for(const row of data||[]) {
-      if(row.reaction==="helpful"||row.reaction==="insightful") counts[row.reaction]++;
-      if(row.pi_uid===member.uid) mine.push(row.reaction);
+      if(row.reaction==="helpful"||row.reaction==="insightful") {
+        const reaction: Reaction = row.reaction;
+        counts[reaction]++;
+        if(row.pi_uid===member.uid) mine.push(reaction);
+      }
     }
     return NextResponse.json({counts,mine},{headers:{"Cache-Control":"private, no-store"}});
   } catch(error) {
