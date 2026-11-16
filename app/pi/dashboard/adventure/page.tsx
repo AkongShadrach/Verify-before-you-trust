@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Gamepad2, MapPin, ShieldCheck, Sparkles, Target, Zap } from "lucide-react";
+import { Gamepad2, MapPin, ShieldCheck, Sparkles, Target, Zap, ArrowRight } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import styles from "./adventure.module.css";
 
@@ -85,11 +85,11 @@ export default function CyberTrustAdventurePage() {
                 <div className={styles.episodeMeta}><span><MapPin size={14}/>{campaign.region || "Everyday digital life"}</span><span>{campaign.episodes.length} episodes</span></div>
                 <div className={styles.episodes}>
                   {campaign.episodes.map((episode) => (
-                    <div className={styles.episode} key={episode.id}>
+                    <Link href={`/pi/dashboard/adventure/${episode.slug}`} className={styles.episode} key={episode.id}>
                       <span className={styles.episodeNumber}>{String(episode.mission_number).padStart(2, "0")}</span>
                       <div><strong>{episode.title}</strong><p>{episode.briefing || episode.objective || "A new everyday digital-life situation awaits."}</p><small>{episode.challenge_count} decisions · {episode.completion_xp} XP</small></div>
-                      <span className={styles.comingSoon}>IN DEVELOPMENT</span>
-                    </div>
+                      <span className={styles.playEpisode}>PLAY EPISODE <ArrowRight size={13}/></span>
+                    </Link>
                   ))}
                 </div>
               </article>
