@@ -1135,8 +1135,21 @@ export default function InteractiveExperiencePage() {
             evidenceByChallenge.set(challengeId, keys);
           }
         }
-        setAnsweredIds(answered);
-        setCorrectIds(correct);
+        let restoredAnswered = answered;
+        let restoredCorrect = correct;
+        const activeMetadata = (attempt as { metadata?: Record<string, unknown> }).metadata || {};
+        if (activeMetadata.retry_only === true) {
+          try {
+            const savedRetry = sessionStorage.getItem(`cybertrust-retry-result:${requestedMissionSlug}`);
+            const original = savedRetry ? JSON.parse(savedRetry) as { answeredIds?: string[]; correctIds?: string[] } : null;
+            if (original) {
+              restoredAnswered = new Set([...answered, ...(original.answeredIds || [])]);
+              restoredCorrect = new Set([...correct, ...(original.correctIds || [])]);
+            }
+          } catch { /* Continue with the server-restored retry events. */ }
+        }
+        setAnsweredIds(restoredAnswered);
+        setCorrectIds(restoredCorrect);
         const firstUnanswered = episodeChallenges.findIndex((item) => !answered.has(item.id));
         const nextIndex = firstUnanswered >= 0 ? firstUnanswered : Math.max(0, episodeChallenges.length - 1);
         const nextChallenge = episodeChallenges[nextIndex];
