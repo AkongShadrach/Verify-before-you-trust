@@ -53,6 +53,23 @@ export async function GET(request: NextRequest) {
     if (request.nextUrl.searchParams.get("access") === "1") {
       return NextResponse.json({ authorized: true }, { headers: { "Cache-Control": "private, no-store" } });
     }
+    if (request.nextUrl.searchParams.get("history") === "1") {
+      const { data: events, error: historyError } = await auth.db!.from("cybertrust_pi_community_moderation_audit")
+        .select("id,moderator_pi_uid,action,topic_id,reply_id,report_id,details,created_at")
+        .order("created_at", { ascending: false }).limit(100);
+      if (historyError) throw historyError;
+      const moderatorIds = [...new Set((events || []).map(event => event.moderator_pi_uid))];
+      const { data: profiles, error: profilesError } = moderatorIds.length
+        ? await auth.db!.from("cybertrust_pi_profiles").select("pi_uid,pi_username").in("pi_uid", moderatorIds)
+        : { data: [], error: null };
+      if (profilesError) throw profilesError;
+      const profileMap = new Map((profiles || []).map(profile => [profile.pi_uid, profile.pi_username]));
+      return NextResponse.json({
+        events: (events || []).map(event => ({
+          ...event, moderator_username: profileMap.get(event.moderator_pi_uid) || "CyberTrust moderator"
+        }))
+      }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     const status = request.nextUrl.searchParams.get("status") || "open";
     if (!["open", "reviewing", "resolved", "dismissed", "all"].includes(status))
       return fail("Choose a valid report status.", 400);
