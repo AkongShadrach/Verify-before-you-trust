@@ -7,7 +7,7 @@ import Link from "next/link";
 
 type AuditEvent = {
   id: string; moderator_pi_uid: string; moderator_username: string; action: string;
-  topic_id: string | null; reply_id: string | null; report_id: string | null; target_moderator_pi_uid: string | null;
+  topic_id: string | null; reply_id: string | null; report_id: string | null; target_moderator_pi_uid: string | null; announcement_id: string | null;
   details: Record<string, unknown>; created_at: string;
 };
 
@@ -197,6 +197,7 @@ export default function PioneerCommunityModerationPage() {
                 {event.topic_id ? "Discussion: " + event.topic_id : ""}
                 {event.reply_id ? "Reply: " + event.reply_id : ""}
                 {event.report_id ? "Report: " + event.report_id : ""}\n                {event.target_moderator_pi_uid ? "Moderator: " + event.target_moderator_pi_uid : ""}
+                {event.announcement_id ? "Announcement: " + event.announcement_id : ""}
               </div>
               {Object.keys(event.details || {}).length > 0 && <div className="ct-mod-details"><strong>Action details</strong><p>{JSON.stringify(event.details, null, 2)}</p></div>}
             </article>)}</div>
