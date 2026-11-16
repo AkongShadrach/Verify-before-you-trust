@@ -699,11 +699,20 @@ export default function CyberTrustAdventureEpisodePage() {
           </section>
 
           {complete ? (
-            <section className={styles.completion}>
-              <div className={styles.completeIcon}><CheckCircle2 size={42}/></div>
-              <span className={styles.kicker}>MISSION ACCOMPLISHED</span>
-              <h2>You completed this episode.</h2>
-              <p>Your decisions have been recorded. Your reward is part of your unified Pioneer progression.</p>
+            <section className={generalStyles.completeScene}>
+              <div className={generalStyles.completionAtmosphere} aria-hidden="true"><span /><span /><span /><i /><i /><b /><b /></div>
+              <div className={generalStyles.completionStatus}><span className={generalStyles.completionStatusDot} /> FIELD REPORT · EPISODE <span>RUN COMPLETE</span></div>
+              <div className={generalStyles.completeBadge}><ShieldCheck size={34}/></div>
+              <p className={generalStyles.kicker}>EPISODE COMPLETED</p>
+              <h1>You completed {mission.title}.</h1>
+              <p className={generalStyles.completeLead}>Your decisions and investigation have been recorded against your Pi identity. Your reward is part of your unified Pioneer progression.</p>
+              <div className={generalStyles.completionMilestone}><span className={generalStyles.completionMilestoneIcon}>✓</span><div><strong>FIELD OBJECTIVE RECORDED</strong><p>The episode is complete. Review the incident reconstruction and investigation results below to reinforce what you learned.</p></div></div>
+              <div className={generalStyles.finalStats}>
+                <div><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP awarded</span></div>
+                <div><strong>{answeredCount}/{challenges.length}</strong><span>Decisions recorded</span></div>
+                <div><strong>{progress}%</strong><span>Episode progress</span></div>
+              </div>
+              <div className={generalStyles.completionProgress}><div><span>EPISODE COMPLETION</span><strong>{progress}%</strong></div><div className={generalStyles.completionProgressTrack} role="progressbar" aria-label="Episode completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:`${progress}%`}} /></div></div>
               <div className={styles.xpAward}><Zap size={20}/><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP AWARDED</span></div>
               {pioneerProgress && <div className={styles.pioneerBalance}><span>UPDATED PIONEER PROGRESSION</span><strong>Level {pioneerProgress.current_level}</strong><b>{pioneerProgress.total_xp.toLocaleString()} total XP</b></div>}
               {incidentReview && <section className={styles.incidentReview}>
@@ -736,7 +745,11 @@ export default function CyberTrustAdventureEpisodePage() {
                   {Object.entries((investigationScore.breakdown || {}) as Record<string, Record<string, unknown>>).map(([key, item]) => <div key={key}><span>{key === "decisionQuality" ? "Decision quality" : key === "evidenceCollection" ? "Evidence collection" : key === "investigationDiscipline" ? "Investigation discipline" : "Risk containment"}</span><b>{String(item.score ?? 0)} / {String(item.max ?? 0)}</b></div>)}
                 </div>
               </section>}
-              <Link href="/pi/dashboard/adventure">Return to Adventure library <ArrowRight size={16}/></Link>
+              <section className={generalStyles.nextObjective} aria-label="Next step in your security adventure">
+                <div className={generalStyles.nextObjectiveIcon}><ArrowRight size={21}/></div>
+                <div className={generalStyles.nextObjectiveCopy}><span>NEXT OBJECTIVE</span><strong>Return to Adventure library</strong><p>Choose the next episode available to your Pioneer profile.</p></div>
+                <Link href="/pi/dashboard/adventure" className={generalStyles.nextObjectiveLink}>OPEN <ArrowRight size={16}/></Link>
+              </section>
             </section>
           ) : showOpening ? (
             <section className={generalStyles.stage}>
