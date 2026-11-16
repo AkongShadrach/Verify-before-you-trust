@@ -66,8 +66,9 @@ export default function CyberTrustAdventurePage() {
   });
 
   return (
-    <main className={styles.shell}>
+    <div className="ct-dashboard-app">
       <CyberTrustNavigation />
+      <main className={styles.shell}>
       <section className={styles.hero}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>CYBERTRUST ADVENTURE</div>
         <h1>Your Security Adventure</h1>
@@ -127,6 +128,7 @@ export default function CyberTrustAdventurePage() {
           </div>
         </>}
       </section>
-    </main>
+      </main>
+    </div>
   );
 }
