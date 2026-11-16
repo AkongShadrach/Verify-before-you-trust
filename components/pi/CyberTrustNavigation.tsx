@@ -16,7 +16,7 @@ const sections = [
   { label: "Security Centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
   { label: "Simulation Lab", href: "/pi/dashboard/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/pi/dashboard/adventure", Icon: Gamepad2 },
-  { label: "Competitions", href: "/competition", Icon: Trophy },
+  { label: "Competitions", href: "/pi/dashboard/competition", Icon: Trophy },
   { label: "Progress & Assessment", href: "/assessment", Icon: ChartNoAxesCombined },
   { label: "Pioneer Community", href: "/pi/dashboard/community", Icon: Users },
 ];
