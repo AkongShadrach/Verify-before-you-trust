@@ -1234,16 +1234,31 @@ export default function InteractiveExperiencePage() {
   const currentActionChecklist = getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length);
   const evidenceClueCount = currentEvidence.length;
 
-  const inspectEvidence = (clueId: string) => {
-    if (inspectedEvidence.has(clueId)) return;
-    const next = new Set(inspectedEvidence);
-    next.add(clueId);
-    setInspectedEvidence(next);
-    if (next.size >= evidenceClueCount) {
-      setInvestigationComplete(true);
-      playGameSound("complete");
-    } else {
-      playGameSound("unlock");
+  const inspectEvidence = async (clueId: string) => {
+    if (inspectedEvidence.has(clueId) || !attemptId || !currentChallenge || starting || submitting) return;
+    setStarting(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/events`, {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ challengeId: currentChallenge.id, action: "opened", stepKey: clueId }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to save this investigation step.");
+      const next = new Set(inspectedEvidence);
+      next.add(clueId);
+      setInspectedEvidence(next);
+      if (next.size >= evidenceClueCount) {
+        setInvestigationComplete(true);
+        playGameSound("complete");
+      } else {
+        playGameSound("unlock");
+      }
+    } catch (inspectionError) {
+      setError(inspectionError instanceof Error ? inspectionError.message : "Unable to save this investigation step.");
+    } finally {
+      setStarting(false);
     }
   };
 
@@ -1409,7 +1424,6 @@ export default function InteractiveExperiencePage() {
 
     setRetryMode(true);
     setCurrentIndex(firstUnpassed);
-    setAttemptId(null);
     setChallengeStartedAt(null);
     setSecondsRemaining(null);
     setSelectedIndex(null);
