@@ -4,10 +4,10 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import { ArrowLeft, MessageCircle, Send, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Flag, Lightbulb, MessageCircle, Send, ShieldCheck, ThumbsUp } from "lucide-react";
 
 type Topic = { id:string; pi_uid:string; pi_username:string; category:string; title:string; content:string; status:string; is_pinned:boolean; view_count:number; created_at:string; author:{pi_uid:string;username:string}; is_owner:boolean };
-type Reply = { id:string; topic_id:string; pi_uid:string; pi_username:string; content:string; status:string; created_at:string; author:{pi_uid:string;username:string} };
+type Reply = { id:string; topic_id:string; pi_uid:string; pi_username:string; content:string; status:string; created_at:string; author:{pi_uid:string;username:string} };\ntype ReactionState = { counts:{helpful:number;insightful:number}; mine:string[] };\ntype ReportTarget = { type:"topic"|"reply"; id:string };
 function dateLabel(value:string) { return new Intl.DateTimeFormat("en-NG",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value)); }
 
 export default function PioneerDiscussionPage() {
@@ -18,7 +18,7 @@ export default function PioneerDiscussionPage() {
   const [loading,setLoading] = useState(true);
   const [saving,setSaving] = useState(false);
   const [error,setError] = useState("");
-  const [notice,setNotice] = useState("");
+  const [notice,setNotice] = useState("");\n  const [reactionStates,setReactionStates] = useState<Record<string,ReactionState>>({});\n  const [reactionBusy,setReactionBusy] = useState<string>("");\n  const [reportTarget,setReportTarget] = useState<ReportTarget|null>(null);\n  const [reportReason,setReportReason] = useState("scam");\n  const [reportDetails,setReportDetails] = useState("");\n  const [reportBusy,setReportBusy] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -31,7 +31,7 @@ export default function PioneerDiscussionPage() {
       const replyData = await repliesResponse.json().catch(()=>({}));
       if (!topicResponse.ok) throw new Error(topicData.error || "This discussion could not be loaded.");
       if (!repliesResponse.ok) throw new Error(replyData.error || "Replies could not be loaded.");
-      setTopic(topicData.topic as Topic); setReplies((replyData.replies || []) as Reply[]);
+      const nextTopic=topicData.topic as Topic; const nextReplies=(replyData.replies || []) as Reply[];\n      setTopic(nextTopic); setReplies(nextReplies);\n      const targets=[{type:"topic",id:nextTopic.id},...nextReplies.map(reply=>({type:"reply",id:reply.id}))];\n      const states=await Promise.all(targets.map(async target=>{\n        const response=await fetch("/api/pi/community/reactions?"+new URLSearchParams({targetType:target.type,targetId:target.id}),{credentials:"same-origin",cache:"no-store"});\n        const data=await response.json().catch(()=>({}));\n        if(!response.ok) return [target.id,{counts:{helpful:0,insightful:0},mine:[]} as ReactionState] as const;\n        return [target.id,{counts:data.counts||{helpful:0,insightful:0},mine:data.mine||[]} as ReactionState] as const;\n      }));\n      setReactionStates(Object.fromEntries(states));
     } catch(err) { setError(err instanceof Error ? err.message : "This discussion could not be loaded."); }
     finally { setLoading(false); }
   },[params.topicId]);
@@ -53,7 +53,52 @@ export default function PioneerDiscussionPage() {
     finally { setSaving(false); }
   }
 
-  return <main className="ct-pioneer-community">
+
+  async function toggleReaction(type:"topic"|"reply",id:string,reaction:"helpful"|"insightful") {
+    const key=id+":"+reaction; if(reactionBusy) return;
+    setReactionBusy(key); setError("");
+    try {
+      const current=reactionStates[id]||{counts:{helpful:0,insightful:0},mine:[]};
+      const removing=current.mine.includes(reaction);
+      const response=await fetch("/api/pi/community/reactions"+(removing?"?"+new URLSearchParams({targetType:type,targetId:id,reaction}):""),{
+        method:removing?"DELETE":"POST",credentials:"same-origin",
+        headers:removing?{}:{"Content-Type":"application/json"},
+        ...(removing?{}:{body:JSON.stringify({targetType:type,targetId:id,reaction})})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data.error||"Your reaction could not be saved.");
+      setReactionStates(previous=>{
+        const old=previous[id]||{counts:{helpful:0,insightful:0},mine:[]};
+        const mine=removing?old.mine.filter(item=>item!==reaction):[...old.mine,reaction];
+        return {...previous,[id]:{counts:{...old.counts,[reaction]:Math.max(0,old.counts[reaction]+(removing?-1:1))},mine}};
+      });
+    } catch(err) { setError(err instanceof Error?err.message:"Your reaction could not be saved."); }
+    finally { setReactionBusy(""); }
+  }
+
+  async function submitReport(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if(!reportTarget||reportBusy)return;
+    setReportBusy(true); setError("");
+    try {
+      const response=await fetch("/api/pi/community/reports",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({[reportTarget.type==="topic"?"topicId":"replyId"]:reportTarget.id,reason:reportReason,details:reportDetails})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"Your report could not be submitted.");
+      setNotice(data.message||"Your report has been submitted.");setReportTarget(null);setReportDetails("");
+    }catch(err){setError(err instanceof Error?err.message:"Your report could not be submitted.");}
+    finally{setReportBusy(false);}
+  }
+
+  function contentActions(type:"topic"|"reply",id:string) {
+    const state=reactionStates[id]||{counts:{helpful:0,insightful:0},mine:[]};
+    return <div className="ct-content-actions">
+      <button type="button" className={state.mine.includes("helpful")?"active":""} disabled={!!reactionBusy} onClick={()=>void toggleReaction(type,id,"helpful")}><ThumbsUp size={15}/> Helpful <span>{state.counts.helpful}</span></button>
+      <button type="button" className={state.mine.includes("insightful")?"active":""} disabled={!!reactionBusy} onClick={()=>void toggleReaction(type,id,"insightful")}><Lightbulb size={15}/> Insightful <span>{state.counts.insightful}</span></button>
+      <button type="button" className="ct-report-trigger" onClick={()=>{setReportTarget({type,id});setReportReason("scam");setReportDetails("");}}><Flag size={15}/> Report</button>
+    </div>;
+  }
+
+\n  return <main className="ct-pioneer-community">
     <CyberTrustNavigation/>
     <div className="ct-discussion-shell">
       <Link className="ct-discussion-back" href="/pi/dashboard/community"><ArrowLeft size={17}/> Back to Pioneer Community</Link>
@@ -63,18 +108,18 @@ export default function PioneerDiscussionPage() {
           <h1>{topic.title}</h1>
           <div className="ct-discussion-author"><span className="ct-topic-avatar">{(topic.pi_username||"P").slice(0,1).toUpperCase()}</span><strong>{topic.pi_username||"Pioneer"}</strong><span>·</span><span>{dateLabel(topic.created_at)}</span><span>·</span><span>{topic.view_count.toLocaleString()} views</span></div>
           <div className="ct-discussion-content">{topic.content}</div>
-          <div className="ct-discussion-safety"><ShieldCheck size={18}/> Verify important claims independently. Never share wallet passphrases, private keys, OTPs or passwords.</div>
+          <div className="ct-discussion-safety"><ShieldCheck size={18}/> Verify important claims independently. Never share wallet passphrases, private keys, OTPs or passwords.</div>\n          {contentActions("topic",topic.id)}
         </article>
         <section className="ct-discussion-replies">
           <div className="ct-discussion-replies-heading"><div><div className="ct-section-kicker">PIONEER CONVERSATION</div><h2>Replies</h2></div><span>{replies.length} {replies.length===1?"REPLY":"REPLIES"}</span></div>
-          {replies.length ? <div className="ct-discussion-reply-list">{replies.map(reply=><article className="ct-discussion-reply" key={reply.id}><div className="ct-discussion-author"><span className="ct-topic-avatar">{(reply.pi_username||"P").slice(0,1).toUpperCase()}</span><strong>{reply.pi_username||"Pioneer"}</strong><span>·</span><span>{dateLabel(reply.created_at)}</span></div><p>{reply.content}</p></article>)}</div> : <div className="ct-discussion-state"><MessageCircle size={25}/><strong>No replies yet</strong><p>Start a constructive conversation with this pioneer.</p></div>}
+          {replies.length ? <div className="ct-discussion-reply-list">{replies.map(reply=><article className="ct-discussion-reply" key={reply.id}><div className="ct-discussion-author"><span className="ct-topic-avatar">{(reply.pi_username||"P").slice(0,1).toUpperCase()}</span><strong>{reply.pi_username||"Pioneer"}</strong><span>·</span><span>{dateLabel(reply.created_at)}</span></div><p>{reply.content}</p>{contentActions("reply",reply.id)}</article>)}</div> : <div className="ct-discussion-state"><MessageCircle size={25}/><strong>No replies yet</strong><p>Start a constructive conversation with this pioneer.</p></div>}
           {topic.status==="published" ? <form className="ct-discussion-reply-form" onSubmit={submitReply}><label htmlFor="pioneer-reply">Add your reply</label><textarea id="pioneer-reply" value={replyText} onChange={e=>setReplyText(e.target.value)} maxLength={5000} rows={5} placeholder="Write a helpful response..."/><button className="ct-primary-button" disabled={saving||!replyText.trim()}><Send size={17}/>{saving?"Publishing...":"Publish reply"}</button></form> : <p className="ct-discussion-locked">This discussion is locked and no longer accepts replies.</p>}
-          {error && <p className="ct-discussion-error" role="alert">{error}</p>}{notice && <p className="ct-discussion-notice" role="status">{notice}</p>}
+          {error && <p className="ct-discussion-error" role="alert">{error}</p>}{notice && <p className="ct-discussion-notice" role="status">{notice}</p>}\n          {reportTarget && <form className="ct-report-form" onSubmit={submitReport}><div><strong>Report {reportTarget.type==="topic"?"discussion":"reply"}</strong><button type="button" onClick={()=>setReportTarget(null)} aria-label="Close report form">×</button></div><label>Reason<select value={reportReason} onChange={e=>setReportReason(e.target.value)}><option value="spam">Spam</option><option value="harassment">Harassment</option><option value="misinformation">Misinformation</option><option value="scam">Scam or fraud</option><option value="impersonation">Impersonation</option><option value="other">Other</option></select></label><label>Additional details (optional)<textarea value={reportDetails} onChange={e=>setReportDetails(e.target.value)} maxLength={1000} rows={3} placeholder="Share relevant context for the moderation team..."/></label><button className="ct-primary-button" disabled={reportBusy}>{reportBusy?"Submitting...":"Submit report"}</button></form>}
         </section>
       </>}
     </div>
     <style jsx global>{`
-      .ct-discussion-shell{max-width:920px;margin:0 auto;padding:2rem clamp(1rem,3vw,2rem) 4rem}
+      .ct-content-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}\n      .ct-content-actions button{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .7rem;border:1px solid rgba(117,181,195,.23);border-radius:.65rem;background:rgba(255,255,255,.035);color:#b9d2d7;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}\n      .ct-content-actions button.active{border-color:#55cfc0;background:rgba(77,215,193,.14);color:#8ce8dc}\n      .ct-content-actions button:disabled{opacity:.5;cursor:wait}.ct-content-actions button span{color:#77ddcf}\n      .ct-content-actions .ct-report-trigger{margin-left:auto;color:#eab3a8}\n      .ct-report-form{display:grid;gap:.75rem;margin-top:1rem;padding:1rem;border:1px solid rgba(234,179,168,.25);border-radius:.85rem;background:rgba(70,31,34,.2)}\n      .ct-report-form>div{display:flex;justify-content:space-between;color:#f2d8d3}.ct-report-form>div button{border:0;background:transparent;color:#f2d8d3;font-size:1.4rem;cursor:pointer}\n      .ct-report-form label{display:grid;gap:.4rem;color:#d6e7e8;font-size:.85rem;font-weight:750}.ct-report-form select,.ct-report-form textarea{width:100%;padding:.7rem;border:1px solid rgba(125,185,194,.28);border-radius:.65rem;background:#0a2634;color:#f2fbfb;font:inherit}\n      .ct-report-form .ct-primary-button{justify-self:start}\n      .ct-discussion-shell{max-width:920px;margin:0 auto;padding:2rem clamp(1rem,3vw,2rem) 4rem}
       .ct-discussion-back{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.1rem;color:#8ce8dc;text-decoration:none;font-weight:850}
       .ct-discussion-card,.ct-discussion-replies{padding:clamp(1.1rem,3vw,1.8rem);border:1px solid rgba(117,181,195,.2);border-radius:1.15rem;background:linear-gradient(145deg,rgba(12,43,57,.97),rgba(7,29,42,.98));box-shadow:0 16px 40px rgba(0,0,0,.15)}
       .ct-discussion-meta{display:flex;gap:.7rem;flex-wrap:wrap;color:#7ddace;font-size:.72rem;font-weight:900;letter-spacing:.09em}.ct-discussion-meta b{color:#f3cb62}.ct-discussion-meta i{color:#ffb5a9;font-style:normal}
