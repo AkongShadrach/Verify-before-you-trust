@@ -1103,7 +1103,7 @@ export default function InteractiveExperiencePage() {
 
         const answered = new Set<string>();
         const correct = new Set<string>();
-        const inspectedByCurrent = new Set<string>();
+        const evidenceByChallenge = new Map<string, Set<string>>();
         for (const event of (saved.events || []) as Array<{event_type:string; payload?:Record<string,unknown>}>) {
           const payload = event.payload || {};
           const challengeId = typeof payload.challenge_id === "string" ? payload.challenge_id : "";
@@ -1112,18 +1112,33 @@ export default function InteractiveExperiencePage() {
             answered.add(challengeId);
             if (payload.is_correct === true) correct.add(challengeId);
           }
-          if (event.event_type === "evidence_step" && challengeId === episodeChallenges[0]?.id &&
-              typeof payload.step_key === "string") inspectedByCurrent.add(payload.step_key);
+          if (event.event_type === "evidence_step" && typeof payload.step_key === "string") {
+            const keys = evidenceByChallenge.get(challengeId) ?? new Set<string>();
+            keys.add(payload.step_key);
+            evidenceByChallenge.set(challengeId, keys);
+          }
         }
         setAnsweredIds(answered);
         setCorrectIds(correct);
-        setInspectedEvidence(inspectedByCurrent);
         const firstUnanswered = episodeChallenges.findIndex((item) => !answered.has(item.id));
         const nextIndex = firstUnanswered >= 0 ? firstUnanswered : Math.max(0, episodeChallenges.length - 1);
+        const nextChallenge = episodeChallenges[nextIndex];
+        const restoredEvidence = evidenceByChallenge.get(nextChallenge?.id ?? "") ?? new Set<string>();
+        const clueCount = getChallengeEvidence(nextChallenge ?? null, missionSlug).length;
+        setInspectedEvidence(restoredEvidence);
+        setInvestigationComplete(clueCount > 0 && restoredEvidence.size >= clueCount);
         setCurrentIndex(nextIndex);
-        if (attempt.status === "completed" || correct.size === episodeChallenges.length) {
+        if (attempt.status === "completed" || answered.size === episodeChallenges.length) {
+          const reportResponse = await fetch(`/api/pi/adventure/attempts/${attempt.id}/complete`, {
+            method: "POST", credentials: "same-origin", cache: "no-store",
+          });
+          const reportPayload = await reportResponse.json().catch(() => ({}));
+          if (!reportResponse.ok) throw new Error(reportPayload.error ?? "Unable to restore the completed episode report.");
+          if (!active) return;
+          setCompletionReport(reportPayload as Record<string, unknown>);
+          setSessionXp(Math.max(0, Number(reportPayload.completion?.xp_awarded ?? reportPayload.completion?.xpAwarded ?? 0)));
           setStage("complete");
-        } else if (firstUnanswered > 0) {
+        } else {
           setStage("investigation");
         }
       } catch (loadError) {
@@ -1652,7 +1667,7 @@ export default function InteractiveExperiencePage() {
                 <h2>Investigation results</h2>
                 {score && <p><strong>{String(score.total ?? score.score ?? "—")}</strong> · Investigation score</p>}
                 {review && <p>{String(review.summary ?? review.conclusion ?? "Your incident review has been recorded.")}</p>}
-                {timeline.length > 0 && <ol>{timeline.map((item, index) => <li key={String(item.id ?? item.challengeId ?? index)}><strong>{String(item.title ?? item.challenge_title ?? `Investigation step ${index + 1}`)}</strong><p>{String(item.summary ?? item.consequence ?? item.description ?? "")}</p></li>)}</ol>}
+                {timeline.length > 0 && <ol>{timeline.map((item, index) => <li key={String(item.order ?? index)}><strong>{String(item.title ?? `Investigation step ${index + 1}`)} · {item.isCorrect === true ? "Safer decision" : "Risk to review"}</strong><p>{String(item.selectedAnswer ?? "")}</p><p>{String(item.consequence ?? item.explanation ?? "")}</p>{Array.isArray(item.evidence) && item.evidence.map((entry, evidenceIndex) => { const evidenceItem = entry as Record<string, unknown>; return <p key={evidenceIndex}><strong>{String(evidenceItem.title ?? "Evidence")}: </strong>{String(evidenceItem.detail ?? "")}</p>; })}</li>)}</ol>}
               </section>;
             })()}
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
