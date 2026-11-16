@@ -96,8 +96,44 @@ export async function PATCH(request: NextRequest) {
     const input = body as Record<string, unknown>;
     const id = typeof input.reportId === "string" ? input.reportId : "";
     const status = typeof input.status === "string" ? input.status : "";
+    const action = typeof input.action === "string" ? input.action : "";
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
       return fail("The report identifier is invalid.", 400);
+    if (action) {
+      if (!["remove_content", "lock_topic", "unlock_topic"].includes(action))
+        return fail("Choose a valid content moderation action.", 400);
+      const { data: report, error: reportError } = await auth.db!.from("cybertrust_pi_community_reports")
+        .select("id,topic_id,reply_id").eq("id", id).maybeSingle();
+      if (reportError) throw reportError;
+      if (!report) return fail("That report could not be found.", 404);
+      if (action === "remove_content") {
+        if (report.topic_id) {
+          const { data, error } = await auth.db!.from("cybertrust_pi_community_topics")
+            .update({ status: "removed", updated_at: new Date().toISOString() })
+            .eq("id", report.topic_id).in("status", ["published", "locked"]).select("id").maybeSingle();
+          if (error) throw error;
+          if (!data) return fail("The reported discussion is already unavailable.", 409);
+        } else {
+          const { data, error } = await auth.db!.from("cybertrust_pi_community_replies")
+            .update({ status: "removed", updated_at: new Date().toISOString() })
+            .eq("id", report.reply_id).eq("status", "published").select("id").maybeSingle();
+          if (error) throw error;
+          if (!data) return fail("The reported reply is already unavailable.", 409);
+        }
+      } else {
+        if (!report.topic_id) return fail("Only a discussion can be locked or unlocked.", 400);
+        const nextStatus = action === "lock_topic" ? "locked" : "published";
+        const { data, error } = await auth.db!.from("cybertrust_pi_community_topics")
+          .update({ status: nextStatus, updated_at: new Date().toISOString() })
+          .eq("id", report.topic_id).in("status", ["published", "locked"]).select("id").maybeSingle();
+        if (error) throw error;
+        if (!data) return fail("The reported discussion is no longer available.", 409);
+      }
+      const { data: updatedReport, error: updateError } = await auth.db!.from("cybertrust_pi_community_reports")
+        .update({ status: "resolved" }).eq("id", id).select("id,status").maybeSingle();
+      if (updateError) throw updateError;
+      return NextResponse.json({ report: updatedReport, action }, { headers: { "Cache-Control": "no-store" } });
+    }
     if (!(STATUSES as readonly string[]).includes(status)) return fail("Choose reviewing, resolved, or dismissed.", 400);
     const { data, error } = await auth.db!.from("cybertrust_pi_community_reports")
       .update({ status }).eq("id", id).select("id,status").maybeSingle();
