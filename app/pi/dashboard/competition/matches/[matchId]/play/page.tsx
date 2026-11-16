@@ -7,15 +7,15 @@ import { ArrowLeft, CheckCircle2, Clock3, LockKeyhole, Send, Swords, Trophy } fr
 
 type Challenge = { id:string; title:string; description:string|null; scenario_text:string; options:unknown[]; base_xp:number; bonus_xp:number; difficulty:string; challenge_type:string; time_limit_seconds:number|null; mission_title:string; mission_number:number; mission_order:number; path_order:number };
 type Score = { points:number; correct:number; answered:number };
-type Payload = { match:{id:string;status:string;ends_at:string;server_time:string}; opponent_username:string; challenges:Challenge[]; scores:Record<string,Score>; answered_challenge_ids:string[]; player_pi_uids:string[] };
+type Payload = { current_pi_uid:string; match:{id:string;status:string;ends_at:string;server_time:string}; opponent_username:string; challenges:Challenge[]; scores:Record<string,Score>; answered_challenge_ids:string[]; player_pi_uids:string[] };
 function optionText(value:unknown):string { if(typeof value==="string") return value; if(value&&typeof value==="object"){const x=value as Record<string,unknown>;for(const k of ["text","label","title","value"])if(typeof x[k]==="string")return x[k] as string;}return String(value??""); }
 export default function CyberTrustCompetitionPlay(){
  const params=useParams<{matchId:string}>(); const [data,setData]=useState<Payload|null>(null); const [loading,setLoading]=useState(true); const [error,setError]=useState(""); const [selected,setSelected]=useState<number|null>(null); const [busy,setBusy]=useState(false); const [feedback,setFeedback]=useState<{challengeId:string;correct:boolean;points:number;explanation:string}|null>(null); const [now,setNow]=useState(Date.now());
  const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch(`/api/pi/competition/matches/${params.matchId}/gameplay`,{cache:"no-store",credentials:"same-origin"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Unable to load challenges.");setData(d);}catch(e){setError(e instanceof Error?e.message:"Unable to load competition.");}finally{setLoading(false);}},[params.matchId]);
  useEffect(()=>{void load();},[load]); useEffect(()=>{const t=window.setInterval(()=>setNow(Date.now()),1000);return()=>window.clearInterval(t);},[]);
  const current=useMemo(()=>data?.challenges.find(c=>!data.answered_challenge_ids.includes(c.id))||null,[data]);
- const mine=data&&data.player_pi_uids.length?data.scores[data.player_pi_uids[0]]:null;
- const opponent=data&&data.player_pi_uids.length?data.scores[data.player_pi_uids[1]]:null;
+ const mine=data?data.scores[data.current_pi_uid]:null;
+ const opponent=data&&data.player_pi_uids.length?data.scores[data.player_pi_uids.find(uid=>uid!==data.current_pi_uid)||""]:null;
  const secondsLeft=data?.match.ends_at?Math.max(0,Math.ceil((new Date(data.match.ends_at).getTime()-now)/1000)):0;
  async function submit(){if(!data||!current||selected===null)return;setBusy(true);setError("");try{const r=await fetch(`/api/pi/competition/matches/${params.matchId}/gameplay`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({challenge_id:current.id,selected_choice_index:selected})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not submit answer.");setFeedback({challengeId:current.id,correct:d.feedback.is_correct,points:d.feedback.points,explanation:d.feedback.explanation});setSelected(null);await load();}catch(e){setError(e instanceof Error?e.message:"Could not submit answer.");}finally{setBusy(false);}}
  const options=Array.isArray(current?.options)?current.options:[];
