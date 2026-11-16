@@ -655,6 +655,8 @@
   }
   .ct-mobile-menu-trigger svg{width:23px!important;height:23px!important;stroke-width:2!important}
   .ct-mobile-nav-backdrop{position:fixed!important;z-index:1000!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:rgba(1,9,15,.72)!important;backdrop-filter:blur(3px)!important}
+  /* The adventure landing uses .shell rather than .ct-dashboard-app, so its shared drawer must be raised independently of the dashboard wrapper. */
+  .ct-shared-sidebar.is-mobile-open{z-index:1002!important;visibility:visible!important;pointer-events:auto!important}
   .ct-dashboard-topbar{padding-left:66px!important}
 }
 
