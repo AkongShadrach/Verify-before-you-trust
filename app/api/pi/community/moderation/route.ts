@@ -97,8 +97,29 @@ export async function PATCH(request: NextRequest) {
     const id = typeof input.reportId === "string" ? input.reportId : "";
     const status = typeof input.status === "string" ? input.status : "";
     const action = typeof input.action === "string" ? input.action : "";
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
-      return fail("The report identifier is invalid.", 400);
+    const topicId = typeof input.topicId === "string" ? input.topicId : "";
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (action === "pin_topic" || action === "unpin_topic") {
+      if (!uuidPattern.test(topicId)) return fail("The discussion identifier is invalid.", 400);
+      const { data: topic, error: topicError } = await auth.db!.from("cybertrust_pi_community_topics")
+        .select("id,status,is_pinned").eq("id", topicId).maybeSingle();
+      if (topicError) throw topicError;
+      if (!topic || !["published", "locked"].includes(topic.status))
+        return fail("That discussion is unavailable.", 404);
+      const pinned = action === "pin_topic";
+      const { data: updated, error: updateError } = await auth.db!.from("cybertrust_pi_community_topics")
+        .update({ is_pinned: pinned, updated_at: new Date().toISOString() })
+        .eq("id", topicId).select("id,is_pinned").maybeSingle();
+      if (updateError) throw updateError;
+      if (!updated) return fail("The discussion could not be updated.", 409);
+      const { error: auditError } = await auth.db!.from("cybertrust_pi_community_moderation_audit").insert({
+        moderator_pi_uid: auth.session!.uid, action, topic_id: topicId,
+        details: { previous_is_pinned: topic.is_pinned, is_pinned: pinned }
+      });
+      if (auditError) throw auditError;
+      return NextResponse.json({ topic: updated, action }, { headers: { "Cache-Control": "no-store" } });
+    }
+    if (!uuidPattern.test(id)) return fail("The report identifier is invalid.", 400);
     if (action) {
       if (!["remove_content", "lock_topic", "unlock_topic"].includes(action))
         return fail("Choose a valid content moderation action.", 400);
@@ -132,6 +153,12 @@ export async function PATCH(request: NextRequest) {
       const { data: updatedReport, error: updateError } = await auth.db!.from("cybertrust_pi_community_reports")
         .update({ status: "resolved" }).eq("id", id).select("id,status").maybeSingle();
       if (updateError) throw updateError;
+      const { error: auditError } = await auth.db!.from("cybertrust_pi_community_moderation_audit").insert({
+        moderator_pi_uid: auth.session!.uid, action,
+        topic_id: report.topic_id, reply_id: report.reply_id, report_id: id,
+        details: { report_status: updatedReport?.status ?? "unknown" }
+      });
+      if (auditError) throw auditError;
       return NextResponse.json({ report: updatedReport, action }, { headers: { "Cache-Control": "no-store" } });
     }
     if (!(STATUSES as readonly string[]).includes(status)) return fail("Choose reviewing, resolved, or dismissed.", 400);
@@ -139,6 +166,15 @@ export async function PATCH(request: NextRequest) {
       .update({ status }).eq("id", id).select("id,status").maybeSingle();
     if (error) throw error;
     if (!data) return fail("That report could not be found.", 404);
+    const { data: reportTarget, error: targetError } = await auth.db!.from("cybertrust_pi_community_reports")
+      .select("topic_id,reply_id").eq("id", id).maybeSingle();
+    if (targetError) throw targetError;
+    const { error: auditError } = await auth.db!.from("cybertrust_pi_community_moderation_audit").insert({
+      moderator_pi_uid: auth.session!.uid, action: "update_report_status",
+      topic_id: reportTarget?.topic_id, reply_id: reportTarget?.reply_id, report_id: id,
+      details: { status }
+    });
+    if (auditError) throw auditError;
     return NextResponse.json({ report: data }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("[Pi Community] Moderation update failed:", error);
