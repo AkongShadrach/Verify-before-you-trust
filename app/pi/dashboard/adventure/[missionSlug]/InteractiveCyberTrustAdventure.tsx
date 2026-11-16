@@ -1333,7 +1333,6 @@ export default function InteractiveExperiencePage() {
     setError("");
     setSelectedIndex(null);
     setOutcome(null);
-    playGameSound("enterChallenge");
     setStage("decision");
   };
 
@@ -1378,6 +1377,10 @@ export default function InteractiveExperiencePage() {
       if (!response.ok) throw new Error(payload.error ?? "Unable to start this timed challenge.");
       setChallengeStartedAt(payload.startedAt || new Date().toISOString());
       setSecondsRemaining(Number.isInteger(payload.timeLimitSeconds) ? payload.timeLimitSeconds : challenge.time_limit_seconds ?? null);
+      // The entry cue belongs to the actual Begin Challenge action, after the
+      // server confirms the timer. The user's tap has already unlocked audio.
+      playGameSound("enterChallenge");
+      setStage("decision");
       return true;
     } catch (startError) {
       setError(startError instanceof Error ? startError.message : "Unable to enter this challenge.");
