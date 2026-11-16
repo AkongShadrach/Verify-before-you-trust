@@ -1332,13 +1332,6 @@ export default function InteractiveExperiencePage() {
 
   async function startPiReplay() {
     if (!missionSlug || !allAnswered || submitting || starting) return;
-    const originalResult = {
-      challenges: [...challenges],
-      correctIds: [...correctIds],
-      answeredIds: [...answeredIds],
-      xp: sessionXp,
-    };
-    setRetryOriginal(originalResult);
     setStarting(true);
     setError("");
     try {
@@ -1508,10 +1501,15 @@ export default function InteractiveExperiencePage() {
       return;
     }
 
-    // A completed episode attempt cannot accept new investigation events.
-    // Create a separate retry-only attempt containing just missed challenges.
-    // Its frozen completion reward is zero; the completion RPC also prevents
-    // duplicate XP because this scenario already has a completed first attempt.
+    // Preserve the original episode report in memory while the Pi backend
+    // records this zero-reward retry as its own protected attempt.
+    const originalResult = {
+      challenges: [...challenges],
+      correctIds: [...correctIds],
+      answeredIds: [...answeredIds],
+      xp: sessionXp,
+    };
+    setRetryOriginal(originalResult);
     setStarting(true);
     setError("");
     try {
