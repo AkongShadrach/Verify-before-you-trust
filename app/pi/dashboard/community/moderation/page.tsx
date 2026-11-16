@@ -60,7 +60,7 @@ export default function PioneerCommunityModerationPage() {
     } finally { setBusy(""); }
   }
 
-  async function moderateContent(reportId: string, action: "remove_content" | "lock_topic" | "unlock_topic") {
+  async function moderateContent(reportId: string, action: "remove_content" | "lock_topic" | "unlock_topic" | "pin_topic" | "unpin_topic", topicId?: string) {
     const prompt = action === "remove_content"
       ? "Remove this reported content from the Pioneer Community? This is a soft removal and can be reviewed later."
       : action === "lock_topic"
@@ -72,13 +72,16 @@ export default function PioneerCommunityModerationPage() {
       const response = await fetch("/api/pi/community/moderation", {
         method: "PATCH", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reportId, action })
+        body: JSON.stringify(action === "pin_topic" || action === "unpin_topic"
+          ? { topicId, action } : { reportId, action })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "The moderation action could not be completed.");
       setNotice(action === "remove_content" ? "Reported content removed and report resolved."
         : action === "lock_topic" ? "Discussion locked and report resolved."
-        : "Discussion unlocked and report resolved.");
+        : action === "unlock_topic" ? "Discussion unlocked and report resolved."
+        : action === "pin_topic" ? "Discussion pinned to the community feed."
+        : "Discussion unpinned.");
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "The moderation action could not be completed.");
@@ -134,6 +137,8 @@ export default function PioneerCommunityModerationPage() {
                     {item?.status === "published" && <button className="dismiss" onClick={() => void moderateContent(report.id,"remove_content")} disabled={!!busy}><XCircle size={15}/> Remove content</button>}
                     {report.target.type === "topic" && item?.status === "published" && <button onClick={() => void moderateContent(report.id,"lock_topic")} disabled={!!busy}><ShieldCheck size={15}/> Lock discussion</button>}
                     {report.target.type === "topic" && item?.status === "locked" && <button onClick={() => void moderateContent(report.id,"unlock_topic")} disabled={!!busy}><ShieldCheck size={15}/> Unlock discussion</button>}
+                    {report.target.type === "topic" && item?.status !== "removed" && item?.is_pinned === false && <button onClick={() => void moderateContent(report.id,"pin_topic",item.id)} disabled={!!busy}><ShieldCheck size={15}/> Pin discussion</button>}
+                    {report.target.type === "topic" && item?.status !== "removed" && item?.is_pinned === true && <button onClick={() => void moderateContent(report.id,"unpin_topic",item.id)} disabled={!!busy}><ShieldCheck size={15}/> Unpin discussion</button>}
                   </>}
                   {busy === report.id && <span className="ct-mod-working"><Clock3 size={14}/> Saving…</span>}
                 </div>
