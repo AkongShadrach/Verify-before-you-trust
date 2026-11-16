@@ -116,7 +116,13 @@ export async function POST(request: NextRequest) {
       p_scenario_slug: `adventure-${mission.slug}`,
       p_scenario_title: mission.title,
       p_scenario_category: "cybertrust_adventure",
-      p_metadata: { source: "cybertrust_adventure", mission_id: mission.id, mission_slug: mission.slug, campaign_id: campaign.id },
+      p_metadata: {
+        source: "cybertrust_adventure",
+        mission_id: mission.id,
+        mission_slug: mission.slug,
+        campaign_id: campaign.id,
+        retry_only: Array.isArray(retryChallengeIds),
+      },
       p_force_new: retry,
     });
     if (startError) throw startError;
@@ -126,7 +132,7 @@ export async function POST(request: NextRequest) {
       throw new Error("Adventure attempt response was incomplete.");
     }
 
-    const evidenceCapacity = challengeRows.reduce((total, challenge) => {
+    const evidenceCapacity = episodeChallengeRows.reduce((total, challenge) => {
       const controlled = getAdventureBranch(challenge.slug || "", true);
       const exposed = getAdventureBranch(challenge.slug || "", false);
       return total + Math.max(controlled?.followUpEvidence.length || 0, exposed?.followUpEvidence.length || 0);
