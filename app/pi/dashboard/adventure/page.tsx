@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2, Gamepad2, LockKeyhole, ShieldAlert, Target, Zap } from "lucide-react";
+import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import styles from "@/app/missions/missions.module.css";
 
 type Episode = {
@@ -66,6 +67,7 @@ export default function CyberTrustAdventurePage() {
 
   return (
     <main className={styles.shell}>
+      <CyberTrustNavigation />
       <section className={styles.hero}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>CYBERTRUST ADVENTURE</div>
         <h1>Your Security Adventure</h1>
