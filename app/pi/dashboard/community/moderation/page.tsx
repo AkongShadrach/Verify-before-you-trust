@@ -60,6 +60,31 @@ export default function PioneerCommunityModerationPage() {
     } finally { setBusy(""); }
   }
 
+  async function moderateContent(reportId: string, action: "remove_content" | "lock_topic" | "unlock_topic") {
+    const prompt = action === "remove_content"
+      ? "Remove this reported content from the Pioneer Community? This is a soft removal and can be reviewed later."
+      : action === "lock_topic"
+        ? "Lock this discussion? Members will no longer be able to add replies."
+        : "Unlock this discussion and allow replies again?";
+    if (!window.confirm(prompt) || busy) return;
+    setBusy(reportId); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/pi/community/moderation", {
+        method: "PATCH", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reportId, action })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The moderation action could not be completed.");
+      setNotice(action === "remove_content" ? "Reported content removed and report resolved."
+        : action === "lock_topic" ? "Discussion locked and report resolved."
+        : "Discussion unlocked and report resolved.");
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "The moderation action could not be completed.");
+    } finally { setBusy(""); }
+  }
+
   return <div className="ct-community-shell">
     <CyberTrustNavigation />
     <main className="ct-community-main">
@@ -106,6 +131,9 @@ export default function PioneerCommunityModerationPage() {
                   {(report.status === "open" || report.status === "reviewing") && <>
                     <button className="resolve" onClick={() => void updateReport(report.id,"resolved")} disabled={!!busy}><CheckCircle2 size={15}/> Resolve</button>
                     <button className="dismiss" onClick={() => void updateReport(report.id,"dismissed")} disabled={!!busy}><XCircle size={15}/> Dismiss</button>
+                    {item?.status === "published" && <button className="dismiss" onClick={() => void moderateContent(report.id,"remove_content")} disabled={!!busy}><XCircle size={15}/> Remove content</button>}
+                    {report.target.type === "topic" && item?.status === "published" && <button onClick={() => void moderateContent(report.id,"lock_topic")} disabled={!!busy}><ShieldCheck size={15}/> Lock discussion</button>}
+                    {report.target.type === "topic" && item?.status === "locked" && <button onClick={() => void moderateContent(report.id,"unlock_topic")} disabled={!!busy}><ShieldCheck size={15}/> Unlock discussion</button>}
                   </>}
                   {busy === report.id && <span className="ct-mod-working"><Clock3 size={14}/> Saving…</span>}
                 </div>
