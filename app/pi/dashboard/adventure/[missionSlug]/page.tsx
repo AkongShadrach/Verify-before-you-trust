@@ -713,7 +713,6 @@ export default function CyberTrustAdventureEpisodePage() {
                 <div><strong>{progress}%</strong><span>Episode progress</span></div>
               </div>
               <div className={generalStyles.completionProgress}><div><span>EPISODE COMPLETION</span><strong>{progress}%</strong></div><div className={generalStyles.completionProgressTrack} role="progressbar" aria-label="Episode completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:`${progress}%`}} /></div></div>
-              <div className={styles.xpAward}><Zap size={20}/><strong>{String((complete.completion as Record<string, unknown> | undefined)?.xpAwarded ?? 0)}</strong><span>XP AWARDED</span></div>
               {pioneerProgress && <div className={styles.pioneerBalance}><span>UPDATED PIONEER PROGRESSION</span><strong>Level {pioneerProgress.current_level}</strong><b>{pioneerProgress.total_xp.toLocaleString()} total XP</b></div>}
               {incidentReview && <section className={styles.incidentReview}>
                 <span className={styles.kicker}>INCIDENT RECONSTRUCTION</span>
