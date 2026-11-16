@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
   try {
     const auth = await authorize(request);
     if (auth.response) return auth.response;
-    const q = (request.nextUrl.searchParams.get("q") || "").trim().replace(/[%,]/g, "").slice(0, 60);
+    const q = (request.nextUrl.searchParams.get("q") || "").trim().replace(/[^a-zA-Z0-9_@.-]/g, "").slice(0, 60);
     const [{ data: members, error: memberError }, { data: roles, error: roleError }] = await Promise.all([
       q.length >= 2
         ? auth.db!.from("cybertrust_pi_profiles").select("pi_uid,pi_username")
@@ -67,7 +67,7 @@ export async function GET(request: NextRequest) {
     if (profileError) throw profileError;
     const names = new Map((profiles || []).map(p => [p.pi_uid, p.pi_username]));
     return NextResponse.json({
-      members: (members || []).map(member => ({ ...member, is_moderator: (roles || []).some(r => r.pi_uid === member.pi_uid) })),
+      members: (members || []).map(member => ({ ...member, is_moderator: (roles || []).some(r => r.pi_uid === member.pi_uid && r.is_active) })),
       moderators: (roles || []).map(role => ({
         ...role, username: names.get(role.pi_uid) || "CyberTrust member",
         appointed_by: names.get(role.granted_by) || "System"
