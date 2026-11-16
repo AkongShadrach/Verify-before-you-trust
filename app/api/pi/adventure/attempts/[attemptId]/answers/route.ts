@@ -198,7 +198,7 @@ export async function POST(
       ? Number(sourceChallenge.base_xp) : 0;
     const bonusXp = Number.isInteger(sourceChallenge.bonus_xp) && Number(sourceChallenge.bonus_xp) > 0
       ? Number(sourceChallenge.bonus_xp) : 0;
-    const challengeXp = isCorrect ? baseXp + bonusXp : 0;
+    const challengeXp = isCorrect && metadata.retry_only !== true ? baseXp + bonusXp : 0;
     const { data: recorded, error: recordError } = await client.rpc("record_cybertrust_pi_simulation_event", {
       p_pi_uid: session.uid,
       p_attempt_id: attemptId,
