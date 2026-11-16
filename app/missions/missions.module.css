@@ -108,3 +108,118 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 .accountAvatarPosition :global(.security-hub-account-link){width:100%;min-height:45px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:inherit;font-size:.82rem;font-weight:750;text-decoration:none;text-align:left;cursor:pointer;box-sizing:border-box}
 .accountAvatarPosition :global(.security-hub-account-link:hover){background:#edf6f8}
 @media(max-width:560px){.accountAvatarPosition :global(.security-hub-account-menu){top:220px;right:0}}
+
+
+/* CyberTrust Pi Adventure landing page palette.
+   Scoped to .ct-adventure-page so General Adventure keeps its own visual identity. */
+:global(.ct-adventure-page).shell{
+  background:
+    radial-gradient(circle at 12% 8%,rgba(83,198,189,.08),transparent 25rem),
+    radial-gradient(circle at 88% 28%,rgba(83,198,189,.045),transparent 26rem),
+    linear-gradient(180deg,#071521 0%,#081b27 52%,#071521 100%);
+  color:#edf7f8;
+}
+:global(.ct-adventure-page) .hero{
+  background:
+    radial-gradient(circle at 88% 8%,rgba(83,198,189,.14),transparent 19rem),
+    radial-gradient(circle at 8% 90%,rgba(83,198,189,.07),transparent 20rem),
+    linear-gradient(145deg,#103342 0%,#0b2937 62%,#071d2a 100%);
+  border-bottom-color:rgba(83,198,189,.2);
+}
+:global(.ct-adventure-page) .hero:after{border-color:rgba(83,198,189,.16);box-shadow:0 0 0 2rem rgba(83,198,189,.025),0 0 0 4rem rgba(83,198,189,.018)}
+:global(.ct-adventure-page) .eyebrow,
+:global(.ct-adventure-page) .label{color:#70d3ca}
+:global(.ct-adventure-page) .hero p{color:#afc4ce}
+:global(.ct-adventure-page) .meta span{
+  background:rgba(83,198,189,.075);
+  border-color:rgba(83,198,189,.2);
+  color:#c3d8df;
+}
+:global(.ct-adventure-page) .meta svg{color:#70d3ca}
+:global(.ct-adventure-page) .intro>div,
+:global(.ct-adventure-page) .rule,
+:global(.ct-adventure-page) .card,
+:global(.ct-adventure-page) .progressOverview{
+  background:linear-gradient(145deg,rgba(16,43,57,.97),rgba(10,31,43,.97));
+  border-color:rgba(83,198,189,.18);
+  box-shadow:0 18px 44px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);
+}
+:global(.ct-adventure-page) .intro h2,
+:global(.ct-adventure-page) .campaignTitle h2,
+:global(.ct-adventure-page) .overviewHeading h2{color:#f1f7f8}
+:global(.ct-adventure-page) .intro p,
+:global(.ct-adventure-page) .campaignTitle p{color:#a9bdc7}
+:global(.ct-adventure-page) .rule{background:linear-gradient(145deg,rgba(18,59,66,.72),rgba(10,34,45,.96));}
+:global(.ct-adventure-page) .rule strong{color:#e5c77b}
+:global(.ct-adventure-page) .rule span{color:#b7cbd1}
+:global(.ct-adventure-page) .campaign{
+  background:linear-gradient(145deg,rgba(16,43,57,.97),rgba(9,29,41,.98));
+  border-color:rgba(83,198,189,.2);
+  box-shadow:0 20px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+}
+:global(.ct-adventure-page) .campaign:after{border-color:rgba(83,198,189,.09)}
+:global(.ct-adventure-page) .campaignActive{
+  border-color:rgba(83,198,189,.58);
+  box-shadow:0 20px 48px rgba(0,0,0,.22),0 0 0 1px rgba(83,198,189,.1),inset 0 1px rgba(255,255,255,.05);
+}
+:global(.ct-adventure-page) .campaignCompleted{border-color:rgba(83,198,189,.38)}
+:global(.ct-adventure-page) .campaignLocked{
+  background:linear-gradient(145deg,rgba(13,37,51,.96),rgba(8,27,39,.98));
+  border-color:rgba(83,198,189,.13);
+}
+:global(.ct-adventure-page) .campaignNumber,
+:global(.ct-adventure-page) .number{
+  background:linear-gradient(145deg,rgba(83,198,189,.16),rgba(17,61,73,.8));
+  border-color:rgba(83,198,189,.28);
+  color:#80ddd4;
+}
+:global(.ct-adventure-page) .campaignActive .campaignNumber{
+  background:linear-gradient(145deg,rgba(83,198,189,.24),rgba(17,61,73,.9));
+  border-color:rgba(83,198,189,.48);
+  color:#a0eee5;
+}
+:global(.ct-adventure-page) .campaignCompleted .campaignNumber{
+  background:linear-gradient(145deg,rgba(83,198,189,.2),rgba(13,58,64,.9));
+  border-color:rgba(83,198,189,.38);
+  color:#8be2d9;
+}
+:global(.ct-adventure-page) .campaignXP,
+:global(.ct-adventure-page) .campaignProgress,
+:global(.ct-adventure-page) .mission{
+  background:rgba(83,198,189,.055);
+  border-color:rgba(83,198,189,.15);
+}
+:global(.ct-adventure-page) .campaignXP svg,
+:global(.ct-adventure-page) .arrow{color:#70d3ca}
+:global(.ct-adventure-page) .campaignProgress>div:first-child{color:#a9c0c9}
+:global(.ct-adventure-page) .campaignProgress strong{color:#d2e2e5}
+:global(.ct-adventure-page) .progressTrack,
+:global(.ct-adventure-page) .overviewTrack{background:rgba(155,190,199,.14)}
+:global(.ct-adventure-page) .progressTrack span,
+:global(.ct-adventure-page) .overviewTrack span{background:linear-gradient(90deg,#36a99f,#70d3ca)}
+:global(.ct-adventure-page) .campaignCompleted .progressTrack span{background:linear-gradient(90deg,#36a99f,#70d3ca)}
+:global(.ct-adventure-page) .campaignLocked .label,
+:global(.ct-adventure-page) .campaignLocked .missionBody .label{color:#79bdb8}
+:global(.ct-adventure-page) .campaignLocked .campaignTitle h2,
+:global(.ct-adventure-page) .campaignLocked .mission h3{color:#dce9ec}
+:global(.ct-adventure-page) .campaignLocked .campaignTitle p,
+:global(.ct-adventure-page) .campaignLocked .mission p{color:#9db3bd}
+:global(.ct-adventure-page) .mission:hover{border-color:rgba(83,198,189,.34);background:rgba(83,198,189,.09)}
+:global(.ct-adventure-page) .mission .meta span{
+  background:rgba(83,198,189,.06);
+  border-color:rgba(83,198,189,.13);
+  color:#aec7ce;
+}
+:global(.ct-adventure-page) .mission:has(.number svg) .number{
+  color:#e5c77b;border-color:rgba(229,199,123,.25);background:rgba(229,199,123,.07)
+}
+:global(.ct-adventure-page) .statIcon{
+  background:rgba(83,198,189,.09);
+  border-color:rgba(83,198,189,.2);
+  color:#70d3ca;
+}
+:global(.ct-adventure-page) .overviewStat{border-color:rgba(83,198,189,.15);background:rgba(83,198,189,.045)}
+:global(.ct-adventure-page) .savedIndicator{color:#80d8cf}
+@media(max-width:700px){
+  :global(.ct-adventure-page).shell{background:linear-gradient(180deg,#071521 0%,#081b27 55%,#071521 100%)}
+}
